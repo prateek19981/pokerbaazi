@@ -187,9 +187,11 @@
     "panNotVerified": "You cannot move further until pan is verified",
     "failedToCreateOrder": "Failed to create order",
     "commissionInfoHeader": "Commission Balance",
-    "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 3.75% TDS.\nThis can also be transferred to your cash",
+    "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 5% TDS.\nThis can also be transferred to your cash",
     "leaderboardFailedToLoad": "Unable to fetch leaderboards",
-    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!",
+    "gamingHistoryHeader": "Hand History",
+    "gamingHistoryMessage": "A consolidated history of previously played hands across cash games and tournaments for you to view and analyse",
+    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

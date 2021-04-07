@@ -50,6 +50,7 @@ const initialState = {
   buyInDetails: [],
   ticketAvailable: false,
   tournmentCoinType: 1,
+  success: true
 }
 
 export const HomeTourneyDetailsModel = types
@@ -103,9 +104,15 @@ export const HomeTourneyDetailsModel = types
 
         self.env.tourneyConnector.on('connector', mainTourneyDetailsListener)
 
-        yield self.env.tourneyConnector.connect()
+        try {
 
-        yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
+          yield self.env.tourneyConnector.connect()
+          yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
+
+        } catch {
+          self.isLoading = false
+          self.success = false
+        }
 
         return () => {
           self.env.tourneyConnector.removeAllListeners()

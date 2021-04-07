@@ -26,7 +26,7 @@ export const Detail = observer((props: DetailProps) => {
   const { flop, preFlop, river, turn } = handHistoryDetail
 
   return (
-    <ScrollView contentContainerStyle={styles.FullFlex}>
+    <ScrollView>
       {isHandHistoryDetailLoading ? (
         <LoadProgress visible={true}/>
       ) : (

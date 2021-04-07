@@ -1,0 +1,235 @@
+{
+  "status": "success",
+  "api_version": "V1.0.0",
+  "api_code": "1",
+  "response": {
+    "response_id": "<Dynamic>",
+    "data": {
+      "info": {
+        "mainBannerUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-info-main-banner.png",
+        "countdownSection": {
+          "countdownAvailable": true,
+          "countdownTitle": "Countdown to NPS",
+          "countdownEndTime": "2021-06-05 00:00:00"
+        },
+        "primaryCTA": {
+          "primaryCTAAvailable": true,
+          "primaryCTATitle": "Register",
+          "deeplinkParams": {
+            "redirectionType": "GAMELISTING",
+            "redirectionParams": {
+              "gameType": "TOURNAMENT",
+              "subGameType": "TAB3"
+            }
+          }
+        },
+        "banners": [
+          {
+            "imageUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-info-banner-1.png",
+            "deeplinkParams": {
+              "redirectionType": "WEBLINK",
+              "redirectionParams": {
+                "browserHeaderName": "Blockbuster",
+                "redirectionUrl": "https://www.pokerbaazi.com/promotions/blockbuster",
+                "browserRedirection": "internal"
+              }
+            }
+          },
+          {
+            "imageUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-info-banner-2.png",
+            "deeplinkParams": {
+              "redirectionType": "WEBLINK",
+              "redirectionParams": {
+                "browserHeaderName": "Blockbuster",
+                "redirectionUrl": "https://www.pokerbaazi.com/promotions/blockbuster",
+                "browserRedirection": "internal"
+              }
+            }
+          },
+          {
+            "imageUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-info-banner-3.png",
+            "deeplinkParams": {
+              "redirectionType": "WEBLINK",
+              "redirectionParams": {
+                "browserHeaderName": "Blockbuster",
+                "redirectionUrl": "https://www.pokerbaazi.com/promotions/blockbuster",
+                "browserRedirection": "internal"
+              }
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "mainBannerUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-others-main-banner.png",
+        "items": {
+          "schedule": [
+            {
+              "sectionName": "Day 1 - 15th June 2021",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-trophy.png",
+                  "name": "The Summit 15 LAC GTD",
+                  "buyIn": 5500,
+                  "startTime": "2021-06-08 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                },
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-medal.png",
+                  "name": "1 Cr GTD Main Event",
+                  "buyIn": 11000,
+                  "startTime": "2021-06-17 15:00:00",
+                  "specialText": "50 LAC To The Winner",
+                  "isFeatured": true
+                }
+              ]
+            },
+            {
+              "sectionName": "Day 2 - 16th June 2021",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-trophy.png",
+                  "name": "50 LAC GTD HighRoller",
+                  "buyIn": 220,
+                  "startTime": "2021-06-08 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                }
+              ]
+            }
+          ],
+          "sattySchedule": [
+            {
+              "sectionName": "Satty Schedule",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-satty.png",
+                  "name": "Satty to The Summit 15L GTD",
+                  "buyIn": 220,
+                  "startTime": "2021-06-08 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                }
+              ]
+            },
+            {
+              "sectionName": "Mega Satty",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-satty.png",
+                  "name": "Satty to 1 CR GTD Main Event",
+                  "buyIn": 1100,
+                  "startTime": "2021-06-17 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                },
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-satty.png",
+                  "name": "Satty to 50 LAC GTD HighRoller",
+                  "buyIn": 825,
+                  "startTime": "2021-06-08 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                }
+              ]
+            }
+          ],
+          "featuredEvents": [
+            {
+              "sectionName": "15th March",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-medal.png",
+                  "name": "1 Cr GTD Main Event",
+                  "buyIn": 11000,
+                  "startTime": "2021-06-17 15:00:00",
+                  "specialText": "50 LAC To The Winner",
+                  "isFeatured": true
+                }
+              ]
+            },
+            {
+              "sectionName": "16th June",
+              "sectionItems": [
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-medal.png",
+                  "name": "1 Cr GTD Main Event",
+                  "buyIn": 11000,
+                  "startTime": "2021-06-17 15:00:00",
+                  "specialText": "50 LAC To The Winner",
+                  "isFeatured": true
+                },
+                {
+                  "iconUri": "https://mobile.alphabetabox.com/config/special-series/assets/tournament-icon-medal.png",
+                  "name": "50 LAC GTD HighRoller",
+                  "buyIn": 220,
+                  "startTime": "2021-06-08 15:00:00",
+                  "specialText": "",
+                  "isFeatured": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "offers": {
+        "mainBannerUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-others-main-banner.png",
+        "items": [
+          {
+            "offerName": "EXTRARUSH",
+            "offerDescription": "Make your first deposit and get a free ticket to the MoneyMaker on 26th November",
+            "minimumDeposit": "2200",
+            "coinsCriteria": "800",
+            "offerExpiry": "3rd July, 9PM",
+            "featured": true
+          },
+          {
+            "offerName": "EXTRARUSH2",
+            "offerDescription": "Make your first deposit and get a free ticket to the MoneyMaker on 26th November",
+            "minimumDeposit": "4400",
+            "coinsCriteria": "1200",
+            "offerExpiry": "3rd July, 11PM",
+            "featured": false
+          }
+        ]
+      },
+      "leaderboard": {
+        "mainBannerUri": "https://mobile.alphabetabox.com/config/special-series/assets/ss-others-main-banner.png",
+        "users": [
+          {
+            "rank": 1,
+            "prize": "150000"
+          },
+          {
+            "rank": 2,
+            "prize": "125000"
+          },
+          {
+            "rank": 3,
+            "prize": "100000"
+          },
+          {
+            "rank": 4,
+            "prize": "75000"
+          },
+          {
+            "rank": 5,
+            "prize": "75000"
+          }
+        ],
+        "primaryCTA": {
+          "primaryCTAAvailable": true,
+          "primaryCTATitle": "CHECK CURRENT RANKINGS",
+          "deeplinkParams": {
+            "redirectionType": "GAMELISTING",
+            "redirectionParams": {
+              "gameType": "TOURNAMENT",
+              "subGameType": "TAB3"
+            }
+          }
+        }
+      }
+    }
+  },
+  "__description": "Description will not be a part of actual json: This is a sample response for special series config"
+}

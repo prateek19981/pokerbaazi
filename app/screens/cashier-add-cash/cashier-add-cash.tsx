@@ -69,6 +69,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   useEffect(() => {
+    updateAppliedDepositCode(null)
+  }, [])
+
+  useEffect(() => {
     if (isDepositValid) {
       navigation.navigate('CashierAddCashMethod')
       updateIsDepositValid(false)

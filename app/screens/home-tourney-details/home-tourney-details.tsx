@@ -12,13 +12,14 @@ import { styles } from './home-tourney-details.styles'
 import Presets from './home-tourney-details.presets'
 
 import { colors, Icon } from '@theme'
-import { CardView, IconHeader, ScreenHeader } from '../../components'
+import { CardView, GenericErrorLottie, IconHeader, ScreenHeader } from '../../components'
 import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
+import { translate } from '../../i18n'
 
 const satellitesIcon = images['image_satellites']
 const gameCardsIcon = images['image_game_cards']
@@ -75,9 +76,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     satelliteTourneyCount,
     ticketAvailable,
     tournmentCoinType,
+    success
   } = store.HomeTourneysDetails
 
-  // const ticketAvailable = ticketAvailable
   const status = tourneyStatus
   const tournamentStatus = status
   let shouldShowTicketAvailability = false
@@ -86,9 +87,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
   const buttonDetails = Presets[status]
 
-  // const onLayout = () => {
-  //   tabContainerRef.current && tabContainerRef.current.measure(() => { console.log('measure'); setLoading(false) })
-  // }
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back
     if (!showTourneyLoader && status !== null) {
@@ -142,16 +140,19 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [status])
 
+  const getData = async () => {
+    unsubscribe.current = await getTourneyDetails(
+      item.tourneyId,
+      item.serverId,
+      item.gameType,
+      item.serverUrl,
+    )
+  }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await getTourneyDetails(
-        item.tourneyId,
-        item.serverId,
-        item.gameType,
-        item.serverUrl,
-      )
+      await getData()
     })
-
     return () => {
       task.cancel()
       if (unsubscribe.current) {
@@ -284,35 +285,44 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       />
       <View style={styles.Container}>
         <ScreenHeader title={item.name} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
-        {!isLoading ? (
-          <>
-            <View style={styles.NavigatorContainer}>
-              <Tab.Navigator
-                initialLayout={styles.InitialLayout}
-                screenOptions={{
-                  lazy: false,
-                  tabBarStyle: styles.TabBarStyle,
-                  tabBarIndicatorStyle: styles.IndicatorStyle,
-                  tabBarShowIcon: true,
-                  tabBarActiveTintColor: colors.palette.blue04,
-                  tabBarInactiveTintColor: colors.palette.grey71,
-                  tabBarLabelStyle: styles.LabelStyle,
-                  tabBarIconStyle: styles.NavigatorIconStyle,
-                  tabBarPressColor: colors.palette.transparent
-                }}
-              >
-                {tabs.map(({ icon, name, Screen }) => (
-                  <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-                    {props => <Screen {...props} tourneyInfo={item} />}
-                  </Tab.Screen>
-                ))}
-              </Tab.Navigator>
-            </View>
-            {renderFooter()}
-          </>
-        ) : (
-          <LoadProgress />
-        )}
+        {success ? (
+          !isLoading ? (
+            <>
+              <View style={styles.NavigatorContainer}>
+                <Tab.Navigator
+                  initialLayout={styles.InitialLayout}
+                  screenOptions={{
+                    lazy: false,
+                    tabBarStyle: styles.TabBarStyle,
+                    tabBarIndicatorStyle: styles.IndicatorStyle,
+                    tabBarShowIcon: true,
+                    tabBarActiveTintColor: colors.palette.blue04,
+                    tabBarInactiveTintColor: colors.palette.grey71,
+                    tabBarLabelStyle: styles.LabelStyle,
+                    tabBarIconStyle: styles.NavigatorIconStyle,
+                    tabBarPressColor: colors.palette.transparent
+                  }}
+                >
+                  {tabs.map(({ icon, name, Screen }) => (
+                    <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+                      {props => <Screen {...props} tourneyInfo={item} />}
+                    </Tab.Screen>
+                  ))}
+                </Tab.Navigator>
+              </View>
+              {renderFooter()}
+            </>
+          ) : (
+            <LoadProgress />
+          ))
+          : <GenericErrorLottie
+            title={translate(`tableErrorMessages.miniTourneyFailed`)}
+            lottieSource={images['image_no_results']}
+            actionText={'Retry'}
+            onPress={getData}
+            isLottie={false}
+            isImage={true}
+          />}
         <PokerModalCommon ref={commonModal} />
       </View>
     </>
