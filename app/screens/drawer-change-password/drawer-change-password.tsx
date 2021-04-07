@@ -13,7 +13,7 @@ import { useStores } from '@models'
 import { PasswordProgress } from './components/password-progress'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 8, max: 16 }
+const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
 const PASSWARD_DO_NOT_MATCH = 'Password do not match'
 
@@ -210,7 +210,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   }
 
   function isFormValid() {
-    return passwordStrength !== 5 || !(formState.inputValues.currentPassword.length >= 8) ||
+    return passwordStrength !== 5 || !(formState.inputValues.currentPassword.length >= 1) ||
       !formState.inputValues.newPassword || !formState.inputValues.confirmPassword || formState.inputValidities.confirmPassword
   }
 

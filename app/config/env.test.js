@@ -66,7 +66,7 @@ module.exports = {
   CAREER_STATS_API: 'https://nextgenapi.alphabetabox.com/ps/stats',
 
   // New firebase authentication end point
-  AUTH_URL: 'https://nextgenapi.alphabetabox.com',
+  AUTH_URL: 'https://nxtgenapiqa.alphabetabox.com',
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
