@@ -21,6 +21,7 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import Preset from './poker-modal-player-details.presets'
 
 const colorLiterals = [
   colors.palette.white,
@@ -84,10 +85,11 @@ interface PokerModalPlayerDetails {
 export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref) => {
   const store = useStores()
   const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
-
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
-
+  const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
+  const emojis = [...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`])
+  const [emojiData, setEmojiData] = useState(emojis)
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
   const initialPlayerNote = useRef('')
@@ -184,7 +186,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const emojiHandler = useCallback(async (emojiId) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null
     // table.c.sendEmoji(emojiId)
-
+    store.PokerTables.setEmojiFrequency(emojiId)
     hide()
     await store.PokerTables.activeTable.c.sendEmoji(emojiId)
 
@@ -209,6 +211,11 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const { userSeatId, userSeats, isTourney } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
+
+    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) {
+      emojiClickCounter.current = store.PokerTables.emojiUsed.counter
+      setEmojiData([...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
+    }
 
     setData(userInfo, seatId !== userSeatId)
 
@@ -247,8 +254,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  // console.log('PokerModalPlayerDetails Render')
-
   return (
     <>
       <PlayerInfo
@@ -259,6 +264,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         setColorActive={setColorActive}
         playerNotesHandler={savePlayerNotes}
         emojiHandler={emojiHandler}
+        emojiData={emojiData}
         playerNoteTextRef={playerNoteTextRef}
         colorRefs={colorRefs}
         lottiesRef={lottiesRef}

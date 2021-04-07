@@ -49,6 +49,7 @@ export async function initStore() {
       const save = Device.isDebug ? snapshot : {
         PokerTables: {
           pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
+          emojiUsed: snapshot.PokerTables.emojiUsed
         },
         AppBannersStore: snapshot.AppBannersStore,
         AppConfigStore: snapshot.AppConfigStore

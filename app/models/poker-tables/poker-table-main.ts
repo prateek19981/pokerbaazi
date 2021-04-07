@@ -66,6 +66,30 @@ const PokerModalsModel = types.model({
   autoOpen: false
 })
 
+const EmojiUsedModal = types.model({
+  'emojiId-0': 0,
+  'emojiId-1': 0,
+  'emojiId-2': 0,
+  'emojiId-3': 0,
+  'emojiId-4': 0,
+  'emojiId-5': 0,
+  'emojiId-6': 0,
+  'emojiId-7': 0,
+  'emojiId-8': 0,
+  'emojiId-9': 0,
+  'emojiId-10': 0,
+  'emojiId-11': 0,
+  'emojiId-12': 0,
+  'emojiId-13': 0,
+  'emojiId-14': 0,
+  'emojiId-15': 0,
+  'emojiId-16': 0,
+  'emojiId-17': 0,
+  'emojiId-18': 0,
+  'emojiId-19': 0,
+  counter: 0
+})
+
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   betOptionsLabels: types.optional(types.array(types.number), [25, 50, 75]),
@@ -337,6 +361,7 @@ const pokerTableMainInstances = self => ({
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
+  emojiUsed: types.optional(EmojiUsedModal, {})
 }
 
 const pokerTableSettingsActions = self => ({
@@ -393,6 +418,11 @@ const pokerTableSettingsActions = self => ({
     self.openTables.forEach(table => {
       table.setUserAvatar(avatarId)
     })
+  },
+
+  setEmojiFrequency: (id) => {
+    self.emojiUsed.counter = ++self.emojiUsed.counter
+    self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
   }
 
 })

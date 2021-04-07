@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState, useMemo } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
 import {
   KeyboardAvoidingView,
@@ -32,6 +32,7 @@ interface PlayerInfoProps {
   emojiHandler: any
   onInfoIconPress: any
   playerNotesHandler: any
+  emojiData: any
 }
 
 const getAvatarIcon = avatarId => {
@@ -78,6 +79,7 @@ export const PlayerInfo = memo(
       editPlayerNotes,
       lottiesRef,
       emojiHandler,
+      emojiData,
       onInfoIconPress
     } = props
 
@@ -211,11 +213,12 @@ export const PlayerInfo = memo(
       </View>
     )
 
-    const renderItem = ({ item, index }) => (
-      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id)}>
-        <CustomImage ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
-      </TouchableOpacity>
-    )
+    const renderItem = ({ item, index }) => {
+      return (
+        <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id)}>
+          <CustomImage ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
+        </TouchableOpacity>
+      ) }
 
     const renderOpponent = () => (
       <View ref={opponentViewRef}>
@@ -243,11 +246,10 @@ export const PlayerInfo = memo(
     const getItemLayout = (data, index) => {
       return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
     }
-
-    const renderLotties = useRef(() => (
-      <FlatList
+    const renderLotties = () =>
+      (<FlatList
         ref={lottiesViewRef}
-        data={Preset.lottie}
+        data={emojiData}
         numColumns={4}
         renderItem={renderItem}
         keyExtractor={item => item.id.toString()}
@@ -255,7 +257,7 @@ export const PlayerInfo = memo(
         style={styles.LottieContainer}
         getItemLayout={getItemLayout}
       />
-    )).current
+      )
 
     const infoField = useRef((fieldName) => (
       <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
