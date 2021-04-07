@@ -115,13 +115,13 @@ const App: React.FunctionComponent = observer(() => {
 
       // We don't know for how long our app was minimized,
       // so need to make sure our session is still valid.
-      await rootStore.AuthDetails.check()
+      // await rootStore.AuthDetails.check()
 
     }
 
     else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
-      await rootStore.AuthDetails.reset()
+      // await rootStore.AuthDetails.reset()
       await rootStore.setAppMinimized(true)
 
     }
