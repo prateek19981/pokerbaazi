@@ -61,7 +61,7 @@ const WalletTransactionModel = types
         } = item
         const formattedQuestion: TransactionDataType = {
           amount: JSON.parse(amount),
-          balance: JSON.parse(balance),
+          balance: balance ? JSON.parse(balance) : 0,
           date,
           status,
           subType,
