@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-04-07T11:27:26.262Z",
+    "version": "2.0.228+staging-test.soft.force",
+    "changes": [
+      "Login issue fixed"
+    ]
+  },
+  {
     "time": "2021-04-07T10:36:18.883Z",
     "version": "2.0.227+staging-prod.hard.force",
     "changes": [
