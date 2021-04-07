@@ -23,11 +23,13 @@ export const useUpdateExpiredPassword = () => {
     let unmounted = false
     ;(async () => {
       setIsloading(false)
-      if (typeof apiStatus === 'boolean' && apiStatus) {
-        navigation.navigate('GuestResetPasswordSuccess')
-        if (!unmounted) setIsloading(false)
-      } else {
-        addSnackbar('Password update failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      if (apiStatus) {
+        if (typeof apiStatus === 'boolean') {
+          navigation.navigate('GuestResetPasswordSuccess')
+          if (!unmounted) setIsloading(false)
+        } else {
+          addSnackbar('Password update failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        }
       }
     })()
     return () => { unmounted = true }
