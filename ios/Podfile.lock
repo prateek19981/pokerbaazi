@@ -622,6 +622,15 @@ PODS:
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
+  - Smartech-iOS-SDK (3.1.3)
+  - smartech-reactnative-module (1.0.2):
+    - React
+    - Smartech-iOS-SDK
+  - Smartech-ReactNative-Nudges (1.0.4):
+    - React
+    - SmartechNudges (>= 8.5.0)
+  - SmartechNudges (8.5.3):
+    - Smartech-iOS-SDK (>= 3.1.0)
   - SSZipArchive (2.2.3)
   - UMAppLoader (1.4.0)
   - UMBarCodeScannerInterface (5.4.0)
@@ -749,6 +758,9 @@ DEPENDENCIES:
   - RNSound (from `../node_modules/react-native-sound`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
+  - Smartech-iOS-SDK (~> 3.1.1)
+  - smartech-reactnative-module (from `../node_modules/smartech-reactnative-module`)
+  - Smartech-ReactNative-Nudges (from `../node_modules/smartech-reactnative-nudges`)
   - UMAppLoader (from `../node_modules/react-native-unimodules/node_modules/unimodules-app-loader/ios`)
   - UMBarCodeScannerInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-barcode-scanner-interface/ios`)
   - UMCameraInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-camera-interface/ios`)
@@ -806,6 +818,8 @@ SPEC REPOS:
     - PromisesObjC
     - SDWebImage
     - SDWebImageWebPCoder
+    - Smartech-iOS-SDK
+    - SmartechNudges
     - SSZipArchive
     - YogaKit
 
@@ -972,6 +986,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-svg"
   RNVectorIcons:
     :path: "../node_modules/react-native-vector-icons"
+  smartech-reactnative-module:
+    :path: "../node_modules/smartech-reactnative-module"
+  Smartech-ReactNative-Nudges:
+    :path: "../node_modules/smartech-reactnative-nudges"
   UMAppLoader:
     :path: "../node_modules/react-native-unimodules/node_modules/unimodules-app-loader/ios"
   UMBarCodeScannerInterface:
@@ -1029,7 +1047,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: 759134b6d9225be8eda8d744d99c063ba7b2168a
+  FBReactNativeSpec: 044b6511dd50701ae5051bec27a74ce90a055706
   FBSDKCoreKit: 4afd6ff53d8133a433dbcda44451c9498f8c6ce4
   FBSDKLoginKit: 7181765f2524d7ebf82d9629066c8e6caafc99d0
   FBSDKShareKit: 0c0d51b3af47075a85ed9bea0e28b2fc70e3594b
@@ -1060,7 +1078,7 @@ SPEC CHECKSUMS:
   HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
+  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
@@ -1123,6 +1141,10 @@ SPEC CHECKSUMS:
   RNVectorIcons: bc69e6a278b14842063605de32bec61f0b251a59
   SDWebImage: e378178472b735e84b007bfb55514c97948a0598
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
+  Smartech-iOS-SDK: cafb2149ac4214b044ac9c5008cf98978860567a
+  smartech-reactnative-module: ca08528c03a21826224ad24fcd1693e472325502
+  Smartech-ReactNative-Nudges: 42350e554b66feefe722c9cc76671c30bfddd49c
+  SmartechNudges: 97ae822658cc607c47c9f63663c5ea073098b152
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 515d02d30e29cf05bbe58f77c59f896840cc5895
   UMBarCodeScannerInterface: 77a5bebdc21106979a363bb057c4fbb46aacc171
@@ -1140,6 +1162,6 @@ SPEC CHECKSUMS:
   Yoga: 17d4f4db4e2efbaa7c3bc316ce4f762d02c4023d
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 3c4244125d1e0d38f540b5663b1a8f38e74f6086
+PODFILE CHECKSUM: f8ff69715d2a404cef364a0740af0b08640254e7
 
 COCOAPODS: 1.10.1
