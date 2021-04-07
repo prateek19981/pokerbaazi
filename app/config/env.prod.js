@@ -48,12 +48,12 @@ module.exports = {
   CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
 
   // New firebase authentication end point
-  AUTH_URL: 'https://nextgenpreprodapi.alphabetabox.com',
+  AUTH_URL: 'https://nxtgenapi.pokerbaazi.com',
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
-  TRANSACTION_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',
-  ACCOUNT_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',
+  TRANSACTION_API: 'https://nxtgenapi.pokerbaazi.com/txn',
+  ACCOUNT_API: 'https://nxtgenapi.pokerbaazi.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
   // App update
