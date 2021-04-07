@@ -42,6 +42,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const blocksRef = useRef(null)
   const blockerVisible = useRef(false)
   const gameStateRef = useRef(gameState)
+  const currentTableIndex = useRef(tableIndex)
 
   const blocksCommonValues = useRef({
     values: {
@@ -153,6 +154,11 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       }
     })
   }
+
+  useEffect(() => {
+    currentTableIndex.current = tableIndex
+  }, [tableIndex])
+
   useEffect(() => {
     gameStateRef.current = gameState
   }, [gameState?.state])
@@ -168,7 +174,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={tableIndex}/>}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
         {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}

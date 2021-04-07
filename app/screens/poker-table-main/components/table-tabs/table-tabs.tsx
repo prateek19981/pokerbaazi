@@ -47,16 +47,16 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
     }
   }, [store.PokerTables.isJoinSimilarInProgress])
 
-  const showTabCards = useRef((tableIndex: number, tableTabCards: string[]) => {
-    tabsRef.current.showCards(tableIndex, tableTabCards, 75)
+  const showTabCards = useRef((tableIndex: number, tableTabCards: string[], duration?: number) => {
+    tabsRef.current.showCards(tableIndex, tableTabCards, duration)
   }).current
 
-  const hideTabCards = useRef((tableIndex: number) => {
-    tabsRef.current.hideCards(tableIndex, 75)
+  const hideTabCards = useRef((tableIndex: number, duration?: number) => {
+    tabsRef.current.hideCards(tableIndex, duration)
   }).current
 
-  const toggleTabTimer = useRef((tableIndex: number, showTimer: boolean, time: number) => {
-    tabsRef.current.toggleTurnTimer(tableIndex, showTimer ? 1 : 0, time)
+  const toggleTabTimer = useRef((tableIndex: number, showTimer: boolean, duration?: number) => {
+    tabsRef.current.toggleTurnTimer(tableIndex, showTimer ? 1 : 0, duration)
   }).current
 
   useImperativeHandle(ref, () => ({

@@ -29,7 +29,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
   const store = useStores()
-
+  const currentTableIndex = useRef(tableIndex)
   const gameState = useGameState(table?.roomId)
 
   const play = useCallback(async (sound: string) => {
@@ -82,16 +82,31 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
       // Updating Desk image
-      sharedComponents.desk.current[tableIndex] && sharedComponents.desk.current[tableIndex].setNativeProps({ source: tableDesks[backgroundType] })
+      sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
-      sharedComponents.background.current[tableIndex] && sharedComponents.background.current[tableIndex].setNativeProps({ source: tableBackgrounds[backgroundType] })
+      sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[backgroundType] })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
       blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType, backCardType)
     }
   }, [store.PokerTables.pokerTableSettings.currentTheme])
+
+  useEffect(() => {
+    currentTableIndex.current = tableIndex
+    const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
+    if (currentUser?.cards) {
+      sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
+    } else {
+      sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
+    }
+    if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
+    } else {
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
+    }
+  }, [tableIndex])
 
   let flipCardResp = []
   let ritWinningHand = []
@@ -358,7 +373,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
       const setTableTabCards = () => {
-        sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
+        sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(currentTableIndex.current, params.userCards, 75)
       }
 
       blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, setTableTabCards)
@@ -604,21 +619,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-tab-timer-show') {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, true)
       table.setTableTabTimer(true)
     }
 
     else if (event === 'table-player-tab-timer-hide') {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, false)
       table.setTableTabTimer(false)
     }
 
     else if (event === 'table-player-tab-cards-show') {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(currentTableIndex.current, params.userCards, 75)
     }
 
     else if (event === 'table-player-tab-cards-hide') {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.hideTabCards(tableIndex)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.hideTabCards(currentTableIndex.current, 75)
     }
 
     else if (event === 'table-chat-message') { // Confirm this logic
@@ -636,8 +651,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-final-table') {
-      sharedComponents.desk.current[tableIndex] && sharedComponents.desk.current[tableIndex].setNativeProps({ source: tableDesks['final'] })
-      sharedComponents.background.current[tableIndex] && sharedComponents.background.current[tableIndex].setNativeProps({ source: tableBackgrounds['final'] })
+      sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks['final'] })
+      sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds['final'] })
     }
 
   }, [table.isReady, table?.roomId])

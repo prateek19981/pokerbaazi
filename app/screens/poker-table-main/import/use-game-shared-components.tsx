@@ -20,9 +20,9 @@ interface Modal {
 }
 
 interface Tabs {
-  toggleTabTimer: (tableIndex: number, showTabTimer) => void
-  showTabCards: (tableIndex: number, showCards: boolean) => void
-  hideTabCards: (tableIndex: number) => void
+  toggleTabTimer: (tableIndex: number, showTabTimer, duration?: number) => void
+  showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
+  hideTabCards: (tableIndex: number, duration?: number) => void
   setTabTimer: (tableIndex: number, time: number|string) => void
 }
 

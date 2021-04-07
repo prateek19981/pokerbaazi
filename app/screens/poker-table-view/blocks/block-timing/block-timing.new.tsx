@@ -62,7 +62,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         const timerText = `0${value}`.slice(-2)
         timerRef.current.setNativeProps({ text: timerText })
         metadata.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
-        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex, timerText)
+        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
       }
     }).current
 
@@ -154,7 +154,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
-        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex, `0${metadata.timerValue}`.slice(-2))
+        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
 
         time > 0 && progress.setValue(time / metadata.durationShow)
         spin(time, metadata.durationShow, true)
@@ -165,7 +165,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       const timerText = `0${time}`.slice(-2)
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
-      sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex, `0${metadata.timerValue}`.slice(-2))
+      sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
     }
 
     const hideBalanceTimer = () => {
