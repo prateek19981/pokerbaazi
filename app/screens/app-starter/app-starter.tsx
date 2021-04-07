@@ -391,9 +391,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
                 <LottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
               </View>
               <Text style={styles.MaintenanceDialogDescription}>{maintenanceData.messageDescription}</Text>
-              <TouchableOpacity activeOpacity={0.6} onPress={() => CodePush.restartApp()}>
-                <Text style={styles.RetryMaintenanceButtonText}> Retry </Text>
-              </TouchableOpacity>
             </View>
           )}
         </View>

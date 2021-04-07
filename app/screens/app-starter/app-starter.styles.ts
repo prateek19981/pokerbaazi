@@ -158,32 +158,35 @@ export const styles = StyleSheet.create({
   },
 
   MaintenanceDialogContainer: {
-    borderRadius: 18,
-    marginHorizontal: 20,
-    maxWidth: 375,
-    height: 500,
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    borderTopLeftRadius: 36,
+    borderTopRightRadius: 36,
+    width: '100%',
     alignSelf: 'center',
     overflow: 'hidden',
     justifyContent: 'flex-start',
     backgroundColor: colors.palette.white,
+    height: '100%',
+    paddingTop: 0,
   } as ViewStyle,
 
   MaintenanceDialogTitle: {
     fontFamily: fonts.regular,
     backgroundColor: colors.palette.blue04,
-    fontSize: 16,
-    paddingVertical: 14,
+    fontSize: 18,
+    paddingVertical: 12,
     color: colors.palette.white,
     textAlign: 'center',
   } as TextStyle,
 
   MaintenanceDialogDescription: {
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 20,
+    marginHorizontal: 20,
     color: colors.palette.black40,
     textAlign: 'center',
-    marginHorizontal: 30,
   } as TextStyle,
 
   MaintenanceImageContainer: {
