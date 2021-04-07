@@ -34,8 +34,8 @@ const Emoji = memo(
     const setEmojiId = useCallback(
       (id, selfEmoji) => {
         setEmojiSource({
-          lottieSource: Preset.lottie[id].source,
-          stubImage: Preset.lottie[id].image,
+          lottieSource: Preset.lottie[id]?.source || Preset.lottie[0].source,
+          stubImage: Preset.lottie[id]?.image || Preset.lottie[0].image,
           selfEmoji,
         })
       },
