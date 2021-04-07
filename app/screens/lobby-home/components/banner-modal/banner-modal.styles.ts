@@ -8,20 +8,19 @@ const BANNER_HEIGHT = BANNER_WIDTH / BANNER_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
   Modal: {
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
   } as ViewStyle,
 
   Container: {
     justifyContent: 'space-around',
     backgroundColor: colors.palette.black00,
-    borderTopLeftRadius: 35,
-    borderTopRightRadius: 35,
+    borderRadius: 20,
   } as ViewStyle,
 
   BannerImage: {
     width: BANNER_WIDTH,
     height: BANNER_HEIGHT,
-    borderRadius: 35,
+    borderRadius: 20,
     borderBottomLeftRadius: 0,
   } as ImageStyle,
 })
