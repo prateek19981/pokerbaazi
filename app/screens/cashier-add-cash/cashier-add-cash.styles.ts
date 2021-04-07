@@ -272,13 +272,16 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CrossButtonView: {
-    marginLeft: 6
+    position: 'absolute',
+    right: 4,
+    paddingLeft: 40,
+    paddingVertical: 6
   } as ViewStyle,
 
   CouponView: {
     flexDirection: 'row',
     height: 35,
-    width: 106,
+    minWidth: 60,
     borderColor: colors.palette.blue04,
     borderRadius: 6,
     borderWidth: 1,
@@ -300,6 +303,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
+    paddingRight: 22,
+    paddingLeft: 4
   } as TextStyle,
 
   CardContainer: {
