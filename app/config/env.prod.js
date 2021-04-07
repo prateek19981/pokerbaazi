@@ -45,7 +45,7 @@ module.exports = {
   NEW_DEBUG: false,
 
   // My career stastics api end point
-  CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
+  CAREER_STATS_API: 'https://nxtgenapi.pokerbaazi.com/ps/stats',
 
   // New firebase authentication end point
   AUTH_URL: 'https://nxtgenapi.pokerbaazi.com',
