@@ -4,7 +4,7 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, GenericErrorLottie } from '@components'
+import { IconHeader, GenericErrorLottie, CustomImageBackground } from '@components'
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -16,9 +16,11 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
 import { Device, images } from '@utils'
+import FastImage from 'react-native-fast-image'
 
 const buttonActiveOpacity = 0.6
 const failedImage = images['image_no_internet']
+const cashBackground = images['cash_background']
 
 export interface HomeCashGamesProps {
   route: any
@@ -131,47 +133,53 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      {isCashGames
-        ? <>
-          <ScreenHeader
-            rightComponent={getRightComponent()}
-            title={customProps.title}
-            showTitleDropDown
-            onBackButtonPress={() => {
-              navigation.dispatch((state) => (
-                CommonActions.reset({
-                  ...state,
-                  history: []
-                })))
-              navigation.navigate('LobbyNavigator')
-            }}
-          />
-          <FilterButtons filterDetails={filterDetails} />
-        </>
-        : null}
-      <View style={styles.ListContainer}>
-        {
-          isFailed
-            ? (<GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={failedImage}
-              isLottie={false}
-              isImage={true}
-              onPress={fetchData}
-            />)
-            : (
-              <GameList
-                isLoading={isLoading}
-                isRefreshing={isRefreshing}
-                isPlaceholderVisible={isFetchingData || isLoading}
-                list={filteredList}
-                onRefresh={onRefresh}
-                onItemPress={onPress}
-              />
-            )
-        }
-      </View>
+      <CustomImageBackground
+        source={cashBackground}
+        style={styles.ImageContainer}
+        resizeMode={FastImage.resizeMode.contain}
+      >
+        {isCashGames
+          ? <>
+            <ScreenHeader
+              rightComponent={getRightComponent()}
+              title={customProps.title}
+              showTitleDropDown
+              onBackButtonPress={() => {
+                navigation.dispatch((state) => (
+                  CommonActions.reset({
+                    ...state,
+                    history: []
+                  })))
+                navigation.navigate('LobbyNavigator')
+              }}
+            />
+            <FilterButtons filterDetails={filterDetails} />
+          </>
+          : null}
+        <View style={styles.ListContainer}>
+          {
+            isFailed
+              ? (<GenericErrorLottie
+                detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                lottieSource={failedImage}
+                isLottie={false}
+                isImage={true}
+                onPress={fetchData}
+              />)
+              : (
+                <GameList
+                  isLoading={isLoading}
+                  isRefreshing={isRefreshing}
+                  isPlaceholderVisible={isFetchingData || isLoading}
+                  list={filteredList}
+                  onRefresh={onRefresh}
+                  onItemPress={onPress}
+                />
+              )
+          }
+        </View>
+      </CustomImageBackground>
     </View>
   )
 })

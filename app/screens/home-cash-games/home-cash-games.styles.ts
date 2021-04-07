@@ -1,9 +1,13 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
+
+const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
+const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
+const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
   Container: {
@@ -11,6 +15,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     height: '100%',
   } as ViewStyle,
+
+  ImageContainer: {
+    width: BACKGROUND_IMAGE_WIDTH,
+    height: BACKGROUND_IMAGE_HEIGHT
+  } as ImageStyle,
 
   ListContainer: {
     flex: 1,
