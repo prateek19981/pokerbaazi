@@ -136,6 +136,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     })
   }
 
+  data.success = true
   data.timestamp = source.timestamp
 
   this.fireDataEvent('tourney-main-tourney-details', data)
@@ -145,16 +146,24 @@ async function getDetails(this: TourneyConnector, tourneyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TournamentDetailsRequest', {
-      tournamentId: tourneyId,
-      gameType: gameType,
-      userId: session.USER_ID,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'TournamentDetailsRequest', {
+        tournamentId: tourneyId,
+        gameType: gameType,
+        userId: session.USER_ID,
+        sessionId: session.SESSION_ID
+      }
+    )
 
-  processMainTourneyDetails.call(this, response)
+    processMainTourneyDetails.call(this, response)
+  } catch {
+
+    const result = { success: false }
+    this.fireDataEvent('tourney-main-tourney-details', result)
+
+  }
+
 }
 
 export default {
