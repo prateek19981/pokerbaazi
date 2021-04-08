@@ -40,26 +40,12 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
     }
   }, [])
 
-  const navigateToRefferal = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/promotions',
-      title: 'Invite & Earn',
-    })
-  }
-
-  const getRightComponent = () => (
-    <TouchableOpacity onPress={() => navigateToRefferal()}>
-      <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />
-    </TouchableOpacity>
-  )
-
   return (
     <View style={{ flex: 1 }}>
       <ScreenHeader
         title={'Invite & Earn'}
         showUserAvatar={authDetails.isLoggedIn}
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
-        rightComponent={getRightComponent()}
       />
       <View style={{ flex: 1, height: 43 }}>
         <Tab.Navigator initialRouteName={tab} initialLayout={{ flex: 1 }}

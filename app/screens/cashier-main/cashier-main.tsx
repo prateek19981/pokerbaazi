@@ -327,18 +327,20 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         <CardView style={styles.CardViewCommission}>
           <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
-              <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
-                <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
-                <Text style={styles.ContentText}>Commission Balance</Text>
-                <CustomImage style={styles.InfoIcon} source={info} />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => { onWithdraw(true) }}
-                activeOpacity={BUTTON_ACTIVE_OPACITY}
-                style={styles.VerifyButton}
-              >
-                <Text style={styles.VerifyNowText}>WITHDRAW</Text>
-              </TouchableOpacity>
+              <View style={styles.LeftColumn}>
+                <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
+                  <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                  <Text style={styles.ContentText}>Commission Balance</Text>
+                  <CustomImage style={styles.InfoIcon} source={info} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => { onWithdraw(true) }}
+                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  style={styles.VerifyButton}
+                >
+                  <Text style={styles.VerifyNowText}>WITHDRAW</Text>
+                </TouchableOpacity>
+              </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.commission, false, true)}</Text>
               </View>

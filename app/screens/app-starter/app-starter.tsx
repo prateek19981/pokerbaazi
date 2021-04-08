@@ -25,9 +25,9 @@ import RNBootSplash from 'react-native-bootsplash'
 import CodePush from 'react-native-code-push'
 import * as KeepAwake from 'expo-keep-awake'
 import LottieMaintenance from './assets/lottie-maintenance.json'
+import LottieUpdate from './assets/lottie-update.json'
 
 const splash = images['image_splash']
-const updateAvailable = images['image_update_available']
 
 /**
  * The duration (ms) for quick animations.
@@ -296,11 +296,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const renderListHeaderComponent = useCallback(() => (
     <View style={styles.Center}>
-      <FastImage
-        style={styles.ImageAvailable as unknown}
-        source={updateAvailable}
-        resizeMode={'contain'}
-      />
+      <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
     </View>
   ), [])
 
@@ -348,7 +344,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         animatedContainerStyle={styles.AnimatedContainerStyle}
       >
         <View style={styles.UpdateDialogContainer}>
-          <Text style={styles.UpdateDialogTitle}>New Update</Text>
+          <Text style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</Text>
           <View style={styles.ChangelogContainer}>
             <FlatList
               keyExtractor={keyExtractor}

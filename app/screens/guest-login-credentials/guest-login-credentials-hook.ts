@@ -62,7 +62,7 @@ export const useLoginCredentials = () => {
           'pass': creds.pass,
         }
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
-      } if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
+      } else if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
         addSnackbar("Password is expired, Please change your password.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
       } else {

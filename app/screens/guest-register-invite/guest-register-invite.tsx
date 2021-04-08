@@ -212,7 +212,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 title="REGISTER"
                 type="solid"
                 raised={true}
-                disabled={!mobile || !email || !username || !inviteCode || isLoading}
+                disabled={!mobile || !username || !inviteCode || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}

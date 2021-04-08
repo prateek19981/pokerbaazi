@@ -6,7 +6,6 @@ const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
 export const images = {
   'image_splash': getSource(require('../screens/app-starter/assets/splash-screen.jpg')),
-  'image_update_available': getSource(require('../screens/app-starter/assets/update-available.png')),
   // 'image_tourney_details': getSource(require('../screens/app-starter/assets/tourney-details.png')),
   'image_stub': getSource(require('../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../components/check-button-glow/assets/button-glow.png')),
@@ -507,6 +506,8 @@ export const images = {
   'image_no_internet': getSource(require('../components/generic-error-lottie/assets/no-internet.png')),
   'image_no_results': getSource(require('../components/generic-error-lottie/assets/no-results.png')),
   'image_no_chats': getSource(require('../components/generic-error-lottie/assets/no-chats.png')),
+  'image_offer': getSource(require('../screens/poker-special-series/offers/assets/offer.png')),
+  'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
   'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
 }

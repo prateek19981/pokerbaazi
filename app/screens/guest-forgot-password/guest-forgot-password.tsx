@@ -30,6 +30,7 @@ export interface GuestForgotPasswordProps {
 }
 
 const SCREEN_ID = 'GuestForgotPassword'
+const NO_SPACES_REGEX = /^\S*$/
 
 export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
 
@@ -55,9 +56,11 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
     }
   }
 
-  const handleEmailUsernameChange = (text) => {
-    setEmailUsername(text)
-    setErrorMsgForEmailUsername('')
+  const handleEmailUsernameChange = (text = '') => {
+    if (text.match(NO_SPACES_REGEX)) {
+      setEmailUsername(text.trim())
+      setErrorMsgForEmailUsername('')
+    }
   }
 
   return (

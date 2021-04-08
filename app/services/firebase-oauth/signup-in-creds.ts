@@ -169,10 +169,10 @@ export function signUpCreds(userInfo: SignUpCredentials): Observable<SignUpFlowT
  * @deprecated will be removed from server
  * @param {CheckUser} userKeys  user keys that can be looked
  * */
-// export function checkUser(userKeys:CheckUser):Observable<{user_id:string,mfa?:string}|false>{
-//     let q = Object.keys(userKeys).map(keys=>`${keys}=${encodeURIComponent(userKeys[keys])}`)
-//         .join('&');
-//
-//     return ajax.getJSON<Response<any>>(`${BASE_URL}/oauth/user/check-user?${q}`)
-//         .pipe(map(_=>_.data&& typeof _.data ==="object"?_.data:false))
-// }
+export function checkUser(userKeys: CheckUser): Observable<{'user_id': string, 'mfa'?: string}|false> {
+  const q = Object.keys(userKeys).map(keys => `${keys}=${encodeURIComponent(userKeys[keys])}`)
+    .join('&')
+
+  return ajax.getJSON<any>(`${config.AUTH_URL}/oauth/user/check-user?${q}`)
+    .pipe(map(_ => _.data))
+}

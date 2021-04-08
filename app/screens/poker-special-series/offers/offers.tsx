@@ -12,7 +12,7 @@ import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
 
-const couponIcon = images['image_coupon']
+const OfferIcon = images['image_offer']
 const ITEM_HEIGHT = 125
 
 const customProps = {
@@ -27,11 +27,11 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const store = useStores()
   const navigation = useNavigation()
   const offers = store.PokerSpecialSeriesStore.tabsInfo.offers
-  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = store.PaymentStore
+  const { appliedDepositCode } = store.PaymentStore
 
   const applyForCoupan = (offer) => {
-    updateMinDepositForApplyiedCode(Number(offer.minimumDeposit))
-    updateAppliedDepositCode(offer.offerName)
+    store.PaymentStore.updateMinDepositForApplyiedCode(Number(offer.minimumDeposit))
+    store.PaymentStore.updateAppliedDepositCode(offer.offerName)
     navigation.navigate('CashierAddCash')
   }
 
@@ -90,7 +90,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
                   <CustomImage
                     resizeMode={FastImage.resizeMode.contain}
                     style={styles.CouponIcon}
-                    source={couponIcon}
+                    source={OfferIcon}
                   />
                   <Text style={styles.TextMinion}>{item.offerName}</Text>
 
