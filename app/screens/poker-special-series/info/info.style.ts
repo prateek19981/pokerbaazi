@@ -6,7 +6,7 @@ const MAIN_BANNER_WIDTH_ASPECT_RATIO = 375 / 470
 const MAIN_BANNER_WIDTH = Device.screenWidth
 const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
-const SECONDARY_BANNER_WIDTH_ASPECT_RATIO = 375 / 470
+const SECONDARY_BANNER_WIDTH_ASPECT_RATIO = 1020 / 510
 const SECONDARY_BANNER_MARGIN_HORIZONTAL = 35
 const SECONDARY_BANNER_WIDTH = Device.screenWidth - SECONDARY_BANNER_MARGIN_HORIZONTAL
 const SECONDARY_BANNER_HEIGHT = SECONDARY_BANNER_WIDTH / SECONDARY_BANNER_WIDTH_ASPECT_RATIO
@@ -29,6 +29,11 @@ export const styles = StyleSheet.create({
     zIndex: 1000,
   } as ViewStyle,
 
+  BannerContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   MainBanner: {
     resizeMode: 'contain',
     height: MAIN_BANNER_HEIGHT,
@@ -40,6 +45,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: SECONDARY_BANNER_MARGIN_HORIZONTAL,
     height: SECONDARY_BANNER_HEIGHT,
     width: SECONDARY_BANNER_WIDTH,
+    marginBottom: 20,
   } as ImageStyle,
 
   CountDownContainer: {
