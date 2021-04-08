@@ -575,7 +575,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-waiting-list-show') {
-      modals.joinWaitingList.current && modals.joinWaitingList.current.show(params)
+      if (!gameState.state?.userSeated) { // Sometime BE is not handling this case
+        modals.joinWaitingList.current && modals.joinWaitingList.current.show(params)
+      }
     }
 
     else if (event === 'table-waiting-list-hide') {
