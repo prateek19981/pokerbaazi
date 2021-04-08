@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
+import { addLoginEvent, FlowType, getLoginMethod, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
 import {
   PASSWORD_EXPIRED,
@@ -27,6 +27,7 @@ export const useLoginCredentials = () => {
           await rootStore.AuthDetails.login()
           await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
+          addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)
