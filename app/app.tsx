@@ -99,7 +99,8 @@ const App: React.FunctionComponent = observer(() => {
     }
 
     // Commenting out as discussed with Bhupendra.
-    // await rootStore.validateNavState()
+    // Reverting back because of frequent crashes
+    await rootStore.validateNavState()
 
   }
 
