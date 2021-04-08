@@ -23,6 +23,34 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
   } as ViewStyle,
 
+  FeaturedContainer: { paddingTop: 20, borderWidth: 1, borderColor: colors.palette.yellow12 },
+
+  FeaturedCardHeaderText: {
+    fontSize: 14,
+    color: colors.palette.black933,
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 2,
+  },
+
+  FeaturedCardText: {
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 1,
+  },
+
+  FeaturedCardTimeText: {
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 3,
+  },
+
+  FeaturedTimeContainer: {
+    borderWidth: 1,
+    borderColor: colors.palette.yellow12,
+    borderRadius: 5,
+  },
+
   ContentIconPosition: {
     top: 0,
   },
@@ -118,8 +146,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as ViewStyle,
 
-  CurrentTimeGradient: {
-  } as ViewStyle,
+  CurrentTimeGradient: {} as ViewStyle,
 
   CurrentTime: {
     color: colors.palette.black24,

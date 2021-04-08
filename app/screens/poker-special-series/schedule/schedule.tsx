@@ -2,11 +2,11 @@ import React, { useRef, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, ScreenHeader } from '@components'
+import { CustomImage, ScreenHeader, LoadProgress } from '@components'
 import { styles } from './schedule.style'
 import FastImage from 'react-native-fast-image'
 import { useStores } from '@models'
-import { SectionList, View, Text, ScrollView, Animated, InteractionManager } from 'react-native'
+import { SectionList, View, Text, ScrollView, Animated } from 'react-native'
 import { ScheduleListItem } from './components/list-item'
 import { colors, fonts, Icon } from '@theme'
 import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
@@ -21,8 +21,9 @@ const ANIMATION_DURATION = 150
 export interface SpecialSeriesScheduleProps {}
 
 export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = observer(() => {
-  const stores = useStores()
-  const { schedule } = stores.PokerSpecialSeriesStore.tabsInfo
+  const store = useStores()
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+  const schedule = tabsInfo?.schedule
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'schedule' ? 1 : 0))).current
   const timing = useRef(null)
   const [filterSelected, setFilter] = useState('schedule')
@@ -80,41 +81,55 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
     })
   }
 
+  if (!schedule && !isLoading) {
+    return (
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      </SafeAreaView>
+    )
+  }
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      <CustomImage
-        resizeMode={FastImage.resizeMode.contain}
-        style={styles.MainBanner}
-        source={{ uri: schedule.mainBannerUri }}
-      />
-      <View style={styles.FilterButtonsView}>
-        {filters.map(({ title, name }, index) => {
-          const animatedValue = buttons[index]
+      {isLoading ? (
+        <LoadProgress visible />
+      ) : (
+        <>
+          <CustomImage
+            resizeMode={FastImage.resizeMode.contain}
+            style={styles.MainBanner}
+            source={{ uri: schedule.mainBannerUri }}
+          />
+          <View style={styles.FilterButtonsView}>
+            {filters.map(({ title, name }, index) => {
+              const animatedValue = buttons[index]
 
-          return (
-            <AnimatedButton
-              key={'button-' + index}
-              animatedValue={animatedValue}
-              title={title}
-              displayTitle={name}
-              iconPosition="right"
-              index={index}
-              onPress={onPressButtonFilter}
-            />
-          )
-        })}
-      </View>
-      <SectionList
-        sections={listData()}
-        bounces={true}
-        overScrollMode={'always'}
-        renderItem={_renderListItem}
-        maxToRenderPerBatch={10}
-        keyExtractor={item => item.name}
-        stickySectionHeadersEnabled={false}
-        renderSectionHeader={renderSectionHeader}
-      />
+              return (
+                <AnimatedButton
+                  key={'button-' + index}
+                  animatedValue={animatedValue}
+                  title={title}
+                  displayTitle={name}
+                  iconPosition="right"
+                  index={index}
+                  onPress={onPressButtonFilter}
+                />
+              )
+            })}
+          </View>
+          <SectionList
+            sections={listData()}
+            bounces={true}
+            overScrollMode={'always'}
+            renderItem={_renderListItem}
+            maxToRenderPerBatch={10}
+            keyExtractor={item => item.name}
+            stickySectionHeadersEnabled={false}
+            renderSectionHeader={renderSectionHeader}
+          />
+        </>
+      )}
     </SafeAreaView>
   )
 })

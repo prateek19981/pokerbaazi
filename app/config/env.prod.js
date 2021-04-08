@@ -144,6 +144,11 @@ module.exports = {
     timesBannerShownKey: 'TIMES_BANNER_SHOWN',
     maxTimesBannerShouldShow: 3,
   },
+  APP_SPECIAL_SERIES: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    seriesFileName: 'special-series/special-series-config.json',
+    timeout: 5000,
+  },
   APP_REMOTE_MAINTENANCE: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     maintenanceFileName: 'app-maintenance.json',

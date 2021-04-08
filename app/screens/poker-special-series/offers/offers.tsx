@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, ScreenHeader, CardView } from '@components'
+import { CustomImage, ScreenHeader, CardView, LoadProgress } from '@components'
 import { styles } from './offers.style'
 import FastImage from 'react-native-fast-image'
 import { FlatList, Text, View } from 'react-native'
@@ -23,10 +23,10 @@ const customProps = {
 export interface SpecialSeriesOffersProps {}
 
 export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observer(() => {
-
   const store = useStores()
   const navigation = useNavigation()
-  const offers = store.PokerSpecialSeriesStore.tabsInfo.offers
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+  const offers = tabsInfo?.offers
   const { appliedDepositCode } = store.PaymentStore
 
   const applyForCoupan = (offer) => {
@@ -132,26 +132,42 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  if (!offers && !isLoading) {
+    return (
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      </SafeAreaView>
+    )
+  }
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      <CustomImage
-        resizeMode={FastImage.resizeMode.contain}
-        style={styles.MainBanner}
-        source={{ uri: offers.mainBannerUri }}
-      />
-      <FlatList
-        data={offers.items}
-        renderItem={({ item, index }) => renderItem(item, index)}
-        keyExtractor={(item, index) => String(index)}
-        contentContainerStyle={styles.FlatListContentContainer}
-        getItemLayout={getItemLayout}
-        ListEmptyComponent={
-          <View style={styles.EmptyList}>
-            <Text style={styles.TextCaption}>Currently no offer available</Text>
-          </View>
-        }
-      />
+      {isLoading ? (
+        <LoadProgress visible />
+      ) : (
+        <>
+          {offers?.mainBannerUri && (
+            <CustomImage
+              resizeMode={FastImage.resizeMode.contain}
+              style={styles.MainBanner}
+              source={{ uri: offers.mainBannerUri }}
+            />
+          )}
+          <FlatList
+            data={offers?.items || []}
+            renderItem={({ item, index }) => renderItem(item, index)}
+            keyExtractor={(item, index) => String(index)}
+            contentContainerStyle={styles.FlatListContentContainer}
+            getItemLayout={getItemLayout}
+            ListEmptyComponent={
+              <View style={styles.EmptyList}>
+                <Text style={styles.TextCaption}>Currently no offer available</Text>
+              </View>
+            }
+          />
+        </>
+      )}
     </SafeAreaView>
   )
 })

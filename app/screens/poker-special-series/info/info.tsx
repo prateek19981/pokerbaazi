@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, ScreenHeader } from '@components'
+import { CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './info.style'
 import { colors } from '@theme'
 import FastImage from 'react-native-fast-image'
@@ -14,52 +14,67 @@ import { useNavigation } from '@react-navigation/core'
 export interface SpecialSeriesInfoProps {}
 
 export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(() => {
-  const stores = useStores()
+  const store = useStores()
   const navigation = useNavigation()
-  const { info } = stores.PokerSpecialSeriesStore.tabsInfo
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+  const info = tabsInfo?.info
+
+  if (!info && !isLoading) {
+    return (
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      </SafeAreaView>
+    )
+  }
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      <ScrollView>
-        <CustomImage
-          resizeMode={FastImage.resizeMode.contain}
-          style={styles.MainBanner}
-          source={{ uri: info.mainBannerUri }}
-        />
-        {info.countdownSection.countdownAvailable && (
-          <View style={styles.CountDownContainer}>
-            <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
-            <CountDown
-              timeLeft={(Number(new Date(info.countdownSection.countdownEndTime)) - Date.now()) / 1000}
-              onFinish={() => console.log('Finished')}
+      {isLoading ? (
+        <LoadProgress visible />
+      ) : (
+        <ScrollView>
+          {info.mainBannerUri && (
+            <CustomImage
+              resizeMode={FastImage.resizeMode.contain}
+              style={styles.MainBanner}
+              source={{ uri: info.mainBannerUri }}
             />
-          </View>
-        )}
-        {info.primaryCTA.primaryCTAAvailable && (
-          <TouchableOpacity
-            style={styles.PrimaryCTAButton}
-            activeOpacity={0.6}
-            onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
-          >
-            <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
-          </TouchableOpacity>
-        )}
-        <View style={styles.BannerContainer}>
-          {info.banners.map(banner => (
-            <TouchableOpacity
-              key={banner.imageUri}
-              activeOpacity={0.6}
-              onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
-            >
-              <CustomImage
-                resizeMode={FastImage.resizeMode.contain}
-                style={styles.SecondaryBanner}
-                source={{ uri: banner.imageUri }}
+          )}
+          {info.countdownSection?.countdownAvailable && (
+            <View style={styles.CountDownContainer}>
+              <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
+              <CountDown
+                timeLeft={(Number(new Date(info.countdownSection.countdownEndTime)) - Date.now()) / 1000}
+                onFinish={() => console.log('Finished')}
               />
+            </View>
+          )}
+          {info.primaryCTA?.primaryCTAAvailable && (
+            <TouchableOpacity
+              style={styles.PrimaryCTAButton}
+              activeOpacity={0.6}
+              onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
+            >
+              <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
             </TouchableOpacity>
-          ))}
-        </View>
-      </ScrollView>
+          )}
+          <View style={styles.BannerContainer}>
+            {info.banners.map(banner => (
+              <TouchableOpacity
+                key={banner.imageUri}
+                activeOpacity={0.6}
+                onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
+              >
+                <CustomImage
+                  resizeMode={FastImage.resizeMode.contain}
+                  style={styles.SecondaryBanner}
+                  source={{ uri: banner.imageUri }}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+      )}
     </SafeAreaView>
   )
 })

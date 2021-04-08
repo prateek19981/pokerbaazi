@@ -74,8 +74,6 @@ const App: React.FunctionComponent = observer(() => {
     initFirebaseMessaging()
     rootStore.AppConfigStore.fetchAppConfig()
     rootStore.AppBannersStore.fetchAppBanners()
-    rootStore.PokerSpecialSeriesStore.fetchSpecialSeries()
-
     return true
 
   }

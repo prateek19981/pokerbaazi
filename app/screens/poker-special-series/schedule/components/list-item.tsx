@@ -28,40 +28,51 @@ const ScheduleListItemComponent = props => {
   return (
     <View style={styles.Container}>
       <CardView style={styles.ShadowWrapper}>
-        <View style={[styles.UserInfoContainer, featured && { paddingTop: 20 }]}>
+        <View style={[styles.UserInfoContainer, featured && styles.FeaturedContainer]}>
           <View style={styles.ContentPadding}>
             <CustomImage source={{ uri: icon }} style={styles.RibbonIcon} />
           </View>
           <View style={[styles.MainContent, featured && { height: 58 }]}>
             <View>
-              <Text numberOfLines={1} style={[styles.ContentHeader, featured && { fontSize: 14 }]}>
+              <Text numberOfLines={1} style={[styles.ContentHeader, featured && styles.FeaturedCardHeaderText]}>
                 {gameCardTitle}
               </Text>
             </View>
-            {specialText.length > 0 && <Text style={styles.SpecialText}>{specialText}</Text>}
+            {specialText.length > 0 && (
+              <Text style={[styles.SpecialText, featured && styles.FeaturedCardText]}>{specialText}</Text>
+            )}
 
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyIn}>
-                <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
+                <Text style={[styles.ContentText, styles.ContentLineHeight, featured && styles.FeaturedCardText]}>
+                  Buy-in:
+                </Text>
               </View>
               <View style={styles.BuyInWrapper}>
                 <CustomImage style={[styles.ContentIcon, styles.ContentIconPosition]} source={cashGamesBuyInIcon} />
-                <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
+                <Text
+                  style={[
+                    styles.ContentValue,
+                    styles.BuyInValue,
+                    styles.ContentLineHeight,
+                    featured && styles.FeaturedCardText,
+                  ]}
+                >
                   {convertNumberToCommasKLC(buyInValue, true, false, true)}
                 </Text>
               </View>
             </View>
           </View>
           <View style={[styles.TimeContent, styles.ContentPosition]}>
-            <Text style={[styles.ContentText, styles.CurrentDate]}>{date}</Text>
-            <View style={styles.ContentContainer}>
+            <Text style={[styles.ContentText, styles.CurrentDate, featured && styles.FeaturedCardText]}>{date}</Text>
+            <View style={[styles.ContentContainer, featured && styles.FeaturedTimeContainer]}>
               <Svg style={styles.CurrentTimeGradient} height="20" width="45">
                 <Defs>
                   <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
                     <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3" />
                     <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7" />
                   </LinearGradient>
-                  <Text style={styles.CurrentTime}>{time}</Text>
+                  <Text style={[styles.CurrentTime, featured && styles.FeaturedCardTimeText]}>{time}</Text>
                 </Defs>
                 <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)" />
               </Svg>
