@@ -215,7 +215,9 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
-    Sentry.init({ environment: Device.mode, dsn: config.SENTRY_DSN })
+    if (!Device.isDebug) {
+      Sentry.init({ environment: Device.mode, dsn: config.SENTRY_DSN })
+    }
     return () => { // Hmm, is this ever getting called?!
       AppState.removeEventListener('change', appStateListener)
     }
