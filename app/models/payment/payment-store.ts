@@ -239,7 +239,15 @@ const PaymentStore = types
         case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
         case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
         case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422029: return errorMessage === 'Code already redeemed' ? 'accountApi.addCashAlredayRedeemedCode' : 'accountApi.addCashInvalidOfferCode'
+        case 422029: {
+          if (errorMessage === 'Code already redeemed') {
+            return 'accountApi.addCashAlredayRedeemedCode'
+          } else if (errorMessage === 'You already have ticket to the tournament associated with this code') {
+            return 'accountApi.touramentTicketAlredayRedeemedCode'
+          } else {
+            return 'accountApi.addCashInvalidOfferCode'
+          }
+        }
         default: return 'accountApi.validateDepositAmountFailed'
       }
     }

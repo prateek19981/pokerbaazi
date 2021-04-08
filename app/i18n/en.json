@@ -102,6 +102,7 @@
     "selfExclusionFailed": "Self exclusion failed!",
     "addCashInvalidOfferCode": "Invalid offer code!",
     "addCashAlredayRedeemedCode": "Offer code has already been redeemed",
+    "touramentTicketAlredayRedeemedCode": "You already have ticket to the tournament associated with this code",
     "revertWalletTransactionFailed": "There is not a pending withdraw transaction with this reference no.",
     "otpNotVerified": "Not able to verify OTP",
     "revertedSuccessfully": "Successfully reverted the transaction",
