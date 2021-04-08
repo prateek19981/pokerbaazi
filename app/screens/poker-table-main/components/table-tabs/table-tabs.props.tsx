@@ -2,8 +2,8 @@ import { MaterialTopTabNavigationProp } from '@react-navigation/material-top-tab
 import { ForwardedRef } from 'react'
 
 interface TableTabsRef {
-  showTabCards: (tableIndex: number, tableTabCards: string[]) => void
-  hideTabCards: (tableIndex: number) => void
+  showTabCards: (tableIndex: number, tableTabCards: string[], duration?: number) => void
+  hideTabCards: (tableIndex: number, duration?: number) => void
   toggleTabTimer: (tableIndex: number, showTimer: boolean, time: number) => void
   setTabTimer: (tableIndex: number, time: number) => void,
 }

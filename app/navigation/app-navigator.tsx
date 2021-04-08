@@ -88,10 +88,10 @@ import {
   GuestActivateLegacyUser,
   Leaderboards,
   LeaderboardInfo,
-  SpecialSeriesInfo,
-  SpecialSeriesSchedule,
-  SpecialSeriesOffers,
-  SpecialSeriesLeaderboard,
+  Info,
+  Schedule,
+  Offers,
+  Leaderboard
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -175,10 +175,10 @@ const SpecialSeriesTabsNavigator = observer((props) => {
 
   return (
     <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
-      <SpecialSeriesTabs.Screen name="SpecialSeriesInfo" component={SpecialSeriesInfo} options={getTabOptions('footer-home', 'Info')} />
-      <SpecialSeriesTabs.Screen name="SpecialSeriesSchedule" component={SpecialSeriesSchedule} options={getTabOptions('footer-winners', 'Schedule')} />
-      <SpecialSeriesTabs.Screen name="SpecialSeriesOffers" component={SpecialSeriesOffers} options={getTabOptions('footer-cashier', 'Offers')} />
-      <SpecialSeriesTabs.Screen name="SpecialSeriesLeaderboard" component={SpecialSeriesLeaderboard} options={getTabOptions('footer-more', 'Leaderboard')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesInfo" component={Info} options={getTabOptions('footer-home', 'Info')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesSchedule" component={Schedule} options={getTabOptions('footer-winners', 'Schedule')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesOffers" component={Offers} options={getTabOptions('footer-cashier', 'Offers')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesLeaderboard" component={Leaderboard} options={getTabOptions('footer-more', 'Leaderboard')} />
     </SpecialSeriesTabs.Navigator>
   )
 })

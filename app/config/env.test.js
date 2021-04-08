@@ -63,7 +63,7 @@ module.exports = {
   NEW_DEBUG: false,
 
   // My career stastics api end point
-  CAREER_STATS_API: 'https://nextgenapi.alphabetabox.com/ps/stats',
+  CAREER_STATS_API: 'https://nxtgenapiqa.alphabetabox.com/ps/stats',
 
   // New firebase authentication end point
   AUTH_URL: 'https://nxtgenapiqa.alphabetabox.com',
@@ -150,12 +150,12 @@ module.exports = {
 
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-config.json',
+    configFileName: 'app-config.json?V=10',
     timeout: 5000,
   },
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    bannersFileName: 'app-banners.json',
+    bannersFileName: 'app-banners.json?V=10',
     timeout: 5000,
     lastShownBannerTimestampKey: 'LAST_SHOWN_BANNER_TIMESTAMP',
     lastUpdatedBannerTimestampKey: 'LAST_UPDATED_BANNER_TIMESTAMP',

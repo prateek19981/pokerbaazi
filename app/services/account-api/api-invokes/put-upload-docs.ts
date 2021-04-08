@@ -13,7 +13,7 @@ export class PutUploadDocs implements BaseApiHandler {
     delete payload.uploadUrl
 
     const formData = new FormData()
-    formData.append('image', payload)
+    formData.append('image', payload.uri)
 
     const result = await axios.put(baseURL, formData, {
       headers: {
@@ -21,19 +21,10 @@ export class PutUploadDocs implements BaseApiHandler {
       }
     })
 
-    return null
-    // const { data = {}, kind = '' } = result
-
-    // if (kind === API_OK) {
-    //   return { kind, msg: data }
-    // } else {
-    //   throw new Error(result)
-    // }
+    if (result.status === 200) {
+      return { kind: 'ok', msg: { data: {} } }
+    } else {
+      throw new Error('S3 upload failed')
+    }
   }
-
-  // transformRequest(data, headers) {
-  //   delete headers.common
-  //   headers.common['Content-Type'] = 'multipart/form-data'
-  //   return data
-  // }
 }

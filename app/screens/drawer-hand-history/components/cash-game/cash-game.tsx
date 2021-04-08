@@ -128,7 +128,10 @@ const CashGameItem = (props) => {
   const navigation = useNavigation()
   const { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
-  const stakes = convertNumberToCommasKLC(blinds.toString().split("/")[0], true) + "/" + convertNumberToCommasKLC(blinds.toString().split("/")[1], true)
+  let stakes = 'NA'
+  if (blinds) {
+    stakes = convertNumberToCommasKLC((blinds || '').toString().split("/")[0], true) + "/" + convertNumberToCommasKLC((blinds || '').toString().split("/")[1], true)
+  }
 
   const onItemPress = () => {
     setSelectedInternalRef(internalRef)
@@ -142,7 +145,7 @@ const CashGameItem = (props) => {
   return (
     <CardView isTouchable={true} style={styles.ItemConatiner} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
-        <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase()}</Text>
+        <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{minigamesTypeId ? translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase() : 'NA'}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
@@ -152,7 +155,7 @@ const CashGameItem = (props) => {
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CoinImage} source={Coin}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes}</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Blinds</Text>
         </View>

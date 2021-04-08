@@ -83,10 +83,6 @@ const UserStore = types
       activeMethod: '',
       addressDocuments: []
     },
-    uploadUrls: {
-      frontUrl: '',
-      backUrl: ''
-    },
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
@@ -314,62 +310,28 @@ const UserStore = types
     })
 
     /**
-     *  Update user account info
-     */
-    const postUploadDetails = flow(function* (screenId: string, payload: object) {
-      try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
-        const data = yield Api.postUploadDetails(payload)
-        self.uploadUrls = data.msg
-        return data.msg
-      } catch (error) {
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateFileDetailsFailed',
-        })
-      }
-    })
-
-    /**
-     *  Update user account info
-     */
-    const putUploadDocs = flow(function* (screenId: string, payload: object) {
-      try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
-        const data = yield Api.putUploadDocs(payload)
-      } catch (error) {
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateFileDetailsFailed',
-        })
-      }
-    })
-
-    /**
      *  Update kyc info
      */
     const processKycDetails = flow(function* (screenId: string, payload: any) {
       try {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
 
-        const uploadUrls = yield postUploadDetails(screenId, payload.urlPayload)
+        const uploadUrls = yield Api.postUploadDetails(payload.urlPayload)
 
         const frontImagePayload = {
           uri: payload.frontImagePayload.uri,
-          uploadUrl: uploadUrls.frontUrl
+          uploadUrl: uploadUrls.msg.frontUrl
         }
 
-        yield putUploadDocs(screenId, frontImagePayload)
+        yield Api.putUploadDocs(frontImagePayload)
 
         const backImagePayload = {
           uri: payload.backImagePayload.uri,
-          uploadUrl: uploadUrls.backUrl
+          uploadUrl: uploadUrls.msg.backUrl
         }
-        yield putUploadDocs(screenId, backImagePayload)
+        yield Api.putUploadDocs(backImagePayload)
 
-        yield postDocDetails(screenId, payload.verifyPayload)
+        yield Api.postDocDetails(payload.verifyPayload)
 
         yield getKycRemainingSteps(screenId)
 
@@ -413,8 +375,6 @@ const UserStore = types
       postKycVerifyEmailOtp,
       postAcccountDetails,
       postDocDetails,
-      postUploadDetails,
-      putUploadDocs,
       processKycDetails,
       clearRequests,
       removeRequest,

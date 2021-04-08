@@ -101,7 +101,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   const totalDown = showDown + noShowDown
 
   const onModalHide = useRef(() => {
-    gameStatsModalRef.current.hide()
+    gameStatsModalRef.current && gameStatsModalRef.current.hide()
     onHide()
   }).current
 
@@ -111,7 +111,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     <SwipeModal
       ref={gameStatsModalRef}
       tag={'PokerModalGameTableStats'}
-      onBackdropPress={() => { gameStatsModalRef.current.hide() }}
+      onBackdropPress={() => { gameStatsModalRef.current && gameStatsModalRef.current.hide() }}
       onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}

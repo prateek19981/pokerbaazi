@@ -100,7 +100,33 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }
   }).current
 
+  const hideCards = useRef((index: number, duration = animationDuration) => {
+    Animated.timing(tabsInfo[index].cardsOpacity, {
+      toValue: 0,
+      duration,
+      easing: Easing.linear,
+      useNativeDriver: true
+    }).start()
+  }).current
+
+  const toggleTurnTimer = useRef((index: number, toValue: number, duration = animationDuration) => {
+    if (duration) {
+      Animated.timing(
+        tabsInfo[index].turnIndicatorOpacity,
+        {
+          toValue,
+          duration,
+          easing: Easing.linear,
+          useNativeDriver: true
+        }).start()
+    } else {
+      tabsInfo[index].turnIndicatorOpacity.setValue(toValue)
+    }
+  }).current
+
   const removeButton = useRef((index: number, duration = animationDuration) => {
+    hideCards(index, 0)
+    toggleTurnTimer(index, 0, 0)
     if (index < maximumTabs && tabsInfo[index].active) {
       tabsInfo[index].active = false
       if (duration) {
@@ -154,21 +180,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     toggleJoinSimilarLoader(toValue)
   }).current
 
-  const toggleTurnTimer = useRef((index: number, toValue: number, duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        tabsInfo[index].turnIndicatorOpacity,
-        {
-          toValue,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      tabsInfo[index].turnIndicatorOpacity.setValue(toValue)
-    }
-  }).current
-
   const showCards = useRef((index: number, cards: string[], duration = animationDuration) => {
     tabsInfo[index].tabCardsRef.forEach((cardRef, index) => {
       if (cards[index]) {
@@ -180,15 +191,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     })
     Animated.timing(tabsInfo[index].cardsOpacity, {
       toValue: 1,
-      duration,
-      easing: Easing.linear,
-      useNativeDriver: true
-    }).start()
-  }).current
-
-  const hideCards = useRef((index: number, duration = animationDuration) => {
-    Animated.timing(tabsInfo[index].cardsOpacity, {
-      toValue: 0,
       duration,
       easing: Easing.linear,
       useNativeDriver: true

@@ -7,7 +7,6 @@ const MAIN_BANNER_WIDTH = Device.screenWidth
 const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
-
   Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF2,
@@ -30,4 +29,23 @@ export const styles = StyleSheet.create({
     width: MAIN_BANNER_WIDTH,
   } as ImageStyle,
 
+  FilterButtonsView: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginVertical: 16
+  },
+
+  SectionHeaderView: {
+    flexDirection: 'row',
+    marginTop: 8,
+    alignItems: 'center',
+    marginLeft: 10,
+  },
+
+  SectionHeaderText: {
+    marginLeft: 10,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey50,
+  },
 })
