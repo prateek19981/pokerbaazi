@@ -211,7 +211,7 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
-        yield getProfileDetails(screenId, ['personal_info'])
+        yield getKycRemainingSteps(screenId)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
         const { response } = msg
