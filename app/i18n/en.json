@@ -209,7 +209,8 @@
     "signUpInvite": "REFERRAL",
     "socialFacebook": "FACEBOOK",
     "socialGoogle": "GOOGLE",
-    "socialApple": "APPLE"
+    "socialApple": "APPLE",
+    "autoLogin": "AUTO_LOGIN"
   },
   "emptyStateMessages": {
     "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",
