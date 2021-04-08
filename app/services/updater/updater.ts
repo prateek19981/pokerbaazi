@@ -44,9 +44,8 @@ export class Updater {
         return null
       }
 
-      const body = await fetch(this.options.history)
-      const history: any = await body.json()
-      const historyRange = history.filter(
+      const historyResponse = await instance.get(`${this.options.history}?timestamp=${Date.now()}`)
+      const historyRange = historyResponse?.data?.filter(
         (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
       )
       if (isOutdatedMajor) {
