@@ -123,7 +123,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   })
 
   const {
-    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, postUploadDetails, putUploadDocs, postDocDetails, processKycDetails
+    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, processKycDetails
   } = rootStore.UserStore
 
   /**
@@ -265,35 +265,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     setIsLoading(true)
     await processKycDetails(ScreenID, payload)
     setIsLoading(false)
-
-    // const urlPayload = {
-    //   'front_file_name': frontImage,
-    //   'back_file_name': backImage
-    // }
-    // const uploadUrls = await postUploadDetails(ScreenID, urlPayload)
-    //
-    // const frontImagePayload = {
-    //   uri: frontImageSource,
-    //   uploadUrl: uploadUrls.frontUrl
-    // }
-    // await putUploadDocs(ScreenID, frontImagePayload)
-    //
-    // const backImagePayload = {
-    //   uri: backImageSource,
-    //   uploadUrl: uploadUrls.backUrl
-    // }
-    // await putUploadDocs(ScreenID, backImagePayload)
-
-    // const verifyPayload = {
-    //   'doc_type': 'address',
-    //   'doc_sub_type': formState.inputValues.documentType,
-    //   'doc_no': formState.inputValues.documentNumber,
-    //   'front_file_name': frontImage,
-    //   'back_file_name': backImage
-    // }
-    // await postDocDetails(ScreenID, verifyPayload)
-
-    // const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
 
   }
 

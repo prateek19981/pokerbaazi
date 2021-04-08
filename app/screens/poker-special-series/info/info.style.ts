@@ -42,4 +42,36 @@ export const styles = StyleSheet.create({
     width: SECONDARY_BANNER_WIDTH,
   } as ImageStyle,
 
+  CountDownContainer: {
+    marginTop: 20,
+    width: '100%',
+    alignItems: 'center',
+  },
+
+  CountDownHeader: {
+    color: colors.palette.yellowE2,
+    fontSize: 16,
+    fontFamily: fonts.bold
+  },
+
+  PrimaryCTAButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: 200,
+    height: 40,
+    backgroundColor: colors.palette.yellowE2,
+    borderRadius: 50,
+    marginVertical: 20
+  },
+  PrimaryCTAText: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.regular
+  },
+  Banner: {
+    height: 200,
+    marginHorizontal: 20
+  }
+
 })

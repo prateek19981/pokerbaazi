@@ -507,6 +507,7 @@ export const images = {
   'image_no_internet': getSource(require('../components/generic-error-lottie/assets/no-internet.png')),
   'image_no_results': getSource(require('../components/generic-error-lottie/assets/no-results.png')),
   'image_no_chats': getSource(require('../components/generic-error-lottie/assets/no-chats.png')),
+  'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
 }
 
 export const initImages = () => {

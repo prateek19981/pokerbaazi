@@ -1,5 +1,37 @@
 [
   {
+    "time": "2021-04-07T14:35:37.688Z",
+    "version": "2.0.230+staging-test.soft.force",
+    "changes": [
+      "NPS mocks added"
+    ]
+  },
+  {
+    "time": "2021-04-07T11:37:51.439Z",
+    "version": "2.0.229+staging-test.hard.force",
+    "changes": [
+      "Login issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.229.apk"
+  },
+  {
+    "time": "2021-04-07T11:27:26.262Z",
+    "version": "2.0.228+staging-test.soft.force",
+    "changes": [
+      "Login issue fixed"
+    ]
+  },
+  {
+    "time": "2021-04-07T10:36:18.883Z",
+    "version": "2.0.227+staging-prod.hard.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.227.apk"
+  },
+  {
     "time": "2021-04-07T05:30:27.492Z",
     "version": "2.0.226+staging-test.hard.force",
     "changes": [

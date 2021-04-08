@@ -63,10 +63,10 @@ module.exports = {
   NEW_DEBUG: false,
 
   // My career stastics api end point
-  CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
+  CAREER_STATS_API: 'https://nxtgenapiqa.alphabetabox.com/ps/stats',
 
   // New firebase authentication end point
-  AUTH_URL: 'https://nextgenapi.alphabetabox.com',
+  AUTH_URL: 'https://nxtgenapiqa.alphabetabox.com',
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point

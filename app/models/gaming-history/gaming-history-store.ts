@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 
 const HandSummaryListItem = types.model('HandSummaryListItem', {
   playerCards: types.array(types.string),
@@ -31,10 +31,10 @@ const HandHistoryDetail = types.model('HandDetailList', {
 })
 
 const CashGameTableItem = types.model('CashGameTableItem', {
-  blinds: types.string,
+  blinds: types.maybeNull(types.string),
   buyIn: types.string,
-  gameType: types.string,
-  minigamesTypeId: types.number,
+  gameType: types.maybeNull(types.string),
+  minigamesTypeId: types.maybeNull(types.number),
   startGameTime: types.string,
   winLoss: types.string,
   internalRef: types.string
@@ -97,7 +97,8 @@ const GamingHistoryStore = types
     handHistoryDetail: HandHistoryDetail,
     snackbars: types.map(SnackbarModel),
     totalRecords: TotalRecords,
-    offsets: Offsets
+    offsets: Offsets,
+    dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
     isTableHistoryLoading: {
@@ -114,6 +115,14 @@ const GamingHistoryStore = types
     selectedFilter: {}
   }))
   .actions((self) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
     const setGameType = (gameType: string) => { self.gameType = gameType }
     const setSelectedInternalRef = (handRefId: string) => { self.selectedInternalRef = handRefId }
     const setSelectedHandIndex = (index: number) => { self.selectedHandIndex = index }
@@ -271,7 +280,9 @@ const GamingHistoryStore = types
       setSelectedHandIndex,
       getHandHistoryDetail,
       increaseOffset,
-      resetOffset
+      resetOffset,
+      showDialog,
+      hideDialog
     }
   })
 
