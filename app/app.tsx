@@ -5,7 +5,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
-
+import * as Sentry from "@sentry/react-native"
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
@@ -215,6 +215,9 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
+    if (!Device.isDebug) {
+      Sentry.init({ environment: Device.mode, dsn: config.SENTRY_DSN })
+    }
     return () => { // Hmm, is this ever getting called?!
       AppState.removeEventListener('change', appStateListener)
     }

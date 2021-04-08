@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pressable, Text, TouchableOpacity, View, ScrollView } from 'react-native'
+import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
@@ -19,8 +19,8 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
   const { info } = stores.PokerSpecialSeriesStore.tabsInfo
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
       <ScrollView>
-        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
         <CustomImage
           resizeMode={FastImage.resizeMode.contain}
           style={styles.MainBanner}
@@ -36,22 +36,29 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
           </View>
         )}
         {info.primaryCTA.primaryCTAAvailable && (
-          <Pressable
+          <TouchableOpacity
             style={styles.PrimaryCTAButton}
+            activeOpacity={0.6}
             onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
           >
             <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
-          </Pressable>
+          </TouchableOpacity>
         )}
-        {info.banners.map(banner => (
-          <Pressable key={banner.imageUri} onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}>
-            <CustomImage
-              resizeMode={FastImage.resizeMode.contain}
-              style={styles.Banner}
-              source={{ uri: banner.imageUri }}
-            />
-          </Pressable>
-        ))}
+        <View style={styles.BannerContainer}>
+          {info.banners.map(banner => (
+            <TouchableOpacity
+              key={banner.imageUri}
+              activeOpacity={0.6}
+              onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
+            >
+              <CustomImage
+                resizeMode={FastImage.resizeMode.contain}
+                style={styles.SecondaryBanner}
+                source={{ uri: banner.imageUri }}
+              />
+            </TouchableOpacity>
+          ))}
+        </View>
       </ScrollView>
     </SafeAreaView>
   )

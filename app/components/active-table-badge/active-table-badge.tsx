@@ -44,15 +44,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
   const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused
 
-  const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
-  const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
-
   const openGameTables = useCallback(() => {
     InteractionManager.runAfterInteractions(() => {
-      const buttonEventData = { "button_name": "Active Tables" }
-      const eventData = { "screen_name": "PokerTableMain" }
-      trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
-      trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
+      trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), "CLICKED_ACTIVE_TABLE_BADGE").then(() => {})
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
     })
   }, [])

@@ -6,7 +6,6 @@ const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
 export const images = {
   'image_splash': getSource(require('../screens/app-starter/assets/splash-screen.jpg')),
-  'image_update_available': getSource(require('../screens/app-starter/assets/update-available.png')),
   // 'image_tourney_details': getSource(require('../screens/app-starter/assets/tourney-details.png')),
   'image_stub': getSource(require('../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../components/check-button-glow/assets/button-glow.png')),
@@ -456,10 +455,10 @@ export const images = {
   '14_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/14-emoji-image.png')),
   '15_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/15-emoji-image.png')),
   '16_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/16-emoji-image.png')),
-  '17_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/17-emoji-image.png')),
-  '18_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/18-emoji-image.png')),
-  '19_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/19-emoji-image.png')),
-  '20_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/20-emoji-image.png')),
+  // '17_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/17-emoji-image.png')),
+  // '18_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/18-emoji-image.png')),
+  // '19_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/19-emoji-image.png')),
+  // '20_emoji_image': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/20-emoji-image.png')),
   'image_chip_default': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip.png')),
   'image_chip_blue': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-blue.png')),
   'image_chip_maroon': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-maroon.png')),
@@ -507,6 +506,9 @@ export const images = {
   'image_no_internet': getSource(require('../components/generic-error-lottie/assets/no-internet.png')),
   'image_no_results': getSource(require('../components/generic-error-lottie/assets/no-results.png')),
   'image_no_chats': getSource(require('../components/generic-error-lottie/assets/no-chats.png')),
+  'image_offer': getSource(require('../screens/poker-special-series/offers/assets/offer.png')),
+  'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
+  'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
 }
 

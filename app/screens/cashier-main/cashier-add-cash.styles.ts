@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     marginBottom: 30,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center'
   } as ViewStyle,
 
   GreyedOutButton: {
@@ -50,8 +51,9 @@ export const styles = StyleSheet.create({
   },
 
   VerifyButton: {
-    width: 92,
+    minWidth: 50,
     height: 21,
+    paddingHorizontal: 8,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 2,
@@ -81,6 +83,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
+    alignItems: 'center',
   } as ViewStyle,
 
   CardViewContentContainer: {
@@ -90,11 +93,12 @@ export const styles = StyleSheet.create({
   CardViewContent: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
   },
 
   LeftColumn: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   BuyInIcon: {

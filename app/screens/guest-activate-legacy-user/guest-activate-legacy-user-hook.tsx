@@ -15,16 +15,36 @@ export const useActivateLegacyUserHook = (creds) => {
   const [mobile, setMobile] = useState('')
   const [isLoading, setIsloading] = useState<boolean>(false)
   const [loadingInit, setLoadingInit] = useState<boolean>(false)
+  const [initFailed, setInitFailed] = useState<boolean>(false)
+  const [initCreds, setInitCreds] = useState()
   const [userInfo, setUserInfo] = useState<ActivateLegacyReponse>()
   const navigation = useNavigation()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
 
+  const submitDetails = (phoneNumber) => {
+    setIsloading(true)
+    const payload: ActivateSendOtp = {
+      'phno': phoneNumber,
+      'user_id': userInfo.user_id,
+      'nonce': userInfo.nonce,
+      'transaction_key': userInfo.transaction_key
+    }
+    setMobile(phoneNumber)
+    sendOTP(payload)
+  }
+
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      if ('errCode' in apiError && apiError.errCode === 45444) {
+        // Transaction timed out, initiating transaction again
+        setInitFailed(true)
+        init(initCreds)
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        setIsloading(false)
+      }
     }
-    setIsloading(false)
   }, [apiError])
 
   useEffect(() => {
@@ -35,6 +55,8 @@ export const useActivateLegacyUserHook = (creds) => {
         if ('initStatus' in apiStatus && apiStatus.initStatus === 'INIT_SUCCESS') {
           setUserInfo(apiStatus.userInfo)
           setLoadingInit(false)
+          if (initFailed) submitDetails(mobile)
+          setInitFailed(false)
         } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
           navigation.navigate('GuestOneTimePassword', {
             flowType: FlowType.ActivateLegacyUser,
@@ -57,20 +79,10 @@ export const useActivateLegacyUserHook = (creds) => {
     return () => { unmounted = true }
   }, [apiStatus])
 
-  const submitDetails = (phoneNumber) => {
-    setIsloading(true)
-    const payload: ActivateSendOtp = {
-      'phno': phoneNumber,
-      'user_id': userInfo.user_id,
-      'nonce': userInfo.nonce,
-      'transaction_key': userInfo.transaction_key
-    }
-    setMobile(phoneNumber)
-    sendOTP(payload)
-  }
-
   const initActivateLegacyUser = (creds) => {
     setLoadingInit(true)
+    setInitCreds(creds)
+    setInitFailed(false)
     init(creds)
   }
 

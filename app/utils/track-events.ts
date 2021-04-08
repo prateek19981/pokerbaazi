@@ -3,6 +3,7 @@ import { translate } from '../i18n'
 import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
+import { getCommonParams } from './oauth-params'
 import analytics from '@react-native-firebase/analytics'
 import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
@@ -54,29 +55,77 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   }
 }
 
-const trackEventBranchRegistration = (userId, username, signUpCode = '') => {
+const trackEventBranchRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
     branch.setIdentity(userId.toString())
     const event = new BranchEvent(BranchEvent.CompleteRegistration)
     event.customData = {
+      'method': method.toString(),
       'userId': userId.toString(),
       'username': username.toString(),
       'signUpCode': signUpCode.toString(),
-      'version': getVersion(),
-      'buildType': Device.buildType.toString(),
+      'version': deviceParams.pack_version.toString(),
+      'buildType': deviceParams.build_version.toString()
     }
-    const trackEventBranchRegistrationResponse = event.logEvent().then(() => {
-      console.log('trackEventBranchRegistrationResponse', trackEventBranchRegistrationResponse, event)
-    })
+    event.logEvent().then(() => {})
   } catch (e) {
     console.error('Exception in trackEventBranchRegistration', e)
-    console.error('Tried user: ', userId, username, signUpCode)
+    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
   }
 }
 
-export const trackEventRegistration = (userId, username, signUpCode = '') => {
-  // Branch registration tracking
-  trackEventBranchRegistration(userId, username, signUpCode)
+const trackEventBranchLogin = async (userId, username, method, deviceParams) => {
+  try {
+    branch.setIdentity(userId.toString())
+    const event = new BranchEvent(BranchEvent.Login)
+    event.customData = {
+      'method': method.toString(),
+      'userId': userId.toString(),
+      'username': username.toString(),
+      'version': deviceParams.pack_version.toString(),
+      'buildType': deviceParams.build_version.toString()
+    }
+    event.logEvent().then(() => {})
+  } catch (e) {
+    console.error('Exception in trackEventBranchLogin', e)
+    console.error('Tried user: ', userId, username, method, deviceParams)
+  }
+}
+
+const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
+  try {
+    await analytics().setUserId(userId.toString())
+    await analytics().logSignUp({
+      method: method.toString()
+    })
+  } catch (e) {
+    console.error('Exception in trackEventFirebaseRegistration', e)
+    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
+  }
+}
+
+const trackEventFirebaseLogin = async (userId, username, method, deviceParams) => {
+  try {
+    await analytics().setUserId(userId.toString())
+    await analytics().logLogin({
+      method: method.toString()
+    })
+  } catch (e) {
+    console.error('Exception in trackEventFirebaseLogin', e)
+    console.error('Tried user: ', userId, username, method, deviceParams)
+  }
+}
+
+export const trackEventRegistration = async (userId, username, signUpCode = '', method = '') => {
+  const deviceParams = await getCommonParams()
+  trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
+  trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
+}
+
+export const trackEventLogin = async (userId, username, method) => {
+  const deviceParams = await getCommonParams()
+  trackEventBranchLogin(userId, username, method, deviceParams).then(() => {})
+  trackEventFirebaseLogin(userId, username, method, deviceParams).then(() => {})
 }
 
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
@@ -112,8 +161,6 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
 }
 
 export const initBranch = async (navigation, isLoggedIn) => {
-  // console.log('Branch -->initing branch')
-  // console.log('Branch -->isLoggedIn', isLoggedIn)
   const branchUnsubscribe = await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -235,14 +282,34 @@ export const initFirebaseMessaging = async () => {
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {
-  await analytics().logEvent(eventName.toString(), {
-    userId: authDetails.userId.toString(),
-    username: authDetails.userNickname.toString(),
-    eventData: eventData,
+  try {
+    await analytics().setUserId(authDetails.userId.toString())
+    await analytics().logEvent(eventName.toString(), {
+      userId: authDetails.userId.toString(),
+      username: authDetails.userNickname.toString(),
+      eventData: eventData.toString(),
+    })
+  } catch (e) {
+    console.error('Exception in trackCustomEventFirebase', e)
+    console.error('Tried user: ', authDetails, eventName, eventData)
+  }
+}
+
+const trackScreenViewFirebase = async (screenView) => {
+  await analytics().logScreenView({
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    screen_name: screenView,
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    screen_class: screenView,
   })
 }
 
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
   console.log('trackCustomEvent', authDetails, eventName, eventData)
   trackCustomEventFirebase(authDetails, eventName, eventData)
+}
+
+export const trackScreenView = async (screenView) => {
+  console.log('trackScreenView', screenView)
+  trackScreenViewFirebase(screenView)
 }

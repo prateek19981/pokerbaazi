@@ -17,6 +17,7 @@ const activateConfig = async (type) => {
   Object.keys(mainConfig).forEach(key => { activeConfig[key] = mainConfig[key] })
   // Default
   activeConfig.VERSION_ROW = package.version
+  activeConfig.SENTRY_DSN = 'https://405e6235454d4cd4954b194c6bcd2459@o567116.ingest.sentry.io/5710892'
   // Return
   return type
 

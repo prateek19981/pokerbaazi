@@ -14,10 +14,10 @@ import emojiLottie13 from './assets/emoji-lotties/13-emoji-lottie.json'
 import emojiLottie14 from './assets/emoji-lotties/14-emoji-lottie.json'
 import emojiLottie15 from './assets/emoji-lotties/15-emoji-lottie.json'
 import emojiLottie16 from './assets/emoji-lotties/16-emoji-lottie.json'
-import emojiLottie17 from './assets/emoji-lotties/17-emoji-lottie.json'
-import emojiLottie18 from './assets/emoji-lotties/18-emoji-lottie.json'
-import emojiLottie19 from './assets/emoji-lotties/19-emoji-lottie.json'
-import emojiLottie20 from './assets/emoji-lotties/20-emoji-lottie.json'
+// import emojiLottie17 from './assets/emoji-lotties/17-emoji-lottie.json'
+// import emojiLottie18 from './assets/emoji-lotties/18-emoji-lottie.json'
+// import emojiLottie19 from './assets/emoji-lotties/19-emoji-lottie.json'
+// import emojiLottie20 from './assets/emoji-lotties/20-emoji-lottie.json'
 import { images } from '@utils'
 
 const emoji1 = images['1_emoji_image']
@@ -36,10 +36,10 @@ const emoji13 = images['13_emoji_image']
 const emoji14 = images['14_emoji_image']
 const emoji15 = images['15_emoji_image']
 const emoji16 = images['16_emoji_image']
-const emoji17 = images['17_emoji_image']
-const emoji18 = images['18_emoji_image']
-const emoji19 = images['19_emoji_image']
-const emoji20 = images['20_emoji_image']
+// const emoji17 = images['17_emoji_image']
+// const emoji18 = images['18_emoji_image']
+// const emoji19 = images['19_emoji_image']
+// const emoji20 = images['20_emoji_image']
 
 export default {
   lottie: [
@@ -59,9 +59,9 @@ export default {
     { source: emojiLottie14, image: emoji14, id: 13, },
     { source: emojiLottie15, image: emoji15, id: 14, },
     { source: emojiLottie16, image: emoji16, id: 15, },
-    { source: emojiLottie17, image: emoji17, id: 16, },
-    { source: emojiLottie18, image: emoji18, id: 17, },
-    { source: emojiLottie19, image: emoji19, id: 18, },
-    { source: emojiLottie20, image: emoji20, id: 19, },
+    // { source: emojiLottie17, image: emoji17, id: 16, },
+    // { source: emojiLottie18, image: emoji18, id: 17, },
+    // { source: emojiLottie19, image: emoji19, id: 18, },
+    // { source: emojiLottie20, image: emoji20, id: 19, },
   ],
 }

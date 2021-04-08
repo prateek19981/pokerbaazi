@@ -102,6 +102,7 @@
     "selfExclusionFailed": "Self exclusion failed!",
     "addCashInvalidOfferCode": "Invalid offer code!",
     "addCashAlredayRedeemedCode": "Offer code has already been redeemed",
+    "touramentTicketAlredayRedeemedCode": "You already have ticket to the tournament associated with this code",
     "revertWalletTransactionFailed": "There is not a pending withdraw transaction with this reference no.",
     "otpNotVerified": "Not able to verify OTP",
     "revertedSuccessfully": "Successfully reverted the transaction",
@@ -200,9 +201,17 @@
     "getUserInfoFailed": "Failed to fetch user info"
   },
   "trackingEventNames": {
-    "screenNavigation": "screen_navigation",
-    "screenName": "screen_name",
     "buttonClick": "button_click"
+  },
+  "signUpInMethods": {
+    "signInPhoneNumber": "PHONE",
+    "signInCredentials": "PASSWORD",
+    "signUpNormal": "NORMAL",
+    "signUpInvite": "REFERRAL",
+    "socialFacebook": "FACEBOOK",
+    "socialGoogle": "GOOGLE",
+    "socialApple": "APPLE",
+    "autoLogin": "AUTO_LOGIN"
   },
   "emptyStateMessages": {
     "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",

@@ -5,7 +5,16 @@ import {
   useSignUpOTP,
   useSignUpProvider,
 } from '../../services/firebase-oauth/react-hooks'
-import { countryCode, FlowType, getMessage, getSignInParams, MfaType } from '@utils'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  countryCode,
+  FlowType,
+  getLoginMethod,
+  getMessage,
+  getSignInParams,
+  MfaType,
+} from '@utils'
 import { useEffect, useState } from 'react'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useStores } from '@models'
@@ -55,6 +64,29 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
 
   const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP, signUpWithOTP, update } = useOauthHook(flowType)
 
+  const addAuthEventTracker = () => {
+    switch (flowType) {
+      case FlowType.SignInOtp:
+        addLoginEvent('signUpInMethods.signInPhoneNumber').then(() => {})
+        break
+      case FlowType.SignInCredential:
+        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        break
+      case FlowType.SignInProvider:
+        addLoginEvent(getLoginMethod(creds.provider)).then(() => {})
+        break
+      case FlowType.SignUpCredential:
+        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras["sign_up_code"]).then(() => {})
+        break
+      case FlowType.SignUpProvider:
+        addRegisterEvent(getLoginMethod(creds.provider)).then(() => {})
+        break
+      case FlowType.ActivateLegacyUser:
+        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        break
+    }
+  }
+
   useEffect(() => {
     let unmounted = false
     ;(async () => {
@@ -66,6 +98,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           if (flowType === FlowType.SignInCredential) {
             await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
           }
+          addAuthEventTracker()
           if (!unmounted) setIsloading(false)
         } else {
           setIsloading(false)

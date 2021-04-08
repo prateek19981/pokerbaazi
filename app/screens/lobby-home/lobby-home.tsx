@@ -12,7 +12,7 @@ import {
   StatusBar,
 } from '../../components'
 import { colors, Icon } from '@theme'
-import { Device, initBranch, trackCustomEvent } from '@utils'
+import { Device, initBranch } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
@@ -57,8 +57,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const store = useStores()
   const tinyCarouselData = store?.AppConfigStore?.tinyCarousel && Object.keys(store.AppConfigStore.tinyCarousel)
   const authDetails = store.AuthDetails
-  const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
-  const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
   const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
   const hasOpenTables = store.PokerTables.hasOpenTables
 
@@ -99,7 +97,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       const switchTo = useRef((preset) => {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
-        trackCustomEvent(authDetails, screenNavigationEventName, { "screen_name": preset }).then(() => {})
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
@@ -175,14 +172,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   // }, [])
 
   const navigateToCashier = () => {
-    const eventData = { "screen_name": "Cashier" }
-    trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
     navigation.navigate('Cashier')
   }
 
   const navigateToNotifications = () => {
-    const eventData = { "screen_name": "UserNotifications" }
-    trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
     navigation.navigate('UserNotifications')
   }
 

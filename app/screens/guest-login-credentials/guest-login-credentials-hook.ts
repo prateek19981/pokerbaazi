@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
+import { addLoginEvent, FlowType, getLoginMethod, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
 import {
   PASSWORD_EXPIRED,
@@ -27,6 +27,7 @@ export const useLoginCredentials = () => {
           await rootStore.AuthDetails.login()
           await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
+          addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)
@@ -62,7 +63,7 @@ export const useLoginCredentials = () => {
           'pass': creds.pass,
         }
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
-      } if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
+      } else if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
         addSnackbar("Password is expired, Please change your password.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
       } else {

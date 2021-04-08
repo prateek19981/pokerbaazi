@@ -9,7 +9,7 @@ import {
   PHONE_NOT_VERIFIED,
   USER_NOT_FOUND,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { FlowType, getMessage, getSignInParams, MfaType } from '@utils'
+import { addLoginEvent, FlowType, getLoginMethod, getMessage, getSignInParams, MfaType } from '@utils'
 import { SocialLogin } from '../../components/social-login/social-login'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
@@ -66,6 +66,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           // Sign in success. MFA not required. Redirecting user to dashboard
           await rootStore.AuthDetails.login()
+          addLoginEvent(getLoginMethod(provider)).then(() => {})
           if (!unmounted) setIsLoading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsLoading(false)

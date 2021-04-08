@@ -29,7 +29,7 @@ export class Updater {
 
     try {
       this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
-      const response = await instance.get(this.options.url)
+      const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
 
       const currentVersion = semverParse(this.options.version)
       const remoteVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
@@ -44,9 +44,8 @@ export class Updater {
         return null
       }
 
-      const body = await fetch(this.options.history)
-      const history: any = await body.json()
-      const historyRange = history.filter(
+      const historyResponse = await instance.get(`${this.options.history}?timestamp=${Date.now()}`)
+      const historyRange = historyResponse?.data?.filter(
         (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
       )
       if (isOutdatedMajor) {
