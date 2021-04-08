@@ -29,7 +29,7 @@ export class Updater {
 
     try {
       this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
-      const response = await instance.get(this.options.url)
+      const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
 
       const currentVersion = semverParse(this.options.version)
       const remoteVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
