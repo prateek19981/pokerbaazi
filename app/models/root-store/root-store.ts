@@ -11,7 +11,7 @@ import { HomePrivateGamesModel } from '../home-private-games/home-private-games'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
-import { Device, getActiveRouteName } from '@utils'
+import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { BaaziRewardsModel } from '../baazi-rewards'
 import { BaaziRewardsData } from '../baazi-rewards/baazi-rewards-data'
 import { BalanceModel } from '../balance'
@@ -156,6 +156,7 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
+        trackScreenView(currentRouteName).then(() => {})
         Device.isDebug && console.tron.log(currentRouteName)
       }
       routeName = currentRouteName

@@ -242,7 +242,21 @@ const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", 
   })
 }
 
+const trackScreenViewFirebase = async (screenView) => {
+  await analytics().logScreenView({
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    screen_name: screenView,
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    screen_class: screenView,
+  })
+}
+
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
   console.log('trackCustomEvent', authDetails, eventName, eventData)
   trackCustomEventFirebase(authDetails, eventName, eventData)
+}
+
+export const trackScreenView = async (screenView) => {
+  console.log('trackScreenView', screenView)
+  trackScreenViewFirebase(screenView)
 }

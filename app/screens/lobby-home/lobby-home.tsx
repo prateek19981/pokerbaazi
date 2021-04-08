@@ -99,7 +99,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       const switchTo = useRef((preset) => {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
-        trackCustomEvent(authDetails, screenNavigationEventName, { "screen_name": preset }).then(() => {})
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

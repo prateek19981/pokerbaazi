@@ -19,8 +19,8 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
   const { info } = stores.PokerSpecialSeriesStore.tabsInfo
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
       <ScrollView>
-        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
         <CustomImage
           resizeMode={FastImage.resizeMode.contain}
           style={styles.MainBanner}
