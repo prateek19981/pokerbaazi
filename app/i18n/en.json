@@ -200,9 +200,17 @@
     "getUserInfoFailed": "Failed to fetch user info"
   },
   "trackingEventNames": {
-    "screenNavigation": "screen_navigation",
-    "screenName": "screen_name",
     "buttonClick": "button_click"
+  },
+  "signUpInMethods": {
+    "signInPhoneNumber": "PHONE",
+    "signInCredentials": "PASSWORD",
+    "signUpNormal": "NORMAL",
+    "signUpInvite": "REFERRAL",
+    "socialFacebook": "FACEBOOK",
+    "socialGoogle": "GOOGLE",
+    "socialApple": "APPLE",
+    "autoLogin": "AUTO_LOGIN"
   },
   "emptyStateMessages": {
     "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",

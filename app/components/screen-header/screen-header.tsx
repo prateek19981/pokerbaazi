@@ -29,7 +29,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
-  const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
   const openDrawer = DrawerActions.toggleDrawer()
 
   const getBackButtonComponent = () => (
@@ -42,8 +41,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     />
   )
   const openDrawerMenu = () => {
-    const buttonEventData = { "button_name": "Drawer User Avatar" }
-    trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
+    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), "CLICKED_DRAWER_AVATAR_ICON").then(() => {})
     navigation.dispatch(openDrawer)
   }
   const getUserAvatarComponent = () => (
