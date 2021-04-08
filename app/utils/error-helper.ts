@@ -28,6 +28,12 @@ const Messages = {
   },
   "422002": {
     "message": "Please enter valid email address"
+  },
+  "45444": {
+    "message": "Unable to process your request, Please try again after some time"
+  },
+  "124": {
+    "message": "Phone number is not verified, Please verify once."
   }
 }
 

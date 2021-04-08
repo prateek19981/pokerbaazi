@@ -213,7 +213,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   return (
     <>
-      <ScreenHeader title={'Change Password'} />
+      <ScreenHeader title={'Reset Password'} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.KeyboardView}>

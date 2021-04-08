@@ -161,7 +161,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 title="REGISTER"
                 type="solid"
                 raised={true}
-                disabled={!mobile || !email || !username || isLoading}
+                disabled={!mobile || !username || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}

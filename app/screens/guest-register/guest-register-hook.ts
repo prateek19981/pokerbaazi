@@ -56,13 +56,14 @@ export const useRegisterHook = () => {
   const submitDetails = async (phoneNumber, email, username, inviteCode?) => {
     setIsloading(true)
     const signUpParams = await getSignUpParams(inviteCode)
-    setCreds({
+    const credentials = {
       'email': email,
       'username': username,
       'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
       'extras': { ...signUpParams },
-    })
-    sendOTP(phoneNumber, countryCode)
+    }
+    setCreds(credentials)
+    sendOTP(credentials, countryCode)
   }
 
   return { isLoading, submitDetails }
