@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-04-08T02:45:30.427Z",
+    "version": "2.0.232+staging-prod.soft.force",
+    "changes": [
+      "Disabled check session on maximize",
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-04-08T02:37:37.348Z",
     "version": "2.0.231+staging-test.soft.force",
     "changes": [
