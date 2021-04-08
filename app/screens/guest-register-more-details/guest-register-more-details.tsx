@@ -11,6 +11,7 @@ import {
   getSignUpParams,
   MfaType,
   validate,
+  getLoginMethod, addRegisterEvent
 } from '@utils'
 import { BetterInput, CardView, ScreenHeader, StatusBar } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -88,6 +89,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           // Sign up success. MFA not required. Redirecting user to dashboard
           await rootStore.AuthDetails.login()
+          addRegisterEvent(getLoginMethod(provider)).then(() => {})
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)

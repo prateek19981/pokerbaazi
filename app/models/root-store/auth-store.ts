@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams } from '@utils'
+import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams, addLoginEvent } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
@@ -188,6 +188,7 @@ const authSessionActions = (self) => ({
                 return false
               }
 
+              if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']

@@ -1,7 +1,15 @@
 import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
-import { countryCode, FlowType, getMessage, getPhoneNumberWithCountryCode, getSignUpParams, MfaType } from '@utils'
+import {
+  addRegisterEvent,
+  countryCode,
+  FlowType, getLoginMethod,
+  getMessage,
+  getPhoneNumberWithCountryCode,
+  getSignUpParams,
+  MfaType,
+} from '@utils'
 import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
@@ -22,6 +30,7 @@ export const useRegisterHook = () => {
         if ('status' in apiStatus) {
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           await rootStore.AuthDetails.login()
+          addRegisterEvent('signUpInMethods.signUpNormal', creds.extras["sign_up_code"]).then(() => {})
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)
