@@ -131,8 +131,8 @@ export const styles = StyleSheet.create({
 
   GameTypeBadge: {
     position: 'absolute',
-    top: 7,
-    left: 1,
+    top: 0,
+    left: -15,
     zIndex: 2,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,

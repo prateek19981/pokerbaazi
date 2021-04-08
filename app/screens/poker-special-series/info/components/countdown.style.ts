@@ -33,6 +33,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.bold,
     fontSize: 30,
+    includeFontPadding: false,
   },
   separatorTxt: {
     backgroundColor: colors.palette.transparent,
