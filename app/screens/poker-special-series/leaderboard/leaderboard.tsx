@@ -23,13 +23,11 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   const stores = useStores()
   const navigation = useNavigation()
   const leaderboard = stores.PokerSpecialSeriesStore.tabsInfo.leaderboard
-  const buttonRef = useRef(null)
-  const buttonTextRef = useRef(null)
+  const { primaryCTA = { } } = leaderboard
+  const { primaryCTAAvailable, primaryCTATitle, deeplinkParams } = primaryCTA
 
   const checkCurentRanking = () => {
-    buttonRef.current.setNativeProps({ style: { backgroundColor: colors.palette.green22 } })
-    buttonTextRef.current.setNativeProps({ style: { fontFamily: fonts.medium } })
-    deeplinkNavigate(navigation, leaderboard.primaryCTA.deeplinkParams, true)
+    deeplinkNavigate(navigation, deeplinkParams, true)
   }
 
   const renderItem = useCallback((item, index) => {
@@ -101,14 +99,19 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
             </View>
           }
         />
+        {deeplinkParams &&
         <TouchableOpacity
           onPress={checkCurentRanking}
-          ref={buttonRef}
-          style={styles.Button}
+          disabled={!primaryCTAAvailable}
+          style={[styles.Button, primaryCTAAvailable && styles.ActiveButton]}
           activeOpacity={0.5}
         >
-          <Text ref={buttonTextRef} style={styles.ButtonText}> CHECK CURRENT RANKING</Text>
-        </TouchableOpacity>
+          <Text
+            style={[styles.ButtonText, primaryCTAAvailable && styles.ActiveButtonText]}
+          >
+            {primaryCTATitle}
+          </Text>
+        </TouchableOpacity>}
       </View>
 
     </SafeAreaView>
