@@ -251,6 +251,14 @@ const trackScreenViewFirebase = async (screenView) => {
   })
 }
 
+const setTrackingUserFirebase = async (userId, username) => {
+  await analytics().setUserId(userId.toString())
+}
+
+const setTrackingUserBranch = async (userId, username) => {
+  branch.setIdentity(userId.toString())
+}
+
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
   console.log('trackCustomEvent', authDetails, eventName, eventData)
   trackCustomEventFirebase(authDetails, eventName, eventData)
@@ -259,4 +267,10 @@ export const trackCustomEvent = async (authDetails, eventName, eventData) => {
 export const trackScreenView = async (screenView) => {
   console.log('trackScreenView', screenView)
   trackScreenViewFirebase(screenView)
+}
+
+export const setTrackingUser = async (userId, username) => {
+  console.log('setTrackingUser', userId, username)
+  setTrackingUserFirebase(userId, username)
+  setTrackingUserBranch(userId, username)
 }
