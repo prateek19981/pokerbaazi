@@ -84,7 +84,7 @@ const ScheduleListItemComponent = props => {
             <View style={styles.RibbonLowerPaddings}>
               <RibbonLower height={22} width={7} />
             </View>
-            <RibbonUpper height={34} width={84} />
+            <RibbonUpper height={34} width={84} style={styles.RibbonShadow}/>
             <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
           </View>
         )}
