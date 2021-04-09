@@ -68,6 +68,7 @@ import { PostAccountDetails } from '../api-invokes/post-account-details'
 import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
+import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
 
 /**
  * Manages all requests to the API.
@@ -565,5 +566,12 @@ export class Api {
    */
   static async gameLogout() {
     return new GameLogout().invoke()
+  }
+
+  /**
+   * Coins Enquiry
+   */
+  static async postUserCoinsEnquiry(params) {
+    return new PostUserCoinEnquiry().invoke(params)
   }
 }

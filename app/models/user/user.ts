@@ -83,10 +83,12 @@ const UserStore = types
       activeMethod: '',
       addressDocuments: []
     },
+    totalCoins: '',
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
+    isLoadingCoinsEnquiry: false,
     otpError: false,
   }))
   .actions((self) => {
@@ -344,6 +346,38 @@ const UserStore = types
       }
     })
 
+    const postUserCoinSummary = flow(function* (screenId: string, startDate: string, endDate: string) {
+      try {
+        self.isLoadingCoinsEnquiry = true
+        const params = [
+          { key: 'from_date', value: startDate },
+          { key: 'to_date', value: endDate },
+        ]
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.postUserCoinsEnquiry(params)
+        self.totalCoins = data.msg.totalCoins
+        self.isLoadingCoinsEnquiry = false
+        return data.msg
+      } catch (e) {
+        self.isLoadingCoinsEnquiry = false
+        if (e.code === 422081) {
+          self.totalCoins = ''
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.userDateSelectionError',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.userCoinEnquiry',
+          })
+        }
+
+      }
+    })
+
     /**
      * remove url before each fetch request
      * **/
@@ -375,6 +409,7 @@ const UserStore = types
       postKycVerifyEmailOtp,
       postAcccountDetails,
       postDocDetails,
+      postUserCoinSummary,
       processKycDetails,
       clearRequests,
       removeRequest,
