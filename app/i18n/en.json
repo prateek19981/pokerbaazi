@@ -235,6 +235,6 @@
     "ploGameMessage": "3rd bet/raise option is not configurable for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
-    "exitTableInfoMessage": "You are still in the game. Are you sure you want to exit?"
+    "exitTableInfoMessage": "Are you sure you want to exit?"
   }
 }
