@@ -16,6 +16,9 @@ export const SpecialSeries = observer(props => {
   const store = useStores()
   useEffect(() => {
     store.PokerSpecialSeriesStore.fetchSpecialSeries()
+    return () => {
+      store.PokerSpecialSeriesStore.setLoading(true)
+    }
   }, [])
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = focused => ({
