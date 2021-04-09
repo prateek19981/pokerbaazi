@@ -75,7 +75,7 @@ module.exports = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
+    apiKey: '672A262D8124E19AE47E9B575E3AE7',
     merchantId: 'pokerbaazi'
   },
 
