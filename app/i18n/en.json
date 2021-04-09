@@ -190,6 +190,8 @@
     "commissionInfoHeader": "Commission Balance",
     "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 5% TDS.\nThis can also be transferred to your cash",
     "leaderboardFailedToLoad": "Unable to fetch leaderboards",
+    "userCoinEnquiry": "Unable to fetch details. Please try again later",
+    "userDateSelectionError": "Maximum duration allowed is 3 months",
     "gamingHistoryHeader": "Hand History",
     "gamingHistoryMessage": "A consolidated history of previously played hands across cash games and tournaments for you to view and analyse",
     "updateKycDetailsFailed": "Unable to process kyc. Please try again later!"

@@ -497,16 +497,16 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
-  const coinSummaryCard = () => {
+  const coinEnquiryCard = () => {
     return (
       <CardView isTouchable={true}
         style={styles.SmallCardView}
-        onPress={() => navigation.navigate('CashierCoinSummary')}>
+        onPress={() => navigation.navigate('CashierCoinEnquiry')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <CoinSummary style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Coins Summary</Text>
+              <Text style={styles.OtherGreyStaticText}>Coins Enquiry</Text>
               <Text style={styles.OtherGreySubText}>For every 20 coins 1 reward point is released</Text>
             </View>
           </View>
@@ -551,7 +551,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             </View>
             {myTransactionsCard()}
             {offersAndPromotionsCard()}
-            {coinSummaryCard()}
+            {coinEnquiryCard()}
             {responsibleGamingCard()}
           </View>
           <View style={styles.PaddingBottom} />
