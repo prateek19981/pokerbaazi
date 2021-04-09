@@ -84,9 +84,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const validateRaiseValue = (value: number) => {
-      if (value < values.min) {
+      if (value < (values.min - gameState.state?.currentBetAmount)) {
         value = values.min
-      } else if (value > values.max) {
+      } else if (value > (values.max - gameState.state?.currentBetAmount)) {
         value = values.max
       } else {
         value = Math.ceil(value)
@@ -192,7 +192,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                         containerStyle={styles.ButtonCommon}
                         buttonStyle={styles.ButtonRaiseCommon}
                         titleStyle={styles.TableButtonTitle}
-                        onPress={() => setRaiseValue(value)}
+                        onPress={() => {
+                          setRaiseValue(value)
+                          play('raiseBar').then(() => {})
+                        }}
                         disabled={disabled}
                         disabledStyle={styles.ButtonRaiseCommonDisabled}
                       />
