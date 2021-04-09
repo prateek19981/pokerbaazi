@@ -10,15 +10,25 @@ export class PutUploadDocs implements BaseApiHandler {
    */
   async invoke(payload: ObjectInterface): Promise<APIResult> {
     const baseURL = payload.uploadUrl
-    delete payload.uploadUrl
 
-    const formData = new FormData()
-    formData.append('image', payload.uri)
+    // const formData = new FormData()
+    // formData.append('image', payload.uri)
+    //
+    // const result = await axios.put(baseURL, formData, {
+    //   headers: {
+    //     'Content-Type': 'multipart/form-data'
+    //   }
+    // })
 
-    const result = await axios.put(baseURL, formData, {
+    const response = await fetch(payload.uri)
+    const imgBlob = await response.blob()
+
+    const result = await fetch(baseURL, {
+      method: 'PUT',
       headers: {
-        'Content-Type': 'multipart/form-data'
-      }
+        'Content-Type': 'application/octet-stream',
+      },
+      body: imgBlob
     })
 
     if (result.status === 200) {
