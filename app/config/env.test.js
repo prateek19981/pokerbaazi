@@ -90,6 +90,12 @@ module.exports = {
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
 
+  // Sentry configuration
+  SENTRY_CONFIG: {
+    environment: 'test',
+    dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
+  },
+
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',

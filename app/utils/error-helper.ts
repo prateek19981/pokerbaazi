@@ -1,3 +1,6 @@
+import Device from './device'
+import * as Sentry from "@sentry/react-native"
+
 const Messages = {
   "100": {
     "message": "User MFA Required"
@@ -38,6 +41,8 @@ const Messages = {
 }
 
 export function getMessage(apiError): string {
+  if (!Device.isDebug) Sentry.captureMessage(JSON.stringify(apiError))
+
   if (apiError?.errCode && Messages[apiError.errCode]) {
     // Show custom message if available
     return Messages[apiError.errCode].message
@@ -48,4 +53,5 @@ export function getMessage(apiError): string {
     return 'Network Error'
   } else
     return 'Server error'
+
 }

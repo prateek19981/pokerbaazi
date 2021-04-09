@@ -10,7 +10,6 @@ import { Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
-import { activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
 const modeProd = images['image_mode_prod']

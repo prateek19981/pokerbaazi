@@ -11,7 +11,7 @@ import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
-import { config, activateConfig } from '@config'
+import { config } from '@config'
 
 import {
   Device,
@@ -138,12 +138,19 @@ const App: React.FunctionComponent = observer(() => {
     setStarterReady(true)
   }, [])
 
+  const setSentryUserData = useCallback((isLoggedIn) => {
+    if (isLoggedIn && !Device.isDebug) {
+      Sentry.setUser({
+        id: rootStore?.AuthDetails.userId,
+        username: rootStore?.AuthDetails?.userNickname
+      })
+    }
+  }, [])
+
   useEffect(() => {
 
     (async () => {
-      // Restore config
-      await activateConfig(await AsyncStorage.getItem('env') || Device.mode)
-
+      setSentryUserData(isLoggedIn)
       // STEP #1 - Do basic app initialisation.
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
@@ -214,9 +221,6 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
-    if (!Device.isDebug) {
-      Sentry.init({ environment: Device.mode, dsn: config.SENTRY_DSN })
-    }
     return () => { // Hmm, is this ever getting called?!
       AppState.removeEventListener('change', appStateListener)
     }
