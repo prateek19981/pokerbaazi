@@ -1,5 +1,7 @@
 import RNSound from 'react-native-sound'
+import * as Sentry from "@sentry/react-native"
 import { config } from '@config'
+import Device from './device'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 const sounds = {
@@ -135,9 +137,11 @@ export const playSound = async (id: string, force = false): Promise<Sound | void
       sound.replay(force)
       return sound
     } else {
+      if (!Device.isDebug) Sentry.captureMessage(JSON.stringify({ id, error: 'Audio was not found' }))
       console.error('Audio was not found: ', id)
     }
   } catch (err) {
+    if (!Device.isDebug) Sentry.captureMessage(JSON.stringify({ id, err }))
     console.error(err)
   }
 }

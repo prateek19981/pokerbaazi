@@ -72,5 +72,6 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 22,
     fontFamily: fonts.medium,
+    marginLeft: 4
   } as TextStyle,
 })

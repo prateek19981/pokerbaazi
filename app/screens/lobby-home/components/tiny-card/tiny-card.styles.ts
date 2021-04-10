@@ -1,4 +1,4 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -24,11 +24,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 32,
-    paddingVertical: 10,
-    width: Dimensions.get('window').width - 40,
+    padding: 10,
     height: 120,
     backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  TinyCarouselItem: {
+    flex: 1
   } as ViewStyle,
 
   TinyCarouselImage: {

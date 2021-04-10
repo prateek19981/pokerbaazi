@@ -14,22 +14,18 @@ interface Props {
 
 export const TinyCard: React.FunctionComponent<Props> = memo(
   (props: Props) => {
-    const { preset } = props
     const store = useStores()
-    const tinyCarouselItems = store.AppConfigStore.tinyCarousel[preset]
-    const timer = useRef<any>()
     const navigation = useNavigation()
 
-    const tinyCarouselRef = tinyCarouselItems.map(() => ({
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      ref: useRef(null),
-    }))
+    const { preset } = props
+
+    const tinyCarouselItems = store.AppConfigStore.tinyCarousel[preset]
 
     return (
       <View style={styles.Container}>
         {tinyCarouselItems.map((tinyCarouselItem, index) => {
           return (
-            <TouchableOpacity key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem, true)} activeOpacity={0.6}>
+            <TouchableOpacity style={styles.TinyCarouselItem} key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem, true)} activeOpacity={0.6}>
               <View key={index} style={styles.LottieView}>
                 <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />
                 <Text style={styles.LottieLabel}>{tinyCarouselItem.name}</Text>
