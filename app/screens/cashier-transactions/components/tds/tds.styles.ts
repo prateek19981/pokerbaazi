@@ -30,16 +30,43 @@ export const styles = StyleSheet.create({
     paddingBottom: 12
   } as ViewStyle,
 
-  LeftText: {
-    fontSize: 12,
+  LeftTextType: {
+    fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC
+    color: colors.palette.black00,
+  } as TextStyle,
+
+  LeftText: {
+    fontSize: 11,
+    lineHeight: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyB3,
   } as TextStyle,
 
   RightText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3
+    color: colors.palette.greyFC,
+  } as TextStyle,
+
+  StatusContainer: {
+    backgroundColor: colors.palette.green22,
+    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginTop: 6,
+  } as ViewStyle,
+
+  TextStatus: {
+    color: colors.palette.white,
+  } as TextStyle,
+
+  RightTextSubText: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC,
+    marginTop: 8,
   } as TextStyle,
 
   CardContent: {
