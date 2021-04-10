@@ -177,7 +177,7 @@ const LobbyStackNavigator = observer((props) => {
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
-    blockerRef.current && blockerRef.current.show(200, 'Connecting the dots...')
+    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
 
   const hide = useCallback(() => {
