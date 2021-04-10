@@ -1,5 +1,5 @@
-import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
@@ -44,9 +44,42 @@ export const styles = StyleSheet.create({
   },
 
   TableBackground: {
+    position: 'absolute',
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
   } as ImageStyle,
+
+  TableContentContainer: {
+    color: colors.palette.white,
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TableText: {
+    color: colors.palette.white,
+    fontSize: 20,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TableButton: {
+    fontSize: 15,
+    fontFamily: fonts.medium,
+    backgroundColor: colors.palette.black1A,
+    padding: 10,
+    borderRadius: 5,
+    marginTop: 20
+  } as ViewStyle,
+
+  TableButtonText: {
+    fontSize: 13,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  } as TextStyle
 
 })

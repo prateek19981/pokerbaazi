@@ -164,6 +164,13 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
+  removeTable: flow(function*(openTable: any = null) {
+    if (openTable) {
+      self.setActiveTable(self.getNextActiveTable(openTable))
+      detach(openTable)
+    }
+  }),
+
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.setActiveTable(null)
@@ -179,7 +186,7 @@ const pokerTableMainActions = (self) => ({
     const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
     const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
     const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
-    return newOpenTables[newActiveTableIndex] || null
+    return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
   },
 
   getNextActiveTableIndex: () => {
@@ -210,6 +217,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
   },
 
+  setLoadUserTables: (value: boolean) => {
+    if (self.loadUserTables !== value) self.loadUserTables = value
+  },
+
   reconnectTables: () => {
     self.openTables.forEach(table => table.reconnectTable())
   },
@@ -236,7 +247,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   get isReady() {
-    let result = !!self.openTables.length
+    let result = true
     self.openTables.forEach((table: any) => {
       result = result && table.isReady
     })
@@ -357,6 +368,7 @@ const pokerTableMainInstances = self => ({
   isJoinSimilarInProgress: false,
   isFocused: false,
   isEventQueueEnabled: false,
+  loadUserTables: false,
 })
 
 const pokerTableModalProps = {

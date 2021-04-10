@@ -342,17 +342,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </TouchableOpacity>
           </>
         ) : null}
+        {
+          store.PokerTables.openTables.length
+            ? <>
+              <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button} activeOpacity={0.6}>
+                <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
+                <Text style={styles.MenuItemText}>Table Settings</Text>
+              </TouchableOpacity>
 
-        <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button} activeOpacity={0.6}>
-          <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
-          <Text style={styles.MenuItemText}>Table Settings</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} activeOpacity={0.6}>
-          <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
-          <Text style={styles.MenuItemText}>Table Themes</Text>
-        </TouchableOpacity>
-
+              <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} activeOpacity={0.6}>
+                <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
+                <Text style={styles.MenuItemText}>Table Themes</Text>
+              </TouchableOpacity>
+            </>
+            : null
+        }
         <Divider style={styles.Divider} />
 
         {gameState?.state?.userSeated && gameState?.state?.isTourney &&
@@ -428,10 +432,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-          <Text style={styles.MenuItemText}>Exit Table</Text>
-        </TouchableOpacity>
+        {
+          store.PokerTables.openTables.length
+            ? <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
+              <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+              <Text style={styles.MenuItemText}>Exit Table</Text>
+            </TouchableOpacity>
+            : null
+        }
 
       </ScrollView>
       <Divider style={styles.Divider} />

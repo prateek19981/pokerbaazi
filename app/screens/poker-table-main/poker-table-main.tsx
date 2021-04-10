@@ -204,7 +204,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(0, 'Initializing...')
         }
 
-      } else if (store.PokerTables.blocksReady) {
+      } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef.current.hide(200)
       }
@@ -247,17 +247,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      {
+        store.PokerTables.openTables.length
+          ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+          </TouchableOpacity>
+          : null
+      }
 
       { canRenderModals && sharedComponents.modals }
 
       {tables}
 
       <ScreenBlocker ref={blockerRef} onOpen={sharedComponents.hideAllModals}/>
-
-      { console.log(Date.now(), 'Rendering PokerTableMain') }
 
     </View>
   )

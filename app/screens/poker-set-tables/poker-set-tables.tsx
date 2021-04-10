@@ -75,6 +75,20 @@ export const PokerSetTables = observer(
 
     }, [store.AuthDetails.isLoggedIn, store.isLobbyConnected])
 
+    useEffect(() => {
+      (async() => {
+        if (store.PokerTables.loadUserTables) {
+          // Automatically open game tables, where user is currently playing.
+          const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
+          if (openTableIds && openTableIds.length) {
+            RootNavigation.navigate('PokerTableMain', { openTableIds })
+          }
+          store.PokerTables.setLoadUserTables(false)
+        }
+      })()
+
+    }, [store.PokerTables.loadUserTables])
+
     return null
 
   }, {

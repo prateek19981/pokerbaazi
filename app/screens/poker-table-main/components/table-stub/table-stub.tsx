@@ -1,11 +1,16 @@
 import React from 'react'
 import { useStores } from '@models'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { CustomImage, CustomImageBackground } from '@components'
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 import { styles } from '../../poker-table-main.styles'
-import { CustomImage, CustomImageBackground } from '@components'
+import { useNavigation } from '@react-navigation/core'
+import { translate } from '@translate'
 
 export const TableStub: React.FunctionComponent = () => {
   const store = useStores()
+  const navigation = useNavigation()
+
   return (
     <CustomImageBackground
       source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
@@ -17,6 +22,12 @@ export const TableStub: React.FunctionComponent = () => {
         fadeDuration={0}
         resizeMode={'contain'}
       />
+      <View style={styles.TableContentContainer}>
+        <Text style={styles.TableText}>{translate('tableErrorMessages.noTableToShow')}</Text>
+        <TouchableOpacity onPress={navigation?.goBack} style={styles.TableButton}>
+          <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
+        </TouchableOpacity>
+      </View>
     </CustomImageBackground>
   )
 }
