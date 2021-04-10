@@ -63,14 +63,16 @@ export const styles = StyleSheet.create({
 
   TableText: {
     color: colors.palette.white,
-    fontSize: 20,
-    fontFamily: fonts.medium,
+    fontSize: 16,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TableButton: {
-    fontSize: 15,
-    fontFamily: fonts.medium,
-    backgroundColor: colors.palette.black1A,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    borderWidth: 1,
+    backgroundColor: colors.palette.transparent,
+    borderColor: colors.palette.white,
     padding: 10,
     borderRadius: 5,
     marginTop: 20
