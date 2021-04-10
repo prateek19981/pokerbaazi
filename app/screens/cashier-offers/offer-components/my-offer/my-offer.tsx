@@ -5,13 +5,14 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './offer.styles'
 
 import { useStores } from '@models'
-import { CardView, LoadProgress } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../../components/tooltip/tooltip'
-import { validate } from '@utils'
+import { images, validate } from '@utils'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import moment from 'moment'
+import { translate } from '../../../../i18n'
 
 export interface MyOfferScreenProps {
   route: any
@@ -21,7 +22,7 @@ const customProps = {
   dropDownHeight: 70,
   dropDownWidth: 140,
 }
-
+const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 121
 
 export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observer(props => {
@@ -152,6 +153,16 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noMyOffers`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.Container}>
       {isPromoCodesLoading && !refreshing ? (
@@ -166,11 +177,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
           getItemLayout={getItemLayout}
-          ListEmptyComponent={
-            <View style={styles.EmptyList}>
-              <Text style={styles.TextCaption}>No offers available in this section</Text>
-            </View>
-          }
+          ListEmptyComponent={listEmptyComponent}
         />
 
       )

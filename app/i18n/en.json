@@ -194,7 +194,8 @@
     "userDateSelectionError": "Maximum duration allowed is 3 months",
     "gamingHistoryHeader": "Hand History",
     "gamingHistoryMessage": "A consolidated history of previously played hands across cash games and tournaments for you to view and analyse",
-    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!"
+    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!",
+    "referralTransaction": "Unable to fetch data"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
@@ -230,7 +231,14 @@
     "actionTextCreatePrivateTable": "Create Private Table",
     "noGamesAvailableHeading": "No tables available",
     "noDataAvailableGenericHeading": "No Results",
-    "noDataAvailableGenericText": "We couldnt find any data for your request"
+    "noDataAvailableGenericText": "We couldnt find any data for your request",
+    "noFriendInvited": "Please invite your friends to earn more cash",
+    "noInviteTransaction": "No friend invited yet !?!",
+    "noDataFound": "No Data",
+    "noLeaderBoardAvailable": "No leaderboard available. Please try again later",
+    "noLeaderBoardUsersFound": "Visit after game completion",
+    "noMyOffers": "Currenty no specific offer available for you. Please come back later",
+    "noOfferAvailable": "Currenty no offer available"
   },
   "tableErrorMessages": {
     "miniTourneyFailed": "No data available.",

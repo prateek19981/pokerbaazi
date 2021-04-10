@@ -5,12 +5,14 @@ import { observer } from 'mobx-react-lite'
 import { styles } from '../my-offer/offer.styles'
 
 import { useStores } from '@models'
-import { CardView, IconHeader, LoadProgress } from '@components'
+import { CardView, GenericErrorLottie, IconHeader, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../../components/tooltip/tooltip'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import moment from 'moment'
+import { translate } from '../../../../i18n'
+import { images } from '@utils'
 
 export interface AllOffersScreenProps {
 
@@ -20,7 +22,7 @@ const customProps = {
   dropDownHeight: 70,
   dropDownWidth: 140,
 }
-
+const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 124
 
 export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = observer(() => {
@@ -55,6 +57,16 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     updateAppliedDepositCode(coupan.code)
     navigation.navigate('CashierAddCash')
   }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noOfferAvailable`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   const renderItem = useCallback((item, index) => {
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
@@ -156,7 +168,6 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
         <LoadProgress visible={true}/>
       ) : (
         <FlatList
-          // data={tableList.slice()}
           onRefresh={onRefresh}
           refreshing={refreshing}
           data={allPromoCards}
@@ -164,11 +175,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
           getItemLayout={getItemLayout}
-          ListEmptyComponent={
-            <View style={styles.EmptyList}>
-              <Text style={styles.TextCaption}>Currently no offer available</Text>
-            </View>
-          }
+          ListEmptyComponent={listEmptyComponent}
         />
 
       ) }

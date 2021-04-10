@@ -142,6 +142,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const leaveSeatHandler = async () => {
     commonModalRef.current.hide()
+    gameState.setState(table.activeTable.roomId, {
+      sitOutNextHand: false,
+      gameOptionAutoAddOnChecked: false,
+      gameOptionAutoDoubleReBuyChecked: false,
+      gameOptionAutoReBuyChecked: false,
+      gameOptionRitChecked: false,
+      gameOptionStraddleChecked: false
+    })
     await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
   }
 

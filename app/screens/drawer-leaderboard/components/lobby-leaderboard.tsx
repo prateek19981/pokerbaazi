@@ -17,7 +17,7 @@ import {
   ScreenHeader,
   CardView,
   useToaster,
-  SwipeModal,
+  SwipeModal, GenericErrorLottie,
 } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -35,10 +35,9 @@ import moment from 'moment'
 import { Picker } from '@react-native-picker/picker'
 import { get } from 'lodash'
 
+const noResultsImage = images['image_no_results']
 const prizeIcon = images['image_buyIn_icon']
-
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
-
 const ITEM_HEIGHT = 50
 
 export interface LeaderboardInfoProps {
@@ -345,6 +344,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     )
   }, [])
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.Container}>
@@ -462,20 +471,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 renderItem={({ item, index }) => renderItem(item, index)}
                 getItemLayout={getItemLayout}
                 keyExtractor={item => String(item.rank)}
-                // refreshing={isLoadingUserList}
-                // onRefresh={async () => {
-                //   await fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
-                //   await fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
-                //   setFloatView(true)
-                //   updateLoaderStatus(false)
-                // }
-                // }
                 contentContainerStyle={styles.FlatListContentContainer}
-                ListEmptyComponent={
-                  <View style={styles.EmptyList}>
-                    <Text style={styles.TextPrimaryBlack}>There is no entries</Text>
-                  </View>
-                }
+                ListEmptyComponent={listEmptyComponent}
               />
             }
             {

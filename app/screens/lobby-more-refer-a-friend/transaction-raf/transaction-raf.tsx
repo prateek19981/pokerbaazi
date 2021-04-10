@@ -3,15 +3,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList, Keyboard } from 'react-native'
 import { styles } from './transaction-raf.styles'
-import { CardView, LoadProgress, OtpModal } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, OtpModal } from '@components'
 import { colors, Icon } from '@theme'
 import ScissorIcon from './scissor.svg'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
-import { validate } from '@utils'
+import { images, validate } from '@utils'
 import moment from 'moment'
-// import { useErrors } from '../../../../response-handler/response-handle'
+import { translate } from '../../../i18n'
 
+const noResultsImage = images['image_no_results']
 const ANIMATION_DURATION = 250
 
 const ITEM_HEIGHT = 125
@@ -65,7 +66,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         }
 
         const handleFilterButtonPress = () => {
-          // console.log('current index', index)
           if (!buttons[index].check[0]) {
             if (index === 0) {
               fetchReferralTransaction('ReferralTransaction', 'new')
@@ -127,8 +127,6 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
-  // const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.CommonStore.WithDrawStore
-  // const { getProfileDetails, personalInformation } = rootStore.CommonStore.UserStore
   const { fetchReferralTransaction, referralTransacion, isLoading, isTransactionlistLoad } = store.ReferralStore
   const selectedTransaction = useRef(null)
   const transData = referralTransacion
@@ -175,6 +173,16 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noInviteTransaction`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.Container}>
       <View style={styles.TransactionContainer}>
@@ -194,11 +202,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
               renderItem={({ item, index }) => renderItem(item, index)}
               keyExtractor={(item, index) => String(index)}
               contentContainerStyle={{ paddingHorizontal: 3 }}
-              ListEmptyComponent={
-                <View style={styles.EmptyList}>
-                  <Text style={styles.TextPrimaryBlack}>No Friend Invited Yet !?!</Text>
-                </View>
-              }
+              ListEmptyComponent={listEmptyComponent}
             /></>
         }
 
