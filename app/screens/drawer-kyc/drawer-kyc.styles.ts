@@ -78,9 +78,13 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.grey,
     borderWidth: 1,
     flex: 1,
-    borderStyle: 'dashed',
-    borderRadius: 0.0000001,
+    borderStyle: 'solid'
   } as ViewStyle,
+
+  Dashed: {
+    flex: 1,
+    bottom: 20
+  } as TextStyle,
 
   ChangeButtonContainer: {
     marginTop: 36,
