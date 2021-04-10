@@ -244,6 +244,8 @@ const PaymentStore = types
             return 'accountApi.addCashAlredayRedeemedCode'
           } else if (errorMessage === 'You already have ticket to the tournament associated with this code') {
             return 'accountApi.touramentTicketAlredayRedeemedCode'
+          } else if (errorMessage === 'Code can be redeemed only on first transaction') {
+            return 'accountApi.newUserCodeFailed'
           } else {
             return 'accountApi.addCashInvalidOfferCode'
           }
