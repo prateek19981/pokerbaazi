@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, ScreenHeader, CardView, LoadProgress } from '@components'
+import { CustomImage, ScreenHeader, CardView, LoadProgress, GenericErrorLottie } from '@components'
 import { styles } from './offers.style'
 import FastImage from 'react-native-fast-image'
 import { FlatList, Text, View } from 'react-native'
@@ -11,9 +11,11 @@ import { colors, Icon } from '@theme'
 import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
+import { translate } from '../../../i18n'
 
 const OfferIcon = images['image_offer']
 const ITEM_HEIGHT = 125
+const noResultsImage = images['image_no_results']
 
 const customProps = {
   dropDownHeight: 70,
@@ -132,6 +134,16 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noOfferAvailable`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   if (!offers && !isLoading) {
     return (
       <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
@@ -160,11 +172,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={styles.FlatListContentContainer}
             getItemLayout={getItemLayout}
-            ListEmptyComponent={
-              <View style={styles.EmptyList}>
-                <Text style={styles.TextCaption}>Currently no offer available</Text>
-              </View>
-            }
+            ListEmptyComponent={listEmptyComponent}
           />
         </>
       )}

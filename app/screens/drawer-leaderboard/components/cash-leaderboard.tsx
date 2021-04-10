@@ -8,16 +8,18 @@ import {
 } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
-import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { styles } from '../components/leaderboard-tab.style'
 import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
+import { translate } from '../../../i18n'
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
+const noResultsImage = images['image_no_results']
 const ScreenID = 'cashLeaderboard'
 
 export interface CashLeaderboardProps {
@@ -80,13 +82,15 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
     setFilter(filterType)
   }
 
-  const renderEmptyListComponent = () => {
-    return (
-      <View style={styles.EmptyList}>
-        <Text >No data available. Please try again.</Text>
-      </View>
-    )
-  }
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   const renderItem = useCallback((item, index) => {
     return (
@@ -143,7 +147,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
               renderItem={({ item, index }) => renderItem(item, index)}
               keyExtractor={(item, index) => String(index)}
               onEndReachedThreshold={0.7}
-              ListEmptyComponent={renderEmptyListComponent}
+              ListEmptyComponent={listEmptyComponent}
             />
           )
         }

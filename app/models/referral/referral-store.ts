@@ -47,14 +47,11 @@ const Referral = types
   .actions((self) => {
     const updateReferralCodeData = (data) => {
       self.referralCode = data
-      // console.log('referralcode', self.referralCode)
     }
 
     const updateReferralTransactionData = (data) => {
       self.referralTransacion = data
       self.isTransactionlistLoad = true
-      // console.log('referraltransaction', self.referralTransacion)
-
     }
 
     const updateLoader = () => {
@@ -65,8 +62,6 @@ const Referral = types
     const updateReferralListData = (data) => {
       self.referralList = data
       self.isreferralListLoad = true
-      // console.log('referrallist', self.referralList)
-
     }
 
     const fetchReferralCode = flow(function* (screenId: string) {
@@ -78,23 +73,33 @@ const Referral = types
         updateReferralCodeData(referralCodeData)
       } catch (e) {
         self.isLoading = false
-        console.error(e)
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.referralTransaction',
+        })
       }
     })
 
     const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
-      // console.log('tranxperiod', tranxPeriod)
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const params = [
         { key: 'txn_period', value: tranxPeriod },
       ]
       try {
         self.isLoading = true
         const { msg } = yield Api.getReferralTransactions(params)
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isLoading = false
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
-        console.error(e)
+        self.isTransactionlistLoad = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.referralTransaction',
+        })
       }
     })
 
@@ -103,19 +108,16 @@ const Referral = types
       try {
         self.isLoading = true
         const { msg } = yield Api.getReferralList()
-        console.log(msg, 'message')
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isLoading = false
         const { referralList } = msg
-        console.log(referralList, 'referralList')
         updateReferralListData(referralList)
       } catch (e) {
-        console.log(e, 'expected')
         self.isLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.getWalletTransactionFailed',
+          error: 'accountApi.referralTransaction',
         })
       }
     })
