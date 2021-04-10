@@ -59,7 +59,6 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -73,8 +72,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
             <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
-          <View style={styles.Content}>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}></Text>
+          <View style={[styles.Content, { justifyContent: 'flex-end' }]}>
             <Text style={styles.RightTextSubText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>

@@ -13,6 +13,7 @@ import { useStores } from '@models'
 
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { translate } from '../../../../i18n'
+import RewardsStar from './assets/rewards-star.svg'
 
 export interface RewardsScreenProps {
 }
@@ -59,7 +60,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated' || item.status.toLowerCase() === 'order received' || item.status.toLowerCase() === 'processing order' || item.status.toLowerCase() === 'order dispatched') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'order delivered') ? 'green22' : 'brown73'
+    // const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated' || item.status.toLowerCase() === 'order received' || item.status.toLowerCase() === 'processing order' || item.status.toLowerCase() === 'order dispatched') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'order delivered') ? 'green22' : 'brown73'
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -70,10 +71,11 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
-            {/* <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette[statusColor] }]}>{item.status}</Text> */}
+            <Text style={styles.LeftTextType}>{!isNaN(item.subType) ? '\u20B9' : null}{!isNaN(item.subType) ? convertNumberToCommasKLC(item.subType, false, true) : item.subType}</Text>
+            <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette['green22'] }]}>{item.status}</Text>
           </View>
-          <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
+          <RewardsStar width={14} height={14}/>
+          <Text style={styles.BalanceText}>{convertNumberToCommasKLC(item.amount, false, true)}</Text>
         </View>
       </CardView>
     )
