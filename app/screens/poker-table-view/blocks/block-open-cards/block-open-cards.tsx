@@ -13,6 +13,15 @@ const center = {
   x: Device.tableWidth / 2,
 }
 
+enum ROUND_CARDS {
+  FLOP = 3,
+  TURN = 4,
+  RIVER = 5,
+  FLOP_RIT = 8,
+  TURN_RIT = 9,
+  RIVER_RIT = 10
+}
+
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
   forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
     const {
@@ -385,8 +394,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
     }, [])
 
-    /* Api
-    ------------------------------ */
     const open = useCallback(
       (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFininshed) => {
         if (!newCards.length) {
@@ -396,65 +403,48 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const { timeline } = metadata
         const isRITRound = newCards.length > 5
 
-        const getToValue = (cardsLength: number) => {
-          let value = 0
+        const getValue = (cardsLength: number) => {
 
-          if (cardsLength > 0 && cardsLength <= 3) {
-            value = STEPS.FLOP_END
-          } if (cardsLength === 4) {
-            value = STEPS.TURN_END
+          let fromValue = 0
+          let toValue = 0
+
+          if (cardsLength === ROUND_CARDS.FLOP) {
+            toValue = STEPS.FLOP_END
+            fromValue = 0
           }
 
-          if (cardsLength === 5) {
-            value = STEPS.RIVER_END
+          else if (cardsLength === ROUND_CARDS.TURN) {
+            toValue = STEPS.TURN_END
+            fromValue = STEPS.FLOP_END
           }
 
-          if (cardsLength > 5 && cardsLength < 9) {
-            value = STEPS.FLOP_END_RIT
+          else if (cardsLength === ROUND_CARDS.RIVER) {
+            toValue = STEPS.RIVER_END
+            fromValue = STEPS.TURN_END
           }
 
-          if (cardsLength === 9) {
-            value = STEPS.TURN_END_RIT
+          else if (cardsLength === ROUND_CARDS.FLOP_RIT) {
+            toValue = STEPS.FLOP_END_RIT
+            fromValue = STEPS.RIVER_END
           }
 
-          if (cardsLength === 10) {
-            value = STEPS.RIVER_END_RIT
-          }
-          return value
-        }
-
-        const getFromValue = (oldCardsLength: number, newCardsLength: number) => {
-          let value = 0
-
-          if (oldCardsLength === 0) {
-            if ((oldCardsLength > 0 && oldCardsLength <= 3) || newCardsLength === 4) {
-              value = STEPS.FLOP_END
-            }
-            else if (newCardsLength === 5) {
-              value = STEPS.TURN_END
-            }
-            else if (newCardsLength > 5 && newCardsLength < 9) {
-              value = STEPS.RIVER_END
-            }
-            else if (newCardsLength === 9) {
-              value = STEPS.FLOP_END_RIT
-            }
-            else if (newCardsLength === 10) {
-              value = STEPS.TURN_END_RIT
-            }
-          }
-          else {
-            value = getToValue(oldCardsLength)
+          else if (cardsLength === ROUND_CARDS.TURN_RIT) {
+            toValue = STEPS.TURN_END_RIT
+            fromValue = STEPS.FLOP_END_RIT
           }
 
-          return value
+          else if (cardsLength === ROUND_CARDS.RIVER_RIT) {
+            toValue = STEPS.RIVER_END_RIT
+            fromValue = STEPS.TURN_END_RIT
+          }
+
+          return [toValue, fromValue + time]
         }
 
         const oldCardsLength = cards.current.length
-        const toValue = getToValue(newCards.length)
-        let fromValue = getFromValue(oldCardsLength, newCards.length) + time
+        const [toValue, fromValue] = getValue(newCards.length)
 
-        let durationOpen = toValue - fromValue
+        const durationOpen = toValue - fromValue
 
         const DURATION_END = isRITRound ? STEPS.END_RIT : STEPS.END
 
@@ -469,10 +459,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             meta.setCard(card, frontDeckType, backDeckType)
           }
 
-          if (!card) {
-            fromValue = getFromValue(id, newCards.length) + time
-            durationOpen = toValue - fromValue
-          }
         })
 
         if (isNumber(time) && DURATION_END > durationOpen) {
