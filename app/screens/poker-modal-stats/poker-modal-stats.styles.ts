@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListHeaderTextLeft: {
-    width: '50%',
+    width: '40%',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
@@ -75,7 +75,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 13,
     textAlign: 'right',
-    width: '20%',
+    width: '30%',
   } as TextStyle,
 
   ListHeaderTextCenter: {
@@ -117,7 +117,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'left',
     marginVertical: 10,
-    width: '50%'
+    width: '40%'
   } as TextStyle,
 
   ContentTextForMe: {
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'right',
-    width: '17%'
+    width: '30%'
   } as TextStyle,
 
   ContentListRightItemText: {
@@ -140,7 +140,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'right',
     marginRight: 10,
-    width: '28%',
+    width: '30%',
   } as TextStyle,
 
   ContentListRightItemTextRed: {

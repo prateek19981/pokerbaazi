@@ -6,6 +6,7 @@ import { CustomImage, SwipeModal } from '@components'
 import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { styles } from './banner-modal.styles'
+import { colors, Icon } from '@theme'
 
 export const BannerModal: FunctionComponent = observer(() => {
 
@@ -62,6 +63,9 @@ export const BannerModal: FunctionComponent = observer(() => {
               onLoad={onLoad}
             />
         }
+      </TouchableOpacity>
+      <TouchableOpacity onPress={closeBannerModal} style={styles.CrossIconStyle}>
+        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
       </TouchableOpacity>
     </SwipeModal>
   )

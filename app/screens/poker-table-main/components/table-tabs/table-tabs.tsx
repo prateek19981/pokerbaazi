@@ -17,7 +17,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
   const tabsRef = useRef<TabsRef>(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
   const tabTimersRef = new Array(maximumTabs).fill(0).map((_, i) => (useRef<TextInput>(null)))
-  const onTabPress = useRef((index) => { handleOpenTable && handleOpenTable(store.PokerTables.openTables[index]) }).current
+  const onTabPress = useRef((index) => { handleOpenTable && index < store.PokerTables.openTables.length && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
   const onJoinSimilarPress = useRef(() => { handleJoinSimilarTable && handleJoinSimilarTable() }).current
 

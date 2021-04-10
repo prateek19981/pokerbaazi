@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
 
   ItemRightBox: {
     flex: 1,
-    marginRight: 30,
+    marginRight: 12,
     alignItems: 'flex-end',
   } as ViewStyle,
 

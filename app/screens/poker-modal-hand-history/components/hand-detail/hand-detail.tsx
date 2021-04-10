@@ -56,7 +56,7 @@ export interface HandDetailProps {
 export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
-  let { roundDetails = {}, communityCards = [], playerDetails = [] } = props.handHistoryRef.current?.[handIndex] || { }
+  let { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], totalPot = 0 } = props.handHistoryRef.current?.[handIndex] || { }
 
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef<Text>(null)
@@ -89,8 +89,9 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
 
               <View style={styles.ItemHeaderCardContainer}>
                 {communityCards.map((card, index) => {
-                  card = FrontCardCount[roundName] > index ? card : 'CB'
-                  return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                  return (
+                    FrontCardCount[roundName] > index && <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                  )
                 })}
               </View>
             </View>
@@ -121,6 +122,30 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
         <View ref={summaryRef} style={[styles.ItemHeader, { display: 'none' }]}>
           <Text style={styles.ItemHeaderText}>Summary</Text>
         </View>
+        {playerDetails.length > 0 && (
+          <View style={styles.HeaderContainer}>
+            <View style={styles.LeftHeaderBox} >
+              <Text numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</Text>
+
+              <View style={styles.CommunityCardContainer}>
+                {communityCards.map((card, index) =>
+                  <IconCard key={`${card}-${index}`} card={card} style={styles.cardIcon}/>
+                )}
+              </View>
+              <View style={styles.CommunityCardRITContainer}>
+                {communityCardsRIT && communityCardsRIT.map((card, index) =>
+                  communityCards.find(item => item === card)
+                    ? <View style={styles.cardIcon}/>
+                    : <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, styles.RITCard]}/>
+                )}
+              </View>
+            </View>
+            <View style={styles.RightHeaderBox}>
+              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, true)}</Text>
+              <Text style={styles.TotalPotText}>Total Pot</Text>
+            </View>
+          </View>
+        )}
         {playerDetails.map((item, index) => {
           const isSelf = item.username === store.AuthDetails.userNickname
           return (

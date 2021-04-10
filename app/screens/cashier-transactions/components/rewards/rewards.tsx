@@ -66,14 +66,12 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
           <Text style={styles.LeftText}>
             {item.transId}
           </Text>
-          <Text style={styles.RightText}>
-            {moment(item.date).format('Do MMM, YYYY HH:mm:ss')}
-          </Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftText}>{item.subType}</Text>
-            <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
+            {/* <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette[statusColor] }]}>{item.status}</Text> */}
           </View>
           <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
         </View>

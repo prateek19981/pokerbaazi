@@ -66,18 +66,16 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
           <Text style={styles.LeftText}>
             {item.transId}
           </Text>
-          <Text style={styles.RightText}>
-            {moment(item.date).format('Do MMM, YYYY HH:mm:ss')}
-          </Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftText}>{item.subType}</Text>
+            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
           <View style={styles.Content}>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.RightText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}></Text>
+            <Text style={styles.RightTextSubText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
