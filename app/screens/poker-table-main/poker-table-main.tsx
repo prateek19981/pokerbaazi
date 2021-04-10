@@ -21,6 +21,7 @@ import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { translate } from '@translate'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -108,6 +109,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.id, { disableAnimation: true })
       }
     }
+  }, [])
+
+  const onBlockerTimeout = useCallback(() => {
+    blockerRef.current && blockerRef.current.showButton()
+  }, [])
+
+  const onBlockerButtonPress = useCallback(() => {
+    store.PokerTables.setLoadUserTables(true)
+    store.PokerTables.clearNotReadyTables()
+    blockerRef.current && blockerRef.current.hideButton()
+    navigation.goBack()
   }, [])
 
   useFocusEffect(
@@ -259,7 +271,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {tables}
 
-      <ScreenBlocker ref={blockerRef} onOpen={sharedComponents.hideAllModals}/>
+      <ScreenBlocker
+        ref={blockerRef}
+        onOpen={sharedComponents.hideAllModals}
+        timeout={15000}
+        onTimeout={onBlockerTimeout}
+        buttonText={translate('pokerTable.backToLobby')}
+        onButtonPress={onBlockerButtonPress}
+      />
 
     </View>
   )

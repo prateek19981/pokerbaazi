@@ -171,6 +171,14 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
+  clearNotReadyTables: function*() {
+    self.openTables.forEach(table => {
+      if (!table.isReady) {
+        self.removeTable(table)
+      }
+    })
+  },
+
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.setActiveTable(null)

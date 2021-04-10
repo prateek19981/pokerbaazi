@@ -39,11 +39,11 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   ButtonContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    height: 50,
   } as ViewStyle,
 
   Button: {
+    display: 'none',
     margin: 10,
     paddingTop: 5,
     paddingBottom: 5,

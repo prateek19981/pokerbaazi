@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Animated, ActivityIndicator, TextInput, View, } from 'react-native'
+import { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import { Animated, ActivityIndicator, TextInput, View, TouchableOpacity, Text } from 'react-native'
 import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { colors, Icon } from '@theme'
@@ -13,13 +13,30 @@ export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, onOpen, onClose, message } = props
+  const { defaultVisible = true, onOpen, onClose, message, timeout, onTimeout, buttonText = 'Close', onButtonPress } = props
 
   const blockerContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
+  const backToLobbyRef = useRef<View>(null)
+  const buttonRef = useRef<TouchableOpacity>(null)
+
   const visibilityState = useRef<boolean>(defaultVisible)
+  const timeoutRef = useRef<any>(null)
+
   const blockerFadeOpacity = useRef<Animated.Value>(new Animated.Value(defaultVisible ? 1 : 0)).current
+
+  const showButton = useRef(() => {
+    clearTimeout(timeoutRef.current)
+    timeoutRef.current = null
+    buttonRef.current && buttonRef.current.setNativeProps({ display: 'flex' })
+  }).current
+
+  const hideButton = useRef(() => {
+    clearTimeout(timeoutRef.current)
+    timeoutRef.current = null
+    buttonRef.current && buttonRef.current.setNativeProps({ display: 'none' })
+  }).current
 
   const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
 
@@ -28,6 +45,10 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       loaderRef.current.setNativeProps({ animating: true })
+
+      if (!timeoutRef.current && timeout && onTimeout) {
+        timeoutRef.current = setTimeout(onTimeout, timeout)
+      }
 
       if (visibilityState.current) {
 
@@ -60,7 +81,8 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
     return new Promise((resolve, reject) => {
       !!onClose && onClose()
-
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
       if (!visibilityState.current) {
         loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         resolve()
@@ -75,6 +97,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           visibilityState.current = false
           blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           loaderRef.current.setNativeProps({ animating: false })
+          hideButton()
           resolve()
 
         })
@@ -85,6 +108,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         visibilityState.current = false
         blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
         loaderRef.current.setNativeProps({ animating: false })
+        hideButton()
         resolve()
 
       }
@@ -93,7 +117,14 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useEffect(() => {
+    return () => {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+    }
+  }, [])
+
+  useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
 
   return (
     <Animated.View
@@ -115,6 +146,11 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         editable={false}
         underlineColorAndroid={null}
       />
+      <View style={styles.ButtonContainer}>
+        <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
+          <Text style={styles.ButtonText} >{buttonText}</Text>
+        </TouchableOpacity>
+      </View>
 
     </Animated.View>
   )

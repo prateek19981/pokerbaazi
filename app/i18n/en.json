@@ -246,7 +246,7 @@
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
     "exitTableInfoMessage": "Are you sure you want to exit?",
-    "noTableToShow": "No table to show"
+    "noTableToShow": "This table is now closed"
   },
   "pokerTable": {
     "backToLobby": "Back to Lobby"
