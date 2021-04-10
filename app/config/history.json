@@ -1,5 +1,17 @@
 [
   {
+    "time": "2021-04-10T08:51:36.566Z",
+    "version": "2.0.242+staging-test.hard.force",
+    "changes": [
+      "Table init flow refactoring",
+      "Winner animation fixes",
+      "Card animation fixes",
+      "Other bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.242.apk"
+  },
+  {
     "time": "2021-04-09T13:46:36.824Z",
     "version": "2.0.241+staging-prod.soft.force",
     "changes": [
