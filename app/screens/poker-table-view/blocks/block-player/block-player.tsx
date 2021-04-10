@@ -352,10 +352,10 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
 
       const setBadgeStatus = (userStatus: string, value: string) => {
-        if (!status[userStatus]) return
+        if (!status[userStatus] || value === 'waitingForBlinds') return
 
         const isBlack = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.black // Finding badges with black background
-        const isBig = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.big // Finding badges with black background
+        const isBig = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.big // Finding badges with black background and increased height
         const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
         const inputStyle = isBlack ? (isBig ? styles.BadgeBlackTextBig : styles.BadgeBlackText) : { ...styles.LastTurnBadgeText, ...getBadgeTextStyle(value) }
         const statusValue = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.title || ''

@@ -73,12 +73,20 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
     const ritCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCardsRit))
     const nonRitCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCards))
 
-    if (ritCards && nonRitCards && (ritCards.length === nonRitCards.length)) { // Hotfix to add nulls where duplicate cards are present.
-      nonRitCards.forEach((card, index) => {
-        if (nonRitCards[index] === ritCards[index]) { ritCards[index] = null }
-      })
+    if (nonRitCards) {
+      cards.push(...nonRitCards)
+      const cardsString = cards.join(',')
+      if (nonRitCards.length === 5) {
+        ritCards.forEach((ritCard, index) => {
+          if (cardsString.includes(ritCard)) {
+            cards.push(null)
+          } else {
+            cards.push(ritCard)
+          }
+        })
+      }
     }
-    cards.push(...nonRitCards, ...ritCards)
+
   }
 
   return cards
