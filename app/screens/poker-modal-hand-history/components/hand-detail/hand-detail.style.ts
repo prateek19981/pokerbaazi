@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
 
   ItemRightBox: {
     flex: 1,
-    marginRight: 30,
+    marginRight: 10,
     alignItems: 'flex-end',
   } as ViewStyle,
 
@@ -190,4 +190,61 @@ export const styles = StyleSheet.create({
     width: 90,
     paddingRight: 15,
   } as TextStyle,
+
+  HeaderContainer: {
+    paddingVertical: 11,
+    minHeight: 78,
+    paddingLeft: 20,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.grey34,
+    backgroundColor: colors.palette.black1C,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  LeftHeaderBox: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CommunityCardContainer: {
+    flexDirection: 'row',
+    marginTop: 7
+  } as ViewStyle,
+
+  CommunityCardRITContainer: {
+    flexDirection: 'row',
+    marginTop: -12,
+  } as ViewStyle,
+
+  RightHeaderBox: {
+    flex: 1,
+    marginTop: 21,
+    marginRight: 30,
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  TotalPotText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey82
+  } as TextStyle,
+
+  PotAmountText: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.white
+  } as TextStyle,
+
+  ItemTextCommunityCards: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 16,
+    color: colors.palette.white
+  } as TextStyle,
+
+  RITCard: {
+    borderColor: colors.palette.grey,
+    borderWidth: StyleSheet.hairlineWidth
+  } as ViewStyle,
 })
