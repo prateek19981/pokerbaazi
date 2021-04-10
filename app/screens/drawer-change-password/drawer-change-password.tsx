@@ -113,7 +113,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
 
   useEffect(() => {
     if (ispasswordUpdated) {
-      ispasswordUpdated && navigation.navigate('DrawerMyInfo')
+      ispasswordUpdated && navigation.navigate('DrawerMyInfo', { goBackRoute: null })
       setIsPasswordUpdated(false)
     }
   }, [ispasswordUpdated])
