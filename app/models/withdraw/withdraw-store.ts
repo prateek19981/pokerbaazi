@@ -159,11 +159,19 @@ const WithDrawStore = types
           // Show error dialog
           // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
           if (error.code === 422046) {
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.postWithdrawAmountAtleastFailed'
-            })
+            if (error.message.includes('The amount may not be greater than 999999')) {
+              self.snackbars.put({
+                id: screenId,
+                status: SnackbarStatusEnum.ERROR,
+                error: 'accountApi.postWithdrawMaxAmountFailed'
+              })
+            } else {
+              self.snackbars.put({
+                id: screenId,
+                status: SnackbarStatusEnum.ERROR,
+                error: 'accountApi.postWithdrawAmountAtleastFailed'
+              })
+            }
           } else if (error.code === 422050) {
             self.snackbars.put({
               id: screenId,
