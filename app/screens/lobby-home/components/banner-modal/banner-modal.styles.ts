@@ -23,4 +23,9 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     borderBottomLeftRadius: 0,
   } as ImageStyle,
+
+  CrossIconStyle: {
+    alignSelf: 'center',
+    marginTop: 10,
+  },
 })
