@@ -34,6 +34,8 @@ const Tab = createMaterialTopTabNavigator()
 // Uncomment to debug re-rendering. Remove all logs once resolved.
 //
 
+const MAXIMUM_TABLES = 3
+
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
   const store = useStores()
@@ -76,36 +78,38 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-    if (gameState.state?.isTourney) {
-      navigation.navigate('HomeTourney')
-    } else if (gameState.state?.isPrivateTable) {
-      navigation.navigate('HomePrivateGames')
-    } else {
-      store.PokerTables.setJoinSimilarInProgress(true)
-      const table = await store.PokerTables.joinTable()
-      if (!table) {
-        store.PokerTables.setJoinSimilarInProgress(false)
-        Alert.alert(
-          'Information',
-          'No similar table found!',
-          [
-            {
-              text: "Cancel",
-              style: "cancel"
-            },
-            {
-              text: "Lobby",
-              style: "default",
-              onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) }
-            }
-          ]
-        )
+    if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
+      const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+      if (gameState.state?.isTourney) {
+        navigation.navigate('HomeTourney')
+      } else if (gameState.state?.isPrivateTable) {
+        navigation.navigate('HomePrivateGames')
       } else {
-        await blockerRef.current.show(200, 'Joining a table...')
-        store.PokerTables.setJoinSimilarInProgress(false)
-        store.PokerTables.setActiveTable(table)
-        navigation.navigate(table.id, { disableAnimation: true })
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const table = await store.PokerTables.joinTable()
+        if (!table) {
+          store.PokerTables.setJoinSimilarInProgress(false)
+          Alert.alert(
+            'Information',
+            'No similar table found!',
+            [
+              {
+                text: "Cancel",
+                style: "cancel"
+              },
+              {
+                text: "Lobby",
+                style: "default",
+                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) }
+              }
+            ]
+          )
+        } else {
+          await blockerRef.current.show(200, 'Joining a table...')
+          store.PokerTables.setJoinSimilarInProgress(false)
+          store.PokerTables.setActiveTable(table)
+          navigation.navigate(table.id, { disableAnimation: true })
+        }
       }
     }
   }, [])

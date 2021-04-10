@@ -9,8 +9,6 @@ export const styles = StyleSheet.create({
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    // paddingLeft: 0 * Device.tableScale,
-    // top: 6,
     top: -4,
   },
   Button: {
