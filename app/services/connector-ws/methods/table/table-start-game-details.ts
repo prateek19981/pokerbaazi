@@ -46,8 +46,6 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'sitOut'
   } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
-  } else if (this.parseInt(user.status) === 2) {
-    return 'disconnected'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {

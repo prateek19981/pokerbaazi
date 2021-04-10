@@ -1,27 +1,33 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle } from 'react-native'
 import { Device } from '@utils'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     flexDirection: 'row',
-    alignContent: 'center',
-    // justifyContent: 'left',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     position: 'absolute',
     display: 'none',
     bottom: Device.insetBottom + Device.verticalScale(6),
-    marginHorizontal: 5,
     zIndex: 10,
-    alignSelf: 'center',
   },
 
   ButtonContainer: {
     alignItems: 'center',
+    flexDirection: 'row'
   },
 
   Button: {
     width: 150,
     maxWidth: 150,
-  }
+  },
+
+  PostBlindText: {
+    color: colors.palette.white,
+    textAlign: 'left',
+    fontSize: 12,
+    lineHeight: 14,
+    marginHorizontal: 5,
+  } as TextStyle
 })

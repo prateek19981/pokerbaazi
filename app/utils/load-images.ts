@@ -495,7 +495,6 @@ export const images = {
   'image_open_table_yellow': getSource(require('../components/icon-highlight-active-table/assets/open-table-icon-yellow.png')),
   'show-card-icon': getSource(require('../screens/poker-table-view/assets/show-card-icon.png')),
   'image_sitting_out': getSource(require('../screens/poker-table-view/blocks/block-player/assets/sitting-out.png')),
-  'image_disconnected': getSource(require('../screens/poker-table-view/blocks/block-player/assets/disconnected.png')),
   'image_seat_plus': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-plus.png')),
   'image_seat_empty': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-empty.png')),
   'image_seat_reserved': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-reserved.png')),
