@@ -32,7 +32,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         <Text style={styles.TicketDate}>{moment(item.startDate).format('MMM D, YYYY | h:mm A')}</Text>
         <View style={styles.TicketDescContainer}>
           <View style={styles.TicketDesc}>
-            <Text style={styles.TicketTournament}>{item.name}</Text>
+            <Text style={styles.TicketTournament} numberOfLines={1} ellipsizeMode={'tail'}>{item.name}</Text>
             <Text style={styles.TicketType}>{item.type}</Text>
           </View>
         </View>

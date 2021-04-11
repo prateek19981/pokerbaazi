@@ -193,7 +193,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
               <>
                 { item.StatusSubText ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]}/>
                   : <View style={styles.Dashed}>
-                    <Text ellipsizeMode="clip" numberOfLines={1}>- - - - - - - - - - - - - - - - - - - - - - - - - - - -</Text>
+                    <Text ellipsizeMode="clip" numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - - - - - - - - - - -</Text>
                   </View>
                 }
               </>
@@ -202,7 +202,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         </View>
         <View style={styles.ChangeButtonContainer}>
           <Button
-            title= {kycRemainingSteps.kycRemainingStep ? "START YOUR KYC NOW" : 'VIEW YOUR KYC DETAILS'}
+            title= {kycRemainingSteps.kycRemainingStep === 3 ? "START YOUR KYC NOW" : kycRemainingSteps.kycRemainingStep > 0 ? 'COMPLETE YOUR KYC NOW' : 'VIEW YOUR KYC DETAILS'}
             type="solid"
             raised={true}
             disabled={isInitiatingKyc}

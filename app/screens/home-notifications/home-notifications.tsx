@@ -80,7 +80,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
           <View style={styles.NotificationHeader}>
             <View style={styles.NotificationHeaderLeft}>
               <NotificationIcon size={16} style={styles.NotificationIcon}/>
-              <Text style={styles.NotificationHeaderText}>{item.title}</Text>
+              <Text style={styles.NotificationHeaderText} ellipsizeMode={'tail'} numberOfLines={1}>{item.title}</Text>
             </View>
             <View style={styles.NotificationHeaderRight}>
               <Text style={styles.DateText}>{finalDate}</Text>
@@ -88,9 +88,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
           </View>
         </View>
         <View style={styles.NotificationBody}>
-          <View style={styles.NotificationBodyContainer}>
-            <Text style={styles.NotificationDetailText}>{item.description}</Text>
-          </View>
+          <Text style={styles.NotificationDetailText}>{item.description}</Text>
         </View>
       </CardView>
     )
@@ -130,9 +128,10 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   )
 
   const onRefresh = async () => {
+    if (isRefreshing || isScrollLoading || initalLoader) return
     setIsRefreshing(true)
     setIsMarked(false)
-    ref.offset = ref.offset + 1
+    ref.offset = 0
     await fetchNotifications(ScreenID, ref.offset)
     setIsRefreshing(false)
   }
@@ -140,12 +139,13 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const renderFooterListComponent = () => {
     return (
       isScrollLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={colors.palette.blue04} />
       </View> : null
     )
   }
 
   const onEndReached = async () => {
+    if (isRefreshing || isScrollLoading || initalLoader) return
     if (totalRecords > notifications.length) {
       ref.offset = ref.offset + 1
       setIsScrollLoading(true)
@@ -176,6 +176,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
+              removeClippedSubviews={true}
             />
           </View>
         )}

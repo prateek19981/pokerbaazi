@@ -86,6 +86,11 @@ export const styles = StyleSheet.create({
     bottom: 20
   } as TextStyle,
 
+  DashedText: {
+    color: colors.palette.grey,
+    fontSize: 16
+  } as TextStyle,
+
   ChangeButtonContainer: {
     marginTop: 36,
     marginHorizontal: 30
