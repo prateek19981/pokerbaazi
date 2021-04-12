@@ -7,11 +7,19 @@ import {
   View,
   Platform,
 } from 'react-native'
-import { styles } from './lobby-leaderboard.styles'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import moment from 'moment'
+import { get } from 'lodash'
+import { split } from 'ramda'
+import { observer } from 'mobx-react-lite'
+import { Picker } from '@react-native-picker/picker'
 import { useNavigation } from '@react-navigation/native'
+import DateTimePickerModal from "react-native-modal-datetime-picker"
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+
 import { colors, Icon } from '@theme'
+import { styles } from './lobby-leaderboard.styles'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+
 import {
   LoadProgress,
   ScreenHeader,
@@ -19,21 +27,18 @@ import {
   useToaster,
   SwipeModal, GenericErrorLottie,
 } from '@components'
+
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
+import { translate } from '../../../i18n'
+import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
+import { CustomImage } from '../../../components/custom-image/custom-image'
+import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
+
 import LeaderBoardOne from '../assets/winner-one-icon.svg'
 import LeaderBoardTwo from '../assets/winner-two-icon.svg'
 import LeaderBoardThree from '../assets/winner-three-icon.svg'
-import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
-import { split } from 'ramda'
-import { translate } from '../../../i18n'
-import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
-import { CustomImage } from '../../../components/custom-image/custom-image'
-import DateTimePickerModal from "react-native-modal-datetime-picker"
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
-import moment from 'moment'
-import { Picker } from '@react-native-picker/picker'
-import { get } from 'lodash'
 
 const noResultsImage = images['image_no_results']
 const prizeIcon = images['image_buyIn_icon']
@@ -56,7 +61,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const rootStore = useStores()
   const [floatView, setFloatView] = useState(true)
   const flatListRef = useRef<FlatList>()
-  // const [date, setDate] = useState(new Date())
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [date, setDate] = useState('')
   const [mode, setMode] = useState('date')
@@ -67,13 +71,12 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState()
-  const [selectedTime, setSelectedTime] = useState()
+  const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
-  const [active, setActive] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const {
-    isLoading,
     leaderboardTypeDetails,
     leaderboarduserlist,
     fetchLeaderBoardUserLists,
@@ -83,11 +86,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     startDate,
     setSelectedLeaderboardListIndex,
     topUsers,
-    updateLoaderStatus,
     clearRequests,
     removeRequest,
     resetLeaderboardUser,
-    showDialog,
+    showDialog
   } = rootStore.LeaderBoardStore
 
   const intialFilter = () => {
@@ -116,11 +118,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        updateLoaderStatus(true)
+        setIsLoading(true)
         const filter = intialFilter()
         await fetchLeaderBoardUserLists(ScreenID, gameType, filter)
-        updateLoaderStatus(false)
-        // setActive(true)
+        setIsLoading(false)
       })()
       return () => {
         task.cancel()
@@ -142,9 +143,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const selectionDoneDateOnly = (itemIndex) => {
     (async () => {
-      updateLoaderStatus(true)
+      setIsLoading(true)
       await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { index: itemIndex, date: date })
-      updateLoaderStatus(false)
+      setIsLoading(false)
     })()
     setShow(false)
     setSelectedIndexPicker(itemIndex)
@@ -194,12 +195,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     return msgTitle
   }
 
-  // useEffect(() => {
-  //   if (!showTourneyLoader && isLoading) {
-  //     setShowTourneyLoader(true)
-  //   }
-  // }, [isLoading])  // need to check who add these
-
   const openInfoModal = () => {
     setIsvisible(true)
   }
@@ -239,9 +234,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const selectionDone = (itemIndex) => {
     (async () => {
-      updateLoaderStatus(true)
+      setIsLoading(true)
       await fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: date, time: selectedTime })
-      updateLoaderStatus(false)
+      setIsLoading(false)
     })()
     setShow(false)
     setSelectedIndexPicker(itemIndex)
@@ -249,9 +244,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onViewRef = React.useRef(({ viewableItems }) => {
     const currentIndex = viewableItems.findIndex((item) => {
-      // console.log('abc', item)
       return item.item.rank === currentUser.rank
-
     })
     if (currentIndex > -1 && floatView) {
       setFloatView(false)
@@ -355,7 +348,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   )
 
   return (
-    // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.Container}>
       <ScreenHeader title={`${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
       {leaderboardTypeDetails && isLoading ? <LoadProgress /> : (
@@ -371,7 +363,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
           </View>
           { leaderboarduserlist.length
-            // active &&
             ? <View style={styles.WinnerTopContainer}>
               <View style={styles.TopWinnerView}>
                 <View style={styles.BadgeInnerView}>
@@ -462,7 +453,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 </View>
                 : null}
             {
-              // active &&
               <FlatList
                 viewabilityConfig={viewConfigRef.current}
                 onViewableItemsChanged={onViewRef.current}
@@ -531,7 +521,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             )}
             customCancelButtonIOS={props1 => null}
             customHeaderIOS={props1 => null}
-            // customConfirmButtonIOS={props1 => null}
             pickerContainerStyleIOS={{ padding: 15, paddingBottom: 0 }}
             modalStyleIOS={{ justifyContent: 'center' }}
             isVisible={isDatePickerVisible}
@@ -539,8 +528,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             type={datePickerType} // custom property to check picker type date| datetime|time
             headerTextIOS={"Select a date for LeaderBoard"}
             display={Platform.OS === 'ios' ? 'inline' : 'default'}
-            // onHide={handleConfirm}
-            // collapsable={true}
             minimumDate={new Date(`${leaderboardTypeDetails?.startDate}`)}
             maximumDate={new Date(`${leaderboardTypeDetails?.endDate}`)}
             onConfirm={handleConfirm}

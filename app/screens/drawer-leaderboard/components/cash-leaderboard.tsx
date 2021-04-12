@@ -7,15 +7,19 @@ import {
   InteractionManager,
 } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { colors, Icon } from '@theme'
 import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
-import { useStores } from '@models'
+
 import { convertNumberToCommasKLC, images } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { styles } from '../components/leaderboard-tab.style'
 import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { translate } from '../../../i18n'
+
+import { useStores } from '@models'
+
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
@@ -31,8 +35,9 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
   const [active, setActive] = useState(false)
   const [leaderboardGroup, setLeaderboardGroup] = useState([])
   const [filter, setFilter] = useState('all')
+  const [isLoading, setIsLoading] = useState(true)
+
   const {
-    isLoading,
     fetchHeader,
     updateHeaderOnClick,
     updateleaderboardTypeDetails,
@@ -46,7 +51,9 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
+        setIsLoading(true)
         await fetch()
+        setIsLoading(false)
       })()
     })
     return () => { task.cancel() }
@@ -57,11 +64,8 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
   }, [cashData])
 
   useEffect(() => {
-
     if (filter === 'texas') {
       const texasHoldem = cashData.filter((item) => {
-        // console.log("item", item)
-
         return item.gameType === 'texas'
       })
       setLeaderboardGroup(texasHoldem)

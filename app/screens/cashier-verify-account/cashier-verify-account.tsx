@@ -129,6 +129,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
 
   const onOtpSubmitHandler = async (otp) => {
     // API Call
+    Keyboard.dismiss()
     setIsLoading(true)
     otp && await postKycVerifyEmailOtp(ScreenID, otp, () => {
       toggleOTPDialog(ScreenID, false)
