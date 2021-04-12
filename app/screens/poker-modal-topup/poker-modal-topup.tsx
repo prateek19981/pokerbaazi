@@ -29,6 +29,24 @@ interface PokerModalTopUpProps {
   gameId: number
 }
 
+enum ERROR_CODE {
+  SUCCESS = 0,
+  INSUFFICIENT_BALANCE = 101,
+  MAXIMUM_BALANCE = 102,
+  OVERRIDE = 103,
+  NO_BALANCE = 104,
+  NOT_AVAILABLE = 105
+}
+
+interface ToupDataRef {
+  minBuyIn: number,
+  maxBuyIn: number,
+  isTopUpAllowed: boolean,
+  sliderContent: string,
+  override: boolean,
+  errorCode: ERROR_CODE,
+}
+
 const activeOpacity = 0.6
 
 const PokerModalTopupComponent = memo(
@@ -54,12 +72,13 @@ const PokerModalTopupComponent = memo(
 
     const balanceTextRef = useRef<TextInput>(null)
 
-    const topUpData = useRef({
+    const topUpData = useRef<ToupDataRef>({
       minBuyIn: 0,
       maxBuyIn: 0,
       isTopUpAllowed: false,
       sliderContent: '',
       override: false,
+      errorCode: 0,
     }).current
 
     const setBalance = useRef(balance => {
@@ -105,7 +124,7 @@ const PokerModalTopupComponent = memo(
       Keyboard.dismiss()
     }).current
 
-    const setTopUpData = useRef((minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string) => {
+    const setTopUpData = useRef((minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => {
       minBuyInText.current.setNativeProps({ text: `${minBuyIn}` })
       maxBuyInText.current.setNativeProps({ text: `${maxBuyIn}` })
 
@@ -115,6 +134,7 @@ const PokerModalTopupComponent = memo(
       sliderRef.current && sliderRef.current.setValue(maxBuyIn)
       topUpData.isTopUpAllowed = isTopUpAllowed
       topUpData.override = override
+      topUpData.errorCode = errorCode
 
       topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
     }).current
@@ -323,10 +343,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   const currGameState = useRef(null)
 
   const updateModalUI = useCallback((data) => {
-    const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, override } = data
-
-    // const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
-    // const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+    const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, override, errorCode } = data
 
     if (userStake || userStake === 0) {
       topUpModalRef.current.setBalance(userStake)
@@ -336,7 +353,8 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       gameMaxBuyIn,
       isTopUpAllowed,
       override,
-      topUpAvailabilityMessage
+      topUpAvailabilityMessage,
+      errorCode
     )
 
     if (isTopUpAllowed && gameMaxBuyIn) {

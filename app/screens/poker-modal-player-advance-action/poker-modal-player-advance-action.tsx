@@ -95,7 +95,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
             key={button.key}
             isChecked={button.key === selectedKey}
             title={button.title + `${button.displayAmount ? ' ' + button.displayAmount : ''}`}
-            onPress={() => advanceActionRequest(button)} />
+            onPress={() => { advanceActionRequest(button) }}
+          />
         ))}
       </Animated.View>
     </View>

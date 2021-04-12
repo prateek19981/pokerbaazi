@@ -73,7 +73,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   }, [])
 
   const setIcon = useRef((icon: string, deckType?: string) => {
-    if (imageRef.current && icon !== iconRef.current) {
+    if (imageRef.current && (icon !== iconRef.current || deckType !== deckTypeRef.current)) {
 
       iconRef.current = icon
 
@@ -88,7 +88,6 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
 
   const setDeckType = useRef((deckType: string) => {
     if (deckType) {
-      deckTypeRef.current = deckType
       setIcon(iconRef.current, deckType)
     }
   }).current

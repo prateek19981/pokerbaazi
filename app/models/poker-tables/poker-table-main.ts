@@ -360,10 +360,6 @@ const pokerTableMainViews = (self) => ({
     }
   },
 
-  getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount, false, true, false)
-  }
-
 })
 
 const pokerTableMainProps = {
