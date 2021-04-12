@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
 import {
+  INVALID_CREDENTIALS,
   PASSWORD_EXPIRED,
   PHONE_NOT_VERIFIED,
   USER_NOT_FOUND,
@@ -37,7 +38,11 @@ export const useUpdateExpiredPassword = () => {
 
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      if ('errCode' in apiError && apiError.errCode === INVALID_CREDENTIALS.errCode) {
+        addSnackbar('Invalid current password', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      }
     }
     setIsloading(false)
   }, [apiError])
