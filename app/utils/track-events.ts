@@ -8,7 +8,7 @@ import analytics from '@react-native-firebase/analytics'
 import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
 
 // TODO: Remove console logs from this file
 
@@ -259,10 +259,8 @@ const requestUserPermission = async () => {
     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
-  if (enabled) {
-    return true
-  }
-  return false
+  return enabled
+
 }
 
 export const loadFirebaseMessagingTokenFromAsync = async () => {

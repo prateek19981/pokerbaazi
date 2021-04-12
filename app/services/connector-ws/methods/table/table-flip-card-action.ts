@@ -1,4 +1,5 @@
-import { TableConnector, Sentry } from '@services'
+import { TableConnector } from '@services'
+import { Sentry } from '../../../sentry'
 
 // @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {

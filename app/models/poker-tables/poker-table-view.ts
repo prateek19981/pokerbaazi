@@ -134,6 +134,18 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('error', (data) => {
+      console.log('error', data)
+      if (isAlive(self)) {
+        self.setConnectStatus(CONNECT_STATUS.ERROR)
+        if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+          self.rootStore.PokerTables.setLoadUserTables(true)
+          self.rootStore.PokerTables.removeTable(self)
+        }
+      }
+    })
+
+    self.connector.on('connect_error', (data) => {
+      console.log('connect_error', data)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {

@@ -2,7 +2,7 @@ import * as Device from 'expo-device'
 import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
 import { getDisplayVersion } from './version'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
 
 const getAppType = (): number => {
   try {

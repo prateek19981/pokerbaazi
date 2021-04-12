@@ -4,7 +4,7 @@ import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
 import { getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
-import { Sentry } from '@services'
+import { Sentry } from '../../sentry'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {

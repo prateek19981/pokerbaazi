@@ -1,4 +1,4 @@
-import { Sentry } from '@services'
+import { Sentry } from '../../../sentry'
 import { TableConnector } from '../../connector'
 
 // @ts-ignore

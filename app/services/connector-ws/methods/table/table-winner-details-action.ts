@@ -1,5 +1,5 @@
-import { TableConnector, Sentry } from '@services'
-
+import { TableConnector } from '@services'
+import { Sentry } from '../../../sentry'
 import _ from 'lodash'
 
 // @ts-ignore
