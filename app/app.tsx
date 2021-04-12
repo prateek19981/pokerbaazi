@@ -1,32 +1,21 @@
-import './i18n'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
+import AsyncStorage from '@react-native-community/async-storage'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
-import * as Sentry from "@sentry/react-native"
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
-
-import {
-  Device,
-  initImages,
-  initSounds,
-  initFirebaseMessaging,
-  setRootNavigation,
-  useBackButtonHandler,
-  RootNavigation,
-  Storage,
-} from '@utils'
-
+import { Device, initImages, initSounds, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
 import { Toaster } from '@components'
-import AsyncStorage from '@react-native-community/async-storage'
+import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import './i18n'
 
 ReactScreens.enableScreens()
 

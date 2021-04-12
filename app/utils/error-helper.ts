@@ -1,5 +1,5 @@
 import Device from './device'
-import * as Sentry from "@sentry/react-native"
+import { Sentry } from '@services'
 
 const Messages = {
   "100": {
@@ -41,7 +41,7 @@ const Messages = {
 }
 
 export function getMessage(apiError): string {
-  if (!Device.isDebug) Sentry.captureMessage(JSON.stringify(apiError))
+  Sentry.log(JSON.stringify(apiError))
 
   if (apiError?.errCode && Messages[apiError.errCode]) {
     // Show custom message if available

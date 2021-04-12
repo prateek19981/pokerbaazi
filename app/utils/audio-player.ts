@@ -1,9 +1,9 @@
 import RNSound from 'react-native-sound'
-import * as Sentry from "@sentry/react-native"
 import { config } from '@config'
 import Device from './device'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
+import { Sentry } from '@services'
 const sounds = {
   check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), count: 1 },
   fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), count: 1 },
@@ -137,11 +137,11 @@ export const playSound = async (id: string, force = false): Promise<Sound | void
       sound.replay(force)
       return sound
     } else {
-      if (!Device.isDebug) Sentry.captureMessage(JSON.stringify({ id, error: 'Audio was not found' }))
+      Sentry.log(JSON.stringify({ id, error: 'Audio was not found' }))
       console.error('Audio was not found: ', id)
     }
   } catch (err) {
-    if (!Device.isDebug) Sentry.captureMessage(JSON.stringify({ id, err }))
+    Sentry.log(JSON.stringify({ id, err }))
     console.error(err)
   }
 }

@@ -10,13 +10,12 @@
 import * as React from 'react'
 import App from './app/app'
 import { Device } from '@utils'
-import { config } from '@config'
-import * as Sentry from '@sentry/react-native'
+import { Sentry } from '@services'
 
 let RootComponent = App
 
 if (!Device.isDebug) {
-  Sentry.init(config.SENTRY_CONFIG)
+  Sentry.init()
   const codePush = require('react-native-code-push')
   RootComponent = codePush({
     checkFrequency: codePush.CheckFrequency.MANUAL,

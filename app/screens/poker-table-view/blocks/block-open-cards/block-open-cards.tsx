@@ -7,7 +7,7 @@ import { distanceToTable, perspective, scaleRatio, size, styles } from './block-
 import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 import { CardType } from './components/card.props'
-import * as Sentry from "@sentry/react-native"
+import { Sentry } from '@services'
 
 const center = {
   y: Device.tableHeight / 2 - size.height / 2,
@@ -459,7 +459,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           const meta = metadata.items[id]
 
           if (!card && !Device.isDebug) {
-            Sentry.captureMessage(`Card not found: ${card}, Old cards: ${tempOldCards}, New cards: ${newCards}, timestamp: ${Date.now()}`)
+            Sentry.log(`Card not found: ${card}, Old cards: ${tempOldCards}, New cards: ${newCards}, timestamp: ${Date.now()}`)
           }
 
           if (card && meta) {
