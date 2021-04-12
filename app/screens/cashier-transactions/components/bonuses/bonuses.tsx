@@ -88,8 +88,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}

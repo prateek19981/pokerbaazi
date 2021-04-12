@@ -96,8 +96,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}

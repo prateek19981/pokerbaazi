@@ -23,11 +23,11 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
 
   return (
     <View style={[styles.Container, containerStyle]}>
-      {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
-      {isImage && <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />}
       {title &&
       <Text style={styles.ErrorTitle}>{title}</Text>
       }
+      {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
+      {isImage && <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />}
       {detail &&
       <Text style={styles.ErrorDetail}>{`${detail}`}</Text>
       }

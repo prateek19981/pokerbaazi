@@ -98,8 +98,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}

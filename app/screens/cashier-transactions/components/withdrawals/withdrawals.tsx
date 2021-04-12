@@ -108,8 +108,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
