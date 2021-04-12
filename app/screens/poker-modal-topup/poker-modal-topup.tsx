@@ -344,23 +344,32 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const updateModalUI = useCallback((data) => {
     const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, override, errorCode } = data
+    let _gameMinBuyIn, _gameMaxBuyIn
+
+    if (gameMinBuyIn > gameMaxBuyIn || Math.floor(gameMinBuyIn) === Math.floor(gameMaxBuyIn)) {
+      _gameMaxBuyIn = Math.floor(gameMaxBuyIn)
+      _gameMinBuyIn = Math.floor(gameMaxBuyIn)
+    } else {
+      _gameMaxBuyIn = Math.floor(gameMaxBuyIn)
+      _gameMinBuyIn = Math.ceil(gameMinBuyIn)
+    }
 
     if (userStake || userStake === 0) {
       topUpModalRef.current.setBalance(userStake)
     }
 
-    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(gameMinBuyIn,
-      gameMaxBuyIn,
+    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(_gameMinBuyIn,
+      _gameMaxBuyIn,
       isTopUpAllowed,
       override,
       topUpAvailabilityMessage,
       errorCode
     )
 
-    if (isTopUpAllowed && gameMaxBuyIn) {
-      sliderContent.current = `${gameMaxBuyIn}`
-      topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
-      topUpModalRef.current.setSliderContent(gameMaxBuyIn)
+    if (isTopUpAllowed && _gameMaxBuyIn) {
+      sliderContent.current = `${_gameMaxBuyIn}`
+      topUpModalRef.current.setTopUpInput(_gameMaxBuyIn)
+      topUpModalRef.current.setSliderContent(_gameMaxBuyIn)
     }
 
     topUpModalRef.current.setIsLoading(false)

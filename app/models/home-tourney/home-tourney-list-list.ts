@@ -105,19 +105,3 @@ export const HomeTourneyListModel = types
 
     }),
   }))
-  .actions(self => ({
-    subscribe: flow(function*(lobbyType: number) {
-      const listener = (type, event, data) => self.updateList(data)
-      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
-      yield self.fetch(lobbyType)
-      return unsubscribe
-    })
-  }))
-  .actions(self => ({
-    subscribeRt: flow(function*(lobbyType: number) {
-      const listener = (type, event, data) => self.updateList(data)
-      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
-      yield self.fetchRegisteredTourney(lobbyType)
-      return unsubscribe
-    })
-  }))

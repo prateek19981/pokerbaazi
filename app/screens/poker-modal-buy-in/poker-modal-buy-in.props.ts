@@ -1,4 +1,5 @@
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 
 export interface PokerModalBuyInComponentProps {
   resetTimer: () => void
@@ -7,8 +8,10 @@ export interface PokerModalBuyInComponentProps {
   gameBigBlind: number
   gameSmallBlind: number
   gameId: number
+  onModalHide: () => void
 }
 
 export interface PokerModalBuyInProps {
-  componentsRef: SharedComponentsRef
+  table: PokerTableView
+  sharedComponents: SharedComponentsRef
 }

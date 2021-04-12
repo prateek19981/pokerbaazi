@@ -154,6 +154,7 @@ const WalletTransactionModel = types
         updateTransData(newData, type, subType, screenId)
         updateTotalPages(get(data, ['total_records'], 0), screenId)
       } catch (error) {
+        toggleRevertStatus(false)
         self.isWalletTransactionLoading = false
         self.snackbars.put({
           id: screenId,
