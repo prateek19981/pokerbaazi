@@ -139,6 +139,11 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       return
     }
 
+    if (formState.inputValues.currentPassword === formState.inputValues.newPassword) {
+      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.newPassword, errorMsg: 'New and old password cannot be same', input: 'newPassword' })
+      return
+    }
+
     errors = validate(passwordEqualityConstraints, {
       password: formState.inputValues.newPassword,
       confirmPassword: formState.inputValues.confirmPassword,

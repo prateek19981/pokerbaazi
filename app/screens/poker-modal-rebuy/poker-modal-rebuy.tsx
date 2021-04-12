@@ -41,7 +41,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   const setCountDown = useRef(value => {
     countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
-    circularProgressRef.current.animate(100 * value / reBuyData.time, 500)
+    circularProgressRef.current && circularProgressRef.current.animate(100 * value / reBuyData.time, 500)
   }).current
 
   const resetTimer = useRef(() => {

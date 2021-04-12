@@ -71,7 +71,7 @@ export const Carousel = memo((props: CarouselProps) => {
   })()).current
 
   const setPointerEvents = (index, isEnabled) => {
-    self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
+    self.refs[index] && self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
   }
 
   const setRef = (ref, index) => {

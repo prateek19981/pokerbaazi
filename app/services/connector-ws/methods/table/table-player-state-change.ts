@@ -13,12 +13,12 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   result.seatId = this.parseInt(source.tableIndex)
 
   if (this.parseInt(source.status) === 2) {
-
-    result.status = 'disconnected'
-    result.timestamp = source.timestamp
-
-    // Animation events
-    this.fireAnimationEvent('table-player-status', result)
+    //
+    // result.status = 'disconnected'
+    // result.timestamp = source.timestamp
+    //
+    // // Animation events
+    // this.fireAnimationEvent('table-player-status', result)
 
   } else {
     if (this.parseInt(source.status) === 3) {

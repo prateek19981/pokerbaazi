@@ -33,6 +33,7 @@ export const DURATION_BLOCKS = {
   WINNER_HIDE: WINNING_SHOW_DURATION - WINNING_HIDE_DURATION,
   WINNER_END: WINNING_SHOW_DURATION,
 
+  OPEN_CARDS_OPEN: 8000,
   OPEN_CARDS_HIGHLIGHT: 100,
   OPEN_CARDS_RESET_START: 0,
   OPEN_CARDS_RESET_END: 500,
@@ -101,8 +102,9 @@ const EVENTS_EXPIRY = {
   'table-deal-cards-open-cards': DURATION_BLOCKS.DEAL_CARDS_OPEN,
   'table-deal-cards-deal-cards': DURATION_BLOCKS.DEAL_CARDS_DEALING,
   'table-deal-cards-remove-cards': DURATION_BLOCKS.DEAL_CARDS_REMOVE,
-  'table-open-cards-open': 8000,
-  'table-open-cards-highlight': DURATION_BLOCKS.DEAL_CARDS_DEALING,
+
+  'table-open-cards-open': DURATION_BLOCKS.OPEN_CARDS_OPEN,
+  'table-open-cards-highlight': DURATION_BLOCKS.OPEN_CARDS_HIGHLIGHT,
 
   'table-shift-seats': DURATION_BLOCKS.SHIFT_SEATS,
   'table-winner-show': DURATION_BLOCKS.WINNER_END,

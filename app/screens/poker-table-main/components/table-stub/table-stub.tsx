@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useStores } from '@models'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage, CustomImageBackground } from '@components'
@@ -10,6 +10,10 @@ import { translate } from '@translate'
 export const TableStub: React.FunctionComponent = () => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const onButtonPress = useRef(() => {
+    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+  }).current
 
   return (
     <CustomImageBackground
@@ -24,7 +28,7 @@ export const TableStub: React.FunctionComponent = () => {
       />
       <View style={styles.TableContentContainer}>
         <Text style={styles.TableText}>{translate('tableErrorMessages.noTableToShow')}</Text>
-        <TouchableOpacity onPress={navigation?.goBack} style={styles.TableButton}>
+        <TouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
           <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
         </TouchableOpacity>
       </View>

@@ -42,7 +42,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   } = rootStore.WithDrawStore
 
   const {
-    isRevertSuccessful,
     revertTransaction,
   } = rootStore.WalletTransactionStore
   useToaster(ScreenID, rootStore.WithDrawStore)

@@ -54,7 +54,11 @@ export const styles = StyleSheet.create({
     top: 0,
   },
 
-  SpecialText: { fontSize: 12, fontFamily: fonts.regular, color: colors.palette.grey9E },
+  SpecialText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey9E
+  },
 
   ContentPadding: {
     paddingHorizontal: 16,
@@ -192,6 +196,6 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.4,
     shadowRadius: 2,
 
-    elevation: 4,
+    // elevation: 4,
   }
 })

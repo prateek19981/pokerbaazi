@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, Text, View } from 'react-native'
 import { styles } from './poker-modal-player-post-blinds.styles'
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { useStores } from '@models'
@@ -55,7 +55,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   }, [isChecked, gameState.state])
 
   return (
-    <View ref={containerRef} style={styles.Container} pointerEvents={'none'} >
+    <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
         <CheckboxButtonGlow
           containerStyle={styles.Button}
@@ -63,6 +63,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
           title={'Post Blinds'}
           onPress={onPostBlindPress}
         />
+        <Text style={styles.PostBlindText}>Waiting for blinds</Text>
       </Animated.View>
     </View>
   )
