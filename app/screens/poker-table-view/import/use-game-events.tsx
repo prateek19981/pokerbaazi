@@ -611,7 +611,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-block-user') {
-      sharedComponents.buyIn.current && sharedComponents.buyIn.current.hide()
+      modals.buyIn.current && modals.buyIn.current.hide()
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
@@ -620,7 +620,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-buy-in-open') {
-      sharedComponents.buyIn.current && sharedComponents.buyIn.current.show(gameState, null, true)
+      modals.buyIn.current && modals.buyIn.current.show(gameState, null, true, currentTableIndex)
     }
 
     else if (event === 'table-player-tab-timer-show') {
