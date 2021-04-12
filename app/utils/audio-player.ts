@@ -3,7 +3,8 @@ import { config } from '@config'
 import Device from './device'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
+
 const sounds = {
   check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), count: 1 },
   fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), count: 1 },

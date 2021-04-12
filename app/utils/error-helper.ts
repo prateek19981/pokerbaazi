@@ -1,5 +1,5 @@
 import Device from './device'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
 
 const Messages = {
   "100": {
