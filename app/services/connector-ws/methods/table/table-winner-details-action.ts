@@ -32,6 +32,8 @@ function getFormattedCards(this: TableConnector, cards: any) {
         if (item === 'card_back') {
           result.push('CB')
         } else if (item === '0' || item === '1' || item === 'null' || item === 'undefined') {
+        } else if (item === 'null') {
+          result.push(null)
         } else {
           const cardsSplitted = item.split('_')
           const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
