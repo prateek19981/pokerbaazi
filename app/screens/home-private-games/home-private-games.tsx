@@ -224,7 +224,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const getEmptyComponent = () => {
     return (
       <GenericErrorLottie
-        title={translate(`emptyStateMessages.noGamesAvailableHeading`)}
+        title={translate(`emptyStateMessages.noPrivateTablesHeading`)}
         detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
         lottieSource={noResultsImage}
