@@ -60,7 +60,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
-  const unsubscribe = useRef(null)
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
 
@@ -75,35 +74,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   useEffect(() => {
-    // if (store.PokerTables.isTransitionComplete) {
-    //   store.PokerTables.setTransitionComplete(false)
-    // }
+    InteractionManager.runAfterInteractions(async () => {
+      if (store.isLobbyConnected) {
+        await store.HomeCashGamesGroups.fetch(gameListType)
+        setFetchingData(false)
+      }
+    })
     return () => {
       store.HomeCashGamesGroups.clearList()
     }
-  }, [])
-
-  useFocusEffect(useCallback(() => {
-    const attachListener = async() => {
-      if (unsubscribe.current) {
-        unsubscribe.current = await store.HomeCashGamesGroups.subscribe(gameListType, false)
-      }
-    }
-    attachListener().then(() => {})
-    return () => {
-      unsubscribe.current && unsubscribe.current()
-    }
-  }, []))
-
-  useEffect(() => {
-    InteractionManager.runAfterInteractions(async () => {
-      if (store.isLobbyConnected) {
-        unsubscribe.current = await store.HomeCashGamesGroups.subscribe(gameListType)
-        setFetchingData(false)
-      } else {
-        unsubscribe.current && unsubscribe.current()
-      }
-    })
   }, [store.isLobbyConnected])
 
   const renderPopover = () => (

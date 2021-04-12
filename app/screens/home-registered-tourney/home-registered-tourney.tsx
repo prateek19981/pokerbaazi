@@ -29,7 +29,6 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
   const {
     isLoading,
     fetchRegisteredTourney,
-    subscribeRt,
     clearRegisteredTourneyList,
     rtList
   } = store.HomeTourneysList
@@ -41,7 +40,6 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
   const self = useRef({
     isLoading,
     isRefreshing,
-    unsubscribe: null,
   }).current
 
   self.isLoading = isLoading
@@ -68,8 +66,7 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribeRt(LobbyType.tourney)
-
+      await fetchRegisteredTourney(LobbyType.tourney)
       timer.current = setTimeout(() => {
         setMount(true)
       }, 200)
@@ -83,11 +80,8 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
     return () => {
       task.cancel()
       clearTimeout(timer.current)
-      if (self.unsubscribe) {
-        self.unsubscribe()
-      }
     }
-  }, [self, subscribeRt, props.navigation])
+  }, [self, props.navigation])
 
   const isPlaceholderVisible = !isMount || isLoading
 
