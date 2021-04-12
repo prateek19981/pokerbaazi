@@ -81,6 +81,7 @@ import {
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
   DrawerMyCareer,
+  DrawerAddEmail,
   HomePrivateGames,
   HomePrivateGamesJoinTableModal,
   HomePrivateGamesCreateTableModal,
@@ -253,6 +254,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerHandHistorySession" component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="DrawerMyCareer" component={DrawerMyCareer} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerAddEmail" component={DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CahierPaymentStatus" component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierNetBanking" component={CashierNetBanking} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddUpi" component={CashierAddUpi} options={styles.mainScreenConfig}/>

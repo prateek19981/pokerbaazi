@@ -150,8 +150,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           setCreds({ ...creds, 'custom_mfa': otp })
           break
         case FlowType.SignUpCredential:
-          signUpWithOTP({ ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
-          break
         case FlowType.SignInProvider:
         case FlowType.SignUpProvider:
           setCreds({ ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
@@ -170,9 +168,9 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
-        case FlowType.SignUpCredential:
           sendOTP(phoneNo, countryCode)
           break
+        case FlowType.SignUpCredential:
         case FlowType.SignInCredential:
         case FlowType.SignInProvider:
         case FlowType.SignUpProvider:

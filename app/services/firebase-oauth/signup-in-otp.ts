@@ -6,13 +6,13 @@
 import { Observable, of } from "rxjs"
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from "./config"
 import { OauthApiError } from "./oauth-errors"
-import { API_NOT_IMPLEMENTED } from "./oauth-errors/err-codes"
+import { API_NOT_IMPLEMENTED, MFA_REQUIRED } from './oauth-errors/err-codes'
 import { ajax } from "rxjs/ajax"
-import { map, mergeMap } from "rxjs/operators"
+import { catchError, map, mergeMap } from 'rxjs/operators'
 import { makeFirebaseSession, sendOTP, validateAjaxResp } from "./util"
 import { SignInOtp } from "./types/sign-in/sign-in-otp"
 import { MfaChannels } from "./types/others/mfa-helper"
-import { SignInOTPType } from "./api-types"
+import { SignInOTPType, SignUpFlowTypes } from './api-types'
 import { SignUpOtp } from './types/sign-up/sign-up-otp'
 import { config } from '@config'
 /**
@@ -105,5 +105,33 @@ export function signUpOtp(signUpOtp: SignUpOtp) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(signUpOtp),
-  }).pipe(mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)))
+  }).pipe(
+    mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
+    catchError(err => {
+      // get the data from response
+
+      // this is an API error
+      // check for the MFA code
+      // if yes return {Observable} with value MFA stating we are in MFA flow
+      if ("errCode" in err && err.errCode === MFA_REQUIRED.errCode)
+      {
+        // check server support for Custom MFA
+        // check the default set
+        if ((SERVER_MFA_SUPPORT === "custom" || SERVER_MFA_SUPPORT === "both") && DEFAULT_MFA === "custom")
+        {
+          const mfaChannels: MfaChannels = {
+            phno: signUpOtp.phno
+          }
+
+          // send new observable back to the front en
+          return sendOTP({ 'mfa_channels': mfaChannels }, false).pipe(map(_ => ({ 'mfa_flow': "CUSTOM_MFA" })), map(_ => _ as SignUpFlowTypes))
+        } else
+          // server doesn't support custom MFA , or the default is not set to custom
+          // we are returning with Firebase MFA Flow
+          return of<SignUpFlowTypes>({ 'mfa_flow': "FIREBASE_MFA", userInfo: { phno: signUpOtp.phno } })
+      }
+      // throw the error as is
+      throw err
+    })
+  )
 }

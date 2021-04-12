@@ -17,10 +17,10 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()
-  const { apiError, apiStatus, sendOTP, signUpWithOTP } = useSignUpOTP()
+  const { apiError, apiStatus, creds, setCreds } = useSignUpOTP()
   const [isLoading, setIsloading] = useState<boolean>(false)
+  const [validationErrors, setValidationErrors] = useState({})
   const rootStore = useStores()
-  const [creds, setCreds] = useState<SignUpOtp>(null)
   const { addSnackbar } = rootStore.ToasterStore
 
   useEffect(() => {
@@ -56,24 +56,43 @@ export const useRegisterHook = () => {
 
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.log("Error in sign up credentials", JSON.stringify(apiError))
+      if ('errCode' in apiError && apiError.errCode === USER_ALREADY_EXIST.errCode) {
+        if (apiError.data && apiError.data.length !== 0) {
+          const error = {}
+          apiError.data.forEach(field => {
+            if (field === 'username') {
+              error['username'] = 'Username already exists'
+            } else if (field === 'email') {
+              error['email'] = 'Email already exists'
+            } else if (field === 'phno') {
+              error['phno'] = 'Phone number already exists'
+            } else if (field === 'firebase_id') {
+              addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            }
+          })
+          setValidationErrors(error)
+        } else {
+          addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        }
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      }
     }
     setIsloading(false)
   }, [apiError])
 
   const submitDetails = async (phoneNumber, email, username, inviteCode?) => {
     setIsloading(true)
+    // Resetting validation errors
+    setValidationErrors({})
     const signUpParams = await getSignUpParams(inviteCode)
-    const credentials = {
+    setCreds({
       'email': email,
       'username': username,
       'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
       'extras': { ...signUpParams },
-    }
-    setCreds(credentials)
-    sendOTP(credentials, countryCode)
+    })
   }
 
-  return { isLoading, submitDetails }
+  return { isLoading, submitDetails, validationErrors }
 }

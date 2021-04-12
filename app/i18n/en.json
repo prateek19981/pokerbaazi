@@ -131,6 +131,7 @@
     "getTableLimitDataFailed": "Unable to fetch limits",
     "invalidCardsDetails": "Invalid Card Details",
     "invalidEmail": "Your given email is invalid",
+    "emailUpdated": "Email updated successfully",
     "invalidCardDetails": "Invalid card details",
     "invalidVPA": "Invalid UPI ID",
     "voluntarilyPutInPotHeader": "VPIP",

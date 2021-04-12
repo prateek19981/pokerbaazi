@@ -20,7 +20,6 @@ import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
-import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 const BUTTON_ACTIVE_OPACITY = 0.6

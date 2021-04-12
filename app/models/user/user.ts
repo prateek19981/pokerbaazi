@@ -280,6 +280,34 @@ const UserStore = types
     })
 
     /**
+     *  Update user email address
+     */
+    const updateEmail = flow(function* (screenId: string, email: string) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        yield Api.postProfileDetails({ email })
+        yield getProfileDetails(screenId, ['personal_info'])
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.SUCCESS,
+          error: 'accountApi.emailUpdated',
+        })
+        return true
+      } catch (error) {
+        let message = 'accountApi.updateProfileDetailsFailed'
+        if (error?.code === 422002) {
+          message = 'accountApi.invalidEmail'
+        }
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: message,
+        })
+        return false
+      }
+    })
+
+    /**
      *  Update user account info
      */
     const postAcccountDetails = flow(function* (screenId: string, payload: object) {
@@ -415,7 +443,8 @@ const UserStore = types
       removeRequest,
       resetData,
       setOtpError,
-      resetUrl
+      resetUrl,
+      updateEmail
     }
   })
 

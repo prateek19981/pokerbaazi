@@ -17,9 +17,9 @@ export interface GuestRegisterInviteProps {
 }
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 6, max: 16 }
-const PHONE_LENGTH = { min: 10, max: 10 }
+const CODE_LENGTH = { min: 5, max: 15 }
 const INVITE_CODE_LENGTH = { min: 4, max: 20 }
+const PHONE_LENGTH = { min: 10, max: 10 }
 
 const registrationConstraints = {
   mobile: {
@@ -27,7 +27,7 @@ const registrationConstraints = {
     length: {
       minimum: PHONE_LENGTH.min,
       maximum: PHONE_LENGTH.max,
-      message: '^Invalid mobile length',
+      message: '^Invalid mobile number',
     },
   },
   username: {
@@ -35,12 +35,14 @@ const registrationConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid username length',
+      message: '^Invalid username',
     },
   },
   email: {
     presence: true,
-    email: true,
+    email: {
+      message: "Invalid email"
+    }
   },
   inviteCode: {
     presence: true,
@@ -64,7 +66,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const { isLoading, submitDetails } = useRegisterHook()
+  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
   const { signUpCode = '' } = route.params || {}
 
   useEffect(() => {
@@ -76,14 +78,14 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(registrationConstraints, { mobile, email, username, inviteCode })
-    if (error && (error.mobile || error.email || error.username)) {
+    if (error && (error.mobile || error.email || error.username || error.inviteCode)) {
       error.inviteCode && setErrorMsgForInviteCode(error.inviteCode[0])
       error.mobile && setErrorMsgForMobile(error.mobile[0])
       error.username && setErrorMsgForUsername(error.username[0])
       error.email && setErrorMsgForEmail(error.email[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, email, username, inviteCode)
+      submitDetails(mobile, email.toLowerCase(), username.toLowerCase(), inviteCode)
     }
   }
 
@@ -104,9 +106,11 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
     setErrorMsgForEmail('')
   }
 
-  const handleUsernameChanges = (text) => {
-    setUsername(text)
-    setErrorMsgForUsername('')
+  const handleUsernameChanges = text => {
+    if (text.match(/^[a-zA-Z0-9]*$/)) {
+      setUsername(text)
+      setErrorMsgForUsername('')
+    }
   }
 
   const handleTNCBtn = () => {
@@ -171,8 +175,8 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 maxLength={PHONE_LENGTH.max}
                 returnKeyType={'done'}
                 descriptiveText="You’ll receive an OTP for verification"
-                isError={errorMsgForMobile}
-                errorText={errorMsgForMobile}
+                isError={errorMsgForMobile || validationErrors['phno']}
+                errorText={errorMsgForMobile || validationErrors['phno']}
                 value={mobile}
                 onChangeText={handleMobileChange}
                 onSubmitEditing={() => {
@@ -186,8 +190,8 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 value={email}
                 returnKeyType={'next'}
                 descriptiveText="Sincerely, no spamming"
-                isError={errorMsgForEmail}
-                errorText={errorMsgForEmail}
+                isError={errorMsgForEmail || validationErrors['email']}
+                errorText={errorMsgForEmail || validationErrors['email']}
                 onChangeText={handleEmailTextChange}
                 onSubmitEditing={() => {
                 }}
@@ -199,8 +203,8 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 value={username}
                 returnKeyType={'done'}
                 descriptiveText="Cannot be changed later. Choose wisely!"
-                isError={errorMsgForUsername}
-                errorText={errorMsgForUsername}
+                isError={errorMsgForUsername || validationErrors['username']}
+                errorText={errorMsgForUsername || validationErrors['username']}
                 onChangeText={handleUsernameChanges}
                 onSubmitEditing={() => {
                 }}

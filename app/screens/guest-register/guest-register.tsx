@@ -8,22 +8,21 @@ import { BetterInput, CardView, ScreenHeader, StatusBar } from '../../components
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from './guest-register-hook'
 import { Button } from 'react-native-elements'
-import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
+// import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
-export interface GuestRegisterProps {
-}
+export interface GuestRegisterProps {}
 
-const CODE_LENGTH = { min: 8, max: 16 }
+const CODE_LENGTH = { min: 5, max: 15 }
 const buttonActiveOpacity = 0.6
-const maxLengthMobNumber = 10
+const PHONE_LENGTH = { min: 10, max: 10 }
 
 const registrationConstraints = {
   mobile: {
     presence: true,
     length: {
-      minimum: maxLengthMobNumber,
-      maximum: maxLengthMobNumber,
-      message: '^Invalid mobile length',
+      minimum: PHONE_LENGTH.min,
+      maximum: PHONE_LENGTH.max,
+      message: '^Invalid mobile number',
     },
   },
   username: {
@@ -31,12 +30,14 @@ const registrationConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid username length',
+      message: '^Invalid username',
     },
   },
   email: {
     presence: true,
-    email: true,
+    email: {
+      message: "Invalid email"
+    }
   },
 }
 
@@ -48,7 +49,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const { isLoading, submitDetails } = useRegisterHook()
+  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -59,25 +60,27 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
       error.email && setErrorMsgForEmail(error.email[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, email, username)
+      submitDetails(mobile, email.toLowerCase(), username.toLowerCase())
     }
   }
 
-  const handleMobileTextChange = (text) => {
+  const handleMobileTextChange = text => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
     setErrorMsgForMobile('')
   }
 
-  const handleEmailTextChanges = (text) => {
+  const handleEmailTextChanges = text => {
     setEmail(text)
     setErrorMsgForEmail('')
   }
 
-  const handleUsernameChanges = (text) => {
-    setUsername(text)
-    setErrorMsgForUsername('')
+  const handleUsernameChanges = text => {
+    if (text.match(/^[a-zA-Z0-9]*$/)) {
+      setUsername(text)
+      setErrorMsgForUsername('')
+    }
   }
 
   const handleContactUsButton = () => {
@@ -103,29 +106,24 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
         // keyboardVerticalOffset={64}
         style={styles.KeyboardView}
       >
-        <ScrollView
-          contentContainerStyle={styles.ContentContainer}
-          keyboardShouldPersistTaps={'handled'}
-        >
-          <CardView
-            style={styles.Form}
-          >
-            {(!Device.isRelease || !Device.isIOS) &&
-              <View>
-                <GuestLoginProvider />
-                <Text style={styles.OptionDivider}>or</Text>
-              </View>
-            }
+        <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+          <CardView style={styles.Form}>
+            {/* {(!Device.isRelease || !Device.isIOS) && */}
+            {/*  <View> */}
+            {/*    <GuestLoginProvider /> */}
+            {/*    <Text style={styles.OptionDivider}>or</Text> */}
+            {/*  </View> */}
+            {/* } */}
             <View style={styles.Input}>
               <BetterInput
                 placeholder={'Mobile No.'}
                 keyboardType={'number-pad'}
                 leftIcon={countryCode}
-                maxLength={maxLengthMobNumber}
+                maxLength={PHONE_LENGTH.max}
                 returnKeyType={'done'}
                 descriptiveText="You’ll receive an OTP for verification"
-                isError={errorMsgForMobile}
-                errorText={errorMsgForMobile}
+                isError={errorMsgForMobile || validationErrors['phno']}
+                errorText={errorMsgForMobile || validationErrors['phno']}
                 value={mobile}
                 onChangeText={handleMobileTextChange}
               />
@@ -137,8 +135,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 value={email}
                 returnKeyType={'next'}
                 descriptiveText="Sincerely, no spamming"
-                isError={errorMsgForEmail}
-                errorText={errorMsgForEmail}
+                isError={errorMsgForEmail || validationErrors['email']}
+                errorText={errorMsgForEmail || validationErrors['email']}
                 onChangeText={handleEmailTextChanges}
               />
             </View>
@@ -148,11 +146,10 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 value={username}
                 returnKeyType={'done'}
                 descriptiveText="Cannot be changed later. Choose wisely!"
-                isError={errorMsgForUsername}
-                errorText={errorMsgForUsername}
+                isError={errorMsgForUsername || validationErrors['username']}
+                errorText={errorMsgForUsername || validationErrors['username']}
                 onChangeText={handleUsernameChanges}
-                onSubmitEditing={() => {
-                }}
+                onSubmitEditing={() => {}}
                 maxLength={CODE_LENGTH.max}
               />
             </View>
@@ -174,8 +171,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
               onPress={handleTermsAndConditionsButton}
             >
               <Text style={styles.TermsTextOne}>
-                By registering, I agree to PokerBaazi's{' '}
-                <Text style={styles.TermsTextTwo}>T&Cs</Text>
+                By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
               </Text>
             </TouchableOpacity>
           </CardView>
