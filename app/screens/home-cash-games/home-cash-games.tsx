@@ -8,7 +8,7 @@ import { IconHeader, GenericErrorLottie, CustomImageBackground } from '@componen
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useNavigation, CommonActions } from '@react-navigation/native'
+import { useNavigation, CommonActions, useFocusEffect } from '@react-navigation/native'
 
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
@@ -80,9 +80,20 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     // }
     return () => {
       store.HomeCashGamesGroups.clearList()
-      unsubscribe.current && unsubscribe.current()
     }
   }, [])
+
+  useFocusEffect(useCallback(() => {
+    const attachListener = async() => {
+      if (unsubscribe.current) {
+        unsubscribe.current = await store.HomeCashGamesGroups.subscribe(gameListType, false)
+      }
+    }
+    attachListener().then(() => {})
+    return () => {
+      unsubscribe.current && unsubscribe.current()
+    }
+  }, []))
 
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
