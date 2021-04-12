@@ -453,13 +453,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
         cards.current = newCards
 
+        const cardsNotFound = []
         newCards.slice(oldCardsLength).forEach((card: string, index) => {
           const id = oldCardsLength + index
 
           const meta = metadata.items[id]
 
           if (!card && !Device.isDebug) {
-            Sentry.log(`Card not found: ${card}, Old cards: ${tempOldCards}, New cards: ${newCards}, timestamp: ${Date.now()}`)
+            cardsNotFound.push(card)
           }
 
           if (card && meta) {
@@ -468,6 +469,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           }
 
         })
+
+        if (cardsNotFound.length) {
+          const logData = {
+            cardsNotFound: cardsNotFound,
+            oldCards: tempOldCards,
+            newCards: newCards,
+            timestamp: Date.now()
+          }
+          Sentry.log(`Card not found: ${JSON.stringify(logData)}`)
+        }
 
         if (isNumber(time) && DURATION_END > durationOpen) {
           !!onAnimationStart && onAnimationStart()
