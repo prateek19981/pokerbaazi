@@ -5,6 +5,7 @@ import PastTickets from './ticket-offers/past-tickets'
 import MoreOffers from './ticket-offers/more-offers'
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { Sentry } from '@services'
 export const MyTicketsArrayType = types.array(MyTickets)
 export const MyGroupedTicketsArray = types.array(MyTicketsArrayType)
 export const PastTicketsArrayType = types.array(PastTickets)
@@ -118,6 +119,7 @@ const TicketOffersStore = types
         }
       } catch (error) {
         self.isLoading = false
+        Sentry.log(`accountApi.getTicketOffersFailed: ${JSON.stringify({ error })}`)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
         // console.log('account-api-invokes.getTicketOffers.failed')
       }

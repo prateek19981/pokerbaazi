@@ -184,6 +184,7 @@ const App: React.FunctionComponent = observer(() => {
               setCanRenderNav(true)
 
             } catch (err) {
+              Sentry.log(`'[appCheckSession]': ${err}`)
               console.log('[appCheckSession]', err)
               starterRef.current.disconnect()
             }

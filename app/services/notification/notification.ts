@@ -5,6 +5,7 @@ import PushNotification, {
 } from 'react-native-push-notification'
 import PushNotificationIOS from '@react-native-community/push-notification-ios'
 import { Platform } from 'react-native'
+import { Sentry } from '../sentry'
 
 const isIOS = Platform.OS === 'ios'
 
@@ -56,6 +57,7 @@ export class Notification {
           resolve(permissions)
         })
       } catch (err) {
+        Sentry.log(`Error at notification:  ${JSON.stringify({ err })}`)
         console.error('Error at notification: ', err)
         reject(err)
       }

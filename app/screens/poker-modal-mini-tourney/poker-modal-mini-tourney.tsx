@@ -233,7 +233,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     <PokerModalMiniTourneyComponent
       ref={miniTourneyRef}
       data={data.gameMiniTourney}
-      stakeDetails={data.gameTourneyStakeDetails}
+      stakeDetails={gameState.state?.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
       error={data.error}

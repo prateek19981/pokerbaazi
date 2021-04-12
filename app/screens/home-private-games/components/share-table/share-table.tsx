@@ -12,6 +12,7 @@ import { ListItem } from '../list-item/list-item'
 import { LottieView } from '@components'
 import InviteFriend from '../../assets/invite-friend.json'
 import { translate } from '../../../../i18n'
+import { Sentry } from '@services'
 
 export interface SharePrivateTableProps {
   navigation: any
@@ -72,6 +73,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         title: privateTableShareTitle
       })
     } catch (error) {
+      Sentry.log(JSON.stringify({ error }))
       // console.error(error.message)
     }
   }

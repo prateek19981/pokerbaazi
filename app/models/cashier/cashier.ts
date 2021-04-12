@@ -4,6 +4,7 @@ import { Api } from '../../services/account-api/network/api'
 import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { UserLoginType } from '../../services/account-api/network/api-types'
+import { Sentry } from '@services'
 
 const CashierStore = types
   .model('CashierStore', {
@@ -65,6 +66,7 @@ const CashierStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        Sentry.log(`accountApi.getCashierBalancesFailed: ${JSON.stringify({ error })}`)
         // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
@@ -82,6 +84,7 @@ const CashierStore = types
         yield getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
+        Sentry.log(JSON.stringify({ error }))
         if (error.code === 422095) {
           showDialog(
             screenId,

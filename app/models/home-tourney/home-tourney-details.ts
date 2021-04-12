@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { TourneyConnector } from '@services'
+import { Sentry, TourneyConnector } from '@services'
 import { Alert } from 'react-native'
 
 const initialState = {
@@ -109,7 +109,8 @@ export const HomeTourneyDetailsModel = types
           yield self.env.tourneyConnector.connect()
           yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
 
-        } catch {
+        } catch (error) {
+          Sentry.log(JSON.stringify({ error }))
           self.isLoading = false
           self.success = false
         }

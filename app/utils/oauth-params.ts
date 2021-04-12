@@ -2,6 +2,7 @@ import * as Device from 'expo-device'
 import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
 import { getDisplayVersion } from './version'
+import { Sentry } from '@services'
 
 const getAppType = (): number => {
   try {
@@ -25,6 +26,7 @@ const getScreenSize = (): string => {
     // Rounding to keep 2 decimals
     return `${screenHeight.toFixed(2)} x ${screenWidth.toFixed(2)}`
   } catch (e) {
+    Sentry.log(`getScreenSize: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -33,6 +35,7 @@ const getDeviceId = (): string => {
   try {
     return Constants.deviceId
   } catch (e) {
+    Sentry.log(`getDeviceId: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -41,6 +44,7 @@ const getOS = (): string => {
   try {
     return Platform.OS + " " + Platform.Version
   } catch (e) {
+    Sentry.log(`getOS: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -49,6 +53,7 @@ const getDeviceModel = (): string => {
   try {
     return Device.modelName
   } catch (e) {
+    Sentry.log(`getDeviceModel: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -57,6 +62,7 @@ const getAppVersion = (): string => {
   try {
     return getDisplayVersion()
   } catch (e) {
+    Sentry.log(`getAppVersion: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -66,6 +72,7 @@ const getBuildVersion = (): string => {
   try {
     return Device.osBuildId
   } catch (e) {
+    Sentry.log(`getBuildVersion: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
@@ -94,6 +101,7 @@ const getSignInParams = async () => {
       ...signInParams
     }
   } catch (error) {
+    Sentry.log(`Error while preparing sign in params: ${JSON.stringify({ error })}`)
     console.log("Error while preparing sign in params", error)
     // Return required fields with default values
     return {
@@ -123,6 +131,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       ...signUpParams
     }
   } catch (error) {
+    Sentry.log(`Error while preparing sign up params: ${JSON.stringify({ error })}`)
     console.log("Error while preparing sign up params", error)
     // Return required fields with default values
     return {

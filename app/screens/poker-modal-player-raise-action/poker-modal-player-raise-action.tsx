@@ -9,6 +9,7 @@ import { AudioPlayer } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -71,6 +72,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           await AudioPlayer.playSound(sound, true)
         }
       } catch (err) {
+        Sentry.log(`Cannot play sound: ${JSON.stringify({ err, sound })}`)
         console.error('Cannot play sound: ', sound, err)
       }
     }, [table, store.isAppMinimized])

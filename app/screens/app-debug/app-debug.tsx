@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { Sentry } from '@services'
 
 const modeProd = images['image_mode_prod']
 const modeTest = images['image_mode_test']
@@ -85,6 +86,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
       const keys = await AsyncStorage.getAllKeys()
       await AsyncStorage.multiRemove(keys)
     } catch (err) {
+      Sentry.log(`Error while clearing async-storage: ${JSON.stringify({ err })}`)
       console.error('Error while clearing async-storage: ', err)
     }
   }, [])

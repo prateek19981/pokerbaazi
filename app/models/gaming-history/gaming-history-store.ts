@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
@@ -152,6 +153,10 @@ const GamingHistoryStore = types
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
       } catch (error) {
+        Sentry.log(JSON.stringify({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+        }))
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
         self.snackbars.put({
@@ -183,6 +188,10 @@ const GamingHistoryStore = types
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
       } catch (error) {
+        Sentry.log(JSON.stringify({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+        }))
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
         self.snackbars.put({
@@ -207,6 +216,10 @@ const GamingHistoryStore = types
         self.handHistoryDetail = detailList
         self.isHandHistoryDetailLoading = false
       } catch (error) {
+        Sentry.log(JSON.stringify({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+        }))
         self.isHandHistoryDetailLoading = false
         self.snackbars.put({
           id: screenId,

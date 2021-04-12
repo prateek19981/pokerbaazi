@@ -5,6 +5,7 @@ import { formatNumber } from '../../services/account-api/utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
+import { Sentry } from '@services'
 
 const WithDrawStore = types
   .model('WithDrawStore', {
@@ -99,6 +100,7 @@ const WithDrawStore = types
         toggleWithdrawDoneStatus(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
       } catch (err) {
+        Sentry.log(JSON.stringify({ err }))
         // Show error dialog
         self.isWithdrawAmoutLoading = false
         if (err.code === 422006) {
@@ -154,6 +156,7 @@ const WithDrawStore = types
           self.isPostWithdrawAmoutLoading = false
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } catch (error) {
+          Sentry.log(JSON.stringify({ error }))
           // remove loader
           self.isPostWithdrawAmoutLoading = false
           // Show error dialog
@@ -221,6 +224,7 @@ const WithDrawStore = types
           return msg.status
         }
       } catch (error) {
+        Sentry.log(JSON.stringify({ error }))
         if (error.code === 422006) {
           self.snackbars.put({
             id: screenId,

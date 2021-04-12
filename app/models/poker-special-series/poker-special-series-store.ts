@@ -2,6 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 import axios from 'axios'
 import { config } from '@config'
 import { DATE_FORMAT, Device, getFormattedDate, getMillis, Storage } from '@utils'
+import { Sentry } from '@services'
 export const PokerSpecialSeriesModel = types
   .model('PokerSpecialSeries')
   .volatile(self => ({
@@ -26,6 +27,7 @@ export const PokerSpecialSeriesModel = types
         self.setLoading(false)
       } catch (err) {
         self.setLoading(false)
+        Sentry.log(JSON.stringify({ err }))
         console.log(err)
       }
     }),

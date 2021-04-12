@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { TableConnector } from '../../connector'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
@@ -8,7 +9,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
-  else { console.warn('Not found rank in initResponse', rank) }
+  else { Sentry.log(`Not found rank in init: ${JSON.stringify({ rank })}`) }
 }
 
 // @ts-ignore
@@ -17,7 +18,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'spade') return 'S'
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
-  else { console.warn('Not found suit in initResponse', suit) }
+  else { Sentry.log(`Not found suit in init: ${JSON.stringify({ suit })}`) }
 }
 
 function getUserCaption(this: TableConnector, user: any, flopState: 'preFlop' | 'postFlop') {

@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
@@ -78,12 +79,14 @@ const LockedAmountStore = types
         self.isLockedAmountDetailsLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
-        self.isLockedAmountDetailsLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getLockedAmountDetailsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.isLockedAmountDetailsLoading = false
+        self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getLockedAmountDetails.failed')
       }
     })
@@ -98,12 +101,14 @@ const LockedAmountStore = types
         self.isWithdrawableBalanceLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
-        self.isWithdrawableBalanceLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getWithDrawableBalanceFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.isWithdrawableBalanceLoading = false
+        self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getWithDrawableBalance.failed')
       }
     })

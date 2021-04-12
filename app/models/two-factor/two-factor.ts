@@ -1,6 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
 import { Api } from '../../services/account-api/network/api'
+import { Sentry } from '@services'
 
 const TwoFactorStore = types.model('TwoFactorModel', {
   snackbars: types.map(SnackbarModel),
@@ -16,11 +17,13 @@ const TwoFactorStore = types.model('TwoFactorModel', {
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
       self.twoStepStatus = data.status
     } catch (error) {
-      self.snackbars.put({
+      const snackbarData = {
         id: screenId,
         status: SnackbarStatusEnum.ERROR,
         error: 'accountApi.getTwoStepStatusFailed',
-      })
+      }
+      Sentry.log(JSON.stringify({ error: snackbarData }))
+      self.snackbars.put(snackbarData)
     }
   })
 
@@ -51,11 +54,13 @@ const TwoFactorStore = types.model('TwoFactorModel', {
         setOtpError(true)
       } else {
         callback && callback()
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateTwoStepVerificationStatusFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     }
   })

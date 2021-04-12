@@ -5,6 +5,7 @@ import { styles } from '../check-services.styles'
 import { Updater } from '../../../../app/services/updater'
 import { Device } from '@utils'
 import { config } from '@config'
+import { Sentry } from "@services"
 
 export interface UpdaterServiceProps {
 }
@@ -55,6 +56,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
           Alert.alert('No new updates')
         }
       } catch (err) {
+        Sentry.log(JSON.stringify({ err }))
         // skip this screen if err ?
         console.log('err', err)
       }

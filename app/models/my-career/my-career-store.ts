@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
@@ -58,6 +59,7 @@ const myCareerStore = types
         self.noStatisticFound = false
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       } catch (error) {
+        Sentry.log(JSON.stringify({ error }))
         setValuesOfPercentage(gameType, defaultStatsPercentage)
         self.noStatisticFound = [121, 103].includes(error.code)
         if (error.code === 121) {

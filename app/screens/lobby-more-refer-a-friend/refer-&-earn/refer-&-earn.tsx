@@ -35,6 +35,7 @@ import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
 import { ShareDialog } from 'react-native-fbsdk'
+import { Sentry } from '@services'
 
 const Rakeback = images['image_total_winnings']
 const referralImage = images['image_raf']
@@ -79,6 +80,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         title: referShareTitle
       })
     } catch (error) {
+      Sentry.log(JSON.stringify({ error }))
       console.error(error.message)
     }
   }

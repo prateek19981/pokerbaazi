@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
@@ -83,11 +84,13 @@ const UserTicketsStore = types
           })
         }
       } catch (error) {
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userTicketFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 

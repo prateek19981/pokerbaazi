@@ -16,7 +16,7 @@ import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { LottieView, ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
-import { Updater, checkAppMaintenance } from '@services'
+import { Updater, checkAppMaintenance, Sentry } from '@services'
 import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
@@ -183,7 +183,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           setProgress({ progress: 0, receivedBytes: 0, totalBytes: 0 })
           setShowUpdateModal(true)
         })
-      } catch {
+      } catch (error) {
+        Sentry.log(JSON.stringify({ error }))
         disconnect()
       }
     })
@@ -202,6 +203,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         updateInfo = await update.checkForUpdate()
       } catch (err) {
+        Sentry.log(`Error updating the app: ${JSON.stringify({ err })}`)
         console.error('Error updating the app:', err)
       }
     }
@@ -224,6 +226,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         appMaintenance = await checkAppMaintenance()
       } catch (err) {
+        Sentry.log(`Error in fetching maintenance: ${JSON.stringify({ err })}`)
         console.error('Error in fetching maintenance:', err)
       }
     }

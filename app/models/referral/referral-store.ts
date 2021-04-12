@@ -4,6 +4,7 @@ import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constan
 import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
+import { Sentry } from '@services'
 
 const ReferralCodeTypes = types
   .model('ReferralCodeTypes', {
@@ -72,12 +73,14 @@ const Referral = types
         self.isLoading = false
         updateReferralCodeData(referralCodeData)
       } catch (e) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
-        })
+        }
+        self.isLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -94,12 +97,14 @@ const Referral = types
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
-        self.isTransactionlistLoad = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
-        })
+        }
+        self.isTransactionlistLoad = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -113,12 +118,14 @@ const Referral = types
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
-        })
+        }
+        self.isLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 

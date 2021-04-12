@@ -4,6 +4,7 @@ import { PromoCard } from './promo-card'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { Sentry } from '@services'
 
 const PROMO_CARD_IN_ONE_PAGE = 3
 const CURRENT_PAGE_NUMBER = 0
@@ -65,8 +66,10 @@ const PromoCardStore = types
         self.isPromoCodesLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPromoCodesFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getPromoCodes.failed')
       }
     })
@@ -85,12 +88,14 @@ const PromoCardStore = types
         self.isAllPromoCodesLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
-        self.isAllPromoCodesLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getAllPromoCodesFailed',
-        })
+        }
+        self.isAllPromoCodesLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getAllPromoCodes.failed')
       }
     })

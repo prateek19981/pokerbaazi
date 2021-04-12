@@ -8,6 +8,7 @@ import { observer } from 'mobx-react-lite'
 import { Snackbar } from './component/snackbar/snackbar'
 import { Dialog } from './component/dialog/dialog'
 import { onSnapshot } from 'mobx-state-tree'
+import { Sentry } from '@services'
 
 interface SnackbarInfo {
   code: string,
@@ -40,6 +41,7 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
         addSnackbar(updatedMessage, status, autoHide, SnackbarDuration.MEDIUM)
       }
     } catch (e) {
+      Sentry.log(`Error in snackbar handling: ${e}`)
       console.error('Error in snackbar handling: ', e)
     }
   })
@@ -64,6 +66,7 @@ export function useDialogs(key: string, store: any) {
         addDialog(getTranslation(header), getTranslation(message), status, getTranslation(note), buttons)
       }
     } catch (e) {
+      Sentry.log(`Error in modal handling: ${e}`)
       console.error('Error in modal handling: ', e)
     }
   })

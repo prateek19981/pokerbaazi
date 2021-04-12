@@ -59,6 +59,7 @@ class Sound {
         await this.stop(freeSoundAdapter)
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
+        Sentry.log(`${JSON.stringify({ error })}`)
         console.error(error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
@@ -80,6 +81,7 @@ class Sound {
         })
       }
     } catch (error) {
+      Sentry.log(`${JSON.stringify({ error })}`)
       console.error(error)
     }
   }
@@ -92,6 +94,7 @@ class Sound {
         this.adapters.forEach(adapter => adapter.release())
       }
     } catch (error) {
+      Sentry.log(`${JSON.stringify({ error })}`)
       console.error(error)
     }
     this.playing = []

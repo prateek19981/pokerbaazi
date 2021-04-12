@@ -16,6 +16,7 @@ import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/const
 import { translate } from '../../i18n'
 import { Api } from '../../services/account-api/network/api'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -155,6 +156,7 @@ const authSessionActions = (self) => ({
                 self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
+                Sentry.log(JSON.stringify({ err }))
                 // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
@@ -180,6 +182,7 @@ const authSessionActions = (self) => ({
                   throw Error('Failed to fetch user info')
                 }
               } catch (error) {
+                Sentry.log(JSON.stringify({ error }))
                 // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
                 yield getFirebaseInstance().auth().signOut()
@@ -203,6 +206,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
+            Sentry.log(JSON.stringify({ error }))
             // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
             if (!Device.isRelease && error.message) {

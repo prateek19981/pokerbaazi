@@ -4,6 +4,7 @@ import { Environment } from '../environment'
 import { Device, Storage } from '@utils'
 import { initialBetOptions, initialListSwitchItems } from '../poker-tables/poker-table-main'
 import _ from 'lodash'
+import { Sentry } from '@services'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -43,6 +44,7 @@ export async function initStore() {
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
+      Sentry.log(JSON.stringify({ error: e }))
       rootStore = RootStoreModel.create({}, env)
     }
     onSnapshot(rootStore, (snapshot: any) => {
