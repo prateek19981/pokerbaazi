@@ -244,7 +244,9 @@
     "noFriendInvited": "Please invite your friends to earn more cash",
     "noInviteTransaction": "No friend invited yet !?!",
     "noDataFound": "No Data",
-    "noLeaderBoardAvailable": "No leaderboard available. Please try again later",
+    "noLeaderBoardAvailableHeading": "No leaderboards running right now",
+    "noLeaderBoardAvailable": "You can view upcoming promotions to stay updated",
+    "noLeaderBoardAvailableActiontext": "VIEW ALL PROMOTIONS",
     "noLeaderBoardUsersFound": "Visit after game completion",
     "noMyOffers": "Currenty no specific offer available for you. Please come back later",
     "noOfferAvailable": "Currenty no offer available"

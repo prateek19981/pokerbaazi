@@ -34,7 +34,7 @@ export interface HomePrivateGamesProps {
 
 const createIcon = images['image_create']
 const joinIcon = images['image_join']
-const noResultsImage = images['image_no_results']
+const noResultsImage = images['image_no_private_tables']
 const failedImage = images['image_no_internet']
 
 const buttonActiveOpacity = 0.6
