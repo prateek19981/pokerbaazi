@@ -6,6 +6,7 @@ import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from 
 import { juspayOrderInfo as defaultJuspayOrderInfo, paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
 import { boolean } from 'mobx-state-tree/dist/types/primitives'
 import { debounce } from 'rxjs/operators'
+import { Sentry } from '@services'
 
 const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   amount: types.string,
@@ -244,6 +245,8 @@ const PaymentStore = types
             return 'accountApi.addCashAlredayRedeemedCode'
           } else if (errorMessage === 'You already have ticket to the tournament associated with this code') {
             return 'accountApi.touramentTicketAlredayRedeemedCode'
+          } else if (errorMessage === 'Code can be redeemed only on first transaction') {
+            return 'accountApi.newUserCodeFailed'
           } else {
             return 'accountApi.addCashInvalidOfferCode'
           }
@@ -269,7 +272,9 @@ const PaymentStore = types
         self.isPaymentGatewayLoading = false
       } catch (error) {
         self.isPaymentGatewayLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' })
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -284,6 +289,7 @@ const PaymentStore = types
         self.isValidateDepositAmountLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
         updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
         if (error.code === 422028) {
@@ -392,6 +398,7 @@ const PaymentStore = types
         }
         self.isDepositingCash = self.selectedPaymentMode === PaymentModes.JUSPAY
       } catch (error) {
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
         self.isDepositingCash = false
         if (error.code === 422099) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCardsDetails' })
@@ -425,6 +432,7 @@ const PaymentStore = types
         self.paymentStatusInfo = result.msg
         self.isGettingPaymentStatus = false
       } catch (error) {
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
         self.isGettingPaymentStatus = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.fetchPaymentStatusFailed' })
       }

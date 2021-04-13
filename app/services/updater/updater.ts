@@ -7,6 +7,7 @@ import { isSkippedVersion } from './utils'
 import axios from 'axios'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
+import { Sentry } from '../sentry'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
@@ -79,6 +80,7 @@ export class Updater {
 
       return Object.assign({}, this.info)
     } catch (error) {
+      Sentry.log(`[Updater]: ${JSON.stringify({ error })}`)
       console.error('[Updater]:', error)
       return null
     }
@@ -118,6 +120,7 @@ export class Updater {
         this.skippedVersions[this.type].push(this.version)
         await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions, false)
       } catch (err) {
+        Sentry.log(`Updater skip: ${JSON.stringify({ err })}`)
         console.error('Updater skip: ', err)
       }
     }

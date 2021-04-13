@@ -93,7 +93,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const self = useRef({
     isLoading,
     isRefreshing,
-    unsubscribe: null,
     unsubscribeVibration: null,
   }).current
 
@@ -118,15 +117,12 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   useFocusEffect(useCallback(() => {
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        self.unsubscribe = await store.HomeTourneysList.subscribe(LobbyType.tourney)
+        await store.HomeTourneysList.fetch(LobbyType.tourney)
         setShowTourneyLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
         })
       })
-    }
-    return () => {
-      self.unsubscribe && self.unsubscribe()
     }
   }, [store.isLobbyConnected]))
 
@@ -137,7 +133,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   useEffect(() => {
     return () => {
       store.HomeTourneysList.clearList()
-      self.unsubscribe && self.unsubscribe()
       self.unsubscribeVibration && self.unsubscribeVibration()
     }
   }, [])

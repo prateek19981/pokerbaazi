@@ -9,6 +9,7 @@ import { AudioPlayer } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -71,6 +72,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           await AudioPlayer.playSound(sound, true)
         }
       } catch (err) {
+        Sentry.log(`Cannot play sound: ${JSON.stringify({ err, sound })}`)
         console.error('Cannot play sound: ', sound, err)
       }
     }, [table, store.isAppMinimized])
@@ -84,9 +86,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const validateRaiseValue = (value: number) => {
-      if (value < values.min) {
+      if (value < (values.min - gameState.state?.currentBetAmount)) {
         value = values.min
-      } else if (value > values.max) {
+      } else if (value > (values.max - gameState.state?.currentBetAmount)) {
         value = values.max
       } else {
         value = Math.ceil(value)
@@ -192,7 +194,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                         containerStyle={styles.ButtonCommon}
                         buttonStyle={styles.ButtonRaiseCommon}
                         titleStyle={styles.TableButtonTitle}
-                        onPress={() => setRaiseValue(value)}
+                        onPress={() => {
+                          setRaiseValue(value)
+                          play('raiseBar').then(() => {})
+                        }}
                         disabled={disabled}
                         disabledStyle={styles.ButtonRaiseCommonDisabled}
                       />

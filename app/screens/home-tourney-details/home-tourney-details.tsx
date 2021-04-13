@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { observer } from 'mobx-react-lite'
 
@@ -59,6 +59,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const unsubscribe = useRef(null)
   const commonModal = useRef(null)
   const tourneyDetailsModalRef = useRef(null)
+  const unsubscribeBalance = useRef(null)
 
   const {
     tourneyStatus,
@@ -86,6 +87,18 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
   const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
   const buttonDetails = Presets[status]
+
+  useFocusEffect(useCallback(() => {
+    const userBalanceHandler = async() => {
+      if (!unsubscribeBalance.current) {
+        unsubscribeBalance.current = await store.AuthDetails.getUserBalance()
+      }
+    }
+    userBalanceHandler().then()
+    return () => {
+      unsubscribeBalance.current && unsubscribeBalance.current()
+    }
+  }, []))
 
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back

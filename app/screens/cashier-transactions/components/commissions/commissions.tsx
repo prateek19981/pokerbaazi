@@ -59,25 +59,21 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>
             {item.transId}
           </Text>
-          <Text style={styles.RightText}>
-            {moment(item.date).format('Do MMM, YYYY HH:mm:ss')}
-          </Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftText}>{item.subType}</Text>
+            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
-          <View style={styles.Content}>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.RightText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+          <View style={[styles.Content, { justifyContent: 'flex-end' }]}>
+            <Text style={styles.RightTextSubText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
@@ -99,8 +95,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}

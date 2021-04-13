@@ -4,6 +4,7 @@ import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../../../constants'
+import { Sentry } from '@services'
 
 const transKey = 'message.responsibleGaming.cashLimit'
 
@@ -86,8 +87,10 @@ const CashLimitStore = types
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitUpdateFailed' }
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitUpdateFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }

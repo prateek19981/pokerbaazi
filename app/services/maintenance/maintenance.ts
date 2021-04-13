@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { Device } from '../../utils/device'
 import { config } from '@config'
+import { Sentry } from '../sentry'
 
 export const checkAppMaintenance = async () => {
   const appMaintenance = {
@@ -27,6 +28,7 @@ export const checkAppMaintenance = async () => {
       appMaintenance.messageTitle = maintenanceCheck.messageTitle || "Maintenance"
     }
   } catch (err) {
+    Sentry.log(`Maintenance Error: ${JSON.stringify({ err })}`)
     console.error("Maintenance Error:", err)
   }
 

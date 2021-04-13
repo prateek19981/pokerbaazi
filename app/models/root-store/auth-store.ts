@@ -16,6 +16,7 @@ import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/const
 import { translate } from '../../i18n'
 import { Api } from '../../services/account-api/network/api'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -155,6 +156,7 @@ const authSessionActions = (self) => ({
                 self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
+                Sentry.log(JSON.stringify({ err }))
                 // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
@@ -180,6 +182,7 @@ const authSessionActions = (self) => ({
                   throw Error('Failed to fetch user info')
                 }
               } catch (error) {
+                Sentry.log(JSON.stringify({ error }))
                 // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
                 yield getFirebaseInstance().auth().signOut()
@@ -203,6 +206,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
+            Sentry.log(JSON.stringify({ error }))
             // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
             if (!Device.isRelease && error.message) {
@@ -228,6 +232,13 @@ const authSessionActions = (self) => ({
     }
 
     return false
+  }),
+
+  getUserBalance: flow(function*() {
+    const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance)
+    const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-balance')
+    yield self.env.lobbyConnector.getUserBalance(1)
+    return unsubscribe
   }),
 
   logout: flow(function* () {
@@ -319,6 +330,10 @@ const authUserDataActions = (self) => ({
 
   setAvatarIcon: (avatarId: number) => {
     self.avatarId = avatarId
+  },
+
+  setUserBalance: (balance: number) => {
+    self.userBalance = balance
   }
 
 })

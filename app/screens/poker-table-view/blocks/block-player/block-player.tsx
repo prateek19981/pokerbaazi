@@ -67,7 +67,7 @@ const getBadgeTextStyle = (turn) => {
   }
 }
 
-const status = ['reserved', 'empty', 'sitOut', 'waitingForBlinds', 'disconnected', 'fold']
+const status = ['reserved', 'empty', 'sitOut', 'waitingForBlinds', 'fold']
 const imageAction = {
   seatStatusImage: {
     none: images['image_seat_plus'],
@@ -76,7 +76,6 @@ const imageAction = {
   },
   userStatusImage: {
     sitOut: images['image_sitting_out'],
-    disconnected: images['image_disconnected'],
   }
 }
 
@@ -354,18 +353,22 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       const setBadgeStatus = (userStatus: string, value: string) => {
         if (!status[userStatus]) return
 
-        const isBlack = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.black // Finding badges with black background
-        const isBig = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.big // Finding badges with black background
-        const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
-        const inputStyle = isBlack ? (isBig ? styles.BadgeBlackTextBig : styles.BadgeBlackText) : { ...styles.LastTurnBadgeText, ...getBadgeTextStyle(value) }
-        const statusValue = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.title || ''
+        if (value === 'waitingForBlinds') {
+          status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: '' })
+          status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: { backgroundColor: colors.transparent } })
+        } else {
+          const isBlack = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.black // Finding badges with black background
+          const isBig = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.big // Finding badges with black background and increased height
+          const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
+          const inputStyle = isBlack ? (isBig ? styles.BadgeBlackTextBig : styles.BadgeBlackText) : { ...styles.LastTurnBadgeText, ...getBadgeTextStyle(value) }
+          const statusValue = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.title || ''
 
-        if (status[userStatus] && statusValue) {
-          status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: viewStyle })
-          status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ style: inputStyle })
-          status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: `${statusValue}` })
+          if (status[userStatus] && statusValue) {
+            status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: viewStyle })
+            status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ style: inputStyle })
+            status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: `${statusValue}` })
+          }
         }
-
       }
 
       const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current && playerRef.avatarRef.current.setIcon(getAvatarIcon(avatarId)) }
@@ -401,7 +404,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // Fade player image and badge
         if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
           meta.status.isFade.setValue(1)
-        } else if (statusName === 'disconnected') { // Ignoring updating isFade value for disconnected
         } else {
           meta.status.isFade.setValue(0)
         }
@@ -411,8 +413,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (turns.includes(statusName)) {
           meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we recieve any turn badge
         }
-
-        // onStatusAnimationStart && onStatusAnimationStart()
 
         // Finding user status for badge
         let userBadgeStatus = null
@@ -489,7 +489,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
         if (['none', 'empty', 'reserved'].includes(statusName)) {
           userImageStatus = 'seatStatusImage'
-        } else if (['disconnected', 'sitOut'].includes(statusName)) {
+        } else if (['sitOut'].includes(statusName)) {
           userImageStatus = 'userStatusImage'
         }
 
@@ -572,7 +572,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           let statusType
           if (['none', 'empty', 'reserved'].includes(meta.status.statusType)) {
             statusType = 'seatStatusImage'
-          } else if (['disconnected', 'sitOut', 'waitingForBlinds', 'fold'].includes(meta.status.statusType)) {
+          } else if (['sitOut', 'waitingForBlinds', 'fold'].includes(meta.status.statusType)) {
             statusType = 'userStatusImage'
           }
 

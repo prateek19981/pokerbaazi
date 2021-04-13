@@ -5,7 +5,6 @@ import { PokerModalSettings } from '../../poker-modal-settings/poker-modal-setti
 import { PokerModalTheme } from '../../poker-modal-theme/poker-modal-theme'
 import { PokerModalStats } from '../../poker-modal-stats/poker-modal-stats'
 import { PokerModalChat } from '../../poker-modal-chat/poker-modal-chat'
-import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../../poker-modal-player-details/poker-modal-player-details'
@@ -35,7 +34,6 @@ export interface SharedComponentsRef {
   miniTourney: MutableRefObject<Modal>
   handHistory: MutableRefObject<Modal>
   chat: MutableRefObject<Modal>
-  buyIn: MutableRefObject<Modal>
   topUp: MutableRefObject<Modal>
   tabs: MutableRefObject<Tabs>
   desk: MutableRefObject<any>
@@ -54,7 +52,6 @@ export const useGameSharedComponents = function() {
     miniTourney: useRef<Modal>(null),
     handHistory: useRef<Modal>(null),
     chat: useRef<Modal>(null),
-    buyIn: useRef<Modal>(null),
     topUp: useRef<Modal>(null),
     tabs: useRef<Tabs>(null),
     desk: useRef(new Array(3).map((_, i) => null)),
@@ -72,7 +69,6 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn ref={componentsRef.buyIn} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
     </>
@@ -89,7 +85,6 @@ export const useGameSharedComponents = function() {
     componentsRef.miniTourney.current && componentsRef.miniTourney.current.hide()
     componentsRef.handHistory.current && componentsRef.handHistory.current.hide()
     componentsRef.chat.current && componentsRef.chat.current.hide()
-    componentsRef.buyIn.current && componentsRef.buyIn.current.hide()
     componentsRef.topUp.current && componentsRef.topUp.current.hide()
   }
 

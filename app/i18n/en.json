@@ -9,6 +9,7 @@
     "getCashierBalancesFailed": "Failed to fetch cashier balance",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
     "postWithdrawAmountAtleastFailed": "The amount must be at least 100",
+    "postWithdrawMaxAmountFailed": "The amount may not be greater than 999999",
     "postWithdrawAmountFailed": "Failed to fetch withdrawal balance",
     "requestOtpLimitFailed": "Your otp send limit exceeded. Try after 30 minutes.",
     "requestOtpFailed": "Failed to send otp",
@@ -103,6 +104,7 @@
     "addCashInvalidOfferCode": "Invalid offer code!",
     "addCashAlredayRedeemedCode": "Offer code has already been redeemed",
     "touramentTicketAlredayRedeemedCode": "You already have ticket to the tournament associated with this code",
+    "newUserCodeFailed": "Code can be redeemed only on first transaction",
     "revertWalletTransactionFailed": "There is not a pending withdraw transaction with this reference no.",
     "otpNotVerified": "Not able to verify OTP",
     "revertedSuccessfully": "Successfully reverted the transaction",
@@ -129,6 +131,7 @@
     "getTableLimitDataFailed": "Unable to fetch limits",
     "invalidCardsDetails": "Invalid Card Details",
     "invalidEmail": "Your given email is invalid",
+    "emailUpdated": "Email updated successfully",
     "invalidCardDetails": "Invalid card details",
     "invalidVPA": "Invalid UPI ID",
     "voluntarilyPutInPotHeader": "VPIP",
@@ -190,9 +193,12 @@
     "commissionInfoHeader": "Commission Balance",
     "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 5% TDS.\nThis can also be transferred to your cash",
     "leaderboardFailedToLoad": "Unable to fetch leaderboards",
+    "userCoinEnquiry": "Unable to fetch details. Please try again later",
+    "userDateSelectionError": "Maximum duration allowed is 3 months",
     "gamingHistoryHeader": "Hand History",
     "gamingHistoryMessage": "A consolidated history of previously played hands across cash games and tournaments for you to view and analyse",
-    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!"
+    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!",
+    "referralTransaction": "Unable to fetch data"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
@@ -214,27 +220,43 @@
     "autoLogin": "AUTO_LOGIN"
   },
   "emptyStateMessages": {
-    "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",
-    "noInternetAvailableHeading": "Oops",
-    "noInternetAvailable": "Your internet seems be on a power nap.... :(",
+    "noTournamentsAvailableHeading": "No tournaments available",
+    "noTournamentsAvailableText": "Please change filters or checkout other tabs",
+    "noInternetAvailableHeading": "No/Slow Internet Connection",
+    "noInternetAvailable": "Something went wrong. Please check your netwrok connection and try again",
     "noGamesAvailable": "No tables match your filter criteria. Please change filters and try again",
     "noPrivateTablesAvailable": "You can create your own private tables and start inviting your friends",
-    "noRegisteredTournamentsAvailable": "You have not registered in any tournament yet",
+    "noRegisteredTournamentsAvailableText": "You can play from a wide range of tournaments",
+    "noRegisteredTournamentsAvailableHeading": "You haven't joined any tournaments",
     "noChatHistoryAvailable": "It's too quiet in here today",
     "noGameResultsAvailable": "No game results available yet",
     "noSessionStatsAvailable": "Your session statistics will be available after your first hand",
-    "actionTextTryAgain": "Try again",
+    "actionTextTryAgain": "TRY AGAIN",
     "actionTextGoBack": "Go back",
+    "actionTextViewAllTournaments": "VIEW ALL TOURNAMENTS",
     "actionTextCreatePrivateTable": "Create Private Table",
     "noGamesAvailableHeading": "No tables available",
     "noDataAvailableGenericHeading": "No Results",
-    "noDataAvailableGenericText": "We couldnt find any data for your request"
+    "noDataAvailableGenericText": "We couldnt find any data for your request",
+    "noTransactionsAvailable": "We couldnt find any transactions for this category",
+    "noTransactionsHeading": "No transactions found",
+    "noFriendInvited": "Please invite your friends to earn more cash",
+    "noInviteTransaction": "No friend invited yet !?!",
+    "noDataFound": "No Data",
+    "noLeaderBoardAvailable": "No leaderboard available. Please try again later",
+    "noLeaderBoardUsersFound": "Visit after game completion",
+    "noMyOffers": "Currenty no specific offer available for you. Please come back later",
+    "noOfferAvailable": "Currenty no offer available"
   },
   "tableErrorMessages": {
     "miniTourneyFailed": "No data available.",
-    "ploGameMessage": "It's PLO game",
+    "ploGameMessage": "3rd bet/raise option is not configurable for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
-    "leaveSeatInfoMessage": "Are you sure you want to leave the seat?",
-    "exitTableInfoMessage": "Are you sure you want to exit the table?"
+    "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
+    "exitTableInfoMessage": "Are you sure you want to exit?",
+    "noTableToShow": "This table is now closed"
+  },
+  "pokerTable": {
+    "backToLobby": "BACK TO LOBBY"
   }
 }

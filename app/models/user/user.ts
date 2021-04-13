@@ -14,6 +14,7 @@ import { SnackbarModel, SnackbarStatusEnum } from '../constants'
 import { RootStore } from '../root-store/root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
+import { Sentry } from '@services'
 
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
@@ -83,10 +84,12 @@ const UserStore = types
       activeMethod: '',
       addressDocuments: []
     },
+    totalCoins: '',
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
+    isLoadingCoinsEnquiry: false,
     otpError: false,
   }))
   .actions((self) => {
@@ -134,12 +137,14 @@ const UserStore = types
         self.isLoadingProfileDetails = false
         return data.msg
       } catch (error) {
-        self.isLoadingProfileDetails = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getProfileDetailsFailed',
-        })
+        }
+        self.isLoadingProfileDetails = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -155,11 +160,13 @@ const UserStore = types
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getKycRemainingStepsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -176,6 +183,7 @@ const UserStore = types
         self.kycUrl = data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
+        Sentry.log(JSON.stringify({ error, id: screenId }))
         switch (error.code) {
           case 422073 :
             self.snackbars.put({
@@ -217,6 +225,7 @@ const UserStore = types
         const { response } = msg
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
       } catch (err) {
+        Sentry.log(JSON.stringify({ err, id: screenId }))
         if (err.code === 422006) {
           setOtpError(true)
         } else {
@@ -268,12 +277,42 @@ const UserStore = types
         }
 
       } catch (error) {
-        self.isUpdatingProfileDetails = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateProfileDetailsFailed',
+        }
+        self.isUpdatingProfileDetails = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
+      }
+    })
+
+    /**
+     *  Update user email address
+     */
+    const updateEmail = flow(function* (screenId: string, email: string) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        yield Api.postProfileDetails({ email })
+        yield getProfileDetails(screenId, ['personal_info'])
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.SUCCESS,
+          error: 'accountApi.emailUpdated',
         })
+        return true
+      } catch (error) {
+        let message = 'accountApi.updateProfileDetailsFailed'
+        if (error?.code === 422002) {
+          message = 'accountApi.invalidEmail'
+        }
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: message,
+        })
+        return false
       }
     })
 
@@ -285,11 +324,13 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postAccountDetails(payload)
       } catch (error) {
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateAccountDetailsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -301,11 +342,13 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postDocDetails(payload)
       } catch (error) {
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateDocDetailsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -336,11 +379,46 @@ const UserStore = types
         yield getKycRemainingSteps(screenId)
 
       } catch (error) {
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateKycDetailsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
+      }
+    })
+
+    const postUserCoinSummary = flow(function* (screenId: string, startDate: string, endDate: string) {
+      try {
+        self.isLoadingCoinsEnquiry = true
+        const params = [
+          { key: 'from_date', value: startDate },
+          { key: 'to_date', value: endDate },
+        ]
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.postUserCoinsEnquiry(params)
+        self.totalCoins = data.msg.totalCoins
+        self.isLoadingCoinsEnquiry = false
+        return data.msg
+      } catch (e) {
+        self.isLoadingCoinsEnquiry = false
+        Sentry.log(JSON.stringify({ error: e, id: screenId }))
+        if (e.code === 422081) {
+          self.totalCoins = ''
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.userDateSelectionError',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.userCoinEnquiry',
+          })
+        }
+
       }
     })
 
@@ -375,12 +453,14 @@ const UserStore = types
       postKycVerifyEmailOtp,
       postAcccountDetails,
       postDocDetails,
+      postUserCoinSummary,
       processKycDetails,
       clearRequests,
       removeRequest,
       resetData,
       setOtpError,
-      resetUrl
+      resetUrl,
+      updateEmail
     }
   })
 

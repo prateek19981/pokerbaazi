@@ -32,16 +32,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeftText: {
-    fontSize: 12,
+    fontSize: 11,
+    lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
-    lineHeight: 17
+    color: colors.palette.greyB3,
   } as TextStyle,
 
   RightText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3
+    color: colors.palette.greyFC
   } as TextStyle,
 
   CardContent: {
@@ -58,10 +58,16 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
+  LeftTextType: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+  } as TextStyle,
+
   BalanceText: {
     color: colors.palette.black27,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 18,
+    lineHeight: 22,
     fontFamily: fonts.medium,
   } as TextStyle,
 

@@ -1,32 +1,21 @@
-import './i18n'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
+import AsyncStorage from '@react-native-community/async-storage'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
-import * as Sentry from "@sentry/react-native"
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
-import { config, activateConfig } from '@config'
-
-import {
-  Device,
-  initImages,
-  initSounds,
-  initFirebaseMessaging,
-  setRootNavigation,
-  useBackButtonHandler,
-  RootNavigation,
-  Storage,
-} from '@utils'
-
+import { config } from '@config'
+import { Device, initImages, initSounds, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
 import { Toaster } from '@components'
-import AsyncStorage from '@react-native-community/async-storage'
+import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import './i18n'
 
 ReactScreens.enableScreens()
 
@@ -42,7 +31,6 @@ const App: React.FunctionComponent = observer(() => {
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
-  const autoOpenRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
   let rootStore = rootStoreRef.current
@@ -74,8 +62,6 @@ const App: React.FunctionComponent = observer(() => {
     initFirebaseMessaging()
     rootStore.AppConfigStore.fetchAppConfig()
     rootStore.AppBannersStore.fetchAppBanners()
-    rootStore.PokerSpecialSeriesStore.fetchSpecialSeries()
-
     return true
 
   }
@@ -99,7 +85,8 @@ const App: React.FunctionComponent = observer(() => {
     }
 
     // Commenting out as discussed with Bhupendra.
-    // await rootStore.validateNavState()
+    // Reverting back because of frequent crashes
+    await rootStore.validateNavState()
 
   }
 
@@ -130,21 +117,23 @@ const App: React.FunctionComponent = observer(() => {
 
   }, [])
 
-  const handleStarterFinished = useCallback(() => {
-    if (autoOpenRef.current)
-      autoOpenRef.current.showTourneyAlerts()
-  }, [])
-
   const handleStarterRendered = useCallback(() => {
     setStarterReady(true)
+  }, [])
+
+  const setSentryUserData = useCallback((isLoggedIn) => {
+    if (isLoggedIn && !Device.isDebug) {
+      Sentry.setUser({
+        id: rootStore?.AuthDetails.userId,
+        username: rootStore?.AuthDetails?.userNickname
+      })
+    }
   }, [])
 
   useEffect(() => {
 
     (async () => {
-      // Restore config
-      await activateConfig(await AsyncStorage.getItem('env') || Device.mode)
-
+      setSentryUserData(isLoggedIn)
       // STEP #1 - Do basic app initialisation.
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
@@ -189,6 +178,7 @@ const App: React.FunctionComponent = observer(() => {
               setCanRenderNav(true)
 
             } catch (err) {
+              Sentry.log(`'[appCheckSession]': ${err}`)
               console.log('[appCheckSession]', err)
               starterRef.current.disconnect()
             }
@@ -215,9 +205,6 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
-    if (!Device.isDebug) {
-      Sentry.init({ environment: Device.mode, dsn: config.SENTRY_DSN })
-    }
     return () => { // Hmm, is this ever getting called?!
       AppState.removeEventListener('change', appStateListener)
     }
@@ -261,11 +248,9 @@ const App: React.FunctionComponent = observer(() => {
                 <RootNavigator />
               </NavigationContainer>
             )}
-            <SetTables ref={autoOpenRef} />
             <Toaster />
             <AppStarter
               ref={starterRef}
-              onFinished={handleStarterFinished}
               onRendered={handleStarterRendered}
             />
           </SafeAreaProvider>

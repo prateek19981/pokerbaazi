@@ -29,29 +29,10 @@ export const PokerSetTables = observer(
 
     const handleTourneyStarting = useRef((type, event, data) => {
       if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
-        if (canShowAlerts.current) {
-          // If we receive tourney start event AFTER splash screen is hidden, we can show the alert right away.
-          showTourneyStartAlert(data.userTourneyTable)
-          tourneyTables.current = null
-        } else {
-          // If we receive tourney start event BEFORE splash screen is hidden, we should postpone alert display and remember tables.
-          tourneyTables.current = data.userTourneyTable
-        }
-      }
-    }).current
-
-    const showTourneyAlerts = useRef(() => {
-      // We need to make canShowAlerts always true here because of multiple events in case of tournament table.
-      // We can get 'userTourneyTableList' event when app is running.
-      canShowAlerts.current = true
-      if (tourneyTables.current) {
-        // If we already have tourney tables AFTER splash hid, we can show the alert right away.
-        showTourneyStartAlert(tourneyTables.current)
+        showTourneyStartAlert(data.userTourneyTable)
         tourneyTables.current = null
       }
     }).current
-
-    useImperativeHandle(ref, () => ({ showTourneyAlerts }))
 
     useEffect(() => {
       (async() => {
@@ -74,6 +55,20 @@ export const PokerSetTables = observer(
       })()
 
     }, [store.AuthDetails.isLoggedIn, store.isLobbyConnected])
+
+    useEffect(() => {
+      (async() => {
+        if (store.PokerTables.loadUserTables) {
+          // Automatically open game tables, where user is currently playing.
+          const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
+          if (openTableIds && openTableIds.length) {
+            RootNavigation.navigate('PokerTableMain', { openTableIds })
+          }
+          store.PokerTables.setLoadUserTables(false)
+        }
+      })()
+
+    }, [store.PokerTables.loadUserTables])
 
     return null
 

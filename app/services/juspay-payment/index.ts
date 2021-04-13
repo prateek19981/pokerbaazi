@@ -5,6 +5,7 @@ import cardType from 'credit-card-type'
 import HyperSdkReact from 'hyper-sdk-react'
 import { capitalize } from 'lodash'
 import { config } from '@config'
+import { Device } from '@utils'
 
 export const useJsupaySdk = (screenId, store) => {
   const {
@@ -49,7 +50,7 @@ export const useJsupaySdk = (screenId, store) => {
         merchantId,
         clientId,
         customerId,
-        environment: 'sandbox',
+        environment: Device.isProd ? 'production' : 'sandbox',
         merchantLoader: true
       }
     }
@@ -123,6 +124,10 @@ export const useJsupaySdk = (screenId, store) => {
       let juspayError = ''
       if (errorMessage === 'USER_ABORTED') {
         juspayError = 'You have aborted the transaction'
+      } else if (errorMessage.includes('Transaction failed due to incorrectly calculated')) {
+        juspayError = 'Transaction failed due to incorrect Hash'
+      } else if (errorMessage.includes('Zatransaction collect request rejected.')) {
+        juspayError = 'Transaction collect request rejected'
       } else {
         juspayError = capitalize(errorMessage.split("_").join(" "))
       }

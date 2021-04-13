@@ -72,10 +72,16 @@ module.exports = {
   // Add cash api
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
 
+  // Sentry configuration
+  SENTRY_CONFIG: {
+    environment: 'prod',
+    dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
+  },
+
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
+    apiKey: '672A262D8124E19AE47E9B575E3AE7',
     merchantId: 'pokerbaazi'
   },
 
@@ -143,6 +149,11 @@ module.exports = {
     lastUpdatedBannerTimestampKey: 'LAST_UPDATED_BANNER_TIMESTAMP',
     timesBannerShownKey: 'TIMES_BANNER_SHOWN',
     maxTimesBannerShouldShow: 3,
+  },
+  APP_SPECIAL_SERIES: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    seriesFileName: 'special-series/special-series-config.json',
+    timeout: 5000,
   },
   APP_REMOTE_MAINTENANCE: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',

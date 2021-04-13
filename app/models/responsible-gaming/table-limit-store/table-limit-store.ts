@@ -4,6 +4,7 @@ import { Api } from '../../../services/account-api/network/api'
 import { CashLimitStore } from './cash-limit-store'
 import { OFCLimitStore } from './ofc-limit-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+import { Sentry } from '@services'
 
 const TableLimitStore = types
   .model('TableLimitStore', {
@@ -36,8 +37,10 @@ const TableLimitStore = types
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTableLimitDataFailed' }
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTableLimitDataFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         console.warn(error)
         showDialog(screenId, DialogStateEnum.FAILURE)
       }

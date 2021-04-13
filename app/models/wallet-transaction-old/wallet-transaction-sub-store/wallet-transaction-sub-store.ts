@@ -6,6 +6,7 @@ import { TransactionData, TransactionDataType } from '../wallet-transaction-data
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../../services/account-api/constants'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../constants'
+import { Sentry } from '@services'
 
 const TransactionSubTypes = types
   .model('TransactionSubTypes', {
@@ -114,8 +115,10 @@ const TransactionSubTypes = types
         updateTransaData(newData)
         updateTotalPages(get(data, ['total_records'], 0))
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.getWalletTransactionFailed' }
         self.isWalletTransactionLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.getWalletTransactionFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getWalletTransaction.failed')
       }
     })
@@ -138,6 +141,7 @@ const TransactionSubTypes = types
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
+        Sentry.log(JSON.stringify({ error, id: screenId }))
         // console.log("OTPCorrectness", error.code)
         if (error.code === 422006) {
           self.snackbars.put({

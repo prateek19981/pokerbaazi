@@ -16,18 +16,49 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingVertical: 24,
     overflow: 'visible',
     paddingRight: 15,
-    borderRadius: 8,
+    borderRadius: 6,
   } as ViewStyle,
+
+  FeaturedContainer: { paddingTop: 20, borderWidth: 1, borderColor: colors.palette.yellow12 },
+
+  FeaturedCardHeaderText: {
+    fontSize: 14,
+    color: colors.palette.black933,
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 2,
+  },
+
+  FeaturedCardText: {
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 1,
+  },
+
+  FeaturedCardTimeText: {
+    textShadowColor: colors.palette.yellow12,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 3,
+  },
+
+  FeaturedTimeContainer: {
+    borderWidth: 1,
+    borderColor: colors.palette.yellow12,
+    borderRadius: 5,
+  },
 
   ContentIconPosition: {
     top: 0,
   },
 
-  SpecialText: { fontSize: 12, fontFamily: fonts.regular, color: colors.palette.grey9E },
+  SpecialText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey9E
+  },
 
   ContentPadding: {
     paddingHorizontal: 16,
@@ -114,12 +145,11 @@ export const styles = StyleSheet.create({
 
   CurrentDate: {
     color: colors.palette.grey70,
-    fontSize: 10,
+    fontSize: 12,
     textAlign: 'center',
   } as ViewStyle,
 
-  CurrentTimeGradient: {
-  } as ViewStyle,
+  CurrentTimeGradient: {} as ViewStyle,
 
   CurrentTime: {
     color: colors.palette.black24,
@@ -156,4 +186,16 @@ export const styles = StyleSheet.create({
     top: 11,
     left: -8,
   },
+
+  RibbonShadow: {
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 2,
+
+    // elevation: 4,
+  }
 })

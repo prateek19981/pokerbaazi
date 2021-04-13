@@ -1,0 +1,97 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flexGrow: 1
+  } as ViewStyle,
+
+  InnerContainer: {
+    flex: 1,
+    marginHorizontal: 16
+  } as ViewStyle,
+
+  DateSectionContainer: {
+    flexDirection: 'row',
+    marginTop: 24,
+    marginBottom: 12,
+  } as ViewStyle,
+
+  DateContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingLeft: 16,
+  } as ViewStyle,
+
+  DiscriptionText: {
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.greyB3,
+    marginBottom: 53,
+  } as TextStyle,
+
+  CoinAccumulatedText: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    textAlign: 'center',
+    lineHeight: 25,
+    color: colors.palette.black5F,
+    marginTop: 5,
+  } as TextStyle,
+
+  CoinAccumulatedValueText: {
+    fontFamily: fonts.medium,
+    fontSize: 40,
+    textAlign: 'center',
+    lineHeight: 48,
+    color: colors.palette.black00,
+    marginTop: 13,
+  } as TextStyle,
+
+  DateText: {
+    fontSize: 16,
+    textAlign: 'left',
+    color: colors.palette.grey8B,
+    lineHeight: 23
+  } as TextStyle,
+
+  IconContainer: {
+    alignItems: 'center',
+    height: 48,
+    width: 48,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  DateSeperator: {
+    textAlign: 'center',
+    marginHorizontal: 8,
+    alignSelf: 'center'
+  } as TextStyle,
+
+  JC: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ErrorDiscriptionText: {
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.red,
+    marginBottom: 53,
+  } as TextStyle,
+
+  PickerContainer: {
+    padding: 15,
+    paddingBottom: 0
+  } as ViewStyle,
+
+  DetailsContainer: {
+    flex: 1
+  } as ViewStyle,
+})

@@ -152,7 +152,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }, [])
 
   const getPermissionAsync = async () => {
-    if (Constants.platform.ios) {
+    if (Constants.platform.ios && kycRemainingSteps.kycRemainingStep === 3 && kycRemainingSteps.kycStepStatus.toLowerCase() !== 'review') {
       const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
       if (status !== 'granted') {
         Alert.alert('Sorry, we need camera roll permissions to make this work!')

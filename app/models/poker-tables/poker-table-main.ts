@@ -3,6 +3,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC, Device } from '@utils'
+import { Sentry } from '@services'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -164,6 +165,22 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
+  removeTable: flow(function*(openTable: any = null) {
+    if (openTable) {
+      Sentry.log('Removing Table : ' + JSON.stringify(openTable))
+      self.setActiveTable(self.getNextActiveTable(openTable))
+      detach(openTable)
+    }
+  }),
+
+  clearNotReadyTables: function*() {
+    self.openTables.forEach(table => {
+      if (!table.isReady) {
+        self.removeTable(table)
+      }
+    })
+  },
+
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.setActiveTable(null)
@@ -179,7 +196,7 @@ const pokerTableMainActions = (self) => ({
     const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
     const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
     const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
-    return newOpenTables[newActiveTableIndex] || null
+    return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
   },
 
   getNextActiveTableIndex: () => {
@@ -210,6 +227,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
   },
 
+  setLoadUserTables: (value: boolean) => {
+    if (self.loadUserTables !== value) self.loadUserTables = value
+  },
+
   reconnectTables: () => {
     self.openTables.forEach(table => table.reconnectTable())
   },
@@ -236,7 +257,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   get isReady() {
-    let result = !!self.openTables.length
+    let result = true
     self.openTables.forEach((table: any) => {
       result = result && table.isReady
     })
@@ -341,10 +362,6 @@ const pokerTableMainViews = (self) => ({
     }
   },
 
-  getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount, false, true, false)
-  }
-
 })
 
 const pokerTableMainProps = {
@@ -357,6 +374,7 @@ const pokerTableMainInstances = self => ({
   isJoinSimilarInProgress: false,
   isFocused: false,
   isEventQueueEnabled: false,
+  loadUserTables: false,
 })
 
 const pokerTableModalProps = {

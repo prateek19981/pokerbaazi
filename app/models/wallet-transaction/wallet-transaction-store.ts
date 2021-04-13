@@ -154,6 +154,7 @@ const WalletTransactionModel = types
         updateTransData(newData, type, subType, screenId)
         updateTotalPages(get(data, ['total_records'], 0), screenId)
       } catch (error) {
+        toggleRevertStatus(false)
         self.isWalletTransactionLoading = false
         self.snackbars.put({
           id: screenId,
@@ -166,7 +167,7 @@ const WalletTransactionModel = types
 
     // revert transaction account-api-invokes call
     const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
-      toggleRevertStatus(false)
+      toggleRevertStatus(true)
       const payload = {
         'txn_id': transactionId,
         'otp': otp,
@@ -176,6 +177,7 @@ const WalletTransactionModel = types
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const result = yield Api.revertWalletTransaction(payload)
+        yield fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
         self.isRevertWalletTransactionLoading = false
         self.snackbars.put({
           id: screenId,
@@ -183,8 +185,9 @@ const WalletTransactionModel = types
           error: 'accountApi.revertedSuccessfully',
         })
         // showDialog(screenId, DialogStateEnum.UPDATED)
-        toggleRevertStatus(true)
+        toggleRevertStatus(false)
       } catch (error) {
+        toggleRevertStatus(false)
         if (error.code === 422006) {
           self.snackbars.put({
             id: screenId,

@@ -206,7 +206,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }
   }).current
 
-  const setTabTimer = useRef((tableIndex: number, time: number) => {
+  const setTabTimer = useRef((tableIndex: number, time: number|string) => {
     tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
   }).current
 

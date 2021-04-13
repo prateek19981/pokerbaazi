@@ -3,6 +3,7 @@ import { types, flow } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { ChangePasswordResponse, AuthType } from '../../services/account-api/network/api-types'
+import { Sentry } from '@services'
 
 const ChangePasswordStore = types
   .model('ChangePasswordStore', {
@@ -43,12 +44,14 @@ const ChangePasswordStore = types
         self.isPasswordStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
-        self.isPasswordStatusLoading = false
-        self.snackbars.put({
+        const data = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.changePasswordStatusFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ data }))
+        self.isPasswordStatusLoading = false
+        self.snackbars.put(data)
       }
     })
 
@@ -73,6 +76,10 @@ const ChangePasswordStore = types
         })
       } catch (error) {
         self.isLoading = false
+        Sentry.log(JSON.stringify({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR
+        }))
         switch (error.code) {
           case 422036 :
             self.snackbars.put({

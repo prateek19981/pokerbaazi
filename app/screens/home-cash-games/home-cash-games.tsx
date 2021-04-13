@@ -8,7 +8,7 @@ import { IconHeader, GenericErrorLottie, CustomImageBackground } from '@componen
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useNavigation, CommonActions } from '@react-navigation/native'
+import { useNavigation, CommonActions, useFocusEffect } from '@react-navigation/native'
 
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
@@ -60,7 +60,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
-  const unsubscribe = useRef(null)
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
 
@@ -75,24 +74,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   useEffect(() => {
-    // if (store.PokerTables.isTransitionComplete) {
-    //   store.PokerTables.setTransitionComplete(false)
-    // }
-    return () => {
-      store.HomeCashGamesGroups.clearList()
-      unsubscribe.current && unsubscribe.current()
-    }
-  }, [])
-
-  useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        unsubscribe.current = await store.HomeCashGamesGroups.subscribe(gameListType)
+        await store.HomeCashGamesGroups.fetch(gameListType)
         setFetchingData(false)
-      } else {
-        unsubscribe.current && unsubscribe.current()
       }
     })
+    return () => {
+      store.HomeCashGamesGroups.clearList()
+    }
   }, [store.isLobbyConnected])
 
   const renderPopover = () => (

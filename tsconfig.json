@@ -45,7 +45,10 @@
       ],
       "@utils": [
         "./app/utils"
-      ]
+      ],
+      "@translate": [
+        "./app/i18n"
+      ],
     }
   },
   "exclude": [

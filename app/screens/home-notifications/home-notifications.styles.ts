@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MainContainer: {
-    flex: 1,
+    flexGrow: 1,
   } as ViewStyle,
 
   NotificationContainer: {
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotificationHeaderLeft: {
-    flex: 1,
+    flex: 0.7,
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignSelf: 'center',
@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotificationHeaderRight: {
-    flexDirection: 'row',
+    flex: 0.3,
     justifyContent: 'flex-end',
   } as ViewStyle,
 
@@ -85,8 +85,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   NotificationBody: {
-    flexDirection: 'column',
-    marginHorizontal: 16,
+    paddingHorizontal: 16,
     backgroundColor: colors.palette.white,
     borderRadius: 8,
     paddingVertical: 8,

@@ -2,6 +2,8 @@ import { Platform } from 'react-native'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
+import { hash } from '@utils'
+import { Sentry } from '../sentry'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -16,8 +18,7 @@ import lobbyGetPrivateTableList from './methods/lobby/lobby-get-private-table-li
 import lobbyCreatePrivateTable from './methods/lobby/lobby-create-private-table'
 import lobbyDeletePrivateTable from './methods/lobby/lobby-delete-private-table'
 import lobbyJoinPrivateTable from './methods/lobby/lobby-join-private-table'
-import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
-import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
+import lobbyRefreshBalance from './methods/lobby/lobby-refresh-balance'
 import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
 import lobbySetTableSettings from './methods/lobby/lobby-set-table-settings'
 import lobbySetUserAvatar from './methods/lobby/lobby-set-user-avatar'
@@ -86,7 +87,6 @@ import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
-import { hash } from '@utils'
 
 export const RESPONSE_TIMEOUT = 5000
 
@@ -163,7 +163,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('reconnect_attempt', data => { this.emit('reconnect_attempt', data) })
         socket.on('reconnect_failed', data => { this.emit('reconnect_failed', data) })
         socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
-        socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
+        socket.on('error', data => { Sentry.log(JSON.stringify({ url, data })); this.clearResponseTimers(); this.emit('error', data) })
         socket.on('response', data => { this.handleAutoResponse(data) })
 
       } else if (!this._socket.connected) {
@@ -488,6 +488,7 @@ export class LobbyConnector extends BaseConnector {
   getUserInfo = lobbyGetUserInfo.requestMethod
   setTableSettings = lobbySetTableSettings.requestMethod
   setUserAvatar = lobbySetUserAvatar.requestMethod
+  getUserBalance = lobbyRefreshBalance.requestMethod
 
   private readonly _session: SessionData
 
@@ -498,8 +499,7 @@ export class LobbyConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
-      'RoomRefreshResponse': lobbyRefreshCashGameList,
-      'TournamentRoomRefreshResponse': lobbyTourneyRefreshList,
+      'BalanceRefreshResponse': lobbyRefreshBalance,
       'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,

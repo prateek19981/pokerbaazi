@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { Sentry } from '../../../sentry'
 
 // @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
@@ -6,7 +7,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
-  else { console.warn('Not found rank in SpectatorResponse', rank) }
+  else { Sentry.log(`Not found rank in SpectatorResponse: ${JSON.stringify({ rank })}`) }
 }
 
 // @ts-ignore
@@ -15,7 +16,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'spade') return 'S'
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
-  else { console.warn('Not found suit in SpectatorResponse', suit) }
+  else { Sentry.log(`Not found suit in SpectatorResponse: ${JSON.stringify({ suit })}`) }
 }
 
 function getUserCaption(this: TableConnector, user: any) {
@@ -23,8 +24,6 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'sitOut'
   } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
-  } else if (this.parseInt(user.status) === 2) {
-    return 'disconnected'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseBool(user.userAction)) {
@@ -51,6 +50,8 @@ function getFormattedCards(this: TableConnector, cards: any) {
       if (item === 'card_back') {
         result.push('CB')
       } else if (item === '0' || item === '1') {
+      } else if (item === 'null') {
+        result.push(null)
       } else {
         const cardsSplitted = item.split('_')
         const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))

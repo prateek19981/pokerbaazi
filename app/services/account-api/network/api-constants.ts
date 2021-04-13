@@ -72,6 +72,7 @@ export const API_PATH = {
   RETRIEVE_USER_TICKETS: '/user/tickets',
   RETRIEVE_WINNERS: '/tournament/winners',
   RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail',
+  RETRIEVE_COINS_SUMMARY: '/user/coin',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',

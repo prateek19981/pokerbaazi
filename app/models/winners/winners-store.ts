@@ -3,6 +3,7 @@ import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } fr
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { useLocalStore } from 'mobx-react-lite'
+import { Sentry } from '@services'
 
 const WinnersList = types.model('WinnersList', {
   winnerId: types.number,
@@ -101,12 +102,14 @@ const WinnersHeader = types
         self.isLoading = false
         self.isLoad = true
       } catch (e) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.winnerListFailed',
-        })
+        }
+        self.isLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData, id: screenId }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -130,13 +133,15 @@ const WinnersHeader = types
         }
         self.isuserDetailLoading = false
       } catch (e) {
-        self.isuserDetailLoading = false
-        self.isuserDetailLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.winnerDataFailed',
-        })
+        }
+        self.isuserDetailLoading = false
+        self.isuserDetailLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData, id: screenId }))
+        self.snackbars.put(snackbarData)
       }
     })
     const clearRequests = () => {

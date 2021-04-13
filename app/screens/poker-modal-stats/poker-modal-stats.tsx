@@ -91,9 +91,9 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     const isProfit = item.profit > 0
     return (
       <View style={styles.ContentListItem}>
-        <Text style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>{item.username}</Text>
-        <Text style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
-        <Text style={[styles.ContentListRightItemText, isSelf ? styles.ContentTextForMe : (!isProfit && styles.ContentListRightItemTextRed)]}>{(isProfit) ? '+' : ''}{store.PokerTables.getFormattedBalance(item.profit, gameBigBlind)}</Text>
+        <Text numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>{item.username}</Text>
+        <Text numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, false, true, false)}</Text>
+        <Text numberOfLines={1} style={[styles.ContentListRightItemText, isSelf ? styles.ContentTextForMe : (!isProfit && styles.ContentListRightItemTextRed)]}>{(isProfit) ? '+' : ''}{store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}</Text>
       </View>
     )
   }
@@ -135,9 +135,9 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           </View>
           <Text style={styles.AntiBankingTimeText}>Anti Banking Time: {time} mins</Text>
           <View style={[styles.ListHeaderContainer, styles.PV8]}>
-            <Text style={styles.ListHeaderTextLeft}>Player</Text>
-            <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
-            <Text style={[styles.ListHeaderTextRight, styles.MR30]}>Winnings</Text>
+            <Text numberOfLines={1} style={styles.ListHeaderTextLeft}>Player</Text>
+            <Text numberOfLines={1} style={styles.ListHeaderTextRight}>Buy-in</Text>
+            <Text numberOfLines={1} style={styles.ListHeaderTextRight}>Winnings</Text>
           </View>
           <View style={styles.StatsContainer}>
             <FlatList

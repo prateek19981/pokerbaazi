@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import codePush from 'react-native-code-push'
 import { styles } from '../check-services.styles'
+import { Sentry } from '@services'
 
 export const CodePushScreen: React.FunctionComponent = () => {
   const [hasLoading, setLoading] = useState<boolean>(false)
@@ -24,6 +25,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
         }
       }
     } catch (err) {
+      Sentry.log(JSON.stringify({ err }))
       console.error(err)
     }
     setLoading(false)

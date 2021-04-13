@@ -2,6 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 import axios from 'axios'
 import { config } from '@config'
 import { DATE_FORMAT, Device, getFormattedDate, getMillis, Storage } from '@utils'
+import { Sentry } from '@services'
 
 export const AppBannersModel = types
   .model('AppBanners', {
@@ -48,6 +49,7 @@ export const AppBannersModel = types
           }
         }
       } catch (err) {
+        Sentry.log(JSON.stringify({ err }))
         console.log(err)
       }
     })

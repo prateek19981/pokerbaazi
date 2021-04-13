@@ -4,6 +4,7 @@ import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
 import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
+import { Sentry } from '@services'
 
 const UserNotificationsStore = types
   .model('UserNotificationsStore')
@@ -69,12 +70,14 @@ const UserNotificationsStore = types
           updateNotifications([], true)
         }
       } catch (error) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.isLoading = false
+        self.snackbars.put(snackbarData)
       }
     })
     const markNotificationRead = flow(function* (screenId, data) {
@@ -86,11 +89,13 @@ const UserNotificationsStore = types
           const resData = yield Api.markUserNotificationsRead(params)
         }
       } catch (error) {
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
-        })
+        }
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
     const getNotificationsStatus = flow(function* (screenId: string) {
@@ -102,12 +107,14 @@ const UserNotificationsStore = types
           updateNotificationStatus(resData.msg)
         }
       } catch (error) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
-        })
+        }
+        self.isLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -133,12 +140,14 @@ const UserNotificationsStore = types
           })
         }
       } catch (error) {
-        self.isLoading = false
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
-        })
+        }
+        self.isLoading = false
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 

@@ -37,7 +37,7 @@ export interface BlocksCommonValues{
   }
 }
 
-export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const blocksRef = useRef(null)
   const blockerVisible = useRef(false)
@@ -102,7 +102,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.state.isTourney) {
-        sharedComponents.buyIn.current.show(gameStateRef.current, seatId)
+        modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
       }
     } else {
       sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)

@@ -9,6 +9,7 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { Sentry } from '@services'
 
 const tableDesks = {
   classic: images['image_desk_1'],
@@ -38,6 +39,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         await AudioPlayer.playSound(sound, false)
       }
     } catch (err) {
+      Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
       console.error('Cannot play sound: ', sound, err)
     }
   }, [table, store.isAppMinimized])
@@ -48,6 +50,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
       }
     } catch (err) {
+      Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
       console.error('Cannot vibrate: ', err)
     }
   }, [table, store.isAppMinimized])
@@ -608,7 +611,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-block-user') {
-      sharedComponents.buyIn.current && sharedComponents.buyIn.current.hide()
+      modals.buyIn.current && modals.buyIn.current.hide()
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
@@ -617,7 +620,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-buy-in-open') {
-      sharedComponents.buyIn.current && sharedComponents.buyIn.current.show(gameState, null, true)
+      modals.buyIn.current && modals.buyIn.current.show(gameState, null, true, currentTableIndex)
     }
 
     else if (event === 'table-player-tab-timer-show') {

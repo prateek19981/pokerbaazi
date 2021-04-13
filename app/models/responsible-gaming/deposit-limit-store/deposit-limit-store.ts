@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { types, getRoot, clone, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
@@ -144,8 +145,10 @@ const DepositLimitStore = types
         self.isDepositLimitDataLoading = false
         // self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' }
         self.isDepositLimitDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
       }
     })
 
@@ -176,6 +179,7 @@ const DepositLimitStore = types
         yield getDespositLimitData(screenId)
       } catch (error) {
         self.isPostDepositLimitDataLoading = false
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR, error }))
         if (error.code === 422026) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
         } else if (error.code === 422025) {

@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
@@ -52,6 +53,7 @@ const BalanceStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBalanceDetailFailed' })
+        Sentry.log(`accountApi.getBalanceDetailFailed: ${JSON.stringify({ error })}`)
         // console.log('account-api-invokes.getBalanceDetail.failed')
       }
     })

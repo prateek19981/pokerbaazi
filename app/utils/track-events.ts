@@ -8,6 +8,7 @@ import analytics from '@react-native-firebase/analytics'
 import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
+import { Sentry } from '../services/sentry'
 
 // TODO: Remove console logs from this file
 
@@ -69,6 +70,7 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
     }
     event.logEvent().then(() => {})
   } catch (e) {
+    Sentry.log(`trackEventBranchRegistration: ${JSON.stringify({ e })}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
     console.error('Exception in trackEventBranchRegistration', e)
     console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
   }
@@ -87,6 +89,7 @@ const trackEventBranchLogin = async (userId, username, method, deviceParams) => 
     }
     event.logEvent().then(() => {})
   } catch (e) {
+    Sentry.log(`Exception in trackEventBranchLogin: ${JSON.stringify({ e })}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
     console.error('Exception in trackEventBranchLogin', e)
     console.error('Tried user: ', userId, username, method, deviceParams)
   }
@@ -99,6 +102,7 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
       method: method.toString()
     })
   } catch (e) {
+    Sentry.log(`Exception in trackEventFirebaseRegistration: ${JSON.stringify({ e })}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
     console.error('Exception in trackEventFirebaseRegistration', e)
     console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
   }
@@ -111,6 +115,7 @@ const trackEventFirebaseLogin = async (userId, username, method, deviceParams) =
       method: method.toString()
     })
   } catch (e) {
+    Sentry.log(`Exception in trackEventFirebaseLogin: ${JSON.stringify({ e })}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
     console.error('Exception in trackEventFirebaseLogin', e)
     console.error('Tried user: ', userId, username, method, deviceParams)
   }
@@ -254,10 +259,8 @@ const requestUserPermission = async () => {
     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
-  if (enabled) {
-    return true
-  }
-  return false
+  return enabled
+
 }
 
 export const loadFirebaseMessagingTokenFromAsync = async () => {

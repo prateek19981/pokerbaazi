@@ -53,7 +53,7 @@ export const BlockBountyChips: React.FunctionComponent<BlockBountyChipsProps> = 
       duration
     } = props
 
-    const initialChips = new Array(points.playerImages.length).fill(0)
+    const initialChips = new Array(points.numberOfSeats).fill(0)
 
     const userAnimatedPoints = points.playerImages
 

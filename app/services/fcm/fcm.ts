@@ -1,5 +1,6 @@
 import messaging from '@react-native-firebase/messaging'
 import AsyncStorage from '@react-native-community/async-storage'
+import { Sentry } from '../sentry'
 
 export class FCM {
   /**
@@ -13,6 +14,7 @@ export class FCM {
       }
       return fcmToken
     } catch (e) {
+      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }
@@ -35,6 +37,7 @@ export class FCM {
       }
       return false
     } catch (e) {
+      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }
@@ -44,6 +47,7 @@ export class FCM {
       await AsyncStorage.removeItem('fcmToken')
       return true
     } catch (e) {
+      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }
@@ -80,6 +84,7 @@ export class FCM {
         await messaging().requestPermission()
         return true
       } catch (err) {
+        Sentry.log(`Error at fcm: ${JSON.stringify({ err })}`)
         console.error('Error at fcm: ', err)
         return false
       }

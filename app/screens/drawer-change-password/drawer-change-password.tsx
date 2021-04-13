@@ -113,7 +113,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
 
   useEffect(() => {
     if (ispasswordUpdated) {
-      ispasswordUpdated && navigation.navigate('DrawerMyInfo')
+      ispasswordUpdated && navigation.navigate('DrawerMyInfo', { goBackRoute: null })
       setIsPasswordUpdated(false)
     }
   }, [ispasswordUpdated])
@@ -136,6 +136,11 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
         errorMsg: `${5 - passwordStrength} condition(s) do not match`,
         input: 'newPassword',
       })
+      return
+    }
+
+    if (formState.inputValues.currentPassword === formState.inputValues.newPassword) {
+      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.newPassword, errorMsg: 'New and old password cannot be same', input: 'newPassword' })
       return
     }
 

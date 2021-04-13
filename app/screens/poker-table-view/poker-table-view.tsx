@@ -46,8 +46,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table)
-  const modals = useGameModals(table)
-  const blocks = useGameBlocks(table, gameState, points, sharedComponents, tableIndex)
+  const modals = useGameModals(table, sharedComponents)
+  const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, modals)
 

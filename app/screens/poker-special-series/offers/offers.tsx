@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, ScreenHeader, CardView } from '@components'
+import { CustomImage, ScreenHeader, CardView, LoadProgress, GenericErrorLottie } from '@components'
 import { styles } from './offers.style'
 import FastImage from 'react-native-fast-image'
 import { FlatList, Text, View } from 'react-native'
@@ -11,9 +11,11 @@ import { colors, Icon } from '@theme'
 import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
+import { translate } from '../../../i18n'
 
 const OfferIcon = images['image_offer']
 const ITEM_HEIGHT = 125
+const noResultsImage = images['image_no_results']
 
 const customProps = {
   dropDownHeight: 70,
@@ -23,10 +25,10 @@ const customProps = {
 export interface SpecialSeriesOffersProps {}
 
 export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observer(() => {
-
   const store = useStores()
   const navigation = useNavigation()
-  const offers = store.PokerSpecialSeriesStore.tabsInfo.offers
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+  const offers = tabsInfo?.offers
   const { appliedDepositCode } = store.PaymentStore
 
   const applyForCoupan = (offer) => {
@@ -132,26 +134,48 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noOfferAvailable`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
+  if (!offers && !isLoading) {
+    return (
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      </SafeAreaView>
+    )
+  }
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      <CustomImage
-        resizeMode={FastImage.resizeMode.contain}
-        style={styles.MainBanner}
-        source={{ uri: offers.mainBannerUri }}
-      />
-      <FlatList
-        data={offers.items}
-        renderItem={({ item, index }) => renderItem(item, index)}
-        keyExtractor={(item, index) => String(index)}
-        contentContainerStyle={styles.FlatListContentContainer}
-        getItemLayout={getItemLayout}
-        ListEmptyComponent={
-          <View style={styles.EmptyList}>
-            <Text style={styles.TextCaption}>Currently no offer available</Text>
-          </View>
-        }
-      />
+      {isLoading ? (
+        <LoadProgress visible />
+      ) : (
+        <>
+          {offers?.mainBannerUri && (
+            <CustomImage
+              resizeMode={FastImage.resizeMode.contain}
+              style={styles.MainBanner}
+              source={{ uri: offers.mainBannerUri }}
+            />
+          )}
+          <FlatList
+            data={offers?.items || []}
+            renderItem={({ item, index }) => renderItem(item, index)}
+            keyExtractor={(item, index) => String(index)}
+            contentContainerStyle={styles.FlatListContentContainer}
+            getItemLayout={getItemLayout}
+            ListEmptyComponent={listEmptyComponent}
+          />
+        </>
+      )}
     </SafeAreaView>
   )
 })

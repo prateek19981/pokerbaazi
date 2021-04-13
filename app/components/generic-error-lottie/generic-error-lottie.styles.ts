@@ -4,7 +4,7 @@ import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   ErrorDetail: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fonts.regular,
     color: colors.palette.grey61,
     textAlign: 'center',
@@ -14,23 +14,24 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ErrorTitle: {
-    fontSize: 20,
-    fontFamily: fonts.medium,
-    color: colors.palette.black24,
-    lineHeight: 50,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey61,
+    paddingHorizontal: 20,
+    lineHeight: 20,
     marginTop: 6,
+    textAlign: 'center',
   } as TextStyle,
 
   ButtonText: {
-    color: colors.palette.grey61,
+    color: colors.palette.white,
   } as TextStyle,
 
   ButtonContainer: {
     marginTop: 20,
-    paddingVertical: 10,
+    paddingVertical: 14,
     paddingHorizontal: 20,
-    borderWidth: 1,
-    borderColor: colors.palette.grey61,
+    backgroundColor: colors.palette.green4E,
     borderRadius: 5,
   } as ViewStyle,
 

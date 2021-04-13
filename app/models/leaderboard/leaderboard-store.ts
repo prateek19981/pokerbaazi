@@ -5,6 +5,7 @@ import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOf
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { LeaderBoardGameType } from './constant'
+import { Sentry } from '@services'
 
 const LeaderBoardsType = types.model(
   'LeaderBoardsType', {
@@ -203,6 +204,7 @@ const LeaderBoardHeader = types
 
         self.isLoading = false
       } catch (e) {
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
@@ -269,6 +271,7 @@ const LeaderBoardHeader = types
         self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false
+        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
         updateLeaderBoardUsers([])
         switch (e.code) {
           case 422080 :

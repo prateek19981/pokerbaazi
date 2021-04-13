@@ -14,9 +14,11 @@ import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
+import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { config } from '@config'
 import { Keyboard } from 'react-native'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 interface Blocks {
   show: (arg1?) => void
@@ -24,7 +26,7 @@ interface Blocks {
   setData: (arg1) => void
 }
 
-export const useGameModals = function(table: PokerTableView) {
+export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
   const store = useStores()
 
   const isTourney = table?.lobbyId !== 1
@@ -43,6 +45,7 @@ export const useGameModals = function(table: PokerTableView) {
     tourneyBreak: useRef<Blocks>(null),
     tourneyMessage: useRef<Blocks>(null),
     commonMessage: useRef<Blocks>(null),
+    buyIn: useRef<Blocks>(null),
   }
 
   const showRaiseActions = useRef(() => {
@@ -77,6 +80,7 @@ export const useGameModals = function(table: PokerTableView) {
 
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
+      {config.ENABLED_MODALS.pokerModalBuyIn && !isTourney && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
 
       {config.ENABLED_MODALS.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
       {config.ENABLED_MODALS.addOnModal && isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}

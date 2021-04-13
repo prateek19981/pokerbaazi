@@ -20,7 +20,6 @@ import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useLoginMobile } from './guest-login-mobile-number-hook'
-import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10

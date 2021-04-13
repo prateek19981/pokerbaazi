@@ -1,3 +1,4 @@
+import { Sentry } from '@services'
 import { types, getRoot, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
@@ -64,8 +65,10 @@ const PokerBreakStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         updatePokerBreakData(pokerBreakOptionList)
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerBreakDataFailed' }
         self.isPokerBreakDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerBreakDataFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
@@ -86,8 +89,10 @@ const PokerBreakStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         uppdateSelfExclusionStatus(true)
       } catch (error) {
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.selfExclusionFailed' }
         self.isPostPokerBreakDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.selfExclusionFailed' })
+        Sentry.log(JSON.stringify({ error: snackbarData }))
+        self.snackbars.put(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
         // TODO: Logout user
         // rootStore.userStore.logout()

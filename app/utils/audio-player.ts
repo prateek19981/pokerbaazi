@@ -1,7 +1,10 @@
 import RNSound from 'react-native-sound'
 import { config } from '@config'
+import Device from './device'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
+import { Sentry } from '../services/sentry'
+
 const sounds = {
   check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), count: 1 },
   fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), count: 1 },
@@ -56,6 +59,7 @@ class Sound {
         await this.stop(freeSoundAdapter)
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
+        Sentry.log(`${JSON.stringify({ error })}`)
         console.error(error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
@@ -77,6 +81,7 @@ class Sound {
         })
       }
     } catch (error) {
+      Sentry.log(`${JSON.stringify({ error })}`)
       console.error(error)
     }
   }
@@ -89,6 +94,7 @@ class Sound {
         this.adapters.forEach(adapter => adapter.release())
       }
     } catch (error) {
+      Sentry.log(`${JSON.stringify({ error })}`)
       console.error(error)
     }
     this.playing = []
@@ -135,9 +141,11 @@ export const playSound = async (id: string, force = false): Promise<Sound | void
       sound.replay(force)
       return sound
     } else {
+      Sentry.log(JSON.stringify({ id, error: 'Audio was not found' }))
       console.error('Audio was not found: ', id)
     }
   } catch (err) {
+    Sentry.log(JSON.stringify({ id, err }))
     console.error(err)
   }
 }

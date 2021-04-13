@@ -1,6 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 import axios from 'axios'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 export const AppConfigData = {
   banners: {},
@@ -26,6 +27,7 @@ export const AppConfigModel = types
         self.tinyCarousel = response?.data?.tinyCarousel
         self.tournamentTabs = response?.data?.tournamentTabs
       } catch (err) {
+        Sentry.log(JSON.stringify({ err }))
         // console.log(err)
       }
     })

@@ -21,6 +21,7 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
 import { ListItem } from './components/list-item/list-item'
 import { translate } from '../../i18n'
+import { Sentry } from '@services'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -115,7 +116,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const handleDeletePrivateTable = useRef(async() => {
     try {
       await store.HomePrivateGames.deletePrivateTable(self.id)
-    } catch (e) {
+    } catch (error) {
+      Sentry.log(JSON.stringify({ error }))
       // console.log('Error in deleting private table')
     }
   }).current

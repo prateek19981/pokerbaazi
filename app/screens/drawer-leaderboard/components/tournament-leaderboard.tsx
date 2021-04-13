@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import {
   View,
@@ -7,17 +7,22 @@ import {
   InteractionManager,
 } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { colors, Icon } from '@theme'
-import { CardView, LoadProgress, useToaster } from '@components'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { styles } from './leaderboard-tab.style'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
+import { translate } from '../../../i18n'
+
+import { useStores } from '@models'
+
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
-
+const noResultsImage = images['image_no_results']
 const ScreenID = 'tournamentLeaderboard'
 
 export interface TournamentLeaderboardProps {
@@ -26,9 +31,9 @@ export interface TournamentLeaderboardProps {
 export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboardProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
+  const [isLoading, setIsLoading] = useState(true)
 
   const {
-    isLoading,
     fetchHeader,
     updateHeaderOnClick,
     tournamentData,
@@ -44,9 +49,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        // setIsLoading(true)
+        setIsLoading(true)
         await fetch()
-        // setIsLoading(false)
+        setIsLoading(false)
       })()
     })
     return () => { task.cancel() }
@@ -94,13 +99,15 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
-  const renderEmptyListComponent = () => {
-    return (
-      <View style={styles.EmptyList}>
-        <Text>No data available. Please try again.</Text>
-      </View>
-    )
-  }
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataFound`)}
+      detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   return (
     <View style={styles.Container}>
@@ -114,7 +121,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               renderItem={({ item, index }) => renderItem(item, index)}
               keyExtractor={(item, index) => String(index)}
               onEndReachedThreshold={0.7}
-              ListEmptyComponent={renderEmptyListComponent}
+              ListEmptyComponent={listEmptyComponent}
             />
           )
         }

@@ -11,6 +11,7 @@ module.exports = api => {
     '@screens': './app/screens',
     '@theme': './app/theme',
     '@utils': './app/utils',
+    '@translate': './app/i18n',
   }
 
   const plugins = [

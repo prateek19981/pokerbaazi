@@ -21,6 +21,7 @@ import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { translate } from '@translate'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -33,6 +34,8 @@ const Tab = createMaterialTopTabNavigator()
 //   - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
 // Uncomment to debug re-rendering. Remove all logs once resolved.
 //
+
+const MAXIMUM_TABLES = 3
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
@@ -76,38 +79,51 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-    if (gameState.state?.isTourney) {
-      navigation.navigate('HomeTourney')
-    } else if (gameState.state?.isPrivateTable) {
-      navigation.navigate('HomePrivateGames')
-    } else {
-      store.PokerTables.setJoinSimilarInProgress(true)
-      const table = await store.PokerTables.joinTable()
-      if (!table) {
-        store.PokerTables.setJoinSimilarInProgress(false)
-        Alert.alert(
-          'Information',
-          'No similar table found!',
-          [
-            {
-              text: "Cancel",
-              style: "cancel"
-            },
-            {
-              text: "Lobby",
-              style: "default",
-              onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) }
-            }
-          ]
-        )
+    if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
+      const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+      if (gameState.state?.isTourney) {
+        navigation.navigate('HomeTourney')
+      } else if (gameState.state?.isPrivateTable) {
+        navigation.navigate('HomePrivateGames')
       } else {
-        await blockerRef.current.show(200, 'Joining a table...')
-        store.PokerTables.setJoinSimilarInProgress(false)
-        store.PokerTables.setActiveTable(table)
-        navigation.navigate(table.id, { disableAnimation: true })
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const table = await store.PokerTables.joinTable()
+        if (!table) {
+          store.PokerTables.setJoinSimilarInProgress(false)
+          Alert.alert(
+            'Information',
+            'No similar table found!',
+            [
+              {
+                text: "Cancel",
+                style: "cancel"
+              },
+              {
+                text: "Lobby",
+                style: "default",
+                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) }
+              }
+            ]
+          )
+        } else {
+          await blockerRef.current.show(200, 'Joining a table...')
+          store.PokerTables.setJoinSimilarInProgress(false)
+          store.PokerTables.setActiveTable(table)
+          navigation.navigate(table.id, { disableAnimation: true })
+        }
       }
     }
+  }, [])
+
+  const onBlockerTimeout = useCallback(() => {
+    blockerRef.current && blockerRef.current.showButton()
+  }, [])
+
+  const onBlockerButtonPress = useCallback(() => {
+    store.PokerTables.setLoadUserTables(true)
+    store.PokerTables.clearNotReadyTables()
+    blockerRef.current && blockerRef.current.hideButton()
+    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }, [])
 
   useFocusEffect(
@@ -204,7 +220,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(0, 'Initializing...')
         }
 
-      } else if (store.PokerTables.blocksReady) {
+      } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef.current.hide(200)
       }
@@ -247,17 +263,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      {
+        store.PokerTables.openTables.length
+          ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+          </TouchableOpacity>
+          : null
+      }
 
       { canRenderModals && sharedComponents.modals }
 
       {tables}
 
-      <ScreenBlocker ref={blockerRef} onOpen={sharedComponents.hideAllModals}/>
-
-      { console.log(Date.now(), 'Rendering PokerTableMain') }
+      <ScreenBlocker
+        ref={blockerRef}
+        onOpen={sharedComponents.hideAllModals}
+        timeout={15000}
+        onTimeout={onBlockerTimeout}
+        buttonText={translate('pokerTable.backToLobby')}
+        onButtonPress={onBlockerButtonPress}
+      />
 
     </View>
   )

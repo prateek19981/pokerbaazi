@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { Sentry } from '../../../sentry'
 
 // @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
@@ -6,7 +7,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
-  else { console.warn('Not found rank in RoundResponse', rank) }
+  else { Sentry.log(`Not found rank in RoundResponse: ${JSON.stringify({ rank })}`) }
 }
 
 // @ts-ignore
@@ -15,7 +16,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'spade') return 'S'
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
-  else { console.warn('Not found suit in RoundResponse', suit) }
+  else { Sentry.log(`Not found suit in RoundResponse: ${JSON.stringify({ suit })}`) }
 }
 
 function getFormattedCards(this: TableConnector, cards: any) {
@@ -52,13 +53,13 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { openCards: { }, timestamp: 0, handStrength: null }
+  const result = { openCards: [], timestamp: 0, handStrength: null }
 
   const dealerCards = this.parseString(source.dealerCards || '')
   const dealerCardsRit = this.parseString(source.dealerCardsRit || '')
 
-  const cards = dealerCards ? getFormattedCards.call(this, dealerCards) : []
-  const cardsRit = dealerCardsRit ? getFormattedCards.call(this, dealerCardsRit) : []
+  const nonRitCards = dealerCards ? getFormattedCards.call(this, dealerCards) : []
+  const ritCards = dealerCardsRit ? getFormattedCards.call(this, dealerCardsRit) : []
 
   const showHandStrength = this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards)
 
@@ -66,7 +67,22 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
     result.handStrength = this.parseString(source.handStrength)
   }
 
-  result.openCards = [...cards, ...cardsRit]
+  if (nonRitCards) {
+    result.openCards.push(...nonRitCards)
+    const cardsString = result.openCards.join(',')
+
+    if (nonRitCards.length === 5) {
+      ritCards.forEach((ritCard, index) => {
+        if (cardsString.includes(ritCard)) {
+          result.openCards.push(null)
+        } else {
+          result.openCards.push(ritCard)
+        }
+      })
+    }
+
+  }
+
   result.timestamp = source.timestamp
 
   return result

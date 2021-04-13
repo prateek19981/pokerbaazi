@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   CenteredRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    marginHorizontal: 5
+    marginHorizontal: 0
   } as ViewStyle,
 
   CircleProgressUpperTitle: {
@@ -140,7 +140,7 @@ export const styles = StyleSheet.create({
 
   InfoContainer: {
     paddingVertical: 22,
-    paddingHorizontal: 8,
+    paddingHorizontal: 2,
     marginTop: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -166,7 +166,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   InfoText: {
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.blue67,

@@ -111,7 +111,8 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const _renderEmptyListComponent = () => {
     return (
       <GenericErrorLottie
-        detail={translate(`emptyStateMessages.noTournamentsAvailable`)}
+        title={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
+        detail={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         lottieSource={noResultsImage}
         isLottie={false}
         isImage={true}

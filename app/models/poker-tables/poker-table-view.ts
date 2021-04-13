@@ -5,6 +5,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import EventEmitter from "events"
 import { EventQueueManager } from './event-queue-manager'
+import { Device } from '@utils'
 
 const EVENT_EXEC_TIMEOUT = 5000
 
@@ -14,6 +15,10 @@ export enum CONNECT_STATUS {
   CANNOT_CONNECT = 2,
   CONNECTED = 3,
   ERROR = 4,
+}
+const CONNECTION_ERROR = {
+  IO_SERVER_DISCONNECT: 'io server disconnect',
+  INVALID_NAMESPACE: 'Invalid namespace'
 }
 
 const pokerTableProps = {
@@ -110,7 +115,7 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
-        if (data === 'io server disconnect') {
+        if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
           self.connect()
         }
       }
@@ -129,8 +134,24 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('error', (data) => {
+      console.log('error', data)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
+        if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+          self.rootStore.PokerTables.setLoadUserTables(true)
+          self.rootStore.PokerTables.removeTable(self)
+        }
+      }
+    })
+
+    self.connector.on('connect_error', (data) => {
+      console.log('connect_error', data)
+      if (isAlive(self)) {
+        self.setConnectStatus(CONNECT_STATUS.ERROR)
+        if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+          self.rootStore.PokerTables.setLoadUserTables(true)
+          self.rootStore.PokerTables.removeTable(self)
+        }
       }
     })
 

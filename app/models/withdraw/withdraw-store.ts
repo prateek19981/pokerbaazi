@@ -5,6 +5,7 @@ import { formatNumber } from '../../services/account-api/utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
+import { Sentry } from '@services'
 
 const WithDrawStore = types
   .model('WithDrawStore', {
@@ -99,6 +100,7 @@ const WithDrawStore = types
         toggleWithdrawDoneStatus(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
       } catch (err) {
+        Sentry.log(JSON.stringify({ err }))
         // Show error dialog
         self.isWithdrawAmoutLoading = false
         if (err.code === 422006) {
@@ -154,16 +156,25 @@ const WithDrawStore = types
           self.isPostWithdrawAmoutLoading = false
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } catch (error) {
+          Sentry.log(JSON.stringify({ error }))
           // remove loader
           self.isPostWithdrawAmoutLoading = false
           // Show error dialog
           // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
           if (error.code === 422046) {
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.postWithdrawAmountAtleastFailed'
-            })
+            if (error.message.includes('The amount may not be greater than 999999')) {
+              self.snackbars.put({
+                id: screenId,
+                status: SnackbarStatusEnum.ERROR,
+                error: 'accountApi.postWithdrawMaxAmountFailed'
+              })
+            } else {
+              self.snackbars.put({
+                id: screenId,
+                status: SnackbarStatusEnum.ERROR,
+                error: 'accountApi.postWithdrawAmountAtleastFailed'
+              })
+            }
           } else if (error.code === 422050) {
             self.snackbars.put({
               id: screenId,
@@ -213,6 +224,7 @@ const WithDrawStore = types
           return msg.status
         }
       } catch (error) {
+        Sentry.log(JSON.stringify({ error }))
         if (error.code === 422006) {
           self.snackbars.put({
             id: screenId,

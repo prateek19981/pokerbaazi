@@ -160,11 +160,19 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionText={'VERIFIED'}
               actionCompleted={true}
               onPress={() => {}} />
-            <Field label={'Email Address'}
-              value={personalInformation.email}
-              actionCompleted={kycRemainingSteps.kycRemainingStep !== 4}
-              actionText={kycRemainingSteps.kycRemainingStep !== 4 ? 'VERIFIED' : 'VERIFY'}
-              onPress={() => { kycRemainingSteps.kycRemainingStep === 4 && navigation.navigate('CashierVerifyAccount') }} />
+            {
+              personalInformation.email
+                ? <Field label={'Email Address'}
+                  value={personalInformation.email}
+                  actionCompleted={kycRemainingSteps.kycRemainingStep !== 4}
+                  actionText={kycRemainingSteps.kycRemainingStep !== 4 ? 'VERIFIED' : 'VERIFY'}
+                  onPress={() => { kycRemainingSteps.kycRemainingStep === 4 && navigation.navigate('CashierVerifyAccount') }} />
+                : <Field label={'Email Address'}
+                  value={personalInformation.email}
+                  actionCompleted={false}
+                  actionText={'ADD EMAIL'}
+                  onPress={() => { navigation.navigate('DrawerAddEmail') }} />
+            }
             <Field label={'DATE OF BIRTH'}
               value={personalInformation.dateOfBirth ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '') : ''} />
             <Text style={styles.Label}>Gender</Text>

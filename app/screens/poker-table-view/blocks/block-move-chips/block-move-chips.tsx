@@ -304,7 +304,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     } = props
 
     const initialPots = new Array(isRit ? 14 : 7).fill(0)
-    const initialChips = new Array(points.playerImages.length).fill(0)
+    const initialChips = new Array(points.numberOfSeats).fill(0)
 
     const userAnimatedPoints = points.playerChips
     const bankAnimatedPoint = points.bank
@@ -402,8 +402,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const setTotalPotAmount = amount => {
-      totalPotAmountRef.current &&
-      totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}` })
+      if (amount > 0) {
+        totalPotAmountRef.current &&
+        totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}`, opacity: 1 })
+      } else {
+        totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ opacity: 0 })
+      }
     }
 
     const reset = () => {

@@ -46,13 +46,5 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
   }))
-  .actions(self => ({
-    subscribe: flow(function*(listType: string) {
-      const listener = (type, event, data) => self.setList(data.game)
-      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-cash-game-list')
-      yield self.fetch(listType)
-      return unsubscribe
-    })
-  }))
 
 export interface CashGamesGroupList extends Instance<typeof HomeCashGamesGroupsListModel> {}

@@ -29,7 +29,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [isRevertLoading, setIsRevertLoading] = useState(false)
 
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const {
@@ -47,16 +46,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   useToaster(ScreenID, rootStore.WithDrawStore)
   useToaster(ScreenID, rootStore.WalletTransactionStore)
-
-  useEffect(() => {
-    (async () => {
-      if (isRevertSuccessful && isFocused) {
-        setIsRevertLoading(true)
-        await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
-        setIsRevertLoading(false)
-      }
-    })()
-  }, [isRevertSuccessful])
 
   useEffect(() => {
     (async () => {
@@ -119,8 +108,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
-      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
@@ -129,7 +117,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   return (
     <View style={styles.Container}>
-      {(sendingOTP || isRevertLoading) && (
+      {(sendingOTP || isRevertSuccessful) && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />
         </View>
