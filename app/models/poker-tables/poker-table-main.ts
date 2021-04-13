@@ -3,6 +3,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC, Device } from '@utils'
+import { Sentry } from '@services'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -166,6 +167,7 @@ const pokerTableMainActions = (self) => ({
 
   removeTable: flow(function*(openTable: any = null) {
     if (openTable) {
+      Sentry.log('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
       detach(openTable)
     }
