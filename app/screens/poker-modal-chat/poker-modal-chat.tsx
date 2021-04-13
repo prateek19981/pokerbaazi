@@ -347,6 +347,10 @@ const PokerModalChatComponent = memo(
       </View>
     )
 
+    useEffect(() => {
+      inputText.current && chatInputRef.current && chatInputRef.current.setNativeProps({ text: inputText.current })
+    }, [chatInputRef.current])
+
     useImperativeHandle(ref, () => ({ show, hide }))
 
     // console.log('PokerModalChat Render')

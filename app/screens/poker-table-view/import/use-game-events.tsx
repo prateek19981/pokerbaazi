@@ -224,9 +224,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
 
       const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-      params.joinSeat.stake = stake
+      const joinSeat = { ...params.joinSeat, stake }
 
-      blocks.player.current && blocks.player.current.show(time, params.joinSeat, gameState.state.userNotes)
+      blocks.player.current && blocks.player.current.show(time, joinSeat, gameState.state.userNotes)
 
     }
 

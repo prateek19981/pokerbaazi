@@ -34,7 +34,8 @@ const NetBankingStore = types
   .model({
     bankList: types.array(bank),
     lastUsed: bank,
-    searchedText: types.string
+    searchedText: types.string,
+    lastUpdatedTimeStamp: types.number
   }).views(self => ({
     searchedBankList() {
       if (self.searchedText) {
@@ -48,6 +49,7 @@ const NetBankingStore = types
     }
   })).actions((self) => ({
     updateBankList(bankList) {
+      self.lastUpdatedTimeStamp = +new Date()
       self.bankList = bankList
     },
     updateLastUsed(lastUsed) {
