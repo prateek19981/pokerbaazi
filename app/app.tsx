@@ -31,7 +31,6 @@ const App: React.FunctionComponent = observer(() => {
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
-  const autoOpenRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
   let rootStore = rootStoreRef.current
@@ -116,11 +115,6 @@ const App: React.FunctionComponent = observer(() => {
 
     appStateRef.current = nextAppState
 
-  }, [])
-
-  const handleStarterFinished = useCallback(() => {
-    if (autoOpenRef.current)
-      autoOpenRef.current.showTourneyAlerts()
   }, [])
 
   const handleStarterRendered = useCallback(() => {
@@ -254,11 +248,9 @@ const App: React.FunctionComponent = observer(() => {
                 <RootNavigator />
               </NavigationContainer>
             )}
-            <SetTables ref={autoOpenRef} />
             <Toaster />
             <AppStarter
               ref={starterRef}
-              onFinished={handleStarterFinished}
               onRendered={handleStarterRendered}
             />
           </SafeAreaProvider>
