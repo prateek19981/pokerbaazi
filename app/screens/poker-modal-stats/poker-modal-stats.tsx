@@ -33,7 +33,7 @@ interface PokerModalStatsComponentProps{
   loaderRef: MutableRefObject<ActivityIndicator>
 }
 
-const stats = images['image_stats']
+// const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 40
 
 const getPercent = (value, total) => {
@@ -74,9 +74,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   const gameStatsModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
 
-  const detail = 'No game results available yet'
-  const detailMyStats = 'Your session statistics will be avaialble after your first hand'
-
   useImperativeHandle(ref, () => ({
     show: gameStatsModalRef.current.show,
     hide: gameStatsModalRef.current.hide
@@ -95,6 +92,12 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
         <Text numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, false, true, false)}</Text>
         <Text numberOfLines={1} style={[styles.ContentListRightItemText, isSelf ? styles.ContentTextForMe : (!isProfit && styles.ContentListRightItemTextRed)]}>{(isProfit) ? '+' : ''}{store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}</Text>
       </View>
+    )
+  }
+
+  const footerComponent = () => {
+    return !profitLossData.length ? null : (
+      <Text style={styles.HelperText}>Stats only for current seated players</Text>
     )
   }
 
@@ -149,14 +152,14 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               ListEmptyComponent={
                 <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
-                  // lottieSource={NoItemsLottie}
+                  // lottieSource={noResultsImage}
                   isLottie={false}
                   isImage={false}
                 />
               }
+              ListFooterComponent={footerComponent}
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} /> }
             />
-            <Text style={styles.HelperText}>Stats only for current seated players</Text>
           </View>
         </View>
 

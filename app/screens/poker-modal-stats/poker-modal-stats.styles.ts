@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
-    marginBottom: 15,
+    marginTop: 15,
   } as TextStyle,
 
   EmptyGameResultLabel: {
