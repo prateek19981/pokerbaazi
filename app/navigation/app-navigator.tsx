@@ -90,6 +90,7 @@ import {
   Leaderboards,
   LeaderboardInfo,
   SpecialSeries,
+  PokerSetTables,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -267,6 +268,7 @@ const LobbyStackNavigator = observer((props) => {
       <ActiveTableBadge/>
       <BannerModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <PokerSetTables />
     </>
   )
 })
