@@ -1,4 +1,5 @@
-import { Sentry, TableConnector } from '@services'
+import { TableConnector } from '@services'
+import { Sentry } from '../../../sentry'
 
 function processTableShiftPlayers(this: TableConnector, response: any) {
   const resetState: any = { }

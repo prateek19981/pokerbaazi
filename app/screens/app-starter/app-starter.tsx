@@ -408,7 +408,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           <Text style={styles.UpdateStatusProgress}> ({progress.progress}%)</Text>
         </View>
         <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6} style={styles.ContainerProgress} progressStyle={styles.Progress}/>
-        <Text style={styles.DownloadProgress}> {convertFileSize(progress.totalBytes)}</Text>
+        {/* <Text style={styles.DownloadProgress}> {convertFileSize(progress.totalBytes)}</Text> */}
       </Animated.View>
     </>
   )
