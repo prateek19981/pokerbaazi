@@ -155,7 +155,6 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
       detail={translate(`emptyStateMessages.noMyOffers`)}
       lottieSource={noResultsImage}
       isLottie={false}

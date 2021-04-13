@@ -1,4 +1,5 @@
 import { TableConnector } from '../../connector'
+import { translate } from '../../../../i18n'
 
 let topUpResponseReceived = false
 
@@ -7,7 +8,7 @@ function processTopUpDetails(this: TableConnector, response: any) {
   const result = { topUpMessage: null, timestamp: 0 }
 
   if (!topUpResponseReceived) {
-    result.topUpMessage = 'Top up will happen before the next hand!'
+    result.topUpMessage = translate('tableErrorMessages.topUpPending')
     result.timestamp = null
 
     // Animation Event

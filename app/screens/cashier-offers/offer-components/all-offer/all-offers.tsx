@@ -60,7 +60,6 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
       detail={translate(`emptyStateMessages.noOfferAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
