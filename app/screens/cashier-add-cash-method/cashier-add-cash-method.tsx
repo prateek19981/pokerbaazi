@@ -54,7 +54,7 @@ const InternetBanking = [
   { img: AXIS, name: 'AXIS', code: 'NB_AXIS' },
   { img: ICICI, name: 'ICICI', code: 'NB_ICICI' },
   { img: KOTAK, name: 'KOTAK', code: 'NB_KOTAK' },
-  { img: SBI, name: 'SBI', code: 'NB_SBI' },
+  { img: SBI, name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
   { img: YES, name: 'YES', code: 'NB_YESB' },
 ]
 const PayMethod = [
@@ -139,12 +139,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     netBankingStore.bankList.map((bank) => {
       const { label, value } = bank
       InternetBanking.map((quicKBank, index) => {
-        if (value.includes(quicKBank.name.toUpperCase())) {
+        const isAlternametName = quicKBank.alternateName && ((label || '').toUpperCase()).includes(quicKBank.alternateName.toUpperCase())
+        isAlternametName && console.log('bank ', bank)
+        if (((label || '').toUpperCase()).includes(quicKBank.name.toUpperCase()) || isAlternametName) {
+          isAlternametName && console.log('isAlternametName ', value)
           InternetBanking[index].code = value
         }
       })
     })
-  }, [netBankingStore.bankList])
+  }, [netBankingStore.lastUpdatedTimeStamp])
 
   const paymentThroughCard = () => {
     updateSelectedPaymentMethod(PaymentMethods.CARD)

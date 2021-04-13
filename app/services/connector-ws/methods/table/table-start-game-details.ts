@@ -364,7 +364,7 @@ function processStartGame(this: TableConnector, response: any) {
   details.gameSmallBlind = gameSmallBlind
   details.gameBigBlind = gameBigBlind
   details.anteAmount = anteAmount
-  details.timestamp = response.classObj.timestamp
+  details.timestamp = null
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp

@@ -7,7 +7,7 @@ const assets = {
   openFace: images['image_open_face'],
   sitAndGo: images['image_sit_and_go'],
   nps: images['image_nps'],
-  privatTables: images['image_cash_games'],
+  privatTables: images['image_private_tables'],
 }
 
 export default assets

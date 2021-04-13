@@ -7,12 +7,12 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CheckboxButtonGlow } from '@components'
 
 const ADVANCE_OPTIONS = {
-  FOLD: { key: 1, title: 'Fold', amount: 0, displayAmount: 0, isSelected: false },
-  FOLD_ANY: { key: 2, title: 'F/C', amount: 0, displayAmount: 0, isSelected: false },
-  CHECK: { key: 3, title: 'Check', amount: 0, displayAmount: 0, isSelected: false },
-  CHECK_AND_FOLD: { key: 4, title: 'C/F', amount: 0, displayAmount: 0, isSelected: false },
-  CALL: { key: 5, title: 'Call', amount: 0, displayAmount: 0, isSelected: false },
-  CALL_ANY: { key: 6, title: 'Call Any', amount: 0, displayAmount: 0, isSelected: false },
+  FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
+  FOLD_ANY: { key: 2, title: 'F/C', amount: 0, isSelected: false },
+  CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
+  CHECK_AND_FOLD: { key: 4, title: 'C/F', amount: 0, isSelected: false }, // Is this entry used ??
+  CALL: { key: 5, title: 'Call', amount: 0, isSelected: false },
+  CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
@@ -61,7 +61,6 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     const buttons = [advanceOptions.FOLD_ANY]
     if (advanceBet) {
       advanceOptions.CALL.amount = advanceBet
-      advanceOptions.CALL.displayAmount = store.PokerTables.getFormattedBalance(advanceBet, gameState.state?.gameBigBlind, gameState.state?.isTourney)
       buttons.push(advanceOptions.CALL)
     } else {
       buttons.push(advanceOptions.CHECK)
@@ -78,7 +77,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const hide = useRef(() => { start(false) }).current
 
   const reset = useRef(() => {
-    if (!([-1, 2].includes(selectedKey))) {
+    if (!([-1, 2].includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }
   }).current
@@ -94,7 +93,9 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
           <CheckboxButtonGlow
             key={button.key}
             isChecked={button.key === selectedKey}
-            title={button.title + `${button.displayAmount ? ' ' + button.displayAmount : ''}`}
+            title={button.title + `${button.amount
+              ? ' ' + store.PokerTables.getFormattedBalance(button.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+              : ''}`}
             onPress={() => { advanceActionRequest(button) }}
           />
         ))}

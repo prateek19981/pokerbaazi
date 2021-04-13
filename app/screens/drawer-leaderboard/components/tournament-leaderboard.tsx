@@ -18,11 +18,12 @@ import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { translate } from '../../../i18n'
 
 import { useStores } from '@models'
+import { URL } from '../../static-screen-urls'
 
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
-const noResultsImage = images['image_no_results']
+const noResultsImage = images['image_no_leaderboard']
 const ScreenID = 'tournamentLeaderboard'
 
 export interface TournamentLeaderboardProps {
@@ -101,11 +102,13 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
+      title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
+      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 

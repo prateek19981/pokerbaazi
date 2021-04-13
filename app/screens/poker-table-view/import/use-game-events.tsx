@@ -424,7 +424,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-shift-seats') {
-      points.shiftSeats(gameState.state?.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
+      points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     else if (event === 'table-player-hand-strength-show') {
