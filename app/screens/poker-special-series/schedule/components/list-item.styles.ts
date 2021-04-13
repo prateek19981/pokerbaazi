@@ -141,6 +141,7 @@ export const styles = StyleSheet.create({
 
   TimeContent: {
     height: 40,
+    paddingTop: 10,
   },
 
   CurrentDate: {

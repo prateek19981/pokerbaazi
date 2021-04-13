@@ -199,7 +199,7 @@ const HandItem = (props) => {
       <View style={styles.ItemHeader}>
         <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
         <View style={styles.TimeContainer}>
-          <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
+          <Icon size={14} name={'watch'} color={colors.palette.black00} />
           <Text style={styles.ItemRightText}>{formatDate(startDateTime)}</Text>
         </View>
       </View>

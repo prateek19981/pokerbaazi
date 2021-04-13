@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
   HeaderRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3,
+    color: colors.palette.black00,
     marginLeft: 4
   } as TextStyle,
 
@@ -89,13 +89,13 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.palette.greyB3,
   } as TextStyle,
 
   ItemRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3,
+    color: colors.palette.black00,
     marginLeft: 4
   } as TextStyle,
 
@@ -128,7 +128,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.greyA9A
+    color: colors.palette.black00
   } as TextStyle,
 
   RowCenter: {

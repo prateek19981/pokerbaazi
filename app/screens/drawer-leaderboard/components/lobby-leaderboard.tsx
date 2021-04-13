@@ -39,8 +39,9 @@ import LeaderBoardOne from '../assets/winner-one-icon.svg'
 import LeaderBoardTwo from '../assets/winner-two-icon.svg'
 import LeaderBoardThree from '../assets/winner-three-icon.svg'
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
+import { URL } from '../../static-screen-urls'
 
-const noResultsImage = images['image_no_results']
+const noResultsImage = images['image_no_leaderboard']
 const prizeIcon = images['image_buyIn_icon']
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
 const ITEM_HEIGHT = 50
@@ -339,11 +340,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
+      title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
+      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 
