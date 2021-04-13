@@ -73,15 +73,15 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function processUserJoinGame(this: TableConnector, response: any) {
   const source = response.classObj
-  const shiftSeats = { timestamp: 0 }
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
   const gameState: any = { }
   const userSeatedState: any = { }
 
   if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
 
     const joinSeat = getJoinSeatInfo.call(this, response)
-    const { userSeatId, userSeated } = getGameStateInfo.call(this, response)
     const postBlinds = getPostBlindInfo.call(this, response)
+    const { userSeatId, userSeated } = getGameStateInfo.call(this, response)
 
     joinSeat.userSeated = userSeated
 
@@ -90,7 +90,8 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     userSeatedState.userSeated = userSeated
 
-    shiftSeats.timestamp = response.classObj.timestamp
+    shiftSeats.userSeatId = this.parseInt(source.tableIndex)
+    shiftSeats.timestamp = source.timestamp
 
     this.fireDataEvent('table-join-game-update', gameState)
     this.fireDataEvent('table-join-seat', joinSeat)
@@ -113,19 +114,21 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
 function processAutoUserJoinGame(this: TableConnector, response: any) {
   const source = response.classObj
-  const shiftSeats = { timestamp: 0 }
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
-  const joinSeat = getJoinSeatInfo.call(this, response)
+  const joinSeatDetails = getJoinSeatInfo.call(this, response)
 
+  shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
   shiftSeats.timestamp = source.timestamp
+
   // Data event
-  this.fireDataEvent('table-join-seat', joinSeat)
+  this.fireDataEvent('table-join-seat', joinSeatDetails)
 
   // Animation events
-  // this.fireAnimationEvent('table-player-image-show', joinSeat)
-  this.fireAnimationEvent('table-player-show', joinSeat)
-  if (source.userId === session.USER_ID) {
+  this.fireAnimationEvent('table-player-show', joinSeatDetails)
+
+  if (this.parseInt(source.userId) === session.USER_ID) {
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
   }
 }

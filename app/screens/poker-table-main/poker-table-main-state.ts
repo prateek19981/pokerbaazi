@@ -49,7 +49,6 @@ const state: PokerTableState = {
 
   openCards: [],
 
-  // Check if we really need this state
   turnSeatId: null,
 
   sitOutNextHand: null,

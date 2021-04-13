@@ -28,7 +28,6 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
   const store = useStores()
 
   const { isLoading, list, isFailed } = store.HomeTourneysList
-
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
@@ -50,20 +49,14 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
   useEffect(() => {
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        unsubscribe.current = await store.HomeTourneysList.subscribe(LobbyType.practiceGame)
+        await store.HomeTourneysList.fetch(LobbyType.practiceGame)
         setFetchingData(false)
       })
-    } else {
-      unsubscribe.current && unsubscribe.current()
     }
-  }, [store.isLobbyConnected])
-
-  useEffect(() => {
     return () => {
-      unsubscribe.current && unsubscribe.current()
       store.HomeTourneysList.clearList()
     }
-  }, [])
+  }, [store.isLobbyConnected])
 
   return (
     <>
