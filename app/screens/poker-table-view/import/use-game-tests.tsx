@@ -48,7 +48,7 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
 
   const handleTest = useCallback(async () => {
     points.shiftSeats(0, 0, 0)
-    // table.replaceTable(103393)
+    // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
   }, [])
 
   const renderButtons = useCallback(() => {

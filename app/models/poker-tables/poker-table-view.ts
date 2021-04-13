@@ -172,16 +172,18 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   replaceTable: flow(function*(roomId: number) {
-    self.setReplacingTable(true)
-    const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
-    if (exitTableIndex >= 0) {
-      const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-      yield self.rootStore.PokerTables.exitTable(exitTable, false)
+    if (self.roomId !== roomId) {
+      self.setReplacingTable(true)
+      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
+      if (exitTableIndex >= 0) {
+        const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        yield self.rootStore.PokerTables.exitTable(exitTable, false)
+      }
+      self.destroyConnector()
+      self.roomId = roomId
+      self.initializeConnector()
+      yield self.connect()
     }
-    self.destroyConnector()
-    self.roomId = roomId
-    self.initializeConnector()
-    yield self.connect()
   }),
 
   reconnectTable: flow(function*() {
