@@ -234,6 +234,13 @@ const authSessionActions = (self) => ({
     return false
   }),
 
+  getUserBalance: flow(function*() {
+    const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance)
+    const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-balance')
+    yield self.env.lobbyConnector.getUserBalance(1)
+    return unsubscribe
+  }),
+
   logout: flow(function* () {
 
     yield self.reset(true, false)
@@ -323,6 +330,10 @@ const authUserDataActions = (self) => ({
 
   setAvatarIcon: (avatarId: number) => {
     self.avatarId = avatarId
+  },
+
+  setUserBalance: (balance: number) => {
+    self.userBalance = balance
   }
 
 })

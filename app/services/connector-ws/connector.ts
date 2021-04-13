@@ -18,6 +18,7 @@ import lobbyGetPrivateTableList from './methods/lobby/lobby-get-private-table-li
 import lobbyCreatePrivateTable from './methods/lobby/lobby-create-private-table'
 import lobbyDeletePrivateTable from './methods/lobby/lobby-delete-private-table'
 import lobbyJoinPrivateTable from './methods/lobby/lobby-join-private-table'
+import lobbyRefreshBalance from './methods/lobby/lobby-refresh-balance'
 import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
 import lobbySetTableSettings from './methods/lobby/lobby-set-table-settings'
 import lobbySetUserAvatar from './methods/lobby/lobby-set-user-avatar'
@@ -487,6 +488,7 @@ export class LobbyConnector extends BaseConnector {
   getUserInfo = lobbyGetUserInfo.requestMethod
   setTableSettings = lobbySetTableSettings.requestMethod
   setUserAvatar = lobbySetUserAvatar.requestMethod
+  getUserBalance = lobbyRefreshBalance.requestMethod
 
   private readonly _session: SessionData
 
@@ -497,6 +499,7 @@ export class LobbyConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
+      'BalanceRefreshResponse': lobbyRefreshBalance,
       'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
