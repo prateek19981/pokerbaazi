@@ -1,12 +1,13 @@
+import { NativeModules } from 'react-native'
 import branch, { BranchEvent } from 'react-native-branch'
+import analytics from '@react-native-firebase/analytics'
+import messaging from '@react-native-firebase/messaging'
+import { config } from '@config'
 import { translate } from '../i18n'
 import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
 import { getCommonParams } from './oauth-params'
-import analytics from '@react-native-firebase/analytics'
-import { config } from '@config'
-import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
 import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
@@ -318,6 +319,11 @@ const trackScreenViewFirebase = async (screenView) => {
     screen_class: screenView,
   })
 }
+const trackScreenViewHansel = async (screenView) => {
+  NativeModules.HanselRn.onUnsetScreen()
+  NativeModules.HanselRn.onSetScreen(screenView)
+  Hansel.trackEvent('page_load', { pageName: screenView })
+}
 
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
   console.log('trackCustomEvent', authDetails, eventName, eventData)
@@ -327,4 +333,5 @@ export const trackCustomEvent = async (authDetails, eventName, eventData) => {
 export const trackScreenView = async (screenView) => {
   console.log('trackScreenView', screenView)
   trackScreenViewFirebase(screenView)
+  trackScreenViewHansel(screenView)
 }
