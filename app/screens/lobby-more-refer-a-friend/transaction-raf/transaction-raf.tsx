@@ -7,12 +7,12 @@ import { CardView, GenericErrorLottie, LoadProgress, OtpModal } from '@component
 import { colors, Icon } from '@theme'
 import ScissorIcon from './scissor.svg'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { images, validate } from '@utils'
 import moment from 'moment'
 import { translate } from '../../../i18n'
 
-const noResultsImage = images['image_no_results']
+const noResultsImage = images['image_no_private_tables']
 const ANIMATION_DURATION = 250
 
 const ITEM_HEIGHT = 125
@@ -124,6 +124,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
 
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
   const store = useStores()
+  const navigation = useNavigation()
   const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
@@ -175,11 +176,13 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
+      title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
       detail={translate(`emptyStateMessages.noInviteTransaction`)}
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
+      actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
+      onPress={() => { navigation.navigate('Refer & Earn') }}
     />
   )
 
