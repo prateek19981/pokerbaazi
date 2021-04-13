@@ -9,6 +9,7 @@ import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
 import { Sentry } from '../services/sentry'
+import { Hansel } from '../services/hansel-io'
 
 // TODO: Remove console logs from this file
 
@@ -76,6 +77,10 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
   }
 }
 
+const trackEventHanselRegistration = async (userId, username, method, deviceParams) => {
+  Hansel.trackEvent('user_register', { userId, username, method, deviceParams })
+}
+
 const trackEventBranchLogin = async (userId, username, method, deviceParams) => {
   try {
     branch.setIdentity(userId.toString())
@@ -121,16 +126,23 @@ const trackEventFirebaseLogin = async (userId, username, method, deviceParams) =
   }
 }
 
+const trackEventHanselLogin = async (userId, username, method, deviceParams) => {
+  Hansel.trackEvent('user_login', { userId, username, method, deviceParams })
+}
+
 export const trackEventRegistration = async (userId, username, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
-  trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
-  trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
+  await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
+  await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
+  await trackEventHanselRegistration(userId, username, method, deviceParams)
+
 }
 
 export const trackEventLogin = async (userId, username, method) => {
   const deviceParams = await getCommonParams()
-  trackEventBranchLogin(userId, username, method, deviceParams).then(() => {})
-  trackEventFirebaseLogin(userId, username, method, deviceParams).then(() => {})
+  await trackEventBranchLogin(userId, username, method, deviceParams)
+  await trackEventFirebaseLogin(userId, username, method, deviceParams)
+  await trackEventHanselLogin(userId, username, method, deviceParams)
 }
 
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {

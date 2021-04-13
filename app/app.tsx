@@ -12,7 +12,7 @@ import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
 import { Device, initImages, initSounds, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
-import { Toaster } from '@components'
+import { HanselComponent, Toaster } from '@components'
 import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
@@ -240,19 +240,13 @@ const App: React.FunctionComponent = observer(() => {
         <RootStoreProvider value={rootStore}>
           <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
             {canRenderNav && (
-              <NavigationContainer
-                ref={appNavRef}
-                initialState={initialState}
-                onStateChange={rootStore.onNavStateChange}
-              >
+              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
             )}
             <Toaster />
-            <AppStarter
-              ref={starterRef}
-              onRendered={handleStarterRendered}
-            />
+            <HanselComponent/>
+            <AppStarter ref={starterRef} onRendered={handleStarterRendered} />
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>
