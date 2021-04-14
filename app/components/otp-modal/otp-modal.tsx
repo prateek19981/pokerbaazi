@@ -77,6 +77,7 @@ export const Otp = props => {
         } else {
           setInput('')
           setValue('')
+          Keyboard.dismiss()
         }
       })
 
@@ -156,6 +157,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       clearTimeout(timerInterval)
     }
   }, [timerValue, visible])
+
   useEffect(() => {
     if (enabled) {
       setOTP('')
@@ -206,6 +208,8 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       animationDuration={150}
       // onBackdropPress={onModalClose}
       onModalClosing={onModalClose}
+      avoidKeyboard={true}
+      keyboardVerticalOffset={64}
     >
       <View style={styles.Container}>
         <View style={styles.ContainerLock}>
