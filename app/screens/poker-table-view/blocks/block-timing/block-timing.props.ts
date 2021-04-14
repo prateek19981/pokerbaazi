@@ -5,7 +5,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 
 export interface BlockTimingRef {
   hide: () => void
-  show: (time: number, seatId: number, seconds: number, isExtraTimer) => void
+  show: (time: number, seatId: number, seconds: number, isExtraTimer: boolean, selfTimer: boolean) => void
 }
 interface Duration {
   [key: string]: number,

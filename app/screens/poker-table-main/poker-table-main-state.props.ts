@@ -344,6 +344,8 @@ export interface PokerTableState {
 
   chatMessages: PokerTableChatHistoryItemModel[],
 
-  isFinalGame: boolean
+  isFinalGame: boolean,
+
+  isBuyInOpen: boolean
 
 }

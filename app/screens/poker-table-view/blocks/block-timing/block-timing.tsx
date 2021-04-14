@@ -188,21 +188,21 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const showBalanceTimer = (time: number) => {
+    const showExtraTimer = (time: number) => {
       extraTimerValueRef.current = time
       const timerText = `0${time}`.slice(-2)
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
     }
 
-    const hideBalanceTimer = () => {
+    const hideExtraTimer = () => {
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' }, opacity: 0 })
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
     useEffect(() => () => metadata.forEach(meta => meta.progress.removeAllListeners()), [])
 
-    useImperativeHandle(ref, () => ({ hide, show, showBalanceTimer, hideBalanceTimer }))
+    useImperativeHandle(ref, () => ({ hide, show, showExtraTimer, hideExtraTimer }))
 
     const components = metadata.map((meta, key) => {
       return (

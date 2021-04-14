@@ -103,7 +103,9 @@ const state: PokerTableState = {
 
   chatMessages: [],
 
-  isFinalGame: false
+  isFinalGame: false,
+
+  isBuyInOpen: false
 
 }
 

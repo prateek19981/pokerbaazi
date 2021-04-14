@@ -190,18 +190,19 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.winningHand.current && blocks.winningHand.current.hide()
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
-      blocks.timing.current && blocks.timing.current.hideBalanceTimer()
+      blocks.timing.current && blocks.timing.current.hideExtraTimer()
       clearTimeout(timerRef.current)
 
     }
 
     else if (event === 'table-spinner-timing-show') {
-      if (params.spinnerInfo.turnSeatId === gameState.state?.userSeatId) {
+      const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
+      if (selfTimer) {
         vibrate()
         play('playerTurn').then(() => {})
         timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 6) * 1000)
       }
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer)
+      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer)
     }
 
     else if (event === 'table-spinner-timing-hide') {
@@ -275,11 +276,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-extra-timer-show') {
-      blocks.timing.current && blocks.timing.current.showBalanceTimer(params.availableExtraTime)
+      blocks.timing.current && blocks.timing.current.showExtraTimer(params.availableExtraTime)
     }
 
     else if (event === 'table-player-extra-timer-hide') {
-      blocks.timing.current && blocks.timing.current.hideBalanceTimer()
+      blocks.timing.current && blocks.timing.current.hideExtraTimer()
     }
 
     else if (event === 'table-player-update-balance') {
@@ -629,7 +630,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-tab-timer-hide') {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, false)
+      if (!gameState.state?.isBuyInOpen) {
+        sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, false)
+      }
       table.setTableTabTimer(false)
     }
 

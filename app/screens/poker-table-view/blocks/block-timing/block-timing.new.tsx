@@ -56,13 +56,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }).current
 
-    const updateTimer = useRef((value) => {
+    const updateTimer = useRef((value, selfTimer = false) => {
       if (!metadata.isHide && value !== metadata.timerValue && value >= 0) {
         metadata.timerValue = value
         const timerText = `0${value}`.slice(-2)
         timerRef.current.setNativeProps({ text: timerText })
         metadata.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
-        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
+        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
       }
     }).current
 
@@ -101,8 +101,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const spin = useRef((startTime, totalTime, init = false) => {
-      updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1)
+    const spin = useRef((startTime, totalTime, init = false, selfTimer = false) => {
+      updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1, selfTimer)
       if (totalTime <= 1000) {
         final.setValue(1)
         Animated.timing(opacity, {
@@ -132,13 +132,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         }).start(({ finished }) => {
           if (finished) {
             const timeRemaining = totalTime - 1000 * (1 + Math.floor(startTime / 1000))
-            spin(0, timeRemaining)
+            spin(0, timeRemaining, false, selfTimer)
           }
         })
       }
     }).current
 
-    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false) => {
+    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false) => {
       onShowAnimationStart && onShowAnimationStart()
       resetBlock()
 
@@ -154,26 +154,26 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
-        sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
+
+        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
 
         time > 0 && progress.setValue(time / metadata.durationShow)
-        spin(time, metadata.durationShow, true)
+        spin(time, metadata.durationShow, true, selfTimer)
       }
     }
 
-    const showBalanceTimer = (time: number) => {
+    const showExtraTimer = (time: number) => {
       const timerText = `0${time}`.slice(-2)
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
-      sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
     }
 
-    const hideBalanceTimer = () => {
+    const hideExtraTimer = () => {
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' }, opacity: 0 })
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
-    useImperativeHandle(ref, () => ({ hide, show, stop, showBalanceTimer, hideBalanceTimer }))
+    useImperativeHandle(ref, () => ({ hide, show, stop, showExtraTimer, hideExtraTimer }))
 
     return (
       <>

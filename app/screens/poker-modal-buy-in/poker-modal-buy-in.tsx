@@ -493,6 +493,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }
 
   const show = async (gameState, seatId: number, autoOpen = false, tableIndex: { current: number }) => {
+    gameState.setState(table.roomId, {
+      isBuyInOpen: true
+    })
     sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex.current, true, 75)
     sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, '!')
     StatusBar.setHidden(false)
@@ -529,6 +532,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const hide = () => {
     resetTimer()
+    currGameState.current.setState(table.roomId, {
+      isBuyInOpen: false
+    })
+
     const tableIndex = store.PokerTables.openTables.findIndex(currTable => currTable === table)
     if (tableIndex >= 0) {
       sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 75)
