@@ -57,16 +57,6 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
    * */
   useToaster(ScreenID, rootStore.UserStore)
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        panRef.current && panRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
-
   const getDetails = async () => {
     await getProfileDetails(ScreenID, ['pan_detail'])
   }
@@ -135,11 +125,12 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
           errorText={errorMsgForPan}
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
+          autoFocus={true}
         />
       </View>
       <View style={styles.VerifyButtonContainer}>
         <Button
-          title='VERIFY'
+          title='SUBMIT'
           type='solid'
           raised={true}
           disabled={!panNumber || isLoading}

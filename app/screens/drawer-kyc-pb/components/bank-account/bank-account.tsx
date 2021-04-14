@@ -175,8 +175,9 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             onChangeText={textChangeHandler.bind(null, 'accountNumber')}
             isError={formState.inputValidities.accountNumber}
             errorText={formState.inputValidities.accountNumber}
-            onSubmitEditing={() => ifscNumberRef.current.focus()}
+            onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
             editable={!isLoading}
+            autoFocus={true}
           />
 
           <BetterInput
@@ -188,7 +189,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             isError={formState.inputValidities.ifscNumber}
             errorText={formState.inputValidities.ifscNumber}
             ref={ifscNumberRef}
-            onSubmitEditing={() => bankNameRef.current.focus()}
+            onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
             editable={!isLoading}
           />
 
@@ -207,7 +208,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
         </View>
         <View style={styles.SubmitButtonContainer}>
           <Button
-            title='VERIFY'
+            title='SUBMIT'
             type='solid'
             raised={true}
             disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}

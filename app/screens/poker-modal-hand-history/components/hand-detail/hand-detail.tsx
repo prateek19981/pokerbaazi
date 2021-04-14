@@ -2,12 +2,13 @@ import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-detail.style'
-import { IconCard } from '@components'
+import { GenericErrorLottie, IconCard } from '@components'
 import { colors } from '@theme'
 import { HandSummaryProps } from '..'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -20,6 +21,7 @@ const getActionColorTheme = (action) => {
     default: return { backgroundColor: colors.palette.black46 }
   }
 }
+const noResultsImage = images['image_no_results']
 
 const RoundNameText = {
   'preFlop': 'Preflop',
@@ -75,9 +77,12 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   return (
     <ScrollView style={styles.ScrollView} contentContainerStyle={{ justifyContent: 'center' }} showsVerticalScrollIndicator={false}>
       <View ref={noRecordAvailable} style={styles.Center}>
-        <Text style={styles.NoHandText}>
-            No details available
-        </Text>
+        <GenericErrorLottie
+          detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
+          lottieSource={noResultsImage}
+          isLottie={false}
+          isImage={true}
+        />
       </View>
 
       {roundDetails.map(([roundName, roundInfo], index) => {

@@ -15,9 +15,11 @@ import * as Progress from 'react-native-progress'
 import { Device, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import user from '../../models/user/user'
+import { useNavigation } from '@react-navigation/native'
 
 const sunFlare = images['image_sun_flare']
 const colorTickGameTable = images['image_color_tick_game_table']
+const editAvatarImage = images['image_edit_avatar']
 const noColor = images['image_no_color']
 const ITEM_HEIGHT = 72
 
@@ -105,12 +107,14 @@ export const PlayerInfo = memo(
     const showDownProgressRef = useRef(null)
     const noStasticsViewRef = useRef(null)
 
+    const navigation = useNavigation()
+
     const setAvatarId = useRef(avatarId => {
       avatarRef.current.setIcon(getAvatarIcon(avatarId))
     }).current
 
     const setUserLevel = useRef(userLevel => {
-      userLevelRef.current.setNativeProps({ text: userLevel })
+      userLevelRef.current.setNativeProps({ text: '' })
     }).current
 
     const setUserName = useRef(userName => {
@@ -338,6 +342,13 @@ export const PlayerInfo = memo(
       </View>
     )).current
 
+    const onPressUserInfo = (screen = null, params = {}) => {
+      hideModal()
+      requestAnimationFrame(() => {
+        navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfo', params: { goBackRoute: 'PokerTableMain' } })
+      })
+    }
+
     return (
       <SwipeModal
         ref={playerInfoModalRef}
@@ -351,11 +362,12 @@ export const PlayerInfo = memo(
       >
         <View style={styles.Container}>
           <View style={styles.SubUserDetailContainer}>
-            <View style={styles.ImageContainer}>
+            <TouchableOpacity style={styles.ImageContainer} activeOpacity={0.6} onPress={onPressUserInfo}>
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={sunFlare} />
-            </View>
+              <CustomImage source={editAvatarImage} style={styles.EditContainer}/>
+            </TouchableOpacity>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>
                 <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>

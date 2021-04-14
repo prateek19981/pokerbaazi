@@ -34,7 +34,8 @@ export const PaymentStoreData = {
     netBankingStore: {
       bankList: [{ label: '', value: '' }],
       lastUsed: { label: '', value: '' },
-      searchedText: ''
+      searchedText: '',
+      lastUpdatedTimeStamp: 0
     },
     walletStore: {
       walletsList: [],

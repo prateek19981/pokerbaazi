@@ -385,10 +385,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       })
 
       return {
-        animations: {
-          open: null,
-          finalValue: null,
-        },
         timeline,
         reset,
         items,
@@ -439,7 +435,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             fromValue = STEPS.TURN_END_RIT
           }
 
-          return [toValue, fromValue + time]
+          return [toValue, fromValue]
         }
 
         const oldCardsLength = cards.current.length
@@ -480,48 +476,30 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           Sentry.log(`Card not found: ${JSON.stringify(logData)}`)
         }
 
-        if (isNumber(time) && DURATION_END > durationOpen) {
+        if (isNumber(time) && time < durationOpen) {
           !!onAnimationStart && onAnimationStart()
 
-          if (!metadata.animations.open && fromValue > 0) {
-            timeline.setValue(fromValue)
-          }
+          timeline.setValue(fromValue + time)
 
-          const animation = () => {
-            metadata.animations.finalValue = toValue
-            metadata.animations.open = Animated.timing(timeline, {
-              toValue,
-              duration: durationOpen,
-              easing: Easing.linear,
-              useNativeDriver: true,
-            })
+          Animated.timing(timeline, {
+            toValue,
+            duration: durationOpen,
+            easing: Easing.linear,
+            useNativeDriver: true,
+          }).start(({ finished }) => {
+            if (finished) {
+              onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
+            }
+            !!onAnimationEnd && onAnimationEnd()
+          })
 
-            metadata.animations.open.start(({ finished }) => {
-              if (finished) {
-                metadata.animations.open = null
-                onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
-              }
-              !!onAnimationEnd && onAnimationEnd()
-            })
-          }
-
-          metadata.animations.open ? metadata.animations.open.start(animation) : animation()
         } else {
           timeline.setValue(toValue)
           onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
         }
       },
-      [cards, metadata.animations.open],
+      [cards],
     )
-
-    const finishOpeningCards = useRef(() => {
-      if (metadata.animations.open && metadata.animations.finalValue) {
-        metadata.animations.open.stop()
-        metadata.timeline.setValue(metadata.animations.finalValue)
-        metadata.animations.open = null
-        metadata.animations.finalValue = null
-      }
-    }).current
 
     const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
       cards.current.forEach((card, index) => {
@@ -533,7 +511,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     }, [cards.current])
 
     const highlight = useCallback((time, bestHandCards, secondTime) => {
-      finishOpeningCards()
       const indexes = bestHandCards
         .map(bestHandCard => secondTime ? cards.current.lastIndexOf(bestHandCard) : cards.current.findIndex(card => card === bestHandCard))
         .filter(index => index !== -1)

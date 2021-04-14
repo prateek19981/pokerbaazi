@@ -372,7 +372,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       </View>
       <View style={styles.VerificationButtonContainer}>
         <Button
-          title='VERIFY'
+          title='SUBMIT'
           type='solid'
           raised={true}
           disabled={!formState.inputValues.documentType || !formState.inputValues.documentNumber || !formState.inputValues.frontImageName || !formState.inputValues.backImageName || isLoading}

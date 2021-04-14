@@ -2,15 +2,19 @@ import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
-import { IconCard } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { GenericErrorLottie, IconCard } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useStores } from '@models'
 import { colors } from '@theme'
+import { translate } from '@translate'
+import { URL } from '../../../static-screen-urls'
 
 export interface HandSummaryProps {
   handHistoryRef?: any
 }
+
+const noResultsImage = images['image_no_results']
 
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const store = useStores()
@@ -25,9 +29,12 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   return (
     <ScrollView style={styles.ScrollView}>
       <View ref={noRecordAvailable} style={styles.Center}>
-        <Text style={styles.NoHandText}>
-            No Hand Summary Available.
-        </Text>
+        <GenericErrorLottie
+          detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
+          lottieSource={noResultsImage}
+          isLottie={false}
+          isImage={true}
+        />
       </View>
 
       {playerDetails.length > 0 && (
