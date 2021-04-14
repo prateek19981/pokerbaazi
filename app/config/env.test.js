@@ -25,7 +25,7 @@ module.exports = {
   // Authentication environment
   AUTH_ENV: 'qa',
 
-  API_BASE_URL: 'https://qamain.alphabetabox.com:80',
+  API_BASE_URL: 'https://qamain.alphabetabox.com',
 
   API_TIMEOUT: 10000,
 
@@ -52,8 +52,8 @@ module.exports = {
   },
 
   // Old connector
-  OLD_LOBBY: 'wss://qamain.alphabetabox.com:80',
-  OLD_TABLE: 'wss://qacash.alphabetabox.com:80',
+  OLD_LOBBY: 'wss://qamain.alphabetabox.com',
+  OLD_TABLE: 'wss://qacash.alphabetabox.com',
 
   // New connector
   NEW_HOST: '13.127.131.128',
