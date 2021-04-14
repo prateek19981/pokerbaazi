@@ -21,7 +21,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     showHeader = true,
     onNavigationStateChange = () => {},
     injectedJavaScript = '',
-    avoidKeyboard = false
+    avoidKeyboard = false,
+    onBackButtonPress = () => {}
   } = route.params || {}
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       {!!showHeader && (
         <ScreenHeader
           title={title}
+          onBackButtonPress={onBackButtonPress}
         />
       )}
       <StatusBar barStyle={'light-content'} translucent={true}/>

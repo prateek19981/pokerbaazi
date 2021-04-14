@@ -125,7 +125,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     selectedWallet,
     updateAppliedDepositCode,
     updateSelectedCardDetail,
-    cardIcons
+    cardIcons,
+    setError
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
@@ -225,6 +226,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
   }
 
+  const onPayUWebBackPress = () => {
+    clearPaymentState()
+    setError(ScreenId, 'accountApi.youAbortedTransaction')
+  }
+
   const getPaymentMethodOptions = () => {
     const paymentMethodOptions = {}
     if (selectedPaymentMode === PaymentModes.PAYU) {
@@ -232,6 +238,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       paymentMethodOptions['method'] = 'POST'
       paymentMethodOptions['headers'] = { "Content-Type": "application/x-www-form-urlencoded" }
       paymentMethodOptions['body'] = formData
+      paymentMethodOptions['onBackButtonPress'] = onPayUWebBackPress
     }
     return paymentMethodOptions
   }

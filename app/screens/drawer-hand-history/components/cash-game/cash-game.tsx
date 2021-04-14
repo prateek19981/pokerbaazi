@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, useToaster } from '@components'
+import { CardView, LoadProgress, useToaster, CustomImage } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -12,10 +12,9 @@ import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { translate } from '../../../../i18n'
+import { Filter } from '../filter/filter'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
@@ -41,7 +40,9 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     increaseOffset,
     resetOffset,
     gameType,
-    isTableHistoryAppending
+    isTableHistoryAppending,
+    selectedFilter,
+    setFilter
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
@@ -96,6 +97,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
         <LoadProgress visible={true}/>
       ) : (
         <>
+          <Filter selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(ScreenID, value)}/>
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={cashGameTableHistoryList}

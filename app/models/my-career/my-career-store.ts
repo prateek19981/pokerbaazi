@@ -58,6 +58,11 @@ const myCareerStore = types
         }
         self.noStatisticFound = false
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
+        return {
+          tournament: self.tournamentPercentage,
+          cash: self.cashPercentage,
+          noStatisticFound: false
+        }
       } catch (error) {
         Sentry.log(JSON.stringify({ error }))
         setValuesOfPercentage(gameType, defaultStatsPercentage)
@@ -68,6 +73,11 @@ const myCareerStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
         }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
+        return {
+          tournament: self.tournamentPercentage,
+          cash: self.cashPercentage,
+          noStatisticFound: error.code === 121
+        }
       }
     })
 

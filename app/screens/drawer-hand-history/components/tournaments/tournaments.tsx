@@ -12,6 +12,7 @@ import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { Filter } from '../filter/filter'
 
 const Cash = images['image_cash']
 const ScreenID = 'HandHistory.Tournament'
@@ -36,7 +37,9 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     increaseOffset,
     resetOffset,
     gameType,
-    isTableHistoryAppending
+    isTableHistoryAppending,
+    selectedFilter,
+    setFilter
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
@@ -93,6 +96,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
         <LoadProgress visible={true}/>
       ) : (
         <>
+          <Filter selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(ScreenID, value)}/>
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={tournamentGameTableHistoryList}
