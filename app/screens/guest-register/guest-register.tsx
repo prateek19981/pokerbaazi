@@ -44,7 +44,7 @@ const registrationConstraints = {
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => {
   const navigation = useNavigation()
   const [mobile, setMobile] = useState('')
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(null)
   const [username, setUsername] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
@@ -54,13 +54,13 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(registrationConstraints, { mobile, email, username })
-    if (error && (error.mobile || error.email || error.username)) {
+    if (error && (error.mobile || error.username)) {
       error.mobile && setErrorMsgForMobile(error.mobile[0])
       error.username && setErrorMsgForUsername(error.username[0])
       error.email && setErrorMsgForEmail(error.email[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, email.toLowerCase(), username.toLowerCase())
+      submitDetails(mobile, email, username.toLowerCase())
     }
   }
 
@@ -128,18 +128,18 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 onChangeText={handleMobileTextChange}
               />
             </View>
-            <View style={styles.Input}>
-              <BetterInput
-                placeholder={'Email'}
-                keyboardType={'email-address'}
-                value={email}
-                returnKeyType={'next'}
-                descriptiveText="Sincerely, no spamming"
-                isError={errorMsgForEmail || validationErrors['email']}
-                errorText={errorMsgForEmail || validationErrors['email']}
-                onChangeText={handleEmailTextChanges}
-              />
-            </View>
+            {/* <View style={styles.Input}> */}
+            {/*  <BetterInput */}
+            {/*    placeholder={'Email'} */}
+            {/*    keyboardType={'email-address'} */}
+            {/*    value={email} */}
+            {/*    returnKeyType={'next'} */}
+            {/*    descriptiveText="Sincerely, no spamming" */}
+            {/*    isError={errorMsgForEmail || validationErrors['email']} */}
+            {/*    errorText={errorMsgForEmail || validationErrors['email']} */}
+            {/*    onChangeText={handleEmailTextChanges} */}
+            {/*  /> */}
+            {/* </View> */}
             <View style={styles.Input}>
               <BetterInput
                 placeholder={'Username'}

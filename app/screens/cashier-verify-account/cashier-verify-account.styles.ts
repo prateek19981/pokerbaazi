@@ -149,5 +149,95 @@ export const styles = StyleSheet.create({
   NoteText: {
     fontSize: 10,
     color: colors.palette.grey9E
-  } as TextStyle
+  } as TextStyle,
+
+  CancelKYCButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.blue67
+  } as ViewStyle,
+
+  CancelKYCText: {
+    color: colors.palette.blue67
+  } as TextStyle,
+
+  SwipeContentStyle: {
+    paddingTop: 40,
+  },
+
+  SwipeContainerStyle: {
+    flex: 0.9
+  } as ViewStyle,
+
+  ContainerLock: {
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    zIndex: 1,
+    marginHorizontal: 16,
+  } as ViewStyle,
+
+  CrossIcon: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    marginRight: 10,
+    marginBottom: -6,
+  } as ImageStyle,
+
+  AlertInfoContainer: {
+    paddingTop: 50,
+    marginTop: 33,
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    borderRadius: 16,
+  } as ViewStyle,
+
+  InfoContainer: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  EditEmail: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+  } as TextStyle,
+
+  Title: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.palette.black00,
+    alignSelf: 'center',
+  },
+
+  Desc: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.black00,
+    alignSelf: 'center',
+    paddingTop: 20,
+    paddingBottom: 25
+  },
+
+  ContainerSubmitButton: {
+    paddingBottom: 20,
+    paddingTop: 10,
+    paddingHorizontal: 24,
+  } as ViewStyle,
+
+  ContainerButton: {
+    height: 40,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    backgroundColor: colors.palette.blue04
+  } as ViewStyle,
+
+  ButtonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 16
+  } as TextStyle,
 })

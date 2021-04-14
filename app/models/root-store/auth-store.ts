@@ -244,6 +244,7 @@ const authSessionActions = (self) => ({
   logout: flow(function* () {
 
     yield self.reset(true, false)
+    ApiService.getInstance().updateAuthToken('')
     const result = yield Api.gameLogout()
     // Logout from firebase
     yield getFirebaseInstance().auth().signOut()

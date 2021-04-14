@@ -307,11 +307,13 @@ const UserStore = types
         if (error?.code === 422002) {
           message = 'accountApi.invalidEmail'
         }
-        self.snackbars.put({
+        const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: message,
-        })
+        }
+        self.snackbars.put(snackbarData)
+        Sentry.log(JSON.stringify({ error: snackbarData }))
         return false
       }
     })
