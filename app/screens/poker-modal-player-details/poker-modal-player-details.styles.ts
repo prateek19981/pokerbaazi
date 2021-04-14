@@ -496,13 +496,20 @@ export const styles = StyleSheet.create({
     width: 60,
   } as ImageStyle,
 
-  EditContainer: {
+  EditAvatarContainer: {
+    display: 'flex',
+    width: 60,
+    height: 60,
+    position: 'absolute',
+    zIndex: 4,
+  } as ViewStyle,
+
+  EditAvatar: {
     width: 24,
     height: 24,
     position: 'absolute',
     bottom: 0,
     right: 0,
-    zIndex: 4,
   } as ViewStyle,
 
   EditText: {

@@ -89,6 +89,7 @@ export const PlayerInfo = memo(
     const avatarRef = useRef(null)
     const lottiesViewRef = useRef(null)
     const opponentViewRef = useRef(null)
+    const editAvatarRef = useRef(null)
     const userNameRef = useRef(null)
     const userLocationRef = useRef(null)
     const userDeviceRef = useRef(null)
@@ -137,6 +138,7 @@ export const PlayerInfo = memo(
 
     const setIsOpponent = useRef(isOpponent => {
       opponentViewRef.current.setNativeProps({ display: isOpponent ? 'flex' : 'none' })
+      editAvatarRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
       lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
@@ -362,12 +364,14 @@ export const PlayerInfo = memo(
       >
         <View style={styles.Container}>
           <View style={styles.SubUserDetailContainer}>
-            <TouchableOpacity style={styles.ImageContainer} activeOpacity={0.6} onPress={onPressUserInfo}>
+            <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={sunFlare} />
-              <CustomImage source={editAvatarImage} style={styles.EditContainer}/>
-            </TouchableOpacity>
+              <TouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo} activeOpacity={0.6}>
+                <CustomImage source={editAvatarImage} style={styles.EditAvatar}/>
+              </TouchableOpacity>
+            </View>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>
                 <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
