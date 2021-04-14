@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { countryCode, FlowType, getMessage, getPhoneNumberWithCountryCode, MfaType } from '@utils'
+import { Sentry } from '@services'
 
 export const useLoginMobile = () => {
   const { apiStatus, apiError, sendOTP, signInWithOTP } = useSignInOTP()
@@ -22,6 +23,7 @@ export const useLoginMobile = () => {
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+      Sentry.log('Authentication - Login Mobile: user key = ' + mobile + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

@@ -12,6 +12,7 @@ import {
 import { addLoginEvent, FlowType, getLoginMethod, getMessage, getSignInParams, MfaType } from '@utils'
 import { SocialLogin } from '../../components/social-login/social-login'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
+import { Sentry } from '@services'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -53,6 +54,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         // console.log("Error in sign in credentials", JSON.stringify(apiError))
       }
+      Sentry.log('Authentication - Login Provider:  error = ' + JSON.stringify(apiError))
     }
     setIsLoading(false)
   }, [apiError])

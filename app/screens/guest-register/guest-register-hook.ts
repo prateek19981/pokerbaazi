@@ -14,6 +14,7 @@ import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/e
 import { useNavigation } from '@react-navigation/native'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
+import { Sentry } from '@services'
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()
@@ -77,6 +78,7 @@ export const useRegisterHook = () => {
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+      Sentry.log('Authentication - Register : user key = ' + creds?.username + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

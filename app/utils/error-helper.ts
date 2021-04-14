@@ -41,8 +41,6 @@ const Messages = {
 }
 
 export function getMessage(apiError): string {
-  Sentry.log(JSON.stringify(apiError))
-
   if (apiError?.errCode && Messages[apiError.errCode]) {
     // Show custom message if available
     return Messages[apiError.errCode].message

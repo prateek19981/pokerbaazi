@@ -12,6 +12,7 @@ import {
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 import { useUpdatePassword } from '../../services/firebase-oauth/react-hooks/update-password'
+import { Sentry } from '@services'
 
 export const useUpdateExpiredPassword = () => {
   const [isLoading, setIsloading] = useState<boolean>(false)
@@ -43,6 +44,7 @@ export const useUpdateExpiredPassword = () => {
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+      Sentry.log('Authentication - Password Expired: user key = ' + creds?.userKey + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

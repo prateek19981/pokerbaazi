@@ -10,6 +10,7 @@ import {
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
+import { Sentry } from '@services'
 
 export const useLoginCredentials = () => {
   const [isLoading, setIsloading] = useState<boolean>(false)
@@ -69,6 +70,7 @@ export const useLoginCredentials = () => {
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+      Sentry.log('Authentication - Login credentials: user key = ' + creds?.userKey + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

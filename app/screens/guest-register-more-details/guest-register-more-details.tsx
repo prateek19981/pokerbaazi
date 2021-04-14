@@ -21,6 +21,7 @@ import { useNavigation } from '@react-navigation/native'
 import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { Button } from 'react-native-elements'
+import { Sentry } from '@services'
 
 export interface GuestVerifyUserDetailsProps {
   route?: any
@@ -116,7 +117,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   useEffect(() => {
     if (apiError) {
       addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      Sentry.log('Authentication - Register Provider: user key = ' + username + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])
