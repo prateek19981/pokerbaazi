@@ -18,8 +18,10 @@ import { styles } from './poker-modal-topup.styles'
 import { translate } from '../../i18n'
 import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 
 const chips = images['image_chips']
+const cashEmoji = images['image_cash_emoji']
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -54,6 +56,7 @@ const PokerModalTopupComponent = memo(
     const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId } = props
 
     const navigation = useNavigation()
+    const store = useStores()
 
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
@@ -64,7 +67,9 @@ const PokerModalTopupComponent = memo(
     const loaderRef = useRef<ActivityIndicator>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
-    const errorStatusRef = useRef<View>(null)
+    const addCashButtonRef = useRef<View>(null)
+    const overrideTopupRef = useRef<View>(null)
+    const emoticonRef = useRef<View>(null)
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
@@ -93,35 +98,76 @@ const PokerModalTopupComponent = memo(
       topUpData.sliderContent = `${value}`
     }).current
 
+    const hide = useRef(() => {
+      StatusBar.setHidden(true)
+      topUpRef.current.hide()
+      loaderRef.current.setNativeProps({ animating: false })
+      Keyboard.dismiss()
+    }).current
+
+    const closeModal = () => {
+      hide()
+      setTopUpInput(topUpData.maxBuyIn)
+      sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
+      setSliderContent(topUpData.maxBuyIn)
+    }
+
     const setIsLoading = useRef(loading => {
       if (loading) {
         loaderContainerRef.current.setNativeProps({ display: 'flex' })
         loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
-        errorStatusRef.current.setNativeProps({ display: 'none' })
+        overrideTopupRef.current.setNativeProps({ display: 'none' })
       } else {
         loaderContainerRef.current.setNativeProps({ display: 'none' })
         loaderRef.current.setNativeProps({ animating: false })
+        console.log('topUpData', topUpData)
+        // 0 - Success - DONE
+        // 101 - Your balance is less than minimum buying amount     - no emoticon - topUpMinBalance - add cash button
+        // 102 - You are already sitting with the maximum buy in amount    - cash emoticon - topUpMaxBuyin
+        // 103 - Your previous request will be cancelled. Do you want to continue?
+        // 104 - Your balance is zero           - topUpInsufficentFunds - add cash
+        // 105 - This feature will be available to you only after you take your seat - DONE
+
         if (topUpData.isTopUpAllowed) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
-          errorStatusRef.current.setNativeProps({ display: 'none' })
+          overrideTopupRef.current.setNativeProps({ display: 'none' })
         } else {
-          errorTrueRef.current.setNativeProps({ display: 'flex' })
-          if (topUpData.override) {
-            errorStatusRef.current.setNativeProps({ display: 'flex' })
+          if (topUpData.errorCode === 105) {
+            closeModal()
+            store.ToasterStore.addSnackbar(translate('tableErrorMessages.topUpNotSitting'), SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+          } else {
+            errorTrueRef.current.setNativeProps({ display: 'flex' })
             errorFalseRef.current.setNativeProps({ display: 'none' })
+            if (topUpData.errorCode === 101) {
+              addCashButtonRef.current.setNativeProps({ display: 'flex' })
+              emoticonRef.current.setNativeProps({ display: 'none' })
+              overrideTopupRef.current.setNativeProps({ display: 'none' })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMinBalance') })
+            }
+            else if (topUpData.errorCode === 104) {
+              addCashButtonRef.current.setNativeProps({ display: 'flex' })
+              emoticonRef.current.setNativeProps({ display: 'none' })
+              overrideTopupRef.current.setNativeProps({ display: 'none' })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpInsufficentFunds') })
+            }
+            else if (topUpData.errorCode === 102) {
+              addCashButtonRef.current.setNativeProps({ display: 'none' })
+              emoticonRef.current.setNativeProps({ display: 'flex' })
+              overrideTopupRef.current.setNativeProps({ display: 'none' })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMaxBuyin') })
+            }
+            else if (topUpData.override) {
+              addCashButtonRef.current.setNativeProps({ display: 'none' })
+              emoticonRef.current.setNativeProps({ display: 'none' })
+              overrideTopupRef.current.setNativeProps({ display: 'flex' })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpOverride') })
+            }
           }
         }
       }
-    }).current
-
-    const hide = useRef(() => {
-      StatusBar.setHidden(true)
-      topUpRef.current.hide()
-      loaderRef.current.setNativeProps({ animating: false })
-      Keyboard.dismiss()
     }).current
 
     const setTopUpData = useRef((minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => {
@@ -183,13 +229,6 @@ const PokerModalTopupComponent = memo(
       }
 
       setSliderValue(value)
-    }
-
-    const closeModal = () => {
-      hide()
-      setTopUpInput(topUpData.maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
-      setSliderContent(topUpData.maxBuyIn)
     }
 
     // console.log('PokerModalTopUp Render')
@@ -290,16 +329,45 @@ const PokerModalTopupComponent = memo(
               </View>
             </View>
           </View>
-          <View ref={errorTrueRef} style={styles.AvailabilityMessageContainer}>
-            <TextInput
-              ref={topUpMessageRef}
-              style={styles.AvailabilityMessage}
-              editable={false}
-              pointerEvents={'none'}
-              multiline={true}
-              underlineColorAndroid={null}
-            />
-            <View ref={errorStatusRef} style={styles.TopUpButtonsContainer}>
+          <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
+            <View style={styles.Header}>
+              <View style={styles.Nodge} />
+              <View style={styles.TitleContainer}>
+                <CustomImage style={styles.Chips} source={chips} />
+                <Text style={styles.Title}>
+                  {gameSmallBlind}/{gameBigBlind}
+                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
+                </Text>
+              </View>
+            </View>
+            <View style={styles.ContentContainer}>
+              <View style={styles.AddCashBalanceContainer}>
+                <View style={styles.BalanceContainer}>
+                  <Text style={styles.Balance}>Balance : </Text>
+                  <TextInput
+                    ref={balanceTextRef}
+                    style={[styles.Balance, styles.fs17]}
+                    editable={false}
+                    pointerEvents={'none'}
+                    underlineColorAndroid={null}
+                  />
+                </View>
+              </View>
+              <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
+                <CustomImage
+                  style={styles.CashEmoji} source={cashEmoji}
+                />
+              </View>
+              <TextInput
+                ref={topUpMessageRef}
+                style={styles.AvailabilityMessage}
+                editable={false}
+                pointerEvents={'none'}
+                multiline={true}
+                underlineColorAndroid={null}
+              />
+            </View>
+            <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
               <TouchableOpacity
                 activeOpacity={activeOpacity}
                 onPress={overrideTopUp}
@@ -315,6 +383,18 @@ const PokerModalTopupComponent = memo(
                 style={[styles.TopUpButton, styles.ButtonWidth]}
               >
                 <Text style={styles.TopUpButtonText}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+            <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
+              <TouchableOpacity
+                activeOpacity={activeOpacity}
+                onPress={() => {
+                  closeModal()
+                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+                }}
+                style={styles.AddCashErrorButton}
+              >
+                <Text style={styles.TopUpButtonText}>ADD CASH</Text>
               </TouchableOpacity>
             </View>
           </View>

@@ -509,6 +509,7 @@ export const images = {
   'image_no_chats': getSource(require('../components/generic-error-lottie/assets/no-chats.png')),
   'image_no_leaderboard': getSource(require('../components/generic-error-lottie/assets/no-leaderboards.png')),
   'image_no_private_tables': getSource(require('../components/generic-error-lottie/assets/no-private-tables.png')),
+  'image_cash_emoji': getSource(require('../components/generic-error-lottie/assets/cash-emoji.png')),
   'image_offer': getSource(require('../screens/poker-special-series/offers/assets/offer.png')),
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
   'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),

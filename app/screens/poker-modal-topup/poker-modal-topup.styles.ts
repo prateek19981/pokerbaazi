@@ -111,6 +111,10 @@ export const styles = StyleSheet.create({
     height: 15,
     width: 15,
   },
+  CashEmoji: {
+    height: 120,
+    width: 120,
+  },
   TopUpButton: {
     height: 41,
     width: 176,
@@ -121,6 +125,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
+  AddCashErrorButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    width: 150,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+  },
+
   TopUpButtonContainer: {
     marginTop: 20,
     marginBottom: 70,
@@ -176,12 +192,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     marginHorizontal: 8,
   },
+  TopupErrorMessageContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    marginHorizontal: 0,
+  },
   AvailabilityMessage: {
     color: colors.palette.white,
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     textAlign: 'center',
     lineHeight: 21,
+    marginHorizontal: 8,
   },
   TopUpButtonsContainer: {
     flexDirection: 'row',

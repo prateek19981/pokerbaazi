@@ -262,7 +262,12 @@
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
     "exitTableInfoMessage": "Are you sure you want to exit?",
     "noTableToShow": "This table is now closed",
-    "topUpPending": "Top up will be done before the next hand starts"
+    "topUpPending": "Top-up will be done before the next hand starts",
+    "topUpMaxBuyin": "Your stack is already more than the maximum buy-in allowed",
+    "topUpNotSitting": "You can top-up only after you take seat on this table",
+    "topUpMinBalance": "Your balance is less than the minimum top-up amount",
+    "topUpInsufficentFunds": "Insufficient funds avaialable",
+    "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?"
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY"
