@@ -34,6 +34,8 @@
 #import <FlipperKitReactPlugin/FlipperKitReactPlugin.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
+#import <Smartech/Smartech.h>
+#import <SmartechNudges/Hansel-umbrella.h>
 
 static void InitializeFlipper(UIApplication *application) {
   FlipperClient *client = [FlipperClient sharedClient];
@@ -96,6 +98,8 @@ static void InitializeFlipper(UIApplication *application) {
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
   [RNBootSplash initWithStoryboard:@"BootSplash" rootView:rootView];
+  [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];
+
   return YES;
 }
 

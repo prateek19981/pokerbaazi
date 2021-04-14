@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
@@ -9,6 +9,7 @@ import { CardView, ScreenHeader } from '@components'
 import { URL } from '../static-screen-urls'
 
 import { useStores } from '@models'
+import { Hansel } from '@services'
 
 export interface LobbyMore {}
 
@@ -16,11 +17,21 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
-  const rootStore = useStores()
-  const authDetails = rootStore.AuthDetails
+  const store = useStores()
+  const authDetails = store.AuthDetails
   // Pull in navigation via hook
 
   const navigation = useNavigation()
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('tabPress', e => {
+      console.log(store.NavigationState.currentRouteName)
+      if (store.NavigationState.currentRouteName !== 'More') {
+        Hansel.trackEvent('more_tab_press', { userId: store.AuthDetails.userId, username: store.AuthDetails.userNickname })
+      }
+    })
+    return unsubscribe
+  }, [navigation])
 
   return (
     <View style={styles.Container}>
