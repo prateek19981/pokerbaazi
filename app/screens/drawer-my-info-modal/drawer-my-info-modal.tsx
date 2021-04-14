@@ -14,21 +14,16 @@ import { useStores } from '@models'
 const ScreenID = 'MyProfileModal'
 
 export interface DrawerMyInfoModalProps {
-  /**
-   * Component prps
-   */
+  route?: any
 }
 
 /**
  * Describe your component here
  */
-export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
+export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
+  const goBackRoute = route.params?.goBackRoute
+  console.log('goBackRoute', goBackRoute)
   const rootStore = useStores()
-
-  // Pull in navigation via hook
   const navigation = useNavigation()
 
   const {
@@ -38,6 +33,11 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   } = rootStore.UserStore
   const authDetails = rootStore.AuthDetails
 
+  const onBackButtonPress = () => {
+    navigation.goBack()
+    goBackRoute ? navigation.navigate(goBackRoute) : navigation.goBack()
+  }
+
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState(personalInformation.avatarImg)
 
   /**
@@ -46,7 +46,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   // useToaster(ScreenID, rootStore.UserStore)
 
   const getLeftComponent = useCallback(() => (
-    <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
+    <TouchableOpacity activeOpacity={0.6} onPress={onBackButtonPress}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   ), [])
@@ -102,7 +102,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Select Avatar'} leftComponent={getLeftComponent()} />
+      <ScreenHeader title={'Select Avatar'} leftComponent={getLeftComponent()} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
         {Object.keys(icons).map((icon, index) => (

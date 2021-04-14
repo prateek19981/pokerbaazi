@@ -345,7 +345,7 @@ export const PlayerInfo = memo(
     const onPressUserInfo = (screen = null, params = {}) => {
       hideModal()
       requestAnimationFrame(() => {
-        navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfo', params: { goBackRoute: 'PokerTableMain' } })
+        navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfoModal', params: { goBackRoute: 'PokerTableMain' } })
       })
     }
 

@@ -283,10 +283,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
-          <View style={styles.UserLevel}>
-            <CustomImage style={styles.UserLevelIcon} source={images['image_user_level']} />
-            <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
-          </View>
+          {/* <View style={styles.UserLevel}> */}
+          {/*  <CustomImage style={styles.UserLevelIcon} source={images['image_user_level']} /> */}
+          {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
+          {/* </View> */}
         </View>
         <View style={styles.ProfileArrow}>
           <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
