@@ -163,7 +163,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       <CardView
         isTouchable={true}
         onPress={async () => {
-          if (store.PokerTables.canJoinTables) {
+          if (store.PokerTables.canJoinTables || isOpenTable) {
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
