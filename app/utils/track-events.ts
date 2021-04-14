@@ -1,14 +1,16 @@
+import { NativeModules } from 'react-native'
 import branch, { BranchEvent } from 'react-native-branch'
+import analytics from '@react-native-firebase/analytics'
+import messaging from '@react-native-firebase/messaging'
+import { config } from '@config'
 import { translate } from '../i18n'
 import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
 import { getCommonParams } from './oauth-params'
-import analytics from '@react-native-firebase/analytics'
-import { config } from '@config'
-import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
 import { Sentry } from '../services/sentry'
+import { Hansel } from '../services/hansel-io'
 
 // TODO: Remove console logs from this file
 
@@ -76,6 +78,10 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
   }
 }
 
+const trackEventHanselRegistration = async (userId, username, method, deviceParams) => {
+  Hansel.trackEvent('user_register', { userId, username, method, deviceParams })
+}
+
 const trackEventBranchLogin = async (userId, username, method, deviceParams) => {
   try {
     branch.setIdentity(userId.toString())
@@ -121,16 +127,23 @@ const trackEventFirebaseLogin = async (userId, username, method, deviceParams) =
   }
 }
 
+const trackEventHanselLogin = async (userId, username, method, deviceParams) => {
+  Hansel.trackEvent('user_login', { userId, username, method, deviceParams })
+}
+
 export const trackEventRegistration = async (userId, username, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
-  trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
-  trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams).then(() => {})
+  await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
+  await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
+  await trackEventHanselRegistration(userId, username, method, deviceParams)
+
 }
 
 export const trackEventLogin = async (userId, username, method) => {
   const deviceParams = await getCommonParams()
-  trackEventBranchLogin(userId, username, method, deviceParams).then(() => {})
-  trackEventFirebaseLogin(userId, username, method, deviceParams).then(() => {})
+  await trackEventBranchLogin(userId, username, method, deviceParams)
+  await trackEventFirebaseLogin(userId, username, method, deviceParams)
+  await trackEventHanselLogin(userId, username, method, deviceParams)
 }
 
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
@@ -306,6 +319,11 @@ const trackScreenViewFirebase = async (screenView) => {
     screen_class: screenView,
   })
 }
+const trackScreenViewHansel = async (screenView) => {
+  NativeModules.HanselRn.onUnsetScreen()
+  NativeModules.HanselRn.onSetScreen(screenView)
+  Hansel.trackEvent('page_load', { pageName: screenView })
+}
 
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
   console.log('trackCustomEvent', authDetails, eventName, eventData)
@@ -315,4 +333,5 @@ export const trackCustomEvent = async (authDetails, eventName, eventData) => {
 export const trackScreenView = async (screenView) => {
   console.log('trackScreenView', screenView)
   trackScreenViewFirebase(screenView)
+  trackScreenViewHansel(screenView)
 }

@@ -240,19 +240,12 @@ const App: React.FunctionComponent = observer(() => {
         <RootStoreProvider value={rootStore}>
           <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
             {canRenderNav && (
-              <NavigationContainer
-                ref={appNavRef}
-                initialState={initialState}
-                onStateChange={rootStore.onNavStateChange}
-              >
+              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
             )}
             <Toaster />
-            <AppStarter
-              ref={starterRef}
-              onRendered={handleStarterRendered}
-            />
+            <AppStarter ref={starterRef} onRendered={handleStarterRendered} />
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>

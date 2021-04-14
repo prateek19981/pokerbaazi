@@ -132,5 +132,23 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+	<key>SmartechKeys</key>
+    <dict>
+        <key>SmartechAppGroup</key>
+        <string>com.baazigames.pokerbaazi</string>
+        <key>SmartechAppId</key>
+        <string>3f4d93f6ecde3414cb23c6000e829fce</string>
+        <key>SmartechUseAdvId</key>
+        <true/>
+        <key>SmartechAutoFetchLocation</key>
+        <true/>
+    </dict>
+  <key>HanselKeys</key>
+    <dict>
+        <key>HanselAppId</key>
+        <string>SE74S6MRH0U888BU9N7T1LWZB</string>
+    <key>HanselAppKey</key>
+        <string>WJH6R3S3HASLXLTO7J0IZB8RQ7DL2K5G3SFPZ3ZK0YI4MC4ZN5</string>
+    </dict>
 </dict>
 </plist>

@@ -1,4 +1,4 @@
-import UserNotificationStore from './user-notifications'
+import UserNotificationsModel from './user-notifications'
 
-export { UserNotificationStore }
-export type UserNotificationStoreType = typeof UserNotificationStore.Type;
+export { UserNotificationsModel }
+export type UserNotificationStoreType = typeof UserNotificationsModel.Type;
