@@ -1,4 +1,4 @@
-import ChangePasswordStore from './change-password'
+import ChangePasswordModel from './change-password'
 
-export { ChangePasswordStore }
-export type ChangePasswordStoreType = typeof ChangePasswordStore.Type;
+export { ChangePasswordModel }
+export type ChangePasswordStoreType = typeof ChangePasswordModel.Type;

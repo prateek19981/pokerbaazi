@@ -67,7 +67,7 @@ const PokerModalsModel = types.model({
   autoOpen: false
 })
 
-const EmojiUsedModal = types.model({
+const EmojiUsedModel = types.model({
   'emojiId-0': 0,
   'emojiId-1': 0,
   'emojiId-2': 0,
@@ -379,7 +379,7 @@ const pokerTableMainInstances = self => ({
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
-  emojiUsed: types.optional(EmojiUsedModal, {})
+  emojiUsed: types.optional(EmojiUsedModel, {})
 }
 
 const pokerTableSettingsActions = self => ({

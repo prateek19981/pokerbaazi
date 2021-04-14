@@ -1,4 +1,4 @@
-import CashierStore from './cashier'
+import CashierModel from './cashier'
 
-export { CashierStore }
-export type CashierStoreType = typeof CashierStore.Type;
+export { CashierModel }
+export type CashierStoreType = typeof CashierModel.Type;
