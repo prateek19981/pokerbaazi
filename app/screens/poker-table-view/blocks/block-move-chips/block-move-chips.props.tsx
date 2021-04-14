@@ -42,7 +42,7 @@ export interface MoveChipsProps {
     collectChips: (time: number) => void
     winChips: (time: number, seats: Seat[], isRITWinner: boolean) => void
     updatePotsAmounts: (time: number, amounts: { potsRit: number[]; pots: number[] }) => void
-    updateTotalPotAmount: (totalPotAmount: number) => void
+    updateTotalPotAmount: (totalPotAmount: number, hidePot: boolean) => void
     reset: () => void
   }>
   isRit?: boolean

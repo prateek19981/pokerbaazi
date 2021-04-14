@@ -401,12 +401,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       totalChipsAmounts.current = initialChips.map(() => [])
     }
 
-    const setTotalPotAmount = amount => {
-      if (amount > 0) {
+    const setTotalPotAmount = (amount, hidePot) => {
+      if (hidePot) {
+        totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ opacity: 0 })
+      } else {
         totalPotAmountRef.current &&
         totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}`, opacity: 1 })
-      } else {
-        totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ opacity: 0 })
       }
     }
 
@@ -416,7 +416,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       currentChipsArr.current = []
       resetChips()
       resetPots()
-      setTotalPotAmount(0)
+      setTotalPotAmount(0, true)
     }
 
     const betChips = useCallback(
@@ -726,11 +726,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       [metadata.pots],
     )
 
-    const updateTotalPotAmount = newTotalPotAmount => {
+    const updateTotalPotAmount = (newTotalPotAmount, hidePot) => {
       if (!newTotalPotAmount) {
         return null
       }
-      setTotalPotAmount(newTotalPotAmount)
+      setTotalPotAmount(newTotalPotAmount, hidePot)
     }
 
     useImperativeHandle(ref, () => ({

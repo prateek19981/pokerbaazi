@@ -70,7 +70,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         pots: [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)),
         potsRit: [...blocks.moveChips.current.currentPotsRit.current].map(potRit => store.PokerTables.getFormattedBalance(potRit, gameState.state?.gameBigBlind, gameState.state?.isTourney))
       }
-      blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedBalance(gameState.state?.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney))
+      const totalPotAmount = store.PokerTables.getFormattedBalance(gameState.state?.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+      const hideTotalPot = gameState.state?.gameTotalPotAmount === 0
+
+      blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
       blocks.moveChips.current.updatePotsAmounts(null, potsInfo)
       blocks.moveChips.current.betChips(null, userChips)
     }
@@ -145,6 +148,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       // Formatting total pot amount
       const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+      const hideTotalPot = params.gameTotalPotAmount === 0
 
       // Setting seats with no player to cross or empty icon
       blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
@@ -163,7 +167,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
       blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
-      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
+      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
       blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
       blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
       blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
@@ -334,7 +338,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-move-chips-update-total-pot-amount') {
-      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney))
+      const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+      const hideTotalPot = params.gameTotalPotAmount === 0
+      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
     }
 
     else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
