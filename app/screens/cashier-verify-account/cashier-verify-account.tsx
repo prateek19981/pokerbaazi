@@ -263,7 +263,7 @@ interface ConfirmationModalProps {
   onEditEmail: () => any;
   onSubmit: () => any;
 }
-export const ConfirmationModal: Component<ConfirmationModalProps> = (props => {
+export const ConfirmationModal: Component<ConfirmationModalProps> = props => {
 
   const { email, visible, onModalClose, onEditEmail, onSubmit } = props
 
@@ -303,4 +303,4 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props => {
       </View>
     </SwipeModal>
   )
-})
+}
