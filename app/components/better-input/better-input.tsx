@@ -28,6 +28,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     isAnimationRequired = true,
     allowSpacedValue = false,
     onFocus,
+    focussed,
     onBlur,
     ...rest
   } = props
@@ -80,6 +81,13 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       setValue(defaultValue)
     }
   }, [animatedValue, defaultValue, setValue])
+
+  useEffect(() => {
+    if (focussed) {
+      amountRef.current.focus()
+    }
+  }, [focussed])
+
   const handleFocus = () => {
     onChangeFocus(true)
     onFocus && onFocus()

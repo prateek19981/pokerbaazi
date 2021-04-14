@@ -46,10 +46,10 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
-          <View style={styles.UserLevel}>
-            <CustomImage style={styles.UserLevelIcon} source={userLevel}/>
-            <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
-          </View>
+          {/* <View style={styles.UserLevel}> */}
+          {/*  <CustomImage style={styles.UserLevelIcon} source={userLevel}/> */}
+          {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
+          {/* </View> */}
         </View>
         <View style={styles.ProfileArrow}>
           <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white}/>

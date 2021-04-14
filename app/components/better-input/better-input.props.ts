@@ -32,5 +32,6 @@ export interface BetterInputProps {
   allowSpacedValue?: boolean,
   contextMenuHidden?: boolean,
   onFocus?: () => void,
-  onBlur?: () => void
+  onBlur?: () => void,
+  focussed?: boolean,
 }
