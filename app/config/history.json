@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-04-14T10:03:38.465Z",
+    "version": "2.0.255+staging-test.hard.force",
+    "changes": [
+      "Auth url updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.255.apk"
+  },
+  {
     "time": "2021-04-14T07:13:03.451Z",
     "version": "2.0.254+staging-test.hard.force",
     "changes": [
