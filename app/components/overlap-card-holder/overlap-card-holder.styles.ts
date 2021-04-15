@@ -21,8 +21,8 @@ export const styles = StyleSheet.create({
 
   noCardText: {
     fontFamily: fonts.regular,
-    fontSize: 16,
-    lineHeight: 23,
+    fontSize: 12,
+    lineHeight: 15,
     color: colors.palette.black933,
   } as TextStyle
 })

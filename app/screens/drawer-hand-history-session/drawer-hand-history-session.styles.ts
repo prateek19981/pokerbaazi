@@ -128,7 +128,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black00
+    color: colors.palette.black00,
+    textAlign: 'center'
   } as TextStyle,
 
   RowCenter: {

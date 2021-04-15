@@ -22,7 +22,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onNavigationStateChange = () => {},
     injectedJavaScript = '',
     avoidKeyboard = false,
-    onBackButtonPress = () => {}
+    onBackButtonPress
   } = route.params || {}
 
   useEffect(() => {
