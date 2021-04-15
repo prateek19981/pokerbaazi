@@ -132,9 +132,26 @@ export const styles = StyleSheet.create({
     width: 20,
   } as ImageStyle,
 
+  BuyinErrorMessageContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    marginHorizontal: 0,
+  },
+
   ContentContainer: {
     backgroundColor: colors.palette.white02,
     minHeight: 150,
+  } as ViewStyle,
+
+  ErrorBalanceContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 20,
+    borderBottomColor: colors.palette.whiteO1,
+    borderBottomWidth: 1,
   } as ViewStyle,
 
   Header: {
@@ -209,6 +226,43 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 11,
   } as ViewStyle,
+
+  ErrorButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    marginVertical: 10,
+    marginHorizontal: 20,
+  },
+
+  AddCashErrorButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    width: 150,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+  },
+
+  CloseErrorButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    width: 150,
+    backgroundColor: colors.palette.blue4A,
+    borderRadius: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    alignSelf: 'center',
+  },
+
+  AddCashButtonText: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+  },
 
   BuyInButton: {
     height: 41,
