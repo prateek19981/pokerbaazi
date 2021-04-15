@@ -36,7 +36,7 @@ const tableBackgrounds = {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  const { tableIndex, sharedComponents } = props
+  const { tableIndex, sharedComponents, setBuyInModalRef } = props
   const { handHistory, chat, buyIn, playerDetails, topUp } = sharedComponents
 
   const store = useStores()
@@ -68,6 +68,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
+    setBuyInModalRef(modals.buyIn, table?.roomId)
     console.log(Date.now(), 'PokerTableView - MOUNT')
 
     return async () => {

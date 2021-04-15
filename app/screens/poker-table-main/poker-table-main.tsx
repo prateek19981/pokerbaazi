@@ -44,7 +44,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
   const [canRenderModals, setCanRenderModals] = useState(false)
-
+  const buyInModal = useRef({})
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
@@ -56,10 +56,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [])
 
+  const setBuyInModalRef = useCallback((ref, roomId) => {
+    buyInModal.current[roomId] = ref
+  }, [])
+
   const handleOpenMenu = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     const table = store.PokerTables.activeTable
-    const gameState = table?.roomId ? useGameState(table.roomId) : { }
+    const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
+    if (gameState.state?.isBuyInOpen) {
+      buyInModal.current[table.roomId] && buyInModal.current[table.roomId].current.hide()
+    }
     sharedComponents.componentsRef.menu.current.show(gameState)
   }, [])
 
@@ -246,7 +253,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       >
         {store.PokerTables.openTables.map((table, tableIndex) => (
           <Tab.Screen key={table.roomId} name={table.id}>
-            {() => <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />}
+            {() => <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} setBuyInModalRef={setBuyInModalRef} />}
           </Tab.Screen>
         )
         )}

@@ -24,7 +24,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const opacity = useRef(new Animated.Value(0)).current
     const final = useRef(new Animated.Value(0)).current
 
-    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'], })).current
+    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['-180deg', '180deg'], })).current
     const scale = useRef(Animated.add(1, Animated.multiply(final, Animated.subtract(1, opacity)))).current
 
     const point = useRef(points.timing[0]).current
