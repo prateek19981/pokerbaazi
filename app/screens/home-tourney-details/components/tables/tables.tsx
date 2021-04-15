@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, Text, View, Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './tables.styles'
@@ -34,8 +34,19 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
 
   const onTablePress = useCallback(async item => {
     const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthDetails.userNickname)
-    if (tableInfo)
+    const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
+
+    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
       navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+    } else {
+      Alert.alert(
+        'Maximum Tables Opened',
+        'You are only allowed to open 3 tables at a time',
+        [
+          { text: 'OK', onPress: () => { } },
+        ],
+      )
+    }
   }, [tourneyInfo.tourneyId])
 
   const renderItem = useCallback(item => {

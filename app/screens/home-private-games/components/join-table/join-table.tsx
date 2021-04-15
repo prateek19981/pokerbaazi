@@ -31,6 +31,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
 
   const navigation = useNavigation()
   const store = useStores()
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const { joinPrivateTable, isLoading } = store.HomePrivateGames
   const [inviteCode, setInviteCode] = useState(props?.route?.params?.inviteCode || '')
   const [errorMsg, setErrorMsg] = useState('')
@@ -75,7 +76,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   const handleJoinPrivateTable = async () => {
     const data = await joinPrivateTable(inviteCode)
     if (data.table) {
-      if (store.PokerTables.canJoinTables) {
+      const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
+      if (store.PokerTables.canJoinTables || isOpenTable) {
         navigateToTableNavigator(data.table)
       } else {
         Alert.alert(
