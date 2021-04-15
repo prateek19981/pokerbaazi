@@ -164,11 +164,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const onCommissionWithdraw = async () => {
-    const customToken = await rootStore.AuthDetails.getFirebaseToken()
-    navigation.navigate('BrowserView', {
-      uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
-      title: 'Commission',
-    })
+    // const customToken = await rootStore.AuthDetails.getFirebaseToken()
+    // navigation.navigate('BrowserView', {
+    //   uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
+    //   title: 'Commission',
+    // })
+    navigation.navigate('CashierCommission')
   }
 
   const goToBalanceMechanics = () => {

@@ -34,6 +34,7 @@ import {
   CashierUpiList,
   CashierAddName,
   CashierCoinEnquiry,
+  CashierCommission,
   GuestAutoLogout,
   GuestLoginCredentials,
   GuestLoginMobileNumber,
@@ -264,6 +265,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="SpecialSeries" component={SpecialSeries} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCoinEnquiry" component={CashierCoinEnquiry} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierCommission" component={CashierCommission} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

@@ -25,6 +25,7 @@ const WithDrawStore = types
     otpError: false,
     sendingOTP: false,
     withdrawDone: false,
+    isAmountTransfered: false
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -62,12 +63,19 @@ const WithDrawStore = types
       self.dialogs.delete(screenId)
     }
 
+    const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
+      self.isAmountTransfered = status
+      if (clearAmount) {
+        self.intAmount = 0
+      }
+    }
+
     /** account-api-invokes call for withdraw money */
-    const withdrawMoney = flow(function* (screenId: string, otp) {
+    const withdrawMoney = flow(function* (screenId: string, otp, isCommision = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
-        'type': 'cash',
-        'txn_type': 'withdraw',
+        'type': isCommision ? 'commission' : 'cash',
+        'txn_type': isTransfer ? 'transfer' : 'withdraw',
         'otp': otp,
       }
       // to hold the error message which is to be used in catch block
@@ -90,14 +98,18 @@ const WithDrawStore = types
           err = msg.error[0].message
         }
         const { response } = msg
-        self.intAmount = 0
         // to open appropriate dialog on success
         if (response.data.status === 'approved') {
           showDialog(screenId, DialogStateEnum.UPDATED)
         } else if (response.data.status === 'pending') {
           showDialog(screenId, DialogStateEnum.REQUESTED)
         }
-        toggleWithdrawDoneStatus(true)
+        if (isCommision && isTransfer) {
+          toggleTransferSuccessModal(true)
+        } else {
+          self.intAmount = 0
+          toggleWithdrawDoneStatus(true)
+        }
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
       } catch (err) {
         Sentry.log(JSON.stringify({ err }))
@@ -128,11 +140,11 @@ const WithDrawStore = types
     /**
      * make post withdraw check account-api-invokes call
      */
-    const postWithdrawAmount = flow(function* (screenId: string) {
+    const postWithdrawAmount = flow(function* (screenId: string, isCommission = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
-        'type': 'cash',
-        'txn_type': 'withdraw',
+        'type': isCommission ? 'commission' : 'cash',
+        'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
       if (self.intAmount < 100) {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
@@ -143,9 +155,14 @@ const WithDrawStore = types
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
           const { tdsRequired = false } = msg
+          if (isCommission && isTransfer) {
+            otpRequestStatus(screenId, true)
+          } else {
+            toggleTDSDialog(true)
+          }
 
           // if (tdsRequired) {
-          toggleTDSDialog(true)
+          // toggleTDSDialog(true)
           // } else {
           //   otpRequestStatus(screenId, true)
           //   // toggleOTPDialog(screenId, true)
@@ -267,7 +284,8 @@ const WithDrawStore = types
       removeRequest,
       hideDialog,
       showDialog,
-      toggleWithdrawDoneStatus
+      toggleWithdrawDoneStatus,
+      toggleTransferSuccessModal
     }
   })
 

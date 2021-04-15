@@ -1,5 +1,5 @@
-import React, { memo, useMemo, FunctionComponent as Component, useRef } from 'react'
-import { SectionList, Text, View } from 'react-native'
+import React, { memo, useMemo, FunctionComponent as Component, useRef, useCallback } from 'react'
+import { FlatList, SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './tourney-list.styles'
 import { colors, Icon } from '@theme'
@@ -16,8 +16,21 @@ export interface TourneysListProps {
   tabFocused: boolean
 }
 
-const noResultsImage = images['image_no_results']
-const titles = ['Late registration available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
+enum TITLE {
+  NO_TITLE = -1,
+  LATE_REG,
+  STARTING_NEXT,
+  STARTING_LATER,
+  FINISHED
+}
+
+const titleDetails =
+  [{ title: 'Late registration available', icon: 'late-reg-available-icon' },
+    { title: 'Starting in next 2 hours', icon: 'starting-next-hours-icon' },
+    { title: 'Starting later', icon: 'starting-later-icon' },
+    { title: 'Started/Finished', icon: 'started-finished-icon' }]
+
+const ITEM_HEIGHT = 28
 
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
@@ -25,86 +38,97 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const navigation = useNavigation()
 
   const data = useMemo(() => {
-    const DATA = [
-      { title: 0, data: [] },
-      { title: 1, data: [] },
-      { title: 2, data: [] },
-      { title: 3, data: [] },
-    ]
+    const lateReg = []
+    const startingNext = []
+    const startingLater = []
+    const finished = []
+
     tourneyList.forEach(el => {
       if (el.status === 8) {
-        DATA[0].data.push(el)
+        lateReg.push({ itemType: TITLE.NO_TITLE, ...el })
       }
+
       if (el.status === 1 && Date.now() - el.startTime < 7200) {
         const toStart = el.startTime - new Date().getTime()
         if (toStart < 7200000) {
-          DATA[1].data.push(el)
+          startingNext.push({ itemType: TITLE.NO_TITLE, ...el })
         } else {
-          DATA[2].data.push(el)
+          startingLater.push({ itemType: TITLE.NO_TITLE, ...el })
         }
       }
+
       if (el.status === 0) {
-        DATA[2].data.push(el)
+        startingLater.push(el)
       } else if (el.status === 3 || el.status === 5) {
-        DATA[3].data.push(el)
+        finished.push({ itemType: TITLE.NO_TITLE, ...el })
       }
     })
-    DATA[3].data = DATA[3].data.sort((a, b) => a.status - b.status)
-    if (DATA[0].data.length || DATA[1].data.length || DATA[2].data.length || DATA[3].data.length) {
-      return DATA
-    } else {
-      return []
+
+    finished.sort((a, b) => a.status - b.status)
+
+    const mergedData = []
+
+    if (lateReg.length) {
+      mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
     }
+
+    if (startingNext.length) {
+      mergedData.push(...[{ itemType: TITLE.STARTING_NEXT }, ...startingNext])
+    }
+
+    if (startingLater.length) {
+      mergedData.push(...[{ itemType: TITLE.STARTING_LATER }, ...startingLater])
+    }
+
+    if (finished.length) {
+      mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
+    }
+
+    return mergedData
+
   }, [tourneyList])
 
-  const renderSectionTitle = (title) => {
-    return (
-      <View style={styles.Content}>
-        {title === 0 && data[0].data.length ? (
-          <Icon name={'late-reg-available-icon'} size={20} style={styles.ContentIcon} />
-        ) : null}
-        {title === 1 && data[1].data.length ? (
-          <Icon name={'starting-next-hours-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray5e} />
-        ) : null}
-        {title === 2 && data[2].data.length ? (
-          <Icon name={'starting-later-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
-        ) : null}
-        {title === 3 && data[3].data.length ? (
-          <Icon name={'started-finished-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
-        ) : null}
-        {data[title].data.length ? <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
-      </View>
-    )
-  }
+  const getSectionTitle = (title) => (
+    titleDetails[title] ? <View style={styles.Content}>
+      <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/>
+      <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
+    </View>
+      : null
+  )
 
-  const _renderListItem = ({ item, index }) => {
+  const renderListItem = ({ item, index }) => {
     return (
-      <TourneyListItem
-        gameCardTitle={item.name}
-        gameCardIcon={Math.ceil(index % 2) + 1}
-        featured={item.featured}
-        totalValue={item.winAmount}
-        totalPlayersCount={item.playerCount}
-        minBuyInValue={item.buyIn}
-        currentDate={item.startTime}
-        preset={item.status}
-        onPress={() => {
-          if (!tabFocused) {
-            return
-          }
-          navigation.navigate('HomeTourneyDetails', {
-            item: {
-              status: item.status,
-              tourneyId: item.tourneyId,
-              serverId: item.serverId,
-              gameType: item.gameType,
-              serverUrl: item.serverUrl,
-              name: item.name,
-            },
-          })
-        }}
-        showTicket={true}
-      />
+      <>
+        { item.itemType === -1
+          ? <TourneyListItem
+            gameCardTitle={item.name}
+            gameCardIcon={Math.ceil(index % 2) + 1}
+            featured={item.featured}
+            totalValue={item.winAmount}
+            totalPlayersCount={item.playerCount}
+            minBuyInValue={item.buyIn}
+            currentDate={item.startTime}
+            preset={item.status}
+            onPress={() => {
+              if (!tabFocused) {
+                return
+              }
+              navigation.navigate('HomeTourneyDetails', {
+                item: {
+                  status: item.status,
+                  tourneyId: item.tourneyId,
+                  serverId: item.serverId,
+                  gameType: item.gameType,
+                  serverUrl: item.serverUrl,
+                  name: item.name,
+                },
+              })
+            }}
+            showTicket={true}
+          />
+          : getSectionTitle(item.itemType)
+        }
+      </>
     )
   }
 
@@ -113,34 +137,33 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
       <GenericErrorLottie
         title={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         detail={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        lottieSource={noResultsImage}
+        lottieSource={images['image_no_results']}
         isLottie={false}
         isImage={true}
       />
     )
   }
 
-  const handleRefresh = () => {
-    onRefresh()
-  }
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [])
 
   return (
     <View style={styles.Container}>
       {isPlaceholderVisible ? (
-        <LoadProgress visible={true} />
+        <LoadProgress visible={true}/>
       ) : (
-        <SectionList
-          sections={data}
+        <FlatList
+          keyExtractor={(item, index) => item.id + '' + index }
+          data={data}
           bounces={true}
           overScrollMode={'always'}
-          renderItem={_renderListItem}
           maxToRenderPerBatch={10}
-          keyExtractor={item => item.id}
+          renderItem={renderListItem}
           refreshing={isRefreshing}
-          onRefresh={handleRefresh}
+          onRefresh={onRefresh}
           ListEmptyComponent={_renderEmptyListComponent}
-          stickySectionHeadersEnabled={false}
-          renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
+          getItemLayout={getItemLayout}
         />
       )}
     </View>

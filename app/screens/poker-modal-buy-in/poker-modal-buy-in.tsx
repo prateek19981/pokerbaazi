@@ -26,6 +26,15 @@ const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
+enum MESSAGE_CODE {
+  // SUCCESS = 0,
+  // INSUFFICIENT_BALANCE = 101,
+  // MAXIMUM_BALANCE = 102,
+  // OVERRIDE = 103,
+  // NO_BALANCE = 104,
+  // NOT_AVAILABLE = 105
+}
+
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
@@ -58,6 +67,7 @@ const PokerModalBuyInComponent = memo(
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
+    const messageCode = useRef(0)
 
     const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
     const checkBoxRef = useRef<Array<CustomImageRef>>([]).current
@@ -69,6 +79,10 @@ const PokerModalBuyInComponent = memo(
 
     const setBuyInInput = useRef(value => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setMessageCode = useRef(value => {
+      messageCode.current = value
     }).current
 
     const setSliderContent = useRef(value => {
@@ -130,20 +144,6 @@ const PokerModalBuyInComponent = memo(
         inputRef.current.setNativeProps({ text: `${value}` })
       }
     }).current
-
-    const updateActiveItems = (index) => {
-      const copyList = [...buyInData.itemsList]
-      copyList[index].isActive = !buyInData.itemsList[index].isActive
-
-      const tintColor = copyList[index].isActive ? colors.palette.blue : colors.palette.grey57
-      const borderColor = copyList[index].isActive ? colors.palette.blue06 : colors.palette.black24
-      const backgroundColor = copyList[index].isActive ? colors.palette.blue48 : colors.palette.black24
-
-      cardViewRef[index] && cardViewRef[index].setNativeProps({ style: { borderColor, backgroundColor } })
-      checkBoxRef[index] && checkBoxRef[index].setNativeProps({ style: { tintColor } })
-
-      buyInData.itemsList = copyList
-    }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
 
@@ -207,6 +207,7 @@ const PokerModalBuyInComponent = memo(
       setReserveTimer,
       setBuyInData,
       setBalance,
+      setMessageCode
     }))
 
     // console.log('PokerModalBuyIn Render')
@@ -313,30 +314,6 @@ const PokerModalBuyInComponent = memo(
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
                 <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
               </View>
-              {/* <View style={styles.AutoButtonContainer}> */}
-              {/*  {buyInData.itemsList.map((item, index) => { */}
-              {/*    return ( */}
-              {/*      <TouchableOpacity */}
-              {/*        ref={ref => { cardViewRef[index] = ref }} */}
-              {/*        onPress={() => updateActiveItems(index)} */}
-              {/*        key={`item-${index}`} */}
-              {/*        style={[ */}
-              {/*          styles.AutoButton, */}
-              {/*          item.isActive ? styles.BorderColorActive : styles.BorderColorInActive, */}
-              {/*          item.isActive ? styles.BGActiveColor : styles.BGInActiveColor */}
-              {/*        ]} */}
-              {/*      > */}
-              {/*        <CustomImage */}
-              {/*          ref={ref => { checkBoxRef[index] = ref }} */}
-              {/*          style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage} */}
-              {/*          source={checkboxIcon} */}
-              {/*        /> */}
-              {/*        <Text style={styles.AutoButtonLabel}>{item.name}</Text> */}
-              {/*        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/> */}
-              {/*      </TouchableOpacity> */}
-              {/*    ) */}
-              {/*  })} */}
-              {/* </View> */}
               <TouchableOpacity activeOpacity={0.6} style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <Text style={styles.BuyInButtonText}>Buy-in</Text>
               </TouchableOpacity>
@@ -454,9 +431,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const updateModalUI = useRef(data => {
-    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId } = data
+    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId, messageCode } = data
+
     const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+
     if (userStake || userStake === 0) { buyInModalRef.current.setBalance(userStake) }
 
     buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
@@ -468,6 +447,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
       buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
       buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
+      buyInModalRef.current.setMessageCode(messageCode)
 
       let count = reserveSeatTimer
       buyInModalRef.current.setCountDown(count)
@@ -482,7 +462,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const setBuyInData = (data) => {
-    const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
+    const { reserveSeatTimer, reserveSeatMessage, reservedSeatId, messageCode } = data
     if ((reserveSeatTimer || reserveSeatMessage) && reservedSeatId >= 0) {
       vibrate()
       joinGameInPressed.current = false
