@@ -16,13 +16,13 @@ import { BaaziRewardsModel } from '../baazi-rewards'
 import { BaaziRewardsData } from '../baazi-rewards/baazi-rewards-data'
 import { BalanceModel } from '../balance'
 import { BalanceStoreData } from '../balance/balance-data'
-import CashierModel from '../cashier/cashier'
+import { CashierModel } from '../cashier'
 import { CashierData } from '../cashier/cashier-data'
 import { DashboardModel } from '../dashboard'
 import { DashboardStoreData } from '../dashboard/dashboard-store-data'
 import { GamingHistoryModel } from '../gaming-history'
 import { GamingHistoryData } from '../gaming-history/gaming-history-data'
-import LockedAmountModel from '../locked-amount/locked-amount-store'
+import { LockedAmountModel } from '../locked-amount'
 import { LockedAmountStoreData } from '../locked-amount/locked-amount-store-data'
 import { MyRewardsModel } from '../my-rewards'
 import { MyRewardsData } from '../my-rewards/my-rewards-data'
@@ -44,18 +44,18 @@ import { WalletTransactionStoreData } from '../wallet-transaction/wallet-transac
 import { LeaderBoardStoreData } from '../leaderboard/leaderboard-data'
 import { WithdrawModel } from '../withdraw'
 import { WithdrawData } from '../withdraw/withdraw-data'
-import ToasterStore from '../toaster/toaster-store'
-import ChangePasswordModel from '../change-password/change-password'
+import { ToasterStore } from '../toaster'
+import { ChangePasswordModel } from '../change-password'
 import { ChangePasswordData } from '../change-password/change-password-data'
 import { ReferralData } from '../referral/referral-data'
-import UserNotificationsModel from '../user-notifications/user-notifications'
+import { UserNotificationsModel } from '../user-notifications'
 import { UserNotificationsData } from '../user-notifications/user-notifications-data'
-import UserTicketsStore from '../user-tickets/user-tickets'
-import TicketsData from '../user-tickets/user-tickets-data-store/user-tickets-data-store'
+import { UserTicketsStore } from '../user-tickets'
+import { TicketsData } from '../user-tickets/user-tickets-data-store'
 import { WinnersModel } from '../winners'
 import { MyCareerModel, MyCareerData } from '../my-career'
 import { WinnersData } from '../winners/winners-data'
-import TwoFactorStore from '../two-factor/two-factor'
+import { TwoFactorStore } from '../two-factor'
 import { ForgotPasswordStore } from '../forgot-password'
 import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
@@ -171,6 +171,19 @@ const rootNavStateActions = (self) => {
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),
+    appResetSession: flow(function* () {
+      // Clearing all open tables
+      yield self.PokerTables.exitAllTables(false)
+
+      // Clearing navigation state
+      yield self.resetNavState()
+
+      // Clearing auth details only if user is logged out
+      if (!self.AuthDetails.isLoggedIn) {
+        yield self.AuthDetails.reset(true, self.AuthDetails.autoLogout)
+      }
+    }),
+
     validateNavState: flow(function* () {
       if (self.NavigationState.state) {
         let stack

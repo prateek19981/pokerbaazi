@@ -244,6 +244,7 @@ const PokerModalTopupComponent = memo(
         containerStyle={styles.SwipeModalWrapper}
         avoidKeyboard={true}
         keyboardVerticalOffset={-100}
+        enableSwipe={false}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <View ref={errorFalseRef}>

@@ -357,6 +357,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.white,
     backgroundColor: colors.palette.transparent,
+    marginBottom: 20
   },
   Progress: {
     borderRadius: 7,

@@ -85,9 +85,10 @@ export const styles = StyleSheet.create({
 
   Button: {
     flexDirection: 'row',
-    marginLeft: 24,
-    marginTop: 16,
-    marginBottom: 16,
+    paddingLeft: 24,
+    paddingTop: 16,
+    paddingBottom: 16,
+    alignItems: 'center',
   } as ViewStyle,
 
   DrawerRowContainer: {

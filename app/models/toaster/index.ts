@@ -1,4 +1,4 @@
-import BalanceModel from './toaster-store'
+import ToasterStore from './toaster-store'
 
-export { BalanceModel }
-export type BalanceStoreType = typeof BalanceModel.Type;
+export { ToasterStore }
+export type ToastStoreType = typeof ToasterStore.Type;

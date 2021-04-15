@@ -145,7 +145,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
-      console.log('connect_error', data)
+      console.log('connect_error', JSON.stringify(data))
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {

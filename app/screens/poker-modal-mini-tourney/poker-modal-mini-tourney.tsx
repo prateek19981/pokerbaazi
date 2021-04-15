@@ -136,6 +136,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const store = useStores()
   const navigation = useNavigation()
   const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [data, setData] = useState<MiniTourneyData>
   ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null, error: false })
@@ -166,24 +167,28 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }
 
   const onTablePress = useCallback(async item => {
-
-    const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
-    if (success) {
-      if (tableInfo && tableInfo.maxPlayers <= 8) {
-        if (store.PokerTables.canJoinTables) {
-          miniTourneyRef.current.hide()
-          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+    const isOpenTable = openTablesRoomIds.includes(item.tableId)
+    if (isOpenTable) {
+      miniTourneyRef.current.hide()
+    } else {
+      const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
+      if (success) {
+        if (tableInfo && tableInfo.maxPlayers <= 8) {
+          if (store.PokerTables.canJoinTables) {
+            miniTourneyRef.current.hide()
+            navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+          } else {
+            Alert.alert(
+              'Maximum Tables Opened',
+              'You are only allowed to open 3 tables at a time',
+              [
+                { text: 'OK', onPress: () => { } },
+              ],
+            )
+          }
         } else {
-          Alert.alert(
-            'Maximum Tables Opened',
-            'You are only allowed to open 3 tables at a time',
-            [
-              { text: 'OK', onPress: () => { } },
-            ],
-          )
+          console.warn('Current app does not support 9-player tables!')
         }
-      } else {
-        console.warn('Current app does not support 9-player tables!')
       }
     }
 

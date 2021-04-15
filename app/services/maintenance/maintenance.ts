@@ -13,6 +13,7 @@ export const checkAppMaintenance = async () => {
   const instance = axios.create({
     baseURL: config.APP_REMOTE_MAINTENANCE.baseUrl,
     timeout: config.APP_REMOTE_MAINTENANCE.timeout,
+    headers: { 'Cache-Control': 'no-cache' },
   })
   try {
     const response = await instance.get(config.APP_REMOTE_MAINTENANCE.maintenanceFileName)

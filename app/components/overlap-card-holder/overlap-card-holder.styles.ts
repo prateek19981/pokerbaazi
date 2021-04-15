@@ -1,5 +1,5 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   cardIcon: {
@@ -17,5 +17,12 @@ export const styles = StyleSheet.create({
   CardsContainer: {
     flexDirection: 'row',
     height: 37
-  } as ViewStyle
+  } as ViewStyle,
+
+  noCardText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 15,
+    color: colors.palette.black933,
+  } as TextStyle
 })

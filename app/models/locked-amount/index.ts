@@ -1,4 +1,4 @@
-import LockedAmount from './locked-amount-store'
+import LockedAmountModel from './locked-amount-store'
 
-export { LockedAmount }
-export type LockedAmountType = typeof LockedAmount.Type;
+export { LockedAmountModel }
+export type LockedAmountType = typeof LockedAmountModel.Type;

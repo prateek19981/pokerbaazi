@@ -11,6 +11,7 @@ import { IconHeader } from '../icon-header/icon-header'
 import { Device, trackCustomEvent } from '@utils'
 import { translate } from '../../i18n'
 import { useStores } from '@models'
+import { Hansel } from '@services'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -40,15 +41,19 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
       style={styles.IconBack}
     />
   )
-  const openDrawerMenu = () => {
-    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), "CLICKED_DRAWER_AVATAR_ICON").then(() => {})
-    navigation.dispatch(openDrawer)
+
+  const onAvatarPress = async () => {
+    Hansel.trackEvent('profile_menu_press', { userId: store.AuthDetails.userId, username: store.AuthDetails.userNickname })
+    await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
+    if (onUserAvatarPress) {
+      onUserAvatarPress()
+    } else {
+      navigation.dispatch(openDrawer)
+    }
   }
+
   const getUserAvatarComponent = () => (
-    <TouchableOpacity
-      activeOpacity={0.6}
-      onPress={onUserAvatarPress || (() => openDrawerMenu())}
-    >
+    <TouchableOpacity activeOpacity={0.6} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
     </TouchableOpacity>
   )

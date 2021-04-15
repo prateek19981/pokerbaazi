@@ -23,6 +23,7 @@ import expo.modules.permissions.PermissionsPackage;
 import expo.modules.filesystem.FileSystemPackage;
 // import expo.modules.updates.UpdatesController;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
@@ -31,6 +32,8 @@ import javax.annotation.Nullable;
 import com.airbnb.android.react.lottie.LottiePackage;
 import com.microsoft.codepush.react.CodePush;
 import io.branch.rnbranch.RNBranchModule;
+
+import com.netcore.android.Smartech;
 import com.rnfs.RNFSPackage;
 
 public class MainApplication extends Application implements ReactApplication {
@@ -101,6 +104,7 @@ public class MainApplication extends Application implements ReactApplication {
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
     RNBranchModule.getAutoInstance(this);
+    Smartech.getInstance(new WeakReference<>(this)).initializeSdk(this);
 
     // if (!BuildConfig.DEBUG) {
     //   UpdatesController.initialize(this);

@@ -243,6 +243,7 @@ const authSessionActions = (self) => ({
 
   logout: flow(function* () {
 
+    yield self.rootStore.appResetSession()
     yield self.reset(true, false)
     ApiService.getInstance().updateAuthToken('')
     const result = yield Api.gameLogout()
@@ -259,6 +260,7 @@ const authSessionActions = (self) => ({
 
   eject: flow(function* () {
 
+    yield self.rootStore.appResetSession()
     yield self.reset(true, true)
     yield getFirebaseInstance().auth().signOut()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()

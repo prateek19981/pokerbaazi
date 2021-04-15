@@ -191,8 +191,12 @@ android {
         resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
         resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
         resValue "string", "facebook_app_id", '"500668337563975"'
-
+        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
       }
+
       debugTest {
         signingConfig signingConfigs.debug
         initWith debug
@@ -205,8 +209,12 @@ android {
         resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
         resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
         resValue "string", "facebook_app_id", '"378086333414385"'
-
+        resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
       }
+
       stagingProd {
           initWith release
           matchingFallbacks = ['release']
@@ -225,7 +233,12 @@ android {
           resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
           resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
           resValue "string", "facebook_app_id", '"500668337563975"'
+          resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
       }
+
       stagingTest {
           initWith release
           matchingFallbacks = ['release']
@@ -244,7 +257,12 @@ android {
           resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
           resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
           resValue "string", "facebook_app_id", '"378086333414385"'
+          resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
       }
+
       release {
           ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
@@ -260,6 +278,10 @@ android {
           resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
           resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
           resValue "string", "facebook_app_id", '"500668337563975"'
+          resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
       }
     }
     flavorDimensions "version"
@@ -294,6 +316,8 @@ dependencies {
     implementation "io.branch.sdk.android:library:3.0.4"
     implementation "com.facebook.react:react-native:+"  // From node_modules
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
+    implementation 'com.netcore.android:smartech-sdk:3.1.4'
+    implementation 'com.netcore.android:smartech-nudges:8.5.3'
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
       exclude group:'com.facebook.fbjni'
     }

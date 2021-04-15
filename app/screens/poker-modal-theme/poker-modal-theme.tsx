@@ -37,22 +37,22 @@ const tabItems = [
 const themeTabItems = [
   { key: 'classic', name: 'Classic', isActive: false },
   { key: 'modern', name: 'Vegas', isActive: false },
-  { key: 'futuristic', name: 'Night Mode', isActive: false },
-  { key: 'retro', name: 'Space', isActive: false },
+  { key: 'futuristic', name: 'Space', isActive: false },
+  { key: 'retro', name: 'PB LIVE', isActive: false },
 ]
 
 const cardsTabItems = [
-  { key: 'classic', name: 'Minimal', isActive: false, card: 'KD' },
-  { key: 'fullColor', name: 'Green', isActive: false, card: 'KD' },
-  { key: 'fourColor', name: 'Red', isActive: false, card: 'KD' },
-  { key: 'bigFoot', name: 'Black', isActive: false, card: 'KD' },
+  { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
+  { key: 'fullColor', name: 'Minimal', isActive: false, card: 'KD' },
+  { key: 'fourColor', name: '4 Color', isActive: false, card: 'KD' },
+  { key: 'bigFoot', name: 'Full Color', isActive: false, card: 'KD' },
 ]
 
 const cardBackTabItems = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
-  { key: 'fullColor', name: 'Modern', isActive: false, card: 'CB' },
-  { key: 'fourColor', name: 'Futuristic', isActive: false, card: 'CB' },
-  { key: 'bigFoot', name: 'Retro', isActive: false, card: 'CB' },
+  { key: 'fullColor', name: 'Green', isActive: false, card: 'CB' },
+  { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
+  { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' },
 ]
 
 interface PokerModalThemeRef {

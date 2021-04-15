@@ -84,7 +84,7 @@ interface PokerModalPlayerDetails {
 
 export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref) => {
   const store = useStores()
-  const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
+  const { getMyCareerStats } = store.MyCareerStore
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
@@ -205,6 +205,15 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setAvatarId(avatarId)
   }
 
+  const setStatisticsData = (data) => {
+    const { tournament, cash, noStatisticFound } = data
+    if (noStatisticFound) {
+      playerInfoModalRef.current.setStasticsData({})
+    } else {
+      playerInfoModalRef.current.setStasticsData(currGameState.current?.state?.isTourney ? tournament : cash)
+    }
+  }
+
   const show = async (seatId: number, gameState) => {
     currentUserSeatId.current = seatId
     currGameState.current = gameState
@@ -224,22 +233,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setStasticsLoader()
     showPlayerInfo()
     getPlayerNote()
-    getMyCareerStats(screenId, gameType, userId)
+    const myCareerStats = await getMyCareerStats(screenId, gameType, userId)
+    setStatisticsData(myCareerStats)
   }
-
-  const setStatisticsData = () => {
-    if (!isStatsLoading[screenId]) {
-      if (noStatisticFound) {
-        playerInfoModalRef.current.setStasticsData({})
-      } else {
-        playerInfoModalRef.current.setStasticsData(currGameState.current?.state?.isTourney ? tournamentPercentage : cashPercentage)
-      }
-    }
-  }
-
-  useEffect(() => {
-    setStatisticsData()
-  }, [isStatsLoading[screenId]])
 
   const onInfoIconPress = useRef(field => {
     field = field.toUpperCase()

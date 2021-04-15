@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.255+staging-test.hard.force",
+  "version": "2.0.256+staging-test.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npx react-native start --reset-cache",
@@ -124,6 +124,8 @@
     "semver": "^7.3.2",
     "sfs2x-api": "^1.7.17-a",
     "simple-plist": "^1.1.1",
+    "smartech-reactnative-module": "^1.0.2",
+    "smartech-reactnative-nudges": "^1.0.4",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
     "webdriverio": "^6.10.5",
