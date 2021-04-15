@@ -141,9 +141,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const { label, value } = bank
       InternetBanking.map((quicKBank, index) => {
         const isAlternametName = quicKBank.alternateName && ((label || '').toUpperCase()).includes(quicKBank.alternateName.toUpperCase())
-        isAlternametName && console.log('bank ', bank)
         if (((label || '').toUpperCase()).includes(quicKBank.name.toUpperCase()) || isAlternametName) {
-          isAlternametName && console.log('isAlternametName ', value)
           InternetBanking[index].code = value
         }
       })
@@ -229,6 +227,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onPayUWebBackPress = () => {
     clearPaymentState()
     setError(ScreenId, 'accountApi.youAbortedTransaction')
+    navigation.goBack()
   }
 
   const getPaymentMethodOptions = () => {

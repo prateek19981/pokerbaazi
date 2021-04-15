@@ -188,6 +188,7 @@ const HandItem = (props) => {
     index
   } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
   const onPress = () => {
     setSelectedHandIndex(index)
@@ -205,7 +206,7 @@ const HandItem = (props) => {
       </View>
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
-          <OverlapCardHolder cards={[playerCards]}/>
+          <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard ? { marginBottom: 12, marginTop: 12 } : {}}/>
           <Text style={styles.CardInfoDescText}>My Cards</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
@@ -213,7 +214,7 @@ const HandItem = (props) => {
           <Text style={styles.CardInfoDescText}>Board Cards</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
-          <View style={[styles.RowCenter, styles.RightAlign]}>
+          <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
             <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
             <SVG/>
           </View>

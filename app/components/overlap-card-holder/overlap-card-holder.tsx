@@ -13,7 +13,11 @@ interface OverlapCardHolderProps {
 export const OverlapCardHolder = (props) => {
   const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 37, cardWidth = 24, style = {} } = props
   if (cards[0]?.length <= 0) {
-    return <Text style={styles.noCardText}>NO CARDS</Text>
+    return (
+      <View style={[styles.CardsContainer, { height: cardHeight, alignItems: 'center' }]}>
+        <Text style={styles.noCardText}>NO CARDS</Text>
+      </View>
+    )
   }
   const cardsIcon = []
   const totalRows = cards.length
