@@ -3,46 +3,45 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   IconPosition: {
-    paddingBottom: 22
-  },
+    paddingBottom: 22,
+  } as ViewStyle,
+
   ContentIconPosition: {
     top: 0
-  },
+  } as ViewStyle,
+
   Container: {
     flex: 1,
   } as ViewStyle,
+
   UserInfoContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingVertical: 12,
     overflow: 'visible',
     paddingRight: 15,
     borderRadius: 8,
   } as ViewStyle,
+
   Flex: {
     flex: 1,
-  },
+  } as ViewStyle,
+
   ShadowWrapper: {
     marginHorizontal: 16,
     marginVertical: 8,
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
   } as ViewStyle,
+
   ContentPadding: {
     paddingHorizontal: 16,
   } as ViewStyle,
+
   ContentPosition: {
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
+
   ContentLineHeight: {
     lineHeight: 16,
   } as ViewStyle,
@@ -54,7 +53,7 @@ export const styles = StyleSheet.create({
   TicketIconPaddings: {
     top: -1,
     left: -4,
-  },
+  } as ViewStyle,
 
   ArrowWrapper: {
     justifyContent: 'center',
@@ -67,25 +66,24 @@ export const styles = StyleSheet.create({
     right: 5,
   },
 
-  RibbonLowerPaddings: {
+  RibbonLower: {
     position: 'absolute',
-    top: 11,
+    top: -9.5,
     left: 9,
-  },
+    height: 32,
+    width: 6
+  } as ViewStyle,
+
+  RibbonUpper: {
+    height: 34,
+    width: 84
+  } as ViewStyle,
 
   GameTypeBadge: {
     position: 'absolute',
     top: 0,
     left: -15,
     zIndex: 2,
-    // shadowColor: '#000',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 1,
-    // },
-    // shadowOpacity: 0.22,
-    // shadowRadius: 2.22,
-    // elevation: 7,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
@@ -101,12 +99,11 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 11,
     left: -8,
-  },
+  } as ViewStyle,
 
-  Content: {} as ViewStyle,
   MainContent: {
     width: '60%'
-  },
+  } as ViewStyle,
 
   ContentHeader: {
     fontSize: 12,
@@ -134,6 +131,7 @@ export const styles = StyleSheet.create({
   RibbonIcon: {
     width: 34,
     height: 34,
+    marginHorizontal: 16,
   } as ImageStyle,
 
   ContentIcon: {
@@ -143,7 +141,7 @@ export const styles = StyleSheet.create({
     opacity: 0.9,
     width: 16,
     height: 16,
-  },
+  } as ViewStyle,
 
   ContentValue: {
     paddingLeft: 20,

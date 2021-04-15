@@ -2,12 +2,11 @@ import React from 'react'
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { CardView, CustomImage } from '@components'
 import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
-import AllActiveIcon from '../../assets/all-active-icon.svg'
 import { Sentry } from '@services'
 
 const windowWidth = Device.screenWidth
@@ -53,43 +52,47 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         case 0:
           return (
             <View style={styles.TabView}>
-              {tournamentTabsData?.tab1?.imageUri
-                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab1?.imageUri }} />
-                : <AllActiveIcon/>
-              }
+              <CustomImage style={styles.TabImage} source={
+                tournamentTabsData?.tab1?.imageUri
+                  ? { uri: tournamentTabsData?.tab1?.imageUri }
+                  : images['image_all_active_icon']
+              } />
             </View>
           )
         case 1:
           return (
             <View style={styles.TabView}>
-              {tournamentTabsData?.tab2?.imageUri
-                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab2?.imageUri }} />
-                : <AllActiveIcon/>
-              }
+              <CustomImage style={styles.TabImage} source={
+                tournamentTabsData?.tab2?.imageUri
+                  ? { uri: tournamentTabsData?.tab2?.imageUri }
+                  : images['image_satellites_icon']
+              } />
             </View>
           )
         case 2:
           return (
             <View style={styles.TabView}>
-              {tournamentTabsData?.tab3?.imageUri
-                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab3?.imageUri }} />
-                : <AllActiveIcon/>
-              }
+              <CustomImage style={styles.TabImage} source={
+                tournamentTabsData?.tab3?.imageUri
+                  ? { uri: tournamentTabsData?.tab3?.imageUri }
+                  : images['image_nps_icon']
+              } />
             </View>
           )
         case 3:
           return (
             <View style={styles.TabView}>
-              {tournamentTabsData?.tab4?.imageUri
-                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab4?.imageUri }} />
-                : <AllActiveIcon/>
-              }
+              <CustomImage style={styles.TabImage} source={
+                tournamentTabsData?.tab4?.imageUri
+                  ? { uri: tournamentTabsData?.tab4?.imageUri }
+                  : images['image_ppl_icon']
+              } />
             </View>
           )
         default:
           return (
             <View style={styles.TabView}>
-              <AllActiveIcon/>
+              <CustomImage style={styles.TabImage} source={ images['image_all_active_icon'] } />
             </View>
           )
       }

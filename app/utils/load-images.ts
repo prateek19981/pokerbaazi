@@ -513,6 +513,19 @@ export const images = {
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
   'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
+
+  'image_all_active_icon': getSource(require('../screens/home-tourney/assets/all-active-icon.png')),
+  'image_nps_icon': getSource(require('../screens/home-tourney/assets/nps-icon.png')),
+  'image_ppl_icon': getSource(require('../screens/home-tourney/assets/ppl-icon.png')),
+  'image_satellites_icon': getSource(require('../screens/home-tourney/assets/satellites-icon.png')),
+
+  'image_cash_card_icon': getSource(require('../components/tourney-list-item/assets/cash-card-icon.png')),
+  'image_cup_icon': getSource(require('../components/tourney-list-item/assets/cup-icon.png')),
+  'image_dart_icon': getSource(require('../components/tourney-list-item/assets/dart-icon.png')),
+  'image_ribbon_lower': getSource(require('../components/tourney-list-item/assets/ribbon-lower.png')),
+  'image_ribbon_upper': getSource(require('../components/tourney-list-item/assets/ribbon-upper.png')),
+  'image_small_cup_icon': getSource(require('../components/tourney-list-item/assets/small-cup-icon.png')),
+  'image_ticket_icon': getSource(require('../components/tourney-list-item/assets/ticket-icon.png')),
 }
 
 export const initImages = () => {

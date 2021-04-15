@@ -199,13 +199,15 @@
     "gamingHistoryMessage": "A consolidated history of previously played hands across cash games and tournaments for you to view and analyse",
     "updateKycDetailsFailed": "Unable to process kyc. Please try again later!",
     "youAbortedTransaction": "You have aborted the transaction",
-    "referralTransaction": "Unable to fetch data"
+    "referralTransaction": "Unable to fetch data",
+    "transferAmountSuccessHeader": "Congratulations!",
+    "transferAmountSuccessMessage": "Amount has been transferred to poker wallet"
   },
   "authApi": {
-    "getGameTokenFailed": "Failed to fetch game token",
-    "getGameTokenNotPresent": "Game token not present",
-    "lobbyConnectionFailed": "Failed to connect to game lobby",
-    "getUserInfoFailed": "Failed to fetch user info"
+    "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
+    "getGameTokenNotPresent": "Invalid session. Please log in again",
+    "lobbyConnectionFailed": "Session expired. Please log in again",
+    "getUserInfoFailed": "We could not fetch your details. Please log in again"
   },
   "trackingEventNames": {
     "buttonClick": "button_click"

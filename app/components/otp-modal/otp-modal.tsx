@@ -77,7 +77,7 @@ export const Otp = props => {
         } else {
           setInput('')
           setValue('')
-          Keyboard.dismiss()
+          // Keyboard.dismiss()
         }
       })
 

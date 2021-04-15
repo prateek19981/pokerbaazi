@@ -20,6 +20,7 @@ export const AppConfigModel = types
       const instance = axios.create({
         baseURL: config.APP_REMOTE_CONFIG.baseUrl,
         timeout: config.APP_REMOTE_CONFIG.timeout,
+        headers: { 'Cache-Control': 'no-cache' },
       })
       try {
         const response = yield instance.get(config.APP_REMOTE_CONFIG.configFileName)

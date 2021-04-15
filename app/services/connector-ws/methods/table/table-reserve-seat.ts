@@ -38,6 +38,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn)
     gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
     gameState.reservedSeatId = this.parseInt(source.tableIndex)
+    gameState.messageCode = this.parseInt(source.header)
 
     if (!source.calledFromWaitList) {
       gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
@@ -64,8 +65,6 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
       // Animation Events
       this.fireAnimationEvent('table-player-status', result)
     }
-
-    // this.fireAnimationEvent('table-buy-in-open', null)
 
   } else {
     // Animation Events
