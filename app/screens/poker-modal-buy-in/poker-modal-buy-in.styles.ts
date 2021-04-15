@@ -256,7 +256,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow42,
     textAlign: 'center',
     borderRadius: 4,
-    fontSize: 30,
+    fontSize: 22,
     padding: 0,
     includeFontPadding: false,
     alignSelf: 'center'

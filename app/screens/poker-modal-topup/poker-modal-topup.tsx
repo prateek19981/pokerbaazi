@@ -70,7 +70,6 @@ const PokerModalTopupComponent = memo(
     const addCashButtonRef = useRef<View>(null)
     const overrideTopupRef = useRef<View>(null)
     const emoticonRef = useRef<View>(null)
-
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
     const maxBuyInRef = useRef(null)
@@ -118,21 +117,18 @@ const PokerModalTopupComponent = memo(
         loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
+        addCashButtonRef.current.setNativeProps({ display: 'none' })
+        emoticonRef.current.setNativeProps({ display: 'none' })
         overrideTopupRef.current.setNativeProps({ display: 'none' })
       } else {
         loaderContainerRef.current.setNativeProps({ display: 'none' })
         loaderRef.current.setNativeProps({ animating: false })
-        console.log('topUpData', topUpData)
-        // 0 - Success - DONE
-        // 101 - Your balance is less than minimum buying amount     - no emoticon - topUpMinBalance - add cash button
-        // 102 - You are already sitting with the maximum buy in amount    - cash emoticon - topUpMaxBuyin
-        // 103 - Your previous request will be cancelled. Do you want to continue?
-        // 104 - Your balance is zero           - topUpInsufficentFunds - add cash
-        // 105 - This feature will be available to you only after you take your seat - DONE
 
         if (topUpData.isTopUpAllowed) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
+          addCashButtonRef.current.setNativeProps({ display: 'none' })
+          emoticonRef.current.setNativeProps({ display: 'none' })
           overrideTopupRef.current.setNativeProps({ display: 'none' })
         } else {
           if (topUpData.errorCode === 105) {
@@ -247,42 +243,42 @@ const PokerModalTopupComponent = memo(
         enableSwipe={false}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
-          <View ref={errorFalseRef}>
-            <View style={styles.Header}>
-              <View style={styles.Nodge} />
-              <View style={styles.TitleContainer}>
-                <CustomImage style={styles.Chips} source={chips} />
-                <Text style={styles.Title}>
-                  {gameSmallBlind}/{gameBigBlind}
-                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
-                </Text>
-              </View>
+          <View style={styles.Header}>
+            <View style={styles.Nodge} />
+            <View style={styles.TitleContainer}>
+              <CustomImage style={styles.Chips} source={chips} />
+              <Text style={styles.Title}>
+                {gameSmallBlind}/{gameBigBlind}
+                ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
+              </Text>
             </View>
+          </View>
+          <View style={styles.AddCashBalanceContainer}>
+            <View style={styles.BalanceContainer}>
+              <Text style={styles.Balance}>Balance : </Text>
+              <TextInput
+                ref={balanceTextRef}
+                style={[styles.Balance, styles.fs17]}
+                editable={false}
+                pointerEvents={'none'}
+                underlineColorAndroid={null}
+              />
+            </View>
+            <View style={styles.AddCashContainer}>
+              <TouchableOpacity
+                activeOpacity={activeOpacity}
+                style={styles.AddCashButton}
+                onPress={() => {
+                  closeModal()
+                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+                }}
+              >
+                <Text style={styles.SmallText}>ADD CASH</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View ref={errorFalseRef}>
             <View style={styles.ContentContainer}>
-              <View style={styles.AddCashBalanceContainer}>
-                <View style={styles.BalanceContainer}>
-                  <Text style={styles.Balance}>Balance : </Text>
-                  <TextInput
-                    ref={balanceTextRef}
-                    style={[styles.Balance, styles.fs17]}
-                    editable={false}
-                    pointerEvents={'none'}
-                    underlineColorAndroid={null}
-                  />
-                </View>
-                <View style={styles.AddCashContainer}>
-                  <TouchableOpacity
-                    activeOpacity={activeOpacity}
-                    style={styles.AddCashButton}
-                    onPress={() => {
-                      closeModal()
-                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
-                    }}
-                  >
-                    <Text style={styles.SmallText}>ADD CASH</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
               <View style={styles.TopUpContainer}>
                 <Text style={styles.TopUpText}>Top-up to</Text>
                 <TextInput
@@ -331,29 +327,7 @@ const PokerModalTopupComponent = memo(
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
-            <View style={styles.Header}>
-              <View style={styles.Nodge} />
-              <View style={styles.TitleContainer}>
-                <CustomImage style={styles.Chips} source={chips} />
-                <Text style={styles.Title}>
-                  {gameSmallBlind}/{gameBigBlind}
-                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
-                </Text>
-              </View>
-            </View>
             <View style={styles.ContentContainer}>
-              <View style={styles.AddCashBalanceContainer}>
-                <View style={styles.BalanceContainer}>
-                  <Text style={styles.Balance}>Balance : </Text>
-                  <TextInput
-                    ref={balanceTextRef}
-                    style={[styles.Balance, styles.fs17]}
-                    editable={false}
-                    pointerEvents={'none'}
-                    underlineColorAndroid={null}
-                  />
-                </View>
-              </View>
               <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
                 <CustomImage
                   style={styles.CashEmoji} source={cashEmoji}
