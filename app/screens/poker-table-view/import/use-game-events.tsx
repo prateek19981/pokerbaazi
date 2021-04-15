@@ -28,7 +28,6 @@ const tableBackgrounds = {
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
-  const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
   const store = useStores()
   const currentTableIndex = useRef(tableIndex)
   const gameState = useGameState(table?.roomId)
@@ -195,7 +194,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
-      clearTimeout(timerRef.current)
 
     }
 
@@ -204,18 +202,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (selfTimer) {
         vibrate()
         play('playerTurn').then(() => {})
-        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 6) * 1000)
       }
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer)
+      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer, play)
     }
 
     else if (event === 'table-spinner-timing-hide') {
-      clearTimeout(timerRef.current)
       blocks.timing.current && blocks.timing.current.hide()
     }
 
     else if (event === 'table-spinner-timing-stop') {
-      clearTimeout(timerRef.current)
       blocks.timing.current && blocks.timing.current.stop(params.seatId)
     }
 
@@ -672,7 +667,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   }, [table.isReady, table?.roomId])
 
   const stopEvents = useRef(() => {
-    clearTimeout(timerRef.current)
+    // clearTimeout(timerRef.current)
   }).current
 
   return {
