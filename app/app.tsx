@@ -67,9 +67,7 @@ const App: React.FunctionComponent = observer(() => {
   }
 
   const appResetSession = async () => {
-    await rootStore.PokerTables.exitAllTables(false)
-    await rootStore.AuthDetails.reset(true, rootStore.AuthDetails.autoLogout)
-    await rootStore.resetNavState()
+    await rootStore.appResetSession()
   }
 
   const appCheckSession = async () => {
@@ -79,14 +77,16 @@ const App: React.FunctionComponent = observer(() => {
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
     // user session.
-    if (!await rootStore.AuthDetails.check(true)) {
-      if (prevIsLoggedIn !== isLoggedIn)
+    if (await rootStore.AuthDetails.check(true)) {
+      if (!prevIsLoggedIn)
+        await appResetSession()
+    } else {
+      if (prevIsLoggedIn)
         await appResetSession()
     }
 
     // Commenting out as discussed with Bhupendra.
-    // Reverting back because of frequent crashes
-    await rootStore.validateNavState()
+    // await rootStore.validateNavState()
 
   }
 
@@ -189,13 +189,6 @@ const App: React.FunctionComponent = observer(() => {
 
       // STEP #3 - Hide RN-based splash screen.
       if (starterReady && canRenderApp && canRenderNav) {
-
-        // After logout or eject, we need to clear open
-        // table information, which is persisted in MST.
-        if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
-          await appResetSession()
-        }
-
         await starterRef.current.hide()
       }
 

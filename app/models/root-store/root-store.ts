@@ -171,20 +171,33 @@ const rootNavStateActions = (self) => {
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),
-    validateNavState: flow(function* () {
-      if (self.NavigationState.state) {
-        let stack
-        if (Device.isDebug) {
-          stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
-        } else {
-          stack = self.NavigationState.state
-        }
-        const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
-        if ((self.AuthDetails.isLoggedIn && guestStack) || (!self.AuthDetails.isLoggedIn && !guestStack)) {
-          self.NavigationState = { state: null }
-        }
+    appResetSession: flow(function* () {
+      // Clearing all open tables
+      yield self.PokerTables.exitAllTables(false)
+
+      // Clearing navigation state
+      yield self.resetNavState()
+
+      // Clearing auth details only if user is logged out
+      if (!self.AuthDetails.isLoggedIn) {
+        yield self.AuthDetails.reset(true, self.AuthDetails.autoLogout)
       }
     }),
+
+    // validateNavState: flow(function* () {
+    //   if (self.NavigationState.state) {
+    //     let stack
+    //     if (Device.isDebug) {
+    //       stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
+    //     } else {
+    //       stack = self.NavigationState.state
+    //     }
+    //     const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
+    //     if ((self.AuthDetails.isLoggedIn && guestStack) || (!self.AuthDetails.isLoggedIn && !guestStack)) {
+    //       self.NavigationState = { state: null }
+    //     }
+    //   }
+    // }),
   }
 }
 
