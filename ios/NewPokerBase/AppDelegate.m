@@ -20,6 +20,8 @@
 #import <RNBranch/RNBranch.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
+#import <Smartech/Smartech.h>
+#import <SmartechNudges/Hansel-umbrella.h>
 
 #if RCT_DEV
 #import <React/RCTDevLoadingView.h>
@@ -34,8 +36,6 @@
 #import <FlipperKitReactPlugin/FlipperKitReactPlugin.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
-#import <Smartech/Smartech.h>
-#import <SmartechNudges/Hansel-umbrella.h>
 
 static void InitializeFlipper(UIApplication *application) {
   FlipperClient *client = [FlipperClient sharedClient];
