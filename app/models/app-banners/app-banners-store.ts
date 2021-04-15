@@ -29,6 +29,7 @@ export const AppBannersModel = types
       const instance = axios.create({
         baseURL: config.APP_REMOTE_BANNERS.baseUrl,
         timeout: config.APP_REMOTE_BANNERS.timeout,
+        headers: { 'Cache-Control': 'no-cache' },
       })
       try {
         const response = yield instance.get(config.APP_REMOTE_BANNERS.bannersFileName)
