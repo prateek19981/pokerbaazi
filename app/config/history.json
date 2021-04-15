@@ -1,5 +1,16 @@
 [
   {
+    "time": "2021-04-15T04:09:41.153Z",
+    "version": "2.0.256+staging-test.hard.force",
+    "changes": [
+      "Hansel integrated",
+      "Connection port updated",
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.256.apk"
+  },
+  {
     "time": "2021-04-14T10:03:38.465Z",
     "version": "2.0.255+staging-test.hard.force",
     "changes": [
