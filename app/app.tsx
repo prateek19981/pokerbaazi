@@ -85,8 +85,8 @@ const App: React.FunctionComponent = observer(() => {
         await appResetSession()
     }
 
-    // Commenting out as discussed with Bhupendra.
-    // await rootStore.validateNavState()
+    // Required to clear the navigation state
+    await rootStore.validateNavState()
 
   }
 
