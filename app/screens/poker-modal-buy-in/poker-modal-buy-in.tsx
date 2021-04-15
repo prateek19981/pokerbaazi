@@ -69,9 +69,6 @@ const PokerModalBuyInComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
     const messageCode = useRef(0)
 
-    const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
-    const checkBoxRef = useRef<Array<CustomImageRef>>([]).current
-
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
       circularProgressRef.current && circularProgressRef.current.animate(100 * value / buyInData.reserveTimer, 500)

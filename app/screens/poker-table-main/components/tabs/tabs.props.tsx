@@ -3,6 +3,7 @@ import { Animated } from 'react-native'
 
 export interface TabsRef {
   setTabTimer: (tableIndex: number, time: number) => void,
+  setTabHighlight: (tableIndex: number) => void,
   insertButton: (duration?: number) => void,
   setGameId: (index: number, gameId: number) => void,
   removeButton: (index: number, duration?: number) => void,
@@ -18,6 +19,7 @@ export interface TabsProps {
   animationDuration? : number
   openTables? : any
   position? : Animated.Value
+  absolutePosition? : Animated.Value
   onTabPress? : (index) => void
   onJoinSimilarPress? : () => void
   onActiveScreenChange? : (activeScreens: number[]) => void

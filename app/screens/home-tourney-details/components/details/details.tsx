@@ -84,9 +84,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     : []
 
   const currentLevelValue = currentLevel
-    ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
+    ? convertNumberToCommasKLC(Number(currentLevel.split('/')[0]), true, false, true) +
       '/' +
-      convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
+      convertNumberToCommasKLC(Number(currentLevel.split('/')[1]), true, false, true)
     : '-'
 
   const reBuyInCount = rebuyInCount === 9999 ? 'Unlimited' : rebuyInCount
@@ -256,7 +256,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextParagraph}>
-                    {convertNumberToCommasKLC(averageStake, true, false, true) || '-'}
+                    {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
                   </Text>
                 </View>
               </View>

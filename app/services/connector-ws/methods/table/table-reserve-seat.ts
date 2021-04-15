@@ -116,7 +116,7 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
 
 }
 
-async function reserveSeat(this: TableConnector, seatId, reserve) {
+async function reserveSeat(this: TableConnector, seatId: number, reserve: boolean) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()

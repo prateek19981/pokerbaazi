@@ -112,7 +112,7 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
 //   }
 // }
 
-export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
+export const convertNumberToCommasKLC = (value: number, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
     if (!isNumber(value)) {
       value !== null && console.error('Not a number. Tried value: ', value)
