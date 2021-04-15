@@ -169,7 +169,6 @@ export const PlayerInfo = memo(
 
     const hide = useRef(() => {
       playerInfoModalRef.current.hide()
-      setStasticsData({})
     }).current
 
     useImperativeHandle(ref, () => ({
@@ -420,7 +419,6 @@ export const PlayerInfo = memo(
           <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
             <Text style={styles.NoStasticsText}>No statistics available</Text>
           </View>
-
           <View>
             {renderOpponent()}
             {renderLotties()}

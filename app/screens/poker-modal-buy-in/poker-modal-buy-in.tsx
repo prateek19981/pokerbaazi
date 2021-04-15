@@ -222,6 +222,7 @@ const PokerModalBuyInComponent = memo(
         containerStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
+        enableSwipe={false}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <ActivityIndicator ref={loaderRef} style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={false} />

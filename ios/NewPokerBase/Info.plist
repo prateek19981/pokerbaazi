@@ -135,7 +135,7 @@
 	<key>SmartechKeys</key>
     <dict>
         <key>SmartechAppGroup</key>
-        <string>com.baazigames.pokerbaazi</string>
+        <string>group.com.baazigames.pokerbaazi</string>
         <key>SmartechAppId</key>
         <string>3f4d93f6ecde3414cb23c6000e829fce</string>
         <key>SmartechUseAdvId</key>

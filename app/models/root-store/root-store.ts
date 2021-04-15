@@ -171,6 +171,19 @@ const rootNavStateActions = (self) => {
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),
+    appResetSession: flow(function* () {
+      // Clearing all open tables
+      yield self.PokerTables.exitAllTables(false)
+
+      // Clearing navigation state
+      yield self.resetNavState()
+
+      // Clearing auth details only if user is logged out
+      if (!self.AuthDetails.isLoggedIn) {
+        yield self.AuthDetails.reset(true, self.AuthDetails.autoLogout)
+      }
+    }),
+
     validateNavState: flow(function* () {
       if (self.NavigationState.state) {
         let stack
