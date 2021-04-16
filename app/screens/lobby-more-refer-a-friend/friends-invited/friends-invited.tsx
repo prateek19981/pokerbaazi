@@ -109,7 +109,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 <Text style={styles.FTDInfoText}>FTD</Text>
               </View>
               <View style={styles.AnimatedDetailsBox}>
-                <Text style={styles.FTDText}>{'\u20B9'}{item.fTD}</Text>
+                <Text style={styles.FTDText}>{'\u20B9'}{convertNumberToCommasKLC(item.totalDeposit, false, true)}</Text>
                 <Text style={styles.FTDInfoText}>Total Deposits</Text>
               </View>
             </Animated.View>

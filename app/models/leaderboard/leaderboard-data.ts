@@ -10,5 +10,5 @@ export const LeaderBoardStoreData = {
   info: "",
   updateNote: "",
   startDate: "",
-
+  updateDate: ""
 }

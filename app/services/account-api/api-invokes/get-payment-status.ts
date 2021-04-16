@@ -21,17 +21,22 @@ export class GetPaymentStatus implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
+    const tickets = (data.deposit_code_offers?.tickets || []).map((ticket, index) => {
+      const [name, startTime] = Object.values(ticket)
+      return name
+    })
+
     const result = {
       amount: data.amount,
-      totalAmount: data.total_amount_with_bonus,
+      totalAmount: +data.total_amount_with_bonus || 0,
       createdDate: data.created_date,
       depositCode: data.deposit_code,
       depositCodeDesc: data.deposit_code_description,
       paymentStatus: data.status,
       txnid: data.txnid,
       updatedDate: data.updated_date,
-      tickets: data.deposit_code_offers?.tickets || [],
-      rcb: data.deposit_code_offers?.rcb || []
+      tickets: tickets || [],
+      rcb: data.deposit_code_offers?.rcb || ''
     }
     return result
   }

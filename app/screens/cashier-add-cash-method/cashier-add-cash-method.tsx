@@ -149,21 +149,25 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [netBankingStore.lastUpdatedTimeStamp])
 
   const paymentThroughCard = () => {
+    Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.CARD)
     depositCash(ScreenId)
   }
 
   const paymentThroughNetBanking = () => {
+    Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     depositCash(ScreenId)
   }
 
   const paymentThroughUpi = () => {
+    Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.UPI)
     depositCash(ScreenId)
   }
 
   const paymentThroughWallet = () => {
+    Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
     depositCash(ScreenId)
   }

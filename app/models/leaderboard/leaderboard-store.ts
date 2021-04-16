@@ -79,6 +79,7 @@ const LeaderBoardHeader = types
     info: types.optional(types.string, ''),
     startDate: types.optional(types.string, ''),
     updateNote: types.optional(types.string, ''),
+    updateDate: types.optional(types.string, ''),
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
@@ -90,7 +91,8 @@ const LeaderBoardHeader = types
     leaderboardHeader: [],
     cashData: [],
     tournamentData: [],
-    leaderboardTypeDetails: {}
+    leaderboardTypeDetails: {},
+    lastFilter: {}
   }))
   .actions((self) => {
 
@@ -117,6 +119,10 @@ const LeaderBoardHeader = types
 
     const updateLeaderBoardupdateNote = (data) => {
       self.updateNote = data
+    }
+
+    const updateLeaderBoardupdateDate = (date) => {
+      self.updateDate = date
     }
 
     const updateLeaderBoardinfo = (data) => {
@@ -261,14 +267,16 @@ const LeaderBoardHeader = types
 
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        const { userList, currentUserData, topUsers, info, updateNote, startDate } = msg
+        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate } = msg
         updateLeaderBoardupdateNote(updateNote)
+        updateLeaderBoardupdateDate(updateDate)
         updateLeaderBoardinfo(info)
         updateLeaderBoardstartDate(startDate)
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         self.isLoadingUserList = false
+        self.lastFilter = filter
       } catch (e) {
         self.isLoadingUserList = false
         Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))

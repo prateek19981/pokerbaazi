@@ -79,8 +79,8 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.UserInfoMainView}>
             <IconAvatar icon={'avatar-' + dataName.img} style={styles.Avatar}/>
             <View style={styles.Flx}>
-              {dataName.fullName === null ? <Text style={styles.UserName}>- -</Text>
-                : <Text style={styles.UserName}>{dataName.fullName}</Text>}
+              {dataName.username === null ? <Text style={styles.UserName}>- -</Text>
+                : <Text style={styles.UserName}>{dataName.username}</Text>}
               <Text style={styles.UserPhone}>Phone
                 Number: {dataName.mobile}</Text>
             </View>

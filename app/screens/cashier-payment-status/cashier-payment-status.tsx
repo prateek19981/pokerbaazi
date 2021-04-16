@@ -28,9 +28,10 @@ export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
-  const { depositCode, totalAmount, depositCodeDesc, rcb } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
+  const totalTickets = tickets.length || 0
 
   useEffect(() => {
     preFetchPaymentStatus()
@@ -71,15 +72,31 @@ export const CahierPaymentStatus = observer(() => {
           {(paymentStatus === PAYEMTN_STATUS.SUCESS && !!depositCode) && (
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
-              <View style={styles.DataFieldWrapper}>
-                <Text style={styles.BonusText}>{depositCodeDesc}</Text>
-                <Text style={styles.AmountText}>₹ {rcb}</Text>
-              </View>
-              <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>
-              <View style={styles.DataFieldWrapper}>
-                <Text style={styles.TotalText}>Total amount with Bonus</Text>
-                <Text style={styles.AmountText}>₹ {totalAmount}</Text>
-              </View>
+              {totalTickets > 0 && (
+                <View style={styles.DataFieldWrapper}>
+                  <Text style={styles.BonusText}>{`+${totalTickets} Ticket${totalTickets > 1 ? 's' : ''}: ${tickets.join(', ')}`}</Text>
+                </View>
+              )}
+              {totalTickets > 0 && (
+                <Text style={styles.BonusDefineText}>
+                  {totalTickets > 1 ? 'These tickets have been added to your account' : 'This ticket has been added to your account'}
+                </Text>
+              )}
+              {rcb && (
+                <View style={styles.DataFieldWrapper}>
+                  <Text style={styles.BonusText}>{depositCodeDesc}</Text>
+                  <Text style={styles.AmountText}>₹ {rcb}</Text>
+                </View>
+              )}
+              {rcb && (
+                <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>
+              )}
+              {rcb && (
+                <View style={styles.DataFieldWrapper}>
+                  <Text style={styles.TotalText}>Total amount with Bonus</Text>
+                  <Text style={styles.AmountText}>₹ {totalAmount}</Text>
+                </View>
+              )}
             </View>
           )}
           <View style={styles.ButtonWrapper}>

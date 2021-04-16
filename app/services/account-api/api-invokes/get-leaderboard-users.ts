@@ -30,8 +30,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { data = {} } = response
     // console.log('data from api', JSON.stringify(data, null, 5))
-    const { users, current_user: currentUser, info, updated_date: updateNote, start_date: startDate } = data
-
+    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate } = data
     let currentUserData = {}
     if (currentUser) {
       currentUserData = {
@@ -92,7 +91,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         prize: item.prize,
       }
     })
-    return { userList, currentUserData, topUsers, info, updateNote, startDate }
+    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate }
   }
 
 }

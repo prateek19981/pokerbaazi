@@ -82,6 +82,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     leaderboarduserlist,
     fetchLeaderBoardUserLists,
     currentUser,
+    updateDate,
     updateNote,
     info,
     startDate,
@@ -90,7 +91,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     clearRequests,
     removeRequest,
     resetLeaderboardUser,
-    showDialog
+    showDialog,
+    lastFilter
   } = rootStore.LeaderBoardStore
 
   const intialFilter = () => {
@@ -257,11 +259,23 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 })
 
   const dateFormate = () => {
+    const filterType = leaderboardTypeDetails?.filterType
+    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index] || {}
+    switch (filterType) {
+      case 'custom':
+        return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+      case 'date_time':
+        startTime = moment(new Date(`11-03-1997 ${startTime}`)).format('hh:mm A')
+        endTime = moment(new Date(`11-03-1997 ${endTime}`)).format('hh:mm A')
+        return `${moment(startDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+      case 'date':
+        return moment(startDate).format('DD-MM-yyyy')
+    }
     return moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
   }
 
   const lastUpdate = () => {
-    return moment(updateNote).format('hh:mm A | DD-MM-YYYY')
+    return moment(updateDate).format('hh:mm A | DD-MM-YYYY')
   }
 
   const renderItem = useCallback((item, index) => {
@@ -349,7 +363,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
-
+  const filterHeaderText = filterText()
   return (
     <View style={styles.Container}>
       <ScreenHeader title={`${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
@@ -358,12 +372,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
           <View style={styles.LeaderboardInfoSection}>
             <Text style={styles.LeaderboardInfoText}>Leaderboard for { dateFormate() }</Text>
-            <Text
+            {!!filterHeaderText && (<Text
               style={styles.SelectLeaderboard}
               onPress={filterTypeDate}>
-              {filterText()}
-            </Text>
-
+              {filterHeaderText}
+            </Text>)}
           </View>
           { leaderboarduserlist.length
             ? <View style={styles.WinnerTopContainer}>
@@ -402,9 +415,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
                   }}>
                     <LeaderBoardOne style={styles.Badge} />
-                    {topUsers['rank2'].prize === ''
+                    {topUsers['rank1'].prize === ''
                       ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
-                      : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>}
+                      : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}</Text>}
                     <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank1'].points, false, true)}
@@ -588,8 +601,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             <View style={styles.ModalInfoInnerConatiner}>
               <Text style={styles.ModalHeading}>{leaderboardTypeDetails?.name}</Text>
 
-              <Field label={'Note'}
-                value={info} />
+              {!!info && <Field label={'Note'} value={info} />}
+              {!!updateNote && <Field label={'Update Note'} value={updateNote} />}
               <Field label={'Last Updated'}
                 value={lastUpdate()} />
               <Field label={'Showing Leaderboard'}
