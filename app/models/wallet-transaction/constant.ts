@@ -17,7 +17,7 @@ export const WalletTransactionTabs = {
   },
   tds: {
     'transaction_type': 'tds',
-    'transaction_sub_type': 'real-cash',
+    'transaction_sub_type': 'all',
   },
   bonus: {
     'transaction_type': 'bonus',

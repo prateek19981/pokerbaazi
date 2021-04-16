@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
+  KeyboardAvoidingView, Platform,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -125,7 +125,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
           errorText={errorMsgForPan}
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
-          autoFocus={true}
+          // autoFocus={true}
         />
       </View>
       <View style={styles.VerifyButtonContainer}>
@@ -143,7 +143,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
     </CardView>
   )
 
-  if (kycRemainingSteps.kycRemainingStep === 2 && kycRemainingSteps.kycStepStatus.toLowerCase() === 'review') {
+  if (kycRemainingSteps.docDetails.pan.documentStatus === 'review') {
     content = (
       <View>
         <CardView style={styles.UnderProcessPanCardView}>
@@ -152,7 +152,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
               <PanCard />
               <View style={styles.PanTextView}>
                 <Text style={styles.PanTextOne}>Your PAN is being verified</Text>
-                <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.documentNo}</Text>
+                <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.docDetails.pan.documentNumber}</Text>
               </View>
             </View>
             <UnderProcess />
@@ -162,7 +162,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
     )
   }
 
-  if (kycRemainingSteps.kycRemainingStep !== 2) {
+  if (kycRemainingSteps.docDetails.pan.documentStatus === 'success') {
     content = (
       <CardView
         style={styles.VerifiedPanCardView}
@@ -182,7 +182,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>

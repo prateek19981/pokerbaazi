@@ -79,7 +79,25 @@ const UserStore = types
     kycRemainingSteps: {
       kycRemainingStep: 0,
       kycStepStatus: '',
-      documentNo: '',
+      docDetails: {
+        address: {
+          documentNumber: '',
+          documentSubType: '',
+          documentStatus: '',
+          documentComment: ''
+        },
+        pan: {
+          documentNumber: '',
+          documentStatus: '',
+          documentComment: ''
+        },
+        bankDetails: {
+          accountNumber: '',
+          ifscCode: '',
+          documentStatus: '',
+          documentComment: ''
+        }
+      },
       message: '',
       activeMethod: '',
       addressDocuments: []

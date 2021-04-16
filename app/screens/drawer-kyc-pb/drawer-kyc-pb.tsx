@@ -27,27 +27,13 @@ export const DrawerKycPb: React.FunctionComponent<DrawerKycPbProps> = observer(p
     kycRemainingSteps
   } = rootStore.UserStore
 
-  const tabPressHandler = (tab, event) => {
-    if (kycRemainingSteps.kycRemainingStep === 3) {
-      rootStore.ToasterStore.addSnackbar(translate('accountApi.addressNotVerified'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      event.preventDefault()
-    } else if (kycRemainingSteps.kycRemainingStep === 2 && tab === 'Account') {
-      rootStore.ToasterStore.addSnackbar(translate('accountApi.panNotVerified'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      event.preventDefault()
-    }
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'KYC Details'} />
-      <Tab.Navigator swipeEnabled={kycRemainingSteps.kycRemainingStep < 2} screenOptions={{ lazy: true }} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />} >
+      <Tab.Navigator screenOptions={{ lazy: true }} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />} >
         <Tab.Screen name="Address Proof" component={AddressProof} />
-        <Tab.Screen name="PAN" component={Pan} listeners={{
-          tabPress: tabPressHandler.bind(null, 'PAN')
-        }}/>
-        <Tab.Screen name="Bank Account" component={BankAccount} listeners={{
-          tabPress: tabPressHandler.bind(null, 'Account'),
-        }}/>
+        <Tab.Screen name="PAN" component={Pan} />
+        <Tab.Screen name="Bank Account" component={BankAccount} />
       </Tab.Navigator>
     </View>
   )

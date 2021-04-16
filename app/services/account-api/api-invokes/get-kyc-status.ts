@@ -21,16 +21,36 @@ export class GetKycStatus implements BaseApiHandler {
     const {
       remaining_steps: kycRemainingStep,
       status: kycStepStatus,
-      document_no: documentNo,
+      doc_details: docDetails,
       message,
       active_method: activeMethod,
       address_documents: addressDocuments
     } = result.response?.data[0]
+    
+    let transformDetails = {}
+    if (docDetails) {
+      transformDetails = {
+        address: {
+          documentNumber: docDetails.address.document_number,
+          documentSubType: docDetails.address.document_sub_type,
+          documentStatus: docDetails.address.document_status.toLowerCase(),
+          documentComment: docDetails.address.document_comment,
+        },
+        pan: {
+          documentNumber: docDetails.pan.document_number,
+          documentStatus: docDetails.pan.document_status.toLowerCase(),
+          documentComment: docDetails.pan.document_comment,
+        },
+        bankDetails: {
+          accountNumber: docDetails.bank_details.account_number,
+          ifscCode: docDetails.bank_details.ifsc_code,
+          documentStatus: docDetails.bank_details.document_status.toLowerCase(),
+          documentComment: docDetails.bank_details.document_comment,
+        },
+      }
+    }
 
-    let transformedDocuments = [{
-      value: 'aadhar',
-      label: 'Aadhar'
-    }]
+    let transformedDocuments = []
     if (addressDocuments) {
       transformedDocuments = addressDocuments.map((item) => ({
         value: item.key,
@@ -39,7 +59,7 @@ export class GetKycStatus implements BaseApiHandler {
     }
 
     const resultantObject = {
-      kycRemainingStep, kycStepStatus, documentNo, message, activeMethod, addressDocuments: transformedDocuments
+      kycRemainingStep, kycStepStatus, docDetails: transformDetails, message, activeMethod, addressDocuments: transformedDocuments
     }
     return { ...resultantObject }
   }

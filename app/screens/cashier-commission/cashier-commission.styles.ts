@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 2,
+    zIndex: 11,
     position: 'absolute',
     left: 0,
     right: 0,
@@ -61,14 +61,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
+    paddingBottom: 10
   } as TextStyle,
 
   CommsionInputPlaceholder: {
     fontSize: 22,
     fontFamily: fonts.regular,
     position: 'absolute',
-    alignSelf: 'center',
     left: 0,
+    bottom: -25
   } as TextStyle,
 
   CommissionInputContainer: {
@@ -80,6 +81,7 @@ export const styles = StyleSheet.create({
     lineHeight: 30,
     color: colors.palette.blue04,
     fontSize: 22,
+    paddingBottom: 10
   } as TextStyle,
 
   SeparatorView: {
