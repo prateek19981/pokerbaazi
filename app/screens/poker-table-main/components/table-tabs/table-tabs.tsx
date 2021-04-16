@@ -9,7 +9,7 @@ import { Tabs } from '../tabs/tabs'
 import { TabsRef } from '../tabs/tabs.props'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((props: TableTabsProps, ref) => {
-  const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
+  const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, updateIndex, absolutePosition, tabAnimationDuration = 200 } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
@@ -36,6 +36,9 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
         tabsRef.current.removeButton(screensCount.current)
       }
     }
+
+    const nextActiveTableIndex = store.PokerTables.getNextActiveTableIndex()
+    tabsRef.current.setTabHighlight(nextActiveTableIndex)
     screensCount.prev = screensCount.current
   }, [openTables.length])
 
@@ -76,6 +79,8 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
         onActiveScreenChange={onActiveScreenChange}
         openTables={openTables}
         position={position}
+        absolutePosition={absolutePosition}
+        updateIndex={updateIndex}
       />
     </View>
   )

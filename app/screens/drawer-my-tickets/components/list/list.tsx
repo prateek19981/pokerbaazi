@@ -1,18 +1,24 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
-import { LoadProgress } from '@components'
+import { GenericErrorLottie, LoadProgress } from '@components'
 import { colors } from '@theme'
 import { styles } from './list.styles'
 import { ListComponentProps } from './list-component.props'
 import { ListItem } from '../list-item/list-item'
+import { translate } from '@translate'
+import { images } from '@utils'
+import { useNavigation } from '@react-navigation/native'
 
 const ITEM_HEIGHT = 99
+const noResultsImage = images['image_no_results']
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+
+  const navigation = useNavigation()
 
   const onRefresh = async () => {
     if (isRefreshing || isLoading) return
@@ -26,10 +32,15 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
 
   const renderEmptyListComponent = () => {
     return (
-      <View style={styles.EmptyListComponent}>
-        {tabName === 'upcoming' ? (<><Text>You don’t have any tickets yet.</Text>
-          <Text>Please check again later.</Text></>) : (<Text style={styles.EmptyStateText}>{filterType === 'used' ? 'Your used tickets will appear here.' : filterType === 'expired' ? 'Your expired tickets will appear here.' : 'Your used or expired tickets will appear here.'}</Text>)}
-      </View>
+      <GenericErrorLottie
+        title={translate(`emptyStateMessages.noTicketsAvailableHeading`)}
+        detail={translate(`emptyStateMessages.noTicketsAvailableText`)}
+        actionText={translate(`emptyStateMessages.noTicketsAvailableActionText`)}
+        onPress={() => { navigation.navigate('CashierOffers') }}
+        lottieSource={noResultsImage}
+        isLottie={false}
+        isImage={true}
+      />
     )
   }
 

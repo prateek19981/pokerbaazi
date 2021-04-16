@@ -3,7 +3,7 @@ import { useEffect, useReducer, useRef, useState } from 'react'
 import {
   InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
+  KeyboardAvoidingView, Platform,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -27,7 +27,7 @@ import { observer } from 'mobx-react-lite'
 export interface BankAccountScreenProps {}
 
 const REQUIRED_MESSAGE = 'Field is required'
-const CODE_LENGTH = { min: 9, max: 50 }
+const CODE_LENGTH = { min: 9, max: 20 }
 
 const accountConstraints = {
   accountNumber: {
@@ -50,7 +50,7 @@ const accountConstraints = {
   bankName: {
     length: {
       minimum: 3,
-      maximum: CODE_LENGTH.max,
+      maximum: 50,
       message: '^Invalid bank name',
     },
     format: {
@@ -104,7 +104,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   })
 
   const {
-    postAcccountDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, account
+    postAcccountDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, account
   } = rootStore.UserStore
 
   /**
@@ -177,7 +177,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             errorText={formState.inputValidities.accountNumber}
             onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
             editable={!isLoading}
-            autoFocus={true}
+            // autoFocus={true}
           />
 
           <BetterInput
@@ -230,7 +230,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     </>
   )
 
-  if (kycRemainingSteps.kycRemainingStep === 1 && kycRemainingSteps.kycStepStatus.toLowerCase() === 'review') {
+  if (kycRemainingSteps.docDetails.bankDetails.documentStatus === 'review') {
     content = (
       <View>
         <CardView style={styles.UnderProcessPanCardView}>
@@ -239,7 +239,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
               <PanCard />
               <View style={styles.PanTextView}>
                 <Text style={styles.PanTextOne}>Your bank account is being verified</Text>
-                <Text style={styles.PanTextTwo}>Account No: {kycRemainingSteps.documentNo}</Text>
+                <Text style={styles.PanTextTwo}>Account No: {kycRemainingSteps.docDetails.bankDetails.accountNumber}</Text>
               </View>
             </View>
             <UnderProcess />
@@ -249,7 +249,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     )
   }
 
-  if (kycRemainingSteps.kycRemainingStep !== 1) {
+  if (kycRemainingSteps.docDetails.bankDetails.documentStatus === 'success') {
     content = (
       <>
         <CardView style={styles.VerifiedBankContainer}>
@@ -290,7 +290,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>

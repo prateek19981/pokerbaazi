@@ -32,11 +32,10 @@ const registrationConstraints = {
       maximum: CODE_LENGTH.max,
       message: '^Invalid username',
     },
-  },
-  email: {
-    presence: true,
-    email: {
-      message: "Invalid email"
+    format: {
+      pattern: "[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*",
+      flags: "i",
+      message: "Invalid username"
     }
   },
 }
@@ -44,23 +43,20 @@ const registrationConstraints = {
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => {
   const navigation = useNavigation()
   const [mobile, setMobile] = useState('')
-  const [email, setEmail] = useState(null)
   const [username, setUsername] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
-  const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
   const { isLoading, submitDetails, validationErrors } = useRegisterHook()
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    const error = validate(registrationConstraints, { mobile, email, username })
+    const error = validate(registrationConstraints, { mobile, username })
     if (error && (error.mobile || error.username)) {
       error.mobile && setErrorMsgForMobile(error.mobile[0])
       error.username && setErrorMsgForUsername(error.username[0])
-      error.email && setErrorMsgForEmail(error.email[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, email, username.toLowerCase())
+      submitDetails(mobile, username.toLowerCase())
     }
   }
 
@@ -69,11 +65,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
       setMobile(text)
     }
     setErrorMsgForMobile('')
-  }
-
-  const handleEmailTextChanges = text => {
-    setEmail(text)
-    setErrorMsgForEmail('')
   }
 
   const handleUsernameChanges = text => {
@@ -128,18 +119,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 onChangeText={handleMobileTextChange}
               />
             </View>
-            {/* <View style={styles.Input}> */}
-            {/*  <BetterInput */}
-            {/*    placeholder={'Email'} */}
-            {/*    keyboardType={'email-address'} */}
-            {/*    value={email} */}
-            {/*    returnKeyType={'next'} */}
-            {/*    descriptiveText="Sincerely, no spamming" */}
-            {/*    isError={errorMsgForEmail || validationErrors['email']} */}
-            {/*    errorText={errorMsgForEmail || validationErrors['email']} */}
-            {/*    onChangeText={handleEmailTextChanges} */}
-            {/*  /> */}
-            {/* </View> */}
             <View style={styles.Input}>
               <BetterInput
                 placeholder={'Username'}

@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -13,8 +13,10 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { Filter } from '../filter/filter'
+import { translate } from '@translate'
 
 const Cash = images['image_cash']
+const noResultsImage = images['image_no_results']
 const ScreenID = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
@@ -26,7 +28,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const rootStore = useStores()
-
+  const navigation = useNavigation()
   const {
     setGameType,
     getTableHistory,
@@ -90,6 +92,17 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+      actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
+      onPress={() => { navigation.navigate('Home') }}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
@@ -107,6 +120,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
             getItemLayout={getItemLayout}
+            ListEmptyComponent={listEmptyComponent}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
                 ? (

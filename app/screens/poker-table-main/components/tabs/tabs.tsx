@@ -45,7 +45,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     animationDuration = 200,
     openTables = [],
     position,
-    onActiveScreenChange
+    onActiveScreenChange,
+    absolutePosition,
+    updateIndex
   } = props
 
   const store = useStores()
@@ -210,6 +212,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
   }).current
 
+  const setTabHighlight = (tableIndex: number) => {
+    absolutePosition && absolutePosition.setValue(tableIndex)
+    updateIndex && updateIndex(tableIndex)
+  }
+
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
@@ -218,7 +225,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     showCards,
     hideCards,
     setGameId,
-    setTabTimer
+    setTabTimer,
+    setTabHighlight
   }))
 
   return (

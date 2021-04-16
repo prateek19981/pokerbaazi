@@ -256,11 +256,16 @@
     "noLeaderBoardUsersFound": "Visit after game completion",
     "noMyOffers": "Sorry, no offers available right now. Watch out this space for the latest offers curated specially for you",
     "noOfferAvailable": "Sorry, no offers available right now. Watch out this space for the latest offers",
-    "noHandHistoryAvailableText": "No Hand History Available"
+    "noHandHistoryAvailableText": "No Hand History Available",
+    "noHandHistoryDrawerAvailableText": "No hands found in this date range. Start playing cash games, tournaments or freerolls now",
+    "noHandHistoryDrawerActionText": "GAME LOBBY",
+    "noTicketsAvailableHeading": "No tickets found",
+    "noTicketsAvailableText": "Checkout exciting new offers and tickets",
+    "noTicketsAvailableActionText": "VIEW OFFERS"
   },
   "tableErrorMessages": {
-    "miniTourneyFailed": "No data available.",
-    "ploGameMessage": "3rd bet/raise option is not configurable for PLO tables",
+    "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
+    "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
     "exitTableInfoMessage": "Are you sure you want to exit?",
@@ -276,6 +281,7 @@
     "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table"
   },
   "pokerTable": {
-    "backToLobby": "BACK TO LOBBY"
+    "backToLobby": "BACK TO LOBBY",
+    "retry": "TRY AGAIN"
   }
 }

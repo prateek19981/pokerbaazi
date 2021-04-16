@@ -8,7 +8,7 @@ import { IconHeader, GenericErrorLottie, CustomImageBackground } from '@componen
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useNavigation, CommonActions, useFocusEffect } from '@react-navigation/native'
+import { useNavigation, CommonActions, useFocusEffect, StackActions } from '@react-navigation/native'
 
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
@@ -50,7 +50,6 @@ const dropDownData = [
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-
   const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroups
 
   const gameListType = props?.route?.params?.gameListType
@@ -62,7 +61,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const tooltipRef = useRef(null)
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
-
   const fetchData = useRef(async () => {
     await store.HomeCashGamesGroups.fetch(gameListType)
   }).current
@@ -72,6 +70,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     await fetchData()
     setRefreshing(false)
   }).current
+
+  useEffect(() => {
+    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
+      const popAction = StackActions.pop(1)
+      navigation.dispatch(popAction)
+    }
+  }, [store.PokerTables.isFocused])
 
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {

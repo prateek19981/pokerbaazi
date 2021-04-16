@@ -68,6 +68,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
   const goBackRoute = route.params?.goBackRoute
+  const goBackRouteParams = route.params?.goBackRouteParams
 
   const {
     personalInformation,
@@ -84,7 +85,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
   const onBackButtonPress = () => {
-    goBackRoute ? navigation.navigate(goBackRoute) : navigation.goBack()
+    goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
   /**
      * Will show messages for given key thrown by API call

@@ -40,7 +40,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   } = store.UserStore
   const { CashierStore } = store
   const {
-    getCashierData,
+    getCashierData
   } = store.CashierStore
 
   const {
@@ -75,6 +75,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   useToaster(ScreenID, store.WithDrawStore)
 
+  const updateCashierData = () => {
+    getCashierData(ScreenID)
+  }
+
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     isTransferring.current = !isWithdraw
@@ -99,7 +103,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
       setWithdrawalAmount('')
-      navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+      updateCashierData()
+      navigation.navigate('CashierTransactions', { 'tab': 'Commissions' })
       toggleWithdrawDoneStatus(false)
     })
     return () => { task.cancel() }
@@ -108,6 +113,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   useEffect(() => {
     if (isAmountTransfered) {
       // on success of transfer
+      updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
       showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
@@ -156,7 +162,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 containerStyle={styles.CommissionInputContainer}
                 value={withdrawalAmount.replace(/\s/g, '')}
                 placeholderY={22}
-                isUnderline={false}
                 leftIcon={<Text style={styles.RupeePrefixStaticText}>{'\u20B9'}</Text>}
                 onChangeText={text => {
                   if (/^\d*$/.test(text)) {
@@ -167,7 +172,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   Keyboard.dismiss()
                 }}
               />
-              <View style={styles.SeparatorView} />
               <View style={styles.CommissionButtonContainer}>
                 <TouchableOpacity
                   onPress={() => { onTransaction() }}

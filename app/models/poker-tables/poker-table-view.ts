@@ -281,6 +281,13 @@ const pokerTableSetActions = (self) => ({
   setTableTabTimer(value: boolean) {
     self.userTabTimer = value
   },
+
+})
+
+const pokerTableEventActions = (self) => ({
+  closeTableBuyIn() {
+    self.eventQueueManager.emit('model', 'table-buy-in-hide', {})
+  }
 })
 
 const pokerTableViews = (self) => ({
@@ -357,6 +364,7 @@ export const PokerTableViewModel = types
   .volatile(pokerTableGameState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
+  .actions(pokerTableEventActions)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> { }

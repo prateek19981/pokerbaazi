@@ -63,11 +63,9 @@ export const useRegisterHook = () => {
           apiError.data.forEach(field => {
             if (field === 'username') {
               error['username'] = 'Username already exists'
-            } else if (field === 'email') {
-              error['email'] = 'Email already exists'
             } else if (field === 'phno') {
               error['phno'] = 'Phone number already exists'
-            } else if (field === 'firebase_id') {
+            } else {
               addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
           })
@@ -83,13 +81,12 @@ export const useRegisterHook = () => {
     setIsloading(false)
   }, [apiError])
 
-  const submitDetails = async (phoneNumber, email, username, inviteCode?) => {
+  const submitDetails = async (phoneNumber, username, inviteCode?) => {
     setIsloading(true)
     // Resetting validation errors
     setValidationErrors({})
     const signUpParams = await getSignUpParams(inviteCode)
     setCreds({
-      'email': email,
       'username': username,
       'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
       'extras': { ...signUpParams },

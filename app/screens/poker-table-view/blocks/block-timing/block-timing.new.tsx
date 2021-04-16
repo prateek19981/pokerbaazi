@@ -15,6 +15,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
     const extraTimerRef = useRef(null)
     const extratimerTextRef = useRef(null)
+    const soundPlayed = useRef(false)
     const timerRef = useRef(null)
     const containerRef = useRef(null)
     const spinnerRef = useRef(null)
@@ -24,7 +25,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const opacity = useRef(new Animated.Value(0)).current
     const final = useRef(new Animated.Value(0)).current
 
-    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'], })).current
+    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['-180deg', '180deg'], })).current
     const scale = useRef(Animated.add(1, Animated.multiply(final, Animated.subtract(1, opacity)))).current
 
     const point = useRef(points.timing[0]).current
@@ -56,9 +57,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }).current
 
-    const updateTimer = useRef((value, selfTimer = false) => {
+    const updateTimer = useRef((value, selfTimer = false, play) => {
       if (!metadata.isHide && value !== metadata.timerValue && value >= 0) {
         metadata.timerValue = value
+        if (selfTimer && value <= 6 && !soundPlayed.current) {
+          soundPlayed.current = true
+          play('timeEnding')
+        }
         const timerText = `0${value}`.slice(-2)
         timerRef.current.setNativeProps({ text: timerText })
         metadata.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
@@ -69,6 +74,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const onPress = useRef(() => { onTimerPress && onTimerPress(metadata.seatId) }).current
 
     const resetBlock = () => {
+      soundPlayed.current = false
       progress.setValue(0)
       final.setValue(0)
       opacity.setValue(0)
@@ -101,8 +107,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const spin = useRef((startTime, totalTime, init = false, selfTimer = false) => {
-      updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1, selfTimer)
+    const spin = useRef((startTime, totalTime, init = false, selfTimer = false, play) => {
+      updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1, selfTimer, play)
       if (totalTime <= 1000) {
         final.setValue(1)
         Animated.timing(opacity, {
@@ -132,13 +138,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         }).start(({ finished }) => {
           if (finished) {
             const timeRemaining = totalTime - 1000 * (1 + Math.floor(startTime / 1000))
-            spin(0, timeRemaining, false, selfTimer)
+            spin(0, timeRemaining, false, selfTimer, play)
           }
         })
       }
     }).current
 
-    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false) => {
+    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false, play) => {
       onShowAnimationStart && onShowAnimationStart()
       resetBlock()
 
@@ -158,7 +164,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
 
         time > 0 && progress.setValue(time / metadata.durationShow)
-        spin(time, metadata.durationShow, true, selfTimer)
+        spin(time, metadata.durationShow, true, selfTimer, play)
       }
     }
 

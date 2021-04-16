@@ -1,6 +1,6 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, InteractionManager, BackHandler } from 'react-native'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
@@ -8,15 +8,10 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
-import { StatusBar, ScreenBlocker, CustomImageBackground } from '@components'
+import { ScreenBlocker, StatusBar } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
-import { TableTabs } from './components/table-tabs/table-tabs'
-
-import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
-import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
-import { config } from '@config'
 import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
@@ -44,7 +39,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
   const [canRenderModals, setCanRenderModals] = useState(false)
-
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
@@ -59,7 +53,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenMenu = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     const table = store.PokerTables.activeTable
-    const gameState = table?.roomId ? useGameState(table.roomId) : { }
+    const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
+    if (gameState.state?.isBuyInOpen) {
+      table.closeTableBuyIn()
+    }
     sharedComponents.componentsRef.menu.current.show(gameState)
   }, [])
 
@@ -280,7 +277,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onOpen={sharedComponents.hideAllModals}
         timeout={15000}
         onTimeout={onBlockerTimeout}
-        buttonText={translate('pokerTable.backToLobby')}
+        buttonText={translate('pokerTable.retry')}
         onButtonPress={onBlockerButtonPress}
       />
 
