@@ -321,17 +321,22 @@ const UserStore = types
         })
         return true
       } catch (error) {
-        let message = 'accountApi.updateProfileDetailsFailed'
-        if (error?.code === 422002) {
-          message = 'accountApi.invalidEmail'
+        if (error?.code === 422002 && error?.message) {
+          const message = error.message
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.dynamicError'
+          }).setDynamicValues({ 'ERROR': message })
+          Sentry.log(JSON.stringify({ error: { message } }))
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.updateProfileDetailsFailed',
+          }
+          self.snackbars.put(snackbarData)
         }
-        const snackbarData = {
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: message,
-        }
-        self.snackbars.put(snackbarData)
-        Sentry.log(JSON.stringify({ error: snackbarData }))
         return false
       }
     })

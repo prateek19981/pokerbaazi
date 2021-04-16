@@ -131,7 +131,7 @@
     "getTableLimitDataFailed": "Unable to fetch limits",
     "invalidCardsDetails": "Invalid Card Details",
     "invalidEmail": "Your given email is invalid",
-    "emailUpdated": "Email updated successfully",
+    "emailUpdated": "Email updated successfully, Proceed with verification.",
     "invalidCardDetails": "Invalid card details",
     "invalidVPA": "Invalid UPI ID",
     "voluntarilyPutInPotHeader": "VPIP",
@@ -201,7 +201,8 @@
     "youAbortedTransaction": "You have aborted the transaction",
     "referralTransaction": "Unable to fetch data",
     "transferAmountSuccessHeader": "Congratulations!",
-    "transferAmountSuccessMessage": "Amount has been transferred to poker wallet"
+    "transferAmountSuccessMessage": "Amount has been transferred to poker wallet",
+    "dynamicError": "ERROR"
   },
   "authApi": {
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
