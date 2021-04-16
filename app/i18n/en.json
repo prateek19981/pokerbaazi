@@ -259,8 +259,8 @@
     "noHandHistoryAvailableText": "No Hand History Available"
   },
   "tableErrorMessages": {
-    "miniTourneyFailed": "No data available.",
-    "ploGameMessage": "3rd bet/raise option is not configurable for PLO tables",
+    "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
+    "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
     "exitTableInfoMessage": "Are you sure you want to exit?",
