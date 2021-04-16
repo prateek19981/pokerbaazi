@@ -213,7 +213,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const setTabHighlight = (tableIndex: number) => {
-    absolutePosition.setValue(tableIndex)
+    absolutePosition && absolutePosition.setValue(tableIndex)
     updateIndex && updateIndex(tableIndex)
   }
 

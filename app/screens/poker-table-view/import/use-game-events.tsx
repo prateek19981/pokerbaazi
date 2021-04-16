@@ -625,6 +625,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.buyIn.current && modals.buyIn.current.show(gameState, null, true, currentTableIndex)
     }
 
+    else if (event === 'table-buy-in-hide') {
+      modals.buyIn.current && modals.buyIn.current.hide()
+    }
+
     else if (event === 'table-player-tab-timer-show') {
       sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, true)
       table.setTableTabTimer(true)

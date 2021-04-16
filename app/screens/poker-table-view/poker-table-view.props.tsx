@@ -4,5 +4,4 @@ import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-
 export interface PokerTableViewProps {
   tableIndex: number
   sharedComponents: SharedComponentsRef,
-  setBuyInModalRef: (ref, roomId) => void
 }

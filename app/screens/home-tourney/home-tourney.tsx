@@ -13,7 +13,7 @@ import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Tooltip } from '../../components/tooltip/tooltip'
-import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 import { translate } from '../../i18n'
 
@@ -24,6 +24,7 @@ export interface MainTourneyProps {
   navigation: any
   route: {
     params: {
+      from?: string
       tab?: string
     }
   }
@@ -113,6 +114,13 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   }).current
 
   const openCashier = useRef(() => { navigation.navigate('Cashier') }).current
+
+  useEffect(() => {
+    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
+      const popAction = StackActions.pop(2)
+      navigation.dispatch(popAction)
+    }
+  }, [store.PokerTables.isFocused])
 
   useFocusEffect(useCallback(() => {
     if (store.isLobbyConnected) {
