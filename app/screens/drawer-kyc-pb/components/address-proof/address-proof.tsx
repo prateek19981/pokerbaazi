@@ -152,7 +152,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }, [])
 
   const getPermissionAsync = async () => {
-    if (Constants.platform.ios && kycRemainingSteps.kycRemainingStep === 3 && kycRemainingSteps.kycStepStatus.toLowerCase() !== 'review') {
+    if (Constants.platform.ios && (kycRemainingSteps.docDetails.address.documentStatus === 'pending' || kycRemainingSteps.docDetails.address.documentStatus === 'failed')) {
       const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
       if (status !== 'granted') {
         Alert.alert('Sorry, we need camera roll permissions to make this work!')
@@ -385,7 +385,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     </CardView>
   )
 
-  if (kycRemainingSteps.kycRemainingStep === 3 && kycRemainingSteps.kycStepStatus.toLowerCase() === 'review') {
+  if (kycRemainingSteps.docDetails.address.documentStatus === 'review') {
     content = (
       <CardView style={styles.UnderProcessCardView}>
         <View style={styles.UnderProcessCardContainer}>
@@ -393,7 +393,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
             <IdCard />
             <View style={styles.CardTextContainer}>
               <Text style={styles.CardTextOne}>Your address proof is being verified</Text>
-              <Text style={styles.CardTextTwo}>Document No: {kycRemainingSteps.documentNo}</Text>
+              <Text style={styles.CardTextTwo}>Document No: {kycRemainingSteps.docDetails.address.documentNumber}</Text>
             </View>
           </View>
           <UnderProcess />
@@ -402,7 +402,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     )
   }
 
-  if (kycRemainingSteps.kycRemainingStep !== 3) {
+  if (kycRemainingSteps.docDetails.address.documentStatus === 'success') {
     content = (
       <CardView style={[styles.UnderProcessCardView, { borderColor: colors.palette.green22 }]}>
         <View style={styles.UnderProcessCardContainer}>
@@ -420,7 +420,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
