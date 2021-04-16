@@ -24,6 +24,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [couponApplied, setCoupon] = useState(true)
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
+  const goBackRouteParams = route.params?.goBackRouteParams
   const store = useStores()
   const {
     appliedDepositCode,
@@ -53,7 +54,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (goBackRoute === 'Cashier') {
         updateAppliedDepositCode(null)
       }
-      navigation.navigate(goBackRoute)
+      navigation.navigate(goBackRoute, goBackRouteParams)
     }
     navigation.goBack()
   }

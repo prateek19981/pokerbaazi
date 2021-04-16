@@ -36,6 +36,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const rootStore = useStores()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
   const goBackRoute = route.params?.goBackRoute
+  const goBackRouteParams = route.params?.goBackRouteParams
   // useFocusEffect(
   //   React.useCallback(() => {
   //     const task = InteractionManager.runAfterInteractions(() => {

@@ -254,7 +254,7 @@ const PokerModalBuyInComponent = memo(
                     style={styles.AddCashButton}
                     onPress={() => {
                       resetTimer()
-                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
                     }}
                   >
                     <Text style={styles.SmallText}>ADD CASH</Text>
@@ -345,7 +345,7 @@ const PokerModalBuyInComponent = memo(
                       style={styles.AddCashButtonError}
                       onPress={() => {
                         resetTimer()
-                        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+                        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
                       }}
                     >
                       <Text style={styles.SmallText}>ADD CASH</Text>

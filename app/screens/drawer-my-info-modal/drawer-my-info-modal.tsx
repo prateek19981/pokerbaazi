@@ -22,7 +22,8 @@ export interface DrawerMyInfoModalProps {
  */
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
   const goBackRoute = route.params?.goBackRoute
-  console.log('goBackRoute', goBackRoute)
+  const goBackRouteParams = route.params?.goBackRouteParams
+
   const rootStore = useStores()
   const navigation = useNavigation()
 
@@ -35,7 +36,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   const onBackButtonPress = () => {
     navigation.goBack()
-    goBackRoute ? navigation.navigate(goBackRoute) : navigation.goBack()
+    goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState(personalInformation.avatarImg)

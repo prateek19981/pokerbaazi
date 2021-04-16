@@ -40,7 +40,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const buyChips = useRef(() => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
   }).current
 
   const setData = useRef((data) => {
