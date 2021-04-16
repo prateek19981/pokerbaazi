@@ -110,11 +110,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const goBack = () => {
     if (gameState.state?.isTourney) {
-      navigation.navigate('HomeTourney')
+      navigation.navigate('HomeTourney', { from: 'PokerTable' })
     } else if (gameState.state?.isPrivateTable) {
       navigation.navigate('HomePrivateGames')
     } else {
-      navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+      navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame, from: 'PokerTable' })
     }
   }
 
