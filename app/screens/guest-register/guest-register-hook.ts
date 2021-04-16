@@ -62,9 +62,9 @@ export const useRegisterHook = () => {
           const error = {}
           apiError.data.forEach(field => {
             if (field === 'username') {
-              error['username'] = 'Username already exists'
+              error['username'] = 'This username is already taken. Try a different one'
             } else if (field === 'phno') {
-              error['phno'] = 'Phone number already exists'
+              error['phno'] = 'Mobile no. already registered. Please try to log in'
             } else {
               addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }

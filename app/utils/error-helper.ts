@@ -3,40 +3,40 @@ import { Sentry } from '../services/sentry'
 
 const Messages = {
   "100": {
-    "message": "User MFA Required"
+    "message": "Two factor authentication required"
   },
   "101": {
     "message": "Please enter a valid OTP"
   },
   "102": {
-    "message": "Error sending custom OTP"
+    "message": "There was an error in sending OTP. Please try again or contact support"
   },
   "103": {
-    "message": "Firebase token expired"
+    "message": "Session expired. Please login again"
   },
   "120": {
-    "message": "User not found"
+    "message": "We could not find any details for this account. Please try again"
   },
   "121": {
-    "message": "Multiple users found"
+    "message": "There seems to be multiple accounts with these details. Please contact support"
   },
   "122": {
-    "message": "User already exists"
+    "message": "These details are already in use. Either choose different information or try to log-in"
   },
   "50": {
-    "message": "API not implemented"
+    "message": "There seems to be a technical glitch. Please try again after sometime or contact support"
   },
   "401001": {
-    "message": "Invalid Credentials"
+    "message": "Invalid credentials"
   },
   "422002": {
-    "message": "Please enter valid email address"
+    "message": "Please enter a valid email address"
   },
   "45444": {
-    "message": "Unable to process your request, Please try again after some time"
+    "message": "Unable to process your request. Please try again after some time"
   },
   "124": {
-    "message": "Phone number is not verified, Please verify once."
+    "message": "Seems like your phone number is not verified yet. Kindly authenticate your phone number"
   }
 }
 
