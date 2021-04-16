@@ -256,7 +256,12 @@
     "noLeaderBoardUsersFound": "Visit after game completion",
     "noMyOffers": "Sorry, no offers available right now. Watch out this space for the latest offers curated specially for you",
     "noOfferAvailable": "Sorry, no offers available right now. Watch out this space for the latest offers",
-    "noHandHistoryAvailableText": "No Hand History Available"
+    "noHandHistoryAvailableText": "No Hand History Available",
+    "noHandHistoryDrawerAvailableText": "No hands found in this date range. Start playing cash games, tournaments or freerolls now",
+    "noHandHistoryDrawerActionText": "GAME LOBBY",
+    "noTicketsAvailableHeading": "No tickets found",
+    "noTicketsAvailableText": "Checkout exciting new offers and tickets",
+    "noTicketsAvailableActionText": "VIEW OFFERS"
   },
   "tableErrorMessages": {
     "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",

@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, useToaster, CustomImage } from '@components'
+import { CardView, LoadProgress, useToaster, CustomImage, GenericErrorLottie } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -18,6 +18,7 @@ import { Filter } from '../filter/filter'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
+const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 113
 
 const ScreenID = 'HandHistory.CashGame'
@@ -30,6 +31,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const rootStore = useStores()
+  const navigation = useNavigation()
   const {
     setGameType,
     getTableHistory,
@@ -91,6 +93,17 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+      actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
+      onPress={() => { navigation.goBack() }}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
@@ -108,6 +121,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
             getItemLayout={getItemLayout}
+            ListEmptyComponent={listEmptyComponent}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.CASH]
                 ? (
