@@ -43,12 +43,6 @@ const registrationConstraints = {
       message: "Invalid username"
     }
   },
-  email: {
-    presence: true,
-    email: {
-      message: "Invalid email"
-    }
-  },
   inviteCode: {
     presence: true,
     length: {
@@ -64,12 +58,10 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   const [inviteCode, setInviteCode] = useState('')
   const [mobile, setMobile] = useState('')
-  const [email, setEmail] = useState(null)
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [errorMsgForInviteCode, setErrorMsgForInviteCode] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
-  const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
   const { isLoading, submitDetails, validationErrors } = useRegisterHook()
   const { signUpCode = '' } = route.params || {}
@@ -82,15 +74,14 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    const error = validate(registrationConstraints, { mobile, email, username, inviteCode })
+    const error = validate(registrationConstraints, { mobile, username, inviteCode })
     if (error && (error.mobile || error.username || error.inviteCode)) {
       error.inviteCode && setErrorMsgForInviteCode(error.inviteCode[0])
       error.mobile && setErrorMsgForMobile(error.mobile[0])
       error.username && setErrorMsgForUsername(error.username[0])
-      error.email && setErrorMsgForEmail(error.email[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, email, username.toLowerCase(), inviteCode)
+      submitDetails(mobile, username.toLowerCase(), inviteCode)
     }
   }
 
@@ -104,11 +95,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
       setMobile(text)
     }
     setErrorMsgForMobile('')
-  }
-
-  const handleEmailTextChange = (text) => {
-    setEmail(text)
-    setErrorMsgForEmail('')
   }
 
   const handleUsernameChanges = text => {
@@ -188,20 +174,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 }}
               />
             </View>
-            {/* <View style={styles.Input}> */}
-            {/*  <BetterInput */}
-            {/*    placeholder={'Email'} */}
-            {/*    keyboardType={'email-address'} */}
-            {/*    value={email} */}
-            {/*    returnKeyType={'next'} */}
-            {/*    descriptiveText="Sincerely, no spamming" */}
-            {/*    isError={errorMsgForEmail || validationErrors['email']} */}
-            {/*    errorText={errorMsgForEmail || validationErrors['email']} */}
-            {/*    onChangeText={handleEmailTextChange} */}
-            {/*    onSubmitEditing={() => { */}
-            {/*    }} */}
-            {/*  /> */}
-            {/* </View> */}
             <View style={styles.Input}>
               <BetterInput
                 placeholder={'Username'}
