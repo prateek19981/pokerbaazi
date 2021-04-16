@@ -287,7 +287,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onOpen={sharedComponents.hideAllModals}
         timeout={15000}
         onTimeout={onBlockerTimeout}
-        buttonText={translate('pokerTable.backToLobby')}
+        buttonText={translate('pokerTable.retry')}
         onButtonPress={onBlockerButtonPress}
       />
 

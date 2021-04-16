@@ -268,6 +268,7 @@
     "topUpPending": "Top up will be done before the next hand starts"
   },
   "pokerTable": {
-    "backToLobby": "BACK TO LOBBY"
+    "backToLobby": "BACK TO LOBBY",
+    "retry": "TRY AGAIN"
   }
 }

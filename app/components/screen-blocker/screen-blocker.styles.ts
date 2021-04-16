@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     paddingRight: 10,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: colors.palette.blue06,
+    borderColor: colors.palette.white,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
