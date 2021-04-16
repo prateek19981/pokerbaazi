@@ -75,6 +75,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   useToaster(ScreenID, store.WithDrawStore)
 
+  const updateCashierData = () => {
+    getCashierData(ScreenID)
+  }
+
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     isTransferring.current = !isWithdraw
@@ -99,7 +103,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
       setWithdrawalAmount('')
-      navigation.navigate('CashierTransactions', { 'tab': 'Commission' })
+      updateCashierData()
+      navigation.navigate('CashierTransactions', { 'tab': 'Commissions' })
       toggleWithdrawDoneStatus(false)
     })
     return () => { task.cancel() }
@@ -108,7 +113,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   useEffect(() => {
     if (isAmountTransfered) {
       // on success of transfer
-      getCashierData(ScreenID)
+      updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
       showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')

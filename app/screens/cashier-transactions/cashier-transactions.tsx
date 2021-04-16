@@ -88,7 +88,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
             {() => <Withdrawals onRevert={onRevert} />}
           </Tab.Screen>
           <Tab.Screen name="Rewards" component={Rewards} />
-          <Tab.Screen name="Commission" component={Commissions} />
+          <Tab.Screen name="Commissions" component={Commissions} />
           <Tab.Screen name="TDS" component={Tds} />
           <Tab.Screen name="Bonus" component={Bonuses} />
         </Tab.Navigator>
