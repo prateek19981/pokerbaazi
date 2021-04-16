@@ -37,6 +37,11 @@ const registrationConstraints = {
       maximum: CODE_LENGTH.max,
       message: '^Invalid username',
     },
+    format: {
+      pattern: "[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*",
+      flags: "i",
+      message: "Invalid username"
+    }
   },
   email: {
     presence: true,

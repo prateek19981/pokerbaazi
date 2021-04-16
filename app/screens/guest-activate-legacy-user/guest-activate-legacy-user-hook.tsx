@@ -64,7 +64,7 @@ export const useActivateLegacyUserHook = (creds) => {
             flowType: FlowType.ActivateLegacyUser,
             mfaType: MfaType.CustomMfa,
             phoneNo: mobile,
-            userInfo,
+            userInfo: { ...userInfo, phno: { 'number': mobile, 'country_code': countryCode } },
             creds
           })
         } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
