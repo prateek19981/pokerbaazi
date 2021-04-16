@@ -17,6 +17,7 @@ export interface TableTabsProps {
   maximumTabs?: number
   tabAnimationDuration?: number
   absolutePosition: Animated.Value
+  updateIndex: (index: number) => void
   handleJoinSimilarTable?: () => void
   handleOpenTable?: (route: any) => void
   navigation?: MaterialTopTabNavigationProp<any>

@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-tab-view/src/Pager.native.tsx b/node_modules/react-native-tab-view/src/Pager.native.tsx
-index 9d7d192..55d6a90 100644
+index 9d7d192..e573adf 100644
 --- a/node_modules/react-native-tab-view/src/Pager.native.tsx
 +++ b/node_modules/react-native-tab-view/src/Pager.native.tsx
 @@ -1,5 +1,5 @@
@@ -9,16 +9,24 @@ index 9d7d192..55d6a90 100644
  import ViewPager, {
    PageScrollStateChangedNativeEvent,
  } from 'react-native-pager-view';
-@@ -22,6 +22,8 @@ type Props<T extends Route> = PagerProps & {
+@@ -22,12 +22,16 @@ type Props<T extends Route> = PagerProps & {
        // Animated value which represents the state of current index
        // It can include fractional digits as it represents the intermediate value
        position: Animated.AnimatedInterpolation;
 +      // Animated Value exposed outside to overcome bugs when onPageSelected is not called
-+      absolutePosition: Animated.Value;
++      absolutePosition?: Animated.Value;
        // Function to actually render the content of the pager
        // The parent component takes care of rendering
        render: (children: React.ReactNode) => React.ReactNode;
-@@ -70,9 +72,13 @@ export default function Pager<T extends Route>({
+       // Callback to call when switching the tab
+       // The tab switch animation is performed even if the index in state is unchanged
+       jumpTo: (key: string) => void;
++      // Callback to call when onPageSelected is not call, thus setting indexRef forcefully
++      updateIndex?: (index: number) => void;
+     }
+   ) => React.ReactElement;
+ };
+@@ -70,9 +74,13 @@ export default function Pager<T extends Route>({
      if (keyboardDismissMode === 'auto') {
        Keyboard.dismiss();
      }
@@ -34,11 +42,23 @@ index 9d7d192..55d6a90 100644
      }
    }, [keyboardDismissMode, index]);
 
-@@ -119,12 +125,15 @@ export default function Pager<T extends Route>({
+@@ -103,6 +111,10 @@ export default function Pager<T extends Route>({
+     }
+   };
+
++  const updateIndex = React.useCallback((updatedIndex: number) => {
++    indexRef.current = updatedIndex
++  }, [])
++
+   const addEnterListener = React.useCallback((listener: Listener) => {
+     listenersRef.current.push(listener);
+
+@@ -119,12 +131,16 @@ export default function Pager<T extends Route>({
      position: Animated.add(position, offset),
      addEnterListener,
      jumpTo,
 +    absolutePosition: position,
++    updateIndex,
      render: (children) => (
        <AnimatedViewPager
          {...rest}
@@ -50,7 +70,7 @@ index 9d7d192..55d6a90 100644
          keyboardDismissMode={
            keyboardDismissMode === 'auto' ? 'on-drag' : keyboardDismissMode
          }
-@@ -141,6 +150,12 @@ export default function Pager<T extends Route>({
+@@ -141,6 +157,12 @@ export default function Pager<T extends Route>({
          )}
          onPageSelected={(e) => {
            const index = e.nativeEvent.position;
@@ -64,19 +84,27 @@ index 9d7d192..55d6a90 100644
            onIndexChange(index);
          }}
 diff --git a/node_modules/react-native-tab-view/src/Pager.tsx b/node_modules/react-native-tab-view/src/Pager.tsx
-index 5c86d8e..25117f7 100644
+index 5c86d8e..0909c83 100644
 --- a/node_modules/react-native-tab-view/src/Pager.tsx
 +++ b/node_modules/react-native-tab-view/src/Pager.tsx
-@@ -28,6 +28,8 @@ type Props<T extends Route> = PagerProps & {
+@@ -28,12 +28,16 @@ type Props<T extends Route> = PagerProps & {
        // Animated value which represents the state of current index
        // It can include fractional digits as it represents the intermediate value
        position: Animated.AnimatedInterpolation;
 +      // Animated Value exposed outside to overcome bugs when onPageSelected is not called
-+      absolutePosition: Animated.Value;
++      absolutePosition?: Animated.Value;
        // Function to actually render the content of the pager
        // The parent component takes care of rendering
        render: (children: React.ReactNode) => React.ReactNode;
-@@ -277,6 +279,7 @@ export default function Pager<T extends Route>({
+       // Callback to call when switching the tab
+       // The tab switch animation is performed even if the index in state is unchanged
+       jumpTo: (key: string) => void;
++      // Callback to call when onPageSelected is not call, thus setting indexRef forcefully
++      updateIndex?: (index: number) => void;
+     }
+   ) => React.ReactElement;
+ };
+@@ -277,6 +281,7 @@ export default function Pager<T extends Route>({
        : new Animated.Value(index),
      addEnterListener,
      jumpTo,
@@ -85,35 +113,37 @@ index 5c86d8e..25117f7 100644
        <Animated.View
          style={[
 diff --git a/node_modules/react-native-tab-view/src/TabBar.tsx b/node_modules/react-native-tab-view/src/TabBar.tsx
-index 07a4630..ed729d6 100644
+index 07a4630..b42dc77 100644
 --- a/node_modules/react-native-tab-view/src/TabBar.tsx
 +++ b/node_modules/react-native-tab-view/src/TabBar.tsx
-@@ -300,6 +300,7 @@ export default class TabBar<T extends Route> extends React.Component<
+@@ -300,6 +300,8 @@ export default class TabBar<T extends Route> extends React.Component<
        contentContainerStyle,
        style,
        indicatorContainerStyle,
-+      absolutePosition
++      absolutePosition,
++      updateIndex,
      } = this.props;
      const { layout, tabWidths } = this.state;
      const { routes } = navigationState;
-@@ -332,6 +333,7 @@ export default class TabBar<T extends Route> extends React.Component<
+@@ -332,6 +334,8 @@ export default class TabBar<T extends Route> extends React.Component<
          >
            {this.props.renderIndicator({
              position,
 +            absolutePosition,
++            updateIndex,
              layout,
              navigationState,
              jumpTo,
 diff --git a/node_modules/react-native-tab-view/src/TabView.tsx b/node_modules/react-native-tab-view/src/TabView.tsx
-index c79a9b4..e4b49eb 100644
+index c79a9b4..06c68a7 100644
 --- a/node_modules/react-native-tab-view/src/TabView.tsx
 +++ b/node_modules/react-native-tab-view/src/TabView.tsx
-@@ -117,13 +117,14 @@ export default class TabView<T extends Route> extends React.Component<
+@@ -117,13 +117,15 @@ export default class TabView<T extends Route> extends React.Component<
            onSwipeEnd={onSwipeEnd}
            onIndexChange={this.jumpToIndex}
          >
 -          {({ position, render, addEnterListener, jumpTo }) => {
-+          {({ position, render, addEnterListener, jumpTo, absolutePosition }) => {
++          {({ position, render, addEnterListener, jumpTo, absolutePosition, updateIndex }) => {
              // All of the props here must not change between re-renders
              // This is crucial to optimizing the routes with PureComponent
              const sceneRendererProps = {
@@ -121,11 +151,12 @@ index c79a9b4..e4b49eb 100644
                layout,
                jumpTo,
 +              absolutePosition,
++              updateIndex
              };
 
              return (
 diff --git a/node_modules/react-native-tab-view/src/types.tsx b/node_modules/react-native-tab-view/src/types.tsx
-index ab8c9c5..b157457 100644
+index ab8c9c5..99cb938 100644
 --- a/node_modules/react-native-tab-view/src/types.tsx
 +++ b/node_modules/react-native-tab-view/src/types.tsx
 @@ -1,4 +1,5 @@
@@ -142,11 +173,12 @@ index ab8c9c5..b157457 100644
  };
 
  export type Event = {
-@@ -35,6 +37,7 @@ export type SceneRendererProps = {
+@@ -35,6 +37,8 @@ export type SceneRendererProps = {
    layout: Layout;
    position: Animated.AnimatedInterpolation;
    jumpTo: (key: string) => void;
-+  absolutePosition: Animated.Value
++  absolutePosition?: Animated.Value
++  updateIndex?: (index: number) => void
  };
 
  export type EventEmitterProps = {

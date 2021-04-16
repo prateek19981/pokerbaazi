@@ -46,7 +46,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     openTables = [],
     position,
     onActiveScreenChange,
-    absolutePosition
+    absolutePosition,
+    updateIndex
   } = props
 
   const store = useStores()
@@ -213,6 +214,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const setTabHighlight = (tableIndex: number) => {
     absolutePosition.setValue(tableIndex)
+    updateIndex && updateIndex(tableIndex)
   }
 
   useImperativeHandle(ref, () => ({
