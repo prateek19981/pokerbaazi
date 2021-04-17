@@ -1,5 +1,15 @@
 [
   {
+    "time": "2021-04-17T16:45:19.401Z",
+    "version": "2.0.262+staging-test.hard.force",
+    "changes": [
+      "Android cache clear on update",
+      "Bug fixing & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.262.apk"
+  },
+  {
     "time": "2021-04-17T07:49:55.826Z",
     "version": "2.0.261+staging-prod.hard.force",
     "changes": [
