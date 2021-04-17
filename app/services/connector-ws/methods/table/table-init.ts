@@ -424,7 +424,9 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTourneyWinnerDetails.isBounty = false
       }
       else {
+        gameTableMessagesDetails.headerLabel = ''
         gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = `Your rank: ${rank}`
         showTableMessages = true
       }
 
@@ -450,7 +452,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-        gameTableMessagesDetails.message = blindAmount + ', ' + anteAmount
+        gameTableMessagesDetails.message = `${blindAmount}${Number(anteAmount) > 0 ? `, ${anteAmount} (Ante)` : ''}`
         gameTableMessagesDetails.headerLabel = 'Blinds up'
 
       } else if (messageId === 304) {
@@ -463,7 +465,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.message = 'Break will start when hands on all tables are finished'
 
       } else if (messageId === 309) {
-
+        gameTableMessagesDetails.headerLabel = ''
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.message = message
         gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
@@ -475,8 +477,10 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
       } else if (messageId === 311) { // Bubble time or Final bubble time or hand for hand
 
+        const isFinalBubble = message.includes('Final Bubble')
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = message
+        gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
 
       } else if (messageId === 315) {
 

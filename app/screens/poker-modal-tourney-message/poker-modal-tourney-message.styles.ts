@@ -8,17 +8,23 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    display: 'none',
     alignItems: 'center',
+    justifyContent: 'center',
+    height: 74,
+    width: 219,
+    backgroundColor: colors.palette.blue3B,
+    borderRadius: 8,
   } as ViewStyle,
 
   HeaderContainer: {
-    position: 'absolute',
+    display: 'none',
+    position: 'relative',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     height: 25,
-    // top: 0,
+    top: 0,
     // bottom: 0,
     left: 0,
     right: 0,
@@ -26,7 +32,7 @@ export const styles = StyleSheet.create({
 
   HeaderLabel: {
     color: colors.palette.white,
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: fonts.regular,
     marginLeft: 9,
     padding: 0
@@ -41,10 +47,20 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MessageContainer: {
-    height: 90,
+    // height: 90,
     justifyContent: 'center',
-    // alignItems: 'center'
+    alignItems: 'center'
   } as ViewStyle,
+
+  MessageIcon: {
+    height: 33,
+    width: 33,
+    display: 'none'
+  },
+
+  HandStartIcon: {
+    display: 'flex'
+  },
 
   HeaderLabelContainer: {
     flex: 0.9,
@@ -76,5 +92,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
+
+  Icon: {
+    display: 'none'
+  }
 
 })

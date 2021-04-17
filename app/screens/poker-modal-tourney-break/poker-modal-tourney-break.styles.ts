@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   BreakContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 7,
+    marginBottom: 4,
     marginTop: 8,
     justifyContent: 'center',
   } as ViewStyle,
@@ -74,6 +74,10 @@ export const styles = StyleSheet.create({
   TimerContainer: {
     justifyContent: 'center',
     alignItems: 'center',
+    height: 74,
+    width: 219,
+    backgroundColor: colors.palette.blue3B,
+    borderRadius: 8,
   } as ViewStyle,
 
   FlexRow: {

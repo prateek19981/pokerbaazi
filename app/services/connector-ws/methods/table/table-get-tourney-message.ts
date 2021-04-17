@@ -45,7 +45,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTourneyWinnerDetails = winnerDetails
     }
     else {
-      gameState.gameTableMessagesDetails.message = message
+      gameState.gameTableMessagesDetails.headerLabel = ''
+      gameState.gameTableMessagesDetails.message = `Your rank: ${rank}`
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_WINNER_MESSAGE_TIME
       gameState.showTableMessages = true
@@ -65,7 +66,6 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       const spaceIndex = blindsString.indexOf(' ')
       const blindAmount = blindsString.substring(0, spaceIndex)
-      const blindAmountArr = blindAmount.split('/')
 
       const anteTextIndex = message.indexOf('ante ')
       const anteString = message.substring(anteTextIndex + 5, message.length)
@@ -74,7 +74,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.message = blindAmount + ', ' + anteAmount
+      gameState.gameTableMessagesDetails.message = `${blindAmount}${Number(anteAmount) > 0 ? `, ${anteAmount} (Ante)` : ''}`
       gameState.gameTableMessagesDetails.headerLabel = 'Blinds up'
 
     } else if (messageId === 304) {
@@ -86,8 +86,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
       gameState.gameTableMessagesDetails.message = 'Break will start when hands on all tables are finished'
 
-    } else if (messageId === 309) {
-
+    } else if (messageId === 309) { // Hand Starting
+      gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.message = message
       gameState.gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
@@ -98,12 +98,14 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = message
 
     } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
+      const isFinalBubble = message.includes('Final Bubble')
 
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = message
+      gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
 
     } else if (messageId === 315) {
-
+      gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.message = 'In the money'
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME

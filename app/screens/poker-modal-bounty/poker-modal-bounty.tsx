@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View, Alert, Platform } from 'react-native'
+import { TextInput, TouchableOpacity, View, Alert, Platform, Text } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
@@ -120,9 +120,10 @@ export const PokerModalBounty = memo(
             <View style={styles.BountyPopupContainer}>
               <CustomImageBackground
                 resizeMode={'contain'}
-                style={styles.CardBounty}
-                source={assets.tournamentBountyPopup}
+                style={styles.CardBountyWon}
+                source={assets.bountyWon}
               >
+                <Text style={styles.WonText}>BOUNTY WON</Text>
                 <TextInput
                   ref={bountyAmountRef}
                   style={styles.BountyAmount}
@@ -130,6 +131,12 @@ export const PokerModalBounty = memo(
                   underlineColorAndroid={null}
                   textAlignVertical={'bottom'}
                 />
+
+              </CustomImageBackground>
+              <CustomImageBackground
+                resizeMode={'contain'}
+                style={styles.CardBountyKO}
+                source={assets.bountyKO}>
                 <TextInput
                   ref={eliminatedPlayersRef}
                   style={styles.KOPlayersText}
@@ -138,6 +145,7 @@ export const PokerModalBounty = memo(
                   textAlignVertical={'bottom'}
                 />
               </CustomImageBackground>
+
             </View>
           </View>
 
@@ -148,7 +156,7 @@ export const PokerModalBounty = memo(
               <CustomImageBackground
                 resizeMode={'contain'}
                 style={styles.CardWinner}
-                source={assets.tournamentWinPopup}
+                source={assets.tournamentRank}
               >
                 <TextInput
                   ref={tournamentNameRef}
@@ -156,6 +164,7 @@ export const PokerModalBounty = memo(
                   editable={false}
                   underlineColorAndroid={null}
                 />
+                <Text style={[styles.WonText, styles.WinRankText]}>YOU WON</Text>
                 <TextInput
                   ref={winningAmountRef}
                   style={styles.WinnerAmount}
@@ -170,15 +179,17 @@ export const PokerModalBounty = memo(
 
           {/* Footer */}
           <View style={styles.FooterContainer} ref={footerRef}>
-            <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.IconContainer} activeOpacity={0.6}>
-              <Icon name={'icon-share'} size={IconWidth} color={colors.palette.blue06} />
+            <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
+              <Text style={styles.ShareButtonText}>SHARE</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
-              <Icon name={'icon-save'} size={IconWidth} color={colors.palette.blue06} />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
-              <Icon name={'header-cross'} size={IconWidth} color={colors.palette.blue06} />
-            </TouchableOpacity>
+            <View style={styles.IconsContainer}>
+              <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+                <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
+                <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </SwipeModal>

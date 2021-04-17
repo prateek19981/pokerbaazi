@@ -281,6 +281,9 @@
     "buyinSeatReserved": "You got a little late. This seat is already taken. Choose a different seat or table",
     "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table"
   },
+  "tableTourneyMessages": {
+    "handStarting": "Lorem ipsum"
+  },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",
     "retry": "TRY AGAIN"

@@ -26,7 +26,7 @@ export class GetKycStatus implements BaseApiHandler {
       active_method: activeMethod,
       address_documents: addressDocuments
     } = result.response?.data[0]
-    
+
     let transformDetails = {}
     if (docDetails) {
       transformDetails = {

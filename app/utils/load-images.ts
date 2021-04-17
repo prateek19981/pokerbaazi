@@ -84,8 +84,9 @@ export const images = {
   'image_user': getSource(require('../screens/home-tourney-details/assets/user.png')),
   'image_bug': getSource(require('../screens/lobby-drawer/assets/bug.png')),
   // image_user-level': getSource(require('../screens/lobby-drawer/assets/user-level'.png )),
-  'image_bounty_popup': getSource(require('../screens/poker-modal-bounty/assets/tournament-bounty-popup.png')),
-  'image_win_popup': getSource(require('../screens/poker-modal-bounty/assets/tournament-win-popup.png')),
+  'image_bounty_won': getSource(require('../screens/poker-modal-bounty/assets/bounty-won-image.png')),
+  'image_bounty_ko': getSource(require('../screens/poker-modal-bounty/assets/bounty-knocked-out-image.png')),
+  'image_tournament_rank': getSource(require('../screens/poker-modal-bounty/assets/tournament-rank-image.png')),
   'image_checkbox_icon': getSource(require('../screens/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-modal-buy-in/assets/chips.png')),
   'image_stats': getSource(require('../screens/poker-modal-stats/assets/stats.png')),
@@ -527,6 +528,10 @@ export const images = {
   'image_ribbon_upper': getSource(require('../components/tourney-list-item/assets/ribbon-upper.png')),
   'image_small_cup_icon': getSource(require('../components/tourney-list-item/assets/small-cup-icon.png')),
   'image_ticket_icon': getSource(require('../components/tourney-list-item/assets/ticket-icon.png')),
+
+  'image_hand_starting': getSource(require('../screens/poker-modal-tourney-message/assets/hand-starting-icon.png')),
+  'image_no_money': getSource(require('../screens/poker-modal-tourney-message/assets/no-money-icon.png')),
+  'image_in_the_money': getSource(require('../screens/poker-modal-tourney-message/assets/in-the-money-icon.png'))
 }
 
 export const initImages = () => {

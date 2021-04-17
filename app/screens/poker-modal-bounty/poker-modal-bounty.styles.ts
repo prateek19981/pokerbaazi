@@ -7,6 +7,7 @@ export const IconWidth = 24
 export const styles = StyleSheet.create({
   ModalStyle: {
     zIndex: 150,
+    backgroundColor: colors.palette.black90
   } as ViewStyle,
 
   ModalContainerStyle: {
@@ -32,7 +33,6 @@ export const styles = StyleSheet.create({
   PopupContainer: {
     height: '100%',
     width: '100%',
-    justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
@@ -40,11 +40,33 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 10000,
     bottom: Device.insetBottom,
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: 175,
+  },
+
+  ShareButton: {
+    backgroundColor: colors.palette.green4E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    height: 50,
+    borderRadius: 4,
+    marginBottom: 14
+  },
+
+  ShareButtonText: {
+    color: colors.palette.white,
+    fontSize: 18,
+    fontFamily: fonts.regular
+  },
+
+  IconsContainer: {
+    width: '80%',
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
-    width: '50%',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   },
 
   IconContainer: {
@@ -53,7 +75,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    borderColor: colors.palette.blue06,
+    borderColor: colors.palette.green4E,
     borderWidth: 1,
     borderRadius: 25,
     backgroundColor: colors.palette.blue48,
@@ -61,39 +83,45 @@ export const styles = StyleSheet.create({
 
   CardWinner: {
     position: 'absolute',
-    height: 434,
-    width: 392,
-    top: 80,
+    height: 356,
+    width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,
 
   WinnerAmount: {
-    fontSize: 32,
+    fontSize: 46,
     fontFamily: fonts.medium,
-    color: colors.palette.grey3E,
-    position: 'absolute',
-    top: '57%',
+    color: colors.palette.yellow79,
+    textShadowColor: colors.palette.yellow05,
+    textShadowOffset: { width: 3, height: 3 },
+    textShadowRadius: 2,
+    top: '60%',
     paddingVertical: 0,
-    height: 38,
+    // height: 38,
     includeFontPadding: false,
     textAlign: 'center',
   } as TextStyle,
 
   RankAmount: {
     position: 'absolute',
-    top: '15%',
+    top: '33%',
     fontSize: 42,
     fontFamily: fonts.medium,
     color: colors.palette.yellowFB,
   },
 
+  WinRankText: {
+    position: 'relative',
+    top: '55%',
+  },
+
   TournamentName: {
-    position: 'absolute',
-    top: '46.5%',
-    fontSize: 14,
+    // position: 'absolute',
+    top: '34%',
+    fontSize: 22,
     fontFamily: fonts.regular,
-    color: colors.palette.brownAD,
+    color: colors.palette.yellowE00,
     paddingVertical: 0,
     includeFontPadding: false,
     textAlign: 'center',
@@ -104,17 +132,34 @@ export const styles = StyleSheet.create({
   BountyPopupContainer: {
     height: '100%',
     width: '100%',
-    justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
-  BountyAmount: {
-    fontSize: 32,
+  WonText: {
+    fontSize: 34,
     fontFamily: fonts.medium,
-    color: colors.palette.grey3E,
+    color: colors.palette.yellowE00,
+    textShadowColor: colors.palette.yellowA3,
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 1,
     position: 'absolute',
-    top: '42.5%',
-    height: 38,
+    top: '55%',
+    // height: 38,
+    includeFontPadding: false,
+    textAlign: 'center',
+  },
+
+  BountyAmount: {
+    fontSize: 46,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellow79,
+    textShadowColor: colors.palette.yellow05,
+    textShadowOffset: { width: 3, height: 3 },
+    textShadowRadius: 2,
+
+    position: 'absolute',
+    top: '67%',
+    // height: 38,
     includeFontPadding: false,
     textAlign: 'center',
   } as TextStyle,
@@ -130,16 +175,27 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
     padding: 0,
     height: 100,
-    top: '69%',
+    top: '10%',
   } as TextStyle,
 
-  CardBounty: {
-    position: 'absolute',
-    height: 547,
-    width: 392,
-    top: 80,
+  CardBountyWon: {
+    // position: 'absolute',
+    height: 356,
+    width: '100%',
+    // top: 0,
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden'
+  } as ImageStyle,
+
+  CardBountyKO: {
+    // position: 'absolute',
+    height: 171,
+    width: 242,
+    // top: 200,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center'
   } as ImageStyle,
 
 })
