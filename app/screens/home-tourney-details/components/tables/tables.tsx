@@ -10,6 +10,7 @@ import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
+import { translate } from '@translate'
 
 const userIcon = images['image_user']
 const gamesChipIcon = images['image_games_chip']
@@ -32,18 +33,38 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const tableList = HomeTourneysDetails.tableList
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
+  const navigateToTableNavigator = (item?) => {
+    navigation.navigate('SwitchTabs', {
+      screen: 'PokerTableMain',
+      params: {
+        openTableIds: [item && {
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tourneyId: 1,
+          gameType: item.gameId,
+          lobbyId: item.lobbyId,
+          serverUrl: item.serverUrl,
+          gameId: item.gameId,
+          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+        }]
+      }
+    })
+  }
+
   const onTablePress = useCallback(async item => {
     const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthDetails.userNickname)
     const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
 
     if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-      navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+      navigateToTableNavigator(tableInfo)
     } else {
       Alert.alert(
         'Maximum Tables Opened',
         'You are only allowed to open 3 tables at a time',
         [
-          { text: 'OK', onPress: () => { } },
+          { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
+          { text: 'Continue', onPress: () => { } },
         ],
       )
     }

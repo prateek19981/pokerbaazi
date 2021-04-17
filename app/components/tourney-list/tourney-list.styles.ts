@@ -20,9 +20,10 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
     marginTop: -25,
   } as ViewStyle,
+
   Content: {
     flexDirection: 'row',
-    marginTop: 8
+    marginTop: 8,
   } as ViewStyle,
 
   ContentContainerStyle: {

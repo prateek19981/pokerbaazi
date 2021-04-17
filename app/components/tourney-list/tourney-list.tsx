@@ -30,37 +30,39 @@ const titleDetails =
     { title: 'Starting later', icon: 'starting-later-icon' },
     { title: 'Started/Finished', icon: 'started-finished-icon' }]
 
-const ITEM_HEIGHT = 28
+const ITEM_HEIGHT = 86.7 + 8
+const TITLE_HEIGHT = 25 + 8
 
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
 
   const navigation = useNavigation()
 
+  const titleIndexes = []
   const data = useMemo(() => {
     const lateReg = []
     const startingNext = []
     const startingLater = []
     const finished = []
 
-    tourneyList.forEach(el => {
-      if (el.status === 8) {
-        lateReg.push({ itemType: TITLE.NO_TITLE, ...el })
+    tourneyList.forEach((item, index) => {
+      if (item.status === 8) {
+        lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
       }
 
-      if (el.status === 1 && Date.now() - el.startTime < 7200) {
-        const toStart = el.startTime - new Date().getTime()
+      if (item.status === 1 && Date.now() - item.startTime < 7200) {
+        const toStart = item.startTime - new Date().getTime()
         if (toStart < 7200000) {
-          startingNext.push({ itemType: TITLE.NO_TITLE, ...el })
+          startingNext.push({ itemType: TITLE.NO_TITLE, ...item })
         } else {
-          startingLater.push({ itemType: TITLE.NO_TITLE, ...el })
+          startingLater.push({ itemType: TITLE.NO_TITLE, ...item })
         }
       }
 
-      if (el.status === 0) {
-        startingLater.push(el)
-      } else if (el.status === 3 || el.status === 5) {
-        finished.push({ itemType: TITLE.NO_TITLE, ...el })
+      if (item.status === 0) {
+        startingLater.push({ itemType: TITLE.NO_TITLE, ...item })
+      } else if ([3, 5].includes(item.status)) {
+        finished.push({ itemType: TITLE.NO_TITLE, ...item })
       }
     })
 
@@ -69,18 +71,22 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     const mergedData = []
 
     if (lateReg.length) {
+      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.LATE_REG }, ...lateReg])
     }
 
     if (startingNext.length) {
+      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.STARTING_NEXT }, ...startingNext])
     }
 
     if (startingLater.length) {
+      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.STARTING_LATER }, ...startingLater])
     }
 
     if (finished.length) {
+      titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
@@ -88,11 +94,21 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
 
   }, [tourneyList])
 
+  const getItemLayout = useCallback((data, index) => {
+    const titlesAboveItem = titleIndexes.findIndex((ele, titleIndex) => ele === index
+      ? true
+      : ((ele > index) || ((titleIndex === titleIndexes.length - 1) && (index > titleIndexes[titleIndexes.length - 1]))))
+    const length = data[index].itemType === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
+    const offset = (index - titlesAboveItem) * ITEM_HEIGHT + titlesAboveItem * TITLE_HEIGHT
+    return { length, offset, index }
+  }, [titleIndexes])
+
   const getSectionTitle = (title) => (
-    titleDetails[title] ? <View style={styles.Content}>
-      <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/>
-      <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
-    </View>
+    titleDetails[title]
+      ? <View style={styles.Content}>
+        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/>
+        <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
+      </View>
       : null
   )
 
@@ -144,10 +160,6 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     )
   }
 
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [])
-
   return (
     <View style={styles.Container}>
       {isPlaceholderVisible ? (
@@ -158,7 +170,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
           data={data}
           bounces={true}
           overScrollMode={'always'}
-          maxToRenderPerBatch={10}
+          // maxToRenderPerBatch={10}
           renderItem={renderListItem}
           refreshing={isRefreshing}
           onRefresh={onRefresh}

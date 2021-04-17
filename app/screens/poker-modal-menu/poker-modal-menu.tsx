@@ -183,7 +183,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
-  const exitTableHandler = async () => {
+  const exitTableHandler = () => {
     const userSeated = gameState?.state?.userSeated
     commonModalRef.current.hide()
     store.PokerTables.activeTable.setExitInProgress(true)
@@ -432,13 +432,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {
-          store.PokerTables.openTables.length
-            ? <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
-              <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Exit Table</Text>
-            </TouchableOpacity>
-            : null
+        { store.PokerTables.openTables.length
+          ? <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
+            <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+            <Text style={styles.MenuItemText}>Exit Table</Text>
+          </TouchableOpacity>
+          : null
         }
 
       </ScrollView>

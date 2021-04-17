@@ -111,7 +111,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
       const emojiState = {
-        emojiId: 1,
+        emojiId: 10,
         showOnAllPlayers: true,
         timestamp: source.timestamp
       }

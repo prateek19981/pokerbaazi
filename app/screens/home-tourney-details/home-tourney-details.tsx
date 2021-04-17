@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Tooltip } from '../../components/tooltip/tooltip'
@@ -125,6 +125,25 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [store.HomeTourneysDetails.regMessage])
 
+  const navigateToTableNavigator = (item?) => {
+    navigation.navigate('SwitchTabs', {
+      screen: 'PokerTableMain',
+      params: {
+        openTableIds: [item && {
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tourneyId: 1,
+          gameType: item.gameId,
+          lobbyId: item.lobbyId,
+          serverUrl: item.serverUrl,
+          gameId: item.gameId,
+          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+        }]
+      }
+    })
+  }
+
   const onButtonPress = useCallback(async () => {
     switch (status) {
       case 1:
@@ -135,12 +154,24 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       }
       case 3: {
         const tableInfo = await joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
-        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+        if (tableInfo) navigateToTableNavigator(tableInfo)
         break
       }
       case 5: {
-        const tableInfo = await observeTable()
-        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+        if (store.PokerTables.canJoinTables) {
+          const tableInfo = await observeTable()
+          if (tableInfo) navigateToTableNavigator(tableInfo)
+        } else {
+          Alert.alert(
+            'Maximum Tables Opened',
+            'You are only allowed to open 3 tables at a time',
+            [
+              { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
+              { text: 'Continue', onPress: () => { } },
+            ],
+          )
+        }
+
         break
       }
       case 9: {

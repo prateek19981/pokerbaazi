@@ -143,7 +143,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     )
   }).current
 
-  const navigateToTableNavigator = (item) => {
+  const navigateToTableNavigator = (item?) => {
     navigation.navigate('SwitchTabs', {
       screen: 'PokerTableMain',
       params: {

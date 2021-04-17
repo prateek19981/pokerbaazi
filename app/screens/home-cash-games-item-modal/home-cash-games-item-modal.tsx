@@ -70,18 +70,18 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
 
-  const navigateToTableNavigator = (item) => {
+  const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
-    if (item.isPrivate) {
+    if (item?.isPrivate) {
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
     } else {
       navigation.goBack()
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
-          openTableIds: [{
+          openTableIds: [item && {
             id: item.id,
             roomId: item.roomId,
             serverId: item.serverId,
@@ -170,7 +170,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               'Maximum Tables Opened',
               'You are only allowed to open 3 tables at a time',
               [
-                { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(item) } },
+                { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
                 { text: 'Continue', onPress: () => { } }
               ]
             )
