@@ -142,5 +142,11 @@
         tools:replace="android:resource" />
     </provider>
 
+    <receiver android:name=".UpdateReceiver">
+      <intent-filter>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+
   </application>
 </manifest>

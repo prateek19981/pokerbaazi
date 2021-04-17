@@ -2,20 +2,20 @@ package com.baazigames.newpoker;
 
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowManager;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
 import com.netcore.reactnative.SmartechReactNativeModule;
 import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
-
-import com.facebook.react.ReactActivity;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
-import io.branch.rnbranch.*;
-import android.content.Intent;
-import android.view.View;
-import android.view.WindowManager;
+import java.io.File;
+
+import io.branch.rnbranch.RNBranchModule;
 
 public class MainActivity extends ReactActivity {
   @Override
@@ -32,6 +32,22 @@ public class MainActivity extends ReactActivity {
     protected void onStart() {
         super.onStart();
         RNBranchModule.initSession(getIntent().getData(), this);
+      File cacheDirectory = getCacheDir();
+      File applicationDirectory = new File(cacheDirectory.getParent());
+      if (applicationDirectory.exists()) {
+        String[] fileNames = applicationDirectory.list();
+        for (String fileName : fileNames) {
+          Log.e("FILE_NAME - 1 -", fileName);
+        }
+      }
+
+      File externalCacheDir = getExternalCacheDir();
+      if (externalCacheDir.exists()) {
+        String[] fileNames = externalCacheDir.list();
+        for (String fileName : fileNames) {
+          Log.e("FILE_NAME - 2 -", fileName);
+        }
+      }
     }
 
     /**
