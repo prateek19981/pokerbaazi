@@ -186,17 +186,10 @@ export const styles = StyleSheet.create({
     includeFontPadding: false
   } as TextStyle,
 
-  // Ranges: {
-  //   flexDirection: 'row',
-  //   marginTop: 100,
-  //   height: 30,
-  // },
-
   SliderContainer: {
-    width: 350,
-    marginTop: 16,
-    marginBottom: 45,
-    alignSelf: 'center',
+    width: '100%',
+    justifyContent: 'center',
+    paddingHorizontal: 20
   } as ViewStyle,
 
   SmallText: {

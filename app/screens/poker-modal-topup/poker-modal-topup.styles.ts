@@ -81,12 +81,13 @@ export const styles = StyleSheet.create({
     height: 60,
     width: 350,
   },
+
   SliderContainer: {
-    width: '80%',
-    marginTop: 16,
-    // marginBottom: 111,
-    alignItems: 'center',
+    width: '100%',
+    justifyContent: 'center',
+    paddingHorizontal: 20
   } as ViewStyle,
+
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -94,6 +95,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 0,
   },
+
   Title: {
     color: colors.palette.white,
     fontFamily: fonts.regular,

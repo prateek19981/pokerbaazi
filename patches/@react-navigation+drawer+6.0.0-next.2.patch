@@ -42,13 +42,18 @@ index 2e9766c..8dbca4f 100644
                )
              }
 diff --git a/node_modules/@react-navigation/drawer/src/views/Overlay.tsx b/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
-index 1691d71..39f5217 100644
+index 1691d71..891b956 100644
 --- a/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
 +++ b/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
-@@ -62,6 +62,7 @@ const overlayStyle = Platform.select<Record<string, string>>({
+@@ -61,7 +61,11 @@ const overlayStyle = Platform.select<Record<string, string>>({
+ 
  const styles = StyleSheet.create({
    overlay: {
-     ...StyleSheet.absoluteFillObject,
+-    ...StyleSheet.absoluteFillObject,
++    top: 0,
++    bottom: 0,
++    left: 0,
++    right: 0,
 +    display:'none',
      backgroundColor: 'rgba(0, 0, 0, 0.5)',
    },
