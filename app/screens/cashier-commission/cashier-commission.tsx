@@ -104,7 +104,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     const task = InteractionManager.runAfterInteractions(() => {
       setWithdrawalAmount('')
       updateCashierData()
-      navigation.navigate('CashierTransactions', { 'tab': 'Commissions' })
+      navigation.navigate('CashierTransactions', { 'tab': 'Commission' })
       toggleWithdrawDoneStatus(false)
     })
     return () => { task.cancel() }

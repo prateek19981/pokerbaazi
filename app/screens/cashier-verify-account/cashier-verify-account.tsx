@@ -14,7 +14,7 @@ import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
 import { styles } from './cashier-verify-account.styles'
-import { BetterInput, CardView, LoadProgress, Otp, OtpModal, ScreenHeader, SwipeModal, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { secureMail, secureMobileNo, validate } from '@utils'
 

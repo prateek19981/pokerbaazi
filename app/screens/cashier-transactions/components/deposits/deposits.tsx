@@ -5,7 +5,7 @@ import { Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react
 import moment from 'moment'
 
 import { styles } from './deposits.styles'
-import { CardView, GenericErrorLottie, InfoButton, LoadProgress, OtpModal, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'

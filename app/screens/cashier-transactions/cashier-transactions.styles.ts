@@ -10,6 +10,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  LoaderContainer: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 13,
+    elevation: 5
+  } as ViewStyle,
+
   NavigationContainer: {
     flex: 1,
     height: 43,

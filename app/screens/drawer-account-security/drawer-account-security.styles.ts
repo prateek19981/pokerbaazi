@@ -39,7 +39,8 @@ export const styles = StyleSheet.create({
 
   Loader: {
     zIndex: 1,
-    ...StyleSheet.absoluteFillObject
+    ...StyleSheet.absoluteFillObject,
+    elevation: 5
   } as ViewStyle,
 
   ScreenHeader: {

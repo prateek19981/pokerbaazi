@@ -8,9 +8,8 @@ export const styles = StyleSheet.create({
 
   LoaderContainer: {
     ...StyleSheet.absoluteFillObject,
-    zIndex: 9,
-    justifyContent: 'center',
-    alignItems: 'center'
+    zIndex: 13,
+    elevation: 5
   } as ViewStyle,
 
   CardContainer: {

@@ -14,7 +14,7 @@ import { Bonuses } from './components/bonuses/bonuses'
 
 import { styles } from './cashier-transactions.styles'
 import { colors } from '@theme'
-import { OtpModal, useToaster, ScreenHeader } from '@components'
+import { OtpModal, useToaster, ScreenHeader, LoadProgress } from '@components'
 
 import { useStores } from '@models'
 
@@ -43,6 +43,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
 
   const {
     revertTransaction,
+    isRevertSuccessful
   } = rootStore.WalletTransactionStore
   useToaster(ScreenID, rootStore.WithDrawStore)
   useToaster(ScreenID, rootStore.WalletTransactionStore)
@@ -69,6 +70,11 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Transactions'} />
+      {(sendingOTP || isRevertSuccessful) && (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={true} />
+        </View>
+      )}
       <View style={styles.NavigationContainer}>
         <Tab.Navigator initialRouteName={tab}
           screenOptions={{
@@ -88,7 +94,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
             {() => <Withdrawals onRevert={onRevert} />}
           </Tab.Screen>
           <Tab.Screen name="Rewards" component={Rewards} />
-          <Tab.Screen name="Commissions" component={Commissions} />
+          <Tab.Screen name="Commission" component={Commissions} />
           <Tab.Screen name="TDS" component={Tds} />
           <Tab.Screen name="Bonus" component={Bonuses} />
         </Tab.Navigator>

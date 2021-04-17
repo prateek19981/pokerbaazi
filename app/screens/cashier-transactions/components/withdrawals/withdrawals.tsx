@@ -6,7 +6,7 @@ import { useIsFocused } from '@react-navigation/native'
 import moment from 'moment'
 
 import { styles } from './withdrawals.styles'
-import { CardView, GenericErrorLottie, InfoButton, LoadProgress, OtpModal, useToaster } from '@components'
+import { CardView, GenericErrorLottie, InfoButton, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
@@ -117,11 +117,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   return (
     <View style={styles.Container}>
-      {(sendingOTP || isRevertSuccessful) && (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress visible={true} />
-        </View>
-      )}
       {isLoading ? (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />
