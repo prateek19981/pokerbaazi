@@ -285,9 +285,21 @@ const pokerTableSetActions = (self) => ({
 })
 
 const pokerTableEventActions = (self) => ({
+
   closeTableBuyIn() {
-    self.eventQueueManager.emit('model', 'table-buy-in-hide', {})
+    const timestamp = null
+    self.eventQueueManager.emit('model', 'table-buy-in-hide', { timestamp })
+  },
+
+  unReserveSeat(seatId: number) {
+    const unReserveSeatState = {
+      seatId: Number(seatId),
+      status: 'none',
+      timestamp: Date.now()
+    }
+    self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   }
+
 })
 
 const pokerTableViews = (self) => ({

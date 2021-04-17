@@ -30,8 +30,8 @@ const titleDetails =
     { title: 'Starting later', icon: 'starting-later-icon' },
     { title: 'Started/Finished', icon: 'started-finished-icon' }]
 
-const ITEM_HEIGHT = 86.7 + 8
-const TITLE_HEIGHT = 25 + 8
+const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
+const TITLE_HEIGHT = 25 + 8 // height + marginVertical
 
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props

@@ -418,6 +418,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const unReserveSeat = useRef(async () => {
     if (!joinGameInPressed.current) {
+      table.unReserveSeat(currGameState.current.state.reservedSeatId)
       await table.c.reserveSeat(currGameState.current.state.reservedSeatId, false)
     }
   }).current
