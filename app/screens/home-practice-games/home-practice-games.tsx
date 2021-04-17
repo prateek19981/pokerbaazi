@@ -14,6 +14,7 @@ import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cas
 import { GameListType, LobbyType } from '../../models/constants'
 import { useStores } from '@models'
 import { Device } from '@utils'
+import { URL } from '../static-screen-urls'
 
 const buttonActiveOpacity = 0.6
 
@@ -27,7 +28,7 @@ export interface HomePracticeGamesProps {
 
 const customProps = {
   title: 'Freerolls & Practice',
-  dropDownHeight: 220,
+  dropDownHeight: 180,
   dropDownWidth: 230,
 }
 
@@ -51,16 +52,10 @@ const dropDownData = [
     navigationParams: {}
   },
   {
-    title: 'Tutorial',
+    title: 'How to play poker',
     IconName: 'leader-boards',
-    navigateTo: '',
-    navigationParams: {}
-  },
-  {
-    title: 'How to play tournaments',
-    IconName: 'leader-boards',
-    navigateTo: '',
-    navigationParams: {}
+    navigateTo: 'BrowserView',
+    navigationParams: { uri: URL.HOW_TO_PLAY_POKER }
   },
 ]
 
