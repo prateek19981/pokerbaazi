@@ -132,7 +132,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     }
   }, [store.PokerTables.isFocused])
 
-  useFocusEffect(useCallback(() => {
+  useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
         await store.HomeTourneysList.fetch(LobbyType.tourney)
@@ -250,7 +250,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                     />
                     : <TourneyList
                       tabFocused={props.navigation.isFocused()}
-                      tourneyList={tab.list.slice()}
+                      tourneyList={tab.list}
                       onRefresh={getTourneyList}
                       isRefreshing={isRefreshing}
                       isPlaceholderVisible={showTourneyLoader || isLoading}

@@ -21,7 +21,7 @@ export const baseModalConfig: NativeStackNavigationOptions = {
 }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
-  stackAnimation: 'fade',
+  stackAnimation: 'none',
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }

@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
   ShadowWrapper: {
     marginHorizontal: 16,
     marginVertical: 8,
+    height: 86.7
   } as ViewStyle,
 
   ContentPadding: {

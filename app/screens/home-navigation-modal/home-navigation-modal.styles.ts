@@ -7,15 +7,16 @@ export const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     position: 'absolute',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.palette.black28,
   } as ViewStyle,
 
   ContentContainer: {
-    width: '100%',
-    height: '100%',
-    justifyContent: 'center',
     flexDirection: 'column',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: '50%',
+    width: '100%',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   ContentWrapper: {

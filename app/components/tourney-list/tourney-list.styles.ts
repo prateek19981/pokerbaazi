@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
   Content: {
     flexDirection: 'row',
     marginTop: 8,
+    height: 25
   } as ViewStyle,
 
   ContentContainerStyle: {
