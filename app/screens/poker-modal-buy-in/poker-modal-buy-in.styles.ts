@@ -330,8 +330,12 @@ export const styles = StyleSheet.create({
     height: 400,
   } as ViewStyle,
 
-  Modal: {
+  ModalContainer: {
     justifyContent: 'flex-end',
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: 2
   } as ViewStyle,
 
   FS17: {
