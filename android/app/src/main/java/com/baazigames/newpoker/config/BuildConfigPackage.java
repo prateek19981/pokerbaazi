@@ -1,4 +1,4 @@
-package com.baazigames.newpoker;
+package com.baazigames.newpoker.config;
 
 import com.facebook.react.ReactPackage;
 import com.facebook.react.bridge.NativeModule;

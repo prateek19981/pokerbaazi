@@ -1,13 +1,11 @@
-package com.baazigames.newpoker;
+package com.baazigames.newpoker.config;
 
-import com.facebook.react.bridge.NativeModule;
+import com.baazigames.newpoker.BuildConfig;
 import com.facebook.react.bridge.ReactApplicationContext;
-import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
-import com.facebook.react.bridge.ReactMethod;
 
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
 
 public class BuildConfigModule extends ReactContextBaseJavaModule {
   private static ReactApplicationContext reactContext;

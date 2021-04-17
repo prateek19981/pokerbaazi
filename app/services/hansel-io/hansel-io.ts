@@ -1,4 +1,6 @@
+import { NativeModules } from 'react-native'
 import SmartechSDK from 'smartech-reactnative-module'
+const HanselNative = NativeModules.Hansel
 
 export const Hansel = {
   ...SmartechSDK,
@@ -11,7 +13,7 @@ export const Hansel = {
     SmartechSDK.logoutAndClearUserIdentity(isLougoutClearIdentity)
   },
 
-  trackEvent: (eventName: string, payload: any) => {
-    SmartechSDK.trackEvent(eventName, payload)
+  trackEvent: (eventName: string, hanselProperties: any) => {
+    HanselNative.logEvent(eventName, 'hsl', hanselProperties)
   }
 }
