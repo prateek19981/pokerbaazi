@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
 import * as Haptics from 'expo-haptics'
-import { AudioPlayer, images } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
@@ -479,7 +479,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-bounty-show') {
       const bountyChipsArr = params.seats.map(seat => {
-        const bountyAmount = store.PokerTables.getFormattedBalance(seat.bountyAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+        const bountyAmount = convertNumberToCommasKLC(
+          seat.bountyAmount,
+          true,
+          false,
+          true
+        )
         return { ...seat, bountyAmount }
       })
       blocks.bountyChips.current && blocks.bountyChips.current.show(bountyChipsArr)
