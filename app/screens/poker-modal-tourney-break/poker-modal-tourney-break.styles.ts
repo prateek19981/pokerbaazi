@@ -74,10 +74,12 @@ export const styles = StyleSheet.create({
   TimerContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: 74,
+    height: 77,
     width: 219,
     backgroundColor: colors.palette.blue3B,
     borderRadius: 8,
+    borderBottomWidth: 3,
+    borderColor: colors.palette.black00,
   } as ViewStyle,
 
   FlexRow: {
