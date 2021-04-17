@@ -12,7 +12,7 @@ function processUserAutoReserveCancellation(this: TableConnector, response: any)
   result.status = 'none'
   result.timestamp = source.timestamp
 
-  // this.fireAnimationEvent('table-player-status', result)
+  this.fireAnimationEvent('table-player-status', result)
 
 }
 
