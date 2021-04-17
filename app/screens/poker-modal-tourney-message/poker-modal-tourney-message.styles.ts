@@ -11,10 +11,12 @@ export const styles = StyleSheet.create({
     display: 'none',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 74,
+    height: 77,
     width: 219,
     backgroundColor: colors.palette.blue3B,
     borderRadius: 8,
+    borderBottomWidth: 3,
+    borderColor: colors.palette.black00,
   } as ViewStyle,
 
   HeaderContainer: {
