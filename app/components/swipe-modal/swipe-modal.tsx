@@ -142,7 +142,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const show = useCallback(() => {
     if (!_isVisible.current) {
       _isVisible.current = true
-      containerRef.current && containerRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
+      containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       onModalOpening && onModalOpening()
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
@@ -198,7 +198,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             onModalHide && onModalHide()
           }
           backdropPressed.current = false
-          containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
+          containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
         } else {
           let toValue
           let duration
@@ -223,7 +223,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
               onModalHide && onModalHide()
             }
             backdropPressed.current = false
-            containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
+            containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           })
         }
       })
@@ -285,7 +285,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   }).current
 
   return (
-    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]} pointerEvents={'none'}>
+    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>

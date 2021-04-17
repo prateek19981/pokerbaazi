@@ -4,13 +4,12 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'absolute',
+    display: 'none',
     zIndex: 10,
     height: '100%',
     width: '100%',
     elevation: 5,
     overflow: 'hidden',
-    opacity: 0
   } as ViewStyle,
 
   SubContainer: {

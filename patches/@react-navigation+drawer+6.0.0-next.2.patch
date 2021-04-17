@@ -1,0 +1,55 @@
+diff --git a/node_modules/@react-navigation/drawer/src/views/Drawer.tsx b/node_modules/@react-navigation/drawer/src/views/Drawer.tsx
+index 2e9766c..8dbca4f 100644
+--- a/node_modules/@react-navigation/drawer/src/views/Drawer.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/Drawer.tsx
+@@ -318,6 +318,7 @@ export default class DrawerView extends React.Component<Props> {
+   private isStatusBarHidden: boolean = false;
+ 
+   private manuallyTriggerSpring = new Value<Binary>(FALSE);
++  private overlayRef = null;
+ 
+   private transitionTo = (isOpen: number | Animated.Node<number>) => {
+     const toValue = new Value(0);
+@@ -656,6 +657,21 @@ export default class DrawerView extends React.Component<Props> {
+             >
+               {renderSceneContent({ progress })}
+             </View>
++            <Animated.Code
++              exec={block([
++                onChange(drawerTranslateX, [
++                  cond(greaterThan(drawerTranslateX, 0), [
++                    call([], () => {
++                      this.overlayRef?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
++                    }),
++                  ],[
++                    call([], () => {
++                      this.overlayRef?.setNativeProps({ display: 'none', style: { position: 'relative' } })
++                    }),
++                  ]),
++                ]),
++              ])}
++            />
+             {
+               // Disable overlay if sidebar is permanent
+               drawerType === 'permanent' ? null : Platform.OS === 'web' ||
+@@ -673,7 +689,7 @@ export default class DrawerView extends React.Component<Props> {
+                   enabled={gestureEnabled}
+                   onHandlerStateChange={this.handleTapStateChange}
+                 >
+-                  <Overlay progress={progress} style={overlayStyle as any} />
++                  <Overlay ref={ref => { this.overlayRef = ref }} progress={progress} style={overlayStyle as any} />
+                 </TapGestureHandler>
+               )
+             }
+diff --git a/node_modules/@react-navigation/drawer/src/views/Overlay.tsx b/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
+index 1691d71..39f5217 100644
+--- a/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/Overlay.tsx
+@@ -62,6 +62,7 @@ const overlayStyle = Platform.select<Record<string, string>>({
+ const styles = StyleSheet.create({
+   overlay: {
+     ...StyleSheet.absoluteFillObject,
++    display:'none',
+     backgroundColor: 'rgba(0, 0, 0, 0.5)',
+   },
+ });
