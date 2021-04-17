@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + (62 * Device.tableScale),
     left: 10 * Device.tableScale,
-    zIndex: 1,
+    zIndex: 2,
   } as ViewStyle,
 
   TopUpIcon: {
