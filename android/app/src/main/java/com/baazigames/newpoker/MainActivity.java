@@ -32,22 +32,6 @@ public class MainActivity extends ReactActivity {
     protected void onStart() {
         super.onStart();
         RNBranchModule.initSession(getIntent().getData(), this);
-      File cacheDirectory = getCacheDir();
-      File applicationDirectory = new File(cacheDirectory.getParent());
-      if (applicationDirectory.exists()) {
-        String[] fileNames = applicationDirectory.list();
-        for (String fileName : fileNames) {
-          Log.e("FILE_NAME - 1 -", fileName);
-        }
-      }
-
-      File externalCacheDir = getExternalCacheDir();
-      if (externalCacheDir.exists()) {
-        String[] fileNames = externalCacheDir.list();
-        for (String fileName : fileNames) {
-          Log.e("FILE_NAME - 2 -", fileName);
-        }
-      }
     }
 
     /**

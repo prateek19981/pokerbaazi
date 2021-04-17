@@ -14,8 +14,10 @@ public class UpdateReceiver extends BroadcastReceiver {
     if (file != null) {
       if (file.isDirectory()) {
         String[] children = file.list();
-        for (int i = 0; i < children.length; i++) {
-          deletedAll = deleteFile(new File(file, children[i])) && deletedAll;
+        if(children != null) {
+          for (String child : children) {
+            deletedAll = deleteFile(new File(file, child)) && deletedAll;
+          }
         }
       } else {
         deletedAll = file.delete();
@@ -25,19 +27,18 @@ public class UpdateReceiver extends BroadcastReceiver {
     return deletedAll;
   }
 
-  private void clearCache(Context context) {
-
-    File cacheDirectory = context.getCacheDir();
-    File applicationDirectory = new File(cacheDirectory.getParent());
-    if (applicationDirectory.exists()) {
-      String[] fileNames = applicationDirectory.list();
-      for (String fileName : fileNames) {
-        if (
-          !fileName.equals("databases")
-            && !fileName.equals("shared_prefs")
-            && !fileName.equals("lib-main")
-        ) {
-          deleteFile(new File(applicationDirectory, fileName));
+  private void clearCache(File cacheDirectory) {
+    if (cacheDirectory.exists()) {
+      String[] fileNames = cacheDirectory.list();
+      if(fileNames != null) {
+        for (String fileName : fileNames) {
+          if (
+            !fileName.equals("databases")
+              && !fileName.equals("shared_prefs")
+              && !fileName.equals("lib-main")
+          ) {
+            deleteFile(new File(cacheDirectory, fileName));
+          }
         }
       }
     }
@@ -45,6 +46,12 @@ public class UpdateReceiver extends BroadcastReceiver {
 
   @Override
   public void onReceive(Context context, Intent intent) {
-    clearCache(context);
+    File cacheDirectory = context.getCacheDir();
+    if(cacheDirectory != null && cacheDirectory.getParent() != null) {
+      File applicationDirectory = new File(cacheDirectory.getParent());
+      clearCache(applicationDirectory);
+    }
+    File externalCacheDirectory = context.getExternalCacheDir();
+    clearCache(externalCacheDirectory);
   }
 }
