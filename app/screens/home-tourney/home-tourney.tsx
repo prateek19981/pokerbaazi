@@ -90,6 +90,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
 
   const [isRefreshing, setRefreshing] = useState(false)
   const unsubscribeVibration = useRef(null)
+  const timerRef = useRef(null)
 
   const self = useRef({
     isLoading,
@@ -117,8 +118,17 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
 
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
+      InteractionManager.runAfterInteractions(() => {
+        // For preventing crash when opening table using active badge in android
+        timerRef.current = setTimeout(() => {
+          const popAction = StackActions.pop(2)
+          navigation.dispatch(popAction)
+        }, 200)
+
+      })
+    }
+    return () => {
+      timerRef.current && clearTimeout(timerRef.current)
     }
   }, [store.PokerTables.isFocused])
 
