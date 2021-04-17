@@ -308,22 +308,22 @@ const PokerModalBuyInComponent = memo(
                 returnKeyType={'done'}
                 underlineColorAndroid={null}
               />
-
-              <RangeSlider
-                ref={sliderRef}
-                horizontal={true}
-                type={'value'}
-                step={gameBigBlind || 1}
-                handleSize={20}
-                barWidth={10}
-                snapping={true}
-                activeColor={colors.palette.black27}
-                inActiveColor={colors.palette.yellow42}
-                value={+buyInData.sliderContent}
-                onValueChange={setSliderValue}
-                debounceDelay={0}
-                containerStyle={styles.Slider}
-              />
+              <View style={styles.SliderContainer}>
+                <RangeSlider
+                  ref={sliderRef}
+                  horizontal={true}
+                  type={'value'}
+                  step={gameBigBlind || 1}
+                  handleSize={20}
+                  barWidth={10}
+                  snapping={true}
+                  activeColor={colors.palette.black27}
+                  inActiveColor={colors.palette.yellow42}
+                  value={+buyInData.sliderContent}
+                  onValueChange={setSliderValue}
+                  debounceDelay={0}
+                />
+              </View>
               <View style={styles.BuyInLabelContainer}>
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
                 <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
