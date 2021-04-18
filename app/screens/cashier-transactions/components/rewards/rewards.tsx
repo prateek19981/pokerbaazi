@@ -71,7 +71,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftTextType}>{!isNaN(item.subType) ? '\u20B9' : null}{!isNaN(item.subType) ? convertNumberToCommasKLC(item.subType, false, true) : item.subType}</Text>
+            <Text style={styles.LeftTextType}>{!isNaN(item.subType) && item.subType ? '\u20B9' : null}{!isNaN(item.subType) && item.subType ? convertNumberToCommasKLC(item.subType, false, true) : item.subType}</Text>
             <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette['green22'] }]}>{item.status}</Text>
           </View>
           <RewardsStar width={14} height={14}/>

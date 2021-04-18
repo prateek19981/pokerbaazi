@@ -28,6 +28,7 @@ const WalletTransactionModel = types
     offset: {},
     limit: 10,
     totalPages: {},
+    otpError: false,
   }))
   .actions((self) => {
 
@@ -165,18 +166,25 @@ const WalletTransactionModel = types
       }
     })
 
+    // to set otp error state
+    const setOtpError = (status = false): void => {
+      self.otpError = status
+    }
+
     // revert transaction account-api-invokes call
-    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
+    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number, callback: Function) {
       toggleRevertStatus(true)
       const payload = {
         'txn_id': transactionId,
         'otp': otp,
         'type': 'cash',
       }
+      setOtpError(false)
       self.isRevertWalletTransactionLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const result = yield Api.revertWalletTransaction(payload)
+        callback && callback()
         yield fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
         self.isRevertWalletTransactionLoading = false
         self.snackbars.put({
@@ -189,11 +197,7 @@ const WalletTransactionModel = types
       } catch (error) {
         toggleRevertStatus(false)
         if (error.code === 422006) {
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.otpNotVerified',
-          })
+          setOtpError(true)
         } else {
           self.isRevertWalletTransactionLoading = false
           self.snackbars.put({

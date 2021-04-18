@@ -17,6 +17,7 @@ import { colors } from '@theme'
 import { OtpModal, useToaster, ScreenHeader, LoadProgress } from '@components'
 
 import { useStores } from '@models'
+import { WalletTransactionTabs } from '../../models/wallet-transaction/constant'
 
 const ScreenID = 'MyTransaction'
 const Tab = createMaterialTopTabNavigator()
@@ -30,6 +31,8 @@ export interface CashierTransactionsProps {
 }
 
 export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = observer((props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+
   const { tab } = props.route?.params || {}
   const rootStore = useStores()
   const { personalInformation, getProfileDetails } = rootStore.UserStore
@@ -38,17 +41,23 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     toggleOTPDialog,
     requestOtp,
     sendingOTP,
-    otpError,
   } = rootStore.WithDrawStore
 
   const {
     revertTransaction,
-    isRevertSuccessful
+    isRevertSuccessful,
+    otpError
   } = rootStore.WalletTransactionStore
   useToaster(ScreenID, rootStore.WithDrawStore)
   useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   const [revertTransId, setRevertTransId] = useState('')
+
+  useEffect(() => {
+    if (isOTPDialogOpen[ScreenID]) {
+      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    }
+  }, [isOTPDialogOpen[ScreenID]])
 
   useEffect(() => {
     getProfileDetails('PersonalInfo', ['personal_info'])
@@ -64,9 +73,17 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   }
 
   const onOTPSubmit = (otp) => {
-    toggleOTPDialog(ScreenID, false)
-    revertTransaction(ScreenID, revertTransId, 'cash', otp)
+    revertTransaction(ScreenID, revertTransId, 'cash', otp, () => {
+      toggleOTPDialog(ScreenID, false)
+      setIsDialogOpen(false)
+    })
   }
+
+  const onCloseHandler = () => {
+    toggleOTPDialog(ScreenID, false)
+    setIsDialogOpen(false)
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Transactions'} />
@@ -100,12 +117,12 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         </Tab.Navigator>
       </View>
       <OtpModal
-        enabled={isOTPDialogOpen[ScreenID]}
+        enabled={isDialogOpen}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => { toggleOTPDialog(ScreenID, false) }}
+        onClose={onCloseHandler}
         isIncorrectOtp={otpError}
       />
     </View>

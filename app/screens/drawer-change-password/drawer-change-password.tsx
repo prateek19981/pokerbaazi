@@ -16,6 +16,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
 const PASSWARD_DO_NOT_MATCH = 'Password do not match'
+const SAME_PASSWORD = 'New and old password cannot be same'
 
 const passwordConstraints = {
   currentPassword: {
@@ -140,7 +141,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
     }
 
     if (formState.inputValues.currentPassword === formState.inputValues.newPassword) {
-      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.newPassword, errorMsg: 'New and old password cannot be same', input: 'newPassword' })
+      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.newPassword, errorMsg: SAME_PASSWORD, input: 'newPassword' })
       return
     }
 
@@ -200,6 +201,16 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           value: formState.inputValues.confirmPassword,
           errorMsg: '',
           input: 'confirmPassword'
+        })
+      }
+    }
+    if (inputIdentifier === 'currentPassword') {
+      if (formState.inputValidities.newPassword === SAME_PASSWORD) {
+        dispatch({
+          type: FORM_INPUT_UPDATE,
+          value: formState.inputValues.newPassword,
+          errorMsg: '',
+          input: 'newPassword'
         })
       }
     }
