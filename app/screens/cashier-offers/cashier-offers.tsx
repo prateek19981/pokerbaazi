@@ -35,6 +35,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const couponRef = useRef(null)
   const rootStore = useStores()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
+  const { personalInformation } = rootStore.UserStore
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   // useFocusEffect(
@@ -107,7 +108,11 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const applyForCoupan = () => {
     if (coupanCode) {
       updateAppliedDepositCode(coupanCode)
-      navigation.navigate('CashierAddCash')
+      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+        navigation.navigate('CashierAddCash', { coupanApplied: true })
+      } else {
+        navigation.navigate('CashierAddName')
+      }
     }
   }
 
