@@ -212,7 +212,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onPressSelected = (index) => {
     setSelectedLeaderboardListIndex(index)
-    navigation.navigate('LeaderboardUserModal')
+    navigation.navigate('LeaderboardUserModal', { gameType })
   }
 
   const scrollToIndex = (index: number) => {
@@ -313,7 +313,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
                   {currentUser.prize === ''
                     ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
-                    : <Text style={styles.LinearGradientText}>
+                    : <Text numberOfLines={1} style={styles.LinearGradientText}>
                       {'\u20B9'}{convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
                     </Text>}
                 </View>
@@ -391,7 +391,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     style={styles.BadgeView}
                     activeOpacity={0.9}
                     onPress={() => {
-                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
                     }
                     }>
                     <LeaderBoardTwo style={styles.Badge} />
@@ -412,7 +412,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>{topUsers['rank1'].username}</Text>
                   <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
-                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
+                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
                   }}>
                     <LeaderBoardOne style={styles.Badge} />
                     {topUsers['rank1'].prize === ''
@@ -432,7 +432,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>{topUsers['rank3'].username}</Text>
                   <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
-                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
+                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
                   }}>
                     <LeaderBoardThree style={styles.Badge} />
                     {topUsers['rank3'].prize === ''

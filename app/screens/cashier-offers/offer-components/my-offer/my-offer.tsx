@@ -58,7 +58,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
     updateAppliedDepositCode(coupan.code)
-    navigation.navigate('CashierAddCash')
+    navigation.navigate('CashierAddCash', { coupanApplied: true })
   }
 
   const renderItem = useCallback((item, index) => {

@@ -55,7 +55,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
     updateAppliedDepositCode(coupan.code)
-    navigation.navigate('CashierAddCash')
+    navigation.navigate('CashierAddCash', { coupanApplied: true })
   }
 
   const listEmptyComponent = () => (

@@ -121,11 +121,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FourthItemRowContent: {
-    flex: 0.6,
+    minWidth: '20%',
     alignItems: 'center',
     paddingEnd: 2,
     justifyContent: 'flex-start',
     flexDirection: 'row',
+    overflow: 'hidden'
   },
 
   LinearGradientText: {

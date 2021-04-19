@@ -103,6 +103,14 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     if (/^\d*$/.test(month) && /^\d*$/.test(year) && text.split('/').length <= 2) {
       if (length === 1 && +text > 1) {
         setExpiry(`0${text}/`)
+      } else if (length === 2) {
+        if (+text > 12) {
+          return null
+        } else if (expiry.includes('/') && !text.includes('/')) {
+          setExpiry(text)
+        } else {
+          setExpiry(`${text}/`)
+        }
       } else if (length === 3 && !text.includes('/')) {
         const textArray = text.split("")
         textArray.splice(2, 0, '/')

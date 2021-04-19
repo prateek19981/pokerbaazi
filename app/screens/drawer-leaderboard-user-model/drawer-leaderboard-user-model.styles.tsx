@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
 
   UserGameCareerContainter: {
     flex: 1,
-    marginTop: 10,
+    marginTop: 10
     // marginBottom: 135
   } as ViewStyle,
 
@@ -146,7 +146,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   UserInfoCard: {
-    flex: 0.5,
+    minHeight: 180,
     marginTop: 20
   } as ViewStyle,
 
@@ -193,4 +193,50 @@ export const styles = StyleSheet.create({
     flex: 1
   },
 
+  InfoDataContainer: {
+    paddingHorizontal: 4,
+    paddingVertical: 3,
+    marginTop: 15
+  } as ViewStyle,
+
+  InfoDataRowWrapper: {
+    height: 110,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  DataItemContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  StatusIcon: {
+    height: 30,
+    width: 30,
+  } as ImageStyle,
+
+  InfoValueText: {
+    fontSize: 16,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+    marginTop: 4
+  } as TextStyle,
+
+  LeftBorder: {
+    borderLeftColor: colors.palette.greyEDE,
+    borderLeftWidth: 1
+  } as ViewStyle,
+
+  InfoTitleText: {
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.blackE6
+  } as ViewStyle,
+
+  TopBorder: {
+    borderTopColor: colors.palette.greyEDE,
+    borderTopWidth: 1
+  } as ViewStyle,
 })

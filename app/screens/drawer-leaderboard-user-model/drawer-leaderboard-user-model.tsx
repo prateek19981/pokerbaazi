@@ -32,13 +32,16 @@ import { LeaderBoardGameType } from '../../models/leaderboard/constant'
 import moment from 'moment'
 import { prop } from 'ramda'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import Medal from '../drawer-my-career/assets/medal.svg'
+import Trophy from '../drawer-my-career/assets/trophy.svg'
+import Cup from '../drawer-my-career/assets/cup.svg'
 
 const totalWinning = images['image_total_winnings']
 
 export interface DrawerLeaderboardUserProps {
   route: {
     params: {
-      gameType?: number,
+      gameType?: string,
       rankName?: string
     }
   }
@@ -53,12 +56,11 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     topUsers,
     isLoading,
   } = store.LeaderBoardStore
-
+  const { gameType = '' } = props.route.params || {}
   let dataName
 
   dataName = leaderboarduserlist[selectedLeaderboardListIndex]
   if (props.route.params?.rankName)dataName = topUsers[props.route.params?.rankName]
-
   const navigation = useNavigation()
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -71,6 +73,25 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <Text style={styles.TitleText}>{dataName.username}</Text>
     </View>
   )
+
+  const statInfo = [
+    [
+      { value: dataName.points, title: 'Points', svg: TotalPoints },
+      { value: dataName.prize.split(' ')[0], title: 'Prize', svg: Prize, isAmount: true }
+    ],
+    gameType !== 'cash' && (
+      [
+        { value: dataName.totalWinnings, title: 'Total Winnings', img: totalWinning, isAmount: true },
+        { value: dataName.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon }
+      ]
+    ),
+    gameType !== 'cash' && (
+      [
+        { value: dataName.tournamentsCashed, title: 'Tournaments Cashed', svg: TournamentCashedAmount },
+        { value: dataName.tournamentsPlayed, title: 'Tournaments Played', svg: TournamentsPlayed }
+      ]
+    )
+  ]
 
   const renderItem = useCallback(item => {
     return (
@@ -111,48 +132,25 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           </Text>
         </View>
 
-        <CardView style={styles.UserGameCareerContainter}>
-
-          <View style={styles.CareerMainView}>
-            <View style={styles.CareerOuterViewOne}>
-              <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                <TotalPoints height={30} width={30} />
-                <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC([dataName.points], false, true)}</Text>
-                <Text style={styles.LeaderboardDescription}>Points</Text>
+        <CardView style={styles.InfoDataContainer}>
+          {statInfo.map((row, rowIndex) => {
+            if (!row) return null
+            return (
+              <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                {row.map((item, index) => {
+                  const Path = item.svg ? item.svg : item.img
+                  return (
+                    <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                      {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.StatusIcon} source={Path}/>}
+                      <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
+                      <Text style={styles.InfoTitleText}>{item.title}</Text>
+                    </View>
+                  )
+                })}
               </View>
-              <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                <CustomImage source={totalWinning} style={styles.TotalWinning} />
-                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([dataName.totalWinnings], true, false)}</Text>
-                <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
-              </View>
-              <View style={styles.LeaderboardValuesContainer}>
-                <TournamentCashedAmount height={30} width={30} />
-                <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC([dataName.tournamentsCashed], true, false)}</Text>
-                <Text style={styles.LeaderboardDescription}>Tournaments Cashed</Text>
-              </View>
-            </View>
-            <View style={styles.CareerOuterViewTwo}>
-              <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                <Prize height={30} width={30} />
-                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([dataName.prize.split(' ')[0]], true, false)}</Text>
-                <Text style={styles.LeaderboardDescription}>Prize</Text>
-              </View>
-              <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                <TournamentsWon height={30} width={30} />
-
-                <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC([dataName.tournamentsWon], false, true)}</Text>
-                <Text style={styles.LeaderboardDescription}>Tournaments Won</Text>
-              </View>
-              <View style={styles.LeaderboardValuesContainer}>
-
-                <TournamentsPlayed height={30} width={30} />
-                <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC([dataName.tournamentsPlayed], true, true)}</Text>
-                <Text style={styles.LeaderboardDescription}>Tournaments Played</Text>
-              </View>
-            </View>
-          </View>
+            )
+          })}
         </CardView>
-        <View style={{ flex: 0.4 }} />
       </View>
 
     )

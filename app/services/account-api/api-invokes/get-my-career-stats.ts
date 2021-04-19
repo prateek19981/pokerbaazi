@@ -1,6 +1,5 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
-
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
 
@@ -47,7 +46,7 @@ export class MyCareerStats implements BaseApiHandler {
     if (error) {
       return { error }
     } else {
-      const { ratios } = response?.data || {}
+      const { ratios } = response?.data?.ratios?.all || {}
       const result = {
         vpip: percentValue(ratios.vpip),
         pfr: percentValue(ratios.pfr),
