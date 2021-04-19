@@ -7,7 +7,6 @@ import { distanceToTable, perspective, scaleRatio, size, styles } from './block-
 import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 import { CardType } from './components/card.props'
-import { Sentry } from '@services'
 
 const center = {
   y: Device.tableHeight / 2 - size.height / 2,
@@ -449,15 +448,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
         cards.current = newCards
 
-        const cardsNotFound = []
         newCards.slice(oldCardsLength).forEach((card: string, index) => {
           const id = oldCardsLength + index
 
           const meta = metadata.items[id]
-
-          if (!card && !Device.isDebug) {
-            cardsNotFound.push(card)
-          }
 
           if (card && meta) {
             meta.enabled.setValue(1)
@@ -465,16 +459,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           }
 
         })
-
-        if (cardsNotFound.length) {
-          const logData = {
-            cardsNotFound: cardsNotFound,
-            oldCards: tempOldCards,
-            newCards: newCards,
-            timestamp: Date.now()
-          }
-          Sentry.log(`Card not found: ${JSON.stringify(logData)}`)
-        }
 
         if (isNumber(time) && time < durationOpen) {
           !!onAnimationStart && onAnimationStart()
