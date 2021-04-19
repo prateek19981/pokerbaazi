@@ -63,6 +63,7 @@ const dropDownData = [
 export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.banners?.privateTablesList
   const tooltipRef = useRef(null)
   const { isLoading, isFailed, isTimeout, list } = store.HomePrivateGames
@@ -166,7 +167,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
     const data = await store.HomePrivateGames.joinPrivateTable(inviteCode, true)
     if (data.table) {
-      if (store.PokerTables.canJoinTables) {
+      const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
+      if (store.PokerTables.canJoinTables || isOpenTable) {
         navigateToTableNavigator(data.table)
       } else {
         Alert.alert(
