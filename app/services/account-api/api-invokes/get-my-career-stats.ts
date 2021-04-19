@@ -37,7 +37,7 @@ export class MyCareerStats implements BaseApiHandler {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
-    cache.set(`${gameType}-${userId}`, { kind: 'ok', msg: data, cachedTime: Date.now() })
+    cache.set(`${gameType}-${userId}-${miniGameType}`, { kind: 'ok', msg: data, cachedTime: Date.now() })
     return { kind: 'ok', msg: data }
   }
 
