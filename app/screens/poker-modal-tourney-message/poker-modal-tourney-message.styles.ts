@@ -82,6 +82,7 @@ export const styles = StyleSheet.create({
   ModalBackdropContainer: {
     height: 84,
     width: 219,
+    zIndex: 9
   } as ViewStyle,
 
   ModalContainer: {

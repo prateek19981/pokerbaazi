@@ -98,10 +98,10 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = message
 
     } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
-      const isFinalBubble = message.includes('Final Bubble')
+      const isFinalBubble = message === "Final Table Bubble"
 
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = message
+      gameState.gameTableMessagesDetails.message = "Hand for Hand"
       gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
 
     } else if (messageId === 315) {

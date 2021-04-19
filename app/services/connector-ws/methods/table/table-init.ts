@@ -477,9 +477,9 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
       } else if (messageId === 311) { // Bubble time or Final bubble time or hand for hand
 
-        const isFinalBubble = message.includes('Final Bubble')
+        const isFinalBubble = message === "Final Table Bubble"
         gameTableMessagesDetails.hideMessage = false
-        gameTableMessagesDetails.message = message
+        gameTableMessagesDetails.message = "Hand for Hand"
         gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
 
       } else if (messageId === 315) {
