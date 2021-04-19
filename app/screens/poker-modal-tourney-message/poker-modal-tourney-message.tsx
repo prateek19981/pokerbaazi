@@ -40,9 +40,9 @@ export const PokerModalTourneyMessage = memo(
     const handStartMsgRef = useRef<TouchableOpacity>(null)
     const handTextRef = useRef<TextInput>(null)
 
-    const hide = useRef((isFinalBubble?: boolean | undefined) => {
+    const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
       commonModalRef.current.hide()
-      if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble)) {
+      if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble) || tableShifted) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
         tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
 
@@ -83,7 +83,8 @@ export const PokerModalTourneyMessage = memo(
       if (data.hideMessage) {
         if (!hideTimerRef.current && data.time) {
           hideTimerRef.current = setTimeout(() => {
-            hide()
+            const tableShifted = data.id === 303 && data.headerLabel === 'Info'
+            hide(undefined, tableShifted)
           }, data.time)
         }
 
