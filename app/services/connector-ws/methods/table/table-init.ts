@@ -610,6 +610,18 @@ function getFinalTableDetails(this: TableConnector, response: any) {
   return result
 }
 
+function getReservedSeats(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const result = source.spectators.reservedUserIndexList.map(seatId => ({
+    seatId: this.parseInt(seatId),
+    status: 'reserved',
+    timestamp: source.timestamp
+  }))
+
+  return result
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -639,6 +651,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const postBlinds = getPostBlindInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
+  const reservedSeats = getReservedSeats.call(this, response)
 
   const {
     isFolded,
@@ -781,13 +794,17 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)
   }
 
+  // Show reserved seats status
+  if (!this.isTourney) {
+    reservedSeats.forEach(seats => {
+      this.fireAnimationEvent('table-player-status', seats)
+    })
+  }
+
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
   }
-  // else {
-  //   this.fireAnimationEvent('table-bounty-hide', bountyHide)
-  // }
 
   // Show/Hide user action
   if (userTurnOptions) {
