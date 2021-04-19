@@ -322,6 +322,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
 
+  TopUserPoints: {
+    position: 'absolute',
+    top: 110,
+    alignSelf: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   ButtonContainer: {
     marginTop: 24,
     height: 41,
@@ -357,6 +364,68 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyFC,
     fontFamily: fonts.regular,
     textAlign: 'left'
-  } as TextStyle
+  } as TextStyle,
+
+  BottomBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyDB,
+  } as ViewStyle,
+
+  PickerContainer: {
+    backgroundColor: colors.palette.white,
+    position: 'absolute',
+    bottom: 0,
+    width: '100%'
+  } as ViewStyle,
+
+  PickerHeaderContainer: {
+    backgroundColor: colors.palette.whiteF8,
+    height: 44,
+    justifyContent: 'space-between',
+    padding: 9,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  PickerTypeText: {
+    fontSize: 15,
+    color: colors.palette.grey8B,
+    paddingLeft: 11,
+  } as TextStyle,
+
+  PickerDone: {
+    fontSize: 15,
+    color: colors.palette.blueAFF
+  } as TextStyle,
+
+  ViewContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyBF,
+    paddingVertical: 5,
+    marginBottom: 1
+  } as ViewStyle,
+
+  PlaceholderText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.darkGrey
+  } as TextStyle,
+
+  InputAndroidPicker: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.darkGrey,
+    marginBottom: 0,
+    // borderBottomWidth: 1,
+    // borderBottomColor: colors.palette.greyDB,
+    height: 24
+  } as TextStyle,
+
+  InputAndroidContainer: {
+    zIndex: 10,
+    marginRight: 40,
+    borderWidth: 1,
+    borderColor: colors.palette.transparent
+  } as ViewStyle,
 
 })

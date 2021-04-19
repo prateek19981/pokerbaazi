@@ -28,7 +28,7 @@ export const CashGames = observer(() => {
   } = cashPercentage
   useToaster(ScreenId, rootStore.MyCareerStore)
 
-  useEffect(() => { getMyCareerStats(ScreenId, 'cash', userId) }, [])
+  useEffect(() => { getMyCareerStats(ScreenId, 'cash', userId, 0) }, [])
 
   const openVPIPModal = () => {
     showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')

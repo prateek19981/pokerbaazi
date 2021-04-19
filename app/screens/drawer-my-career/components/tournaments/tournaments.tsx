@@ -46,7 +46,7 @@ export const Tournaments = observer(() => {
 
   useEffect(() => {
     (async () => {
-      await getMyCareerStats(ScreenId, 'tournament', userId)
+      await getMyCareerStats(ScreenId, 'tournament', userId, 0)
       await fetchUserDetails(ScreenId, userId)
     })()
   }, [])

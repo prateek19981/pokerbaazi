@@ -33,6 +33,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const [active, setActive] = useState(false)
   const { getPromoCodes, promoCards } = rootStore.PromoCardStore
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
+  const { personalInformation } = rootStore.UserStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
   const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
@@ -58,7 +59,11 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
     updateAppliedDepositCode(coupan.code)
-    navigation.navigate('CashierAddCash', { coupanApplied: true })
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash', { coupanApplied: true })
+    } else {
+      navigation.navigate('CashierAddName')
+    }
   }
 
   const renderItem = useCallback((item, index) => {

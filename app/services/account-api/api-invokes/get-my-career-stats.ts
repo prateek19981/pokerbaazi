@@ -16,8 +16,8 @@ export class MyCareerStats implements BaseApiHandler {
    */
 
   async invoke(payload: any): Promise<{ msg: any; kind: any }> {
-    const { gameType, userId } = payload
-    const cachedData = cache.get(`${gameType}-${userId}`)
+    const { gameType, userId, miniGameType = 0 } = payload
+    const cachedData = cache.get(`${gameType}-${userId}-${miniGameType}`)
     if (cachedData) {
       if ((Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
         return { kind: cachedData.kind, msg: cachedData.msg }
@@ -31,8 +31,8 @@ export class MyCareerStats implements BaseApiHandler {
   }
 
   async getCareerStats(payload: any): Promise<APIResult> {
-    const { gameType, userId } = payload
-    const result = await ApiService.getInstance().get(`/${gameType}?user_id=${userId}`, {
+    const { gameType, userId, miniGameType = 0 } = payload
+    const result = await ApiService.getInstance().get(`/${gameType}?user_id=${userId}&mini_game_type=${miniGameType}`, {
       baseURL: config.CAREER_STATS_API,
       transformResponse: this.transformResponse
     })
@@ -46,20 +46,23 @@ export class MyCareerStats implements BaseApiHandler {
     if (error) {
       return { error }
     } else {
-      const { ratios } = response?.data?.ratios?.all || {}
-      const result = {
-        vpip: percentValue(ratios.vpip),
-        pfr: percentValue(ratios.pfr),
-        wtsd: percentValue(ratios.wtsd),
-        wsd: percentValue(ratios.wsd),
-        steal: percentValue(ratios.steal),
-        checkRaise: percentValue(ratios.check_raise),
-        threeBet: percentValue(ratios['3bet']),
-        foldToThreeBet: percentValue(ratios.fold_to_3bet),
-        cbet: percentValue(ratios.cbet),
-        foldToCbet: percentValue(ratios.fold_to_cbet)
-      }
-      return { percentValue: result }
+      const data = response?.data?.ratios || []
+      const percentData = {}
+      data.map((ratios) => {
+        percentData[ratios.mini_game_type] = {
+          vpip: percentValue(ratios.vpip),
+          pfr: percentValue(ratios.pfr),
+          wtsd: percentValue(ratios.wtsd),
+          wsd: percentValue(ratios.wsd),
+          steal: percentValue(ratios.steal),
+          checkRaise: percentValue(ratios.check_raise),
+          threeBet: percentValue(ratios['3bet']),
+          foldToThreeBet: percentValue(ratios.fold_to_3bet),
+          cbet: percentValue(ratios.cbet),
+          foldToCbet: percentValue(ratios.fold_to_cbet)
+        }
+      })
+      return { percentData }
     }
   }
 }

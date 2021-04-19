@@ -38,23 +38,23 @@ const myCareerStore = types
       self.dialogs.delete(screenId)
     }
 
-    const setValuesOfPercentage = (gameType, percentValue) => {
+    const setValuesOfPercentage = (gameType, percentValue, miniGameType) => {
       if (gameType === 'tournament') {
-        self.tournamentPercentage = percentValue
+        self.tournamentPercentage = percentValue[miniGameType]
       }
       if (gameType === 'cash') {
-        self.cashPercentage = percentValue
+        self.cashPercentage = percentValue[miniGameType]
       }
     }
 
-    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: number) {
-      const payload = { gameType, userId }
+    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: number, miniGameType = 0) {
+      const payload = { gameType, userId, miniGameType }
       try {
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
         const { kind, msg } = yield Api.getMyCareerStats(payload)
-        const { percentValue } = msg
-        if (percentValue) {
-          setValuesOfPercentage(gameType, msg.percentValue)
+        const { percentData } = msg
+        if (percentData) {
+          setValuesOfPercentage(gameType, msg.percentData, miniGameType)
         }
         self.noStatisticFound = false
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
@@ -65,7 +65,7 @@ const myCareerStore = types
         }
       } catch (error) {
         Sentry.log(JSON.stringify({ error }))
-        setValuesOfPercentage(gameType, defaultStatsPercentage)
+        setValuesOfPercentage(gameType, { 0: defaultStatsPercentage }, 0)
         self.noStatisticFound = [121, 103].includes(error.code)
         if (error.code === 121) {
           showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')

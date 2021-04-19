@@ -33,6 +33,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const [active, setActive] = useState(false)
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const { getPromoCodes, allPromoCards, isPromoCodesLoading } = rootStore.PromoCardStore
+  const { personalInformation } = rootStore.UserStore
   // const [applied, isapplied] = useState<boolean>(false)
 
   useEffect(() => {
@@ -55,7 +56,11 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
     updateAppliedDepositCode(coupan.code)
-    navigation.navigate('CashierAddCash', { coupanApplied: true })
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash', { coupanApplied: true })
+    } else {
+      navigation.navigate('CashierAddName')
+    }
   }
 
   const listEmptyComponent = () => (

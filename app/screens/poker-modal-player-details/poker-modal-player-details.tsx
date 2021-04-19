@@ -217,7 +217,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const show = async (seatId: number, gameState) => {
     currentUserSeatId.current = seatId
     currGameState.current = gameState
-    const { userSeatId, userSeats, isTourney } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
+    playerInfoModalRef.current.setStasticsData({})
+    const { userSeatId, userSeats, isTourney, gameId } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
@@ -233,7 +234,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setStasticsLoader()
     showPlayerInfo()
     getPlayerNote()
-    const myCareerStats = await getMyCareerStats(screenId, gameType, userId)
+    const myCareerStats = await getMyCareerStats(screenId, gameType, userId, gameId)
     setStatisticsData(myCareerStats)
   }
 
