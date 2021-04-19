@@ -11,15 +11,12 @@ import moment from 'moment'
 import { get } from 'lodash'
 import { split } from 'ramda'
 import { observer } from 'mobx-react-lite'
-import { Picker } from '@react-native-picker/picker'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePickerModal from "react-native-modal-datetime-picker"
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-
 import {
   LoadProgress,
   ScreenHeader,
@@ -27,9 +24,7 @@ import {
   useToaster,
   SwipeModal, GenericErrorLottie,
 } from '@components'
-
 import { useStores } from '@models'
-
 import { translate } from '../../../i18n'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { CustomImage } from '../../../components/custom-image/custom-image'
@@ -40,6 +35,7 @@ import LeaderBoardTwo from '../assets/winner-two-icon.svg'
 import LeaderBoardThree from '../assets/winner-three-icon.svg'
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { URL } from '../../static-screen-urls'
+import RNPickerSelect from 'react-native-picker-select'
 
 const noResultsImage = images['image_no_leaderboard']
 const prizeIcon = images['image_buyIn_icon']
@@ -75,6 +71,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
+  const pickerRef = useRef(null)
   useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const {
@@ -144,26 +141,17 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     setDatePickerVisibility(false)
   }
 
-  const selectionDoneDateOnly = (itemIndex) => {
-    (async () => {
-      setIsLoading(true)
-      await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { index: itemIndex, date: date })
-      setIsLoading(false)
-    })()
-    setShow(false)
-    setSelectedIndexPicker(itemIndex)
-  }
-
   const handleConfirm = (date) => {
     const dateSliced = date.toISOString().slice(0, 10)
     setDate(dateSliced)
     hideDatePicker()
-    if (datePickerType === "date_time") {
-      setShow(true)
-    } else {
-      selectionDoneDateOnly(dateSliced)
-    }
   }
+
+  useEffect(() => {
+    if (show) {
+      pickerRef.current.togglePicker()
+    }
+  }, [show])
 
   const filterTypeDate = () => {
     const filterType = leaderboardTypeDetails?.filterType
@@ -260,14 +248,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const dateFormate = () => {
     const filterType = leaderboardTypeDetails?.filterType
-    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index] || {}
+    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter?.index || 0] || {}
     switch (filterType) {
       case 'custom':
         return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
       case 'date_time':
-        startTime = moment(new Date(`11-03-1997 ${startTime}`)).format('hh:mm A')
-        endTime = moment(new Date(`11-03-1997 ${endTime}`)).format('hh:mm A')
-        return `${moment(startDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+        console.log('time', startTime, endTime)
+        startTime = moment(`Mon Apr 19 2021 ${startTime} GMT+0530 (India Standard Time)`).format('hh:mm A')
+        endTime = moment(`Mon Apr 19 2021 ${endTime} GMT+0530 (India Standard Time)`).format('hh:mm A')
+        return `${moment(lastFilter.date).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
       case 'date':
         return moment(startDate).format('DD-MM-yyyy')
     }
@@ -364,6 +353,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     />
   )
   const filterHeaderText = filterText()
+
+  const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
+    ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.name, label: item.name }))
+    : leaderboardTypeDetails?.intervals?.map(item => ({ value: item.startTime, label: item.startTime }))
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={`${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
@@ -398,7 +392,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     {topUsers['rank2'].prize === ''
                       ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank2'].points, false, true)}
                       </Text>
@@ -418,7 +412,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     {topUsers['rank1'].prize === ''
                       ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank1'].points, false, true)}
                       </Text>
@@ -438,7 +432,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     {topUsers['rank3'].prize === ''
                       ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank3'].points, false, true)}
                       </Text>
@@ -548,41 +542,48 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             maximumDate={new Date(`${leaderboardTypeDetails?.endDate}`)}
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
+            onHide={() => setShow(true)}
           />
-          {show && <View style={{ backgroundColor: colors.palette.white, position: 'absolute', bottom: 0, width: '100%' }}>
-            <View style={{ backgroundColor: colors.palette.whiteF8, height: 44, justifyContent: 'space-between', padding: 9, flexDirection: 'row' }}>
-              <Text style={{ fontSize: 15, color: colors.palette.grey8B, paddingLeft: 11 }}>{leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time' }</Text>
-              <Text style={{ fontSize: 15, color: colors.palette.blueAFF }} onPress={() => selectionDone(selectedIndexPicker)}>Done</Text>
-            </View>
-            <Picker
-              prompt={'Select Time'}
-              renderToHardwareTextureAndroid={false}
-              mode={'dialog'}
-              selectedValue={selectedTime}
+
+          {show &&
+          <View style={styles.PickerContainer}>
+            {Platform.OS === 'android' && <View style={styles.PickerHeaderContainer}>
+              <Text style={styles.PickerTypeText}>{leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}</Text>
+              <Text style={styles.PickerDone}
+                onPress={() => selectionDone(selectedIndexPicker)}>Done</Text>
+            </View>}
+            <RNPickerSelect
+              ref={pickerRef}
+              style={{
+                viewContainer: styles.ViewContainer,
+                placeholder: styles.PlaceholderText,
+                inputAndroid: styles.InputAndroidPicker,
+                inputAndroidContainer: styles.InputAndroidContainer,
+              }}
+              placeholder={{}}
               onValueChange={(value, itemIndex) => {
+                console.log('itemIndex', value, itemIndex)
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
               }
-              }>
-              {leaderboardTypeDetails?.leaderboards?.length ? (
-                leaderboardTypeDetails.leaderboards.map((item, interValIndex) => {
-                  // console.log(item, 'itemOf Picker')
-                  return (
-                    <Picker.Item key={interValIndex} label={item.name} value={item.name} />
-
-                  )
-                },
-                )
-              )
-                : (leaderboardTypeDetails?.intervals?.length && leaderboardTypeDetails.intervals.map((item, interValIndex) => {
-                  return (
-                    <Picker.Item key={interValIndex} label={`${item.startTime}`} value={item.startTime} />
-                  )
-                },
-                ))}
-
-            </Picker>
-          </View>}
+              }
+              InputAccessoryView={() =>
+                <View style={styles.PickerHeaderContainer}>
+                  <Text style={styles.PickerTypeText}>{leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time' }</Text>
+                  <Text style={styles.PickerDone} onPress={() => selectionDone(selectedIndexPicker)}>Done</Text>
+                </View>
+              }
+              items={leaderBoardPickerItems}
+              onDonePress={() => pickerRef.current.togglePicker()}
+              onClose={() => setShow(false)}
+              useNativeAndroidPickerStyle={false}
+              textInputProps={null}
+              touchableWrapperProps={{
+                style: Platform.OS === 'ios' ? {} : styles.BottomBorder,
+              }}
+            />
+          </View>
+          }
 
         </>)}
       <SwipeModal
