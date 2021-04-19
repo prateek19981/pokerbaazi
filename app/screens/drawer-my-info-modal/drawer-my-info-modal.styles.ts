@@ -59,8 +59,9 @@ export const styles = StyleSheet.create({
 
   Overlay: {
     ...StyleSheet.absoluteFillObject,
-    borderColor: colors.palette.blueE7,
-    borderWidth: 4,
+    backgroundColor: colors.palette.black75,
+    borderColor: colors.palette.blue04,
+    borderWidth: 8,
     zIndex: 1,
     opacity: 1,
     borderRadius: AVATAR_BASE_RADIUS / 2
@@ -69,7 +70,7 @@ export const styles = StyleSheet.create({
   TickIcon: {
     position: 'absolute',
     zIndex: 2,
-    color: colors.palette.blueE7,
+    color: colors.palette.white,
   } as ImageStyle,
 
   AvatarImage: {
