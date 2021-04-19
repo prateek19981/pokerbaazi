@@ -397,9 +397,11 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string) => {
+    const status = (time: number, seatId: number, statusName: string, forceRemoveFold = false) => {
       const meta = metadata[seatId]
       if (meta) {
+
+        if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
 
         // Fade player image and badge
         if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
@@ -522,7 +524,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
               }).start(({ finished }) => {
 
                 if (finished) {
-                  // // Setting empty seat if user is seating or game is tourney
+                  // Setting empty seat if user is seating or game is tourney
                   meta.setImageStatus(statusName)
                 }
                 meta.statusAnimated = null
@@ -544,7 +546,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             currentStatus && currentStatus.setValue(1) // Show current status
           }
         } else {
-
+          // Uncommnet this to debug, if some status is missing
+          // console.warn('User status not found', statusName)
         }
       }
     }
@@ -694,7 +697,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.setBalance(user.stake)
           meta.setBorderColor(user.username, userNotes)
           meta.setAvatar(user.avatarId)
-          status(time, user.seatId, user.state)
+          status(time, user.seatId, user.state, true)
           meta.visible.setValue(1)
         }
       })
