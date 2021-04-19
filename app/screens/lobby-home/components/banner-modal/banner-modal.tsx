@@ -44,7 +44,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       onBackdropPress={closeBannerModal}
       onModalHide={closeBannerModal}
       showHeader={false}
-      animationOffset={-150}
+      animationOffset={-350}
       containerStyle={styles.Modal}
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}

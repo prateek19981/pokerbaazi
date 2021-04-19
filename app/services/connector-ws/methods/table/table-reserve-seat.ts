@@ -5,14 +5,20 @@ let pendingGameState = null
 
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
 
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const result = { seatId: null, status: null, timestamp: 0 }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.status = 'none'
-  result.timestamp = source.timestamp
+  if (session.USER_ID !== this.parseInt(source.userId)) {
 
-  this.fireAnimationEvent('table-player-status', result)
+    result.seatId = this.parseInt(source.tableIndex)
+    result.status = 'none'
+    result.timestamp = source.timestamp
+
+    this.fireAnimationEvent('table-player-status', result)
+  }
 
 }
 

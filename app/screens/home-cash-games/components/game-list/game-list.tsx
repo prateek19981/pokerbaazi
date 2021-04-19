@@ -13,21 +13,20 @@ import { translate } from '../../../../i18n'
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
-const noResultsImage = images['image_no_results']
 
-const placeholdersData = new Array(numberOfPlaceholders).fill(0).reduce((result, item, index) => {
-  const offset = index * ITEM_HEIGHT
-  result.push(
-    { height: 23, width: 80, top: offset - 4, left: 10 },
-    { height: 16, width: 80, top: offset + 38, left: 16 },
-    { height: 16, width: 80, top: offset + 38, left: width / 2 - 20 - 16 },
-    { height: 16, width: 80, top: offset + 38, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
-    { height: 13, width: 60, top: offset + 62, left: 16 },
-    { height: 13, width: 60, top: offset + 62, left: width / 2 - 20 - 16 },
-    { height: 13, width: 60, top: offset + 62, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
-  )
-  return result
-}, [])
+// const placeholdersData = new Array(numberOfPlaceholders).fill(0).reduce((result, item, index) => {
+//   const offset = index * ITEM_HEIGHT
+//   result.push(
+//     { height: 23, width: 80, top: offset - 4, left: 10 },
+//     { height: 16, width: 80, top: offset + 38, left: 16 },
+//     { height: 16, width: 80, top: offset + 38, left: width / 2 - 20 - 16 },
+//     { height: 16, width: 80, top: offset + 38, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
+//     { height: 13, width: 60, top: offset + 62, left: 16 },
+//     { height: 13, width: 60, top: offset + 62, left: width / 2 - 20 - 16 },
+//     { height: 13, width: 60, top: offset + 62, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
+//   )
+//   return result
+// }, [])
 
 const placeholderData = new Array(numberOfPlaceholders)
   .fill({ isPlaceholder: true })
@@ -77,7 +76,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ListEmptyComponent={
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noGamesAvailable`)}
-              lottieSource={noResultsImage}
+              lottieSource={images['image_no_results']}
               isLottie={false}
               isImage={true}
             />

@@ -408,7 +408,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.status.isFade.setValue(0)
         }
 
-        if (meta.status.statusName === statusName) return // Return if we recieve same status name
+        // Return if we recieve same status name
+        // Here none is made exception, because to remove reserve status from image in case of auto buyIn closes
+        if (meta.status.statusName === statusName && meta.statusName.label === statusName && statusName !== 'none') return
 
         if (turns.includes(statusName)) {
           meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we recieve any turn badge
