@@ -120,7 +120,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
         // console.log("Error in sign in credentials", JSON.stringify(apiError))
         navigation.goBack()
       }
-      Sentry.log('Authentication - OTP: flow = ' + flowType + ', user key = ' + creds?.username || creds?.userKey + ', error = ' + JSON.stringify(apiError))
+      Sentry.log('Authentication - OTP: flow = ' + flowType + ', user key = ' + (creds?.username || creds?.userKey) + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])
