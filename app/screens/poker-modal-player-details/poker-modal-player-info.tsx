@@ -138,7 +138,7 @@ export const PlayerInfo = memo(
 
     const setIsOpponent = useRef(isOpponent => {
       opponentViewRef.current.setNativeProps({ display: isOpponent ? 'flex' : 'none' })
-      editAvatarRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
+      editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
       lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
@@ -265,7 +265,7 @@ export const PlayerInfo = memo(
       )
 
     const infoField = useRef((fieldName) => (
-      <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
+      <TouchableOpacity style={styles.RowAlignedText} activeOpacity={0.6} onPress={() => { onInfoIconPress(fieldName) }}>
         <Text style={styles.CategoryText}>{fieldName}</Text>
         <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
       </TouchableOpacity>
