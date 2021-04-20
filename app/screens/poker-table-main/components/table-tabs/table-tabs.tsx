@@ -38,7 +38,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
     }
 
     const nextActiveTableIndex = store.PokerTables.getNextActiveTableIndex()
-    tabsRef.current.setTabHighlight(nextActiveTableIndex)
+    tabsRef.current.setTabHighlight(nextActiveTableIndex) // This will be executed for iOS only
     screensCount.prev = screensCount.current
   }, [openTables.length])
 
