@@ -185,24 +185,23 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
-                {
-                  getRaisePresetLabels().map(({ label, value, disabled }, index) => {
-                    return (
-                      <Button
-                        key={label + index}
-                        title={label}
-                        containerStyle={styles.ButtonCommon}
-                        buttonStyle={styles.ButtonRaiseCommon}
-                        titleStyle={styles.TableButtonTitle}
-                        onPress={() => {
-                          setRaiseValue(value)
-                          play('raiseBar').then(() => {})
-                        }}
-                        disabled={disabled}
-                        disabledStyle={styles.ButtonRaiseCommonDisabled}
-                      />
-                    )
-                  })
+                { getRaisePresetLabels().map(({ label, value, disabled }, index) => {
+                  return (
+                    <Button
+                      key={label + index}
+                      title={label}
+                      containerStyle={styles.ButtonCommon}
+                      buttonStyle={styles.ButtonRaiseCommon}
+                      titleStyle={styles.TableButtonTitle}
+                      onPress={() => {
+                        setRaiseValue(value)
+                        play('raiseBar').then(() => {})
+                      }}
+                      disabled={disabled}
+                      disabledStyle={styles.ButtonRaiseCommonDisabled}
+                    />
+                  )
+                })
                 }
               </View>
               <TouchableWithoutFeedback>

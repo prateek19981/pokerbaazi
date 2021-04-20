@@ -49,13 +49,13 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   }
 
   const showRaiseActions = useRef(() => {
-    modals.raiseAction.current.show()
-    modals.playerAction.current.hide()
+    modals.raiseAction.current && modals.raiseAction.current.show()
+    modals.playerAction.current && modals.playerAction.current.hide()
   }).current
 
   const showMainActions = useRef(() => {
-    modals.playerAction.current.show()
-    modals.raiseAction.current.hide()
+    modals.playerAction.current && modals.playerAction.current.show()
+    modals.raiseAction.current && modals.raiseAction.current.hide()
     Keyboard.dismiss()
   }).current
 
@@ -64,8 +64,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   }).current
 
   const testUserTurnModal = useRef(() => {
-    modals.playerAction.current.setData({ fold: true, callAmount: 100, raise: true })
-    modals.raiseAction.current.setData({ callAmount: 100, raise: { min: 100, max: 1000 } })
+    modals.playerAction.current && modals.playerAction.current.setData({ fold: true, callAmount: 100, raise: true })
+    modals.raiseAction.current && modals.raiseAction.current.setData({ callAmount: 100, raise: { min: 100, max: 1000 } })
     showMainActions()
   }).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
