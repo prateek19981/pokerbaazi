@@ -229,15 +229,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCash = () => {
-    if (Device.isRelease) {
-      const uri = `${config.WEB_ACCOUNT_URI}/pbuser/buychips?token=${sessionId}&type=app`
-      navigation.navigate('BrowserView', { uri, title: 'Add Cash' })
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash')
     } else {
-      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash')
-      } else {
-        navigation.navigate('CashierAddName')
-      }
+      navigation.navigate('CashierAddName')
     }
   }
 
