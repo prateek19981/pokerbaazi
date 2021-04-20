@@ -26,21 +26,23 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Text: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   } as TextStyle,
 
   ActiveText: {
-    fontSize: 20,
-    fontFamily: fonts.medium
+    color: colors.palette.yellow00,
   } as TextStyle,
 
   CrossIconStyle: {
     bottom: 100,
     position: 'absolute',
     alignSelf: 'center',
+    padding: 16,
   },
 
   contentWrapper: {
