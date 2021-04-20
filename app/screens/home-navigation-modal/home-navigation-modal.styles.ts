@@ -38,9 +38,16 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CrossIconStyle: {
-    bottom: 50,
+    bottom: 100,
     position: 'absolute',
     alignSelf: 'center',
   },
+
+  contentWrapper: {
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
 
 })

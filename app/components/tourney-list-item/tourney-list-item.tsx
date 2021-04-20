@@ -102,7 +102,7 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
         </View>
       </View>
       {featured && <View style={styles.GameTypeBadge}>
-        <CustomImage source={images['image_ribbon_lower']} style={styles.RibbonLower}/>
+        <View style={styles.RibbonLower} />
         <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
         <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
       </View>

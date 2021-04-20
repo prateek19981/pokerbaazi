@@ -11,54 +11,46 @@ export interface ModalProps {
   route?: any
 }
 
+const routes = [
+  { routeName: 'Home', navigateTo: 'LobbyNavigator', params: { } },
+  { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GameListType.cashGame } },
+  { routeName: 'Tournaments', navigateTo: 'HomeTourney', params: { } },
+  { routeName: 'Freerolls & Practice', navigateTo: 'HomePracticeGames', params: { } },
+  { routeName: 'Private Tables', navigateTo: 'HomePrivateGames', params: { } },
+]
+
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
   const navigation: any = useNavigation()
   const { activeRoute = 'GuestLoginCredentials' } = props.route?.params
 
+  const handleNavigate = (item) => {
+    if (item.routeName === 'Home') {
+      navigation.navigate(item.navigateTo)
+    } else {
+      navigation.goBack()
+      activeRoute === item.routeName ? navigation.navigate(item.navigateTo, item.params) : navigation.replace(item.navigateTo, item.params)
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <TouchableWithoutFeedback onPress={() => { navigation.goBack() }}>
-        <View style={styles.ContentContainer}>
-          <TouchableOpacity
-            onPress={() => { navigation.navigate('LobbyNavigator') }}
-            activeOpacity={0.6}
-          >
-            <Text style={styles.Text}>Home</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => {
-            navigation.goBack()
-            activeRoute === 'Cash Games' ? navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) : navigation.replace('HomeCashGames', { gameListType: GameListType.cashGame })
-          }} activeOpacity={0.6}
-          >
-            <Text style={[styles.Text, activeRoute === 'Cash Games' && styles.ActiveText]}>Cash Games</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => {
-            navigation.goBack()
-            activeRoute === 'Tournaments' ? navigation.navigate('HomeTourney') : navigation.replace('HomeTourney')
-          }} activeOpacity={0.6}
-          >
-            <Text style = {[styles.Text, activeRoute === 'Tournaments' && styles.ActiveText]} >Tournaments</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.goBack()
-              activeRoute === 'Freerolls & Practice' ? navigation.navigate('HomePracticeGames') : navigation.replace('HomePracticeGames')
-            }} activeOpacity={0.6}
-          >
-            <Text style={[styles.Text, activeRoute === 'Freerolls & Practice' && styles.ActiveText]}>Freerolls & Practice</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.goBack()
-              activeRoute === 'Private Tables' ? navigation.navigate('HomePrivateGames') : navigation.replace('HomePrivateGames')
-            }} activeOpacity={0.6}
-          >
-            <Text style={[styles.Text, activeRoute === 'Private Tables' && styles.ActiveText]}>Private Tables</Text>
-          </TouchableOpacity>
+        <View style={styles.contentWrapper} >
+          <View style={styles.ContentContainer}>
+            {routes.map((item, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={() => handleNavigate(item)}
+                activeOpacity={0.6}
+              >
+                <Text style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
       </TouchableWithoutFeedback>
       <TouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle} activeOpacity={0.6}>
-        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
+        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
       </TouchableOpacity>
     </View>
   )

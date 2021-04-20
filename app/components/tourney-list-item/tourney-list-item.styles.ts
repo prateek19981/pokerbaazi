@@ -68,11 +68,13 @@ export const styles = StyleSheet.create({
   },
 
   RibbonLower: {
+    height: 5,
+    width: 6,
+    backgroundColor: colors.palette.black20,
     position: 'absolute',
-    top: -9.5,
+    bottom: 11,
     left: 9,
-    height: 32,
-    width: 6
+    transform: [{ rotate: '13deg' }],
   } as ViewStyle,
 
   RibbonUpper: {
