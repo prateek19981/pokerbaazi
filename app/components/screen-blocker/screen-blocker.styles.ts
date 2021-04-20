@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     height: 50,
+    overflow: 'hidden'
   } as ViewStyle,
 
   Button: {

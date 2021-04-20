@@ -300,7 +300,8 @@ export const styles = StyleSheet.create({
 
   TabComponent: {
     flexDirection: 'row',
-    display: 'none'
+    display: 'none',
+    overflow: 'hidden'
   },
 
 })
