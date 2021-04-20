@@ -8,7 +8,7 @@ import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/const
 import { colors } from '@theme'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { GoogleSignin } from '@react-native-community/google-signin'
-import { LoginManager, AccessToken } from 'react-native-fbsdk'
+import { LoginManager, AccessToken } from 'react-native-fbsdk-next'
 import { config } from '@config'
 import { Device } from '@utils'
 import firebaseAuth from '@react-native-firebase/auth'

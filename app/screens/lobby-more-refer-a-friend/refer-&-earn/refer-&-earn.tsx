@@ -34,7 +34,7 @@ import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
-import { ShareDialog } from 'react-native-fbsdk'
+import { ShareDialog } from 'react-native-fbsdk-next';
 import { Sentry } from '@services'
 
 const Rakeback = images['image_total_winnings']
