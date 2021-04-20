@@ -41,11 +41,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
       await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
       setIsLoading(false)
     })()
-
-    // return () => {
-    //   resetData(WalletTransactionTabs.deposit, ScreenID)
-    // }
-
   }, [])
 
   const onRefresh = async () => {
@@ -110,6 +105,18 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     />
   )
 
+  const listFooterComponent = () => (
+    isRefreshingFromBottom
+      ? (
+        <ActivityIndicator
+          style={styles.ActivityIndicator}
+          hidesWhenStopped={true}
+          color={colors.palette.blue04}
+          size='large'
+        />)
+      : null
+  )
+
   return (
     <View style={styles.Container}>
       {isLoading ? (
@@ -127,17 +134,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
           onRefresh={onRefresh}
           refreshing={isRefreshing}
           ListEmptyComponent={listEmptyComponent}
-          ListFooterComponent={
-            isRefreshingFromBottom
-              ? (
-                <ActivityIndicator
-                  style={styles.ActivityIndicator}
-                  hidesWhenStopped={true}
-                  color={colors.palette.blue04}
-                  size='large'
-                />)
-              : null
-          }
+          ListFooterComponent={listFooterComponent}
         />
       }
     </View>

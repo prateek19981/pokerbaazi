@@ -163,12 +163,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     navigation.navigate('BrowserView', { uri: URL.TDS_POLICY, title: 'TDS policy' })
   }
 
-  const onCommissionWithdraw = async () => {
-    // const customToken = await rootStore.AuthDetails.getFirebaseToken()
-    // navigation.navigate('BrowserView', {
-    //   uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
-    //   title: 'Commission',
-    // })
+  const onCommissionWithdraw = () => {
     navigation.navigate('CashierCommission')
   }
 

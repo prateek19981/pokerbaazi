@@ -44,11 +44,6 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
       await fetchTransactions(ScreenID, WalletTransactionTabs.commission)
       setIsLoading(false)
     })()
-
-    return () => {
-      // resetData(WalletTransactionTabs.commission, ScreenID)
-    }
-
   }, [])
 
   const onRefresh = async () => {

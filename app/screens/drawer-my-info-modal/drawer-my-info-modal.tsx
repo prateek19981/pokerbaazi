@@ -73,14 +73,6 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
           onPress={updateIcon.bind(null, currentSelectedIcon)}
           containerStyle={styles.ButtonRadius}
         />
-        {/* <TouchableOpacity */}
-        {/*  disabled={currentSelectedIcon === personalInformation.avatarImg} */}
-        {/*  activeOpacity={0.6} */}
-        {/*  style={styles.ButtonContainer} */}
-        {/*  onPress={updateIcon.bind(null, currentSelectedIcon)} */}
-        {/* > */}
-        {/*  <Text style={styles.ButtonText}>APPLY</Text> */}
-        {/* </TouchableOpacity> */}
       </CardView>
     )
   }, [currentSelectedIcon])

@@ -54,11 +54,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
       setIsLoading(false)
     })()
-
-    return () => {
-      // resetData(WalletTransactionTabs.withdrawal, ScreenID)
-    }
-
   }, [])
 
   const onRefresh = async () => {
@@ -115,6 +110,17 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     />
   )
 
+  const listFooterComponent = () => (
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size="large"
+      />)
+      : null
+  )
+
   return (
     <View style={styles.Container}>
       {isLoading ? (
@@ -131,16 +137,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={listEmptyComponent}
-        ListFooterComponent={
-          isRefreshingFromBottom ? (
-            <ActivityIndicator
-              style={styles.ActivityIndicator}
-              hidesWhenStopped={true}
-              color={colors.palette.blue04}
-              size="large"
-            />)
-            : null
-        }
+        ListFooterComponent={listFooterComponent}
       />
       }
     </View>

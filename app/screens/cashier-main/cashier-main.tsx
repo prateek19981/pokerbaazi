@@ -156,14 +156,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const onWithdraw = async (isCommission = false) => {
+  const onWithdraw = (isCommission = false) => {
     if (!kycRemainingSteps.kycRemainingStep) {
       if (isCommission) {
-        // const customToken = await store.AuthDetails.getFirebaseToken()
-        // navigation.navigate('BrowserView', {
-        //   uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
-        //   title: 'Commission',
-        // })
         navigation.navigate('CashierCommission')
       } else {
         navigation.navigate('CashierWithdrawFunds')

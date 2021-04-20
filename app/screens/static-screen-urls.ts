@@ -2,7 +2,7 @@ export const URL = {
   "BAAZI_CARE": "https://www.pokerbaazi.com/responsible-gaming",
   "TDS_POLICY": "https://www.pokerbaazi.com/tds-policy",
   "RESPONSIBLE_GAMING": "https://www.pokerbaazi.com/responsible-gaming",
-  "BALANCE_MECHANICS": "https://qa.alphabetabox.com/faq",
+  "BALANCE_MECHANICS": "https://www.pokerbaazi.com/faq",
   "PROMOTIONS_OFFERS": "https://www.pokerbaazi.com/promotions",
   "REWARDS": "https://www.pokerbaazi.com/baazi-rewards-info",
   "HOW_TO_PLAY_POKER": "https://www.pokerbaazi.com/gameplay-tutorial",

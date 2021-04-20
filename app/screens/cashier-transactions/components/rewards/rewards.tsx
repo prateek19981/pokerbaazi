@@ -45,11 +45,6 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
       await fetchTransactions(ScreenID, WalletTransactionTabs.reward)
       setIsLoading(false)
     })()
-
-    return () => {
-      // resetData(WalletTransactionTabs.commission, ScreenID)
-    }
-
   }, [])
 
   const onRefresh = async () => {

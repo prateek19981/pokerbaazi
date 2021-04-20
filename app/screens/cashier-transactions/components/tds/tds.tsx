@@ -44,11 +44,6 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
       await fetchTransactions(ScreenID, WalletTransactionTabs.tds)
       setIsLoading(false)
     })()
-
-    return () => {
-      // resetData(WalletTransactionTabs.tds, ScreenID)
-    }
-
   }, [])
 
   const onRefresh = async () => {
@@ -105,6 +100,17 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     />
   )
 
+  const listFooterComponent = () => (
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size="large"
+      />)
+      : null
+  )
+
   return (
     <View style={styles.Container}>
       {isLoading ? (
@@ -121,16 +127,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         getItemLayout={getItemLayout}
         refreshing={isRefreshing}
         ListEmptyComponent={listEmptyComponent}
-        ListFooterComponent={
-          isRefreshingFromBottom ? (
-            <ActivityIndicator
-              style={styles.ActivityIndicator}
-              hidesWhenStopped={true}
-              color={colors.palette.blue04}
-              size="large"
-            />)
-            : null
-        }
+        ListFooterComponent={listFooterComponent}
       />
       }
     </View>

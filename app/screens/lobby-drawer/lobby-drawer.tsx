@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { DrawerActions, TabActions, useNavigation } from '@react-navigation/native'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'

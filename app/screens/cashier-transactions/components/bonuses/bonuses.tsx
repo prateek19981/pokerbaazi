@@ -42,10 +42,6 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
       await fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
       setIsLoading(false)
     })()
-
-    return () => {
-      // resetData(WalletTransactionTabs.bonus, ScreenID)
-    }
   }, [])
 
   const onRefresh = async () => {
@@ -95,6 +91,17 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     />
   )
 
+  const listFooterComponent = () => (
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size="large"
+      />)
+      : null
+  )
+
   return (
     <View style={styles.Container}>
       {isLoading ? (
@@ -112,16 +119,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
           getItemLayout={getItemLayout}
           refreshing={isRefreshing}
           ListEmptyComponent={listEmptyComponent}
-          ListFooterComponent={
-            isRefreshingFromBottom ? (
-              <ActivityIndicator
-                style={styles.ActivityIndicator}
-                hidesWhenStopped={true}
-                color={colors.palette.blue04}
-                size="large"
-              />)
-              : null
-          }
+          ListFooterComponent={listFooterComponent}
         />
       }
     </View>

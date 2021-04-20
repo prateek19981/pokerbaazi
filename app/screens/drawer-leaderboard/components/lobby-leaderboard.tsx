@@ -253,7 +253,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       case 'custom':
         return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
       case 'date_time':
-        console.log('time', startTime, endTime)
         startTime = moment(`Mon Apr 19 2021 ${startTime} GMT+0530 (India Standard Time)`).format('hh:mm A')
         endTime = moment(`Mon Apr 19 2021 ${endTime} GMT+0530 (India Standard Time)`).format('hh:mm A')
         return `${moment(lastFilter.date).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
@@ -562,7 +561,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               }}
               placeholder={{}}
               onValueChange={(value, itemIndex) => {
-                console.log('itemIndex', value, itemIndex)
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
               }

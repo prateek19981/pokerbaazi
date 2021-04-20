@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } from 'react-native'
 import Svg, { Circle, Ellipse } from 'react-native-svg'
-import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
+import { DrawerActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
 import {
   CardView,
