@@ -217,10 +217,10 @@ export const initBranch = async (navigation, isLoggedIn) => {
 
 const onFirebaseNotificationOpenedApp = async () => {
   messaging().onNotificationOpenedApp(remoteMessage => {
-    console.log(
-      'Notification caused app to open from background state:',
-      remoteMessage.notification,
-    )
+    // console.log(
+    //   'Notification caused app to open from background state:',
+    //   remoteMessage.notification,
+    // )
     // navigation.navigate(remoteMessage.data.type)
   })
 }
@@ -230,10 +230,10 @@ const getInitialFirebaseNotification = async () => {
     .getInitialNotification()
     .then(remoteMessage => {
       if (remoteMessage) {
-        console.log(
-          'Notification caused app to open from quit state:',
-          remoteMessage.notification,
-        )
+        // console.log(
+        //   'Notification caused app to open from quit state:',
+        //   remoteMessage.notification,
+        // )
         // setInitialRoute(remoteMessage.data.type) // e.g. "Settings"
       }
       // setLoading(false)
@@ -244,7 +244,7 @@ export const subscribeNotificationTopic = async (topicName) => {
   messaging()
     .subscribeToTopic(topicName)
     .then(() => {
-      console.log('Subscribed to topic: ', topicName)
+      // console.log('Subscribed to topic: ', topicName)
     })
 }
 
@@ -252,7 +252,7 @@ export const unsubscribeNotificationTopic = async (topicName) => {
   messaging()
     .unsubscribeFromTopic(topicName)
     .then(() => {
-      console.log('Unsubscribed to topic: ', topicName)
+      // console.log('Unsubscribed to topic: ', topicName)
     })
 }
 const getFirebaseNotificationToken = async () => {
@@ -306,6 +306,7 @@ const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", 
       eventData: eventData.toString(),
     })
   } catch (e) {
+    Sentry.log(`trackCustomEventFirebase: ${JSON.stringify({ e })}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
     console.error('Exception in trackCustomEventFirebase', e)
     console.error('Tried user: ', authDetails, eventName, eventData)
   }
@@ -326,12 +327,12 @@ const trackScreenViewHansel = async (screenView) => {
 }
 
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
-  console.log('trackCustomEvent', authDetails, eventName, eventData)
+  // console.log('trackCustomEvent', authDetails, eventName, eventData)
   trackCustomEventFirebase(authDetails, eventName, eventData)
 }
 
 export const trackScreenView = async (screenView) => {
-  console.log('trackScreenView', screenView)
+  // console.log('trackScreenView', screenView)
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
 }

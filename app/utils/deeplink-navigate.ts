@@ -7,7 +7,7 @@ import { config } from '@config'
 
 // TODO: Remove console logs from this file
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
-  console.log('deeplinkNavigate isLoggedIn, item:', isLoggedIn, item)
+  // console.log('deeplinkNavigate isLoggedIn, item:', isLoggedIn, item)
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
@@ -17,7 +17,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
       item.redirectionParams.redirectionUrl &&
       item.redirectionParams.redirectionUrl === "GuestRegisterInvite"
     ) {
-      console.warn('Cannot navigate to a pre-login screen since user is logged in')
+      // console.warn('Cannot navigate to a pre-login screen since user is logged in')
       canNavigate = false
     }
   } else {
@@ -25,7 +25,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
       item.redirectionType === "SCREEN" &&
       item.redirectionParams.redirectionUrl !== "GuestRegisterInvite"
     ) {
-      console.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
+      // console.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
       await Storage.save(config.DEEPLINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
     }
