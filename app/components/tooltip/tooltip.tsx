@@ -249,21 +249,24 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       toggleTooltip,
     }))
     return (
-      <View collapsable={false} ref={renderedElement}>
-        {renderContent(false)}
-        {ModalComponent && (
-          <ModalComponent
-            animationType="fade"
-            visible={isVisible}
-            transparent
-            onDismiss={onClose}
-            onShow={onOpen}
-            onRequestClose={onClose}
-          >
-            {renderModalContent()}
-          </ModalComponent>
-        )}
-      </View>
+      <>
+        <StatusBar hidden={Device.isAndroid}/>
+        <View collapsable={false} ref={renderedElement}>
+          {renderContent(false)}
+          {ModalComponent && (
+            <ModalComponent
+              animationType="fade"
+              visible={isVisible}
+              transparent
+              onDismiss={onClose}
+              onShow={onOpen}
+              onRequestClose={onClose}
+            >
+              {renderModalContent()}
+            </ModalComponent>
+          )}
+        </View>
+      </>
     )
   }),
 )
