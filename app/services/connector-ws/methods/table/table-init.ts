@@ -417,11 +417,15 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
       const rank = source.rank
       const prize = source.prize
-      if (this.parseFloat(prize) > 0) {
+      const prizeCoinTypeId = source.prizeCoinTypeId
+
+      if ((this.parseFloat(prize) > 0 && prizeCoinTypeId === 1) || (this.parseString(prize) && prizeCoinTypeId === 8)) {
         showTourneyWinner = true
         gameTourneyWinnerDetails.rank = rank
         gameTourneyWinnerDetails.amount = prize
         gameTourneyWinnerDetails.isBounty = false
+        gameTourneyWinnerDetails.childTournament = prizeCoinTypeId === 8
+
       }
       else {
         gameTableMessagesDetails.headerLabel = ''

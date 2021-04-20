@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    display: 'none',
+    display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     height: 77,
@@ -58,10 +58,6 @@ export const styles = StyleSheet.create({
     height: 33,
     width: 33,
     display: 'none'
-  },
-
-  HandStartIcon: {
-    display: 'flex'
   },
 
   HeaderLabelContainer: {

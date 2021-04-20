@@ -35,11 +35,13 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
     const rank = source.rank
     const prize = source.prize
-    if (this.parseFloat(prize) > 0) {
+    const prizeCoinTypeId = source.prizeCoinTypeId
+    if ((this.parseFloat(prize) > 0 && prizeCoinTypeId === 1) || (this.parseString(prize) && prizeCoinTypeId === 8)) {
       const winnerDetails = {
         rank,
         amount: prize,
-        isBounty: false
+        isBounty: false,
+        childTournament: prizeCoinTypeId === 8
       }
       gameState.showTourneyWinner = true
       gameState.gameTourneyWinnerDetails = winnerDetails

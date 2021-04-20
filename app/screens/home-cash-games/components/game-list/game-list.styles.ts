@@ -1,4 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Empty: {
@@ -39,5 +40,9 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
   } as ViewStyle,
+
+  FlatListFooter: {
+    height: Device.isIOS ? 280 : 420
+  }
 
 })

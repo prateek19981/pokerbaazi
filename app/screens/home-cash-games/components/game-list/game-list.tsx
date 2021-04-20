@@ -39,10 +39,12 @@ export interface GameListProps {
   list
   onRefresh
   onItemPress
+  showEmptyFooter: boolean
+  flatlistStyle
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatlistStyle } = props
   const navigation = useNavigation()
 
   const [isShimmerFinished, setShimmerFinished] = useState(true)
@@ -64,7 +66,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished}
           itemHeight={ITEM_HEIGHT}
           layoutMargin={12}
-          contentContainerStyle={styles.FlatList}
+          contentContainerStyle={[styles.FlatList, flatlistStyle]}
           data={isLoading && !isRefreshing ? placeholderData : list}
           bounces={true}
           overScrollMode={'always'}
@@ -88,6 +90,8 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               Device.isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 },
             ] as ViewStyle
           }
+          ListFooterComponent={showEmptyFooter ? <View /> : null}
+          ListFooterComponentStyle={styles.FlatListFooter}
         />
       )}
     </View>

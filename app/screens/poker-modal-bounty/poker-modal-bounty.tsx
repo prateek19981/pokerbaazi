@@ -38,7 +38,7 @@ export const PokerModalBounty = memo(
         bountyContainerRef.current.setNativeProps({ display: 'flex' })
         winnerContainerRef.current.setNativeProps({ display: 'none' })
       } else {
-        winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
+        winningAmountRef.current.setNativeProps({ text: data.childTournament ? `${data.amount}` : `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
         rankRef.current.setNativeProps({ text: `${data.rank}` })
 
         winnerContainerRef.current.setNativeProps({ display: 'flex' })

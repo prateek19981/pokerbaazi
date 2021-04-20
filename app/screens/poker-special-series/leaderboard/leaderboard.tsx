@@ -74,21 +74,21 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
           )}
           <View style={styles.LeaderBoardBadgeContainer}>
             <View style={styles.BadgeWrapper}>
-              <LeaderBoardTwo />
+              <LeaderBoardTwo height={ Device.screenHeight / 5} />
               <Text style={styles.PrizeValue}>
                 {'\u20B9'}
                 {convertNumberToCommasKLC(badgeRankData?.[1].prize || 0)}
               </Text>
             </View>
             <View style={styles.BadgeWrapper}>
-              <LeaderBoardOne style={styles.MiddleBadge} />
+              <LeaderBoardOne height={ Device.screenHeight / 5} style={styles.MiddleBadge} />
               <Text style={[styles.PrizeValue, styles.MiddleBadgeText]}>
                 {'\u20B9'}
                 {convertNumberToCommasKLC(badgeRankData?.[0].prize || 0)}
               </Text>
             </View>
             <View style={styles.BadgeWrapper}>
-              <LeaderBoardThree />
+              <LeaderBoardThree height={ Device.screenHeight / 5} />
               <Text style={styles.PrizeValue}>
                 {'\u20B9'}
                 {convertNumberToCommasKLC(badgeRankData?.[2].prize || 0)}

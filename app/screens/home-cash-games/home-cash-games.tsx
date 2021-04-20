@@ -180,6 +180,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   list={filteredList}
                   onRefresh={onRefresh}
                   onItemPress={onPress}
+                  showEmptyFooter = {gameListType === GameListType.practiceGame}
+                  flatlistStyle={Device.isAndroid && gameListType === GameListType.cashGame ? { paddingBottom: 200 } : {}}
                 />
               )
           }
