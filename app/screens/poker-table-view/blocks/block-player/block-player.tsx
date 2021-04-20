@@ -397,11 +397,11 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string, forceRemoveFold = false) => {
+    const status = (time: number, seatId: number, statusName: string) => {
       const meta = metadata[seatId]
       if (meta) {
 
-        if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
+        // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
 
         // Fade player image and badge
         if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
@@ -697,7 +697,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.setBalance(user.stake)
           meta.setBorderColor(user.username, userNotes)
           meta.setAvatar(user.avatarId)
-          status(time, user.seatId, user.state, true)
+          status(time, user.seatId, user.state)
           meta.visible.setValue(1)
         }
       })

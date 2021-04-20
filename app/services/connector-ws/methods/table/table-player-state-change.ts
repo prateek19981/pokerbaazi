@@ -6,43 +6,28 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const result: any = { }
 
-  const isCurrentUser = this.parseInt(source.userId) === session.USER_ID
+  if (this.parseInt(source.status) === 3) {
+    const isCurrentUser = this.parseInt(source.userId) === session.USER_ID
 
-  result.seatId = this.parseInt(source.tableIndex)
-
-  if (this.parseInt(source.status) === 2) {
-    //
-    // result.status = 'disconnected'
-    // result.timestamp = source.timestamp
-    //
-    // // Animation events
-    // this.fireAnimationEvent('table-player-status', result)
-
-  } else {
-    if (this.parseInt(source.status) === 3) {
-
-      result.status = 'sitOut'
-
-      if (isCurrentUser) {
-        result.isSitOut = true
-        result.userInGame = this.isTourney
-      }
-
-    } else {
-      result.status = 'none'
+    const result: any = {
+      status: 'sitOut',
+      seatId: this.parseInt(source.tableIndex),
+      timestamp: source.timestamp
     }
 
-    result.timestamp = source.timestamp
+    if (isCurrentUser) {
+      result.isSitOut = true
+      result.userInGame = this.isTourney
 
-    // Data event
-    this.fireDataEvent('table-user-sit-out', result)
+      // Data event
+      this.fireDataEvent('table-user-sit-out', result)
+    }
 
     // Animation events
     this.fireAnimationEvent('table-player-status', result)
-
   }
+
 }
 
 export default {

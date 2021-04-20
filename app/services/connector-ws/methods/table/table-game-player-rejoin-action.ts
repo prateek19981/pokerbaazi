@@ -18,9 +18,9 @@ function processUserBackAction(this: TableConnector, response: any) {
   const source = response.classObj
 
   const gameState: any = { }
+  const reJoinHideState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
-  const reJoinHideState: any = { }
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.isSitOut = false
