@@ -7,6 +7,7 @@ import com.airbnb.android.react.lottie.LottiePackage;
 import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.hansel.HanselPackage;
+import com.baazigames.newpoker.utils.UtilsPackage;
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
 import com.facebook.react.ReactInstanceManager;
@@ -46,6 +47,7 @@ public class MainApplication extends Application implements ReactApplication {
       packages.add(new LottiePackage());
       packages.add(new BuildConfigPackage());
       packages.add(new HanselPackage());
+      packages.add(new UtilsPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.<ReactPackage>asList(
