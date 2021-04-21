@@ -155,7 +155,7 @@ const PokerModalChatComponent = memo(
     const submitText = async () => {
       await onSendPress(inputText.current)
       Keyboard.dismiss()
-      chatInputRef.current.clear()
+      chatInputRef.current.setNativeProps({ text: '' })
       inputText.current = ''
     }
 
