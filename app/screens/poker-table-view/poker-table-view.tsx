@@ -315,7 +315,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       source={tableBackgrounds['classic']}
       style={styles.Container}
     >
-      <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState}/>
+      {!gameState.state?.isTourney ? <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
       <View style={styles.TableContainer}>
         <CustomImage
           ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
