@@ -94,10 +94,8 @@ const stakeKeys = ['slider', 'picker']
 export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
-  const rnPickerRef = useRef(null)
   const rangeSliderRef = useRef(null)
   const pickerValueRef = useRef(null)
-  const modalRef = useRef(null)
   const preIndexes = useRef({ gameType: 0, players: 1, minBuyIn: 1, maxBuyIn: 1 }).current
   const buttonsRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
   const imagesRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
@@ -170,14 +168,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
     self[key] = value
   }
 
-  const hide = useRef(() => {
-    modalRef.current.hide()
-  }).current
-
-  const show = useRef(() => {
-    modalRef.current.show()
-  }).current
-
   return (
     <View style={styles.Container}>
       <Header
@@ -189,29 +179,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
           height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}
       />
-      <SwipeModal
-        ref={modalRef}
-        animationOffset={0}
-        onBackdropPress={hide}
-        showHeader={false}
-      >
-        <View style={styles.AndroidPickerItemsContainer} >
-          {
-            sections[2].options.map((item, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.PickerItemWrapper}
-                onPress={() => {
-                  handleChange('picker', item.value, index + 1)
-                  hide()
-                }}
-              >
-                <Text style={styles.PickerLableText} >{item.label}</Text>
-              </TouchableOpacity>
-            ))
-          }
-        </View>
-      </SwipeModal>
       <CardView style={styles.CardView} >
         <View style={styles.ContentView} >
           {
@@ -223,24 +190,14 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                       {item.title}
                     </Text>
                     {item.slider &&
-                      <Pressable onPress={() => { Device.isAndroid ? show () : rnPickerRef.current.togglePicker(true) }}>
-                        <View pointerEvents="none">
-                          <TextInput
-                            ref={pickerValueRef}
-                            value={item.options[0]['label']}
-                            style={styles.RnPicker}
-                            editable={false}
-                            underlineColorAndroid={null}
-                          />
-                        </View>
-                      </Pressable>}
-                    {item.slider &&
-                      <RNPickerSelect
-                        ref={rnPickerRef}
-                        onValueChange={(value, index) => handleChange(item.key['picker'], value, index)}
-                        items={item.options}
-                        style={{ inputIOS: { opacity: 0 }, inputAndroid: { opacity: 0 } }}
-                      />}
+                      <TextInput
+                        ref={pickerValueRef}
+                        value={item.options[0]['label']}
+                        style={styles.RnPicker}
+                        editable={false}
+                        underlineColorAndroid={null}
+                      />
+                    }
                   </View>
                   {
                     item.slider &&
