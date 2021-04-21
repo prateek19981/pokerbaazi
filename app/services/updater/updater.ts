@@ -1,15 +1,12 @@
+import axios from 'axios'
+import satisfies from 'semver/functions/satisfies'
+import semverParse from 'semver/functions/parse'
 import { Device, Storage } from '@utils'
 import { UpdaterInfo, Options } from './types'
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
-import { isSkippedVersion } from './utils'
-import axios from 'axios'
-import satisfies from 'semver/functions/satisfies'
-import semverParse from 'semver/functions/parse'
 import { Sentry } from '../sentry'
-
-const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
 const instance = axios.create({ timeout: 5000 })
 
@@ -17,12 +14,10 @@ export class Updater {
   public info: UpdaterInfo | null
   private readonly options: Options
   public driver: UpdaterApk | UpdaterIpa | UpdaterCodePush
-  private skippedVersions: { [key: string]: string[] }
 
   constructor(options: Options) {
     this.options = options
     this.driver = null
-    this.skippedVersions = {}
   }
 
   private async getLatestVersion() {
@@ -43,8 +38,6 @@ export class Updater {
     const { enabled } = this.options
 
     try {
-      this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
-
       const currentVersion = semverParse(this.options.version)
       const remoteVersion = await this.getLatestVersion()
       if (!remoteVersion) return null
@@ -52,8 +45,7 @@ export class Updater {
       const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
 
       if (
-        satisfies(currentVersion.version, `>= ${remoteVersion.version}`) ||
-        isSkippedVersion(this.skippedVersions, remoteVersion.version)
+        satisfies(currentVersion.version, `>= ${remoteVersion.version}`)
       ) {
         this.info = null
         return null
@@ -125,18 +117,4 @@ export class Updater {
     return this.info && this.info && this.info.force
   }
 
-  public async skip() {
-    if (!this.force) {
-      try {
-        if (!this.skippedVersions[this.type]) {
-          this.skippedVersions[this.type] = []
-        }
-        this.skippedVersions[this.type].push(this.version)
-        await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions, false)
-      } catch (err) {
-        Sentry.log(`Updater skip: ${JSON.stringify({ err })}`)
-        console.error('Updater skip: ', err)
-      }
-    }
-  }
 }

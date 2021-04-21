@@ -194,7 +194,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const onLaterPress = useCallback(async () => {
     setShowUpdateModal(false)
-    await update.skip()
     hide()
   }, [])
 
