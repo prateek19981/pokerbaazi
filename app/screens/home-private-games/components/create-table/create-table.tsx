@@ -103,8 +103,8 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
 
   const { createPrivateTable, isCreateTableLoading } = store.HomePrivateGames
   const self = useRef({
-    bigBlind: 50,
-    smallBlind: 25,
+    bigBlind: 2,
+    smallBlind: 1,
     gameId: 1,
     maxBuyIn: 100,
     minBuyIn: 20,
