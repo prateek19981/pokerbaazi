@@ -441,24 +441,6 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = 'Table closed'
 
-      } else if (messageId === 303) {
-
-        const blindsTextIndex = message.indexOf('Blinds ')
-        const blindsString = message.substring(blindsTextIndex + 7, message.length)
-
-        const spaceIndex = blindsString.indexOf(' ')
-        const blindAmount = blindsString.substring(0, spaceIndex)
-
-        const anteTextIndex = message.indexOf('ante ')
-        const anteString = message.substring(anteTextIndex + 5, message.length)
-
-        const anteAmount = anteString.substring(0, anteString.length)
-
-        gameTableMessagesDetails.hideMessage = true
-        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-        gameTableMessagesDetails.message = `${blindAmount}${Number(anteAmount) > 0 ? `, ${anteAmount} (Ante)` : ''}`
-        gameTableMessagesDetails.headerLabel = 'Blinds up'
-
       } else if (messageId === 304) {
 
         gameTableMessagesDetails.hideMessage = false
@@ -479,20 +461,13 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = message
 
-      } else if (messageId === 311) { // Bubble time or Final bubble time or hand for hand
-
-        const isFinalBubble = message === "Final Table Bubble"
-        gameTableMessagesDetails.hideMessage = false
-        gameTableMessagesDetails.message = "Hand for Hand"
-        gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
-
       } else if (messageId === 315) {
 
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.message = 'In the money'
         gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
-        const emojiState = { emojiId: 1, showOnAllPlayers: true, timestamp: source.timestamp }
+        const emojiState = { emojiId: 10, showOnAllPlayers: true, timestamp: source.timestamp }
 
         this.fireAnimationEvent('table-emoji-show', emojiState)
 
@@ -634,7 +609,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const hideUserCards: any = { }
   const hideMessageState: any = { }
   const hideActions: any = { }
-  const extraTime: any = {}
+  const extraTime: any = { }
   const bountyHide: any = { }
   const userSeatedState: any = { }
 
@@ -905,9 +880,9 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys
     const tableShiftingMessage = {
       gameTableMessagesDetails: {
-        id: 303, // just to show up the message same as Blinds up
+        id: 303, // Just to show up the message same as Blinds up
         hideMessage: true,
-        time: 3000,
+        time: AUTO_HIDE_MESSAGE_TIME,
         headerLabel: 'Info',
         message: 'You have been shifted to a new table. Good Luck!'
       },

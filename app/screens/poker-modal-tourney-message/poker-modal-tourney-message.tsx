@@ -7,6 +7,7 @@ import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '@translate'
+
 interface PokerModalTourneyMessageProps { }
 
 enum MESSAGE_ID {

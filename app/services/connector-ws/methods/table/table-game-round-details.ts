@@ -93,10 +93,11 @@ function processRoundDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
   const playerBadge: any = { }
-  const advanceAction: any = {}
+  const advanceAction: any = { }
 
-  const openCardsInfo = getOpenCardsInfo.call(this, response)
   const flopState = 'postFlop'
+  const hideAdvanceActions = this.parseBool(source.hideAdvanceActions)
+  const openCardsInfo = getOpenCardsInfo.call(this, response)
 
   gameState.flopState = flopState
   gameState.openCards = openCardsInfo.openCards
@@ -114,6 +115,11 @@ function processRoundDetails(this: TableConnector, response: any) {
   // Animation events
   this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
+
+  if (hideAdvanceActions) {
+    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
+  }
+
   this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
 
 }

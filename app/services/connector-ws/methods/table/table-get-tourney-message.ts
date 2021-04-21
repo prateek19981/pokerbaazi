@@ -1,7 +1,11 @@
 import { TableConnector } from '@services'
+import { translate } from '../../../../i18n'
+import { convertNumberToCommasKLC } from '../../../../utils'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 const AUTO_HIDE_WINNER_MESSAGE_TIME = 8000
+
+// FIXME: Discuss if we need to create translate like api at connector level also, to decouple connector from outside.
 
 function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
@@ -19,11 +23,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
   gameState.timestamp = null
   hideMessageState.timestamp = null
 
-  if (messageId === 301) {
+  if (messageId === 301) { /* Ignore response with messageId 301  */ }
 
-    // Ignore response with messageId 301
-
-  } else if (messageId === 306 || messageId === 307) {
+  else if (messageId === 306 || messageId === 307) {
 
     gameState.showTableMessages = false
     gameState.showTourneyBreak = true
@@ -59,34 +61,47 @@ function processTourneyMessage(this: TableConnector, response: any) {
     if (messageId === 302) {
 
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = 'Table closed'
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tableClosed`)
 
     } else if (messageId === 303) {
 
-      const blindsTextIndex = message.indexOf('Blinds ')
-      const blindsString = message.substring(blindsTextIndex + 7, message.length)
+      const bigBlind = convertNumberToCommasKLC(this.parseInt(source.bigBlind), true, false, true)
+      const smallBlind = convertNumberToCommasKLC(this.parseInt(source.smallBlind), true, false, true)
+      const ante = convertNumberToCommasKLC(this.parseInt(source.ante), true, false, true)
+      const isFinalLevelForRebuys = this.parseBool(source.isFinalLevelForRebuys)
+      const isMultiday = this.parseBool(source.isMultiday)
+      const multidayType = this.parseInt(source.multidayType)
+      const multidayFinalLevel = this.parseBool(source.multidayFinalLevel)
+      const multidayPlayersRemaining = this.parseInt(source.multidayPlayersRemaining)
+      const multidayPlayerThreshold = this.parseInt(source.multidayPlayerThreshold)
 
-      const spaceIndex = blindsString.indexOf(' ')
-      const blindAmount = blindsString.substring(0, spaceIndex)
+      let headerLabel = translate(`tableTourneyMessages.normalBlindsUp`)
+      if (isFinalLevelForRebuys) {
+        headerLabel = translate(`tableTourneyMessages.finalLevelRebuysBlindsUp`)
+      }
 
-      const anteTextIndex = message.indexOf('ante ')
-      const anteString = message.substring(anteTextIndex + 5, message.length)
+      const displayMessage = `${smallBlind}/${bigBlind}${ante > 0 ? `, ${ante} (Ante)` : ''}`
 
-      const anteAmount = anteString.substring(0, anteString.length)
+      let subMessage = ''
+      if (isMultiday && multidayType === 1 && multidayFinalLevel) {
+        subMessage = translate(`tableTourneyMessages.multidayLastLevel`)
+      } else if (isMultiday && multidayType === 2) {
+        subMessage = (translate(`tableTourneyMessages.multidayPlayersRemaining`).replace('__PLAYERS_LEFT__', multidayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multidayPlayerThreshold)
+      }
 
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.message = `${blindAmount}${Number(anteAmount) > 0 ? `, ${anteAmount} (Ante)` : ''}`
-      gameState.gameTableMessagesDetails.headerLabel = 'Blinds up'
+      gameState.gameTableMessagesDetails.message = `${displayMessage}${'\n'}${subMessage}`
+      gameState.gameTableMessagesDetails.headerLabel = headerLabel
 
     } else if (messageId === 304) {
 
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = 'Tournament finished'
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentFinished`)
 
     } else if (messageId === 305) {
       gameState.gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
-      gameState.gameTableMessagesDetails.message = 'Break will start when hands on all tables are finished'
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.breakStarting`)
 
     } else if (messageId === 309) { // Hand Starting
       gameState.gameTableMessagesDetails.headerLabel = ''
@@ -100,16 +115,17 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = message
 
     } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
-      const isFinalBubble = message === "Final Table Bubble"
+      const bubbleType = this.parseInt(source.bubbleType)
+      const isFinalBubble = bubbleType === 2
 
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = "Hand for Hand"
-      gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? 'Final Table Bubble' : 'Bubble'
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.handForHand`)
+      gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? translate(`tableTourneyMessages.finalBubble`) : translate(`tableTourneyMessages.normalBubble`)
 
     } else if (messageId === 315) {
       gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.message = 'In the money'
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.inTheMoney`)
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
       const emojiState = {
