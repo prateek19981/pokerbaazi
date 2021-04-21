@@ -151,7 +151,7 @@ module.exports = {
     maxTimesBannerShouldShow: 3,
   },
   APP_SPECIAL_SERIES: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
     seriesFileName: 'special-series/special-series-config.json',
     timeout: 5000,
   },
