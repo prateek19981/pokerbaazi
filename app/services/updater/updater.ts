@@ -25,15 +25,29 @@ export class Updater {
     this.skippedVersions = {}
   }
 
+  private async getLatestVersion() {
+    if (Device.isIOS && Device.isRelease) {
+      const response = await instance.get(`${this.options.url}&timestamp=${Date.now()}`)
+      if (response.data.results && response.data.results.length) {
+        return semverParse(response.data.results[0].version)
+      } else {
+        Sentry.log('App not found : ' + this.options.url)
+      }
+    } else {
+      const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
+      return semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
+    }
+  }
+
   public async checkForUpdate() {
     const { enabled } = this.options
 
     try {
       this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
-      const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
 
       const currentVersion = semverParse(this.options.version)
-      const remoteVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
+      const remoteVersion = await this.getLatestVersion()
+      if (!remoteVersion) return null
       const isOutdatedMajor = remoteVersion.major > currentVersion.major
       const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
 
