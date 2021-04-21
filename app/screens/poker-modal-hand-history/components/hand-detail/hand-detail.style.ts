@@ -166,7 +166,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.yellow0A
+    color: colors.palette.yellow85
   } as TextStyle,
 
   HoleCardsContainer: {
