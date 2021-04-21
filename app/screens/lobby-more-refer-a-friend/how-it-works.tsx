@@ -1,24 +1,34 @@
 import * as React from 'react'
-import ProgressWebView from 'react-native-progress-webview'
-
-import {
-
-  View,
-} from 'react-native'
-
+import { View } from 'react-native'
 import { styles } from './lobby-more-refer-a-friend.styles'
+import { useStores } from '@models'
+import { CustomImage } from '@components'
+import FastImage from 'react-native-fast-image'
+import { Device } from '@utils'
 
-const ITEM_HEIGHT = 75
+const IMAGE_MAX_WIDTH = 500
 
 export interface HowItWorksProps {
 }
 
 export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
+  const store = useStores()
+  const referFriendBanner = store?.AppConfigStore?.referFriendBanner?.howItWorks
+  const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 0.68))
+  const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
+  const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
   return (
-    <View style={styles.Container}>
-      <ProgressWebView
-        source={{ uri: 'https://www.pokerbaazi.com/promotions' }}
-      />
+    <View style={styles.HowItWorksContainer}>
+      {referFriendBanner?.imageUri &&
+        <CustomImage
+          style={{
+            width: IMAGE_WIDTH,
+            height: IMAGE_HEIGHT
+          }}
+          resizeMode={FastImage.resizeMode.contain}
+          source={{ uri: referFriendBanner?.imageUri }}
+        />
+      }
     </View>
   )
 }

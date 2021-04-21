@@ -36,10 +36,11 @@ import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
 import { ShareDialog } from 'react-native-fbsdk-next'
 import { Sentry } from '@services'
+import FastImage from 'react-native-fast-image'
 
 const Rakeback = images['image_total_winnings']
 const referralImage = images['image_raf']
-
+const IMAGE_MAX_WIDTH = 500
 const Tab = createMaterialTopTabNavigator()
 
 export interface ReferAndEarnProps {
@@ -53,6 +54,10 @@ const customProps = {
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const unsubscribe = useRef(null)
   const store = useStores()
+  const referFriendBanner = store?.AppConfigStore?.referFriendBanner?.mastHead
+  const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 2.5))
+  const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
+  const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const navigation = useNavigation()
   const isFocused = useIsFocused()
@@ -131,13 +136,21 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       ) : (
         <>
           <ScrollView style={styles.Container}>
-            <ImageBackground style={styles.ReferImage} source={referralImage}>
-              <TouchableOpacity onPress={() => navigation.navigate('How It Works?')} >
-                <Text style={styles.WorkingText}>*How it works ?</Text>
+            {referFriendBanner?.imageUri &&
+              <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.navigate('How It Works?')} >
+                <CustomImageBackground
+                  style={{
+                    width: IMAGE_WIDTH,
+                    height: IMAGE_HEIGHT,
+                    justifyContent: 'flex-end',
+                  }}
+                  resizeMode={FastImage.resizeMode.contain}
+                  source={{ uri: referFriendBanner?.imageUri }}
+                >
+                  <Text style={styles.WorkingText}>*How it works ?</Text>
+                </CustomImageBackground>
               </TouchableOpacity>
-
-            </ImageBackground>
-
+            }
             <View style={styles.TopInnerContainer}>
               <Text style={styles.MainHeading}>HERE’S
                   YOUR REFERRAL
