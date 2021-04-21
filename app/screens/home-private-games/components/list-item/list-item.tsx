@@ -50,10 +50,10 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               <View style={styles.ContentWrapper} >
                 {isShareableContent &&
                   <View style={styles.TimerWrapper} >
-                    <View style={styles.TimerView}>
-                      <CustomImage source={timerIcon} style={styles.TimerIcon} />
-                      <Text style={styles.TimerText} >6 hrs 30m left</Text>
-                    </View>
+                    {/* <View style={styles.TimerView}> */}
+                    {/*  <CustomImage source={timerIcon} style={styles.TimerIcon} /> */}
+                    {/*  <Text style={styles.TimerText} >6 hrs 30m left</Text> */}
+                    {/* </View> */}
                     <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer}>
                       <CustomImage source={deleteIcon} style={styles.DeleteIcon} />
                     </TouchableOpacity>
