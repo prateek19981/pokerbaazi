@@ -120,8 +120,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       activeColorIndex.current = index
 
       const color = colorLiterals[activeColorIndex.current] || colors.palette.whiteFF
-      playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
-      playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
+      // playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
+      // playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
     }
   }).current
 
