@@ -22,9 +22,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 }
 
 function getUserCaption(this: TableConnector, user: any, flopState: 'preFlop' | 'postFlop') {
-  if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
-  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
+  if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
@@ -34,6 +32,10 @@ function getUserCaption(this: TableConnector, user: any, flopState: 'preFlop' | 
     return 'sb'
   } else if (this.parseBool(user.bb) && flopState === 'preFlop') {
     return 'bb'
+  } else if (this.parseBool(user.straddle)) {
+    return 'straddle'
+  } else if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
   } else {
     return 'none'
   }

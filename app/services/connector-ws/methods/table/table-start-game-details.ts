@@ -45,9 +45,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 }
 
 function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
-  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
+  if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
@@ -59,6 +57,8 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'bb'
   } else if (this.parseBool(user.straddle)) {
     return 'straddle'
+  } else if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
   } else {
     return 'none'
   }
