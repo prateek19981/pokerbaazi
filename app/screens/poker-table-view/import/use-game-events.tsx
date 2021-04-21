@@ -472,8 +472,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-set-user-avatar') {
-      if (table.userSeated) {
-        blocks.player.current && blocks.player.current.updateAvatar({ seatId: gameState.state?.userSeatId, avatarId: params })
+      if (table.userSeated && gameState.state?.userSeats) {
+        const currentUser = gameState.state.userSeats.find(seat => seat.seatId === gameState.state.userSeatId)
+        if (currentUser) currentUser.avatarId = params // Updating avatarId in game state also
+        blocks.player.current && blocks.player.current.updateAvatar({ seatId: gameState.state.userSeatId, avatarId: params })
       }
     }
 
