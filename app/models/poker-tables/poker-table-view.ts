@@ -173,12 +173,14 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   getPlayerStats: flow(function*(isTourney, userIds) {
-    const payload = {
-      gameType: isTourney ? 'tournament' : 'cash',
-      userId: userIds.join(),
-      miniGameType: self.gameType
+    if (userIds.length) {
+      const payload = {
+        gameType: isTourney ? 'tournament' : 'cash',
+        userId: userIds.join(),
+        miniGameType: self.gameType,
+      }
+      yield Api.getMyCareerStats(payload)
     }
-    yield Api.getMyCareerStats(payload)
   }),
 
   replaceTable: flow(function*(roomId: number) {

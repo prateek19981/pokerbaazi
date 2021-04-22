@@ -230,6 +230,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       blocks.player.current && blocks.player.current.show(time, joinSeat, gameState.state.userNotes)
 
+      table.getPlayerStats(gameState.state?.isTourney, [params.joinSeat.userId])
     }
 
     else if (event === 'table-player-status') {

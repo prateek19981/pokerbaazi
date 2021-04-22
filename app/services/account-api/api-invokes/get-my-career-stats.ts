@@ -17,7 +17,7 @@ export class MyCareerStats implements BaseApiHandler {
 
   async invoke(payload: any): Promise<{ msg: any; kind: any }> {
     const { gameType, userId, miniGameType = 0 } = payload
-    if (!userId.includes(',') && !miniGameType.includes(',')) {
+    if (!`${userId}`.includes(',') && !`${miniGameType}`.includes(',')) {
       const cachedData = cache[`${gameType}-${userId}-${miniGameType}`]
       if (cachedData) {
         if ((Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
