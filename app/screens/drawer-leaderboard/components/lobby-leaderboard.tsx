@@ -475,7 +475,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               />
             }
             {
-              floatView && currentUser.username
+              floatView && leaderboarduserlist.length && currentUser.username
                 ? <TouchableOpacity onPress={
                   () => {
                     if (currentUser.rank) {

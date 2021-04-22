@@ -66,7 +66,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.banners?.privateTablesList
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, isTimeout, list } = store.HomePrivateGames
+  const { isLoading, isFailed, isTimeout, list, maxTableCount } = store.HomePrivateGames
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -278,6 +278,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     </>
   )
 
+  const handleNavigateToCreateTableModal = () => {
+    if (list.length < maxTableCount) {
+      navigation.navigate('HomePrivateGamesCreateTableModal')
+    } else {
+      Alert.alert('Info', 'You have already created maximum tables. Please delete the previous one and then continue.')
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -296,7 +304,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <View style={styles.MarginHelper} />
       <TinyCarousel tournamentBanners={privateTablesListBanners} />
       <View style={styles.ActionButtonWrapper} >
-        <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }} activeOpacity={0.5} style={styles.ActionButton} >
+        <TouchableOpacity onPress={handleNavigateToCreateTableModal} activeOpacity={0.5} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
           <CustomImage source={createIcon} style={styles.Icon} />
         </TouchableOpacity>

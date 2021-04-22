@@ -56,14 +56,12 @@ export const HomePrivateGamesModel = types
     createPrivateTable: flow(function*(tableDetails) {
       if (self.list.length < self.maxTableCount) {
         const { gameType, bigBlind, gameId, maxBuyIn, minBuyIn, players, smallBlind } = tableDetails
-
         self.isCreateTableLoading = true
         const response = yield self.env.lobbyConnector.createPrivateTable(gameType, bigBlind, gameType, maxBuyIn, minBuyIn, players, smallBlind)
         self.isCreateTableLoading = false
         if (response.success) {
           if (response.tables) {
             self.list = [...self.list, response.tables]
-            self.maxTableCount = response.maxTableCount
             return response
           } else {
             self.rootStore.ToasterStore.addSnackbar(response.message, SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
