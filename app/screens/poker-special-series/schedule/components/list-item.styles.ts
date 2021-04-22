@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.black933,
     textShadowColor: colors.palette.yellow12,
     textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 2,
+    textShadowRadius: 1,
   },
 
   FeaturedCardText: {
@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
   },
 
   ContentPadding: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 13,
   } as ViewStyle,
 
   ContentPosition: {
@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
 
   MainContent: {
     height: '100%',
-    width: '60%',
+    width: '68%',
     justifyContent: 'space-between',
   },
 
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.black27,
-    width: '105%',
+    width: '125%',
   } as ViewStyle,
 
   ContentContainer: {

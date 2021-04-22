@@ -5,8 +5,8 @@ interface Point{
 }
 export interface OpenCardsRef{
     open: (time: number|null, cards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFinished: () => void) => void
-    highlight: (time: number|null, cards: string[], secondTime: boolean) => void
     reset: (time?: number|null) => void
+  updateCards: (frontDeckType: string, backDeckType: string) => void
 }
 
 interface Duration {
@@ -18,8 +18,6 @@ export interface OpenCardsProps {
     duration: Duration
     onAnimationStart?: () => void
     onAnimationEnd?: () => void
-    onHighlightAnimationStart?: () => void
-    onHighlightAnimationEnd?: () => void
     pointInitial?: Point
     pointOpened?: Point
     marginX?: number

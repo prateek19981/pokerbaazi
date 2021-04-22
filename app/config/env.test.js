@@ -121,9 +121,9 @@ module.exports = {
     chatBubble: enableBlocks || false,
     emoji: enableBlocks || false,
     handStrength: enableBlocks || false,
-    winningHand: enableBlocks || false,
     bountyChips: enableBlocks || false,
-    details: enableBlocks || false
+    details: enableBlocks || false,
+    rit: enableBlocks || false
   },
 
   ENABLED_MODALS: {

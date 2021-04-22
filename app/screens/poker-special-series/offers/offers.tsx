@@ -136,7 +136,6 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noDataFound`)}
       detail={translate(`emptyStateMessages.noOfferAvailable`)}
       lottieSource={noResultsImage}
       isLottie={false}

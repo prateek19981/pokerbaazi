@@ -129,7 +129,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                   ) : null }
                   {isTournyOnBreak ? (
                     <Text style={[styles.Contents, styles.touneyBreakText, styles.FS11]}>
-                      Tournament is currently on break
+                      Tournament is on break
                     </Text>)
                     : null }
                 </>

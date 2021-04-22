@@ -267,7 +267,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     } = props
 
     const animationRequests = useRequestAnimationFrames()
-    const visibleAll = useRef(new Animated.Value(0)).current
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const statusAnimated = null // Keeps reference of the animation running to show or hide badge
