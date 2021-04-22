@@ -32,30 +32,20 @@ function getUsersBalanceInfo(this: TableConnector, response: any) {
   return userInfo
 }
 
-function getRitMessage(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = { winningHand: null, isRITCardsOpen: true, timestamp: 0 }
-
-  if (this.parseBool(source.runItTwice)) {
-    result.winningHand = 'Run it twice'
-  }
-
-  result.timestamp = source.timestamp
-
-  return result
-}
-
 function processCollectChips(this: TableConnector, response: any) {
   const source = response.classObj
   const totalPot: any = { }
   const collectChips: any = { }
+  const ritMessage: any = { }
 
   const gamePots = getSplitPotsInfo.call(this, response)
   const usersBalance = getUsersBalanceInfo.call(this, response)
-  const ritMessage = getRitMessage.call(this, response)
 
   totalPot.gameTotalPotAmount = this.parseFloat(source.potAmount)
   totalPot.timestamp = source.timestamp
+
+  ritMessage.runItTwice = this.parseBool(source.runItTwice)
+  ritMessage.timestamp = source.timestamp
 
   collectChips.timestamp = source.timestamp
 
@@ -67,8 +57,8 @@ function processCollectChips(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
 
-  if (ritMessage.winningHand) {
-    this.fireAnimationEvent('table-winning-hand-show', ritMessage)
+  if (ritMessage.runItTwice) {
+    this.fireAnimationEvent('table-rit-show', ritMessage)
   }
 
   if (usersBalance.betChipsInfo.length) {

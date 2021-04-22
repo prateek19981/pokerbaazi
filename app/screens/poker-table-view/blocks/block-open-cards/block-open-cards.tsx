@@ -3,7 +3,7 @@ import { colors } from '@theme'
 import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
-import { distanceToTable, perspective, scaleRatio, size, styles } from './block-open-cards.styles'
+import { distanceToTable, perspective, scaleRatio, size } from './block-open-cards.styles'
 import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 import { CardType } from './components/card.props'
@@ -27,8 +27,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     const {
       onAnimationStart,
       onAnimationEnd,
-      onHighlightAnimationStart,
-      onHighlightAnimationEnd,
       pointInitial = { y: center.y + 120, x: center.x },
       pointOpened = { y: center.y - 14, x: center.x },
       marginX = 3,
@@ -364,10 +362,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           return cardRef.current?.setDeckType(frontDeckType, backDeckType)
         }
 
-        const setCardHighlight = (highlight: boolean) => {
-          return cardRef.current?.setHighlight(highlight)
-        }
-
         return {
           isOpen,
           template,
@@ -375,7 +369,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           cardRef,
           setCard,
           updateDeckType,
-          setCardHighlight,
           style: {
             shadow,
             card: { opacity, transform },
@@ -494,24 +487,9 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       })
     }, [cards.current])
 
-    const highlight = useCallback((time, bestHandCards, secondTime) => {
-      const indexes = bestHandCards
-        .map(bestHandCard => secondTime ? cards.current.lastIndexOf(bestHandCard) : cards.current.findIndex(card => card === bestHandCard))
-        .filter(index => index !== -1)
-
-      indexes.length && indexes.forEach(index => metadata.items[index].setCardHighlight(true))
-    },
-    [cards],
-    )
-
-    const removehighlight = () => {
-      metadata.items.forEach(meta => meta.setCardHighlight(false))
-    }
-
     const reset = useCallback((time = 0) => {
       const { reset, timeline } = metadata
       const cleanup = () => {
-        removehighlight()
         timeline.setValue(STEPS.START)
         reset.setValue(duration.OPEN_CARDS_RESET_START)
         metadata.items.forEach(meta => {
@@ -534,10 +512,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset, removehighlight }))
+    useImperativeHandle(ref, () => ({ open, updateCards, reset }))
 
-    /* Render
-    ------------------------------ */
     const renderCards = useMemo(() =>
       metadata.items.map((meta, key) =>
         <Card
@@ -551,7 +527,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           perspective={perspective}
           translateZValue={distanceToTable}
           animatedValue={meta.isOpen}
-          supportHighlight={true}
+          supportHighlight={false}
         />
       ), [])
 

@@ -45,7 +45,6 @@ export interface MoveChipsProps {
     updateTotalPotAmount: (totalPotAmount: number, hidePot: boolean) => void
     reset: () => void
   }>
-  isRit?: boolean
   duration: Duration
   points: PlayerPoints,
   onCollectAnimationStart?: () => void

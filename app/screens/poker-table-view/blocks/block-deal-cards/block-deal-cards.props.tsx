@@ -34,15 +34,12 @@ export interface DealCardsProps {
     dealCards: any
     openCards: any
     resetCards: any,
-    highlightCards: any,
   }>
   duration: DURATION_TYPE
   points: PlayerPoints
   blocksCommonValues?: BlocksCommonValues
   onOpenAnimationStart?: () => void
   onOpenAnimationEnd?: () => void
-  onHighlightAnimationStart?: () => void
-  onHighlightAnimationEnd?: () => void
   onRemoveAnimationStart?: () => void
   onRemoveAnimationEnd?: () => void
   onResetAnimationStart?: () => void
