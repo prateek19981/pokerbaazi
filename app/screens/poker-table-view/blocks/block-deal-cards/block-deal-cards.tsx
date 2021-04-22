@@ -184,7 +184,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           }}
           activeOpacity={1}
         >
-          <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight style={styles.Card} />
+          <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight={false} style={styles.Card} />
           <CustomImage ref={showCardIconRef} source={showCardIcon} style={styles.ShowCardIcon}/>
         </TouchableOpacity>
       </Animated.View>
@@ -303,7 +303,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       metadata.forEach(meta => {
         if (meta.cardRef.current) {
           meta.cardRef.current.setDim(false, duration.DEAL_CARDS_DIM, null)
-          meta.cardRef.current.setHighlight(false, duration.DEAL_CARDS_DIM, null)
           meta.showCardIconRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           meta.showCardSelected.current = false
           meta.setCard(null)
@@ -391,25 +390,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const highlightCards = (time, cards) => {
-      if (dealingStatus.current < 2) {
-        return null
-      }
-      const seatIDS = cards.map(card => card.seatId)
-      const winCards = { }
-      cards.forEach(user => { winCards[user.seatId] = user.userWinCards })
-
-      animationRequests('highlightCards', () => {
-        metadata
-          .filter(meta => seatIDS.includes(meta.seatID) && meta.face.current)
-          .forEach(meta => {
-            if (meta.cardRef.current && winCards[meta.seatID].includes(meta.face.current)) {
-              meta.cardRef.current.setHighlight(true, duration.DEAL_CARDS_DIM, time)
-            }
-          })
-      })
-    }
-
     const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
       metadata.forEach(meta => {
         if (meta.face.current && meta.face.current !== 'CB') {
@@ -441,9 +421,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             easing: Easing.linear,
           }).start(() => {
             seat.open.setValue(0)
-            metadata
-              .filter(meta => meta.seatID === seatId)
-              .forEach(meta => meta.cardRef.current && meta.cardRef.current.setHighlight(false, duration.DEAL_CARDS_DIM, null))
             onRemoveAnimationEnd && onRemoveAnimationEnd()
           })
         })
@@ -582,7 +559,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       metadata.forEach(meta => meta.showPercentage && meta.percentageRef.current && meta.seat.percentVisible.setValue(0))
     }).current
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards, showPercentage, resetPercentage }))
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, updateCards, showPercentage, resetPercentage }))
 
     const component = useMemo(
       () =>

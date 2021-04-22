@@ -190,7 +190,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.player.current && blocks.player.current.clean(false, false, true)
       blocks.dealCards.current && blocks.dealCards.current.resetPercentage()
       blocks.handStrength.current && blocks.handStrength.current.hide()
-      blocks.winningHand.current && blocks.winningHand.current.hide()
+      blocks.rit.current && blocks.rit.current.hide()
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
@@ -314,7 +314,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-move-chips-win-chips') {
       play('chipDistribution').then(() => {})
-      blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo, params.isRITWinner)
+      blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
     }
 
     else if (event === 'table-move-chips-collect-chips') {
@@ -355,15 +355,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-winner-show') {
       const winners = [...params.winnerInfo]
       params.winnerInfo = winners.map(winner => {
-        const winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-        winner.winnerProfit = winnerProfit
+        winner.winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState.state?.gameBigBlind, gameState.state?.isTourney)
         return winner
       })
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
-    }
-
-    else if (event === 'table-deal-cards-highlight') {
-      blocks.dealCards.current && blocks.dealCards.current.highlightCards(time, params.winnerInfo)
     }
 
     else if (event === 'table-deal-cards-open-cards') {
@@ -412,19 +407,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-open-cards-highlight') {
-      let secondTime = false
-      const bestHandCards = params.winnerInfo.reduce((prev, winner) =>
-        prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
-      if (ritWinningHand.length > 0) {
-        blocks.openCards.current && blocks.openCards.current.removehighlight()
-        secondTime = true
-      } else {
-        ritWinningHand = [...bestHandCards]
-      }
-      blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards, secondTime)
-    }
-
     else if (event === 'table-shift-seats') {
       points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
     }
@@ -437,13 +419,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.handStrength.current && blocks.handStrength.current.hide()
     }
 
-    else if (event === 'table-winning-hand-show') {
-      const isRITCardsOpen = params.isRITCardsOpen || (gameState.state.openCards)?.length > 5
-      blocks.winningHand.current && blocks.winningHand.current && blocks.winningHand.current.show(params.winningHand, isRITCardsOpen)
+    else if (event === 'table-rit-show') {
+      blocks.rit.current && blocks.rit.current.show()
     }
 
-    else if (event === 'table-winning-hand-hide') {
-      blocks.winningHand.current && blocks.winningHand.current.hide()
+    else if (event === 'table-rit-hide') {
+      blocks.rit.current && blocks.rit.current.hide()
     }
 
     else if (event === 'table-win-percentage') {

@@ -100,13 +100,13 @@ const PokerModalBuyInComponent = memo(
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loaderRef.current.setNativeProps({ animating: true })
+        loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
         addCashButtonRef.current.setNativeProps({ display: 'none' })
         closeButtonRef.current.setNativeProps({ display: 'none' })
       } else {
-        loaderRef.current.setNativeProps({ animating: false })
+        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         if (buyInData.reserveTimer) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -199,7 +199,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      loaderRef.current.setNativeProps({ animating: false })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
       onModalHide()
       if (buyInData.reserveTimer) {
         await unReserveSeat()

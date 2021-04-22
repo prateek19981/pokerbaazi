@@ -426,7 +426,7 @@ export const images = {
   'image_star_4': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/star-4.png')),
   'image_star_5': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/star-5.png')),
   'image_star_6': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/star-6.png')),
-  'image_winning_hand_background': getSource(require('../screens/poker-table-view/blocks/block-winning-hand/assets/winning-hand-background.png')),
+  'image_rit_background': getSource(require('../screens/poker-table-view/blocks/block-rit/assets/block-rit-background.png')),
   'image_streaks_bottom': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/streaks-bottom.png')),
   'image_streaks_top': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/streaks-top.png')),
   'image_winner_bottom_glow': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/winner-bottom-glow.png')),
