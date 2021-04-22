@@ -13,13 +13,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SubContainer: {
-    paddingHorizontal: 15 * Device.tableScale
+    paddingHorizontal: 15
   } as ViewStyle,
 
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    zIndex: 6,
+    // zIndex: 6,
     height: 450,
   } as ViewStyle,
 
@@ -37,8 +37,8 @@ export const styles = StyleSheet.create({
   RaiseContainer: {
     alignItems: 'center',
     position: 'absolute',
-    right: 15 * Device.tableScale,
-    bottom: 35 * Device.tableScale
+    right: 14,
+    bottom: 35,
   } as TextStyle,
 
   SliderContainer: {
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     borderTopEndRadius: 8,
     borderWidth: 2,
     width: 80,
-    borderBottomWidth: 0,
+    borderBottomWidth: 0
   } as TextStyle,
 
   SliderTextContainer: {
@@ -92,13 +92,13 @@ export const styles = StyleSheet.create({
   SliderButtonContainer: {
     position: 'absolute',
     top: '48%',
-    right: 110 * Device.tableScale,
+    right: 109,
     borderColor: colors.palette.grey4F,
     borderTopStartRadius: 8,
     borderBottomStartRadius: 8,
     borderWidth: 2,
     borderEndWidth: 0,
-    // zIndex: 6
+    // zIndex: 6,
   } as ViewStyle,
 
   AddButtonContainer: {
