@@ -93,7 +93,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         <View>
           <View style={styles.TourneyDetailContainer}>
             <Text style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</Text>
-            <Text style={styles.TourneyDate}>{moment(item.date).format('Do, MMM')}</Text>
+            <Text style={styles.TourneyDate}>{moment(item.date).format('Do MMM')}</Text>
           </View>
 
           <View style={styles.BreakLine} />

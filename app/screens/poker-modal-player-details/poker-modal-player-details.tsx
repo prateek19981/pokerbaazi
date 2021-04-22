@@ -205,15 +205,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setAvatarId(avatarId)
   }
 
-  const setStatisticsData = (data) => {
-    const { tournament, cash, noStatisticFound } = data
-    if (noStatisticFound) {
-      playerInfoModalRef.current.setStasticsData({})
-    } else {
-      playerInfoModalRef.current.setStasticsData(currGameState.current?.state?.isTourney ? tournament : cash)
-    }
-  }
-
   const show = async (seatId: number, gameState) => {
     currentUserSeatId.current = seatId
     currGameState.current = gameState
@@ -234,8 +225,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setStasticsLoader()
     showPlayerInfo()
     getPlayerNote()
-    const myCareerStats = await getMyCareerStats(screenId, gameType, userId, gameId)
-    setStatisticsData(myCareerStats)
+    const myCareerStats = await getMyCareerStats(screenId, gameType, [userId], [gameId])
+    const stats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
+    playerInfoModalRef.current.setStasticsData(stats)
   }
 
   const onInfoIconPress = useRef(field => {

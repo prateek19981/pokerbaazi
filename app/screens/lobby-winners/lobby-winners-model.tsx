@@ -48,6 +48,16 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
   const userName = route.params.userName
+  const statsInfo = [
+    [
+      { value: userData.totalWinnings, title: 'Total Cashes', img: totalWinning, isAmount: true },
+      { value: userData.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon }
+    ],
+    [
+      { value: userData.tournamentsCashed, title: 'Tournament cashed', svg: TournamentCashedAmount },
+      { value: userData.tournamentsPlayed, title: 'Tournaments Played', svg: TournamentsPlayed }
+    ],
+  ]
 
   useEffect(() => {
 
@@ -106,40 +116,23 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 Tournament Stats
             </Text>
           </View>
-
           <CardView style={styles.UserGameCareerContainter}>
-
-            <View style={styles.CareerMainView}>
-              <View style={styles.CareerOuterViewOne}>
-                <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                  <CustomImage source={totalWinning} style={styles.TotalWinning} />
-                  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
-                  <TouchableOpacity style={styles.CenteredRow}>
-                    <Text style={styles.LeaderboardDescription}>Total Cashes</Text>
-                    {/* <Icon style={styles.InfoIcon} name={'info-icon-big'} color={colors.palette.black00} size={10} /> */}
-                  </TouchableOpacity>
+            {statsInfo.map((row, rowIndex) => {
+              return (
+                <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                  {row.map((item, index) => {
+                    const Path = item.svg ? item.svg : item.img
+                    return (
+                      <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                        {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.TotalWinning} source={Path}/>}
+                        <Text style={styles.LeaderboardValues}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
+                        <Text style={styles.LeaderboardDescription}>{item.title}</Text>
+                      </View>
+                    )
+                  })}
                 </View>
-                <View style={styles.LeaderboardValuesContainer}>
-                  <TournamentCashedAmount height={30} width={30} />
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsCashed, true, false)}</Text>
-                  <Text style={styles.LeaderboardDescription}>No. of tournament cashed</Text>
-                </View>
-              </View>
-              <View style={styles.CareerOuterViewTwo}>
-                <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                  <TournamentsWon height={30} width={30} />
-
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsWon, false, true)}</Text>
-                  <Text style={styles.LeaderboardDescription}>Tournaments Won</Text>
-                </View>
-                <View style={styles.LeaderboardValuesContainer}>
-
-                  <TournamentsPlayed height={30} width={30} />
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsPlayed, true, true)}</Text>
-                  <Text style={styles.LeaderboardDescription}>Tournaments Played</Text>
-                </View>
-              </View>
-            </View>
+              )
+            })}
           </CardView>
           <View style={styles.RecentActivityContainer}>
             <Text style={[styles.LeaderboardName, styles.MB15]}>
