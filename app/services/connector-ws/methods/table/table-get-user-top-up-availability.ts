@@ -4,7 +4,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.userStake = this.parseFloat(source.balance)
+  result.userStake = this.parseFloat(source.pendingUserBalance)
   result.isTopUpAllowed = this.parseBool(source.topupLoad)
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
   result.gameMinBuyIn = this.parseFloat(source.minimumBuyIn)

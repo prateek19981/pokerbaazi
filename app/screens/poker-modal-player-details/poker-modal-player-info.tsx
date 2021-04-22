@@ -52,22 +52,22 @@ const getAvatarIcon = avatarId => {
 
 const formatStatsData = data => key => `${data[key] ?? 0}%`
 
-const tourneyProgress = () => (
-  <View style={styles.TourneyProgressView}>
-    <View style={styles.SeparateProgressView}>
-      <Text style={styles.ProgressTextOrange}>ITM - 18%</Text>
-      <Text style={styles.ProgressText}>% of Tourneys played</Text>
-    </View>
-    <View style={styles.SeparateProgressView}>
-      <Text style={styles.ProgressTextBlue}>FT - 50%</Text>
-      <Text style={styles.ProgressText}>% of ITM</Text>
-    </View>
-    <View style={styles.SeparateProgressView}>
-      <Text style={styles.ProgressTextGreen}>SHIP - 2%</Text>
-      <Text style={styles.ProgressText}>% of Ft</Text>
-    </View>
-  </View>
-)
+// const tourneyProgress = () => (
+//   <View style={styles.TourneyProgressView}>
+//     <View style={styles.SeparateProgressView}>
+//       <Text style={styles.ProgressTextOrange}>ITM - 18%</Text>
+//       <Text style={styles.ProgressText}>% of Tourneys played</Text>
+//     </View>
+//     <View style={styles.SeparateProgressView}>
+//       <Text style={styles.ProgressTextBlue}>FT - 50%</Text>
+//       <Text style={styles.ProgressText}>% of ITM</Text>
+//     </View>
+//     <View style={styles.SeparateProgressView}>
+//       <Text style={styles.ProgressTextGreen}>SHIP - 2%</Text>
+//       <Text style={styles.ProgressText}>% of Ft</Text>
+//     </View>
+//   </View>
+// )
 
 export const PlayerInfo = memo(
   forwardRef((props: PlayerInfoProps, ref) => {

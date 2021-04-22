@@ -2,13 +2,16 @@ import { TableConnector } from '../../connector'
 
 function processShowEmoji(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { emojiId: null, emojiSeatId: null, showOnAllPlayers: false, timestamp: 0 }
 
-  result.emojiId = this.parseInt(source.smilyId)
-  result.emojiSeatId = this.parseInt(source.tableIndex)
-  result.timestamp = response.classObj.timestamp
+  if (!this.parseBool(source.inTheMoney)) {
+    const result = { emojiId: null, emojiSeatId: null, showOnAllPlayers: false, timestamp: 0 }
 
-  this.fireAnimationEvent('table-emoji-show', result)
+    result.emojiId = this.parseInt(source.smilyId)
+    result.emojiSeatId = this.parseInt(source.tableIndex)
+    result.timestamp = response.classObj.timestamp
+
+    this.fireAnimationEvent('table-emoji-show', result)
+  }
 }
 
 async function sendEmoji(this: TableConnector, smileyId: number) {

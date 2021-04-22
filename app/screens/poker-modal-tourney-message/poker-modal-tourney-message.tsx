@@ -138,6 +138,7 @@ export const PokerModalTourneyMessage = memo(
                     multiline={true}
                     editable={false}
                     underlineColorAndroid={null}
+                    pointerEvents={'none'}
                   />
                 </View>
 
