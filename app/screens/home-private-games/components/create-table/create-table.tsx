@@ -132,8 +132,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
       navigation.goBack()
       const item = res.tables
       navigation.navigate('HomePrivateGamesShareTableModal', { item, created: true })
-    } else {
-      Alert.alert('Info', 'You have already created maximum tables. Please delete the previous one and then continue.')
     }
   }
 
