@@ -101,7 +101,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               { opacity: animatedValue },
             ]}>
               <View style={styles.AnimatedDetailsBox}>
-                {item.kycStatus === 'done' ? <Done style={styles.MB10} /> : <Pending style={styles.MB10} />}
+                {item.kycStatus.toLowerCase() === 'done' ? <Done style={styles.MB10} /> : <Pending style={styles.MB10} />}
                 <Text style={styles.FTDInfoText}>KYC</Text>
               </View>
               <View style={styles.AnimatedDetailsBox}>
