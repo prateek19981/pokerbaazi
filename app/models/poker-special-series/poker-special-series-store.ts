@@ -19,6 +19,7 @@ export const PokerSpecialSeriesModel = types
       const instance = axios.create({
         baseURL: config.APP_SPECIAL_SERIES.baseUrl,
         timeout: config.APP_SPECIAL_SERIES.timeout,
+        headers: { 'Cache-Control': 'no-cache' },
       })
       try {
         const resp = yield instance.get(config.APP_SPECIAL_SERIES.seriesFileName)
