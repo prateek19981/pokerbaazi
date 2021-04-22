@@ -14,7 +14,8 @@ const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.
 const COMMIT_MSG = 'Deploying $VERSION$'
 const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
-const IPA_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910'
+const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'
+const IPA_PROD_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104'
 
 process.env['VISUAL'] = 'nano'
 process.env['EDITOR'] = 'nano'
@@ -198,7 +199,7 @@ async function saveChanges() {
 
     if (config.mode === 'hard') {
       const APK_URL = config.type === 'release' ? APK_RELEASE_URL : APK_STAGING_URL
-      update['ipa_url'] = IPA_URL
+      update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
       update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
     }
 
