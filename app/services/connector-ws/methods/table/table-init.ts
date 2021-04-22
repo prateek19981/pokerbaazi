@@ -469,7 +469,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.message = 'In the money'
         gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
-        const emojiState = { emojiId: 10, showOnAllPlayers: true, timestamp: source.timestamp }
+        const emojiState = { emojiId: 9, showOnAllPlayers: true, timestamp: source.timestamp }
 
         this.fireAnimationEvent('table-emoji-show', emojiState)
 
