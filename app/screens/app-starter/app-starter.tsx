@@ -71,12 +71,14 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
-    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+    url: Device.isRelease
+      ? (Device.isIOS ? config.UPDATE_VERSION_URL_RELEASE_IOS : config.UPDATE_VERSION_URL_RELEASE_ANDROID)
+      : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
     history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
     provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
     enabled: {
-      apk: Device.isAndroid && !Device.isDebug,
-      ipa: Device.isIOS && !Device.isDebug,
+      apk: !Device.isDebug && Device.isAndroid,
+      ipa: !Device.isDebug && Device.isIOS,
       app: !Device.isDebug && !Device.isRelease,
     }
   }), [config])
@@ -201,7 +203,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const onLaterPress = useCallback(async () => {
     setShowUpdateModal(false)
-    await update.skip()
     hide()
   }, [])
 
