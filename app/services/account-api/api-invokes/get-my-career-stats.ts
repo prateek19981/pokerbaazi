@@ -7,7 +7,7 @@ const percentValue = (value) => {
   const percentage = +(value * 100).toFixed(0)
   return percentage
 }
-const cache = new Map()
+const cache = {}
 const CACHE_AGE = 30 * 60
 
 export class MyCareerStats implements BaseApiHandler {
@@ -17,17 +17,15 @@ export class MyCareerStats implements BaseApiHandler {
 
   async invoke(payload: any): Promise<{ msg: any; kind: any }> {
     const { gameType, userId, miniGameType = 0 } = payload
-    const cachedData = cache.get(`${gameType}-${userId}-${miniGameType}`)
-    if (cachedData) {
-      if ((Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
-        return { kind: cachedData.kind, msg: cachedData.msg }
-      } else {
-        return await this.getCareerStats(payload)
+    if (!userId.includes(',') && !miniGameType.includes(',')) {
+      const cachedData = cache[`${gameType}-${userId}-${miniGameType}`]
+      if (cachedData) {
+        if ((Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
+          return { kind: cachedData.kind, msg: cachedData.msg }
+        }
       }
-    } else {
-      return await this.getCareerStats(payload)
     }
-
+    return await this.getCareerStats(payload)
   }
 
   async getCareerStats(payload: any): Promise<APIResult> {
@@ -37,7 +35,17 @@ export class MyCareerStats implements BaseApiHandler {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
-    cache.set(`${gameType}-${userId}-${miniGameType}`, { kind: 'ok', msg: data, cachedTime: Date.now() })
+    const userData = data?.userData
+    if (userData) {
+      for (const userId in userData) {
+        const userStats = userData[userId]
+        if (userStats) {
+          for (const miniGameType in userStats) {
+            cache[`${gameType}-${userId}-${miniGameType}`] = { kind: 'ok', msg: data, cachedTime: Date.now() }
+          }
+        }
+      }
+    }
     return { kind: 'ok', msg: data }
   }
 

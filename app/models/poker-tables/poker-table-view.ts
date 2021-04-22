@@ -6,6 +6,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import EventEmitter from "events"
 import { EventQueueManager } from './event-queue-manager'
 import { Device } from '@utils'
+import { Api } from '../../services/account-api/network/api'
 
 const EVENT_EXEC_TIMEOUT = 5000
 
@@ -169,6 +170,15 @@ const pokerTableModelHooks = (self) => ({
   initialize: flow(function*() {
     yield self.connector.init(self.isReplacingTable)
     self.setReplacingTable(false)
+  }),
+
+  getPlayerStats: flow(function*(isTourney, userIds) {
+    const payload = {
+      gameType: isTourney ? 'tournament' : 'cash',
+      userId: userIds.join(),
+      miniGameType: self.gameType
+    }
+    yield Api.getMyCareerStats(payload)
   }),
 
   replaceTable: flow(function*(roomId: number) {

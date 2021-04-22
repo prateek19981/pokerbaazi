@@ -84,7 +84,6 @@ interface PokerModalPlayerDetails {
 
 export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref) => {
   const store = useStores()
-  const { getMyCareerStats } = store.MyCareerStore
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
@@ -225,7 +224,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     playerInfoModalRef.current.setStasticsLoader()
     showPlayerInfo()
     getPlayerNote()
-    const myCareerStats = await getMyCareerStats(screenId, gameType, [userId], [gameId])
+    const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId])
     const stats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
     playerInfoModalRef.current.setStasticsData(stats)
   }

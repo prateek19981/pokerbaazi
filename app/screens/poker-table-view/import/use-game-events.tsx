@@ -172,6 +172,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
       blocks.details.current && blocks.details.current.setData(params)
 
+      table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
+
     }
 
     else if (event === 'table-reset' || event === 'table-connect') {
