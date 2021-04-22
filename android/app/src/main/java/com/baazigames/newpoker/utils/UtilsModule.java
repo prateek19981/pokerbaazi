@@ -7,6 +7,9 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 
 import java.io.File;
+import java.util.Date;
+
+import io.sentry.Sentry;
 
 public class UtilsModule extends ReactContextBaseJavaModule {
 
@@ -53,6 +56,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
 
   @ReactMethod
   public void clearAndroidCache() {
+    long startTime = new Date().getTime();
     File cacheDirectory = appContext.getCacheDir();
     if(cacheDirectory != null && cacheDirectory.getParent() != null) {
       File applicationDirectory = new File(cacheDirectory.getParent());
@@ -60,6 +64,9 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     }
     File externalCacheDirectory = appContext.getExternalCacheDir();
     clearCache(externalCacheDirectory);
+
+    long endTime = new Date().getTime();
+    Sentry.captureMessage("Time taken for clearing cache : " + (endTime - startTime));
   }
 
   @Override
