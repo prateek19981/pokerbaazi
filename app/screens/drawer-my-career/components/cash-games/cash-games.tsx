@@ -12,23 +12,28 @@ const ScreenId = 'MyCareer.CashGame'
 
 export const CashGames = observer(() => {
   const rootStore = useStores()
-  const { getMyCareerStats, cashPercentage, isStatsLoading, showDialog } = rootStore.MyCareerStore
+  const { getMyCareerStats, isStatsLoading, showDialog, data } = rootStore.MyCareerStore
   const { userId } = rootStore.AuthDetails
+  const payload = {
+    gameType: 'cash',
+    userId: [userId],
+    miniGameType: ['0']
+  }
   const {
-    vpip,
-    pfr,
-    wtsd,
-    wsd,
-    steal,
-    checkRaise,
-    threeBet,
-    foldToThreeBet,
-    cbet,
-    foldToCbet
-  } = cashPercentage
+    vpip = 0,
+    pfr = 0,
+    wtsd = 0,
+    wsd = 0,
+    steal = 0,
+    checkRaise = 0,
+    threeBet = 0,
+    foldToThreeBet = 0,
+    cbet = 0,
+    foldToCbet = 0
+  } = data?.[payload.gameType]?.[payload.userId[0]]?.[payload.miniGameType[0]] || {}
   useToaster(ScreenId, rootStore.MyCareerStore)
 
-  useEffect(() => { getMyCareerStats(ScreenId, 'cash', userId, 0) }, [])
+  useEffect(() => { getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType) }, [])
 
   const openVPIPModal = () => {
     showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')

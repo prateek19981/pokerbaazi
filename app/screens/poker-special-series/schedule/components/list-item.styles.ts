@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.black27,
-    width: '135%',
+    width: '105%',
   } as ViewStyle,
 
   ContentContainer: {

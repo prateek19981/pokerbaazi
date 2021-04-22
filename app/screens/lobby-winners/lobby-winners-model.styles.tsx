@@ -105,7 +105,30 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   UserGameCareerContainter: {
-    marginTop: 15,
+    paddingHorizontal: 4,
+    paddingVertical: 3,
+    marginTop: 15
+  } as ViewStyle,
+
+  InfoDataRowWrapper: {
+    height: 110,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  DataItemContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  LeftBorder: {
+    borderLeftColor: colors.palette.greyEDE,
+    borderLeftWidth: 1
+  } as ViewStyle,
+
+  TopBorder: {
+    borderTopColor: colors.palette.greyEDE,
+    borderTopWidth: 1
   } as ViewStyle,
 
   CareerMainView: {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { deeplinkNavigate, Device } from '@utils'
+import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './info.style'
@@ -44,7 +44,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
             <View style={styles.CountDownContainer}>
               <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
               <CountDown
-                timeLeft={(Number(new Date(info.countdownSection.countdownEndTime)) - Date.now()) / 1000}
+                timeLeft={(converToLocalTimestamp(info.countdownSection.countdownEndTime).getTime() - Date.now()) / 1000}
                 onFinish={() => console.log('Finished')}
               />
             </View>

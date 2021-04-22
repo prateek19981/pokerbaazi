@@ -22,8 +22,8 @@ const ScheduleListItemComponent = props => {
     icon,
   } = props
 
-  const date = getDate(currentDate)
-  const time = getTime(currentDate)
+  const date = getDate(currentDate, true)
+  const time = getTime(currentDate, true)
 
   return (
     <View style={styles.Container}>
@@ -34,7 +34,7 @@ const ScheduleListItemComponent = props => {
           </View>
           <View style={[styles.MainContent, featured && { height: 58 }]}>
             <View>
-              <Text numberOfLines={1} style={[styles.ContentHeader, featured && styles.FeaturedCardHeaderText]}>
+              <Text numberOfLines={2} style={[styles.ContentHeader, featured && styles.FeaturedCardHeaderText]}>
                 {gameCardTitle}
               </Text>
             </View>

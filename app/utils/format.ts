@@ -148,13 +148,26 @@ const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ]
 
-export const getDate = (timestamp) => {
-  return `${new Date(timestamp).getDate()} ${monthNames[new Date(timestamp).getMonth()]}`
+export const converToLocalTimestamp = (timestamp) => {
+  const _timestamp = new Date(timestamp)
+  return new Date(_timestamp.getTime() + _timestamp.getTimezoneOffset() * 60000) }
+
+export const getDate = (timestamp, convertToLocal = false) => {
+  let _timestamp = new Date(timestamp)
+  if (convertToLocal) {
+    _timestamp = converToLocalTimestamp(timestamp)
+
+  }
+  return `${new Date(_timestamp).getDate()} ${monthNames[new Date(_timestamp).getMonth()]}`
 }
 
-export const getTime = (timestamp) => {
-  const hours = new Date(timestamp).getHours()
-  let minutes = String(new Date(timestamp).getMinutes())
+export const getTime = (timestamp, convertToLocal = false) => {
+  let _timestamp = new Date(timestamp)
+  if (convertToLocal) {
+    _timestamp = converToLocalTimestamp(timestamp)
+  }
+  const hours = new Date(_timestamp).getHours()
+  let minutes = String(new Date(_timestamp).getMinutes())
   if (minutes.length === 1) {
     minutes = `0${minutes}`
   }

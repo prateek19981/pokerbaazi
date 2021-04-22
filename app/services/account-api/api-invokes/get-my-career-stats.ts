@@ -46,23 +46,27 @@ export class MyCareerStats implements BaseApiHandler {
     if (error) {
       return { error }
     } else {
-      const data = response?.data?.ratios || []
-      const percentData = {}
-      data.map((ratios) => {
-        percentData[ratios.mini_game_type] = {
-          vpip: percentValue(ratios.vpip),
-          pfr: percentValue(ratios.pfr),
-          wtsd: percentValue(ratios.wtsd),
-          wsd: percentValue(ratios.wsd),
-          steal: percentValue(ratios.steal),
-          checkRaise: percentValue(ratios.check_raise),
-          threeBet: percentValue(ratios['3bet']),
-          foldToThreeBet: percentValue(ratios.fold_to_3bet),
-          cbet: percentValue(ratios.cbet),
-          foldToCbet: percentValue(ratios.fold_to_cbet)
-        }
+      const { data = [] } = response || {}
+      const userData = {}
+      data.map((user) => {
+        const percentData = {}
+        user.ratios.map((ratios) => {
+          percentData[ratios.mini_game_type] = {
+            vpip: percentValue(ratios.vpip),
+            pfr: percentValue(ratios.pfr),
+            wtsd: percentValue(ratios.wtsd),
+            wsd: percentValue(ratios.wsd),
+            steal: percentValue(ratios.steal),
+            checkRaise: percentValue(ratios.check_raise),
+            threeBet: percentValue(ratios['3bet']),
+            foldToThreeBet: percentValue(ratios.fold_to_3bet),
+            cbet: percentValue(ratios.cbet),
+            foldToCbet: percentValue(ratios.fold_to_cbet)
+          }
+        })
+        userData[user.user_id] = percentData
       })
-      return { percentData }
+      return { userData }
     }
   }
 }

@@ -22,31 +22,36 @@ export const Tournaments = observer(() => {
   const rootStore = useStores()
   const { userData, fetchUserDetails, isLoading } = rootStore.WinnersStore
   const { userId } = rootStore.AuthDetails
-  const { getMyCareerStats, tournamentPercentage, isStatsLoading, showDialog } = rootStore.MyCareerStore
+  const { getMyCareerStats, isStatsLoading, showDialog, data } = rootStore.MyCareerStore
   const {
     totalWinnings,
     tournamentsWon,
     tournamentsCashed,
     tournamentsPlayed,
   } = userData
+  const payload = {
+    gameType: 'tournament',
+    userId: [userId],
+    miniGameType: ['0']
+  }
   const {
-    vpip,
-    pfr,
-    wtsd,
-    wsd,
-    steal,
-    checkRaise,
-    threeBet,
-    foldToThreeBet,
-    cbet,
-    foldToCbet
-  } = tournamentPercentage
+    vpip = 0,
+    pfr = 0,
+    wtsd = 0,
+    wsd = 0,
+    steal = 0,
+    checkRaise = 0,
+    threeBet = 0,
+    foldToThreeBet = 0,
+    cbet = 0,
+    foldToCbet = 0
+  } = data?.[payload.gameType]?.[payload.userId[0]]?.[payload.miniGameType[0]] || {}
   useToaster(ScreenId, rootStore.MyCareerStore)
   useToaster(ScreenId, rootStore.WinnersStore)
 
   useEffect(() => {
     (async () => {
-      await getMyCareerStats(ScreenId, 'tournament', userId, 0)
+      await getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType)
       await fetchUserDetails(ScreenId, userId)
     })()
   }, [])
@@ -120,7 +125,7 @@ export const Tournaments = observer(() => {
       { value: tournamentsWon, title: 'Tournaments Won', svg: Medal }
     ],
     [
-      { value: tournamentsCashed, title: 'No. of tournament cashed', svg: Trophy },
+      { value: tournamentsCashed, title: 'Tournament cashed', svg: Trophy },
       { value: tournamentsPlayed, title: 'Tournaments Played', svg: Cup }
     ],
   ]
