@@ -86,7 +86,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
               <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.white} />
             </View>
-            <Text style={styles.IndiaKhelgaText}>#RaiseYourGame</Text>
+            <Text style={styles.IndiaKhelgaText}>India's Biggest Poker Platform</Text>
           </View>
           <View style={styles.MiddleContainer}>
             <View style={styles.CarouselOuterContainer}>
