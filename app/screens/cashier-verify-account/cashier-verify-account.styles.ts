@@ -218,7 +218,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.black00,
     alignSelf: 'center',
     paddingTop: 20,
-    paddingBottom: 25
+    paddingHorizontal: 10,
+    paddingBottom: 25,
+    textAlign: 'center'
   },
 
   ContainerSubmitButton: {

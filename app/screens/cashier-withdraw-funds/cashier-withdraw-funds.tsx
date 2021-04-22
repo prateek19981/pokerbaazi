@@ -375,7 +375,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               {balanceMechanicsCardView()}
             </View>
           </ScrollView>
-          <OtpModal
+          {isOTPDialogOpen[ScreenID] && <OtpModal
             enabled={isOTPDialogOpen[ScreenID]}
             phoneNo={String(personalInformation.mobile)}
             email={personalInformation.email}
@@ -383,7 +383,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             onResend={otpRequest}
             onClose={() => { toggleOTPDialog(ScreenID, false) }}
             isIncorrectOtp={otpError}
-          />
+          />}
         </>
       )}
       <TdsDialog

@@ -233,7 +233,15 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
           </View></>)}
           {/* <Text style={styles.NoteContainer}><Text style={styles.NoteText}>Note: </Text>To change your email address details, kindly contact us at support@pokerbaazi.com</Text> */}
         </ScrollView>
-
+        {isDialogOpen ? <OtpModal
+          enabled={isDialogOpen}
+          phoneNo={''}
+          email={email}
+          onOTPSubmit={onOtpSubmitHandler}
+          onResend={onResendHandler}
+          onClose={onCloseHandler}
+          isIncorrectOtp={otpError}
+        /> : null}
         <ConfirmationModal
           email={email}
           visible={confirmDialogVisible}
@@ -242,15 +250,6 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
             setConfirmDialogVisible(false)
           }}
           onModalClose={() => setConfirmDialogVisible(false)}
-        />
-        <OtpModal
-          enabled={isDialogOpen}
-          phoneNo={''}
-          email={email}
-          onOTPSubmit={onOtpSubmitHandler}
-          onResend={onResendHandler}
-          onClose={onCloseHandler}
-          isIncorrectOtp={otpError}
         /></>)}
     </View>
   )

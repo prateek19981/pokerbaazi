@@ -10,7 +10,17 @@ import { secureMail, secureMobileNo, validate } from '@utils'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 
-export const Otp = props => {
+interface OtpProps {
+  isFocused?: boolean
+  username?: string
+  password?: string
+  onOTPFilled?: (value: string) => void
+  message?: string
+  resetOTP?: boolean
+  autoFocussed?: boolean
+}
+
+export const Otp: Component<OtpProps> = memo(props => {
   const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
@@ -77,7 +87,7 @@ export const Otp = props => {
         } else {
           setInput('')
           setValue('')
-          // Keyboard.dismiss()
+          Keyboard.dismiss()
         }
       })
 
@@ -135,7 +145,7 @@ export const Otp = props => {
       {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
     </View>
   )
-}
+})
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
   const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {} } = props

@@ -153,7 +153,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             <CardView style={styles.CommissionInputCard}>
               <BetterInput
                 placeholder={'Amount'}
-                descriptiveText={'You can either withdraw all with 5% fee or transfer to poker wallet'}
+                descriptiveText={'You can either withdraw all with 5% tds or transfer to poker wallet'}
                 maxLength={Math.max(String(CashierStore.commission).length, 6)}
                 returnKeyType={'done'}
                 keyboardType={'number-pad'}
@@ -211,7 +211,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </CardView>
           </View>
         </ScrollView>}
-      <OtpModal
+      {isOTPDialogOpen[ScreenID] && <OtpModal
         enabled={isOTPDialogOpen[ScreenID]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
@@ -219,7 +219,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         onResend={otpRequest}
         onClose={() => { toggleOTPDialog(ScreenID, false) }}
         isIncorrectOtp={otpError}
-      />
+      />}
       <TdsDialog
         show={isTDSDialogOpen}
         onClose={() => { toggleTDSDialog(false) }}

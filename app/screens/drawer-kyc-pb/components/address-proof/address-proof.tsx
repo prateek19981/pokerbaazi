@@ -40,7 +40,7 @@ const DEFAULT_OPTION = { label: 'Select', value: '' }
 const ScreenID = 'KycPB'
 
 const REQUIRED_MESSAGE = 'Field is required'
-const CODE_LENGTH = { min: 10, max: 18 }
+const CODE_LENGTH = { min: 10, max: 15 }
 
 const accountConstraints = {
   documentType: {
