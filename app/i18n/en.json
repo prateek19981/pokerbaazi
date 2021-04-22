@@ -282,7 +282,20 @@
     "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table"
   },
   "tableTourneyMessages": {
-    "handStarting": "Lorem ipsum"
+    "handStarting": "Lorem ipsum",
+    "normalBlindsUp": "Blinds Up",
+    "finalLevelRebuysBlindsUp": "Blinds Up (Final level for rebuys)",
+    "multidayLastLevel": "Last Level. Survivors will continue with remaining stack in Flight 2",
+    "multidayPlayersRemaining": "Players left: __PLAYERS_LEFT__. Flight ends when __PLAYERS_THRESHOLD__ players remain",
+    "breakStarting": "Break will start when hands on all tables are finished",
+    "tournamentFinished": "Tournament finished",
+    "handForHand": "Hand for Hand",
+    "handForHandInfoTitle": "Hand for Hand",
+    "handForHandInfoDecription": "During a hand for hand, hands on all tables are synchronized. Each hand begins on every table starts at the same time",
+    "normalBubble": "Prize Bubble",
+    "finalBubble": "Final Table Bubble",
+    "inTheMoney": "In The Money",
+    "tableClosed": "Table closed"
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",

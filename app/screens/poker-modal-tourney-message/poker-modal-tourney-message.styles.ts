@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 77,
+    minHeight: 84,
     width: 219,
     backgroundColor: colors.palette.blue3B,
     borderRadius: 8,
@@ -27,9 +27,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 25,
     top: 0,
-    // bottom: 0,
     left: 0,
     right: 0,
+    marginTop: 2,
+    marginBottom: 6
   } as ViewStyle,
 
   HeaderLabel: {
@@ -45,13 +46,15 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 13,
     textAlign: 'center',
-    marginHorizontal: 14,
+    marginHorizontal: 10,
   } as TextStyle,
 
   MessageContainer: {
     // height: 90,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 10
   } as ViewStyle,
 
   MessageIcon: {
@@ -76,7 +79,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalBackdropContainer: {
-    height: 84,
+    height: null,
     width: 219,
     zIndex: 9
   } as ViewStyle,

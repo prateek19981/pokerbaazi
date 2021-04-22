@@ -10,7 +10,16 @@ import React, {
   useState,
   Ref,
 } from 'react'
-import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
+import {
+  ActivityIndicator,
+  Animated,
+  Text,
+  TouchableOpacity,
+  View,
+  StatusBar,
+  TextInput,
+  NativeModules,
+} from 'react-native'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
@@ -210,6 +219,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
 
     if (updateInfo) {
+      Device.isAndroid && NativeModules.AndroidUtils.clearAndroidCache()
       timeline.setValue(1)
       setShowUpdateModal(true)
       setUpdateInfo(updateInfo)

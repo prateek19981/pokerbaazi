@@ -89,4 +89,10 @@ export const styles = StyleSheet.create({
     bottom: 0,
   } as ViewStyle,
 
+  HowItWorksContainer: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  } as ViewStyle,
+
 })

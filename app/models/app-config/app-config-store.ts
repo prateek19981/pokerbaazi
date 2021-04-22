@@ -6,14 +6,16 @@ import { Sentry } from '@services'
 export const AppConfigData = {
   banners: {},
   tinyCarousel: {},
-  tournamentTabs: {}
+  tournamentTabs: {},
+  referFriendBanner: {}
 }
 
 export const AppConfigModel = types
   .model('AppConfig', {
     banners: types.maybe(types.frozen()),
     tinyCarousel: types.maybe(types.frozen()),
-    tournamentTabs: types.maybe(types.frozen())
+    tournamentTabs: types.maybe(types.frozen()),
+    referFriendBanner: types.maybe(types.frozen())
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -27,6 +29,7 @@ export const AppConfigModel = types
         self.banners = response?.data?.banners
         self.tinyCarousel = response?.data?.tinyCarousel
         self.tournamentTabs = response?.data?.tournamentTabs
+        self.referFriendBanner = response?.data?.referFriendBanner
       } catch (err) {
         Sentry.log(JSON.stringify({ err }))
         // console.log(err)

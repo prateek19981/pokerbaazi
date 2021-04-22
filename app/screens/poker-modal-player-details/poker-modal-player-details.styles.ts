@@ -359,7 +359,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotesPlaceholder: {
-    color: colors.palette.grey83,
+    color: colors.palette.white,
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
@@ -436,6 +436,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
+    color: colors.palette.white,
   } as TextStyle,
 
   StaticNoteText: {

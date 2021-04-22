@@ -5,7 +5,7 @@ export const URL = {
   "BALANCE_MECHANICS": "https://www.pokerbaazi.com/faq",
   "PROMOTIONS_OFFERS": "https://www.pokerbaazi.com/promotions",
   "REWARDS": "https://www.pokerbaazi.com/baazi-rewards-info",
-  "HOW_TO_PLAY_POKER": "https://www.pokerbaazi.com/gameplay-tutorial",
+  "HOW_TO_PLAY_POKER": "https://mobile.pokerbaazi.com/static-web/how-to-play.html",
   "HELP_DESK": "https://www.pokerbaazi.com/faq",
   "POKERBAAZI_SCHOOL": "https://www.pokerbaazischool.com",
   "SECURITY_PP": "https://www.pokerbaazi.com/privacy-policy",

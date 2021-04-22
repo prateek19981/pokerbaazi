@@ -17,9 +17,6 @@ export interface DrawerMyInfoModalProps {
   route?: any
 }
 
-/**
- * Describe your component here
- */
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
@@ -65,7 +62,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
     return (
       <CardView style={styles.Footer}>
         <Button
-          title= {'APPLY'}
+          title="APPLY"
           type="solid"
           disabled={currentSelectedIcon === personalInformation.avatarImg}
           buttonStyle={styles.ButtonContainer}
