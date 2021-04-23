@@ -102,8 +102,8 @@ export const PokerModalTourneyMessage = memo(
 
     const onPressHandStarting = useRef(() => {
       commonModalRef.current.show({
-        message: translate('tableTourneyMessages.handStarting'),
-        buttons: [{ label: 'Okay', handler: commonModalRef.current.hide }, { label: 'Cancel', handler: commonModalRef.current.hide }]
+        message: translate('tableTourneyMessages.handForHandInfoDescription'),
+        buttons: [{ label: 'Okay', handler: commonModalRef.current.hide }]
       })
     }).current
 
