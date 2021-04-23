@@ -125,7 +125,7 @@ export const Tournaments = observer(() => {
       { value: tournamentsWon, title: 'Tournaments Won', svg: Medal }
     ],
     [
-      { value: tournamentsCashed, title: 'Tournament cashed', svg: Trophy },
+      { value: tournamentsCashed, title: 'Tournaments Cashed', svg: Trophy },
       { value: tournamentsPlayed, title: 'Tournaments Played', svg: Cup }
     ],
   ]

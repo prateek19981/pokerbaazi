@@ -10,6 +10,17 @@ export const styles = StyleSheet.create({
     marginTop: 11
   } as ViewStyle,
 
+  AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0
+  } as ViewStyle,
+
   PickerStyle: {
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB,

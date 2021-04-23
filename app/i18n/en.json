@@ -101,6 +101,7 @@
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed",
+    "selfExclusionDateShouldGreater": "Date must be greater than today",
     "addCashInvalidOfferCode": "Invalid deposit code",
     "addCashAlredayRedeemedCode": "This deposit code has already been redeemed",
     "touramentTicketAlredayRedeemedCode": "You already have a ticket to the tournament associated with this code",

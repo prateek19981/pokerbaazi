@@ -20,7 +20,7 @@ const PokerBreakStore = types
   })
   .volatile(() => ({
     isPokerBreakDataLoading: true,
-    isPostPokerBreakDataLoading: true,
+    isPostPokerBreakDataLoading: false,
     isSelfExcluded: false,
     selectedOption: { label: '', value: '' }
   }))
@@ -89,7 +89,11 @@ const PokerBreakStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         uppdateSelfExclusionStatus(true)
       } catch (error) {
-        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.selfExclusionFailed' }
+        let errorMessage = 'accountApi.selfExclusionFailed'
+        if (error.code === 422063) {
+          errorMessage = 'accountApi.selfExclusionDateShouldGreater'
+        }
+        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMessage }
         self.isPostPokerBreakDataLoading = false
         Sentry.log(JSON.stringify({ error: snackbarData }))
         self.snackbars.put(snackbarData)
