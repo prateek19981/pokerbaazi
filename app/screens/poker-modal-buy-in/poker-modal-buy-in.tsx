@@ -393,9 +393,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   const currGameState = useRef(null)
 
   const resetTimer = useRef(() => {
-    buyInModalRef.current.setCountDown(0)
+    buyInModalRef.current && buyInModalRef.current.setCountDown(0)
     timer.current && clearInterval(timer.current)
-    buyInModalRef.current.hide()
+    buyInModalRef.current && buyInModalRef.current.hide()
   }).current
 
   const [data, setData] = useState({
@@ -441,30 +441,30 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
-    buyInModalRef.current.setMessageCode(messageCode)
+    buyInModalRef.current && buyInModalRef.current.setMessageCode(messageCode)
 
-    if (userStake || userStake === 0) { buyInModalRef.current.setBalance(userStake) }
+    if (userStake || userStake === 0) { buyInModalRef.current && buyInModalRef.current.setBalance(userStake) }
 
-    buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
-    buyInModalRef.current.setReserveTimer(reserveSeatTimer)
+    buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
+    buyInModalRef.current && buyInModalRef.current.setReserveTimer(reserveSeatTimer)
 
     if (reserveSeatTimer) {
-      buyInModalRef.current.setMinBuyInRef(roundedMinBuyIn)
-      buyInModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
-      buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
-      buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
-      buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setMinBuyInRef(roundedMinBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
 
       let count = reserveSeatTimer
-      buyInModalRef.current.setCountDown(count)
+      buyInModalRef.current && buyInModalRef.current.setCountDown(count)
 
       timer.current = setInterval(() => {
-        if (count > 0) { buyInModalRef.current.setCountDown(count--) }
+        if (count > 0) { buyInModalRef.current && buyInModalRef.current.setCountDown(count--) }
         else { resetTimer() }
       }, 1000)
     }
 
-    buyInModalRef.current.setIsLoading(false)
+    buyInModalRef.current && buyInModalRef.current.setIsLoading(false)
   }).current
 
   const setBuyInData = (data) => {
@@ -475,7 +475,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       updateModalUI(data)
     } else {
       resetTimer()
-      buyInModalRef.current.hide()
+      buyInModalRef.current && buyInModalRef.current.hide()
     }
   }
 
@@ -487,11 +487,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, '!')
     StatusBar.setHidden(false)
     currGameState.current = gameState
-    buyInModalRef.current.setIsLoading(true)
-    buyInModalRef.current.show()
+    buyInModalRef.current && buyInModalRef.current.setIsLoading(true)
+    buyInModalRef.current && buyInModalRef.current.show()
 
     joinGameInPressed.current = false
-    buyInModalRef.current.setReserveSeatMessage('')
+    buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage('')
 
     const {
       gameBigBlind,
@@ -529,7 +529,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()
-    buyInModalRef.current.hide()
+    buyInModalRef.current && buyInModalRef.current.hide()
   }
 
   useEffect(() => {

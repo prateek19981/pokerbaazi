@@ -47,14 +47,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const resetTimer = useRef(() => {
     isAutoRebuy.current = false
     setCountDown(0)
-    countDownRef.current.setNativeProps({ text: '' })
+    countDownRef.current && countDownRef.current.setNativeProps({ text: '' })
     timerRef.current && clearInterval(timerRef.current)
     timerRef.current = null
   }).current
 
   const hide = () => {
     resetTimer()
-    reBuyRef.current.hide()
+    reBuyRef.current && reBuyRef.current.hide()
   }
 
   const cancelRebuy = async () => {
@@ -99,7 +99,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const show = (data) => {
     if (data.isReBuyAllowed) {
       setData(data)
-      reBuyRef.current.show()
+      reBuyRef.current && reBuyRef.current.show()
     } else {
       hide()
       store.ToasterStore.addSnackbar(`${data.message}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
