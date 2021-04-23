@@ -255,9 +255,9 @@ export const Tournaments = observer(() => {
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
   return (
     <TouchableOpacity onPress={onPress} style={styles.CenteredRow}>
-      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={10} />}
+      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
       <Text numberOfLines={1} style={textStyle}>{text}</Text>
-      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={10} />}
+      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
     </TouchableOpacity>
   )
 }
