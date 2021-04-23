@@ -10,6 +10,8 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
+  ScrollView,
+
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
@@ -77,7 +79,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   const statInfo = [
     [
       { value: dataName.points, title: 'Points', svg: TotalPoints },
-      { value: dataName.prize.split(' ')[0], title: 'Prize', svg: Prize, isAmount: true }
+      { value: dataName.prize ? dataName.prize.split(' ')[0] : "0", title: 'Prize', svg: Prize, isAmount: true }
     ],
     gameType !== 'cash' && (
       [
@@ -132,25 +134,28 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           </Text>
         </View>
 
-        <CardView style={styles.InfoDataContainer}>
-          {statInfo.map((row, rowIndex) => {
-            if (!row) return null
-            return (
-              <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
-                {row.map((item, index) => {
-                  const Path = item.svg ? item.svg : item.img
-                  return (
-                    <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                      {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.StatusIcon} source={Path}/>}
-                      <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
-                      <Text style={styles.InfoTitleText}>{item.title}</Text>
-                    </View>
-                  )
-                })}
-              </View>
-            )
-          })}
-        </CardView>
+        <ScrollView showsVerticalScrollIndicator={false} scrollEnabled={gameType !== 'cash'}>
+          <CardView style={styles.InfoDataContainer}>
+            {statInfo.map((row, rowIndex) => {
+              if (!row) return null
+              return (
+                <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                  {row.map((item, index) => {
+                    const Path = item.svg ? item.svg : item.img
+                    return (
+                      <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                        {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.StatusIcon} source={Path}/>}
+                        <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''} {convertNumberToCommasKLC(item.value, false, true)}</Text>
+                        <Text style={styles.InfoTitleText}>{item.title}</Text>
+                      </View>
+                    )
+                  })}
+                </View>
+              )
+            })}
+          </CardView>
+        </ScrollView>
+
       </View>
 
     )

@@ -196,7 +196,8 @@ export const styles = StyleSheet.create({
   InfoDataContainer: {
     paddingHorizontal: 4,
     paddingVertical: 3,
-    marginTop: 15
+    marginTop: 15,
+    marginBottom: 20,
   } as ViewStyle,
 
   InfoDataRowWrapper: {

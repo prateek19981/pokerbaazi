@@ -54,7 +54,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
       { value: userData.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon }
     ],
     [
-      { value: userData.tournamentsCashed, title: 'Tournament cashed', svg: TournamentCashedAmount },
+      { value: userData.tournamentsCashed, title: 'Tournaments Cashed', svg: TournamentCashedAmount },
       { value: userData.tournamentsPlayed, title: 'Tournaments Played', svg: TournamentsPlayed }
     ],
   ]
