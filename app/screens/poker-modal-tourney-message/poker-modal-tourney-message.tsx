@@ -40,7 +40,7 @@ export const PokerModalTourneyMessage = memo(
     const commonModalRef = useRef(null)
 
     const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
-      commonModalRef.current.hide()
+      commonModalRef.current && commonModalRef.current.hide()
       if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble) || tableShifted) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
         tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
