@@ -191,13 +191,13 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   }, [store.PokerTables.activeTable])
 
-  const setData = (userInfo, isOpponent) => {
+  const setData = (userInfo, isOpponent, isAnonymus = false) => {
     const { level, avatarId, username, location, device } = userInfo || { }
 
     currentUserName.current = username
     playerInfoModalRef.current.setUserName(username)
     notesInputModalRef.current.setUserName(username)
-    playerInfoModalRef.current.setIsOpponent(isOpponent)
+    playerInfoModalRef.current.setIsOpponent(isOpponent, isAnonymus)
     playerInfoModalRef.current.setUserLevel(level)
     playerInfoModalRef.current.setLocation(location)
     playerInfoModalRef.current.setUserDevice(device)
@@ -208,7 +208,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     currentUserSeatId.current = seatId
     currGameState.current = gameState
     playerInfoModalRef.current.setStasticsData({})
-    const { userSeatId, userSeats, isTourney, gameId } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
+    const { userSeatId, userSeats, isTourney, gameId, gameAnonymous } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
@@ -217,7 +217,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       setEmojiData([...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
-    setData(userInfo, seatId !== userSeatId)
+    setData(userInfo, seatId !== userSeatId, gameAnonymous)
 
     const gameType = isTourney ? 'tournament' : 'cash'
     colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })

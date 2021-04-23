@@ -75,6 +75,8 @@ const state: PokerTableState = {
 
   gameStraddleAllowed: false,
 
+  gameAnonymous: false,
+
   reserveSeatTimer: null,
 
   reservedSeatId: null,

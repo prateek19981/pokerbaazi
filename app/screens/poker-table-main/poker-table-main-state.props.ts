@@ -314,6 +314,8 @@ export interface PokerTableState {
 
   gameStraddleAllowed: boolean,
 
+  gameAnonymous: boolean,
+
   gameTitle: string | null,
 
   reserveSeatTimer: number | null,

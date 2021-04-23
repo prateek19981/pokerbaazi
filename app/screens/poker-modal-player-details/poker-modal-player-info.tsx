@@ -136,10 +136,11 @@ export const PlayerInfo = memo(
       userLocationRef.current.setNativeProps({ text: stateName })
     }).current
 
-    const setIsOpponent = useRef(isOpponent => {
-      opponentViewRef.current.setNativeProps({ display: isOpponent ? 'flex' : 'none' })
-      editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
-      lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
+    const setIsOpponent = useRef((isOpponent: boolean, isAnonymus: boolean) => {
+      opponentViewRef.current && opponentViewRef.current.setNativeProps({ display: (isOpponent && !isAnonymus) ? 'flex' : 'none' })
+      editAvatarRef.current && editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
+      lottiesViewRef.current && lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
+
     }).current
 
     const setStasticsLoader = useRef(() => {
