@@ -9,6 +9,7 @@
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
     "postWithdrawAmountAtleastFailed": "The amount must be at least 100",
+    "postTransferAmountAtleastFailed": "The amount must be at least 1",
     "postWithdrawMaxAmountFailed": "The amount may not be greater than 999999",
     "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",
     "requestOtpLimitFailed": "You may have requested OTP too many times. Please try again after sometime",
@@ -203,7 +204,9 @@
     "referralTransaction": "Unable to fetch data",
     "transferAmountSuccessHeader": "Congratulations",
     "transferAmountSuccessMessage": "Amount has been transferred to your poker wallet",
-    "dynamicError": "ERROR"
+    "dynamicError": "ERROR",
+    "commisionTransaferConfirmHeader": "Transfer",
+    "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?"
   },
   "authApi": {
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",

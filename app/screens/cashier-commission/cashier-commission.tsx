@@ -56,13 +56,14 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     isPostWithdrawAmoutLoading,
     isWithdrawAmoutLoading,
     otpError,
-    isOtpRequesting,
+    openTranferConfirmDialog,
     isTDSDialogOpen,
     toggleTDSDialog,
     tdsStore,
     toggleTransferSuccessModal,
     isAmountTransfered,
-    showDialog
+    showDialog,
+    toggleTranferConfirmDialog
   } = store.WithDrawStore
   const {
     tdsRequired = false,
@@ -77,6 +78,28 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const updateCashierData = () => {
     getCashierData(ScreenID)
+  }
+
+  const openTransferConfirmDialog = () => {
+    toggleTranferConfirmDialog(false)
+    showDialog(
+      ScreenID, DialogStateEnum.FAILURE,
+      'accountApi.commisionTransaferConfirmHeader',
+      'accountApi.commisionTransaferConfirmMessage',
+      null,
+      [
+        {
+          actionText: 'OKAY',
+          action: () => {
+            withdrawMoney(ScreenID, '', true, isTransferring.current)
+          },
+        },
+        {
+          actionText: 'CANCEL',
+          action: () => {},
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+        },
+      ])
   }
 
   const onTransaction = async (isWithdraw = false) => {
@@ -95,10 +118,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   useEffect(() => {
-    if (isOtpRequesting[ScreenID]) {
-      otpRequest()
+    if (openTranferConfirmDialog) {
+      openTransferConfirmDialog()
     }
-  }, [isOtpRequesting[ScreenID]])
+  }, [openTranferConfirmDialog])
 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {

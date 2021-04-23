@@ -19,6 +19,7 @@ const WithDrawStore = types
     isTDSDialogOpen: false,
     isOTPDialogOpen: {},
     isOtpRequesting: {},
+    openTranferConfirmDialog: false,
     isWithdrawAmoutLoading: false,
     isPostWithdrawAmoutLoading: false,
     intAmount: 0,
@@ -46,6 +47,10 @@ const WithDrawStore = types
       self.isOtpRequesting = { ...self.isOtpRequesting, [screenId]: status }
     }
 
+    const toggleTranferConfirmDialog = (status = false): void => {
+      self.openTranferConfirmDialog = status
+    }
+
     const toggleWithdrawDoneStatus = (status = false): void => {
       self.withdrawDone = status
     }
@@ -55,8 +60,8 @@ const WithDrawStore = types
       self.otpError = status
     }
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message, note })
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
     }
 
     const hideDialog = (screenId: string) => {
@@ -76,7 +81,9 @@ const WithDrawStore = types
         'amount': self.intAmount,
         'type': isCommision ? 'commission' : 'cash',
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
-        'otp': otp,
+      }
+      if (!isTransfer) {
+        payload['otp'] = otp
       }
       // to hold the error message which is to be used in catch block
       let err = ''
@@ -146,7 +153,9 @@ const WithDrawStore = types
         'type': isCommission ? 'commission' : 'cash',
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
-      if (self.intAmount < 100) {
+      if (isTransfer && self.intAmount < 1) {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postTransferAmountAtleastFailed' })
+      } else if (!isTransfer && self.intAmount < 100) {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
       } else {
         try {
@@ -156,7 +165,7 @@ const WithDrawStore = types
           const { msg } = result
           const { tdsRequired = false } = msg
           if (isCommission && isTransfer) {
-            otpRequestStatus(screenId, true)
+            toggleTranferConfirmDialog(true)
           } else {
             toggleTDSDialog(true)
           }
@@ -285,7 +294,8 @@ const WithDrawStore = types
       hideDialog,
       showDialog,
       toggleWithdrawDoneStatus,
-      toggleTransferSuccessModal
+      toggleTransferSuccessModal,
+      toggleTranferConfirmDialog
     }
   })
 
