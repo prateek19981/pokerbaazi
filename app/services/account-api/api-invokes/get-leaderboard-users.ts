@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getQueryString } from '@utils'
+import { getAvatarIcon, getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 import { types } from 'mobx-state-tree'
@@ -36,7 +36,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       currentUserData = {
         rank: currentUser.rank,
         fullName: currentUser.full_name,
-        img: currentUser.img,
+        img: getAvatarIcon(currentUser.img),
         mobile: currentUser.mobile,
         location: currentUser.location,
         regDate: currentUser.reg_date,
@@ -55,12 +55,11 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     const topUsers = {}
 
     const userList = users.map(item => {
-      // console.log(item, 'usersGetting rnak')
       if (item.rank === 1 || item.rank === 2 || item.rank === 3) {
         topUsers['rank' + item.rank] = {
           rank: item.rank,
           fullName: item.full_name,
-          img: item.img,
+          img: getAvatarIcon(item.img),
           mobile: item.mobile,
           location: item.location,
           regDate: item.reg_date,
@@ -77,7 +76,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       return {
         rank: item.rank,
         fullName: item.full_name,
-        img: item.img,
+        img: getAvatarIcon(item.img),
         mobile: item.mobile,
         location: item.location,
         regDate: item.reg_date,

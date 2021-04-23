@@ -6,7 +6,7 @@ export const WinnersData = {
   userData: {
     userName: '',
     fullName: '',
-    image: '',
+    image: 1,
     mobile: '',
     location: '',
     regDate: '',

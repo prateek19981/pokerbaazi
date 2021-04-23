@@ -549,3 +549,16 @@ export const initImages = () => {
 
   })
 }
+
+export const getAvatarIcon = avatarId => {
+  avatarId = parseInt(avatarId)
+  if (avatarId) {
+    if (avatarId > 0 && avatarId <= 25) {
+      return avatarId
+    } else {
+      return 1
+    }
+  } else {
+    return 1
+  }
+}

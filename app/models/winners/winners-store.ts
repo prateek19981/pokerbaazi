@@ -10,7 +10,7 @@ const WinnersList = types.model('WinnersList', {
   userName: types.string,
   rank: types.maybeNull(types.number),
   amount: types.number,
-  image: types.maybeNull(types.string),
+  image: types.number,
 })
 const TorneyWinners = types
   .model('TorneyWinners', {
@@ -30,7 +30,7 @@ const WinnerUserData = types
   .model('WinnerUserData', {
     userName: types.string,
     fullName: types.string,
-    image: types.maybeNull(types.string),
+    image: types.number,
     mobile: types.string,
     location: types.string,
     regDate: types.string,

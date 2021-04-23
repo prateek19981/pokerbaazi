@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getQueryString } from '@utils'
+import { getAvatarIcon, getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 import { types } from 'mobx-state-tree'
@@ -32,7 +32,7 @@ export class GetWinnersUser implements BaseApiHandler {
     const winnerUserData = {
       userName: data.username,
       fullName: data.full_name,
-      image: data.image,
+      image: getAvatarIcon(data.image),
       location: data.location,
       mobile: data.mobile,
       regDate: data.reg_date,

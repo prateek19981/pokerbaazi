@@ -1,7 +1,14 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams, addLoginEvent } from '@utils'
+import {
+  Device,
+  Storage,
+  loadFirebaseMessagingTokenFromAsync,
+  getCommonParams,
+  addLoginEvent,
+  getAvatarIcon,
+} from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
@@ -195,7 +202,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = userSessionData?.['user_settings']?.['avatar_id'] === 'none' || userSessionData?.['user_settings']?.['avatar_id'] === 0 ? 1 : userSessionData?.['user_settings']?.['avatar_id']
+              self.avatarId = getAvatarIcon(userSessionData?.['user_settings']?.['avatar_id'])
               self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true

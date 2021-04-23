@@ -35,7 +35,7 @@ const UserStore = types
       docUpdatedDate: '',
       facebookId: '',
       googleId: '',
-      avatarImg: 'avatar-1'
+      avatarImg: 1
     },
     addressProof: {
       documents: {
@@ -268,7 +268,7 @@ const UserStore = types
         const data = yield Api.postProfileDetails(payload)
         const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
 
-        const avatarId = Number(self.personalInformation.avatarImg.split('-')[1])
+        const avatarId = self.personalInformation.avatarImg
         const settings = getParent<RootStore>(self, 1).PokerTables.pokerTableSettings.currentSettings.settingOptions
 
         yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend

@@ -51,8 +51,8 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   const updateIcon = async (value) => {
     if (value !== personalInformation.avatarImg) {
-      await updateProfileDetails(ScreenID, { 'avatar_img': value.split('-')[1] }, (profileDetails) => {
-        authDetails.setAvatarIcon(parseInt(profileDetails.personalInformation?.avatarImg.split('-')[1]))
+      await updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
+        authDetails.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
       })
       navigation.goBack()
     }
@@ -99,8 +99,8 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
           <TouchableOpacity activeOpacity={0.6}
             key={icon}
             style={styles.Icon}
-            onPress={selectedIconHandler.bind(null, icon)}>
-            {renderOverlay(icon)}
+            onPress={selectedIconHandler.bind(null, Number(icon.split('-')[1]))}>
+            {renderOverlay(Number(icon.split('-')[1]))}
             <IconAvatar style={styles.AvatarImage} icon={icon} />
           </TouchableOpacity>))}
       </ScrollView>
