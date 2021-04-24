@@ -125,6 +125,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
           errorText={errorMsgForPan}
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
+          keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
           // autoFocus={true}
         />
       </View>

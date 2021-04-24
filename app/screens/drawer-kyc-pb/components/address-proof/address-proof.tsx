@@ -309,15 +309,15 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         descriptiveText={'Unique Document Number'}
         isError={formState.inputValidities.documentNumber}
         errorText={formState.inputValidities.documentNumber}
-        maxLength={18}
+        maxLength={15}
         returnKeyType={'done'}
-        keyboardType={'default'}
         value={formState.inputValues.documentNumber}
         onChangeText={textChangeHandler.bind(null, 'documentNumber')}
         editable={!isLoading}
         onSubmitEditing={() => {
           Keyboard.dismiss()
         }}
+        keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
       />
       <View style={styles.UploadDocumentContainer}>
         <View style={ styles.UploadFrontDocument }>
