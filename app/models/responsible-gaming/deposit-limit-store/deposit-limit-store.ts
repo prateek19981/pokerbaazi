@@ -174,7 +174,19 @@ const DepositLimitStore = types
         if (self.isDecreaseLimitMode) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.decreaseDepositeLimitSuccess' })
         } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.increaseDepositeLimitSuccess' })
+          if (self.isWinningPlayer) {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.SUCCESS,
+              error: 'accountApi.increaseDepositeLimitSuccess'
+            })
+          } else {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.SUCCESS,
+              error: 'accountApi.increaseDepositeLimitRequestedSuccess'
+            })
+          }
         }
         yield getDespositLimitData(screenId)
       } catch (error) {

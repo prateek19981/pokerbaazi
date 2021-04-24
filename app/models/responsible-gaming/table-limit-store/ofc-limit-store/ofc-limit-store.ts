@@ -23,6 +23,7 @@ const OFCLimitStore = types
   .volatile(() => ({
     isIncreaesedLimit: false,
     daysForCooldown: 7,
+    isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
     const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
@@ -53,15 +54,15 @@ const OFCLimitStore = types
     }
 
     const updateSelectedOption = (screenId: string, value) => {
+      self.isCoolDown = true
       const selectedOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       self.isIncreaesedLimit = selectedOptionIndex > defaultOptionIndex
       const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
       if (defaultOptionIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
-        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
-      } else {
-        self.selectedOption = value
+        self.isCoolDown = true
       }
+      self.selectedOption = value
     }
 
     const onCancelClick = () => {
@@ -70,6 +71,11 @@ const OFCLimitStore = types
     }
 
     const postOFCLimitData = flow(function* (screenId: string) {
+      if (self.isCoolDown) {
+        onCancelClick()
+        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
+        return
+      }
       const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
       self.isLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })

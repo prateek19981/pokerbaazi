@@ -25,6 +25,7 @@ const CashLimitStore = types
   .volatile(() => ({
     isIncreaesedLimit: false,
     daysForCooldown: 7,
+    isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
     const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
@@ -55,15 +56,15 @@ const CashLimitStore = types
     }
 
     const updateSelectedOption = (screenId: string, value) => {
+      self.isCoolDown = true
       const selectedOptionIndex = self.cashLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       self.isIncreaesedLimit = selectedOptionIndex > defaultIndex
       const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
       if (defaultIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
-        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
-      } else {
-        self.selectedOption = value
+        self.isCoolDown = true
       }
+      self.selectedOption = value
     }
 
     const onCancelClick = () => {
@@ -72,6 +73,11 @@ const CashLimitStore = types
     }
 
     const postCashLimitData = flow(function* (screenId: string) {
+      if (self.isCoolDown) {
+        onCancelClick()
+        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
+        return
+      }
       const updatedSelectedValue = {
         'cash_table_limit': self.selectedOption.value,
       }
