@@ -1,21 +1,11 @@
-import React, { Fragment, useState, useEffect, useRef, memo, forwardRef, useImperativeHandle } from 'react'
-import {
-  TouchableOpacity,
-  Modal,
-  View,
-  StatusBar,
-  I18nManager,
-  StyleSheet,
-  ViewStyle,
-  FlexStyle,
-  StyleProp,
-  ColorValue,
-} from 'react-native'
+import React, { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { FlexStyle, I18nManager, Modal, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TooltipProps } from './tooltip.props'
 import { Device } from '../../utils/device'
 import { styles } from './tooltip.style'
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
 import { colors } from '@theme'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const Triangle = ({ style, isDown }) => (
   <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />
@@ -28,6 +18,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     const [xOffset, setXOffset] = useState(0)
     const [elementWidth, setElementWidth] = useState(0)
     const [elementHeight, setElementHeight] = useState(0)
+    const insets = useSafeAreaInsets()
 
     const {
       withOverlay = true,
@@ -54,7 +45,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
         renderedElement.current.measure(
           (frameOffsetX, frameOffsetY, elewidth = 0, eleheight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
             setXOffset(pageOffsetX)
-            setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - Device.insetTop)
+            setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - insets.top)
             setElementWidth(elewidth)
             setElementHeight(eleheight)
             // To prevent flickering of tooltip
@@ -249,24 +240,21 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       toggleTooltip,
     }))
     return (
-      <>
-        <StatusBar hidden={Device.isAndroid}/>
-        <View collapsable={false} ref={renderedElement}>
-          {renderContent(false)}
-          {ModalComponent && (
-            <ModalComponent
-              animationType="fade"
-              visible={isVisible}
-              transparent
-              onDismiss={onClose}
-              onShow={onOpen}
-              onRequestClose={onClose}
-            >
-              {renderModalContent()}
-            </ModalComponent>
-          )}
-        </View>
-      </>
+      <View collapsable={false} ref={renderedElement}>
+        {renderContent(false)}
+        {ModalComponent && (
+          <ModalComponent
+            animationType="fade"
+            visible={isVisible}
+            transparent
+            onDismiss={onClose}
+            onShow={onOpen}
+            onRequestClose={onClose}
+          >
+            {renderModalContent()}
+          </ModalComponent>
+        )}
+      </View>
     )
   }),
 )
