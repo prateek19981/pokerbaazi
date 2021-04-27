@@ -79,7 +79,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
       if (gameState.state?.isTourney) {
-        navigation.navigate('HomeTourney')
+        navigation.navigate('HomeTourney', { from: 'PokerTable' })
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else {
