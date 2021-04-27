@@ -141,7 +141,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       <CustomImageBackground
         source={cashBackground}
         style={styles.ImageContainer}
-        resizeMode={FastImage.resizeMode.contain}
+        resizeMode={FastImage.resizeMode.cover}
       >
         {isCashGames
           ? <>
@@ -181,7 +181,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   onRefresh={onRefresh}
                   onItemPress={onPress}
                   showEmptyFooter = {gameListType === GameListType.practiceGame}
-                  flatlistStyle={Device.isAndroid && gameListType === GameListType.cashGame ? { paddingBottom: 200 } : {}}
                 />
               )
           }

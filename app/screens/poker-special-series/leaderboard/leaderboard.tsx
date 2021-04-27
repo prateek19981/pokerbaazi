@@ -107,6 +107,8 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               keyExtractor={(item, index) => String(index)}
               contentContainerStyle={styles.FlatListContentContainer}
               getItemLayout={getItemLayout}
+              maxToRenderPerBatch={20}
+              windowSize={50}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
                   <Text style={styles.TextCaption}>Currently no leaderboad data available</Text>
