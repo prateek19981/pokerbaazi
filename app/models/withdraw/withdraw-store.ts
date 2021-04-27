@@ -39,8 +39,16 @@ const WithDrawStore = types
       self.isTDSDialogOpen = status
     }
 
+    // to set otp error state
+    const setOtpError = (status = false): void => {
+      self.otpError = status
+    }
+
     const toggleOTPDialog = (screenId: string, status = false): void => {
       self.isOTPDialogOpen = { ...self.isOTPDialogOpen, [screenId]: status }
+      if (!status) {
+        setOtpError(false)
+      }
     }
 
     const otpRequestStatus = (screenId: string, status = false): void => {
@@ -53,11 +61,6 @@ const WithDrawStore = types
 
     const toggleWithdrawDoneStatus = (status = false): void => {
       self.withdrawDone = status
-    }
-
-    // to set otp error state
-    const setOtpError = (status = false): void => {
-      self.otpError = status
     }
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
