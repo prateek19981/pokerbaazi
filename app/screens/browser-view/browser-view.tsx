@@ -49,6 +49,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         startInLoadingState={true}
         onNavigationStateChange={onNavigationStateChange}
         injectedJavaScript={injectedJavaScript}
+        originWhitelist={['*']}
         onMessage={(event) => {}}
       />
     </ContainerCmp>
