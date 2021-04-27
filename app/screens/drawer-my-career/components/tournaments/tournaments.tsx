@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, LoadProgress, useToaster } from '@components'
+import { CardView, Filter, LoadProgress, useToaster } from '@components'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors, Icon } from '@theme'
 import Cup from '../../assets/cup.svg'
@@ -17,12 +17,18 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 const Cash = images['image_cash']
 
 const ScreenId = 'MyCareer.Tournament'
+const filters = [
+  { name: 'All', id: 0 },
+  { name: 'Texas', id: 1 },
+  { name: 'PLO', id: 2 },
+  { name: '5PLO', id: 17 }
+]
 
 export const Tournaments = observer(() => {
   const rootStore = useStores()
   const { userData, fetchUserDetails, isLoading } = rootStore.WinnersStore
   const { userId } = rootStore.AuthDetails
-  const { getMyCareerStats, isStatsLoading, showDialog, data } = rootStore.MyCareerStore
+  const { getMyCareerStats, isStatsLoading, showDialog, data, setFilter, filter } = rootStore.MyCareerStore
   const {
     totalWinnings,
     tournamentsWon,
@@ -32,7 +38,7 @@ export const Tournaments = observer(() => {
   const payload = {
     gameType: 'tournament',
     userId: [userId],
-    miniGameType: ['0']
+    miniGameType: ['0', '1', '2', '17']
   }
   const {
     vpip = 0,
@@ -45,12 +51,13 @@ export const Tournaments = observer(() => {
     foldToThreeBet = 0,
     cbet = 0,
     foldToCbet = 0
-  } = data?.[payload.gameType]?.[payload.userId[0]]?.[payload.miniGameType[0]] || {}
+  } = data?.[payload.gameType]?.[payload.userId[0]]?.[filter[ScreenId]] || {}
   useToaster(ScreenId, rootStore.MyCareerStore)
   useToaster(ScreenId, rootStore.WinnersStore)
 
   useEffect(() => {
     (async () => {
+      setFilter(ScreenId, 0)
       await getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType)
       await fetchUserDetails(ScreenId, userId)
     })()
@@ -135,118 +142,126 @@ export const Tournaments = observer(() => {
       {(isStatsLoading[ScreenId] || isLoading) ? (
         <LoadProgress visible={true}/>
       ) : (
-        <ScrollView>
-          <CardView style={styles.CircularProgressContainer}>
-            <CircleProgress
-              VPIPProgressColor={colors.palette.red06}
-              PFRProgressColor={colors.palette.blue67}
-              vpip={vpip}
-              pfr={pfr}
-            >
-              <View style={styles.CircleProgressInfoContainer}>
-                <Text style={styles.CircleProgressUpperText}>{vpip}%</Text>
-                <InfoIconTextWrapper
-                  text={'VPIP'}
-                  textStyle={styles.CircleProgressUpperTitle}
-                  onPress={openVPIPModal}
-                  infoIconColor={colors.palette.grey777}
-                />
-                <Text style={styles.CircleProgressLowerText}>{pfr}%</Text>
-                <InfoIconTextWrapper
-                  infoIconColor={colors.palette.grey777}
-                  text={'PFR'}
-                  textStyle={styles.CircleProgressLowerTitle}
-                  onPress={openPFRModal}
-                />
-              </View>
-            </CircleProgress>
-          </CardView>
-          <CardView style={styles.HorizontalProgressContainer}>
-            <View style={styles.SpaceBetweenRow}>
+        <>
+          <Filter
+            filterKey={'id'}
+            selectedFilter={filter[ScreenId]}
+            onChange={(item) => { item && setFilter(ScreenId, item.id) }}
+            filterList={filters}
+          />
+          <ScrollView contentContainerStyle={styles.scroll}>
+            <CardView style={styles.CircularProgressContainer}>
+              <CircleProgress
+                VPIPProgressColor={colors.palette.red06}
+                PFRProgressColor={colors.palette.blue67}
+                vpip={vpip}
+                pfr={pfr}
+              >
+                <View style={styles.CircleProgressInfoContainer}>
+                  <Text style={styles.CircleProgressUpperText}>{vpip}%</Text>
+                  <InfoIconTextWrapper
+                    text={'VPIP'}
+                    textStyle={styles.CircleProgressUpperTitle}
+                    onPress={openVPIPModal}
+                    infoIconColor={colors.palette.grey777}
+                  />
+                  <Text style={styles.CircleProgressLowerText}>{pfr}%</Text>
+                  <InfoIconTextWrapper
+                    infoIconColor={colors.palette.grey777}
+                    text={'PFR'}
+                    textStyle={styles.CircleProgressLowerTitle}
+                    onPress={openPFRModal}
+                  />
+                </View>
+              </CircleProgress>
+            </CardView>
+            <CardView style={styles.HorizontalProgressContainer}>
               <View style={styles.SpaceBetweenRow}>
-                <Text style={styles.MultiHorizontalProgressLeftValueText}>{wsd}%</Text>
-                <InfoIconTextWrapper
-                  text={'WSD'}
-                  textStyle={styles.MultiHorizontalProgressLeftTitle}
-                  onPress={openWSDModal}
-                  infoIconColor={ colors.palette.orange1B}
-                />
+                <View style={styles.SpaceBetweenRow}>
+                  <Text style={styles.MultiHorizontalProgressLeftValueText}>{wsd}%</Text>
+                  <InfoIconTextWrapper
+                    text={'WSD'}
+                    textStyle={styles.MultiHorizontalProgressLeftTitle}
+                    onPress={openWSDModal}
+                    infoIconColor={ colors.palette.orange1B}
+                  />
+                </View>
+                <View style={styles.SpaceBetweenRow}>
+                  <InfoIconTextWrapper
+                    text={'WTSD'}
+                    textStyle={styles.MultiHorizontalProgressRightTitle}
+                    onPress={openWTSDModal}
+                    align={'left'}
+                  />
+                  <Text style={styles.MultiHorizontalProgressRightValueText}>{wtsd}%</Text>
+                </View>
               </View>
-              <View style={styles.SpaceBetweenRow}>
-                <InfoIconTextWrapper
-                  text={'WTSD'}
-                  textStyle={styles.MultiHorizontalProgressRightTitle}
-                  onPress={openWTSDModal}
-                  align={'left'}
+              <StackedProgress
+                inactiveProgressColor={colors.palette.grey3E3}
+                WTSDProgressColor={colors.palette.orange1B}
+                WSDProgressColor={colors.palette.blue67}
+                WTSDProgress={wtsd}
+                WSDProgress={wsd}
+                style={styles.MultiHorizontalProgressContainer}
+              />
+            </CardView>
+            <View style={styles.RaiseProgressWrapper}>
+              <CardView style={styles.RowProgressContainer}>
+                <View style={styles.SpaceBetweenRow}>
+                  <Text style={styles.ProgressText}>{steal}%</Text>
+                  <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal}/>
+                </View>
+                <HorizontalPropgress
+                  inactiveProgressColor={colors.palette.grey3E3}
+                  progressColor={colors.palette.blue67}
+                  progress={steal}
+                  style={styles.HorizontalProgress}
                 />
-                <Text style={styles.MultiHorizontalProgressRightValueText}>{wtsd}%</Text>
-              </View>
+              </CardView>
+              <View style={styles.MarginBetweenRow}/>
+              <CardView style={styles.RowProgressContainer}>
+                <View style={styles.SpaceBetweenRow}>
+                  <Text style={styles.ProgressText}>{checkRaise}%</Text>
+                  <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal}/>
+                </View>
+                <HorizontalPropgress
+                  inactiveProgressColor={colors.palette.grey3E3}
+                  progressColor={colors.palette.blue67}
+                  progress={checkRaise}
+                  style={styles.HorizontalProgress}
+                />
+              </CardView>
             </View>
-            <StackedProgress
-              inactiveProgressColor={colors.palette.grey3E3}
-              WTSDProgressColor={colors.palette.orange1B}
-              WSDProgressColor={colors.palette.blue67}
-              WTSDProgress={wtsd}
-              WSDProgress={wsd}
-              style={styles.MultiHorizontalProgressContainer}
-            />
-          </CardView>
-          <View style={styles.RaiseProgressWrapper}>
-            <CardView style={styles.RowProgressContainer}>
-              <View style={styles.SpaceBetweenRow}>
-                <Text style={styles.ProgressText}>{steal}%</Text>
-                <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal}/>
-              </View>
-              <HorizontalPropgress
-                inactiveProgressColor={colors.palette.grey3E3}
-                progressColor={colors.palette.blue67}
-                progress={steal}
-                style={styles.HorizontalProgress}
-              />
+            <CardView style={styles.InfoContainer}>
+              {BetInfo.map((item, index) => {
+                return (
+                  <View key={index} style={[styles.Center, index !== 0 && styles.LeftBorder]}>
+                    <Text style={styles.InfoPercentageText}>{item.progress}</Text>
+                    <InfoIconTextWrapper text={item.text} textStyle={styles.InfoText} onPress={item.onInfoIconPress}/>
+                  </View>
+                )
+              })}
             </CardView>
-            <View style={styles.MarginBetweenRow}/>
-            <CardView style={styles.RowProgressContainer}>
-              <View style={styles.SpaceBetweenRow}>
-                <Text style={styles.ProgressText}>{checkRaise}%</Text>
-                <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal}/>
-              </View>
-              <HorizontalPropgress
-                inactiveProgressColor={colors.palette.grey3E3}
-                progressColor={colors.palette.blue67}
-                progress={checkRaise}
-                style={styles.HorizontalProgress}
-              />
+            <CardView style={styles.InfoDataContainer}>
+              {statsInfo.map((row, rowIndex) => {
+                return (
+                  <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                    {row.map((item, index) => {
+                      const Path = item.svg ? item.svg : item.img
+                      return (
+                        <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                          {item.svg ? <Path/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
+                          <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
+                          <Text style={styles.InfoTitleText}>{item.title}</Text>
+                        </View>
+                      )
+                    })}
+                  </View>
+                )
+              })}
             </CardView>
-          </View>
-          <CardView style={styles.InfoContainer}>
-            {BetInfo.map((item, index) => {
-              return (
-                <View key={index} style={[styles.Center, index !== 0 && styles.LeftBorder]}>
-                  <Text style={styles.InfoPercentageText}>{item.progress}</Text>
-                  <InfoIconTextWrapper text={item.text} textStyle={styles.InfoText} onPress={item.onInfoIconPress}/>
-                </View>
-              )
-            })}
-          </CardView>
-          <CardView style={styles.InfoDataContainer}>
-            {statsInfo.map((row, rowIndex) => {
-              return (
-                <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
-                  {row.map((item, index) => {
-                    const Path = item.svg ? item.svg : item.img
-                    return (
-                      <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                        {item.svg ? <Path/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
-                        <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
-                        <Text style={styles.InfoTitleText}>{item.title}</Text>
-                      </View>
-                    )
-                  })}
-                </View>
-              )
-            })}
-          </CardView>
-        </ScrollView>
+          </ScrollView>
+        </>
       )}
     </View>
   )

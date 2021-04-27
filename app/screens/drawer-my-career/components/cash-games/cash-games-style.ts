@@ -3,9 +3,11 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    paddingHorizontal: 15,
-    paddingTop: 15,
     flex: 1
+  } as ViewStyle,
+
+  Wrappper: {
+    paddingHorizontal: 15
   } as ViewStyle,
 
   CircularProgressContainer: {
@@ -13,6 +15,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 14,
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 15,
   } as ViewStyle,
 
   CircleProgressInfoContainer: {

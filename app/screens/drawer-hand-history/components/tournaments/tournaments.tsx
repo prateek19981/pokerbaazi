@@ -1,18 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster, Filter } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { GAME_TYPES } from '../../constants'
+import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 import { convertNumberToCommasKLC, images } from '@utils'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { Filter } from '../filter/filter'
 import { translate } from '@translate'
 
 const Cash = images['image_cash']
@@ -49,7 +48,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        await getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+        await setFilter(ScreenID, FILTER_TYPE.TODAY, GAME_TYPES.TOURNAMENT)
       })()
     })
     return () => {
@@ -109,7 +108,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <Filter selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(ScreenID, value)}/>
+          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(ScreenID, value?.name || '')}/>
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={tournamentGameTableHistoryList}
