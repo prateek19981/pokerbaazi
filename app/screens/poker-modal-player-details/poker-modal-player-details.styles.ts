@@ -3,38 +3,10 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.black90,
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 400,
-  } as ViewStyle,
-
-  ModalStyle: {
-    margin: 0,
-    zIndex: 400,
-  } as ViewStyle,
-
-  NoteInputModal: {
-    justifyContent: 'flex-start',
-  },
-  SaveContainer: {
-    marginLeft: 23,
-  },
   EmojiContainer: {
     alignItems: 'center',
     flex: 1,
     // justifyContent: 'space-between',
-  },
-  EmojiView: {
-    width: '25%',
-    alignItems: 'center',
-    padding: 10,
   },
   PlayerIconStyle: {
     position: 'absolute',
@@ -42,48 +14,12 @@ export const styles = StyleSheet.create({
     width: 52,
     height: 52,
   },
-  InfoIconStyles: {
-    position: 'absolute',
-    top: -10,
-    right: -18,
-  },
-  YellowBg: {
-    backgroundColor: colors.palette.yellowE3,
-  },
-  OrangeBg: {
-    backgroundColor: colors.palette.orange23,
-  },
-  RedBg: {
-    backgroundColor: colors.palette.red45,
-  },
-  PinkBg: {
-    backgroundColor: colors.palette.pink87,
-  },
-  BlueBg: {
-    backgroundColor: colors.palette.blueBF,
-  },
-  TurquoiseBg: {
-    backgroundColor: colors.palette.turquoiseBF,
-  },
-  RowContainer: {
-    flexDirection: 'row',
-  },
 
   Container: {
     width: Dimensions.get('window').width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
     borderColor: colors.palette.black4E,
-  } as ViewStyle,
-
-  UserDetailContainer: {
-    height: 85,
-  } as ViewStyle,
-
-  StatisticHeader: {
-    height: 38,
-    backgroundColor: colors.palette.black1C,
-    flexDirection: 'row',
   } as ViewStyle,
 
   StatisticContainer: {
@@ -137,13 +73,6 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   } as ViewStyle,
 
-  PlaceInfoContainer: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
   DeviceText: {
     color: colors.palette.white,
     lineHeight: 17,
@@ -179,51 +108,28 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  StatsFirstHeader: {
-    flex: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  StatsSecondHeader: {
-    flex: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  BlueBarView: {
-    backgroundColor: colors.palette.blueE7,
-    width: 65,
-    height: 2,
-    position: 'absolute',
-    bottom: 0,
-  } as ViewStyle,
-
   SubStatContainer: {
     height: 122,
     borderColor: colors.palette.grey,
     borderBottomWidth: 0.5,
   } as ViewStyle,
 
-  FirstRowStatView: {
-    height: 61,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-  } as ViewStyle,
-
   SecondRowStatView: {
-    height: 61,
+    height: 122,
     borderColor: colors.palette.grey,
     borderTopWidth: 0.5,
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    // backgroundColor: 'red',
   } as ViewStyle,
 
   SeparateStatView: {
     alignItems: 'center',
     width: 80,
+    height: 61,
+    justifyContent: 'center'
   } as ViewStyle,
 
   Separator: {
@@ -250,46 +156,6 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginRight: 4,
-  } as TextStyle,
-
-  TourneyProgressView: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    height: 64,
-  } as ViewStyle,
-
-  SeparateProgressView: {
-    alignItems: 'center',
-    width: 100,
-  } as ViewStyle,
-
-  ProgressText: {
-    color: colors.palette.grey9A,
-    lineHeight: 11,
-    fontSize: 9,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ProgressTextOrange: {
-    color: colors.palette.yellow42,
-    lineHeight: 17,
-    fontSize: 14,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ProgressTextBlue: {
-    color: colors.palette.blueE3,
-    lineHeight: 17,
-    fontSize: 14,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ProgressTextGreen: {
-    color: colors.palette.green48,
-    lineHeight: 17,
-    fontSize: 14,
-    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProgressBarContainer: {
@@ -332,14 +198,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginRight: 3,
   } as TextStyle,
-
-  PercentageContainer: {
-    position: 'absolute',
-    width: 257,
-    height: 40,
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-  } as ViewStyle,
 
   ShowDownProgressContainer: {
     position: 'absolute',
@@ -401,82 +259,6 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
   } as TextStyle,
 
-  NotesInputWrapper: {
-    alignItems: 'center',
-    flex: 1,
-    backgroundColor: colors.palette.black90,
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 400,
-  } as ViewStyle,
-
-  NotesInputContainer: {
-    height: 279,
-    width: Dimensions.get('window').width,
-    backgroundColor: colors.palette.black18,
-    borderWidth: 2,
-    borderColor: colors.palette.black4E,
-    marginTop: '16%',
-  } as ViewStyle,
-
-  NotesTextInput: {
-    backgroundColor: colors.palette.grey42,
-    borderRadius: 4,
-    marginTop: 5,
-    marginHorizontal: 7,
-    height: 145,
-  } as ViewStyle,
-
-  Input: {
-    padding: 0,
-    margin: 10,
-    fontSize: 14,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-  } as TextStyle,
-
-  StaticNoteText: {
-    color: colors.palette.grey9A,
-    lineHeight: 14,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    textAlign: 'center',
-    marginTop: 12,
-  } as TextStyle,
-
-  ButtonContainer: {
-    flexDirection: 'row',
-    marginTop: 20,
-    alignSelf: 'center',
-  } as ViewStyle,
-
-  CancelButton: {
-    height: 35,
-    width: 115,
-    backgroundColor: colors.palette.orange15,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  SaveButton: {
-    height: 35,
-    width: 115,
-    backgroundColor: colors.palette.green4E,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  ButtonText: {
-    color: colors.palette.white,
-    lineHeight: 17,
-    fontSize: 14,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
     // width: Dimensions.get('window').width,
@@ -513,14 +295,77 @@ export const styles = StyleSheet.create({
     right: 0,
   } as ViewStyle,
 
-  EditText: {
-    fontSize: 10,
-    color: colors.palette.white,
-    textAlign: 'center',
-  } as ViewStyle,
-
   LottieIcon: {
     height: 72,
     width: 72,
   } as ImageStyle,
+
+  NotesInputContainer: {
+    height: 279,
+    width: Dimensions.get('window').width,
+    backgroundColor: colors.palette.black18,
+    borderWidth: 2,
+    borderColor: colors.palette.black4E,
+    marginTop: '16%',
+  } as ViewStyle,
+
+  NotesTextInput: {
+    backgroundColor: colors.palette.grey42,
+    borderRadius: 4,
+    marginTop: 5,
+    marginHorizontal: 7,
+    height: 145,
+  } as ViewStyle,
+
+  Input: {
+    padding: 0,
+    margin: 10,
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  StaticNoteText: {
+    color: colors.palette.grey9A,
+    lineHeight: 14,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    marginTop: 12,
+  } as TextStyle,
+
+  SaveContainer: {
+    marginLeft: 23,
+  },
+
+  ButtonContainer: {
+    flexDirection: 'row',
+    marginTop: 20,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  CancelButton: {
+    height: 35,
+    width: 115,
+    backgroundColor: colors.palette.orange15,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  SaveButton: {
+    height: 35,
+    width: 115,
+    backgroundColor: colors.palette.green4E,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
 })

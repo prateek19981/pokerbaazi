@@ -80,7 +80,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
         headerLabel = translate(`tableTourneyMessages.finalLevelRebuysBlindsUp`)
       }
 
-      const displayMessage = `${smallBlind}/${bigBlind}${ante > 0 ? `, ${ante} (Ante)` : ''}`
+      const displayMessage = `${smallBlind}/${bigBlind}${this.parseInt(source.ante) > 0 ? `, ${ante} (Ante)` : ''}`
 
       let subMessage = ''
       if (isMultiday && multidayType === 1 && multidayFinalLevel) {
