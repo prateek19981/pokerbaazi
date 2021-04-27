@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, GenericErrorLottie, ScreenHeader } from '@components'
+import { GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -120,15 +120,15 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
         // For preventing crash when opening table using active badge in android
-        timerRef.current = setTimeout(() => {
-          const popAction = StackActions.pop(2)
+        setTimeout(() => {
+          const numberOfRoutesToPop = store.NavigationState.currentRouteName === 'HomeTourney' ? 1 : 2
+          const popAction = StackActions.pop(numberOfRoutesToPop)
           navigation.dispatch(popAction)
         }, 200)
 
       })
-    }
-    return () => {
-      timerRef.current && clearTimeout(timerRef.current)
+    } else {
+      navigation.setParams({ from: null })
     }
   }, [store.PokerTables.isFocused])
 

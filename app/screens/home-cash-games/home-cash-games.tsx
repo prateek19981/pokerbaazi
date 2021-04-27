@@ -1,14 +1,14 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
+import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, GenericErrorLottie, CustomImageBackground } from '@components'
+import { CustomImageBackground, GenericErrorLottie, IconHeader } from '@components'
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useNavigation, CommonActions, useFocusEffect, StackActions } from '@react-navigation/native'
+import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
@@ -59,7 +59,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
-  const timerRef = useRef(null)
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
   const fetchData = useRef(async () => {
@@ -76,15 +75,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
         // For preventing crash when opening table using active badge in android
-        timerRef.current = setTimeout(() => {
+        setTimeout(() => {
           const popAction = StackActions.pop(1)
           navigation.dispatch(popAction)
         }, 200)
 
       })
-    }
-    return () => {
-      timerRef.current && clearTimeout(timerRef.current)
+    } else {
+      navigation.setParams({ from: null })
     }
   }, [store.PokerTables.isFocused])
 
@@ -95,10 +93,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         setFetchingData(false)
       }
     })
+  }, [store.isLobbyConnected])
+
+  useEffect(() => {
     return () => {
       store.HomeCashGamesGroups.clearList()
     }
-  }, [store.isLobbyConnected])
+  }, [])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
