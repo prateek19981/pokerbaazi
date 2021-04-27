@@ -24,29 +24,41 @@ export const styles = StyleSheet.create({
     zIndex: 1000,
   } as ViewStyle,
 
+  SectionView: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    marginBottom: 15
+  } as ViewStyle,
+
+  DetailsText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textDecorationLine: 'underline'
+  } as TextStyle,
+
+  SectionNameText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    textTransform: 'uppercase'
+  } as TextStyle,
+
+  LeaderboardBadgeIcon: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain'
+  } as ImageStyle,
+
   MainBanner: {
     resizeMode: 'contain',
     height: MAIN_BANNER_HEIGHT,
     width: MAIN_BANNER_WIDTH,
-    marginBottom: 20
   } as ImageStyle,
 
   LeaderBoardBadge: {
     width: 100,
     height: 200,
-  } as ImageStyle,
-
-  LeaderBoardBadgeContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 15,
-    paddingTop: 40,
-    marginBottom: 30
-  } as ViewStyle,
-
-  MiddleBadge: {
-    top: -40
   } as ImageStyle,
 
   HeaderView: {
@@ -131,21 +143,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  BadgeWrapper: {
-    position: 'relative'
-  } as ViewStyle,
-
-  PrizeValue: {
-    position: 'absolute',
-    bottom: 40,
-    alignSelf: 'center',
-    color: colors.palette.white
-  } as TextStyle,
-
-  MiddleBadgeText: {
-    bottom: 80,
-  } as TextStyle,
-
   ListHeader: {
     height: 10
   } as ViewStyle,
@@ -156,6 +153,12 @@ export const styles = StyleSheet.create({
 
   ActiveButtonText: {
     fontFamily: fonts.medium,
-  }
+  },
+
+  FilterButtonsView: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginVertical: 16
+  },
 
 })

@@ -92,6 +92,7 @@ import {
   LeaderboardInfo,
   SpecialSeries,
   PokerSetTables,
+  SpecialSeriesLeaderboardDetails
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -265,6 +266,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddName" component={CashierAddName} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="SpecialSeries" component={SpecialSeries} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" component={SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCoinEnquiry" component={CashierCoinEnquiry} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCommission" component={CashierCommission} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
