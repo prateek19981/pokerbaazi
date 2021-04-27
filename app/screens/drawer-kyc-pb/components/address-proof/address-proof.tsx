@@ -31,6 +31,7 @@ import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
+import { SnackbarDuration, SnackbarStatus } from '../../../../components/toaster/constants'
 
 export interface AddressProofScreenProps {
   isUnderline?: boolean
@@ -197,7 +198,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           textChangeHandler('backImageName', 'back')
         }
       } else if (response.errorCode) {
-        console.log(response.errorMessage)
+        rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     })
   }

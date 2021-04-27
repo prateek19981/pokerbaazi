@@ -25,6 +25,7 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     flexGrow: 1,
+    marginBottom: 15
   } as ViewStyle,
 
   MobileVerificationWrapper: {

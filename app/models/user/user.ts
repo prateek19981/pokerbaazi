@@ -201,21 +201,23 @@ const UserStore = types
         self.kycUrl = data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
-        Sentry.log(JSON.stringify({ error, id: screenId }))
-        switch (error.code) {
-          case 422073 :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.getKycUrlMaximumLimitExceeded',
-            })
-            break
-          default :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.getKycUrlFailed',
-            })
+        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422077, 422078, 422079, 422087, 422100, 422101]
+        if (error?.code && errorCodes.includes(error.code)) {
+          const message = error.message
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.dynamicError'
+          }).setDynamicValues({ 'ERROR': message })
+          Sentry.log(JSON.stringify({ error: { message } }))
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.getKycUrlFailed',
+          }
+          Sentry.log(JSON.stringify({ error: snackbarData }))
+          self.snackbars.put(snackbarData)
         }
       }
     })
@@ -349,13 +351,24 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postAccountDetails(payload)
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateAccountDetailsFailed',
+        const errorCodes = [422077, 422078, 422079, 422100, 422070, 422073, 422119, 422120, 422121]
+        if (error?.code && errorCodes.includes(error.code)) {
+          const message = error.message
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.dynamicError'
+          }).setDynamicValues({ 'ERROR': message })
+          Sentry.log(JSON.stringify({ error: { message } }))
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.updateAccountDetailsFailed',
+          }
+          Sentry.log(JSON.stringify({ error: snackbarData }))
+          self.snackbars.put(snackbarData)
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
-        self.snackbars.put(snackbarData)
       }
     })
 
@@ -367,13 +380,24 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postDocDetails(payload)
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateDocDetailsFailed',
+        const errorCodes = [422074, 422076, 422100, 422070, 422073, 422118]
+        if (error?.code && errorCodes.includes(error.code)) {
+          const message = error.message
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.dynamicError'
+          }).setDynamicValues({ 'ERROR': message })
+          Sentry.log(JSON.stringify({ error: { message } }))
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.updateDocDetailsFailed',
+          }
+          Sentry.log(JSON.stringify({ error: snackbarData }))
+          self.snackbars.put(snackbarData)
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
-        self.snackbars.put(snackbarData)
       }
     })
 
@@ -404,13 +428,24 @@ const UserStore = types
         yield getKycRemainingSteps(screenId)
 
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateKycDetailsFailed',
+        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422087, 422100, 422117]
+        if (error?.code && errorCodes.includes(error.code)) {
+          const message = error.message
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.dynamicError'
+          }).setDynamicValues({ 'ERROR': message })
+          Sentry.log(JSON.stringify({ error: { message } }))
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.updateKycDetailsFailed',
+          }
+          Sentry.log(JSON.stringify({ error: snackbarData }))
+          self.snackbars.put(snackbarData)
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
-        self.snackbars.put(snackbarData)
       }
     })
 

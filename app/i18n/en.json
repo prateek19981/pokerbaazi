@@ -28,6 +28,7 @@
     "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
     "getKycUrlFailed": "Failed to initiate your KYC request. Please try again or contact support",
     "getKycUrlMaximumLimitExceeded": "You have exceeded your limit of attempting KYC verification. Please try again after sometime",
+    "kycAlreadyCompleted": "You have already completed your kyc",
     "successEmailVerified": "Your email address was successfully verified",
     "emailVerificationFailed":"We could not verify your email address. Please try again or contact support",
     "getDespositLimitDataFailed": "We could not fetch your deposit limits. Please try again or contact support",
@@ -209,7 +210,8 @@
     "socialLoginWorks": "Social login only works in bare build",
     "cameraPermissions": "we need camera roll permissions to make this work!",
     "commisionTransaferConfirmHeader": "Transfer",
-    "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?"
+    "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?",
+    "completeYourKyc": "Unable to proceed further with your kyc"
   },
   "authApi": {
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
