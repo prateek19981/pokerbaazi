@@ -5,7 +5,6 @@ import { styles } from './list-item.style'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { convertNumberToCommasKLC, images } from '@utils'
-// import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CashGameVariants } from '../../../../models/constants'
 
 const blindsIcon = images['image_cash_games_blinds_icon']
@@ -51,10 +50,10 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                 {isShareableContent &&
                   <View style={styles.TimerWrapper} >
                     {/* <View style={styles.TimerView}> */}
-                    {/*  <CustomImage source={timerIcon} style={styles.TimerIcon} /> */}
-                    {/*  <Text style={styles.TimerText} >6 hrs 30m left</Text> */}
+                    {/* <CustomImage source={timerIcon} style={styles.TimerIcon} /> */}
+                    {/* <Text style={styles.TimerText} >6 hrs 30m left</Text> */}
                     {/* </View> */}
-                    <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer}>
+                    <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
                       <CustomImage source={deleteIcon} style={styles.DeleteIcon} />
                     </TouchableOpacity>
                   </View>}
