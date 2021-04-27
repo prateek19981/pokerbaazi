@@ -3,6 +3,7 @@ import { Alert } from 'react-native'
 import { Storage } from './storage'
 import { Device } from './device'
 import { config } from '@config'
+import { translate } from '@translate'
 
 // TODO: Remove console logs from this file
 
@@ -71,8 +72,8 @@ export const authenticateBiometricsSave = async (shouldSave = false, username, p
   } else if (biometricsEnabled && biometricsEnabled !== config.BIOMETRICS_CONFIG.biometricsEnabled) {
     console.log('User has NOT YET OPTED for enabling biometrics, going to ask user now if he wants to enable')
     Alert.alert(
-      'Enable Biometrics',
-      'Do you want to enable biometrics to login?',
+      translate(`commonMessage.enableBiometrics`),
+      translate(`commonMessage.enableBitmetricsLogin`),
       [
         {
           text: "No",

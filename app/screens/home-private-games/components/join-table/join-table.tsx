@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { Header } from 'react-native-elements'
-import { translate } from '../../../../i18n'
+import { translate } from '@translate'
 
 export interface JoinTableProps {
   navigation: any
@@ -22,7 +22,7 @@ export interface JoinTableProps {
 }
 
 const customProps = {
-  title: 'Join Private Table',
+  title: translate(`privateTable.joinPrivateTableTitle`),
   dropDownHeight: 100,
   dropDownWidth: 180,
 }
@@ -81,11 +81,11 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
         navigateToTableNavigator(data.table)
       } else {
         Alert.alert(
-          'Maximum Tables Opened',
-          'You are only allowed to open 3 tables at a time',
+          translate(`commonMessage.maximumTableOpened`),
+          translate(`commonMessage.3TablesAllowed`),
           [
-            { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(data.table) } },
-            { text: 'Continue', onPress: () => { } },
+            { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator(data.table) } },
+            { text: translate(`commonMessage.continue`), onPress: () => { } },
           ],
         )
       }
@@ -123,12 +123,12 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
             errorText={errorMsg}
             contextMenuHidden={false}
           />
-          <Text style={styles.InfoText} >Enter invite code shared by your friend</Text>
+          <Text style={styles.InfoText} >{translate(`privateTable.enterInviteCode`)}</Text>
         </View>
         <TouchableOpacity onPress={handleJoinPrivateTable} activeOpacity={0.5} style={styles.JoinButton}>
           {isLoading
             ? <ActivityIndicator color={colors.palette.whiteFF}/>
-            : <Text style={styles.JoinButtonText}>JOIN PRIVATE TABLE</Text>}
+            : <Text style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</Text>}
 
         </TouchableOpacity>
       </CardView>

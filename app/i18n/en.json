@@ -206,6 +206,8 @@
     "transferAmountSuccessHeader": "Congratulations",
     "transferAmountSuccessMessage": "Amount has been transferred to your poker wallet",
     "dynamicError": "ERROR",
+    "socialLoginWorks": "Social login only works in bare build",
+    "cameraPermissions": "we need camera roll permissions to make this work!",
     "commisionTransaferConfirmHeader": "Transfer",
     "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?"
   },
@@ -299,10 +301,48 @@
     "normalBubble": "Prize Bubble",
     "finalBubble": "Final Table Bubble",
     "inTheMoney": "In The Money",
-    "tableClosed": "Table closed"
+    "tableClosed": "Table closed",
+    "tournamentStarting": "Tournament starting",
+    "couldNotStartTourney": "You have a new tournament starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your tournament by going to the tournament lobby."
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",
     "retry": "TRY AGAIN"
+  },
+  "privateTable": {
+    "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
+    "createPrivateTable": "CREATE PRIVATE TABLE",
+    "createPrivateTableTitle": "Create Private Table",
+    "gameType": "Game Type",
+    "playerPerTable": "Player Per Table",
+    "stakes": "Stakes",
+    "minBuyInBlindsUp": "Min Buy-in (Big Blinds)",
+    "maxBuyInBlindsUp": "Max Buy-in (Big Blinds)",
+    "maxTableCreatedMsg": "You have already created maximum tables. Please delete the previous one and then continue.",
+    "joinPrivateTable": "JOIN PRIVATE TABLE",
+    "enterInviteCode": "Enter invite code shared by your friend",
+    "joinPrivateTableTitle": "Join Private Table",
+    "inviteFriendsToPT": "Invite your friends to this private table",
+    "minBuyIn": "Min Buy-in",
+    "shareWithYourFriend": "SHARE WITH YOUR FRIENDS",
+    "shareInviteCode": "Share Invite Code",
+    "privateTableCreated": "Your private table has been created",
+    "sharePrivateTableTitle": "Share Private Table",
+    "deletePrivateTable": "Are you sure you want to delete this table?",
+    "deletePrivateTableTitle": "Delete Private Table"
+  },
+  "homeCashGame": {
+    "thisIsAprivateTable": "This is a private table please try to open some other table."
+  },
+  "commonMessage": {
+    "maximumTableOpened": "Maximum Tables Opened",
+    "3TablesAllowed": "You are only allowed to open 3 tables at a time",
+    "gotoMyTables": "Go to my tables",
+    "continue": "Continue",
+    "exitPokerbaazi": "Are you sure you want to exit PokerBaazi?",
+    "enableBiometrics": "Enable Biometrics",
+    "enableBitmetricsLogin": "Do you want to enable biometrics to login?",
+    "noNewUpdate": "No new updates",
+    "doesntWorkInDebugMode": "Does not work in Debug mode"
   }
 }

@@ -100,6 +100,7 @@ import { ActiveTableBadge } from '../components/active-table-badge/active-table-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
+import { translate } from '@translate'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -129,7 +130,7 @@ const LobbyTabsNavigator = observer((props) => {
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", "Are you sure you want to exit PokerBaazi?", [
+        Alert.alert("Hold on!", translate(`commonMessage.exitPokerbaazi`), [
           {
             text: "Cancel",
             onPress: () => null,

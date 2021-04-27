@@ -60,11 +60,11 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
       navigateToTableNavigator(tableInfo)
     } else {
       Alert.alert(
-        'Maximum Tables Opened',
-        'You are only allowed to open 3 tables at a time',
+        translate(`commonMessage.maximumTableOpened`),
+        translate(`commonMessage.3TablesAllowed`),
         [
-          { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
-          { text: 'Continue', onPress: () => { } },
+          { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+          { text: translate(`commonMessage.continue`), onPress: () => { } },
         ],
       )
     }

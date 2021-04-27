@@ -4,6 +4,7 @@ import { useStores } from '@models'
 import { MAX_OPEN_TABLES } from '../../models/poker-tables/poker-table-main'
 import { observer } from 'mobx-react-lite'
 import { RootNavigation } from '@utils'
+import { translate } from '@translate'
 
 export const PokerSetTables = observer(
   (props, ref) => {
@@ -19,8 +20,8 @@ export const PokerSetTables = observer(
 
         } else {
           Alert.alert(
-            'Tournament starting',
-            'You have a new tournament starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your tournament by going to the tournament lobby.',
+            translate(`tableTourneyMessages.tournamentStarting`),
+            translate(`tableTourneyMessages.couldNotStartTourney`),
           )
         }
       },

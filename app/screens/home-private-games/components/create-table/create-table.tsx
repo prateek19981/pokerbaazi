@@ -11,6 +11,7 @@ import { Header } from 'react-native-elements'
 import { Device, images } from '@utils'
 import RNPickerSelect from 'react-native-picker-select'
 import { TextInput } from 'react-native-gesture-handler'
+import { translate } from '@translate'
 
 export interface CreateTableProps {
   navigation: any
@@ -23,12 +24,12 @@ export interface CreateTableProps {
 
 const checkedIcon = images['image_blue_tick']
 const customProps = {
-  title: 'Create Private Table',
+  title: translate(`privateTable.createPrivateTableTitle`),
 }
 
 const sections: any = [
   {
-    title: 'Game Type',
+    title: translate(`privateTable.gameType`),
     key: 'gameType',
     options: [
       { option: 'Texas Hold\'em', selected: true, gameType: 1 },
@@ -37,7 +38,7 @@ const sections: any = [
     ]
   },
   {
-    title: 'Player Per Table',
+    title: translate(`privateTable.playerPerTable`),
     key: 'players',
     options: [
       { option: '4 Player', selected: false, players: 4 },
@@ -46,7 +47,7 @@ const sections: any = [
     ]
   },
   {
-    title: 'Stakes:',
+    title: translate(`privateTable.stakes`) + ':',
     minValue: '1/2',
     maxValue: '500/1K',
     slider: true,
@@ -68,7 +69,7 @@ const sections: any = [
     ]
   },
   {
-    title: 'Min Buy-in (Big Blinds)',
+    title: translate(`privateTable.minBuyInBlindsUp`),
     key: 'minBuyIn',
     options: [
       { option: '10 BB', selected: false, minBuyIn: 10 },
@@ -78,7 +79,7 @@ const sections: any = [
     ]
   },
   {
-    title: 'Max Buy-in (Big Blinds)',
+    title: translate(`privateTable.maxBuyInBlindsUp`),
     key: 'maxBuyIn',
     options: [
       { option: '50 BB', selected: false, maxBuyIn: 50 },
@@ -265,10 +266,10 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
         >
           {isCreateTableLoading
             ? <ActivityIndicator color={colors.palette.white} />
-            : <Text style={styles.JoinButtonText}>CREATE PRIVATE TABLE</Text>
+            : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
           }
         </TouchableOpacity>
-        <Text style={styles.InfoText} >Private table created is valid for a period of 8 hours.</Text>
+        <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
       </CardView>
     </View>
   )

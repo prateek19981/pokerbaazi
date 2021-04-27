@@ -6,6 +6,7 @@ import { Updater } from '../../../../app/services/updater'
 import { Device } from '@utils'
 import { config } from '@config'
 import { Sentry } from "@services"
+import { translate } from "@translate"
 
 export interface UpdaterServiceProps {
 }
@@ -53,7 +54,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
         if (info) {
           setInfo(info)
         } else {
-          Alert.alert('No new updates')
+          Alert.alert(translate(`commonMessage.noNewUpdate`))
         }
       } catch (err) {
         Sentry.log(JSON.stringify({ err }))
@@ -63,7 +64,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
 
       setLoading(false)
     } else {
-      Alert.alert('Does not work in Debug mode')
+      Alert.alert(translate(`commonMessage.doesntWorkInDebugMode`))
     }
   }
 

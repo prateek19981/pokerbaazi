@@ -6,6 +6,7 @@ import Presets from '../../../home-cash-games/components/game-list-item/game-lis
 import { ListItemProps } from './list-item.props'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CashGameVariants } from '../../../../models/constants'
+import { translate } from '@translate'
 
 const blindsIcon = images['image_cash_games_blinds_icon']
 const playersIcon = images['image_cash_games_players_icon']
@@ -86,13 +87,13 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                     />
                     <Text
                       style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
-                    <Text style={styles.ContentText}>Min Buy-in</Text>
+                    <Text style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</Text>
                   </View>
                 </View>
               </View>
               {isShareableContent &&
                 <TouchableOpacity activeOpacity={0.5} onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
-                  <Text style={styles.InviteText} >Invite your friends to this private table</Text>
+                  <Text style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</Text>
                   <CustomImage source={shareIcon} style={styles.shareIcon} />
                 </TouchableOpacity>}
             </View>

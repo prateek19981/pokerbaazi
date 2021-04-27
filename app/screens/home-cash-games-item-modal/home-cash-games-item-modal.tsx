@@ -75,7 +75,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
     if (item?.isPrivate) {
-      Alert.alert('Private Table', 'This is a private table please try to open some other table.')
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsAprivateTable`))
     } else {
       navigation.goBack()
       navigation.navigate('SwitchTabs', {
@@ -167,11 +167,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
-              'Maximum Tables Opened',
-              'You are only allowed to open 3 tables at a time',
+              translate(`commonMessage.maximumTableOpened`),
+              translate(`commonMessage.3TablesAllowed`),
               [
-                { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
-                { text: 'Continue', onPress: () => { } }
+                { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+                { text: translate(`commonMessage.continue`), onPress: () => { } }
               ]
             )
           }

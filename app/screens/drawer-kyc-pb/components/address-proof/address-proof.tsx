@@ -30,6 +30,7 @@ import { useStores } from '@models'
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 import { observer } from 'mobx-react-lite'
+import { translate } from '@translate'
 
 export interface AddressProofScreenProps {
   isUnderline?: boolean
@@ -155,7 +156,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     if (Constants.platform.ios && (kycRemainingSteps.docDetails.address.documentStatus === 'pending' || kycRemainingSteps.docDetails.address.documentStatus === 'failed')) {
       const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
       if (status !== 'granted') {
-        Alert.alert('Sorry, we need camera roll permissions to make this work!')
+        Alert.alert('Sorry', translate(`accountApi.cameraPermissions`))
       }
     }
   }
