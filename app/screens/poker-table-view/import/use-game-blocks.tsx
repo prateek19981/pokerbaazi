@@ -13,7 +13,8 @@ import {
   BlockHandStrength,
   BlockBountyChips,
   BlockDetails,
-  BlockRit
+  BlockRit,
+  BlockHandStrengthMeter
 } from '../blocks'
 import { config } from '@config'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
@@ -90,6 +91,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     winningHand: useRef(null),
     details: useRef(null),
     rit: useRef(null),
+    handStrengthMeter: useRef(null),
     commonValues: {
       current: {
         setCurrentUserSeated,
@@ -181,9 +183,10 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
-        {config.ENABLED_BLOCKS.rit && !gameState.state.isTourney && <BlockRit ref={blocks.rit} points={points}/>}
+        {config.ENABLED_BLOCKS.handStrengthMeter && <BlockHandStrengthMeter ref={blocks.handStrengthMeter} duration={DURATION_BLOCKS} points={points} />}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} />}
-        {config.ENABLED_BLOCKS.bountyChips && gameState.state.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} />}
+        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} points={points}/>}
+        {config.ENABLED_BLOCKS.bountyChips && gameState.state?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} />}
       </Animated.View>
     )
   }, [table.pointsReady])

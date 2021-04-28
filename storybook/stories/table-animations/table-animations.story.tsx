@@ -10,7 +10,8 @@ import {
   BlockOpenCards,
   BlockTiming,
   BlockWinner,
-  BlockBountyChips
+  BlockBountyChips,
+  BlockHandStrengthMeter
 } from '../../../app/screens/poker-table-view/blocks'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
@@ -72,6 +73,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const dealCardsRef = useRef(null)
   const chatBubbleRef = useRef(null)
   const bountyChipsRef = useRef(null)
+  const handStrengthMeter = useRef(null)
 
   const blocksCommonValues = useRef({
     values: {
@@ -298,11 +300,49 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           duration={DURATION_BLOCKS}
           points={points}
         />
+        <BlockHandStrengthMeter
+          ref={handStrengthMeter}
+          duration={DURATION_BLOCKS}
+          points={points}
+        />
         {/* {points && points.renderTestPoints()} */}
       </CustomImageBackground>
       <View style={styles.Buttons}>
         <ScrollView>
-
+          <UseCase text={'Hand strength meter'}>
+            <View style={styles.Column}>
+              <Button
+                title="Show"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.show('High card')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Hide"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.hide()}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title="Update"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Royal flush')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Reset"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.reset()}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+          </UseCase>
           <UseCase text={'Should play card animation'}>
             <View style={styles.Column}>
               <Button

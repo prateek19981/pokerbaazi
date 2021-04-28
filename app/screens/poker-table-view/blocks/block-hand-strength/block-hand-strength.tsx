@@ -19,18 +19,12 @@ export const BlockHandStrength: React.FunctionComponent<any> = memo(
     useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
-    // <View
-    //   ref={handStrengthContainerRef}
-    //   style={styles.Container}>
-
       <TextInput
         ref={handStrengthInputRef}
         style={styles.HandStrengthInput}
         editable={false}
         underlineColorAndroid={null}
       />
-
-    // </View>
     )
   })
 )

@@ -806,6 +806,12 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
   }
 
+  if (userSeated) {
+    this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
+  } else {
+    this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
+  }
+
   // Show/Hide tourney message
   if (tourneyMessage.showTableMessages) {
     this.fireAnimationEvent('table-tourney-message-show', tourneyMessage)

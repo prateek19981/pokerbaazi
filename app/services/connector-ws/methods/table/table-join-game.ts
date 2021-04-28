@@ -76,6 +76,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
   const shiftSeats = { userSeatId: null, timestamp: 0 }
   const gameState: any = { }
   const userSeatedState: any = { }
+  const handStrengthMeterState: any = { }
 
   if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
 
@@ -93,6 +94,8 @@ function processUserJoinGame(this: TableConnector, response: any) {
     shiftSeats.userSeatId = this.parseInt(source.tableIndex)
     shiftSeats.timestamp = source.timestamp
 
+    handStrengthMeterState.timestamp = source.timestamp
+
     this.fireDataEvent('table-join-game-update', gameState)
     this.fireDataEvent('table-join-seat', joinSeat)
 
@@ -100,6 +103,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
     this.fireAnimationEvent('table-player-show', joinSeat)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
+    this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
 
     // Show/Hide post blinds
     if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
@@ -113,14 +117,19 @@ function processUserJoinGame(this: TableConnector, response: any) {
 }
 
 function processAutoUserJoinGame(this: TableConnector, response: any) {
-  const source = response.classObj
-  const shiftSeats = { userSeatId: null, timestamp: 0 }
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
+  const handStrengthMeterState: any = { }
   const joinSeatDetails = getJoinSeatInfo.call(this, response)
 
   shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
   shiftSeats.timestamp = source.timestamp
+
+  handStrengthMeterState.timestamp = source.timestamp
 
   // Data event
   this.fireDataEvent('table-join-seat', joinSeatDetails)
@@ -130,6 +139,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
+    this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
   }
 }
 
