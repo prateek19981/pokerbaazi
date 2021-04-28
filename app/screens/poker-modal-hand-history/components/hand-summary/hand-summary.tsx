@@ -26,6 +26,25 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
 
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
+  const renderHandText = (item) => {
+    if (item.isFold) {
+      return <Text style={[styles.EventText, { backgroundColor: colors.palette.grey4D }]}>FOLD</Text>
+    } else if (item.isMuck) {
+      return <Text style={[styles.EventText, { backgroundColor: colors.palette.black }]}>MUCK</Text>
+    } else {
+      return (
+        <View style={styles.HandTextView}>
+          {item.handRank?.map((hand, index) => (
+            <Text key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+              {hand.rank}
+              {index !== item.handRank.length - 1 && ', '}
+            </Text>
+          ))}
+        </View>
+      )
+    }
+  }
+
   return (
     <ScrollView style={styles.ScrollView}>
       <View ref={noRecordAvailable} style={styles.Center}>
@@ -78,7 +97,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
                 {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
               </Text>
-              <Text style={styles.WinTypeText}>{item.winType}</Text>
+              {renderHandText(item)}
             </View>
           </View>
         )

@@ -169,6 +169,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow85
   } as TextStyle,
 
+  LoseTypeText: {
+    color: colors.palette.white
+  } as TextStyle,
+
   HoleCardsContainer: {
     flexDirection: 'row',
     marginTop: 7,
@@ -247,4 +251,19 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.grey,
     borderWidth: StyleSheet.hairlineWidth
   } as ViewStyle,
+
+  HandTextView: {
+    flexDirection: 'row',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  FoldText: {
+    backgroundColor: colors.palette.grey4D,
+    marginRight: 0
+  } as TextStyle,
+
+  MuckText: {
+    backgroundColor: colors.palette.black,
+    marginRight: 0
+  } as TextStyle,
 })

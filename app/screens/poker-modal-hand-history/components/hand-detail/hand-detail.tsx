@@ -65,6 +65,25 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   const summaryRef = useRef<View>(null)
   const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
 
+  const renderHandText = (item) => {
+    if (item.isFold) {
+      return <Text style={[styles.EventText, styles.FoldText]}>FOLD</Text>
+    } else if (item.isMuck) {
+      return <Text style={[styles.EventText, styles.MuckText]}>MUCK</Text>
+    } else {
+      return (
+        <View style={styles.HandTextView}>
+          {item.handRank?.map((hand, index) => (
+            <Text key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+              {hand.rank}
+              {index !== item.handRank.length - 1 && ', '}
+            </Text>
+          ))}
+        </View>
+      )
+    }
+  }
+
   const setNoRecordAvailable = (bool: boolean) => {
     noRecordAvailable.current &&
     noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
@@ -166,7 +185,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                 <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
                   {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
                 </Text>
-                <Text style={styles.WinTypeText}>{item.winType}</Text>
+                {renderHandText(item)}
               </View>
             </View>
           )
