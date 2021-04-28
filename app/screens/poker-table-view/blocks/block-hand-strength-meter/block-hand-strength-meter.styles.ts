@@ -39,9 +39,9 @@ export const styles = StyleSheet.create({
 
   Bars: {
     width: barWidth,
-    height: 3 * Device.tableScale,
-    borderRadius: 4 * Device.tableScale,
-    marginBottom: Device.tableScale,
+    height: Device.isIOS ? 4 : 3 * Device.tableScale,
+    borderRadius: Device.isIOS ? 2 : 4 * Device.tableScale,
+    marginBottom: Device.isIOS ? 1 : Device.tableScale,
     backgroundColor: colors.palette.grey557
   } as ViewStyle,
 
