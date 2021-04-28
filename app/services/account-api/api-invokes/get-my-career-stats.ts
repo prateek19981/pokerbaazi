@@ -8,7 +8,7 @@ const percentValue = (value) => {
   return percentage
 }
 const cache = {}
-const CACHE_AGE = 30 * 60
+const CACHE_AGE = 20 * 60
 
 export class MyCareerStats implements BaseApiHandler {
   /**

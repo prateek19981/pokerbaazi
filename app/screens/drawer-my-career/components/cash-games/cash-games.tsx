@@ -148,22 +148,22 @@ export const CashGames = observer(() => {
             <CardView style={styles.HorizontalProgressContainer}>
               <View style={styles.SpaceBetweenRow}>
                 <View style={styles.SpaceBetweenRow}>
-                  <Text style={styles.MultiHorizontalProgressLeftValueText}>{wsd}%</Text>
+                  <Text style={styles.MultiHorizontalProgressLeftValueText}>{wtsd}%</Text>
                   <InfoIconTextWrapper
-                    text={'WSD'}
+                    text={'WTSD'}
                     textStyle={styles.MultiHorizontalProgressLeftTitle}
-                    onPress={openWSDModal}
+                    onPress={openWTSDModal}
                     infoIconColor={ colors.palette.orange1B}
                   />
                 </View>
                 <View style={styles.SpaceBetweenRow}>
                   <InfoIconTextWrapper
-                    text={'WTSD'}
+                    text={'WSD'}
                     textStyle={styles.MultiHorizontalProgressRightTitle}
-                    onPress={openWTSDModal}
+                    onPress={openWSDModal}
                     align={'left'}
                   />
-                  <Text style={styles.MultiHorizontalProgressRightValueText}>{wtsd}%</Text>
+                  <Text style={styles.MultiHorizontalProgressRightValueText}>{wsd}%</Text>
                 </View>
               </View>
               <StackedProgress
