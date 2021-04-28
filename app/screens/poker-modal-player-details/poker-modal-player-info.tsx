@@ -138,21 +138,24 @@ export const PlayerInfo = memo(
       const { onInfoIconPress } = props
 
       return (
-        <View style={styles.SecondRowStatView}>
-          {statsData.map((item, index) => (
-            <Fragment key={item.title}>
-              <View style={styles.SeparateStatView} key={item.title}>
-                <TextInput ref={item.ref}
-                  style={styles.PercentageText}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  defaultValue={'0%'} />
-                {infoField(item.title)}
-              </View>
-              {item.hasSeparator && <View style={styles.Separator} />}
-            </Fragment>
-          ))}
-        </View>
+        <Fragment>
+          <View style={styles.HorizontalLine}/>
+          <View style={styles.SecondRowStatView}>
+            {statsData.map((item, index) => (
+              <Fragment key={item.title}>
+                <View style={styles.SeparateStatView} key={item.title}>
+                  <TextInput ref={item.ref}
+                    style={styles.PercentageText}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    defaultValue={'0%'} />
+                  {infoField(item.title)}
+                </View>
+                {item.hasSeparator && <View style={styles.Separator} />}
+              </Fragment>
+            ))}
+          </View>
+        </Fragment>
       )
     }).current
 
@@ -325,9 +328,7 @@ export const PlayerInfo = memo(
           </View>
 
           <View style={styles.StatisticContainer}>
-            <View style={styles.SubStatContainer}>
-              {statsRow()}
-            </View>
+            {statsRow()}
             {showDownProgress()}
           </View>
           {renderOpponent()}

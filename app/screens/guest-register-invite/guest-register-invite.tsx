@@ -135,9 +135,9 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           <View style={styles.RegistrationBonusContainer}>
             <WalletIcon />
             <View style={styles.RegistrationBonusTextContainer}>
-              <Text style={styles.RegistrationBonusTextOne}>₹100 just a step away</Text>
+              <Text style={styles.RegistrationBonusTextOne}>₹100 Real Cash Bonus</Text>
               <Text style={styles.RegistrationBonusTextTwo}>
-                Claim your bonus on registration
+                Register and claim it now!
               </Text>
             </View>
           </View>

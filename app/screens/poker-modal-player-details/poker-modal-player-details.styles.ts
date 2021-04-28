@@ -108,16 +108,17 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  SubStatContainer: {
-    height: 122,
+  HorizontalLine: {
     borderColor: colors.palette.grey,
     borderBottomWidth: 0.5,
+    height: 1,
+    top: 61.5
   } as ViewStyle,
 
   SecondRowStatView: {
     height: 122,
     borderColor: colors.palette.grey,
-    borderTopWidth: 0.5,
+    borderBottomWidth: 0.5,
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
@@ -127,7 +128,7 @@ export const styles = StyleSheet.create({
 
   SeparateStatView: {
     alignItems: 'center',
-    width: 80,
+    width: '20%',
     height: 61,
     justifyContent: 'center'
   } as ViewStyle,
