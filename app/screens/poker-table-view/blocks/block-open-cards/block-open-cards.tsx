@@ -56,15 +56,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       { key: 'START_RIT', value: 0 },
 
       { key: 'FLOP_START_RIT', value: 0 },
-      { key: 'FLOP_POSITION_RIT', value: 0 },
+      { key: 'FLOP_POSITION_RIT', value: duration.OPEN_CARDS_FLOP_MOVE_2 },
       { key: 'FLOP_END_RIT', value: duration.OPEN_CARDS_FLOP_OPEN_2 },
 
       { key: 'TURN_START_RIT', value: 0 },
-      { key: 'TURN_POSITION_RIT', value: 0 },
+      { key: 'TURN_POSITION_RIT', value: duration.OPEN_CARDS_TURN_MOVE_2 },
       { key: 'TURN_END_RIT', value: duration.OPEN_CARDS_TURN_OPEN_2 },
 
       { key: 'RIVER_START_RIT', value: 0 },
-      { key: 'RIVER_POSITION_RIT', value: 0 },
+      { key: 'RIVER_POSITION_RIT', value: duration.OPEN_CARDS_RIVER_MOVE_2 },
       { key: 'RIVER_END_RIT', value: duration.OPEN_CARDS_RIVER_OPEN_2 },
 
       { key: 'END_RIT', value: 1 },
@@ -178,18 +178,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         switch (id) {
           case 4:
           case 3:
-            return rit
-              ? x.firstCard + (width + marginX) * id
-              : card.interpolate({
-                inputRange: [0, 0.65],
-                outputRange: [x.initial, x.firstCard + (width + marginX) * id],
-                extrapolate: 'clamp',
-              })
+            return card.interpolate({
+              inputRange: [0, 0.65],
+              outputRange: [x.initial, x.firstCard + (width + marginX) * id],
+              extrapolate: 'clamp',
+            })
           case 2:
             return card.interpolate({
               inputRange: [0, 0.65, 1, 1.325, 1.65],
               outputRange: [
-                rit ? x.firstCard : x.initial,
+                x.initial,
                 x.firstCard,
                 x.firstCard,
                 x.firstCard + (width + marginX),
@@ -201,7 +199,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             return card.interpolate({
               inputRange: [0, 0.65, 1, 1.325],
               outputRange: [
-                rit ? x.firstCard : x.initial,
+                x.initial,
                 x.firstCard,
                 x.firstCard,
                 x.firstCard + (width + marginX) * id,
@@ -209,21 +207,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
               extrapolate: 'clamp',
             })
           default:
-            return rit
-              ? x.firstCard
-              : card.interpolate({
-                inputRange: [0, 0.65],
-                outputRange: [x.initial, x.firstCard],
-                extrapolate: 'clamp',
-              })
+            return card.interpolate({
+              inputRange: [0, 0.65],
+              outputRange: [x.initial, x.firstCard],
+              extrapolate: 'clamp',
+            })
         }
       }
 
       const getTranslateY = (id: number, rit: boolean, coordinates, card) => {
         const { y } = coordinates
-        if (rit) {
-          return y.opened
-        }
         switch (id) {
           case 4:
           case 3:
