@@ -211,12 +211,10 @@ async function saveChanges() {
 
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
-    const gitBranch = config.type === 'release' ? 'master' : 'staging'
-
     process.stdout.write(chalk.bold('  Working, please wait '))
     await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`)
     await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
-    await execCommand(`git push --no-verify origin "${gitBranch}"`)
+    await execCommand(`git push --no-verify`)
     process.stdout.write(' ' + chalk.bold.green('Done!'))
     process.stdout.write('\n\n')
 
