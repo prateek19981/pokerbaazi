@@ -138,21 +138,24 @@ export const PlayerInfo = memo(
       const { onInfoIconPress } = props
 
       return (
-        <View style={styles.SecondRowStatView}>
-          {statsData.map((item, index) => (
-            <Fragment key={item.title}>
-              <View style={styles.SeparateStatView} key={item.title}>
-                <TextInput ref={item.ref}
-                  style={styles.PercentageText}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  defaultValue={'0%'} />
-                {infoField(item.title)}
-              </View>
-              {item.hasSeparator && <View style={styles.Separator} />}
-            </Fragment>
-          ))}
-        </View>
+        <Fragment>
+          <View style={styles.HorizontalLine}/>
+          <View style={styles.SecondRowStatView}>
+            {statsData.map((item, index) => (
+              <Fragment key={item.title}>
+                <View style={styles.SeparateStatView} key={item.title}>
+                  <TextInput ref={item.ref}
+                    style={styles.PercentageText}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    defaultValue={'0%'} />
+                  {infoField(item.title)}
+                </View>
+                {item.hasSeparator && <View style={styles.Separator} />}
+              </Fragment>
+            ))}
+          </View>
+        </Fragment>
       )
     }).current
 
@@ -268,18 +271,18 @@ export const PlayerInfo = memo(
 
     const showDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
-          <Text style={styles.OrangeProgressBarText}>WSD</Text>
+          <Text style={styles.OrangeProgressBarText}>WTSD</Text>
         </TouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
-          <Text style={styles.BlueProgressBarText}>WTSD</Text>
+        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+          <Text style={styles.BlueProgressBarText}>WSD</Text>
           <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
         </TouchableOpacity>
         <View style={styles.ShowDownProgressContainer}>
-          <TextInput ref={wonShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
-          <TextInput ref={wentToShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
         </View>
       </View>
     )).current
@@ -325,9 +328,7 @@ export const PlayerInfo = memo(
           </View>
 
           <View style={styles.StatisticContainer}>
-            <View style={styles.SubStatContainer}>
-              {statsRow()}
-            </View>
+            {statsRow()}
             {showDownProgress()}
           </View>
           {renderOpponent()}
@@ -351,7 +352,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
     const isData = Object.keys(data).length !== 0
     setProgress({
       wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
-      wonShowDownProgress: isData ? data.wsd * progressWidth / 100 : 0
+      wonShowDownProgress: isData ? data.wsd * (data.wtsd / 100) * progressWidth / 100 : 0
     })
   }).current
 
@@ -361,7 +362,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
     <View>
       <Progress.Bar
         progress={progress.wentToShowDownProgress}
-        color={colors.palette.blueE3}
+        color={colors.palette.yellow42}
         borderColor={colors.palette.black}
         unfilledColor={colors.palette.black}
         width={progressWidth}
@@ -370,7 +371,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
       <View style={styles.OverlapedProgressView}>
         <Progress.Bar
           progress={1}
-          color={colors.palette.yellow42}
+          color={colors.palette.blueE3}
           width={progress.wonShowDownProgress}
           height={5}
         />

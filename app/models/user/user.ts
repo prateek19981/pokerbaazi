@@ -428,7 +428,7 @@ const UserStore = types
         yield getKycRemainingSteps(screenId)
 
       } catch (error) {
-        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422087, 422100, 422117]
+        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422087, 422100, 422117, 422122]
         if (error?.code && errorCodes.includes(error.code)) {
           const message = error.message
           self.snackbars.put({

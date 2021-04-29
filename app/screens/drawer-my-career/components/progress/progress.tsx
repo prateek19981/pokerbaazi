@@ -3,6 +3,8 @@ import React from 'react'
 import { ProgressCircle, StackedBarChart } from 'react-native-svg-charts'
 import { styles } from './progress.styles'
 import { colors } from '@theme'
+import * as Progress from 'react-native-progress'
+import { Device } from '../../../../utils/device'
 
 export const CircleProgress = (props) => {
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
@@ -43,26 +45,30 @@ export const StackedProgress = (props) => {
     WSDProgress,
     style
   } = props
-  const data = [
-    {
-      WTSD: WTSDProgress,
-      WSD: WSDProgress,
-      inactive: 100 - WTSDProgress
-    }
-  ]
 
-  const colors = [WTSDProgressColor, WSDProgressColor, inactiveProgressColor]
-  const keys = ['WTSD', 'WSD', 'inactive']
+  const progressWidth = Device.horizontalScale(325)
+  const wtsd = WTSDProgress / 100
+  const wsd = WSDProgress * (WTSDProgress / 100) * progressWidth / 100
 
   return (
-    <StackedBarChart
-      style={style}
-      keys={keys}
-      colors={colors}
-      data={data}
-      horizontal={true}
-      showGrid={false}
-    />
+    <View>
+      <Progress.Bar
+        progress={wtsd}
+        color={WTSDProgressColor}
+        borderColor={inactiveProgressColor}
+        unfilledColor={inactiveProgressColor}
+        width={progressWidth}
+        height={7}
+      />
+      <View style={styles.OverlapedProgressView}>
+        <Progress.Bar
+          progress={1}
+          color={WSDProgressColor}
+          width={wsd}
+          height={5}
+        />
+      </View>
+    </View>
   )
 }
 

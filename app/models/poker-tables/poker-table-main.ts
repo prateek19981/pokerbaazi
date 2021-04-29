@@ -394,7 +394,7 @@ const pokerTableSettingsActions = self => ({
 
     self.env.lobbyConnector.once('connector', tableSetingsListener)
 
-    const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg.split('-')[1])
+    const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
     yield self.env.lobbyConnector.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
