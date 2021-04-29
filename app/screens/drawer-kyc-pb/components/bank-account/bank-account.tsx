@@ -177,6 +177,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             errorText={formState.inputValidities.accountNumber}
             onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
             editable={!isLoading}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            maxLength={20}
             // autoFocus={true}
           />
 
@@ -191,6 +193,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             ref={ifscNumberRef}
             onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
             editable={!isLoading}
+            maxLength={11}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
           />
 
           <BetterInput
@@ -204,6 +208,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             ref={bankNameRef}
             onSubmitEditing={() => Keyboard.dismiss()}
             editable={!isLoading}
+            maxLength={40}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
           />
         </View>
         <View style={styles.SubmitButtonContainer}>

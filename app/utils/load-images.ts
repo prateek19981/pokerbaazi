@@ -527,7 +527,10 @@ export const images = {
 
   'image_hand_starting': getSource(require('../screens/poker-modal-tourney-message/assets/hand-starting-icon.png')),
   'image_no_money': getSource(require('../screens/poker-modal-tourney-message/assets/no-money-icon.png')),
-  'image_in_the_money': getSource(require('../screens/poker-modal-tourney-message/assets/in-the-money-icon.png'))
+  'image_in_the_money': getSource(require('../screens/poker-modal-tourney-message/assets/in-the-money-icon.png')),
+  'image_leaderboard_badge_one': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-one.png')),
+  'image_leaderboard_badge_two': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-two.png')),
+  'image_leaderboard_badge_three': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-three.png')),
 }
 
 export const initImages = () => {

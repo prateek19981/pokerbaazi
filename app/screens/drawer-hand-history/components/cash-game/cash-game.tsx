@@ -1,12 +1,12 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, useToaster, CustomImage, GenericErrorLottie } from '@components'
+import { CardView, LoadProgress, useToaster, CustomImage, GenericErrorLottie, Filter } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { GAME_TYPES } from '../../constants'
+import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 import { props } from 'ramda'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
@@ -14,7 +14,6 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { translate } from '../../../../i18n'
-import { Filter } from '../filter/filter'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
@@ -51,7 +50,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        await getTableHistory(ScreenID, GAME_TYPES.CASH)
+        await setFilter(ScreenID, FILTER_TYPE.TODAY, GAME_TYPES.CASH)
       })()
     })
     return () => {
@@ -110,7 +109,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <Filter selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(ScreenID, value)}/>
+          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(ScreenID, value.name)}/>
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={cashGameTableHistoryList}

@@ -127,8 +127,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     self.id = id
     // modalRef.current.show()
     Alert.alert(
-      'Delete Private Table',
-      'Are you sure you want to delete this table?',
+      translate(`privateTable.deletePrivateTableTitle`),
+      translate(`privateTable.deletePrivateTable`),
       [
         {
           text: 'Yes',
@@ -172,11 +172,11 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         navigateToTableNavigator(data.table)
       } else {
         Alert.alert(
-          'Maximum Tables Opened',
-          'You are only allowed to open 3 tables at a time',
+          translate(`commonMessage.maximumTableOpened`),
+          translate(`commonMessage.3TablesAllowed`),
           [
-            { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(data.table) } },
-            { text: 'Continue', onPress: () => { } },
+            { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator(data.table) } },
+            { text: translate(`commonMessage.continue`), onPress: () => { } },
           ],
         )
       }
@@ -282,7 +282,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     if (list.length < maxTableCount) {
       navigation.navigate('HomePrivateGamesCreateTableModal')
     } else {
-      Alert.alert('Info', 'You have already created maximum tables. Please delete the previous one and then continue.')
+      Alert.alert('Info', translate(`privateTable.maxTableCreatedMsg`))
     }
   }
 
@@ -309,7 +309,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           <CustomImage source={createIcon} style={styles.Icon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} activeOpacity={0.5} style={styles.ActionButton}>
-          <Text style={styles.ButtonText}>Join Private Table</Text>
+          <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
           <CustomImage source={joinIcon} style={styles.Icon} />
         </TouchableOpacity>
       </View>

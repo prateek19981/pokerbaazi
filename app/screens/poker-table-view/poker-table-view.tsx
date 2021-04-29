@@ -303,6 +303,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
       blocks.handStrength.current && blocks.handStrength.current.hide()
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
+    } else if (gameState.state?.userSeated) {
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show()
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
 

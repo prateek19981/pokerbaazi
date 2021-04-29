@@ -25,7 +25,7 @@ export interface SharePrivateTableProps {
 }
 
 const customProps = {
-  title: 'Share Private Table',
+  title: translate(`privateTable.sharePrivateTableTitle`),
 }
 
 export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePrivateTableProps> = observer(props => {
@@ -93,7 +93,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         <View style={styles.LottiWrapper} >
           <LottieView style={styles.LottiView} source={InviteFriend} autoPlay loop />
         </View>
-        {created && <Text style={styles.TableCreatedText} >Your private table has been created</Text>}
+        {created && <Text style={styles.TableCreatedText} >{translate(`privateTable.privateTableCreated`)}</Text>}
       </View>
       <View style={styles.ShareablePrivateTableWrapper} >
         <ListItem
@@ -106,7 +106,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
       </View>
 
       <View style={styles.InviteCodeWrapper} >
-        <Text style={styles.ShareCodeText} >Share Invite Code</Text>
+        <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
         <View style={styles.InviteCodeView} >
           <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
           <Pressable onPress={copyToClipboard}>
@@ -121,7 +121,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           </Pressable>
         </View>
         <TouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
-          <Text style={styles.JoinButtonText}>SHARE WITH YOUR FRIENDS</Text>
+          <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
         </TouchableOpacity>
       </View>
     </View>

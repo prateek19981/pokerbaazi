@@ -4,9 +4,16 @@ export const GAME_TYPES = {
   'OFC': 'ofc'
 }
 
+export enum FILTER_TYPE {
+  TODAY = 'Today',
+  YESTERDAY = 'Yesterday',
+  LAST_7_DAYS = 'Last 7 Days',
+  LAST_30_DAYS = 'Last 30 Days'
+}
+
 export const filters = [
-  { name: 'Today' },
-  { name: 'Yesterday' },
-  { name: 'Last 7 Days' },
-  { name: 'Last Month' }
+  { name: FILTER_TYPE.TODAY },
+  { name: FILTER_TYPE.YESTERDAY },
+  { name: FILTER_TYPE.LAST_7_DAYS },
+  { name: FILTER_TYPE.LAST_30_DAYS }
 ]

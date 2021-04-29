@@ -1,23 +1,9 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect, useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import * as Progress from 'react-native-progress'
-import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
-import { styles } from './poker-modal-player-details.styles'
+import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { TextInput } from 'react-native'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { NotesInput } from './poker-modal-player-notes'
 import { PlayerInfo } from './poker-modal-player-info'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
@@ -82,7 +68,12 @@ interface PokerModalPlayerDetails {
   componentsRef: SharedComponentsRef
 }
 
-export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref) => {
+interface PokerModalPlayerDetailsRef {
+  show: (seatId: number, gameState) => void,
+  hide: () => void
+}
+
+export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref: ForwardedRef<PokerModalPlayerDetailsRef>) => {
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
@@ -118,9 +109,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
       activeColorIndex.current = index
 
-      const color = colorLiterals[activeColorIndex.current] || colors.palette.whiteFF
-      // playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
-      // playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
     }
   }).current
 
@@ -191,17 +179,20 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   }, [store.PokerTables.activeTable])
 
-  const setData = (userInfo, isOpponent, isAnonymus = false) => {
+  const setData = (userInfo, isOpponent, isAnonymous = false) => {
     const { level, avatarId, username, location, device } = userInfo || { }
 
+    playerInfoModalRef.current.setPlayerInfoData({
+      username,
+      level,
+      location,
+      device,
+      avatarId,
+      isOpponent,
+      isAnonymous,
+    })
     currentUserName.current = username
-    playerInfoModalRef.current.setUserName(username)
     notesInputModalRef.current.setUserName(username)
-    playerInfoModalRef.current.setIsOpponent(isOpponent, isAnonymus)
-    playerInfoModalRef.current.setUserLevel(level)
-    playerInfoModalRef.current.setLocation(location)
-    playerInfoModalRef.current.setUserDevice(device)
-    playerInfoModalRef.current.setAvatarId(avatarId)
   }
 
   const show = async (seatId: number, gameState) => {
@@ -212,16 +203,14 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
-    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) {
+    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequest emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
       setEmojiData([...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
     setData(userInfo, seatId !== userSeatId, gameAnonymous)
-
     const gameType = isTourney ? 'tournament' : 'cash'
     colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
-    playerInfoModalRef.current.setStasticsLoader()
     showPlayerInfo()
     getPlayerNote()
     const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId])
@@ -240,6 +229,11 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     }
   }).current
 
+  const onPressColorTag = useRef(index => {
+    setColorActive(index)
+    savePlayerNotes().then(() => {})
+  }).current
+
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
@@ -249,8 +243,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         hideModal={hide}
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
-        setColorActive={setColorActive}
-        playerNotesHandler={savePlayerNotes}
+        onPressColorTag={onPressColorTag}
         emojiHandler={emojiHandler}
         emojiData={emojiData}
         playerNoteTextRef={playerNoteTextRef}
@@ -258,7 +251,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         lottiesRef={lottiesRef}
         onInfoIconPress={onInfoIconPress}
       />
-
       <NotesInput
         ref={notesInputModalRef}
         showPlayerInfo={showPlayerInfo}

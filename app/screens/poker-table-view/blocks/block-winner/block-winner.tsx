@@ -364,7 +364,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
           points.shiftPoint(winner.seatId, meta.point)
           if (meta.amount.current && winner.winnerProfit) {
             meta.amount.current.setNativeProps({
-              text: winner.winnerProfit === '0' ? '' : `+${winner.winnerProfit}`,
+              text: [0, '0', '0BB'].includes(winner.winnerProfit) ? '' : `+${winner.winnerProfit}`,
             })
           }
           meta.visible.setValue(1)

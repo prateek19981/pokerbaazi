@@ -196,6 +196,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.reset()
 
     }
 
@@ -398,11 +399,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else if (numberOfCards === 4) play('turn').then(() => {})
       else play('flop').then(() => {})
 
-      const displayHandStrength = () => {
+      const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
         if (params.handStrength) {
           blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+          blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
         } else {
           blocks.handStrength.current && blocks.handStrength.current.hide()
+          blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.reset()
         }
       }
 
@@ -478,6 +481,18 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-bounty-hide-chip') {
       blocks.bountyChips.current && blocks.bountyChips.current.hideChip(params.seatId)
+    }
+
+    else if (event === 'table-player-hand-strength-meter-show') {
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show(params.handStrength)
+    }
+
+    else if (event === 'table-player-hand-strength-meter-hide') {
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
+    }
+
+    else if (event === 'table-player-hand-strength-meter-update') {
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
     }
 
     // -------------------------------------- Modals Events ------------------------------------- //

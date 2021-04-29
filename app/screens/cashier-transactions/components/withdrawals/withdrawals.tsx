@@ -64,7 +64,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>

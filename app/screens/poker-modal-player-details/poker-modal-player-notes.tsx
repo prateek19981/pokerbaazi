@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
 import { KeyboardAvoidingView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
@@ -11,9 +11,14 @@ interface NotesInputProps {
   playerNotesHandler: any
   playerNoteRef: any
 }
+interface NotesInputRef {
+  show: () => void,
+  hide: () => void,
+  setUserName: (name: string) => void
+}
 
 export const NotesInput = memo(
-  forwardRef((props: NotesInputProps, ref) => {
+  forwardRef((props: NotesInputProps, ref: ForwardedRef<NotesInputRef>) => {
     const { showPlayerInfo, setPlayerNote, playerNotesHandler, playerNoteRef } = props
 
     const notesInputModalRef = useRef(null)

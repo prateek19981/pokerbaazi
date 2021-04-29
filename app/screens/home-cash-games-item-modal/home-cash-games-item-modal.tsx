@@ -1,9 +1,17 @@
 import * as React from 'react'
-import { useEffect, useRef, useCallback, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ActivityIndicator,
+  Alert,
+  Animated,
+  FlatList,
+  InteractionManager,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { Header } from 'react-native-elements'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage } from '../../components'
 import { useStores } from '@models'
@@ -65,7 +73,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
-
   const handleOnScroll = (event) => {}
 
   const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
@@ -75,9 +82,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
     if (item?.isPrivate) {
-      Alert.alert('Private Table', 'This is a private table please try to open some other table.')
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsAprivateTable`))
     } else {
       navigation.goBack()
+
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
@@ -108,7 +116,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [gameType, item.bigBlind, item.coinType, item.gameId, store.isLobbyConnected])
 
   useEffect(() => {
-    return () => store.HomeCashGamesTables.clearList()
+    return () => { store.HomeCashGamesTables.clearList()
+    }
   }, [])
 
   // useEffect(() => {
@@ -167,11 +176,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
-              'Maximum Tables Opened',
-              'You are only allowed to open 3 tables at a time',
+              translate(`commonMessage.maximumTableOpened`),
+              translate(`commonMessage.3TablesAllowed`),
               [
-                { text: 'Go to my tables', onPress: () => { navigateToTableNavigator() } },
-                { text: 'Continue', onPress: () => { } }
+                { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+                { text: translate(`commonMessage.continue`), onPress: () => { } }
               ]
             )
           }

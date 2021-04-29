@@ -125,6 +125,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
           errorText={errorMsgForPan}
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
+          keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
           // autoFocus={true}
         />
       </View>
@@ -143,22 +144,20 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
     </CardView>
   )
 
-  if (kycRemainingSteps.docDetails.pan.documentStatus === 'review') {
+  if (kycRemainingSteps.docDetails.pan?.documentStatus === 'review') {
     content = (
-      <View>
-        <CardView style={styles.UnderProcessPanCardView}>
-          <View style={styles.UnderProcessVerifiedContainer}>
-            <View style={styles.PanIconTextView}>
-              <PanCard />
-              <View style={styles.PanTextView}>
-                <Text style={styles.PanTextOne}>Your PAN is being verified</Text>
-                <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.docDetails.pan.documentNumber}</Text>
-              </View>
+      <CardView style={styles.UnderProcessPanCardView}>
+        <View style={styles.UnderProcessVerifiedContainer}>
+          <View style={styles.PanIconTextView}>
+            <PanCard />
+            <View style={styles.PanTextView}>
+              <Text style={styles.PanTextOne}>Your PAN is being verified</Text>
+              <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.docDetails.pan?.documentNumber}</Text>
             </View>
-            <UnderProcess />
           </View>
-        </CardView>
-      </View>
+          <UnderProcess />
+        </View>
+      </CardView>
     )
   }
 

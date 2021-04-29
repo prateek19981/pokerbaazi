@@ -123,7 +123,8 @@ module.exports = {
     handStrength: enableBlocks || false,
     bountyChips: enableBlocks || false,
     details: enableBlocks || false,
-    rit: enableBlocks || false
+    rit: enableBlocks || false,
+    handStrengthMeter: enableBlocks || false,
   },
 
   ENABLED_MODALS: {
@@ -171,7 +172,7 @@ module.exports = {
   },
   APP_SPECIAL_SERIES: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    seriesFileName: 'special-series/special-series-config.json',
+    seriesFileName: 'special-series/special-series-config-v2.json',
     timeout: 5000,
   },
   APP_REMOTE_MAINTENANCE: {

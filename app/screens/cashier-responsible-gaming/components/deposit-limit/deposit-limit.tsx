@@ -382,7 +382,7 @@ const ListItem = memo((props: ListItemProps) => {
           return (
             <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
               <View key={`${index}`} style={styles.CardItemContainer}>
-                <View>
+                <View style={styles.FieldTextWrapper}>
                   <Text style={styles.TransText}>{header}</Text>
                   <Text style={styles.DescText}>{desciption}</Text>
                 </View>

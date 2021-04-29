@@ -38,23 +38,14 @@ function processTourneyMessage(this: TableConnector, response: any) {
     const rank = source.rank
     const prize = source.prize
     const prizeCoinTypeId = source.prizeCoinTypeId
-    if ((this.parseFloat(prize) > 0 && prizeCoinTypeId === 1) || (this.parseString(prize) && prizeCoinTypeId === 8)) {
-      const winnerDetails = {
-        rank,
-        amount: prize,
-        isBounty: false,
-        childTournament: prizeCoinTypeId === 8
-      }
-      gameState.showTourneyWinner = true
-      gameState.gameTourneyWinnerDetails = winnerDetails
+    const winnerDetails = {
+      rank,
+      amount: prize,
+      isBounty: false,
+      childTournament: prizeCoinTypeId === 8
     }
-    else {
-      gameState.gameTableMessagesDetails.headerLabel = ''
-      gameState.gameTableMessagesDetails.message = `Your rank: ${rank}`
-      gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.time = AUTO_HIDE_WINNER_MESSAGE_TIME
-      gameState.showTableMessages = true
-    }
+    gameState.showTourneyWinner = true
+    gameState.gameTourneyWinnerDetails = winnerDetails
 
   } else {
 
@@ -80,7 +71,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
         headerLabel = translate(`tableTourneyMessages.finalLevelRebuysBlindsUp`)
       }
 
-      const displayMessage = `${smallBlind}/${bigBlind}${ante > 0 ? `, ${ante} (Ante)` : ''}`
+      const displayMessage = `${smallBlind}/${bigBlind}${this.parseInt(source.ante) > 0 ? `, ${ante} (Ante)` : ''}`
 
       let subMessage = ''
       if (isMultiday && multidayType === 1 && multidayFinalLevel) {

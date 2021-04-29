@@ -16,6 +16,7 @@ import firebaseAuth from '@react-native-firebase/auth'
 import FacebookIcon from './assets/facebook-logo.svg'
 import GoogleIcon from './assets/google-logo.svg'
 import { Sentry } from '@services'
+import { translate } from '@translate'
 
 export interface SocialLoginProps {
   onProcess: Function,
@@ -45,7 +46,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
   const signInWithFacebook = useCallback(async () => {
 
-    if (Device.isExpo) return Alert.alert('Social login only works in bare build')
+    if (Device.isExpo) return Alert.alert(translate(`accountApi.socialLoginWorks`))
 
     try {
       setIsLoadingFacebook(true)
@@ -77,7 +78,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
   const signInWithGoogle = useCallback(async () => {
 
-    if (Device.isExpo) return Alert.alert('Social login only works in bare build')
+    if (Device.isExpo) return Alert.alert(translate(`accountApi.socialLoginWorks`))
 
     try {
       setIsLoadingGoogle(true)

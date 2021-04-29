@@ -162,6 +162,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow85
   } as TextStyle,
 
+  LoseTypeText: {
+    color: colors.palette.white
+  } as TextStyle,
+
   cardIcon: {
     width: 23.5,
     height: 32.5,
@@ -196,4 +200,21 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     flex: 1
   },
+
+  EventText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.white,
+    width: 33,
+    height: 15,
+    marginVertical: 2,
+    backgroundColor: colors.palette.black46,
+    textAlign: 'center',
+  } as TextStyle,
+
+  HandTextView: {
+    flexDirection: 'row',
+    justifyContent: 'center'
+  } as ViewStyle
 })

@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     marginHorizontal: 15,
     marginTop: 15,
+    marginBottom: 15,
     shadowColor: colors.palette.shadowColor,
   } as ViewStyle,
 

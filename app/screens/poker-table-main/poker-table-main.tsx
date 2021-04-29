@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
@@ -79,7 +79,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
       if (gameState.state?.isTourney) {
-        navigation.navigate('HomeTourney')
+        navigation.navigate('HomeTourney', { from: 'PokerTable' })
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else {

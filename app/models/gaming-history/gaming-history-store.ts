@@ -245,16 +245,17 @@ const GamingHistoryStore = types
           const toDate = moment().subtract(0, 'days').format(dateFormat)
           return { fromDate, toDate }
         }
-        case 'Last Month': {
-          const fromDate = moment().subtract(1, 'months').startOf('month').format(dateFormat)
-          const toDate = moment().subtract(1, 'months').endOf('month').format(dateFormat)
+        case 'Last 30 Days': {
+          const fromDate = moment().subtract(30, 'days').format(dateFormat)
+          const toDate = moment().subtract(0, 'days').format(dateFormat)
           return { fromDate, toDate }
         }
         default: return { fromDate: '', toDate: '' }
       }
     }
 
-    const setFilter = flow(function*(screenId, selectedFilter: string) {
+    const setFilter = flow(function*(screenId, selectedFilter: string, gameType?: string) {
+      if (gameType && !self.gameType) setGameType(gameType)
       if (self.selectedFilter[self.gameType] !== selectedFilter) {
         const { fromDate, toDate } = getFromToDate(selectedFilter)
         self.selectedFilter = {

@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    zIndex: 1
   } as ViewStyle,
 
   TestRoomId: {
@@ -36,7 +37,8 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 
   TestButtonTitle: {
-    fontSize: 12, textAlign: 'center'
+    fontSize: 12,
+    textAlign: 'center'
   } as TextStyle,
 
 })
@@ -52,14 +54,12 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
   }, [])
 
   const renderButtons = useCallback(() => {
-    return Device.isDebug && (
-      <>
-        <View style={styles.TestButtonsContainer}>
-          <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>
-          <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
-        </View>
-      </>
-    )
+    return Device.isDebug ? (
+      <View style={styles.TestButtonsContainer}>
+        <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>
+        <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
+      </View>
+    ) : null
   }, [])
 
   return {

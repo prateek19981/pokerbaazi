@@ -92,6 +92,7 @@ import {
   LeaderboardInfo,
   SpecialSeries,
   PokerSetTables,
+  SpecialSeriesLeaderboardDetails
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -100,6 +101,7 @@ import { ActiveTableBadge } from '../components/active-table-badge/active-table-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
+import { translate } from '@translate'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -129,7 +131,7 @@ const LobbyTabsNavigator = observer((props) => {
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", "Are you sure you want to exit PokerBaazi?", [
+        Alert.alert("Hold on!", translate(`commonMessage.exitPokerbaazi`), [
           {
             text: "Cancel",
             onPress: () => null,
@@ -264,6 +266,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddName" component={CashierAddName} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="SpecialSeries" component={SpecialSeries} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" component={SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCoinEnquiry" component={CashierCoinEnquiry} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCommission" component={CashierCommission} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>

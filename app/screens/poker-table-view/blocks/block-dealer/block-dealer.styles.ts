@@ -8,6 +8,6 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight / 2 - (17 * Device.tableScale),
     width: Device.tableScale * 35,
     height: Device.tableScale * 35,
-    zIndex: 100,
+    zIndex: 10,
   }
 })

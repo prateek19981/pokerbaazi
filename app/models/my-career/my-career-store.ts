@@ -16,6 +16,7 @@ const myCareerStore = types
       cash: {},
       tournament: {}
     },
+    filter: {},
     noStatisticFound: false
   }))
   .actions((self) => {
@@ -25,6 +26,9 @@ const myCareerStore = types
     }
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
+    }
+    const setFilter = (screenId: string, miniGameType: number) => {
+      self.filter = { ...self.filter, [screenId]: miniGameType }
     }
 
     const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: [], miniGameType = []) {
@@ -59,7 +63,8 @@ const myCareerStore = types
       removeRequest,
       getMyCareerStats,
       showDialog,
-      hideDialog
+      hideDialog,
+      setFilter
     }
   })
 

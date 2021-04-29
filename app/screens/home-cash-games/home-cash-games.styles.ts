@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
 
   ImageContainer: {
     width: BACKGROUND_IMAGE_WIDTH,
-    height: BACKGROUND_IMAGE_HEIGHT
+    height: viewportHeight
   } as ImageStyle,
 
   ListContainer: {

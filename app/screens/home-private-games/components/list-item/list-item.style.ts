@@ -32,8 +32,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   DeleteIconContainer: {
-    width: 36,
-    height: 36,
+    width: 18,
+    height: 18,
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',

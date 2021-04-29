@@ -29,6 +29,9 @@ export const PokerModalBounty = memo(
     const rankRef = useRef<TextInput>(null)
     const tournamentNameRef = useRef<TextInput>(null)
     const footerRef = useRef<View>(null)
+    const winningTextRef = useRef<TextInput>(null)
+    const shareButtonRef = useRef<TouchableOpacity>(null)
+    const downloadRef = useRef<TouchableOpacity>(null)
 
     const setData = data => {
       if (data.isBounty) {
@@ -38,7 +41,21 @@ export const PokerModalBounty = memo(
         bountyContainerRef.current.setNativeProps({ display: 'flex' })
         winnerContainerRef.current.setNativeProps({ display: 'none' })
       } else {
-        winningAmountRef.current.setNativeProps({ text: data.childTournament ? `${data.amount}` : `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
+        if (data.childTournament) {
+          shareButtonRef.current.setNativeProps({ display: 'flex' })
+          downloadRef.current.setNativeProps({ display: 'flex' })
+          winningAmountRef.current.setNativeProps({ text: `${data.amount}` })
+        } else if (data.amount > 0) {
+          shareButtonRef.current.setNativeProps({ display: 'flex' })
+          downloadRef.current.setNativeProps({ display: 'flex' })
+          winningTextRef.current.setNativeProps({ text: 'YOU WON' })
+          winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
+        } else {
+          shareButtonRef.current.setNativeProps({ display: 'none' })
+          downloadRef.current.setNativeProps({ display: 'none' })
+          winningTextRef.current.setNativeProps({ text: 'THANKS FOR PLAYING' })
+        }
+
         rankRef.current.setNativeProps({ text: `${data.rank}` })
 
         winnerContainerRef.current.setNativeProps({ display: 'flex' })
@@ -164,7 +181,13 @@ export const PokerModalBounty = memo(
                   editable={false}
                   underlineColorAndroid={null}
                 />
-                <Text style={[styles.WonText, styles.WinRankText]}>YOU WON</Text>
+                <TextInput
+                  ref={winningTextRef}
+                  style={[styles.WonText, styles.WinRankText]}
+                  editable={false}
+                  textAlignVertical={'bottom'}
+                  underlineColorAndroid={null}
+                />
                 <TextInput
                   ref={winningAmountRef}
                   style={styles.WinnerAmount}
@@ -179,11 +202,11 @@ export const PokerModalBounty = memo(
 
           {/* Footer */}
           <View style={styles.FooterContainer} ref={footerRef}>
-            <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
+            <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
               <Text style={styles.ShareButtonText}>SHARE</Text>
             </TouchableOpacity>
             <View style={styles.IconsContainer}>
-              <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+              <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
                 <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
               </TouchableOpacity>
               <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>

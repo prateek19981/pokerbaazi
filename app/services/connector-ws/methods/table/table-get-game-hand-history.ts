@@ -56,9 +56,11 @@ function getPlayerDetails(this: TableConnector, playerDetails: any) {
         winningAmount: this.parseInt(player.winnings),
         winType: this.parseString(player.winType),
         cardFlip: this.parseBool(player.cardFlip),
-        userCards: player.userCards,
         userPosition: this.parseString(player.playerPosition),
-        holeCards: getFormattedCards.call(this, this.parseString(player.holeCards.join()))
+        holeCards: getFormattedCards.call(this, this.parseString(player.holeCards.join())),
+        isFold: this.parseBool(player.isFold),
+        isMuck: this.parseBool(player.isMuck),
+        handRank: player.handRank
       })
     })
   }

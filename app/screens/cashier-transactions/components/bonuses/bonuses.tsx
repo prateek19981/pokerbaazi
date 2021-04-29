@@ -52,7 +52,6 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>

@@ -179,8 +179,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(
-              'Maximum Tables Opened',
-              'You are only allowed to open 3 tables at a time',
+              translate(`commonMessage.maximumTableOpened`),
+              translate(`commonMessage.3TablesAllowed`),
               [
                 { text: 'OK', onPress: () => { } },
               ],
