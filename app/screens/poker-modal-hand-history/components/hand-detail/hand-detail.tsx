@@ -12,13 +12,15 @@ import { translate } from '@translate'
 
 const getActionColorTheme = (action) => {
   switch (action) {
-    case 'FOLD': return { backgroundColor: colors.palette.grey4D }
-    case 'BET': return { backgroundColor: colors.palette.blueC9 }
-    case 'RAISE': return { backgroundColor: colors.palette.orangeD3 }
-    case 'CALL': return { backgroundColor: colors.palette.green4C }
-    case 'CHECK': return { backgroundColor: colors.palette.green4C }
-    case 'ALL IN': return { backgroundColor: colors.palette.redA8 }
-    default: return { backgroundColor: colors.palette.black46 }
+    case 'FOLD': return { backgroundColor: colors.palette.green36, color: colors.palette.black21 }
+    case 'BET': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    case 'RAISE': return { backgroundColor: colors.palette.orangeD3, color: colors.palette.white }
+    case 'CALL': return { backgroundColor: colors.palette.green4C, color: colors.palette.white }
+    case 'CHECK': return { backgroundColor: colors.palette.green4C, color: colors.palette.white }
+    case 'ALL IN': return { backgroundColor: colors.palette.redA8, color: colors.palette.white }
+    case 'SB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    case 'BB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    default: return { backgroundColor: colors.palette.black46, color: colors.palette.white }
   }
 }
 const noResultsImage = images['image_no_results']
@@ -120,7 +122,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
             </View>
             {roundInfo.map((infoRow, indexRow) => {
-              const { backgroundColor } = getActionColorTheme(infoRow.userAction)
+              const { backgroundColor, color } = getActionColorTheme(infoRow.userAction)
               const isSelf = infoRow.username === store.AuthDetails.userNickname
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
@@ -130,7 +132,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                     <View style={styles.PlayerEventInfo} >
                       <Text numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</Text>
 
-                      <Text style={[styles.EventText, { backgroundColor }]}>{playerActionText(infoRow.userAction)}</Text>
+                      <Text style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</Text>
 
                     </View>
                     <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`}</Text>
@@ -182,7 +184,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
+                <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
                   {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
                 </Text>
                 {renderHandText(item)}
