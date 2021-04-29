@@ -120,7 +120,9 @@ const WithDrawStore = types
           self.intAmount = 0
           toggleWithdrawDoneStatus(true)
         }
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
+        if (!isTransfer) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
+        }
       } catch (err) {
         Sentry.log(JSON.stringify({ err }))
         // Show error dialog

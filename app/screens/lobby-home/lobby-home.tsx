@@ -12,7 +12,7 @@ import {
   StatusBar,
 } from '../../components'
 import { colors, Icon } from '@theme'
-import { Device, initBranch } from '@utils'
+import { Device, initBranch, trackScreenView } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
@@ -66,6 +66,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     (async () => {
+      await trackScreenView("Home")
       console.log('Going to initialise branch from LobbyHome')
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()

@@ -30,6 +30,10 @@ export const styles = StyleSheet.create({
     marginRight: 6,
   },
 
+  FieldLabelContainer: {
+    maxWidth: Device.isSmallScreen ? Device.horizontalScale(80) : 150
+  },
+
   CardsContainer: {
     marginTop: 30,
   },
@@ -52,6 +56,7 @@ export const styles = StyleSheet.create({
 
   VerifyButton: {
     minWidth: 50,
+    maxWidth: 80,
     height: 21,
     paddingHorizontal: 8,
     alignItems: 'center',
@@ -99,6 +104,12 @@ export const styles = StyleSheet.create({
   LeftColumn: {
     flexDirection: 'row',
     alignItems: 'center'
+  },
+
+  FieldTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
   },
 
   BuyInIcon: {
@@ -333,6 +344,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black27,
     fontFamily: fonts.regular,
     fontSize: 16,
+    minWidth: 60,
+    textAlign: 'right'
   } as TextStyle,
 
   GreenText: {
