@@ -22,6 +22,44 @@ process.env['EDITOR'] = 'nano'
 
 let config = null
 
+const refreshFile = function(file, json) {
+  return new Promise((resolve, reject) => {
+    fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
+      if (err) {
+        console.error(`Could not save ${file} file!`)
+        reject(err)
+      } else {
+        // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
+        resolve(true)
+      }
+    })
+  })
+}
+
+const execCommand = function(command) {
+  return new Promise((resolve, reject) => {
+    exec(command, (err, stdout, stderr) => {
+      if (err) {
+        console.error(`Error executing command: ${err.message}`)
+        reject(err)
+        return
+      }
+      if (stderr) {
+        if (stderr === 'Everything up-to-date\n')
+        {
+          resolve(stdout)
+          return
+        }
+        console.error(`stderr: ${stderr}`)
+        reject(stderr)
+        return
+      }
+      // console.log(`stdout: ${stdout}`);
+      resolve(stdout)
+    })
+  })
+}
+
 function welcomeUser() {
   console.log(chalk.green('DEPLOY POKER BAAZI MOBILE APP'))
   console.log('')
@@ -71,6 +109,8 @@ async function ensureFiles(files) {
 
 async function enquireUser() {
 
+  const currentBranch = await execCommand('git branch --show-current')
+
   const packageJson = JSON.parse(fs.readFileSync(packageFile))
   const historyJson = JSON.parse(fs.readFileSync(historyFile))
 
@@ -89,18 +129,19 @@ async function enquireUser() {
     type: 'list',
     name: 'type',
     message: 'Who is this deployment intended for?',
-    choices: [
+    choices: currentBranch === 'master' ? [
+      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
+    ] : [
       { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
       { value: 'staging-test', name: 'Staging (Test) - Goes to internal testers, debug screen is enabled', short: 'Staging-Test' },
-      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
     ],
   }, {
     type: 'list',
     name: 'mode',
     message: 'How would you like to deploy?',
     choices: [
-      { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
+      { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
     ],
   }, {
     type: 'list',
@@ -141,40 +182,6 @@ async function enquireUser() {
 }
 
 async function saveChanges() {
-
-  const refreshFile = function(file, json) {
-    return new Promise((resolve, reject) => {
-      fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
-        if (err) {
-          console.error(`Could not save ${file} file!`)
-          reject(err)
-        } else {
-          // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
-          resolve(true)
-        }
-      })
-    })
-  }
-
-  const execCommand = function(command) {
-    return new Promise((resolve, reject) => {
-      exec(command, (err, stdout, stderr) => {
-        if (err) {
-          console.error(`Error executing command: ${err.message}`)
-          reject(err)
-          return
-        }
-        if (stderr) {
-          // console.error(`stderr: ${stderr}`);
-          // reject(stderr);
-          resolve(true)
-          return
-        }
-        // console.log(`stdout: ${stdout}`);
-        resolve(true)
-      })
-    })
-  }
 
   if (config.confirm) {
     const time = (new Date()).toISOString()
