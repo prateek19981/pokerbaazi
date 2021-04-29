@@ -46,9 +46,6 @@ export const StackedProgress = (props) => {
     style
   } = props
 
-  console.log('WTSDProgress', WTSDProgress)
-  console.log('WSDProgress', WSDProgress)
-
   const progressWidth = Device.horizontalScale(325)
   const wtsd = WTSDProgress / 100
   const wsd = WSDProgress * (WTSDProgress / 100) * progressWidth / 100
