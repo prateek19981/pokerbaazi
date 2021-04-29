@@ -22,6 +22,7 @@ import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { config } from '@config'
+import { translate } from '../../i18n'
 
 const cashGamesBuyInIcon = images['image_cash_games_buy_in_icon']
 const info = images['image_info']
@@ -382,7 +383,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     const { CashierStore } = store
     let shouldShowLockedAmount = true
     if (!CashierStore.lockedAmount) shouldShowLockedAmount = false
-    console.log('shouldShowLockedAmount', shouldShowLockedAmount)
     return (
       <>
         <View style={styles.CashBalanceHeader}>
@@ -432,8 +432,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <SummaryIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
-              <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+              <Text style={styles.OtherGreyStaticText}>{translate('accountApi.cashierMyTransactionsTitle')}</Text>
+              <Text style={styles.OtherGreySubText}>{translate('accountApi.cashierMyTransactionsSubText')}</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -455,8 +455,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <OfferIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
-              <Text style={styles.OtherGreySubText}>View latest offers and promotions</Text>
+              <Text style={styles.OtherGreyStaticText}>{translate('accountApi.cashierOffersTitle')}</Text>
+              <Text style={styles.OtherGreySubText}>{translate('accountApi.cashierOffersSubText')}</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -476,8 +476,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <LockIcon style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
-              <Text style={styles.OtherGreySubText}>Deposit Limits, Game Restrictions</Text>
+              <Text style={styles.OtherGreyStaticText}>{translate('accountApi.cashierResponsibleGamingTitle')}</Text>
+              <Text style={styles.OtherGreySubText}>{translate('accountApi.cashierResponsibleGamingSubText')}</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -497,8 +497,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <CoinSummary style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Coins Enquiry</Text>
-              <Text style={styles.OtherGreySubText}>For every 20 coins 1 reward point is released</Text>
+              <Text style={styles.OtherGreyStaticText}>{translate('accountApi.cashierCoinsEnquiryTitle')}</Text>
+              <Text style={styles.OtherGreySubText}>{translate('accountApi.cashierCoinsEnquirySubText')}</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
