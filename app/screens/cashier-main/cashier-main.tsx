@@ -246,10 +246,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         <CardView style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <View style={styles.FieldTextContainer}>
                 <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
                   <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
-                  <Text style={styles.ContentText}>Withdrawable</Text>
+                  <Text numberOfLines={1} style={styles.ContentText}>Withdrawable</Text>
                   <CustomImage style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
                 {!!kycRemainingSteps.kycRemainingStep && (
@@ -269,12 +269,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
-              <TouchableOpacity onPress={openRealCashBonusModal} style={styles.LeftColumn}>
+              <TouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage
                   style={styles.BuyInIcon}
                   source={cashGamesBuyInIcon}
                 />
-                <Text style={styles.ContentText}>Real Cash Bonus</Text>
+                <Text numberOfLines={1} style={styles.ContentText}>Real Cash Bonus</Text>
                 <CustomImage
                   style={styles.InfoIcon}
                   source={info}
@@ -318,10 +318,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         <CardView style={styles.CardViewCommission}>
           <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <View style={styles.FieldTextContainer}>
                 <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                   <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
-                  <Text style={styles.ContentText}>Commission Balance</Text>
+                  <Text numberOfLines={1} style={[styles.ContentText, styles.FieldLabelContainer]}>Commission Balance</Text>
                   <CustomImage style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -357,10 +357,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const balancesField = ({ title, infoButtonText, value, isRealMoney, onInfoIconPress, onFieldAction, isGreyedOutAction = false, IconSvg = undefined }) => {
     return (
       <View style={styles.BalnceFieldWrapper}>
-        <View style={styles.LeftColumn}>
+        <View style={styles.FieldTextContainer}>
           <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
             {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <CustomImage style={styles.ChipIcon} source={chip} />}
-            <Text style={styles.ContentText}>{title}</Text>
+            <Text numberOfLines={1} style={styles.ContentText}>{title}</Text>
             <CustomImage style={styles.InfoIcon} source={info} />
           </TouchableOpacity>
           {!!infoButtonText && (

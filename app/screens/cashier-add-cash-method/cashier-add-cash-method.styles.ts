@@ -166,6 +166,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  AddNewCardWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1
+  } as ViewStyle,
+
   AddCradIconConatiner: {
     height: 18,
     width: 26,
@@ -179,15 +185,22 @@ export const styles = StyleSheet.create({
 
   AddCardMethodContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    flex: 1
+  } as ViewStyle,
+
+  CardSvgContainer: {
+    flex: 1,
   } as ViewStyle,
 
   AddCardType: {
-    marginRight: 14,
     height: 36,
     width: 36,
-    flex: 1,
   } as ImageStyle,
+
+  LeftMargin: {
+    marginLeft: 14,
+  } as ViewStyle,
 
   AddNewCardTittleText: {
     fontFamily: fonts.medium,

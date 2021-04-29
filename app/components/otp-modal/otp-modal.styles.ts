@@ -64,10 +64,16 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  TimerContainer: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   NoOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey8B,
+    textAlign: 'center'
   } as TextStyle,
 
   TimerText: {

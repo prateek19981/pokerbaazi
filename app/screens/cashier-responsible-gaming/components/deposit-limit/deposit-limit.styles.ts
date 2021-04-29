@@ -35,6 +35,8 @@ export const styles = StyleSheet.create({
   RowCenter: {
     flexDirection: 'row',
     alignItems: 'center',
+    minWidth: 60,
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Container: {
@@ -158,6 +160,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
+  } as ViewStyle,
+
+  FieldTextWrapper: {
+    flex: 1
   } as ViewStyle,
 
   ErrorContainer: {
