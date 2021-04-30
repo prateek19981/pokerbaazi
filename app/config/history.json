@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-04-30T15:32:34.353Z",
+    "version": "2.0.283+staging-prod.hard.force",
+    "changes": [
+      "Integrated Hansel iOS SDK"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.283.apk"
+  },
+  {
     "time": "2021-04-30T11:40:27.853Z",
     "version": "2.0.282+staging-prod.hard.force",
     "changes": [],
