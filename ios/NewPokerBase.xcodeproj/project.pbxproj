@@ -433,6 +433,7 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
+				HANSEL_URI_SCHEME = pokerbaazihansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -469,6 +470,7 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 500668337563975;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
+				HANSEL_URI_SCHEME = pokerbaazihansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -565,6 +567,7 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 378086333414385;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
+				HANSEL_URI_SCHEME = pokerbaaziqahansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -798,6 +801,7 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
+				HANSEL_URI_SCHEME = pokerbaaziqahansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -894,6 +898,7 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 500668337563975;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
+				HANSEL_URI_SCHEME = pokerbaazihansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";

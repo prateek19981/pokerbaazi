@@ -255,6 +255,8 @@ PODS:
   - OpenSSL-Universal (1.0.2.20):
     - OpenSSL-Universal/Static (= 1.0.2.20)
   - OpenSSL-Universal/Static (1.0.2.20)
+  - Permission-AppTrackingTransparency (3.0.3):
+    - RNPermissions
   - PromisesObjC (1.2.12)
   - RCT-Folly (2020.01.13.00):
     - boost-for-react-native
@@ -601,6 +603,8 @@ PODS:
   - RNGoogleSignin (5.0.0):
     - GoogleSignIn (~> 5.0.0)
     - React-Core
+  - RNPermissions (3.0.3):
+    - React-Core
   - RNReanimated (1.13.2):
     - React-Core
   - RNScreens (2.18.1):
@@ -707,6 +711,7 @@ DEPENDENCIES:
   - libevent (from `../node_modules/react-native/third-party-podspecs/libevent.podspec`)
   - lottie-ios (from `../node_modules/lottie-ios`)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
+  - Permission-AppTrackingTransparency (from `../node_modules/react-native-permissions/ios/AppTrackingTransparency`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTRequired (from `../node_modules/react-native/Libraries/RCTRequired`)
   - RCTTypeSafety (from `../node_modules/react-native/Libraries/TypeSafety`)
@@ -758,6 +763,7 @@ DEPENDENCIES:
   - RNFS (from `../node_modules/react-native-fs`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - "RNGoogleSignin (from `../node_modules/@react-native-community/google-signin`)"
+  - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - "RNSentry (from `../node_modules/@sentry/react-native`)"
@@ -765,9 +771,10 @@ DEPENDENCIES:
   - RNSound (from `../node_modules/react-native-sound`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
-  - Smartech-iOS-SDK (~> 3.1.1)
+  - Smartech-iOS-SDK (~> 3.1.3)
   - smartech-reactnative-module (from `../node_modules/smartech-reactnative-module`)
   - Smartech-ReactNative-Nudges (from `../node_modules/smartech-reactnative-nudges`)
+  - SmartechNudges (~> 8.5.3)
   - UMAppLoader (from `../node_modules/react-native-unimodules/node_modules/unimodules-app-loader/ios`)
   - UMBarCodeScannerInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-barcode-scanner-interface/ios`)
   - UMCameraInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-camera-interface/ios`)
@@ -825,9 +832,9 @@ SPEC REPOS:
     - PromisesObjC
     - SDWebImage
     - SDWebImageWebPCoder
+    - Sentry
     - Smartech-iOS-SDK
     - SmartechNudges
-    - Sentry
     - SSZipArchive
     - YogaKit
 
@@ -886,6 +893,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/lottie-ios"
   lottie-react-native:
     :path: "../node_modules/lottie-react-native"
+  Permission-AppTrackingTransparency:
+    :path: "../node_modules/react-native-permissions/ios/AppTrackingTransparency"
   RCT-Folly:
     :podspec: "../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec"
   RCTRequired:
@@ -982,6 +991,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-gesture-handler"
   RNGoogleSignin:
     :path: "../node_modules/@react-native-community/google-signin"
+  RNPermissions:
+    :path: "../node_modules/react-native-permissions"
   RNReanimated:
     :path: "../node_modules/react-native-reanimated"
   RNScreens:
@@ -1057,7 +1068,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: 044b6511dd50701ae5051bec27a74ce90a055706
+  FBReactNativeSpec: 6906d66926538d8a0db22c4eafa598c5e84b8e5c
   FBSDKCoreKit: fada1a6a0076724678993ff05a633848765ff18c
   FBSDKLoginKit: d5ffe6d808897019ccf16feb6f0a7ab260bc5cd6
   FBSDKShareKit: 6a85acb92eaf43a0b6dfa2ba6106eb74c7f10d30
@@ -1088,12 +1099,13 @@ SPEC CHECKSUMS:
   HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
+  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
   nanopb: 59221d7f958fb711001e6a449489542d92ae113e
   OpenSSL-Universal: ff34003318d5e1163e9529b08470708e389ffcdd
+  Permission-AppTrackingTransparency: 00ddae72e881b36ecbfcb1ee8509da1479ea1ba3
   PromisesObjC: 3113f7f76903778cf4a0586bd1ab89329a0b7b97
   RCT-Folly: dff1f53b28d3c73f68ac7cbf10367dd414b8fa3b
   RCTRequired: fa44b153ba69cb9dd6cec5084b86719e3be7c90b
@@ -1143,6 +1155,7 @@ SPEC CHECKSUMS:
   RNFS: 2bd9eb49dc82fa9676382f0585b992c424cd59df
   RNGestureHandler: 9b7e605a741412e20e13c512738a31bd1611759b
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
+  RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
   RNScreens: f7ad633b2e0190b77b6a7aab7f914fad6f198d8d
   RNSentry: b0d55027200c96f52e26b9bfb20296d47fc5051d
@@ -1152,11 +1165,11 @@ SPEC CHECKSUMS:
   RNVectorIcons: bc69e6a278b14842063605de32bec61f0b251a59
   SDWebImage: e378178472b735e84b007bfb55514c97948a0598
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
+  Sentry: 9d055e2de30a77685e86b219acf02e59b82091fc
   Smartech-iOS-SDK: cafb2149ac4214b044ac9c5008cf98978860567a
   smartech-reactnative-module: ca08528c03a21826224ad24fcd1693e472325502
   Smartech-ReactNative-Nudges: 42350e554b66feefe722c9cc76671c30bfddd49c
   SmartechNudges: 97ae822658cc607c47c9f63663c5ea073098b152
-  Sentry: 9d055e2de30a77685e86b219acf02e59b82091fc
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 515d02d30e29cf05bbe58f77c59f896840cc5895
   UMBarCodeScannerInterface: 77a5bebdc21106979a363bb057c4fbb46aacc171
@@ -1174,6 +1187,6 @@ SPEC CHECKSUMS:
   Yoga: 17d4f4db4e2efbaa7c3bc316ce4f762d02c4023d
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 3c4244125d1e0d38f540b5663b1a8f38e74f6086
+PODFILE CHECKSUM: 468e63677067f80bd03f6113ac45f20d5bf83037
 
 COCOAPODS: 1.10.1

@@ -4,6 +4,7 @@ import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../../constants'
+import moment from 'moment'
 import { Sentry } from '@services'
 
 const options = types.model('options', {
@@ -54,7 +55,7 @@ const OFCLimitStore = types
     }
 
     const updateSelectedOption = (screenId: string, value) => {
-      self.isCoolDown = true
+      self.isCoolDown = false
       const selectedOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       self.isIncreaesedLimit = selectedOptionIndex > defaultOptionIndex
@@ -85,7 +86,10 @@ const OFCLimitStore = types
         const { data } = response
         const { update_status: status } = data
         self.isLoading = false
-        self.defaultOption = self.selectedOption
+        self.defaultOption = { ...self.selectedOption }
+        if (self.isIncreaesedLimit) {
+          self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
+        }
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {

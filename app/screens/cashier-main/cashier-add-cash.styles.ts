@@ -55,10 +55,8 @@ export const styles = StyleSheet.create({
   },
 
   VerifyButton: {
-    minWidth: 50,
-    maxWidth: 80,
     height: 21,
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 2,

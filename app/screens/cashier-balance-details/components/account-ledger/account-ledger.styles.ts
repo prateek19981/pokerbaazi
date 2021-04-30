@@ -58,7 +58,9 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC
+    color: colors.palette.greyFC,
+    maxWidth: Device.horizontalScale(120),
+    textAlign: 'right'
   } as TextStyle,
 
   FieldValue: {

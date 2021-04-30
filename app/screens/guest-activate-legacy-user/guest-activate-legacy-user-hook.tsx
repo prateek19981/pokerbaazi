@@ -9,7 +9,6 @@ import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/
 import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
 import { ActivateSendOtp } from '../../services/firebase-oauth/types/legacy-user/activate-send-otp'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
-import { Sentry } from '@services'
 
 export const useActivateLegacyUserHook = (creds) => {
   const { apiStatus, apiError, init, sendOTP, update } = useActivateLegacyUser()
@@ -45,7 +44,6 @@ export const useActivateLegacyUserHook = (creds) => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         setIsloading(false)
       }
-      Sentry.log('Authentication - Activate : user key = ' + initCreds?.userKey + ', error = ' + JSON.stringify(apiError))
     }
   }, [apiError])
 

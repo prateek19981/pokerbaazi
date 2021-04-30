@@ -48,6 +48,16 @@
 				<string>$(BRANCH_URI_SCHEME)</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>hansel-uri-scheme</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(HANSEL_URI_SCHEME)</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
@@ -57,6 +67,13 @@
 	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
+	<key>HanselKeys</key>
+	<dict>
+		<key>HanselAppId</key>
+		<string>SE74S6MRH0U888BU9N7T1LWZB</string>
+		<key>HanselAppKey</key>
+		<string>WJH6R3S3HASLXLTO7J0IZB8RQ7DL2K5G3SFPZ3ZK0YI4MC4ZN5</string>
+	</dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -104,6 +121,19 @@
 	<string>This app requires microphone access to run and function properly</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires a photo-library access to run and function properly</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
+	<key>SmartechKeys</key>
+	<dict>
+		<key>SmartechAppGroup</key>
+		<string>group.com.baazigames.pokerbaazi</string>
+		<key>SmartechAppId</key>
+		<string>3f4d93f6ecde3414cb23c6000e829fce</string>
+		<key>SmartechAutoFetchLocation</key>
+		<true/>
+		<key>SmartechUseAdvId</key>
+		<true/>
+	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -132,23 +162,5 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
-	<key>SmartechKeys</key>
-    <dict>
-        <key>SmartechAppGroup</key>
-        <string>group.com.baazigames.pokerbaazi</string>
-        <key>SmartechAppId</key>
-        <string>3f4d93f6ecde3414cb23c6000e829fce</string>
-        <key>SmartechUseAdvId</key>
-        <true/>
-        <key>SmartechAutoFetchLocation</key>
-        <true/>
-    </dict>
-  <key>HanselKeys</key>
-    <dict>
-        <key>HanselAppId</key>
-        <string>SE74S6MRH0U888BU9N7T1LWZB</string>
-    <key>HanselAppKey</key>
-        <string>WJH6R3S3HASLXLTO7J0IZB8RQ7DL2K5G3SFPZ3ZK0YI4MC4ZN5</string>
-    </dict>
 </dict>
 </plist>

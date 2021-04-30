@@ -52,7 +52,6 @@ import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 //   waitingListRequest,
 // } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
-import { Sentry } from '../sentry'
 
 export class SfsConnector {
   sfs: any = null
@@ -152,7 +151,6 @@ export class SfsConnector {
       console.info(eventName, parsedResult)
       // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (err) {
-      Sentry.log(`Error in parseResponse method: ${JSON.stringify({ err })}`)
       console.error('Error in parseResponse method: ', err)
     }
   }

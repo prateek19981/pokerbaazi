@@ -118,7 +118,8 @@ export const styles = StyleSheet.create({
 
   TournamentName: {
     // position: 'absolute',
-    top: '34%',
+    width: '90%',
+    top: '43%',
     fontSize: 22,
     fontFamily: fonts.regular,
     color: colors.palette.yellowE00,

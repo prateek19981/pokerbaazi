@@ -14,7 +14,6 @@ export class FCM {
       }
       return fcmToken
     } catch (e) {
-      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }
@@ -37,7 +36,6 @@ export class FCM {
       }
       return false
     } catch (e) {
-      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }
@@ -47,7 +45,6 @@ export class FCM {
       await AsyncStorage.removeItem('fcmToken')
       return true
     } catch (e) {
-      Sentry.log(JSON.stringify({ e }))
       return false
     }
   }

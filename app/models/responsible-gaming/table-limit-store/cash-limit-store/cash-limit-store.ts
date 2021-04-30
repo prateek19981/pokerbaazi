@@ -5,6 +5,7 @@ import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../../../constants'
 import { Sentry } from '@services'
+import moment from 'moment'
 
 const transKey = 'message.responsibleGaming.cashLimit'
 
@@ -56,7 +57,7 @@ const CashLimitStore = types
     }
 
     const updateSelectedOption = (screenId: string, value) => {
-      self.isCoolDown = true
+      self.isCoolDown = false
       const selectedOptionIndex = self.cashLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       self.isIncreaesedLimit = selectedOptionIndex > defaultIndex
@@ -89,7 +90,10 @@ const CashLimitStore = types
         const { data } = response
         const { update_status: status } = data
         self.isLoading = false
-        self.defaultOption = self.selectedOption
+        self.defaultOption = { ...self.selectedOption }
+        if (self.isIncreaesedLimit) {
+          self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
+        }
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {

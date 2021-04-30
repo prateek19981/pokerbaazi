@@ -39,7 +39,8 @@ target 'NewPokerBase' do
     :hermes_enabled => true
   )
 
-  pod 'Smartech-iOS-SDK', '~> 3.1.1'
+  pod 'Smartech-iOS-SDK' , '~> 3.1.3'
+  pod 'SmartechNudges', '~> 8.5.3'
   pre_install do |installer|
     codegen_pre_install(installer)
   end
@@ -58,4 +59,8 @@ target 'NewPokerBase' do
   post_install do |installer|
     flipper_post_install(installer)
   end
+
+  # react-native-permissions
+  permissions_path = '../node_modules/react-native-permissions/ios'
+  pod 'Permission-AppTrackingTransparency', :path => "#{permissions_path}/AppTrackingTransparency"
 end

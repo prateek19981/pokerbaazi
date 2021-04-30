@@ -162,4 +162,12 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
   completionHandler(UNAuthorizationOptionSound | UNAuthorizationOptionAlert | UNAuthorizationOptionBadge);
 }
 
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+    BOOL handleBySmartech = [[Smartech sharedInstance] application:app openURL:url options:options];
+    if(!handleBySmartech) {
+        //Handle the url by the app
+    }
+    return YES;
+}
+
 @end

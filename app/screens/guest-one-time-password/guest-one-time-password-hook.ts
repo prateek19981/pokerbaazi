@@ -23,7 +23,6 @@ import { useNavigation } from '@react-navigation/native'
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
-import { Sentry } from '@services'
 
 /**
  * This will return respective hook, on the basis of flow type
@@ -120,7 +119,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
         // console.log("Error in sign in credentials", JSON.stringify(apiError))
         navigation.goBack()
       }
-      Sentry.log('Authentication - OTP: flow = ' + flowType + ', user key = ' + (creds?.username || creds?.userKey) + ', error = ' + JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

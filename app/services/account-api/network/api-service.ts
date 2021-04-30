@@ -4,14 +4,12 @@ import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
 import { getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
-import { Sentry } from '../../sentry'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
     try {
       res = JSON.parse(`${res}`)
     } catch (e) {
-      Sentry.log(JSON.stringify({ e }))
       // String is not in JSON format
       // handling specific case when api call is success and response is in string and equals to 'Success'
       if (res === 'Success') {
@@ -196,7 +194,6 @@ class ApiService {
           const resonse = await this.axiosClient.request(originalRequest)
           resolve(resonse)
         } catch (error) {
-          Sentry.log(JSON.stringify({ error }))
           reject(error)
         }
       })()

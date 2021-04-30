@@ -259,7 +259,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                     activeOpacity={BUTTON_ACTIVE_OPACITY}
                     style={styles.VerifyButton}
                   >
-                    <Text style={styles.VerifyNowText}>VERIFY NOW</Text>
+                    <Text style={styles.VerifyNowText}>VERIFY</Text>
                   </TouchableOpacity>
                 )}
               </View>

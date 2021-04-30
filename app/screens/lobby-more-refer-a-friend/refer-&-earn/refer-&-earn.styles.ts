@@ -104,6 +104,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ShareButtonText: {
+    textAlignVertical: 'center',
     textAlign: 'center',
     lineHeight: 20,
     fontSize: 14,

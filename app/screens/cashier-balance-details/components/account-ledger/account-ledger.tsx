@@ -70,7 +70,7 @@ const Field = (props: FieldProps) => {
   const { name = '', value = 0 } = props
   return (
     <View style={styles.FieldContainer}>
-      <Text numberOfLines={1} style={styles.FieldName}>{name} </Text>
+      <Text style={styles.FieldName}>{name} </Text>
       <Text numberOfLines={1} style={styles.FieldValue}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
     </View>
   )

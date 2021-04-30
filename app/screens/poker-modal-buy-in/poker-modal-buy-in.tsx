@@ -20,7 +20,6 @@ import { colors, Icon } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { Sentry } from '@services'
 
 const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
@@ -411,7 +410,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
       }
     } catch (err) {
-      Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
       console.error('Cannot vibrate: ', err)
     }
   }, [store.isAppMinimized])

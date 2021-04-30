@@ -11,7 +11,7 @@ import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
-import { Device, initImages, initSounds, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
+import { Device, initImages, initSounds, appTrackingTransparency, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
 import { Toaster } from '@components'
 import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
@@ -60,6 +60,7 @@ const App: React.FunctionComponent = observer(() => {
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging()
+    appTrackingTransparency()
     rootStore.AppConfigStore.fetchAppConfig()
     rootStore.AppBannersStore.fetchAppBanners()
     return true
