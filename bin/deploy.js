@@ -22,6 +22,10 @@ process.env['EDITOR'] = 'nano'
 
 let config = null
 
+const trimOutput = function(output) {
+  return output.replace(/^\s+|\s+$/g, '')
+}
+
 const refreshFile = function(file, json) {
   return new Promise((resolve, reject) => {
     fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
@@ -109,7 +113,7 @@ async function ensureFiles(files) {
 
 async function enquireUser() {
 
-  const currentBranch = await execCommand('git branch --show-current')
+  const currentBranch = trimOutput(await execCommand('git branch --show-current'))
 
   const packageJson = JSON.parse(fs.readFileSync(packageFile))
   const historyJson = JSON.parse(fs.readFileSync(historyFile))
@@ -129,7 +133,7 @@ async function enquireUser() {
     type: 'list',
     name: 'type',
     message: 'Who is this deployment intended for?',
-    choices: currentBranch === 'master' ? [
+    choices: (currentBranch === 'master') ? [
       { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
     ] : [
       { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
