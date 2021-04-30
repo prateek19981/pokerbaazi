@@ -28,7 +28,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
 
   const renderHandText = (item) => {
     if (item.isFold) {
-      return <Text style={[styles.EventText, { backgroundColor: colors.palette.grey4D }]}>FOLD</Text>
+      return <Text style={[styles.EventText, { backgroundColor: colors.palette.green36, color: colors.palette.black21 }]}>FOLD</Text>
     } else if (item.isMuck) {
       return <Text style={[styles.EventText, { backgroundColor: colors.palette.black }]}>MUCK</Text>
     } else {
@@ -94,7 +94,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               <HoleCards holeCards={item.holeCards} />
             </View>
             <View style={styles.ItemRightBox}>
-              <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
+              <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
                 {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
               </Text>
               {renderHandText(item)}

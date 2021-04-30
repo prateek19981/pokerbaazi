@@ -211,7 +211,15 @@
     "cameraPermissions": "we need camera roll permissions to make this work!",
     "commisionTransaferConfirmHeader": "Transfer",
     "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?",
-    "completeYourKyc": "Unable to proceed further with your kyc"
+    "completeYourKyc": "Unable to proceed further with your kyc",
+    "cashierMyTransactionsTitle": "My Transactions",
+    "cashierMyTransactionsSubText": "Deposits, Withdrawls, Tax Summaries",
+    "cashierOffersTitle": "Offers & Promotions",
+    "cashierOffersSubText": "View latest offers and promotions",
+    "cashierCoinsEnquiryTitle": "Coins Enquiry",
+    "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
+    "cashierResponsibleGamingTitle": "Responsible Gaming",
+    "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions"
   },
   "authApi": {
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",

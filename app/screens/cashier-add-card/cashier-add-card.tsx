@@ -100,7 +100,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const setFormatedExpiry = (text) => {
     const length = text.length
     const [month = 0, year = 0] = text.split('/')
-    if (/^\d*$/.test(month) && /^\d*$/.test(year) && text.split('/').length <= 2) {
+    const isInvalidSlash = (length < 2 && text.includes('/'))
+    if (/^\d*$/.test(month) && /^\d*$/.test(year) && text.split('/').length <= 2 && !isInvalidSlash) {
       if (length === 1 && +text > 1) {
         setExpiry(`0${text}/`)
       } else if (length === 2) {
@@ -109,7 +110,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
         } else if (expiry.includes('/') && !text.includes('/')) {
           setExpiry(text)
         } else {
-          setExpiry(`${text}/`)
+          if (+month < 10 && text.includes('/')) {
+            setExpiry(`0${text}`)
+          } else {
+            setExpiry(`${text}/`)
+          }
         }
       } else if (length === 3 && !text.includes('/')) {
         const textArray = text.split("")

@@ -258,7 +258,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FoldText: {
-    backgroundColor: colors.palette.grey4D,
+    color: colors.palette.black21,
+    backgroundColor: colors.palette.green36,
     marginRight: 0
   } as TextStyle,
 

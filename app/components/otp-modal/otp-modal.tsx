@@ -234,12 +234,11 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
-              <>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in </Text>
-                <View style={styles.TimerView}>
-                  <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
-                </View>
-              </>
+              <View style={styles.TimerContainer}>
+                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in
+                  <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
+                </Text>
+              </View>
             ) : (
               <TouchableOpacity activeOpacity={0.6} onPress={onResendAction}>
                 <Text style={styles.ResendOtpText}>RESEND OTP</Text>

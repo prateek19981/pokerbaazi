@@ -287,16 +287,20 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 onPress={() => { navigation.navigate('CashierAddCard') }}
                 style={styles.AddNewCardContainer}
               >
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={styles.AddNewCardWrapper}>
                   <View style={styles.AddCradIconConatiner}>
                     <AddCardIcon height={12} width={12} />
                   </View>
-                  <View>
+                  <View style={{ flex: 1 }}>
                     <Text style={styles.AddNewCardTittleText}>ADD NEW CARD</Text>
                     <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
                     <View style={styles.AddCardMethodContainer}>
                       {[VISA, MASTER, MAESTRO, AMEX, RUPAY].map((SVG, index) => {
-                        return <SVG key={index} style={styles.AddCardType}/>
+                        return (
+                          <View key={index} style={styles.CardSvgContainer}>
+                            <SVG style={styles.AddCardType}/>
+                          </View>
+                        )
                       })}
                     </View>
                   </View>
