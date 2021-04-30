@@ -3,7 +3,6 @@ import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { hash } from '@utils'
-import { Sentry } from '../sentry'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -159,11 +158,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         this._socket = socket
 
         socket.on('connect', data => { this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
-        socket.on('connect_error', data => { Sentry.log('SOCKET CONNECT ERROR :' + JSON.stringify({ url, data })); this.emit('connect_error', data); reject(data) })
+        socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
         socket.on('reconnect_attempt', data => { this.emit('reconnect_attempt', data) })
         socket.on('reconnect_failed', data => { this.emit('reconnect_failed', data) })
         socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
-        socket.on('error', data => { Sentry.log('SOCKET ERROR :' + JSON.stringify({ url, data })); this.clearResponseTimers(); this.emit('error', data) })
+        socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
         socket.on('response', data => { this.handleAutoResponse(data) })
 
       } else if (!this._socket.connected) {

@@ -86,7 +86,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       })
     } catch (error) {
       Sentry.log(JSON.stringify({ error }))
-      console.error(error.message)
+      // console.error(error.message)
     }
   }
   const onFacebookShare = async () => {

@@ -7,7 +7,6 @@ import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { CardView, CustomImage } from '@components'
 import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
-import { Sentry } from '@services'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -41,7 +40,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           return ""
       }
     } catch (error) {
-      Sentry.log(JSON.stringify({ error }))
       return ""
     }
   }

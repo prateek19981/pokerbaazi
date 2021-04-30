@@ -49,7 +49,6 @@ const ChangePasswordStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.changePasswordStatusFailed',
         }
-        Sentry.log(JSON.stringify({ data }))
         self.isPasswordStatusLoading = false
         self.snackbars.put(data)
       }
@@ -76,10 +75,6 @@ const ChangePasswordStore = types
         })
       } catch (error) {
         self.isLoading = false
-        Sentry.log(JSON.stringify({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR
-        }))
         switch (error.code) {
           case 422036 :
             self.snackbars.put({
