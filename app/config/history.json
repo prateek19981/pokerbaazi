@@ -1,5 +1,21 @@
 [
   {
+    "time": "2021-04-30T17:27:06.016Z",
+    "version": "2.0.284+release.hard.force",
+    "changes": [
+      "1. IMPROVED: Enhanced Run It Twice Animation",
+      "2. IMPROVED: Reset player equities during an all-in hand",
+      "3. NEW: Hand strength meter on game table",
+      "4. NEW: Hand history improvements on game table",
+      "5. NEW: My career now shows your statistics for different game types",
+      "6. BUGFIX: Multiple leaderboards for NPS",
+      "7. BUGFIX: Ante now shows when blinds go up in a tournament",
+      "8. Bug fix: If you do not finish in the money, you will now be displayed your rank"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.284.apk"
+  },
+  {
     "time": "2021-04-30T15:32:34.353Z",
     "version": "2.0.283+staging-prod.hard.force",
     "changes": [
