@@ -86,12 +86,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
-  CenteredRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  CenteredRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flex: 1,
+  },
   ButtonIconPosition: {
     marginLeft: 6,
   },
   ButtonTextContainer: {
     marginLeft: 10,
+    flexDirection: 'column',
+    flex: 1
   },
   WithdrawalInputBox: {
     color: colors.palette.blue04,
