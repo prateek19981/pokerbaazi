@@ -100,6 +100,8 @@
 	<string>PokerBaazi requires Face ID to authenticate you</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app requires microphone access to run and function properly</string>
 	<key>NSPhotoLibraryUsageDescription</key>
