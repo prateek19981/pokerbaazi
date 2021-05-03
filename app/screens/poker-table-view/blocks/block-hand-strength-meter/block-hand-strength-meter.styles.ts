@@ -1,5 +1,5 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 import { Device } from '@utils'
 
 const barWidth = 18 * Device.tableScale
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     display: 'none',
-    top: Device.tableHeight / 2 - 66 * Device.tableScale,
+    top: Device.tableHeight / 2 - 70 * Device.tableScale,
     position: 'relative',
     left: 24 * Device.tableScale,
     zIndex: 12,

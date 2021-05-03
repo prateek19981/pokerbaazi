@@ -74,7 +74,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
     const translateY = useRef(new Animated.Value(0)).current
 
     const updateHandStrengthSelection = (index) => {
-      translateY.setValue((Device.tableHeight - 70 * Device.tableScale) - (index * (30 * Device.tableScale)))
+      translateY.setValue((Device.tableHeight - 74 * Device.tableScale) - (index * 30 * Device.tableScale))
     }
 
     const update = useRef((rank: string, forceShowSelection = true) => {
@@ -88,7 +88,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
         if (handIndex >= 0) {
           updateHandStrengthSelection(handIndex)
           if (forceShowSelection && selectionRef.current && isRankModalOpen.current) {
-            selectionRef.current && selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+            selectionRef.current && selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } })
           }
           prvRankIndex.current = handIndex
         }
@@ -100,7 +100,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
         colorDetails.ref.current && colorDetails.ref.current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
       })
 
-      selectionRef.current && selectionRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      selectionRef.current && selectionRef.current.setNativeProps({ display: 'none', style: { position: 'relative', borderWidth: 0 } })
       translateY.setValue(0)
 
       prvRankIndex.current = null
@@ -121,12 +121,13 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
     const toggleRankModal = () => {
       const display = isRankModalOpen.current ? 'none' : 'flex'
       const position = isRankModalOpen.current ? 'relative' : 'absolute'
+      const borderWidth = isRankModalOpen.current ? 0 : Device.tableScale
 
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display, style: { position } })
       overlayRef.current && overlayRef.current.setNativeProps({ display, style: { position } })
 
       if (prvRankIndex.current || prvRankIndex.current === 0) {
-        selectionRef.current.setNativeProps({ display, style: { position } })
+        selectionRef.current.setNativeProps({ display, style: { position, borderWidth } })
       }
 
       isRankModalOpen.current = !isRankModalOpen.current
