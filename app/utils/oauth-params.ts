@@ -8,14 +8,14 @@ const getAppType = (): number => {
   try {
     switch (Platform.OS) {
       case "ios":
-        return 6
+        return 12
       case "android":
-        return 5
+        return 13
       default:
-        return 0
+        return 14
     }
   } catch (e) {
-    return 0
+    return 14
   }
 }
 
