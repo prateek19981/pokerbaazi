@@ -315,7 +315,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Show"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.show('High card')}
+                onPress={() => handStrengthMeter.current.show('Full house')}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
@@ -328,17 +328,82 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             </View>
             <View style={styles.Column}>
               <Button
-                title="Update"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Royal flush')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
                 title="Reset"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 onPress={() => handStrengthMeter.current.reset()}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title='1'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('High card')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='2'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('One pair')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='3'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Two pair')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='4'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Three of a kind')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='5'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Straight')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='6'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Flush')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='7'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Full house')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='8'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Quads')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='9'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Straight flush')}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title='10'
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => handStrengthMeter.current.update('Royal flush')}
                 containerStyle={styles.ButtonContainer}
               />
             </View>

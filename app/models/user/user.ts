@@ -463,7 +463,6 @@ const UserStore = types
         return data.msg
       } catch (e) {
         self.isLoadingCoinsEnquiry = false
-        Sentry.log(JSON.stringify({ error: e, id: screenId }))
         if (e.code === 422081) {
           self.totalCoins = ''
           self.snackbars.put({
@@ -472,6 +471,7 @@ const UserStore = types
             error: 'accountApi.userDateSelectionError',
           })
         } else {
+          Sentry.log(JSON.stringify({ error: e, id: screenId }))
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,

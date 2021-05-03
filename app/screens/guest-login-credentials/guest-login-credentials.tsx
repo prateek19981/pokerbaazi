@@ -31,8 +31,8 @@ const usernamePasswordConstraints = {
   emailUsername: {
     presence: true,
     length: {
-      minimum: 5,
-      maximum: 50,
+      minimum: 2,
+      maximum: 30,
       message: '^Invalid email/username length',
     },
   },

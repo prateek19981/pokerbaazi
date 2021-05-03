@@ -1,25 +1,25 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { styles } from './block-hand-strength-meter.styles'
 import { BlockHandStrengthMeterProps, BlockHandStrengthMeterRef } from './block-hand-strength-meter.props'
-import { Device } from '@utils'
-import { IconCard } from '@components'
+import { Device, images } from '@utils'
+import { CustomImage } from '@components'
 import { colors } from '@theme'
 
 export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockHandStrengthMeterProps, ref: Ref<BlockHandStrengthMeterRef>) => {
 
     const handStrengthDetails = useRef([
-      { rank: 'Royal flush', cards: ['AS', 'KS', 'QS', 'JS', '10S', null], fadedCardsPosition: [], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Straight flush', cards: ['10H', '9H', '8H', '7H', '6H', null], fadedCardsPosition: [], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Quads', cards: ['9S', '9D', '9C', '9H', '4S', null], fadedCardsPosition: [4], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Full house', cards: ['QS', 'QH', 'QD', '8S', '8H', null], fadedCardsPosition: [], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Flush', cards: ['KH', 'JH', '8H', '6H', '4H', null], fadedCardsPosition: [], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Straight', cards: ['9D', '8C', '7H', '6S', '5D', null], fadedCardsPosition: [], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Three of a kind', cards: ['JH', 'JS', 'JD', '9C', '4D', null], fadedCardsPosition: [3, 4], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'Two pair', cards: ['AS', 'AD', 'JC', 'JH', '2C', null], fadedCardsPosition: [4], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'One pair', cards: ['KH', 'KD', '6C', '4S', '2H', null], fadedCardsPosition: [2, 3, 4], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } },
-      { rank: 'High card', cards: ['AH', 'KD', '9H', '6C', '2H', null], fadedCardsPosition: [1, 2, 3, 4], cardsRef: [{ current: null }, { current: null }, { current: null }, { current: null }, { current: null }], containerRef: { current: null } }
+      'High card',
+      'One pair',
+      'Two pair',
+      'Three of a kind',
+      'Straight',
+      'Flush',
+      'Full house',
+      'Quads',
+      'Straight flush',
+      'Royal flush',
     ]).current
 
     const barColors = useRef([{
@@ -65,24 +65,31 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
     }]).current
 
     const modalContainerRef = useRef<View>(null)
+    const selectionRef = useRef<View>(null)
     const barContainerRef = useRef<TouchableOpacity>(null)
     const overlayRef = useRef<TouchableOpacity>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
 
-    const update = useRef((rank: string) => {
+    const translateY = useRef(new Animated.Value(0)).current
+
+    const updateHandStrengthSelection = (index) => {
+      translateY.setValue((Device.tableHeight - 74 * Device.tableScale) - (index * 30 * Device.tableScale))
+    }
+
+    const update = useRef((rank: string, forceShowSelection = true) => {
       if (rank) {
-        for (let i = barColors.length - 1; i >= 0; i--) {
+        for (let i = barColors.length - 1; i >= 0; i--) { // Updating bar color
           barColors[i].ref.current && barColors[i].ref.current.setNativeProps({ style: { backgroundColor: barColors[i].color } })
           // setTimeout(() => {}, 10 / (i || 1))
           if (barColors[i].rank.toLowerCase() === rank.toLowerCase()) break
         }
-        const handIndex = handStrengthDetails.findIndex(hand => hand.rank === rank)
+        const handIndex = handStrengthDetails.findIndex(hand => hand === rank)
         if (handIndex >= 0) {
-          (prvRankIndex.current !== null || prvRankIndex.current === 0) &&
-          handStrengthDetails[prvRankIndex.current]?.containerRef?.current && handStrengthDetails[prvRankIndex.current].containerRef.current.setNativeProps({ style: { borderColor: colors.palette.black1C } })
-
-          handStrengthDetails[handIndex]?.containerRef?.current && handStrengthDetails[handIndex].containerRef.current.setNativeProps({ style: { borderColor: colors.palette.orange59 } })
+          updateHandStrengthSelection(handIndex)
+          if (forceShowSelection && selectionRef.current && isRankModalOpen.current) {
+            selectionRef.current && selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } })
+          }
           prvRankIndex.current = handIndex
         }
       }
@@ -93,9 +100,8 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
         colorDetails.ref.current && colorDetails.ref.current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
       })
 
-      if (prvRankIndex.current !== null || prvRankIndex.current >= 0) {
-        handStrengthDetails[prvRankIndex.current]?.containerRef?.current && handStrengthDetails[prvRankIndex.current].containerRef.current.setNativeProps({ style: { borderColor: 'black' } })
-      }
+      selectionRef.current && selectionRef.current.setNativeProps({ display: 'none', style: { position: 'relative', borderWidth: 0 } })
+      translateY.setValue(0)
 
       prvRankIndex.current = null
     }).current
@@ -109,26 +115,23 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     const show = useRef((rank: string) => {
       barContainerRef.current && barContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      update(rank)
+      update(rank, false)
     }).current
 
     const toggleRankModal = () => {
       const display = isRankModalOpen.current ? 'none' : 'flex'
       const position = isRankModalOpen.current ? 'relative' : 'absolute'
+      const borderWidth = isRankModalOpen.current ? 0 : Device.tableScale
 
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display, style: { position } })
       overlayRef.current && overlayRef.current.setNativeProps({ display, style: { position } })
 
+      if (prvRankIndex.current || prvRankIndex.current === 0) {
+        selectionRef.current.setNativeProps({ display, style: { position, borderWidth } })
+      }
+
       isRankModalOpen.current = !isRankModalOpen.current
     }
-
-    useEffect(() => {
-      handStrengthDetails.forEach((hand, index) => {
-        for (let i = 0; i < hand.fadedCardsPosition.length; i++) {
-          hand.cardsRef[hand.fadedCardsPosition[i]]?.current && hand.cardsRef[hand.fadedCardsPosition[i]].current.setDim(true, 0, 0)
-        }
-      })
-    }, [])
 
     useImperativeHandle(ref, () => ({ show, hide, update, reset }))
 
@@ -143,34 +146,12 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
             />
           )}
         </TouchableOpacity>
-        <View ref={modalContainerRef} style={styles.ModalContainer}>
-          {handStrengthDetails.map(hand => (
-            <View key={hand.rank} ref={hand.containerRef} style={styles.CardsContainer}>
-              {hand.cards.map((card, index) => {
-                if (card) {
-                  return (
-                    <View key={card + hand.rank}>
-                      <IconCard
-                        ref={ref => { hand.cardsRef[index].current = ref }}
-                        card={card}
-                        supportDim={true}
-                        style={styles.Card}
-                        deckType={'fourColor'}
-                      />
-                    </View>
-                  )
-                }
-                else {
-                  return (<Text
-                    key={hand.rank}
-                    style={styles.Rank}>
-                    {hand.rank}
-                  </Text>)
-                }
-              })}
-            </View>
-          ))}
-        </View>
+        <CustomImage
+          ref={modalContainerRef}
+          source={images['image_hand_strength_meter']}
+          style={styles.ModalContainer}
+        />
+        <Animated.View ref={selectionRef} style={[styles.Selection, { transform: [{ translateY }] }]}/>
         <TouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
       </>
     )
