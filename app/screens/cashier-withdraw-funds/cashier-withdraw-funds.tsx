@@ -227,7 +227,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <TDSIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
-              <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+              <Text style={styles.OtherGreySubText}>View our TDS policy</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -368,7 +368,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               {tab({
                 onPress: goToTdsPolicy,
                 title: 'TDS Policy',
-                description: 'Set your deposit limits',
+                description: 'View our TDS policy',
                 Icon: TDSIcon,
                 key: 'tds_policy'
               })}
