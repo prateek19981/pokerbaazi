@@ -1,5 +1,16 @@
 [
   {
+    "time": "2021-05-04T10:29:45.985Z",
+    "version": "2.0.288+staging-prod.hard.force",
+    "changes": [
+      "BUGFIX: Fixed an issue where you could not log in if your username was less than 5 characters long",
+      "Optimised hand strength meter",
+      "Squashed couple of bugs here and there"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.288.apk"
+  },
+  {
     "time": "2021-05-04T09:15:00.300Z",
     "version": "2.0.287+staging-prod.hard.force",
     "changes": [
