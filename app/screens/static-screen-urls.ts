@@ -7,7 +7,7 @@ export const URL = {
   "REWARDS": "https://www.pokerbaazi.com/baazi-rewards-info",
   "HOW_TO_PLAY_POKER": "https://mobile.pokerbaazi.com/static-web/how-to-play.html",
   "HELP_DESK": "https://www.pokerbaazi.com/faq",
-  "POKERBAAZI_SCHOOL": "https://www.pokerbaazi.com/pokerbaazi-school",
+  "POKERBAAZI_SCHOOL": "https://www.pokerbaazischool.com",
   "SECURITY_PP": "https://www.pokerbaazi.com/privacy-policy",
   "RNG_CERTIFICATIONS": "https://www.pokerbaazi.com/rngcertification",
   "JOBS": "https://www.pokerbaazi.com/careers",
