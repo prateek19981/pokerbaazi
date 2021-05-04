@@ -25,14 +25,14 @@ import { signInCreds } from '../../services/firebase-oauth'
 import { config } from '@config'
 // import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
-const CODE_LENGTH = { min: 4, max: 16 }
+const CODE_LENGTH = { min: 4, max: 28 }
 const BUTTON_ACTIVE_OPACITY = 0.6
 const usernamePasswordConstraints = {
   emailUsername: {
     presence: true,
     length: {
       minimum: 2,
-      maximum: 30,
+      maximum: 60,
       message: '^Invalid email/username length',
     },
   },
