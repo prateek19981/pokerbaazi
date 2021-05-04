@@ -55,13 +55,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const tinyCarouselData = store?.AppConfigStore?.tinyCarousel && Object.keys(store.AppConfigStore.tinyCarousel)
+
+  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
+
   const authDetails = store.AuthDetails
-  const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
+  const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
   const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
-  const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
   const branchUnsubscribe = useRef(null)
 
   useEffect(() => {
@@ -151,12 +152,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     [showImage, showStats, props.toolTip, navigation],
   )
 
-  const renderTinyItem = useCallback(({ item }) => <TinyCard preset={item} />, [])
+  const renderTinyItem = useCallback(({ item }) => { return (<TinyCard preset={item} />) }, [])
 
   const renderTinyPagination = useCallback(
-    ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
-    [],
-  )
+    ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
   // const openTestTables = useCallback(async () => {
   //   const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')

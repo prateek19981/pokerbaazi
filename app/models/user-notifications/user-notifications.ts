@@ -1,9 +1,7 @@
-import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
-
+import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
-import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
 import { Sentry } from '@services'
 
 const UserNotificationsStore = types
@@ -15,7 +13,6 @@ const UserNotificationsStore = types
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
-    // notifications: [],
     isLoading: false,
     totalRecords: 0
   }))
@@ -29,38 +26,44 @@ const UserNotificationsStore = types
     }
     // formats the account-api-invokes response
     const getTransformedData = (list = []) => {
-      const dataList: Array<NotificationDataType> = []
-      list.forEach((item) => {
-        const {
-          title = '',
-          description = '',
-          date = '',
-          type = '',
-          read_status: readStatus,
-          notification_user_id: notificationUserId,
-        } = item
-        const formattedQuestion: NotificationDataType = {
-          title,
-          description,
-          date,
-          type,
-          readStatus,
-          notificationUserId,
-        }
-        dataList.push(formattedQuestion)
-      })
-      return dataList
+      if (list) {
+        const dataList: Array<NotificationDataType> = []
+        list.forEach((item) => {
+          const {
+            title = '',
+            description = '',
+            date = '',
+            type = '',
+            read_status: readStatus,
+            notification_user_id: notificationUserId,
+          } = item
+          const formattedQuestion: NotificationDataType = {
+            title,
+            description,
+            date,
+            type,
+            readStatus,
+            notificationUserId,
+          }
+          dataList.push(formattedQuestion)
+        })
+        return dataList
+      } else {
+        return []
+      }
     }
     const updateNotifications = (result, reset: boolean) => {
       if (reset) {
-        self.notifications = result.map((item) => NotificationData.create(item))
+        self.notifications = result ? result.map((item) => NotificationData.create(item)) : []
       } else {
-        self.notifications.push(...result.map((item) => NotificationData.create(item)))
+        result && self.notifications.push(...result.map((item) => NotificationData.create(item)))
       }
     }
+
     const updateNotificationStatus = (data) => {
       self.isNewNotificationsAvailable = data.unread_notification_status > 0
     }
+
     const clearNotifications = flow(function* (screenId: string) {
       try {
         self.isLoading = true
@@ -75,7 +78,7 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(JSON.stringify({ ErrorOnClearingNotifications: snackbarData }))
         self.isLoading = false
         self.snackbars.put(snackbarData)
       }
@@ -94,7 +97,7 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(JSON.stringify({ ErrorOnMarkingNotifications: snackbarData }))
         self.snackbars.put(snackbarData)
       }
     })
@@ -113,7 +116,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(JSON.stringify({ ErrorOnGettingNotificationsStatus: snackbarData }))
         self.snackbars.put(snackbarData)
       }
     })
@@ -128,9 +131,9 @@ const UserNotificationsStore = types
         ]
         const data = yield Api.getUserNotifications(params)
         self.isLoading = false
-        if (data.msg) {
+        if (data?.msg) {
           self.totalRecords = data.msg.total_records
-          const transformedData = getTransformedData(data.msg.list)// getTransformedData(data.msg)
+          const transformedData = getTransformedData(data?.msg?.list) || []
           updateNotifications(transformedData, offset === 0)
         } else {
           self.snackbars.put({
@@ -146,7 +149,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(JSON.stringify({ ErrorOnGettingNotifications: snackbarData }))
         self.snackbars.put(snackbarData)
       }
     })
