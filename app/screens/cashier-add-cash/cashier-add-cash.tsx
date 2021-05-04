@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -219,44 +219,39 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <LoadProgress visible={true} />
         </View>
       )}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.KeyboardView}
-      >
-        <ScrollView style={styles.ContentContainer}>
-          <View style={styles.CashBalanceHeader}>
-            <View style={styles.CashBalanceTitle}>
-              <Text style={styles.StaticText}>Cash Balance</Text>
-            </View>
-            <View style={styles.CashBalanceValue}>
-              <Text style={styles.BalanceText}>
-                {'\u20B9'}{convertNumberToCommasKLC(totalBalance, false, true)}
-              </Text>
-            </View>
+      <ScrollView style={styles.ContentContainer}>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Cash Balance</Text>
           </View>
-          {addCashCardView()}
-          <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
-            <View style={styles.FirstDetailView}>
-              <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
-              <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
-            </View>
+          <View style={styles.CashBalanceValue}>
+            <Text style={styles.BalanceText}>
+              {'\u20B9'}{convertNumberToCommasKLC(totalBalance, false, true)}
+            </Text>
+          </View>
+        </View>
+        {addCashCardView()}
+        <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
+          <View style={styles.FirstDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
+            <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
+          </View>
 
-            <View style={styles.SecondDetailView}>
-              <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
-              <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(availableLimit, false, true)}</Text>
-            </View>
-            <View style={styles.ThirdDetailView}>
-              <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
-              <Text style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && {
-                color: colors.palette.yellow00
-              }]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
-            </View>
-          </CardView>
-          {offersAndPromotionsCard()}
-          {responsibleGamingCard()}
-          <View style={styles.PaddingBottom} />
-        </ScrollView>
-      </KeyboardAvoidingView>
+          <View style={styles.SecondDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
+            <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(availableLimit, false, true)}</Text>
+          </View>
+          <View style={styles.ThirdDetailView}>
+            <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
+            <Text style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && {
+              color: colors.palette.yellow00
+            }]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
+          </View>
+        </CardView>
+        {offersAndPromotionsCard()}
+        {responsibleGamingCard()}
+        <View style={styles.PaddingBottom} />
+      </ScrollView>
     </View>
   )
 })

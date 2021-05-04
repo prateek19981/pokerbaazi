@@ -66,26 +66,24 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
         <Text style={styles.AddAmountText}>Amount to be added</Text>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
       </View>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
-        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Enter UPI ID'}
-              keyboardType={'email-address'}
-              returnKeyType={'done'}
-              descriptiveText=""
-              isError={errorMsgForVPA}
-              errorText={errorMsgForVPA}
-              value={vpa}
-              autoFocus={true}
-              onChangeText={handleUpiTextChange}
-            />
-            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>PROCEED</Text>
-            </TouchableOpacity>
-          </CardView>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+        <CardView style={styles.Form}>
+          <BetterInput
+            placeholder={'Enter UPI ID'}
+            keyboardType={'email-address'}
+            returnKeyType={'done'}
+            descriptiveText=""
+            isError={errorMsgForVPA}
+            errorText={errorMsgForVPA}
+            value={vpa}
+            autoFocus={true}
+            onChangeText={handleUpiTextChange}
+          />
+          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+            <Text style={styles.ButtonText}>PROCEED</Text>
+          </TouchableOpacity>
+        </CardView>
+      </ScrollView>
     </SafeAreaView>
   )
 })
