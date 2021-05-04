@@ -15,6 +15,7 @@ import { RootStore } from '../root-store/root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { Sentry } from '@services'
+import Messages from '../../i18n/en.json'
 
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
@@ -201,15 +202,22 @@ const UserStore = types
         self.kycUrl = data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
-        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422077, 422078, 422079, 422087, 422100, 422101]
-        if (error?.code && errorCodes.includes(error.code)) {
-          const message = error.message
+        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422101]
+        const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.dynamicError'
-          }).setDynamicValues({ 'ERROR': message })
-          Sentry.log(JSON.stringify({ error: { message } }))
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorCodes[error.code].message }))
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: `apiErrorMessages.${error.message}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorMessages[error.message].message }))
         } else {
           const snackbarData = {
             id: screenId,
@@ -351,15 +359,22 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postAccountDetails(payload)
       } catch (error) {
-        const errorCodes = [422077, 422078, 422079, 422100, 422070, 422073, 422119, 422120, 422121]
-        if (error?.code && errorCodes.includes(error.code)) {
-          const message = error.message
+        const errorCodesOneToOne = [422100, 422073, 422119, 422120]
+        const errorCodesOneToMultiple = [422070, 422121]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.dynamicError'
-          }).setDynamicValues({ 'ERROR': message })
-          Sentry.log(JSON.stringify({ error: { message } }))
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorCodes[error.code].message }))
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: `apiErrorMessages.${error.message}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorMessages[error.message].message }))
         } else {
           const snackbarData = {
             id: screenId,
@@ -380,15 +395,22 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postDocDetails(payload)
       } catch (error) {
-        const errorCodes = [422074, 422076, 422100, 422070, 422073, 422118]
-        if (error?.code && errorCodes.includes(error.code)) {
-          const message = error.message
+        const errorCodesOneToOne = [422100, 422073, 422074, 422076, 422118]
+        const errorCodesOneToMultiple = [422070]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.dynamicError'
-          }).setDynamicValues({ 'ERROR': message })
-          Sentry.log(JSON.stringify({ error: { message } }))
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorCodes[error.code].message }))
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: `apiErrorMessages.${error.message}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorMessages[error.message].message }))
         } else {
           const snackbarData = {
             id: screenId,
@@ -428,15 +450,22 @@ const UserStore = types
         yield getKycRemainingSteps(screenId)
 
       } catch (error) {
-        const errorCodes = [422068, 422069, 422070, 422071, 422072, 422073, 422074, 422075, 422076, 422087, 422100, 422117, 422122]
-        if (error?.code && errorCodes.includes(error.code)) {
-          const message = error.message
+        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422117]
+        const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075, 422122]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.dynamicError'
-          }).setDynamicValues({ 'ERROR': message })
-          Sentry.log(JSON.stringify({ error: { message } }))
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorCodes[error.code].message }))
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: `apiErrorMessages.${error.message}.message`
+          })
+          Sentry.log(JSON.stringify({ error: Messages.apiErrorMessages[error.message].message }))
         } else {
           const snackbarData = {
             id: screenId,

@@ -354,5 +354,109 @@
     "enableBitmetricsLogin": "Do you want to enable biometrics to login?",
     "noNewUpdate": "No new updates",
     "doesntWorkInDebugMode": "Does not work in Debug mode"
+  },
+  "apiErrorCodes": {
+    "422073": {
+      "message":
+      "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
+    },
+    "422074": {
+      "message": "oh-oh. Looks like there's no user by that name."
+    },
+    "422076": {
+      "message":
+      "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+    },
+    "422079": {
+      "message":
+      "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
+    },
+    "422087": {
+      "message": "oh-oh. Looks like we are unable to find your domicile state."
+    },
+    "422100": {
+      "message": "Relax, You've already completed your KYC."
+    },
+    "422101": {
+      "message":
+      "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
+    },
+    "422117": {
+      "message": "Relax, You've already submitted your address proof for KYC approval."
+    },
+    "422118": {
+      "message": "Relax, You've already submitted your PAN for KYC approval."
+    },
+    "422119": {
+      "message":
+      "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
+    },
+    "422120": {
+      "message": "Relax, You've already submitted your bank account details for KYC approval."
+    }
+  },
+  "apiErrorMessages": {
+    "Document verification failed.": {
+      "message": "Half way there! "
+    },
+    "Partial match found.": {
+      "message": "Document Verification incomplete."
+    },
+    "Wait for our response.": {
+      "message": "Please wait for our team to get back to you!"
+    },
+    "The doc type field is required.": {
+      "message":
+      "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
+    },
+    "The selected doc type is invalid.": {
+      "message":
+      "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
+    },
+    "Unprocessable: document found.": {
+      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
+    },
+    "The doc no field is required.": {
+      "message": "oh-oh. You have missed the mandatory field of doc number. (DOC FIELD REQUIRED)"
+    },
+    "The selected doc number is invalid.": {
+      "message": "oh-oh. The selected doc number is invalid. Try again (INVALID DOC NUMBER)"
+    },
+    "Uploaded document number already exist": {
+      "message": "oh-oh. Looks like the uploaded document number already exist. Try again."
+    },
+    "The doc sub type field is required.": {
+      "message": "oh-oh. You have missed the mandatory field of doc sub-type."
+    },
+    "The selected doc sub-type is invalid.": {
+      "message": "oh-oh. The selected doc sub-type is invalid. Try again."
+    },
+    "Front file docs not exists on bucket": {
+      "message": "oh-oh. Looks like you have missed out the front image of the uploaded document. Try again."
+    },
+    "Back file docs not exists on bucket": {
+      "message": "oh-oh. Looks like you have missed out the back image of the uploaded document. Try again."
+    },
+    "The back file name field is required.": {
+      "message": "oh-oh. You have missed the mandatory field of back file name"
+    },
+    "The back file name format is invalid.": {
+      "message": "oh-oh. You have missed the mandatory field of back file"
+    },
+    "The selected  back file name is invalid.": {
+      "message": "oh-oh. The selected back file name is invalid. Try again"
+    },
+    "The front file name field is required.": {
+      "message": "oh-oh. You have missed the mandatory field of front file name"
+    },
+    "The selected  front file name is invalid.": {
+      "message": "oh-oh. The selected front file name is invalid. Try again."
+    },
+    "The bank_name field is required": {
+      "message": "oh-oh. You've missed the mandatory field of bank name."
+    },
+    "The selected bank_name is invalid": {
+      "message": "oh-oh. The selected bank name is invalid. Try again."
+    }
   }
 }
