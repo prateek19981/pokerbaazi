@@ -224,7 +224,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   <TDSIcon/>
                   <View style={styles.TdsPolicyTextContainer}>
                     <Text style={styles.TdsPolicyText}>TDS Policy</Text>
-                    <Text style={styles.TdsPolicySubText}>Set your deposit limits</Text>
+                    <Text style={styles.TdsPolicySubText}>View our TDS policy</Text>
                   </View>
                 </View>
                 <View style={styles.ArrowContainer}>
