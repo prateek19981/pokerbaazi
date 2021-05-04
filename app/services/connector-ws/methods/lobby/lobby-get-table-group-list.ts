@@ -59,7 +59,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             this.parseInt(tourney.bountyEntryFee),
             serverId: this.parseInt(tourney.serverId),
             lobbyId: this.parseInt(tourney.lobbyId),
-            // gameId: this.parseInt(tourney.gameId),
+            gameId: this.parseInt(tourney.gameId),
             coinType: this.parseInt(tourney.coinType),
             status: this.parseInt(tourney.tournamentStatus),
             multiDay: this.parseInt(tourney.multiDay),
