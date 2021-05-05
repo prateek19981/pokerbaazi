@@ -59,6 +59,27 @@ static void InitializeFlipper(UIApplication *application) {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  
+  // Clear keychain on first run in case of reinstallation
+  // -- NOTE --
+  // WHY? - Firebase maintains user's session in iOS keychain. On iOS after uninstalling the app and then reinstalling, Firebase session is still maintained which is a security flaw since the keychain associated with app is still present.
+  // HOW? - We detect if it is the first launch of the app and if it is, we delete all the keychains associated with that app
+  if (![[NSUserDefaults standardUserDefaults] objectForKey:@"FirstRun"]) {
+    [[NSUserDefaults standardUserDefaults] setValue:@"NotFirstRun" forKey:@"FirstRun"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    // Delete values from keychain here
+    NSArray *secItemClasses = @[(__bridge id)kSecClassGenericPassword,
+                         (__bridge id)kSecClassInternetPassword,
+                         (__bridge id)kSecClassCertificate,
+                         (__bridge id)kSecClassKey,
+                         (__bridge id)kSecClassIdentity];
+    for (id secItemClass in secItemClasses) {
+      NSDictionary *spec = @{(__bridge id)kSecClass: secItemClass};
+      SecItemDelete((__bridge CFDictionaryRef)spec);
+    }
+  }
+  
   // Firebase
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
