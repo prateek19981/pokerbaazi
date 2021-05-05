@@ -51,26 +51,24 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
           <LoadProgress visible={true}/>
         </View>
       )}
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
-        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Full Name'}
-              returnKeyType={'done'}
-              descriptiveText="Enter your full name as per your official govt. approved document"
-              isError={errorMsgForName}
-              allowSpacedValue={true}
-              errorText={errorMsgForName}
-              value={name}
-              autoFocus={true}
-              onChangeText={handleNameTextChange}
-            />
-            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>PROCEED</Text>
-            </TouchableOpacity>
-          </CardView>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+        <CardView style={styles.Form}>
+          <BetterInput
+            placeholder={'Full Name'}
+            returnKeyType={'done'}
+            descriptiveText="Enter your full name as per your official govt. approved document"
+            isError={errorMsgForName}
+            allowSpacedValue={true}
+            errorText={errorMsgForName}
+            value={name}
+            autoFocus={true}
+            onChangeText={handleNameTextChange}
+          />
+          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+            <Text style={styles.ButtonText}>PROCEED</Text>
+          </TouchableOpacity>
+        </CardView>
+      </ScrollView>
     </SafeAreaView>
   )
 })

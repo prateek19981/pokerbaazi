@@ -1,26 +1,17 @@
 import * as React from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
-import {
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  Device,
-  getDateDiffInMiliseconds,
-  getSplitDateTime,
-  getMillis,
-} from '@utils'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime } from '@utils'
 import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useEffect, useCallback, useState, useRef } from 'react'
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import NotificationIcon from './assets/notification-icon.svg'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
-import { NotificationDataType } from '../../models/user-notifications/user-notifications-data-store'
 
-export interface UserNotificationsProps {}
+export interface UserNotificationsProps { }
 
 const ITEM_HEIGHT = 113
 
@@ -32,8 +23,8 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [initalLoader, setInitalLoader] = useState(true)
-  const ref = useRef({ offset: 0 }).current
   const [isScrollLoading, setIsScrollLoading] = useState(false)
+  const ref = useRef({ offset: 0 }).current
 
   const fetchNotifications = async (ScreenID, offset = 0, limit = 10) => {
     await getNotifications(ScreenID, offset, limit)
@@ -93,6 +84,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
       </CardView>
     )
   }, [])
+
   const clearAllNotifications = () => {
     if (notifications.length > 0) {
       showDialog(
@@ -138,9 +130,10 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
 
   const renderFooterListComponent = () => {
     return (
-      isScrollLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size="large" color={colors.palette.blue04} />
-      </View> : null
+      isScrollLoading
+        ? <View style={styles.FooterLoader}>
+          <ActivityIndicator size="large" color={colors.palette.blue04} />
+        </View> : null
     )
   }
 

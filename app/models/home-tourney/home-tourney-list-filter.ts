@@ -141,10 +141,10 @@ export const HomeTourneyFilterModel = types
     getGameTypeFilteredResult(item) {
       return (
         (!self.gameTypePlo && !self.gameTypeTexas) ||
-        (self.gameTypeTexas && item.gameType === 1) ||
-        (self.gameTypeTexas && item.gameType === 18) ||
-        (self.gameTypePlo && item.gameType === 17) ||
-        (self.gameTypePlo && item.gameType === 2)
+        (self.gameTypeTexas && item.gameId === 1) ||
+        (self.gameTypeTexas && item.gameId === 18) ||
+        (self.gameTypePlo && item.gameId === 17) ||
+        (self.gameTypePlo && item.gameId === 2)
       )
     },
     get gameTypeCounter () {
