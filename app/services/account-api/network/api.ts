@@ -176,8 +176,8 @@ export class Api {
    * Get Cashier balacnes using axios
    * @param data
    */
-  static async getCashierBalances() {
-    return new GetCashierBalances().invoke()
+  static async getCashierBalances(payload) {
+    return new GetCashierBalances().invoke(payload)
   }
 
   /**

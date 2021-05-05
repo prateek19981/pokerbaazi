@@ -59,7 +59,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   useToaster(ScreenID, store.UserStore)
 
   const initCashierInfo = async () => {
-    await getCashierData(ScreenID)
+    await getCashierData(ScreenID, true)
     await getKycRemainingSteps(ScreenID)
     await getProfileDetails(ScreenID, ['personal_info'])
   }
