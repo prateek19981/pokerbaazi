@@ -61,8 +61,8 @@ function initializeTable() {
   const tableFooterHeight = 60
   const iphoneX = isIphoneX()
 
-  insetTop = initialWindowMetrics.insets.top
-  insetBottom = initialWindowMetrics.insets.bottom
+  insetTop = initialWindowMetrics?.insets?.top || 0
+  insetBottom = initialWindowMetrics?.insets?.bottom || 0
 
   const availableHeight = screenHeight - insetTop - insetBottom - tableHeaderHeight - tableFooterHeight
 
