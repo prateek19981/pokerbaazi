@@ -49,6 +49,10 @@ export const HomeTourneyDetailsModal = memo(
       messageToBeDisplayed = 'Are you sure you want to un-register?'
       buttonText = 'UNREGISTER'
       canRegisterOrUnregister = true
+    } else if (ticketAvailable) {
+      messageToBeDisplayed = 'Are you sure you want to register?'
+      buttonText = 'REGISTER'
+      canRegisterOrUnregister = true
     } else {
       if (tournmentCoinType === 1) {
         if (balance >= buyIn) {
@@ -61,15 +65,9 @@ export const HomeTourneyDetailsModal = memo(
           canRegisterOrUnregister = false
         }
       } else {
-        if (ticketAvailable) {
-          messageToBeDisplayed = 'Are you sure you want to register?'
-          buttonText = 'REGISTER'
-          canRegisterOrUnregister = true
-        } else {
-          messageToBeDisplayed = 'This tournament requires a ticket to register'
-          buttonText = 'TICKET UNAVAILABLE'
-          canRegisterOrUnregister = false
-        }
+        messageToBeDisplayed = 'This tournament requires a ticket to register'
+        buttonText = 'TICKET UNAVAILABLE'
+        canRegisterOrUnregister = false
       }
     }
 
@@ -117,7 +115,6 @@ export const HomeTourneyDetailsModal = memo(
             <View style={styles.ContentContainer}>
               <View style={styles.BalanceView}>
                 <View style={styles.BuyInContainer}>
-                  {/* eslint-disable-next-line no-constant-condition */}
                   {tournmentCoinType === 1 && !ticketAvailable ? (
                     <View style={styles.BuyInRow}>
                       <CustomImage style={styles.TableRoundButton} source={buyInSource} />
