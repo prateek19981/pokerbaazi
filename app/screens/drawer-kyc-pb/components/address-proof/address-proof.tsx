@@ -21,7 +21,7 @@ import { launchImageLibrary } from 'react-native-image-picker'
 import { styles } from './address-proof.styles'
 import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { colors, fonts, Icon } from '@theme'
-import { medialLibraryPermissions, validate } from '@utils'
+import { validate } from '@utils'
 
 import { useStores } from '@models'
 
@@ -150,15 +150,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       task.cancel()
     }
   }, [])
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(async () => {
-        await medialLibraryPermissions()
-      })
-      return () => task.cancel()
-    }, []),
-  )
 
   const textChangeHandler = (inputIdentifier, text) => {
     if (inputIdentifier === 'documentType') {

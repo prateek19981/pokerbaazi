@@ -32,7 +32,3 @@ export const checkPermission = async (permission) => {
 export const appTrackingTransparency = async () => {
   Device.isIOS && checkPermission(PERMISSIONS.IOS.APP_TRACKING_TRANSPARENCY)
 }
-
-export const medialLibraryPermissions = async () => {
-  Device.isIOS && await checkPermission(PERMISSIONS.IOS.PHOTO_LIBRARY)
-}

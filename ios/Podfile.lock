@@ -253,14 +253,6 @@ PODS:
   - OpenSSL-Universal/Static (1.0.2.20)
   - Permission-AppTrackingTransparency (3.0.3):
     - RNPermissions
-  - Permission-Camera (3.0.3):
-    - RNPermissions
-  - Permission-MediaLibrary (3.0.3):
-    - RNPermissions
-  - Permission-PhotoLibrary (3.0.3):
-    - RNPermissions
-  - Permission-PhotoLibraryAddOnly (3.0.3):
-    - RNPermissions
   - PromisesObjC (1.2.12)
   - RCT-Folly (2020.01.13.00):
     - boost-for-react-native
@@ -713,10 +705,6 @@ DEPENDENCIES:
   - lottie-ios (from `../node_modules/lottie-ios`)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
   - Permission-AppTrackingTransparency (from `../node_modules/react-native-permissions/ios/AppTrackingTransparency`)
-  - Permission-Camera (from `../node_modules/react-native-permissions/ios/Camera`)
-  - Permission-MediaLibrary (from `../node_modules/react-native-permissions/ios/MediaLibrary`)
-  - Permission-PhotoLibrary (from `../node_modules/react-native-permissions/ios/PhotoLibrary`)
-  - Permission-PhotoLibraryAddOnly (from `../node_modules/react-native-permissions/ios/PhotoLibraryAddOnly`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTRequired (from `../node_modules/react-native/Libraries/RCTRequired`)
   - RCTTypeSafety (from `../node_modules/react-native/Libraries/TypeSafety`)
@@ -897,14 +885,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/lottie-react-native"
   Permission-AppTrackingTransparency:
     :path: "../node_modules/react-native-permissions/ios/AppTrackingTransparency"
-  Permission-Camera:
-    :path: "../node_modules/react-native-permissions/ios/Camera"
-  Permission-MediaLibrary:
-    :path: "../node_modules/react-native-permissions/ios/MediaLibrary"
-  Permission-PhotoLibrary:
-    :path: "../node_modules/react-native-permissions/ios/PhotoLibrary"
-  Permission-PhotoLibraryAddOnly:
-    :path: "../node_modules/react-native-permissions/ios/PhotoLibraryAddOnly"
   RCT-Folly:
     :podspec: "../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec"
   RCTRequired:
@@ -1075,7 +1055,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: df04a0ed0f854e82bada5984efad8cab20bbcf01
+  FBReactNativeSpec: e459f6686b20cea5a6fd9d836e0c118737ab7049
   FBSDKCoreKit: fada1a6a0076724678993ff05a633848765ff18c
   FBSDKLoginKit: d5ffe6d808897019ccf16feb6f0a7ab260bc5cd6
   FBSDKShareKit: 6a85acb92eaf43a0b6dfa2ba6106eb74c7f10d30
@@ -1113,10 +1093,6 @@ SPEC CHECKSUMS:
   nanopb: 59221d7f958fb711001e6a449489542d92ae113e
   OpenSSL-Universal: ff34003318d5e1163e9529b08470708e389ffcdd
   Permission-AppTrackingTransparency: 7e4612104f43441744dc472d5b258daee5b71f7b
-  Permission-Camera: 6abdb054620b2f6b3bf9e0b3842db246424d4d48
-  Permission-MediaLibrary: 3f73ecaee899fc86b35890a2e934d2f91f1f436c
-  Permission-PhotoLibrary: 577c8246ca03603c915485b20aad855bd8f05334
-  Permission-PhotoLibraryAddOnly: 0831c129f31f07f0ab06517146338399501fcc47
   PromisesObjC: 3113f7f76903778cf4a0586bd1ab89329a0b7b97
   RCT-Folly: dff1f53b28d3c73f68ac7cbf10367dd414b8fa3b
   RCTRequired: fa44b153ba69cb9dd6cec5084b86719e3be7c90b
@@ -1197,6 +1173,6 @@ SPEC CHECKSUMS:
   Yoga: 17d4f4db4e2efbaa7c3bc316ce4f762d02c4023d
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 11481ae64f6b473db0534931b320af24222dbca7
+PODFILE CHECKSUM: 468e63677067f80bd03f6113ac45f20d5bf83037
 
 COCOAPODS: 1.10.1
