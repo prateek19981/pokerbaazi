@@ -1112,7 +1112,11 @@ SPEC CHECKSUMS:
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
   nanopb: 59221d7f958fb711001e6a449489542d92ae113e
   OpenSSL-Universal: ff34003318d5e1163e9529b08470708e389ffcdd
-  Permission-AppTrackingTransparency: 00ddae72e881b36ecbfcb1ee8509da1479ea1ba3
+  Permission-AppTrackingTransparency: 7e4612104f43441744dc472d5b258daee5b71f7b
+  Permission-Camera: 6abdb054620b2f6b3bf9e0b3842db246424d4d48
+  Permission-MediaLibrary: 3f73ecaee899fc86b35890a2e934d2f91f1f436c
+  Permission-PhotoLibrary: 577c8246ca03603c915485b20aad855bd8f05334
+  Permission-PhotoLibraryAddOnly: 0831c129f31f07f0ab06517146338399501fcc47
   PromisesObjC: 3113f7f76903778cf4a0586bd1ab89329a0b7b97
   RCT-Folly: dff1f53b28d3c73f68ac7cbf10367dd414b8fa3b
   RCTRequired: fa44b153ba69cb9dd6cec5084b86719e3be7c90b
@@ -1161,7 +1165,7 @@ SPEC CHECKSUMS:
   RNFS: 2bd9eb49dc82fa9676382f0585b992c424cd59df
   RNGestureHandler: 9b7e605a741412e20e13c512738a31bd1611759b
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
-  RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
+  RNPermissions: 034db8a73d562766f990c89abbdeaa5d6e204c67
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
   RNScreens: f7ad633b2e0190b77b6a7aab7f914fad6f198d8d
   RNSentry: b0d55027200c96f52e26b9bfb20296d47fc5051d
@@ -1193,6 +1197,6 @@ SPEC CHECKSUMS:
   Yoga: 17d4f4db4e2efbaa7c3bc316ce4f762d02c4023d
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 468e63677067f80bd03f6113ac45f20d5bf83037
+PODFILE CHECKSUM: 11481ae64f6b473db0534931b320af24222dbca7
 
 COCOAPODS: 1.10.1
