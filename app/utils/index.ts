@@ -25,4 +25,3 @@ export * from './biometrics'
 export * from './permission.android'
 export * from './authentication'
 export * from './permission-generic'
-

@@ -66,7 +66,7 @@ export function useDialogs(key: string, store: any) {
         const noteText = updateDynamicValues(getTranslation(note), 'note')
         store.hideDialog(key)
         setDialogInfo({ header, message })
-        addDialog(headerText, messageText, status, buttons)
+        addDialog(headerText, messageText, status, noteText, buttons)
       }
     } catch (e) {
       Sentry.log(`Error in modal handling: ${e}`)
