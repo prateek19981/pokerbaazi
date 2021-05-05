@@ -1,5 +1,20 @@
 [
   {
+    "time": "2021-05-05T04:12:29.584Z",
+    "version": "2.0.289+staging-prod.hard.force",
+    "changes": [
+      "Fixed a couple of crashes on app launch",
+      "Fixed a scenario where you would see a blank keyboard after minimising/maximising",
+      "Changed PokerBaazi School URL",
+      "Responsible gaming fixes",
+      "Bank list in netbanking is now sorted in an alphabetical order",
+      "Fixed tournament filters not getting applied correctly while selecting a game type",
+      "Improved KYC messages"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.289.apk"
+  },
+  {
     "time": "2021-05-04T10:29:45.985Z",
     "version": "2.0.288+staging-prod.hard.force",
     "changes": [
