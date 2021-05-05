@@ -577,8 +577,6 @@ PODS:
     - React-Core
   - RNCPicker (1.8.1):
     - React-Core
-  - RNCPushNotificationIOS (1.8.0):
-    - React-Core
   - RNDateTimePicker (3.0.9):
     - React-Core
   - RNFastImage (8.3.4):
@@ -760,7 +758,6 @@ DEPENDENCIES:
   - "RNCAsyncStorage (from `../node_modules/@react-native-community/async-storage`)"
   - "RNCMaskedView (from `../node_modules/@react-native-masked-view/masked-view`)"
   - "RNCPicker (from `../node_modules/@react-native-community/picker`)"
-  - "RNCPushNotificationIOS (from `../node_modules/@react-native-community/push-notification-ios`)"
   - "RNDateTimePicker (from `../node_modules/@react-native-community/datetimepicker`)"
   - RNFastImage (from `../node_modules/react-native-fast-image`)
   - "RNFBAnalytics (from `../node_modules/@react-native-firebase/analytics`)"
@@ -984,8 +981,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-masked-view/masked-view"
   RNCPicker:
     :path: "../node_modules/@react-native-community/picker"
-  RNCPushNotificationIOS:
-    :path: "../node_modules/@react-native-community/push-notification-ios"
   RNDateTimePicker:
     :path: "../node_modules/@react-native-community/datetimepicker"
   RNFastImage:
@@ -1080,7 +1075,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: 6906d66926538d8a0db22c4eafa598c5e84b8e5c
+  FBReactNativeSpec: df04a0ed0f854e82bada5984efad8cab20bbcf01
   FBSDKCoreKit: fada1a6a0076724678993ff05a633848765ff18c
   FBSDKLoginKit: d5ffe6d808897019ccf16feb6f0a7ab260bc5cd6
   FBSDKShareKit: 6a85acb92eaf43a0b6dfa2ba6106eb74c7f10d30
@@ -1111,7 +1106,7 @@ SPEC CHECKSUMS:
   HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
+  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
@@ -1157,7 +1152,6 @@ SPEC CHECKSUMS:
   RNCAsyncStorage: cb9a623793918c6699586281f0b51cbc38f046f9
   RNCMaskedView: a7b883cfd3e56727631481dea36e71ee5219f70b
   RNCPicker: 914b557e20b3b8317b084aca9ff4b4edb95f61e4
-  RNCPushNotificationIOS: 5b1cf9ad2aaa107ecb92d5d2d7005ba521b2b97a
   RNDateTimePicker: 986d4794006e5caaebd089a724f54d35631a8dd4
   RNFastImage: d4870d58f5936111c56218dbd7fcfc18e65b58ff
   RNFBAnalytics: 0b0dcd7ba43ca3ffdd3a4b820b9c68b8a2453e0f
