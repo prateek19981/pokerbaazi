@@ -141,7 +141,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const leaveSeatHandler = async () => {
-    commonModalRef.current.hide()
+    commonModalRef.current && commonModalRef.current.hide()
     gameState.setState(table.activeTable.roomId, {
       sitOutNextHand: false,
       gameOptionAutoAddOnChecked: false,
@@ -185,7 +185,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const exitTableHandler = () => {
     const userSeated = gameState?.state?.userSeated
-    commonModalRef.current.hide()
+    commonModalRef.current && commonModalRef.current.hide()
     store.PokerTables.activeTable.setExitInProgress(true)
     !userSeated && hide() // it has already been hidden in case of user seated
     userSeated && exitTable() // Removing table manully from MST instead of onModalHide
@@ -198,7 +198,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const userSeated = gameState?.state?.userSeated
     if (userSeated) {
       hide()
-      commonModalRef.current.show({
+      commonModalRef.current && commonModalRef.current.show({
         message: translate('tableErrorMessages.exitTableInfoMessage'),
         buttons: [{ label: 'Okay', handler: exitTableHandler }, { label: 'Cancel', handler: commonModalRef.current.hide }]
       })

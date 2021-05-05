@@ -219,7 +219,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
-        blockerRef.current.hide(200)
+        blockerRef.current && blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )

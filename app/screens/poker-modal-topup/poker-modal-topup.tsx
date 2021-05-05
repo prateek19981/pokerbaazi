@@ -99,7 +99,7 @@ const PokerModalTopupComponent = memo(
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      topUpRef.current.hide()
+      topUpRef.current && topUpRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
       Keyboard.dismiss()
     }).current
@@ -442,7 +442,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     const table = store.PokerTables.activeTable
     currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
     await table.c.topUpUserChips(topUpAmount)
-    topUpModalRef.current.hide()
+    topUpModalRef.current && topUpModalRef.current.hide()
   }).current
 
   const show = async (gameState) => {

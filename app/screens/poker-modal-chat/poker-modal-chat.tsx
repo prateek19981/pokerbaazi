@@ -160,13 +160,13 @@ const PokerModalChatComponent = memo(
     }
 
     const hide = useRef(() => {
-      gameModalRef.current.hide()
+      gameModalRef.current && gameModalRef.current.hide()
       StatusBar.setHidden(true)
     }).current
 
     const show = useRef(() => {
       StatusBar.setHidden(false)
-      gameModalRef.current.show()
+      gameModalRef.current && gameModalRef.current.show()
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {

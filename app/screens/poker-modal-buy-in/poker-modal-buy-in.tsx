@@ -25,15 +25,6 @@ const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
-enum MESSAGE_CODE {
-  // SUCCESS = 0,
-  // INSUFFICIENT_BALANCE = 101,
-  // MAXIMUM_BALANCE = 102,
-  // OVERRIDE = 103,
-  // NO_BALANCE = 104,
-  // NOT_AVAILABLE = 105
-}
-
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
@@ -94,7 +85,7 @@ const PokerModalBuyInComponent = memo(
 
     const setReserveSeatMessage = useRef(msg => {
       buyInData.reserveSeatActionMessage = `${msg}`
-      reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
+      reserveSeatMsgRef.current && reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
     }).current
 
     const setIsLoading = useRef(loading => {
@@ -357,7 +348,7 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   onPress={() => {
-                    buyInRef.current.hide()
+                    buyInRef.current && buyInRef.current.hide()
                     navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
                   }}
                   style={styles.AddCashErrorButton}
@@ -369,7 +360,7 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   style={styles.CloseErrorButton}
-                  onPress={() => { buyInRef.current.hide() } }
+                  onPress={() => { buyInRef.current && buyInRef.current.hide() } }
                 >
                   <Text style={styles.BuyInButtonText}>Close</Text>
                 </TouchableOpacity>

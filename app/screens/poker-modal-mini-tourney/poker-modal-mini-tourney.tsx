@@ -169,13 +169,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const onTablePress = useCallback(async item => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     if (isOpenTable) {
-      miniTourneyRef.current.hide()
+      miniTourneyRef.current && miniTourneyRef.current.hide()
     } else {
       const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
-            miniTourneyRef.current.hide()
+            miniTourneyRef.current && miniTourneyRef.current.hide()
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(

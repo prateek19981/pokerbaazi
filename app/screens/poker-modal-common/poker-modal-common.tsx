@@ -34,7 +34,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
-    commmonModalRef.current.hide()
+    commmonModalRef.current && commmonModalRef.current.hide()
     messageId.current = null
   }).current
 
@@ -69,7 +69,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
-    commmonModalRef.current.show()
+    commmonModalRef.current && commmonModalRef.current.show()
     setData(data)
   }).current
 

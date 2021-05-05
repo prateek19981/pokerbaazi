@@ -159,7 +159,7 @@ const App: React.FunctionComponent = observer(() => {
     (async () => {
 
       // STEP #2 - Do all kinds of slow initialisations.
-      // We MAY NOT render navigation before our session is inisialised.
+      // We MAY NOT render navigation before our session is initialized.
       // This is why we need canRenderNav variable.
       //
       if (starterReady && canRenderApp && !canRenderNav) {

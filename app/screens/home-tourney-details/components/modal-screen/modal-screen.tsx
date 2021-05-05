@@ -71,8 +71,8 @@ export const HomeTourneyDetailsModal = memo(
       }
     }
 
-    const close = () => {
-      modalRef.current.hide()
+    const hide = () => {
+      modalRef.current && modalRef.current.hide()
     }
 
     const getServerId = serverId => {
@@ -86,19 +86,20 @@ export const HomeTourneyDetailsModal = memo(
       setLoading(true)
       await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl, authDetails.userNickname)
       setLoading(false)
-      modalRef.current.hide()
+      modalRef.current && modalRef.current.hide()
     }
 
-    useImperativeHandle(ref, () => ({
-      show: modalRef.current.show,
-      hide: modalRef.current.hide,
-    }))
+    const show = () => {
+      modalRef.current && modalRef.current.show()
+    }
+
+    useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
       <SwipeModal
         ref={modalRef}
-        onBackdropPress={close}
-        onModalHide={close}
+        onBackdropPress={hide}
+        onModalHide={hide}
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.Modal}
@@ -139,7 +140,7 @@ export const HomeTourneyDetailsModal = memo(
                   <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
                 </View>
               </View>
-              <TouchableOpacity onPress={canRegisterOrUnregister ? register : close} disabled={isLoading} style={styles.Button}>
+              <TouchableOpacity onPress={canRegisterOrUnregister ? register : hide} disabled={isLoading} style={styles.Button}>
                 {!isLoading ? (
                   <Text style={styles.ButtonText}>
                     {' '}

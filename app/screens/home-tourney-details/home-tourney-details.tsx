@@ -109,7 +109,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
-    commonModal.current.hide()
+    commonModal.current && commonModal.current.hide()
   }
 
   const [regFeedback, setRegFeedback] = useState({
@@ -120,7 +120,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     if (store.HomeTourneysDetails.regMessage) {
-      commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
+      commonModal.current && commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
       setRegFeedback({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
     }
   }, [store.HomeTourneysDetails.regMessage])
@@ -149,7 +149,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case 1:
       case 2:
       case 4: {
-        tourneyDetailsModalRef.current.show()
+        tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
         break
       }
       case 3: {
