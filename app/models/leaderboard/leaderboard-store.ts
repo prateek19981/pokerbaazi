@@ -32,6 +32,7 @@ const LeaderBoardHeaderTypes = types
     filterType: types.string,
     paidPlaces: types.number,
     prizePool: types.number,
+    pointCriteria: types.string,
     leaderboards: types.array(LeaderBoardsType),
     intervals: types.array(LeaderboardIntervalTypes),
   })
@@ -65,6 +66,7 @@ const LeaderboardTypeDetails = types.model('LeaderboardTypeDetails', {
   startDate: types.optional(types.string, ''),
   endDate: types.optional(types.string, ''),
   filterType: types.optional(types.string, ''),
+  pointCriteria: types.optional(types.string, ''),
   leaderboards: types.optional(types.array(LeaderBoardsType), []),
   intervals: types.optional(types.array(LeaderboardIntervalTypes), [])
 })
@@ -154,7 +156,6 @@ const LeaderBoardHeader = types
 
     const updateleaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
-
         const {
           name,
           startDate,
@@ -162,6 +163,7 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         } = self.cashData[self.selectedIndex]
         self.leaderboardTypeDetails = {
           name,
@@ -170,6 +172,7 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         }
       } else {
         const {
@@ -179,6 +182,7 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         } = self.tournamentData[self.selectedIndex]
         self.leaderboardTypeDetails = {
           name,
@@ -187,6 +191,7 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         }
       }
 

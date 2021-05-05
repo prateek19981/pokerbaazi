@@ -38,8 +38,8 @@ export class GetLeaderBoard implements BaseApiHandler {
         filterType: item.filter_type,
         paidPlaces: item.paid_places,
         prizePool: item.prize_pool,
+        pointCriteria: item.point_criteria,
         gameType: item.game_type || null,
-
       }
       let leaderboards = []
       if (item.leaderboards) {
@@ -50,7 +50,6 @@ export class GetLeaderBoard implements BaseApiHandler {
             startDate: leaderboardsItem.start_date,
             endDate: leaderboardsItem.end_date,
           }
-
         }) }
       let intervals = []
       if (item.intervals) {

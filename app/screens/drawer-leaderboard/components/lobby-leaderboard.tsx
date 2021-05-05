@@ -294,7 +294,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 </View>
                 <View style={styles.ThirdItemRowContent}>
                   <Text style={styles.LinearGradientText}>
-                    {convertNumberToCommasKLC(item.points, false, true)}
+                    {convertNumberToCommasKLC(item.points, true, false)}
                   </Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
@@ -323,7 +323,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             <View style={styles.ThirdItemRowContent}>
 
               <Text style={styles.TextPrimaryBlack}>
-                {convertNumberToCommasKLC(item.points, false, true)}
+                {convertNumberToCommasKLC(item.points, true, false)}
               </Text>
             </View>
             <View style={styles.FourthItemRowContent}>
@@ -393,9 +393,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>}
                     <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank2'].points, false, true)}
+                        {convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points</Text>
+                      <Text style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</Text>
                     </View>
 
                   </TouchableOpacity>
@@ -413,9 +413,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}</Text>}
                     <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank1'].points, false, true)}
+                        {convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points </Text>
+                      <Text style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</Text>
                     </View>
                   </TouchableOpacity>
 
@@ -433,9 +433,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}</Text>}
                     <View style={styles.TopUserPoints}>
                       <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank3'].points, false, true)}
+                        {convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points</Text>
+                      <Text style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</Text>
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -454,7 +454,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     <Text style={styles.TextCaption}>Player</Text>
                   </View>
                   <View style={[styles.RankContainer, styles.ML20]}>
-                    <Text style={styles.TextCaption}>Points</Text>
+                    <Text style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</Text>
                   </View>
                   <View style={styles.RankContainer}>
                     <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
@@ -509,7 +509,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                             ellipsizeMode={'tail'}>{currentUser.username} </Text>
                         </View>
                         <View style={styles.ThirdItemRowContent}>
-                          <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(currentUser.points, false, true)}</Text>
+                          <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(currentUser.points, true, false)}</Text>
                         </View>
                         <View style={styles.FourthItemRowContent}>
                           <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
