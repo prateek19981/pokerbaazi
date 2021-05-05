@@ -8,6 +8,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
+  SdkInitateFailedContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -17,6 +23,18 @@ export const styles = StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+  } as TextStyle,
+
+  ButtonContainer: {
+    marginTop: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
   } as ViewStyle,
 
   AddAmountContainer: {

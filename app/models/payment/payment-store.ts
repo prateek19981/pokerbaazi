@@ -89,6 +89,8 @@ const PaymentStore = types
     isValidateDepositAmountLoading: false,
     isDepositValid: false,
     isDepositingCash: false,
+    isHyperSdkInitiating: false,
+    isHyperSdkInitiateFailed: false,
     isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
@@ -108,6 +110,15 @@ const PaymentStore = types
 
     const updateDepositingLoader = (status: boolean) => {
       self.isDepositingCash = status
+    }
+
+    const updateHyperSdkInitiatingLoader = (status: boolean, hasFailed = false) => {
+      self.isHyperSdkInitiating = status
+      if (!status) {
+        self.isHyperSdkInitiateFailed = hasFailed
+      } else {
+        self.isHyperSdkInitiateFailed = false
+      }
     }
 
     const updateIsDepositValid = (value) => {
@@ -507,6 +518,7 @@ const PaymentStore = types
       updateTransactionId,
       updateDepositingLoader,
       setSaveCard,
+      updateHyperSdkInitiatingLoader
     }
   })
 

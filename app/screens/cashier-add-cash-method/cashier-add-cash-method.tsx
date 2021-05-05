@@ -26,7 +26,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { useJsupaySdk } from '../../services/juspay-payment'
+import { useJuspaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
 import { VISA, MASTER, MAESTRO, AMEX, RUPAY, DISCOVER, JCB, DINERS } from './assets/cards'
 
@@ -126,12 +126,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateAppliedDepositCode,
     updateSelectedCardDetail,
     cardIcons,
-    setError
+    setError,
+    isHyperSdkInitiating,
+    isHyperSdkInitiateFailed,
+    juspayCustomerId
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
 
-  useJsupaySdk(ScreenId, rootStore.PaymentStore)
+  const { initiateHyperSdk } = useJuspaySdk(ScreenId, rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
 
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
@@ -147,6 +150,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       })
     })
   }, [netBankingStore.lastUpdatedTimeStamp])
+
+  const retryPaymentInitiate = useCallback(() => {
+    initiateHyperSdk(juspayCustomerId)
+  }, [juspayCustomerId])
 
   const paymentThroughCard = () => {
     Keyboard.dismiss()
@@ -263,10 +270,24 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     navigation.navigate('CashierWalletList')
   }
 
+  if (isHyperSdkInitiateFailed) {
+    return (
+      <View style={styles.Container}>
+        <ScreenHeader title={'Add Cash'} />
+        <View style={styles.SdkInitateFailedContainer}>
+          <Text>Failed to initiate payment. Please retry</Text>
+          <TouchableOpacity style={styles.ButtonContainer} onPress={retryPaymentInitiate} activeOpacity={0.6}>
+            <Text style={styles.ButtonText}>RETRY</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
-      {isPaymentGatewayLoading ? (
+      {(isPaymentGatewayLoading || isHyperSdkInitiating) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
