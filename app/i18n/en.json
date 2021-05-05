@@ -41,7 +41,7 @@
     "decreaseDepositeLimitSuccess": "Your deposit limit has been decreased successfully",
     "increaseDepositeLimitRequestedSuccess": "Your increase deposit limit has been requested successfully",
     "coolDownPeriodHeader": "Cooldown",
-    "coolDownPeriodMessage": "You cannot increase your limits as you are in cooldown period. You may resume making changes after 48 hours",
+    "coolDownPeriodMessage": "You cannot increase your limits as you are in cooldown period. You may resume making changes after COOLDOWN_TIME",
     "postCashLimitIncreasedSuccess": "Your cash games table limit was increased successfully",
     "postCashLimitDecreasedSuccess": "Your cash games table limit was decreased successfully",
     "postOfcLimitIncreasedSuccess": "Your OFC table limit was increased successfully",

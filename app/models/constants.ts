@@ -66,10 +66,27 @@ export const DialogModel = types.model('Dialog', {
   message: types.maybeNull(types.string),
   note: types.maybeNull(types.string),
 }).volatile(self => ({
-  buttons: []
+  buttons: [],
+  dynamicValues: {
+    header: {},
+    message: {},
+    note: {}
+  }
 })).actions(self => ({
   addDialogButtons(buttons) {
     self.buttons = buttons
+  },
+  setDynamicValues: (values) => {
+    self.dynamicValues = { ...self.dynamicValues, ...values }
+  },
+  updateDynamicValues: (text, key) => {
+    const values = Object.keys(self.dynamicValues[key])
+    if (values.length > 0) {
+      const regex = new RegExp(values.join("|"), "g")
+      return text.replace(regex, (matched) => (self.dynamicValues[key][matched]))
+    } else {
+      return text
+    }
   }
 }))
 

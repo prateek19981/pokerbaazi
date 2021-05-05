@@ -31,7 +31,7 @@ const getInfoIcon = (status) => {
 
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const { header, message, status, note, remove } = props
-  const buttons = props.buttons.length === 0 ? DEFAULT_BUTTON : props.buttons
+  const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const [isVisible, setIsvisible] = useState(true)
   const InfoIcon = getInfoIcon(status)
 

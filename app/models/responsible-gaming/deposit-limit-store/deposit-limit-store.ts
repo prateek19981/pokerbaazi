@@ -58,8 +58,12 @@ const DepositLimitStore = types
     },
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any, dynamicValues = {}) => {
       self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+    }
+
+    const showDynamicDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, dynamicValues = {}) => {
+      self.dialogs.put({ id: screenId, status, header, message }).setDynamicValues(dynamicValues)
     }
 
     const hideDialog = (screenId: string) => {
@@ -354,7 +358,8 @@ const DepositLimitStore = types
       removeRequest,
       updateEditStore,
       clearErrors,
-      resetEditStore
+      resetEditStore,
+      showDynamicDialog
     }
   })
 

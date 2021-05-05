@@ -27,8 +27,8 @@ const OFCLimitStore = types
     isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
-    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message })
+    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string, dynamicValues = {}) => {
+      self.dialogs.put({ id: screenId, status, header, message }).setDynamicValues(dynamicValues)
     }
 
     const hideDialog = (screenId: string) => {
@@ -74,7 +74,14 @@ const OFCLimitStore = types
     const postOFCLimitData = flow(function* (screenId: string) {
       if (self.isCoolDown) {
         onCancelClick()
-        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
+        const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+        showDialog(
+          screenId,
+          DialogStateEnum.FAILURE,
+          'accountApi.coolDownPeriodHeader',
+          'accountApi.coolDownPeriodMessage',
+          { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
+        )
         return
       }
       const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
