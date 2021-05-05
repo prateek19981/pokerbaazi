@@ -17,13 +17,11 @@ import { Button } from 'react-native-elements'
 import { useFocusEffect } from '@react-navigation/native'
 import RNPickerSelect from 'react-native-picker-select'
 import { launchImageLibrary } from 'react-native-image-picker'
-import Constants from 'expo-constants'
-import * as Permissions from 'expo-permissions'
 
 import { styles } from './address-proof.styles'
 import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { colors, fonts, Icon } from '@theme'
-import { validate } from '@utils'
+import { medialLibraryPermissions, validate } from '@utils'
 
 import { useStores } from '@models'
 
@@ -153,21 +151,11 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     }
   }, [])
 
-  const getPermissionAsync = async () => {
-    if (Constants.platform.ios && (kycRemainingSteps.docDetails.address.documentStatus === 'pending' || kycRemainingSteps.docDetails.address.documentStatus === 'failed')) {
-      const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
-      if (status !== 'granted') {
-        Alert.alert('Sorry', translate(`accountApi.cameraPermissions`))
-      }
-    }
-  }
-
   useFocusEffect(
     React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        getPermissionAsync().catch(err => console.warn(err))
+      const task = InteractionManager.runAfterInteractions(async () => {
+        await medialLibraryPermissions()
       })
-
       return () => task.cancel()
     }, []),
   )
@@ -197,7 +185,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           setbackFileSize((response.fileSize * 0.000001).toFixed(2))
           textChangeHandler('backImageName', 'back')
         }
-      } else if (response.errorCode) {
+      } else if ((type === 'front' && !frontImageSource) || (type === 'back' && !backImageSource)) {
         rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     })
