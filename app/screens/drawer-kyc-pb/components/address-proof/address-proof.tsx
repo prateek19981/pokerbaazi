@@ -1,16 +1,15 @@
 import * as React from 'react'
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import {
-  Alert,
   Image,
   InteractionManager,
   Keyboard,
+  KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
-  KeyboardAvoidingView
 } from 'react-native'
 
 import { Button } from 'react-native-elements'
@@ -28,6 +27,7 @@ import { useStores } from '@models'
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 import { observer } from 'mobx-react-lite'
+import { CustomPicker } from '../../../../components/custom-picker/custom-picker'
 import { translate } from '@translate'
 import { SnackbarDuration, SnackbarStatus } from '../../../../components/toaster/constants'
 
@@ -101,6 +101,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   const [backImageSource, setBackImageSource] = useState(null)
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
+  const [show, setShow] = useState(false)
 
   const rootStore = useStores()
 
@@ -256,41 +257,59 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
       </View>
       <View style={styles.DocumentTypeContainer}>
-        <Text style={styles.DocumentTypeText}>
-          Document Type
-        </Text>
+        <Text style={styles.DocumentTypeText}>Document Type</Text>
         <View>
-          <RNPickerSelect
-            disabled={isLoading}
-            style={{
-              viewContainer: styles.ViewContainer,
-              placeholder: styles.PlaceholderText,
-              inputAndroid: styles.InputAndroidPicker,
-              inputAndroidContainer: styles.InputAndroidContainer
-            }}
-            fixAndroidTouchableBug={true}
-            value={formState.inputValues.documentType}
-            placeholder={DEFAULT_OPTION}
-            onValueChange={textChangeHandler.bind(null, 'documentType')}
-            items={pickerItems}
-            useNativeAndroidPickerStyle={false}
-            touchableWrapperProps={{
-              style: Platform.OS === 'ios' ? {} : styles.BottomBorder
-            }}
-          />
+          {Platform.OS === 'ios' ? (
+            <RNPickerSelect
+              disabled={isLoading}
+              style={{
+                viewContainer: styles.ViewContainer,
+                placeholder: styles.PlaceholderText,
+                inputAndroid: styles.InputAndroidPicker,
+                inputAndroidContainer: styles.InputAndroidContainer,
+              }}
+              fixAndroidTouchableBug={true}
+              value={formState.inputValues.documentType}
+              placeholder={DEFAULT_OPTION}
+              onValueChange={textChangeHandler.bind(null, 'documentType')}
+              items={pickerItems}
+              useNativeAndroidPickerStyle={false}
+              touchableWrapperProps={{
+                style: Platform.OS === 'ios' ? {} : styles.BottomBorder,
+              }}
+            />
+          ) : (
+            <CustomPicker
+              items={pickerItems || []}
+              prompt={DEFAULT_OPTION.label}
+              isVisible={show}
+              selectedValue={formState.inputValues.documentType}
+              onValueChange={(value, itemIndex) => {
+                textChangeHandler('documentType', itemIndex + 1)
+                setShow(false)
+              }}
+              onBackdropPress={() => setShow(false)}
+              showPickerText={true}
+              onPress={() => setShow(true)}
+              text={pickerItems?.[formState.inputValues.documentType - 1]?.label || DEFAULT_OPTION.label}
+              pickerStyles={{ pickerText: { fontSize: 12 }, pickerView: { paddingBottom: 4 } }}
+            />
+          )}
         </View>
-        {formState.inputValidities.documentType ? <Text style={ styles.DocumentTypeText }>{formState.inputValidities.documentType}</Text> : <Text style={ styles.DocumentTypeText }>
-          Select a document type
-        </Text>}
+        {formState.inputValidities.documentType ? (
+          <Text style={styles.DocumentTypeText}>{formState.inputValidities.documentType}</Text>
+        ) : (
+          <Text style={styles.DocumentTypeText}>Select a document type</Text>
+        )}
       </View>
 
       <BetterInput
         placeholder={'Document Number'}
-        placeholderStyle={ styles.Placeholder }
+        placeholderStyle={styles.Placeholder}
         descriptiveText={'Unique Document Number'}
         isError={formState.inputValidities.documentNumber}
         errorText={formState.inputValidities.documentNumber}
-        maxLength={15}
+        maxLength={18}
         returnKeyType={'done'}
         value={formState.inputValues.documentNumber}
         onChangeText={textChangeHandler.bind(null, 'documentNumber')}
@@ -301,12 +320,9 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
       />
       <View style={styles.UploadDocumentContainer}>
-        <View style={ styles.UploadFrontDocument }>
+        <View style={styles.UploadFrontDocument}>
           <TouchableOpacity
-            style={[
-              styles.UploadDocumentButton,
-              !frontImageSource && styles.UploadDocumentButtonBorder,
-            ]}
+            style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
             onPress={() => pickImage('front')}
             activeOpacity={0.75}
             disabled={isLoading}
@@ -324,10 +340,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         </View>
         <View style={styles.UploadBackDocument}>
           <TouchableOpacity
-            style={[
-              styles.UploadDocumentButton,
-              !backImageSource && styles.UploadDocumentButtonBorder
-            ]}
+            style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
             onPress={() => pickImage('back')}
             activeOpacity={0.75}
             disabled={isLoading}
@@ -341,22 +354,29 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               </>
             )}
           </TouchableOpacity>
-          <Text style={ styles.ErrorText }>{formState.inputValidities.backImageName}</Text>
+          <Text style={styles.ErrorText}>{formState.inputValidities.backImageName}</Text>
         </View>
       </View>
       <View style={styles.ImageValidationNoteContainer}>
         <Text style={styles.ImageValidationNoteNote}>
           Note:{' '}
-          <Text style={styles.ImageValidationNoteDescription}>Image formats supported are JPG,PNG & JPEG.
-            Maximum size supported is 5MB</Text>
+          <Text style={styles.ImageValidationNoteDescription}>
+            Image formats supported are JPG,PNG & JPEG. Maximum size supported is 5MB
+          </Text>
         </Text>
       </View>
       <View style={styles.VerificationButtonContainer}>
         <Button
-          title='SUBMIT'
-          type='solid'
+          title="SUBMIT"
+          type="solid"
           raised={true}
-          disabled={!formState.inputValues.documentType || !formState.inputValues.documentNumber || !formState.inputValues.frontImageName || !formState.inputValues.backImageName || isLoading}
+          disabled={
+            !formState.inputValues.documentType ||
+            !formState.inputValues.documentNumber ||
+            !formState.inputValues.frontImageName ||
+            !formState.inputValues.backImageName ||
+            isLoading
+          }
           buttonStyle={styles.NextButtonContainer}
           titleStyle={styles.VerificationButtonTitle}
           onPress={onSubmit}

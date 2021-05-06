@@ -139,7 +139,6 @@ const LeaderBoardHeader = types
       self.leaderboarduserlist = data.filter(tournament =>
         tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
       )
-      // console.log('daaatattata', data)
     }
 
     const updateLeaderBoardTopUsers = (data) => {
@@ -156,6 +155,7 @@ const LeaderBoardHeader = types
 
     const updateleaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
+        const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -164,7 +164,7 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria
-        } = self.cashData[self.selectedIndex]
+        } = cashGame[0]
         self.leaderboardTypeDetails = {
           name,
           startDate,
@@ -175,6 +175,7 @@ const LeaderBoardHeader = types
           pointCriteria
         }
       } else {
+        const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -183,7 +184,7 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria
-        } = self.tournamentData[self.selectedIndex]
+        } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
           startDate,
@@ -234,10 +235,13 @@ const LeaderBoardHeader = types
             return [
               { key: 'group_id', value: id },
               { key: 'start_date', value: `${date} ${time}` },
+              // Throwing error data of undefined
             ]
           case 'date':
             return [
               { key: 'group_id', value: id },
+              // { key: 'start_date', value: `${date} 00:00:00` },
+              // Throwing error data of undefined
             ]
         }
       } else {
@@ -261,13 +265,15 @@ const LeaderBoardHeader = types
     }
 
     const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
-
       try {
         let params = []
+
         if (gameType === "cash") {
-          params = getFilterUserParams(self.cashData[self.selectedIndex] || {}, filter)
+          const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
+          params = getFilterUserParams(cashGame[0] || {}, filter)
         } else {
-          params = getFilterUserParams(self.tournamentData[self.selectedIndex] || {}, filter)
+          const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
+          params = getFilterUserParams(tournamentGame[0] || {}, filter)
         }
 
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -286,28 +292,28 @@ const LeaderBoardHeader = types
         self.isLoadingUserList = false
         Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         updateLeaderBoardUsers([])
-        switch (e.code) {
-          case 422080 :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-            break
-          case 422110 :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-            break
-          default :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-        }
+        // switch (e.code) {
+        //   case 422080 :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        //     break
+        //   case 422110 :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        //     break
+        //   default :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        // }
       }
     })
 
