@@ -1,13 +1,13 @@
 import * as React from 'react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { observer, useObserver } from 'mobx-react-lite'
-import { Text, View, FlatList, ActivityIndicator } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import moment from 'moment'
 
 import { styles } from './withdrawals.styles'
 import { CardView, GenericErrorLottie, InfoButton, LoadProgress, useToaster } from '@components'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'

@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useEffect, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import assets from './block-dealer.assets'
 import { styles } from './block-dealer.styles'

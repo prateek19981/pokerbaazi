@@ -11,7 +11,7 @@ import { useStores } from '@models'
 
 import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
-import { Device, convertNumberToCommasKLC } from '@utils'
+import { Device } from '@utils'
 
 const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },

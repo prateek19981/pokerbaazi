@@ -7,7 +7,7 @@ import moment from 'moment'
 import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { styles } from './rewards.styles'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 

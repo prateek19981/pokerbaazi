@@ -1,9 +1,8 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
-import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { FunctionComponent, useRef } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from '../../components/tooltip/tooltip'
-import { translate } from '../../i18n/translate'
-import { IconHeader, InternetError } from '../../components'
+import { IconHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { FreerollsTourneyList, Tabs } from './components'
@@ -13,7 +12,6 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
 import { GameListType, LobbyType } from '../../models/constants'
 import { useStores } from '@models'
-import { Device } from '@utils'
 import { URL } from '../static-screen-urls'
 
 const buttonActiveOpacity = 0.6

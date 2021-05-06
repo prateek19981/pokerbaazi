@@ -1,31 +1,22 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  FlatList,
-  Share,
-  Text,
-  TextInput, TouchableHighlight,
-  TouchableOpacity, TouchableWithoutFeedback,
-  View,
-} from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { Animated, Easing, FlatList, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { useStores } from '@models'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { colors, fonts, Icon } from '@theme'
-import { Button } from 'react-native-elements'
+import { Icon } from '@theme'
 import { styles } from './friends-invited.styles'
 import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
+
 const noResultsImage = images['image_no_private_tables']
 
 const Rakeback = images['image_total_winnings']

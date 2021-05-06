@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import { Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'

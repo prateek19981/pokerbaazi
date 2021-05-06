@@ -1,17 +1,15 @@
-import React from "react"
-import { observer } from "mobx-react-lite"
-import { View, Text, TouchableOpacity } from 'react-native'
+import React from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { styles } from './lobby-rewards.styles'
 import { ScreenHeader } from '@components'
 import { Tabs } from './components/tabs/tabs'
-import { StatusBenefits, Store, History } from './components'
+import { History, StatusBenefits, Store } from './components'
 import { Device } from '@utils'
-import { colors, fonts, Icon } from '@theme'
+import { Icon } from '@theme'
 import RewardsStar from './assets/rewards-star.svg'
-import ArrowRight from './assets/arrow-right.svg'
 import { URL } from '../static-screen-urls'
 import { useNavigation } from '@react-navigation/native'
 import FocusAwareStatusBar from './components/focus-aware-status-bar/focus-aware-status.bar'

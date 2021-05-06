@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useReducer } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import React, { useEffect, useReducer, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ProgressBar, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './drawer-change-password.styles'

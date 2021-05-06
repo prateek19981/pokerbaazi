@@ -1,11 +1,11 @@
-import React, { forwardRef, memo, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { colors } from '@theme'
 import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size } from './block-open-cards.styles'
-import { Device, translateZ, isNumber } from '@utils'
-import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
+import { Device, isNumber, translateZ } from '@utils'
+import { OpenCardsProps, OpenCardsRef } from './block-open-cards.props'
 import { CardType } from './components/card.props'
 
 const center = {

@@ -1,11 +1,21 @@
-import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Text, TextInput, View } from 'react-native'
+import React, {
+  forwardRef,
+  Fragment,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from 'react'
+import { Animated, Easing, TextInput } from 'react-native'
 import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { images, isNumber } from '@utils'
-import { CustomImageBackground, CustomImage } from '@components'
+import { CustomImage, CustomImageBackground } from '@components'
 
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current

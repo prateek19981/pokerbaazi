@@ -1,25 +1,15 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect, useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { AnimatedCircularProgress } from "react-native-circular-progress"
-import { CustomImage, CustomImageRef, RangeSlider, SwipeModal } from '@components'
-import { colors, Icon } from '@theme'
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
+import { CustomImage, RangeSlider, SwipeModal } from '@components'
+import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']

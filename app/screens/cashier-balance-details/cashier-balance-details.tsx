@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { View } from 'react-native'
+import { useEffect } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { ScreenHeader } from '@components'
@@ -8,7 +8,6 @@ import { Tabs } from './components/tabs/tabs'
 import { Summary } from './components/summary/summary'
 import { AccountLedger } from './components/account-ledger/account-ledger'
 import { useStores } from '@models'
-import { useEffect } from 'react'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenID = 'Cashier.BalanceDetail'

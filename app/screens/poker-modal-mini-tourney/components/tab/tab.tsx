@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { FunctionComponent as Component, useRef } from 'react'
-import { StyleSheet, Text, TextInput, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { TabsProps } from './tab.props'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { styles } from './tab.style'
 
 export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress }) => {

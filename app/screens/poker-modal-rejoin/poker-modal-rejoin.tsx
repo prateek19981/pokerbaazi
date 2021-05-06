@@ -1,10 +1,8 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity } from 'react-native'
 import { styles } from './poker-modal-rejoin.styles'
 import { PokerModalRejoinProps } from './poker-modal-rejoin.props'
 import { useStores } from '@models'
-import { CheckButtonGlow } from '@components'
-import { toPosition } from '../../utils/number'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = memo(

@@ -1,12 +1,10 @@
 import * as React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './guest-auto-logout.styles'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
-import { ScreenHeader, StatusBar } from '@components'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { StatusBar } from '@components'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { Device, images } from '@utils'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import FastImage from 'react-native-fast-image'
+import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
 const guestAutoLogout = images['image_guest_auto_logout']

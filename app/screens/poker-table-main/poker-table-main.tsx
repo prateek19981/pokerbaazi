@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'

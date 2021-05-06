@@ -1,19 +1,10 @@
 import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
-import {
-  addRegisterEvent,
-  countryCode,
-  FlowType, getLoginMethod,
-  getMessage,
-  getPhoneNumberWithCountryCode,
-  getSignUpParams,
-  MfaType,
-} from '@utils'
+import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType } from '@utils'
 import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
-import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()

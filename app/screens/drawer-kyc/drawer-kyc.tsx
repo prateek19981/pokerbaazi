@@ -1,8 +1,8 @@
-import * as React from "react"
-import { View, Text, Image, ScrollView, InteractionManager } from 'react-native'
-import { observer } from "mobx-react-lite"
+import * as React from 'react'
+import { useEffect, useState } from 'react'
+import { Image, InteractionManager, ScrollView, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { useCallback, useEffect, useState } from 'react'
 import { Button } from 'react-native-elements'
 
 import { LoadProgress, ScreenHeader, useToaster } from '@components'

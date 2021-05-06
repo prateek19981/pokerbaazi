@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useReducer } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import React, { useReducer, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ProgressBar, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './guest-password-expired.styles'

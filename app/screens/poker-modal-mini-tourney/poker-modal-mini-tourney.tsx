@@ -1,19 +1,10 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect, useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { ActivityIndicator, Alert, View } from 'react-native'
+import { Alert, View } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { GenericErrorLottie, SwipeModal } from '@components'
 import { styles } from './poker-modal-mini-tourney.styles'
-import { colors } from '@theme'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { CustomisedTabBar } from './components/tab/tab'
 import { RankingList } from './components/ranking-list/ranking-list'

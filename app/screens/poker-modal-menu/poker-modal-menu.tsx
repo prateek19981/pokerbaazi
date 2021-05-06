@@ -1,24 +1,14 @@
-import React, {
-  forwardRef,
-  memo,
-  MutableRefObject,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState
-} from 'react'
+import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { CustomImage, CustomImageRef, IconAvatar, SwipeModal } from '@components'
-import { TabActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
 import { images } from '@utils'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View, BackHandler } from 'react-native'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Divider } from 'react-native-elements'
 import { GameListType } from '../../models/constants'
-import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { translate } from '../../i18n'
 

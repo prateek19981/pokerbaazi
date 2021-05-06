@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { useCallback, useState } from 'react'
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native'
+import { ScrollView, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { Button } from 'react-native-elements'
 
 import { styles } from './drawer-my-info-modal.styles'
-import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'

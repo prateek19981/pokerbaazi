@@ -1,16 +1,6 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState
-} from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'

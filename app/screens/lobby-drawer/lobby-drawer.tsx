@@ -1,10 +1,10 @@
 import * as React from 'react'
+import { useCallback } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device, getDisplayVersion, isHermes, images } from '@utils'
+import { Device, getDisplayVersion, images, isHermes } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -12,11 +12,9 @@ import { styles } from './lobby-drawer.styles'
 
 // FIXME: Render all these icons using custom font
 import HandHistoryIcon from './assets/hand-history.svg'
-import { config } from '@config'
 
 import { IconAvatar } from '../../components'
-import { Icon, colors } from '@theme'
-import { useCallback } from 'react'
+import { colors, Icon } from '@theme'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
 

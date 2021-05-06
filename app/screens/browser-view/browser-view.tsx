@@ -1,10 +1,8 @@
 import * as React from 'react'
-import ProgressWebView from 'react-native-progress-webview'
-import { View, LogBox, KeyboardAvoidingView } from 'react-native'
 import { useEffect } from 'react'
-
-import { StatusBar, ScreenHeader } from '../../components'
-import { colors } from '@theme'
+import { KeyboardAvoidingView, LogBox, View } from 'react-native'
+import ProgressWebView from 'react-native-progress-webview'
+import { ScreenHeader, StatusBar } from '../../components'
 import { styles } from './browser-view.styles'
 
 interface BrowserViewProps {

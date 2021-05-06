@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import React, { FunctionComponent, useCallback } from 'react'
 import { CardView } from '@components'
 import { observer } from 'mobx-react-lite'
 import { styles } from './account-ledger.styles'
-import { View, Text, FlatList } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 
 import { SafeAreaView } from 'react-native-safe-area-context'
 

@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { AnimatedCircularProgress } from "react-native-circular-progress"
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'

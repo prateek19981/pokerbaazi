@@ -1,15 +1,12 @@
 import * as React from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { ScreenHeader } from '@components'
 import { styles } from './drawer-leaderboard.styles'
 import { Device } from '@utils'
-import { useStores } from '@models'
 import { CashLeaderboard } from './components/cash-leaderboard'
 import { TournamentLeaderboard } from './components/tournament-leaderboard'
-import { Tabs } from './components/tabs/tabs'
 import { colors } from '@theme'
 
 const Tab = createMaterialTopTabNavigator()

@@ -1,12 +1,4 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  MutableRefObject,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react'
+import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
 import { images } from '@utils'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'

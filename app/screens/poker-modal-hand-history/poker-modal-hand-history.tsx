@@ -1,30 +1,11 @@
 import * as React from 'react'
-import {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState
-} from 'react'
-import { observer } from 'mobx-react-lite'
+import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalHandHistoryComponentProps, PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
-import {
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-  Pressable,
-  SafeAreaViewComponent, StatusBar,
-} from 'react-native'
+import { Pressable, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { CustomImage, SwipeModal } from '@components'
 import { styles } from './poker-modal-hand-history-style'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'

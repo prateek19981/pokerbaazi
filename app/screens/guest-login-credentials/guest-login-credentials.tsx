@@ -1,15 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -21,8 +12,6 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useLoginCredentials } from './guest-login-credentials-hook'
 import isEmpty from 'lodash/isEmpty'
-import { signInCreds } from '../../services/firebase-oauth'
-import { config } from '@config'
 // import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 const CODE_LENGTH = { min: 4, max: 28 }

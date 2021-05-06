@@ -15,7 +15,7 @@ import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import FastImage from 'react-native-fast-image'
 
 const buttonActiveOpacity = 0.6

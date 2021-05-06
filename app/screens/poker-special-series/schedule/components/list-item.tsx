@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo } from 'react'
+import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './list-item.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'

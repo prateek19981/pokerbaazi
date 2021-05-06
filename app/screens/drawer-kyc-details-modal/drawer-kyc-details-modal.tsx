@@ -1,10 +1,10 @@
-import * as React from "react"
-import { memo, useEffect, useCallback, useState } from 'react'
-import { View, Text, TouchableOpacity, InteractionManager, ScrollView } from 'react-native'
-import { observer } from "mobx-react-lite"
+import * as React from 'react'
+import { memo, useEffect, useState } from 'react'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, ScreenHeader, useToaster } from '@components'
+import { LoadProgress, useToaster } from '@components'
 import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'

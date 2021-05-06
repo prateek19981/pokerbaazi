@@ -1,12 +1,10 @@
 import * as React from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { ScreenHeader } from '@components'
 import { styles } from './drawer-my-tickets.styles'
 import { Device } from '@utils'
-import { useStores } from '@models'
 import { TabCurrentTickets } from './components/tab-current-tickets/tab-current-tickets'
 import { TabPastTickets } from './components/tab-past-tickets/tab-past-tickets'
 import { Tabs } from './components/tabs/tabs'

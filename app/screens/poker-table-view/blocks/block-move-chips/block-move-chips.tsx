@@ -1,6 +1,6 @@
-import React, { forwardRef, useEffect, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, TextInput } from 'react-native'
-import { Device, interpolate, isNumber, } from '@utils'
+import { Device, interpolate, isNumber } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'

@@ -1,17 +1,10 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } from 'react-native'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View } from 'react-native'
 import Svg, { Circle, Ellipse } from 'react-native-svg'
-import { DrawerActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import {
-  CardView,
-  Carousel,
-  IconHeader,
-  Pagination,
-  ScreenHeader,
-  StatusBar,
-} from '../../components'
-import { colors, Icon } from '@theme'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
+import { colors } from '@theme'
 import { Device, initBranch, trackScreenView } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
@@ -19,11 +12,8 @@ import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
-import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
-import { translate } from '../../i18n'
-import { URL } from '../static-screen-urls'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void

@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
-import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
-import {
-  INVALID_CREDENTIALS,
-  PASSWORD_EXPIRED,
-  PHONE_NOT_VERIFIED,
-  USER_NOT_FOUND,
-} from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { getMessage, getSignInParams } from '@utils'
+import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
-import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 import { useUpdatePassword } from '../../services/firebase-oauth/react-hooks/update-password'
 
 export const useUpdateExpiredPassword = () => {

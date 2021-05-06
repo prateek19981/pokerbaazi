@@ -1,27 +1,13 @@
-import React, { useRef, useEffect, useMemo, useState } from 'react'
-import {
-  InteractionManager,
-  Keyboard,
-  ScrollView,
-  StatusBar,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-offers.styles'
 import { AllOffersList, MYOffersList } from './offer-components'
-import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../../app/theme'
-import { BetterInput, LoadProgress, Placeholder, ScreenHeader } from '@components'
-import Svg, { Defs, Rect, LinearGradient, Stop, Ellipse } from 'react-native-svg'
+import { BetterInput, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { types, getSnapshot } from 'mobx-state-tree'
-import { Details, Entries } from '../home-tourney-details/components'
 import { observer } from 'mobx-react-lite'
-import { Device } from '../../utils/device'
 
 const Tab = createMaterialTopTabNavigator()
 const BUTTON_ACTIVE_OPACITY = 0.6

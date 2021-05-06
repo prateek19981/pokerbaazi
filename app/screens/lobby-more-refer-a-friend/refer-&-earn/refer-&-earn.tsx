@@ -1,35 +1,17 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  FlatList,
-  Share,
-  Text,
-  TouchableOpacity,
-  View,
-  ScrollView,
-  Clipboard,
-  Linking,
-  Alert,
-  ImageBackground,
-} from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { Clipboard, Linking, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImageBackground, LoadProgress } from '@components'
 import { styles } from './refer-&-earn.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import {
-  convertNumberToCommasKLC,
-  generateBranchObjectLink,
-  shareBranch,
-  Device,
-  images,
-} from '@utils'
+import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images } from '@utils'
 import { useStores } from '@models'
-import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
 import { Button } from 'react-native-elements'
 import Facebook from './assets/facebook-icon.svg'
 import Whatsapp from './assets/whatsapp-icon.svg'
-import Email from './assets/email-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'

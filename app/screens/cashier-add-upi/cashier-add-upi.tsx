@@ -4,12 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { colors, fonts, Icon } from '@theme'
-import Lock from './assets/lock.svg'
-import InfoIcon from './assets/info.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { types } from 'mobx-state-tree'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
 export interface AddUpiProps {}

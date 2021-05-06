@@ -1,19 +1,9 @@
 import * as React from 'react'
 import { useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './guest-verify-mobile.styles'
-import { colors } from '../../../app/theme'
-import { BetterInput, ScreenHeader, CardView } from '../../components'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 import { countryCode } from '@utils'
 
 export interface LoginVerifyMobileScreenProps {

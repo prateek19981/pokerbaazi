@@ -1,9 +1,10 @@
-import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useMemo } from 'react'
 import { Animated, TextInput } from 'react-native'
-import { Device, images, interpolate } from '@utils'
-import { CustomImage, CustomImageBackground, IconChip, IconChipTypes } from '@components'
+import { Device, images } from '@utils'
+import { CustomImageBackground } from '@components'
 import { styles } from './block-bounty-chips.styles'
 import { BlockBountyChipsProps, ChipProps } from './block-bounty-chips.props'
+
 const { add, Value } = Animated
 
 const Chip: React.FunctionComponent<ChipProps> = memo(

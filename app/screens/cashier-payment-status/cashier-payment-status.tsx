@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { LoadProgress, LottieView, ScreenHeader } from '@components'
 import { styles } from './cashier-payment-status.styles'

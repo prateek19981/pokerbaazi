@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { PHONE_NOT_VERIFIED, USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { PHONE_NOT_VERIFIED } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useSignInOTP } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
-import { countryCode, FlowType, getMessage, getPhoneNumberWithCountryCode, MfaType } from '@utils'
+import { countryCode, FlowType, getMessage, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const { apiStatus, apiError, sendOTP, signInWithOTP } = useSignInOTP()

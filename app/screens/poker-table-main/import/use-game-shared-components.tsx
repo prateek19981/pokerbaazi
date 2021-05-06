@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, MutableRefObject } from 'react'
+import React, { MutableRefObject, useMemo, useRef } from 'react'
 import { config } from '@config'
 import { PokerModalMenu } from '../../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from '../../poker-modal-settings/poker-modal-settings'

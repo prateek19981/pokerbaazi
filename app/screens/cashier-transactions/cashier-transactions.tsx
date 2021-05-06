@@ -1,10 +1,8 @@
 import * as React from 'react'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-
-import { Tabs } from './components/tabs/tabs'
 import { Deposits } from './components/deposits/deposits'
 import { Withdrawals } from './components/withdrawals/withdrawals'
 import { Rewards } from './components/rewards/rewards'
@@ -14,10 +12,9 @@ import { Bonuses } from './components/bonuses/bonuses'
 
 import { styles } from './cashier-transactions.styles'
 import { colors } from '@theme'
-import { OtpModal, useToaster, ScreenHeader, LoadProgress } from '@components'
+import { LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
 
 import { useStores } from '@models'
-import { WalletTransactionTabs } from '../../models/wallet-transaction/constant'
 
 const ScreenID = 'MyTransaction'
 const Tab = createMaterialTopTabNavigator()
