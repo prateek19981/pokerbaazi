@@ -1,5 +1,19 @@
 [
   {
+    "time": "2021-05-06T04:01:20.994Z",
+    "version": "2.0.291+staging-prod.hard.force",
+    "changes": [
+      "Bugfix: Fixed a bug where on some phones, app would crash on receving a push notification",
+      "Bugfix: Fixed a bug where on some phones, app would crash on uploading KYC documents",
+      "Bugfix: Optimised process for adding funds to your account",
+      "Bugfix: Your locked amount now gets calculated correctly",
+      "Bugfix: Fixed a bug where you could not register into a tournament even when you had a free ticket",
+      "New: Cash leaderboards implementation"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.291.apk"
+  },
+  {
     "time": "2021-05-06T03:09:40.141Z",
     "version": "2.0.290+staging-test.hard.force",
     "changes": [
