@@ -37,4 +37,10 @@ export const styles = StyleSheet.create({
     width: 42,
     height: 42,
   } as ImageStyle,
+
+  TinyCarouselImagePlaceholder: {
+    width: 42,
+    height: 42,
+    borderRadius: 4
+  } as ImageStyle,
 })

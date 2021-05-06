@@ -82,7 +82,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }
 
   const { animatedIndex, translateX } = useMemo(() => {
-    const max = (_data.length - 1) * -itemWidth
+    const max = _data.length > 0 ? (_data.length - 1) * -itemWidth : 0
     const min = 0
 
     const value = add(

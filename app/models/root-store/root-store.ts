@@ -99,7 +99,7 @@ const rootStoreProps = {
   MyCareerStore: types.optional(MyCareerModel, MyCareerData),
   TwoStepStatusStore: types.optional(TwoFactorStore, {}),
   ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData),
-  AppConfigStore: types.optional(AppConfigModel, {}),
+  AppConfigStore: types.optional(AppConfigModel, AppConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {})
 }

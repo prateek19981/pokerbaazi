@@ -20,8 +20,6 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-const mainCarouselData = Object.keys(CardsData)
-
 const getMainCardInfo = () => {
   let showStats = false
   let showImage = false
@@ -201,7 +199,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             shadowColor: colors.palette.shadowColor,
           },
         ]}
-      >{tinyCarouselData && (
+      >
+        {tinyCarouselData?.length > 0 && (
           <Carousel
             width={tinyCarousel.width}
             itemWidth={tinyCarousel.width}
@@ -215,7 +214,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
         initialIndex={0}
-        data={mainCarouselData}
+        data={Object.keys(CardsData)}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
         autoplay={isFocused}
