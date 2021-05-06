@@ -36,6 +36,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     selectedLeaderboardListIndex,
     topUsers,
     isLoading,
+    leaderboardTypeDetails
   } = store.LeaderBoardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
@@ -57,7 +58,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   const statInfo = [
     [
-      { value: dataName.points, title: 'Points', svg: TotalPoints },
+      { value: dataName.points, title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`, svg: TotalPoints },
       { value: dataName.prize ? dataName.prize.split(' ')[0] : "0", title: 'Prize', svg: Prize, isAmount: true }
     ],
     gameType !== 'cash' && (
