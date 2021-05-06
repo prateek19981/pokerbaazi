@@ -22,7 +22,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
         status: SnackbarStatusEnum.ERROR,
         error: 'accountApi.getTwoStepStatusFailed',
       }
-      Sentry.log(JSON.stringify({ error: snackbarData }))
+      Sentry.log(`Get two step verification status: ${JSON.stringify({ error: snackbarData })}`)
       self.snackbars.put(snackbarData)
     }
   })
@@ -59,7 +59,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.updateTwoStepVerificationStatusFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Update two step verification status: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     }

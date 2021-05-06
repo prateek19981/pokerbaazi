@@ -84,7 +84,7 @@ const LockedAmountStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getLockedAmountDetailsFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get locked amount details: ${JSON.stringify({ error: snackbarData })}`)
         self.isLockedAmountDetailsLoading = false
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getLockedAmountDetails.failed')
@@ -106,7 +106,7 @@ const LockedAmountStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getWithDrawableBalanceFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get withdrawable balance: ${JSON.stringify({ error: snackbarData })}`)
         self.isWithdrawableBalanceLoading = false
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getWithDrawableBalance.failed')

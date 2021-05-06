@@ -79,7 +79,7 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Fetch referral code error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -103,7 +103,7 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         self.isTransactionlistLoad = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Fetch referral transaction error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -124,7 +124,7 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Fetch referral list error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })

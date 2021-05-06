@@ -61,7 +61,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       LoginManager.logOut()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
-      Sentry.log(`${error}`)
+      Sentry.log(`SignIn with facebook: ${error}`)
       if (error?.code === 'auth/account-exists-with-different-credential') {
         addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
           SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
@@ -92,7 +92,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       await GoogleSignin.signOut()
       props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {
-      Sentry.log(`${error}`)
+      Sentry.log(`SignIn with google: ${error}`)
       if (error?.code === 'auth/account-exists-with-different-credential') {
         addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
           SnackbarStatus.ERROR, true, SnackbarDuration.LONG)

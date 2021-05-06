@@ -106,7 +106,7 @@ const CashLimitStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitUpdateFailed' }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Post cash limit data: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
         // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)

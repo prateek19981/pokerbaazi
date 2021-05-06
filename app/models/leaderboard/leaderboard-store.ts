@@ -215,7 +215,7 @@ const LeaderBoardHeader = types
 
         self.isLoading = false
       } catch (e) {
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Fetch leaderboard List: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
@@ -284,7 +284,7 @@ const LeaderBoardHeader = types
         self.lastFilter = filter
       } catch (e) {
         self.isLoadingUserList = false
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         updateLeaderBoardUsers([])
         switch (e.code) {
           case 422080 :

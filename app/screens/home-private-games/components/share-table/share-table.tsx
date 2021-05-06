@@ -74,7 +74,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         title: privateTableShareTitle
       })
     } catch (error) {
-      Sentry.log(JSON.stringify({ error }))
+      Sentry.log(`On share table :${JSON.stringify({ error })}`)
       // console.error(error.message)
     }
   }

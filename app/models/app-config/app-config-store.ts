@@ -39,7 +39,7 @@ export const AppConfigModel = types
         self.tournamentTabs = response?.data?.tournamentTabs
         self.referFriendBanner = response?.data?.referFriendBanner
       } catch (err) {
-        Sentry.log(JSON.stringify({ errorFetchAppConfig: err }))
+        Sentry.log(`Fetch app config: ${JSON.stringify({ err })}`)
       }
     })
   }))

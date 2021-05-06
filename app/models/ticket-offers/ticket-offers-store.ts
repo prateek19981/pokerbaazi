@@ -119,7 +119,7 @@ const TicketOffersStore = types
         }
       } catch (error) {
         self.isLoading = false
-        Sentry.log(`accountApi.getTicketOffersFailed: ${JSON.stringify({ error })}`)
+        Sentry.log(`Get ticket offers failed: ${JSON.stringify({ error })}`)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
         // console.log('account-api-invokes.getTicketOffers.failed')
       }

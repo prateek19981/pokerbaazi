@@ -36,7 +36,7 @@ const BaaziRewardsStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
-        Sentry.log(`accountApi.getBaaziRewardsFailed: ${JSON.stringify({ error })}`)
+        Sentry.log(`Get baazi rewards failed: ${JSON.stringify({ error })}`)
         // console.log('account-api-invokes.getBaaziRewards.failed')
       }
     })

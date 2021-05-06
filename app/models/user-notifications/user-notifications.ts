@@ -78,7 +78,7 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
-        Sentry.log(JSON.stringify({ ErrorOnClearingNotifications: snackbarData }))
+        Sentry.log(`Clear notifications error: ${JSON.stringify({ ErrorOnClearingNotifications: snackbarData })}`)
         self.isLoading = false
         self.snackbars.put(snackbarData)
       }
@@ -97,7 +97,7 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
-        Sentry.log(JSON.stringify({ ErrorOnMarkingNotifications: snackbarData }))
+        Sentry.log(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -116,7 +116,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ ErrorOnGettingNotificationsStatus: snackbarData }))
+        Sentry.log(`Get notifications status error: ${JSON.stringify({ ErrorOnGettingNotificationsStatus: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -149,7 +149,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ ErrorOnGettingNotifications: snackbarData }))
+        Sentry.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })

@@ -47,7 +47,7 @@ const myCareerStore = types
         if (error.code === 121) {
           showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
         } else {
-          Sentry.log(JSON.stringify({ error }))
+          Sentry.log(`Get my career stats: ${JSON.stringify({ error })}`)
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
         }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }

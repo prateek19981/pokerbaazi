@@ -44,7 +44,7 @@ export async function initStore() {
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
-      Sentry.log(JSON.stringify({ error: e }))
+      Sentry.log(`Initial root store error: ${JSON.stringify({ error: e })}`)
       rootStore = RootStoreModel.create({}, env)
     }
     onSnapshot(rootStore, (snapshot: any) => {

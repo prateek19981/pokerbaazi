@@ -151,7 +151,7 @@ const DepositLimitStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' }
         self.isDepositLimitDataLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get desposit limit data error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -195,7 +195,7 @@ const DepositLimitStore = types
         yield getDespositLimitData(screenId)
       } catch (error) {
         self.isPostDepositLimitDataLoading = false
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR, error }))
+        Sentry.log(`Post deposit limit data error: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR, error })}`)
         if (error.code === 422026) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
         } else if (error.code === 422025) {

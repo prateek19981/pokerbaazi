@@ -33,7 +33,7 @@ const MyRewardStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.updateMyRewardsFailed' }
         self.isLoading = false
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get my rewards error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.updateMyRewards.failed')
       }

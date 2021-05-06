@@ -28,7 +28,7 @@ export const PokerSpecialSeriesModel = types
         self.setLoading(false)
       } catch (err) {
         self.setLoading(false)
-        Sentry.log(JSON.stringify({ err }))
+        Sentry.log(`Fetch special series: ${JSON.stringify({ err })}`)
         console.log(err)
       }
     }),

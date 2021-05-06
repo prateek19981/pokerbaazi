@@ -59,7 +59,7 @@ class Sound {
         await this.stop(freeSoundAdapter)
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
-        Sentry.log(`${JSON.stringify({ error })}`)
+        Sentry.log(`replay error found: ${JSON.stringify({ error })}`)
         console.error(error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
@@ -81,7 +81,7 @@ class Sound {
         })
       }
     } catch (error) {
-      Sentry.log(`${JSON.stringify({ error })}`)
+      Sentry.log(`Stop audio error found: ${JSON.stringify({ error })}`)
       console.error(error)
     }
   }
@@ -94,7 +94,7 @@ class Sound {
         this.adapters.forEach(adapter => adapter.release())
       }
     } catch (error) {
-      Sentry.log(`${JSON.stringify({ error })}`)
+      Sentry.log(`Adapter release error found: ${JSON.stringify({ error })}`)
       console.error(error)
     }
     this.playing = []
@@ -141,11 +141,11 @@ export const playSound = async (id: string, force = false): Promise<Sound | void
       sound.replay(force)
       return sound
     } else {
-      Sentry.log(JSON.stringify({ id, error: 'Audio was not found' }))
+      Sentry.log(`Audio was not found error occurs :${JSON.stringify({ id, error: 'Audio was not found' })}`)
       console.error('Audio was not found: ', id)
     }
   } catch (err) {
-    Sentry.log(JSON.stringify({ id, err }))
+    Sentry.log(`Play sound through error: ${JSON.stringify({ id, err })}`)
     console.error(err)
   }
 }
