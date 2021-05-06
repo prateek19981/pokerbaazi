@@ -51,7 +51,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     const table = store.PokerTables.activeTable
     const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
     if (gameState.state?.isBuyInOpen) {

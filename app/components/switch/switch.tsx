@@ -4,6 +4,7 @@ import { TouchableOpacity, Vibration, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './switch.styles'
 import * as Haptics from 'expo-haptics'
+import { useStores } from '@models'
 
 const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
@@ -19,6 +20,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
 
   const switchRef = useRef<TouchableOpacity>(null)
   const currentStateRef = useRef<boolean>(value)
+  const store = useStores()
 
   const setColor = useRef(() => {
     switchRef.current.setNativeProps({
@@ -31,7 +33,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const setValue = useCallback(
     (value: boolean, shouldVibrate = true) => {
       currentStateRef.current = value
-      shouldVibrate && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+      store.PokerTables.isVibrationSelected && shouldVibrate && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       setColor()
       onValueChange && onValueChange(currentStateRef.current)
     },

@@ -46,6 +46,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     setModalOpen
   } = props
 
+  const store = useStores()
+
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -116,7 +118,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   }
 
   const onTabPress = (index: number) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
         tabsRef[index].setNoRecordAvailable(true)

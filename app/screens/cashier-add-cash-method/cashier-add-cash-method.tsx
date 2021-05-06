@@ -230,7 +230,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
       navigation.navigate('CahierPaymentStatus')
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      rootStore.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       updateAppliedDepositCode('')
     }
   }

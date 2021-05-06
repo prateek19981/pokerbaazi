@@ -32,6 +32,8 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   const pokerMiniTourneyModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
 
+  const store = useStores()
+
   const {
     tourneyDetails,
     playerEntriesList,
@@ -43,7 +45,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   } = data || { }
 
   const onTabPress = (index) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
   }
 
   useImperativeHandle(ref, () => ({

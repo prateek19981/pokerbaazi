@@ -1,12 +1,11 @@
 import React, { useEffect, useRef } from 'react'
 import { colors } from '@theme'
 import { Text, View } from 'react-native'
-import { Device } from '@utils'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
-import { prop } from 'ramda'
 import { styles } from './snackbar.style'
 import * as Haptics from 'expo-haptics'
+import { useStores } from '@models'
 
 interface ToastProps {
   remove: Function,
@@ -17,12 +16,15 @@ interface ToastProps {
 }
 
 export function Snackbar(props: ToastProps) {
+  const store = useStores()
   const removeRef = useRef(null)
   removeRef.current = props.remove
 
   useEffect(() => {
     (async () => {
-      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      if (store.PokerTables.isVibrationSelected) {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      }
     })()
     if (props.autoHide) {
       const id = setTimeout(() => removeRef.current(), props.duration)

@@ -8,6 +8,7 @@ import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 import { useEffect, useState } from 'react'
 import { fonts } from '@theme'
 import * as Haptics from 'expo-haptics'
+import { useStores } from '@models'
 
 interface DialogProps {
   header: string
@@ -32,6 +33,7 @@ const getInfoIcon = (status) => {
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const { header, message, status, note, remove } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
+  const store = useStores()
   const [isVisible, setIsvisible] = useState(true)
   const InfoIcon = getInfoIcon(status)
 
@@ -39,8 +41,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
 
   useEffect(() => {
     (async () => {
-      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
-    })()
+      if (store.PokerTables.isVibrationSelected) {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      } })()
   }, [])
 
   const removeDialogFromStore = () => {

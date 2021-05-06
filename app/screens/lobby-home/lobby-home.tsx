@@ -98,7 +98,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = useRef((preset) => {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
+        store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

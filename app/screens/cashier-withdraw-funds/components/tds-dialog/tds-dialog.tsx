@@ -6,6 +6,7 @@ import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
 import { useEffect, useState } from 'react'
 import { fonts } from '@theme'
 import * as Haptics from 'expo-haptics'
+import { useStores } from '@models'
 
 interface DialogProps {
   header: string
@@ -20,11 +21,14 @@ const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
 export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
   const { header, note, show = false, onClose = () => {}, data = [], buttons = [] } = props
+  const store = useStores()
   const [isVisible, setIsvisible] = useState(show)
 
   useEffect(() => {
     (async () => {
-      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      if (store.PokerTables.isVibrationSelected) {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      }
     })()
   }, [])
 
