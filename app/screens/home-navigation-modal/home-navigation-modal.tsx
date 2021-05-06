@@ -46,12 +46,12 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
                 <Text style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</Text>
               </TouchableOpacity>
             ))}
+            <TouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle} activeOpacity={0.6}>
+              <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
+            </TouchableOpacity>
           </View>
         </View>
       </TouchableWithoutFeedback>
-      <TouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle} activeOpacity={0.6}>
-        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
-      </TouchableOpacity>
     </View>
   )
 })

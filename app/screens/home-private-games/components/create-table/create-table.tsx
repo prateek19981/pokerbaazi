@@ -10,7 +10,7 @@ import { colors, Icon } from '@theme'
 import { Header } from 'react-native-elements'
 import { Device, images } from '@utils'
 import RNPickerSelect from 'react-native-picker-select'
-import { TextInput } from 'react-native-gesture-handler'
+import { ScrollView, TextInput } from 'react-native-gesture-handler'
 import { translate } from '@translate'
 
 export interface CreateTableProps {
@@ -178,17 +178,18 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
           height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}
       />
-      <CardView style={styles.CardView} >
-        <View style={styles.ContentView} >
-          {
-            sections.map((item, index) => {
-              return (
-                <View key={index} style={styles.OptionView} >
-                  <View style={styles.PickerWrapper} >
-                    <Text style={styles.Title} >
-                      {item.title}
-                    </Text>
-                    {item.slider &&
+      <ScrollView>
+        <CardView style={styles.CardView} >
+          <View style={styles.ContentView} >
+            {
+              sections.map((item, index) => {
+                return (
+                  <View key={index} style={styles.OptionView} >
+                    <View style={styles.PickerWrapper} >
+                      <Text style={styles.Title} >
+                        {item.title}
+                      </Text>
+                      {item.slider &&
                       <TextInput
                         ref={pickerValueRef}
                         value={item.options[0]['label']}
@@ -196,10 +197,10 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                         editable={false}
                         underlineColorAndroid={null}
                       />
-                    }
-                  </View>
-                  {
-                    item.slider &&
+                      }
+                    </View>
+                    {
+                      item.slider &&
                     <>
                       <View style={styles.RangeSliderWrapper} >
                         <RangeSlider
@@ -222,55 +223,56 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                         <Text style={styles.SliderValueText}>{item.maxValue}</Text>
                       </View>
                     </>
-                  }
-                  <View style={styles.OptionsWrapper} >
-                    {
-                      !item.slider && item?.options?.map((option, i) => {
-                        return (
-                          <TouchableOpacity
-                            ref={ref => {
-                              buttonsRef[item.key][i] = ref }}
-                            onPress={() => {
-                              handleChange(item.key, option[item.key], i) }}
-                            key={`${i + index}`}
-                            activeOpacity={0.5}
-                            style={[
-                              styles.CheckIconWrapper,
-                              option.selected && styles.ActiveCheckIconWrapper
-                            ]}
-                          >
-                            <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>{option.option}</Text>
-                            <CustomImage
-                              ref={ref => {
-                                imagesRef[item.key][i] = ref }}
-                              source={checkedIcon}
-                              style={[
-                                styles.CheckedIcon,
-                                option.selected ? styles.Active : styles.InActive
-                              ]}
-                            />
-                          </TouchableOpacity>
-                        ) })
                     }
+                    <View style={styles.OptionsWrapper} >
+                      {
+                        !item.slider && item?.options?.map((option, i) => {
+                          return (
+                            <TouchableOpacity
+                              ref={ref => {
+                                buttonsRef[item.key][i] = ref }}
+                              onPress={() => {
+                                handleChange(item.key, option[item.key], i) }}
+                              key={`${i + index}`}
+                              activeOpacity={0.5}
+                              style={[
+                                styles.CheckIconWrapper,
+                                option.selected && styles.ActiveCheckIconWrapper
+                              ]}
+                            >
+                              <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>{option.option}</Text>
+                              <CustomImage
+                                ref={ref => {
+                                  imagesRef[item.key][i] = ref }}
+                                source={checkedIcon}
+                                style={[
+                                  styles.CheckedIcon,
+                                  option.selected ? styles.Active : styles.InActive
+                                ]}
+                              />
+                            </TouchableOpacity>
+                          ) })
+                      }
+                    </View>
                   </View>
-                </View>
-              )
-            })
-          }
-        </View>
-        <TouchableOpacity
-          disabled={isCreateTableLoading}
-          onPress={handleCreatePrivateTable}
-          activeOpacity={0.5}
-          style={styles.JoinButton}
-        >
-          {isCreateTableLoading
-            ? <ActivityIndicator color={colors.palette.white} />
-            : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
-          }
-        </TouchableOpacity>
-        <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
-      </CardView>
+                )
+              })
+            }
+          </View>
+          <TouchableOpacity
+            disabled={isCreateTableLoading}
+            onPress={handleCreatePrivateTable}
+            activeOpacity={0.5}
+            style={styles.JoinButton}
+          >
+            {isCreateTableLoading
+              ? <ActivityIndicator color={colors.palette.white} />
+              : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
+            }
+          </TouchableOpacity>
+          <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
+        </CardView>
+      </ScrollView>
     </View>
   )
 })

@@ -5,6 +5,7 @@ import { useStores } from '@models'
 import { CustomImage } from '@components'
 import FastImage from 'react-native-fast-image'
 import { Device } from '@utils'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const IMAGE_MAX_WIDTH = 500
 
@@ -19,7 +20,8 @@ export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
   return (
     <View style={styles.HowItWorksContainer}>
-      {referFriendBanner?.imageUri &&
+      <ScrollView>
+        {referFriendBanner?.imageUri &&
         <CustomImage
           style={{
             width: IMAGE_WIDTH,
@@ -28,7 +30,8 @@ export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
           resizeMode={FastImage.resizeMode.contain}
           source={{ uri: referFriendBanner?.imageUri }}
         />
-      }
+        }
+      </ScrollView>
     </View>
   )
 }
