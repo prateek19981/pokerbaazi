@@ -1055,7 +1055,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: e459f6686b20cea5a6fd9d836e0c118737ab7049
+  FBReactNativeSpec: 6906d66926538d8a0db22c4eafa598c5e84b8e5c
   FBSDKCoreKit: fada1a6a0076724678993ff05a633848765ff18c
   FBSDKLoginKit: d5ffe6d808897019ccf16feb6f0a7ab260bc5cd6
   FBSDKShareKit: 6a85acb92eaf43a0b6dfa2ba6106eb74c7f10d30
@@ -1086,13 +1086,13 @@ SPEC CHECKSUMS:
   HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
+  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
   nanopb: 59221d7f958fb711001e6a449489542d92ae113e
   OpenSSL-Universal: ff34003318d5e1163e9529b08470708e389ffcdd
-  Permission-AppTrackingTransparency: 7e4612104f43441744dc472d5b258daee5b71f7b
+  Permission-AppTrackingTransparency: 00ddae72e881b36ecbfcb1ee8509da1479ea1ba3
   PromisesObjC: 3113f7f76903778cf4a0586bd1ab89329a0b7b97
   RCT-Folly: dff1f53b28d3c73f68ac7cbf10367dd414b8fa3b
   RCTRequired: fa44b153ba69cb9dd6cec5084b86719e3be7c90b
@@ -1141,7 +1141,7 @@ SPEC CHECKSUMS:
   RNFS: 2bd9eb49dc82fa9676382f0585b992c424cd59df
   RNGestureHandler: 9b7e605a741412e20e13c512738a31bd1611759b
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
-  RNPermissions: 034db8a73d562766f990c89abbdeaa5d6e204c67
+  RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
   RNScreens: f7ad633b2e0190b77b6a7aab7f914fad6f198d8d
   RNSentry: b0d55027200c96f52e26b9bfb20296d47fc5051d
