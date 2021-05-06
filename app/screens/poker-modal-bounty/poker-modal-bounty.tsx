@@ -42,11 +42,11 @@ export const PokerModalBounty = memo(
         winnerContainerRef.current.setNativeProps({ display: 'none' })
       } else {
         if (data.childTournament) {
-          const amount = typeof data.amount === 'number' ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
+          const amount = parseInt(data.amount) ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
           winningTextRef.current.setNativeProps({ text: 'YOU WON' })
-          winningAmountRef.current.setNativeProps({ text: `${amount}` })
+          winningAmountRef.current.setNativeProps({ text: `${amount}`, style: { fontSize: parseInt(data.amount) ? 46 : 30 } })
         } else if (data.amount > 0) {
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
@@ -198,6 +198,8 @@ export const PokerModalBounty = memo(
                   editable={false}
                   textAlignVertical={'bottom'}
                   underlineColorAndroid={null}
+                  multiline={true}
+                  numberOfLines={3}
                 />
                 <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
               </CustomImageBackground>
