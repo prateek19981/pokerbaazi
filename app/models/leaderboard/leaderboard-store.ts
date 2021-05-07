@@ -235,13 +235,11 @@ const LeaderBoardHeader = types
             return [
               { key: 'group_id', value: id },
               { key: 'start_date', value: `${date} ${time}` },
-              // Throwing error data of undefined
             ]
           case 'date':
             return [
               { key: 'group_id', value: id },
-              // { key: 'start_date', value: `${date} 00:00:00` },
-              // Throwing error data of undefined
+              { key: 'start_date', value: `${date} 00:00:00` },
             ]
         }
       } else {

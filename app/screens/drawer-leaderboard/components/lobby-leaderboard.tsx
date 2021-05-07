@@ -203,7 +203,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         msgTitle = 'SELECT DIFFERENT DATE AND TIME'
         break
       case 'date':
-        msgTitle = 'SELECT DIFFERENT Date'
+        msgTitle = 'SELECT DIFFERENT DATE'
         // not showing any picker
         break
     }
@@ -285,20 +285,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
     switch (filterType) {
       case 'custom':
-        // return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
         return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
       case 'date_time':
-        startTime = moment(new Date(`11-03-1997 ${startTime}`)).format('hh:mm A')
-        endTime = moment(new Date(`11-03-1997 ${endTime}`)).format('hh:mm A')
-        // return `${moment(startDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+        startTime = moment(startTime, 'HH:mm:ss').format('hh:mm A')
+        endTime = moment(endTime, 'HH:mm:ss').format('hh:mm A')
         return `${moment(lastFilter.date || leaderboardTypeDetails?.endDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
 
       case 'date':
-        // return moment(startDate).format('DD-MM-yyyy')
         return moment(lastFilter.date).format('DD-MM-yyyy')
 
     }
-    // return moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
     return moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
 
   }

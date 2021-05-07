@@ -24,11 +24,11 @@ export class GetLeaderBoard implements BaseApiHandler {
     }
   }
 
-  transformResponse = ({ response }) => {
-    const { data = [] } = response
-    const { leaderboard_group: leaderboardGroup } = data
+  transformResponse = (result) => {
+    if (result?.status === 'fail') return result
+    const { data = {} } = result?.response
 
-    const leaderboardList = leaderboardGroup.map(item => {
+    const leaderboardList = data.leaderboard_group.map(item => {
       const filterTypeCondition = {
         id: item.id,
         name: item.name,
