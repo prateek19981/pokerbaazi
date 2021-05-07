@@ -4,6 +4,8 @@ export const URL = {
   "RESPONSIBLE_GAMING": "https://www.pokerbaazi.com/responsible-gaming",
   "BALANCE_MECHANICS": "https://www.pokerbaazi.com/faq",
   "PROMOTIONS_OFFERS": "https://www.pokerbaazi.com/promotions",
+  "CASH_PROMOTIONS_OFFERS": "https://www.pokerbaazi.com/promotions/cash-smash-extreme",
+  "TOURNAMENT_PROMOTIONS_OFFERS": "https://www.pokerbaazi.com/tournaments",
   "REWARDS": "https://www.pokerbaazi.com/baazi-rewards-info",
   "HOW_TO_PLAY_POKER": "https://mobile.pokerbaazi.com/static-web/how-to-play.html",
   "HELP_DESK": "https://www.pokerbaazi.com/faq",
