@@ -37,7 +37,7 @@ const dropDownData = [
     title: 'Leaderboards',
     IconName: 'leader-boards',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash' },
+    navigationParams: { screen: 'Cash', goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GameListType.cashGame } },
   },
   {
     title: 'How to play poker',

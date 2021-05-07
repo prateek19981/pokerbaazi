@@ -203,6 +203,15 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     navigation.navigate('Cashier')
   }
 
+  const onLeaderBoardPress = () => {
+    hide()
+    navigation.navigate('Leaderboards', {
+      screen: 'Cash',
+      goBackRouteParams: { openTableIds: null },
+      goBackRoute: 'PokerTableMain',
+    })
+  }
+
   useEffect(() => {
     const itemsForCheckboxList = []
     if (gameState?.state?.userSeated) {
@@ -286,7 +295,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-
         <TouchableOpacity onPress={onGoBackToLobby} style={styles.Button} activeOpacity={0.6}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
@@ -306,6 +314,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </TouchableOpacity>
         ) : null}
 
+        {!gameState?.state?.isTourney ? (
+          <TouchableOpacity onPress={onLeaderBoardPress} style={styles.Button} activeOpacity={0.6}>
+            <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
+            <Text style={styles.MenuItemText}>Leaderboards</Text>
+          </TouchableOpacity>
+        ) : null}
+
         {gameState?.state?.userSeated && gameState?.state?.isTourney && gameState?.state?.gameReBuyAllowed ? (
           <TouchableOpacity onPress={reBuy} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
@@ -315,12 +330,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         {gameState?.state?.userSeated ? (
           <>
-            <TouchableOpacity
-              onPress={updateStepAwayData}
-              style={styles.DrawerRowContainer}
-              activeOpacity={0.6}
-            >
-              <View style={styles.RightRowContainer} >
+            <TouchableOpacity onPress={updateStepAwayData} style={styles.DrawerRowContainer} activeOpacity={0.6}>
+              <View style={styles.RightRowContainer}>
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
@@ -332,64 +343,67 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </TouchableOpacity>
           </>
         ) : null}
-        {
-          store.PokerTables.openTables.length
-            ? <>
-              <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button} activeOpacity={0.6}>
-                <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>Table Settings</Text>
-              </TouchableOpacity>
+        {store.PokerTables.openTables.length ? (
+          <>
+            <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button} activeOpacity={0.6}>
+              <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
+              <Text style={styles.MenuItemText}>Table Settings</Text>
+            </TouchableOpacity>
 
-              <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} activeOpacity={0.6}>
-                <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>Table Themes</Text>
-              </TouchableOpacity>
-            </>
-            : null
-        }
+            <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} activeOpacity={0.6}>
+              <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
+              <Text style={styles.MenuItemText}>Table Themes</Text>
+            </TouchableOpacity>
+          </>
+        ) : null}
         <Divider style={styles.Divider} />
 
-        {gameState?.state?.userSeated && gameState?.state?.isTourney &&
-        (tourneyOptionsListRef.map((item, index) => (
-          <TouchableOpacity
-            key={item.name}
-            ref={ref => { tourneyOptionRef[index].view = ref }}
-            onPress={item.onPress}
-            style={[styles.DrawerRowContainer, { display: 'flex' }]}
-            activeOpacity={0.6}>
-            <View style={styles.RightRowContainer}>
-              <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>{item.name}</Text>
-            </View>
-            <CustomImage
-              ref={ref => { tourneyOptionRef[index].image = ref }}
-              style={styles.CheckBoxImage}
-              source={images['image_checkbox']}
-            />
-
-          </TouchableOpacity>
-        ))) }
-
         {gameState?.state?.userSeated &&
-        itemsList.map((item, index) => {
-          return (
+          gameState?.state?.isTourney &&
+          tourneyOptionsListRef.map((item, index) => (
             <TouchableOpacity
-              onPress={() => updateActiveItems(index)}
-              key={`item-${index}`}
-              style={styles.DrawerRowContainer}
-              activeOpacity={0.6}>
+              key={item.name}
+              ref={ref => {
+                tourneyOptionRef[index].view = ref
+              }}
+              onPress={item.onPress}
+              style={[styles.DrawerRowContainer, { display: 'flex' }]}
+              activeOpacity={0.6}
+            >
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>{item.name}</Text>
               </View>
               <CustomImage
-                style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                ref={ref => {
+                  tourneyOptionRef[index].image = ref
+                }}
+                style={styles.CheckBoxImage}
                 source={images['image_checkbox']}
               />
-
             </TouchableOpacity>
-          )
-        })}
+          ))}
+
+        {gameState?.state?.userSeated &&
+          itemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                onPress={() => updateActiveItems(index)}
+                key={`item-${index}`}
+                style={styles.DrawerRowContainer}
+                activeOpacity={0.6}
+              >
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+                  <Text style={styles.MenuItemText}>{item.name}</Text>
+                </View>
+                <CustomImage
+                  style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={images['image_checkbox']}
+                />
+              </TouchableOpacity>
+            )
+          })}
 
         {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && (
           <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer} activeOpacity={0.6}>
@@ -416,20 +430,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               style={gameState?.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
               source={images['image_checkbox']}
             />
-
           </TouchableOpacity>
         )}
 
         <Divider style={styles.Divider} />
 
-        { store.PokerTables.openTables.length
-          ? <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
+        {store.PokerTables.openTables.length ? (
+          <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Exit Table</Text>
           </TouchableOpacity>
-          : null
-        }
-
+        ) : null}
       </ScrollView>
       <Divider style={styles.Divider} />
       <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>

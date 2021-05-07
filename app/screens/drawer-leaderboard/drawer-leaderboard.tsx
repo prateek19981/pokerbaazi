@@ -8,6 +8,7 @@ import { Device } from '@utils'
 import { CashLeaderboard } from './components/cash-leaderboard'
 import { TournamentLeaderboard } from './components/tournament-leaderboard'
 import { colors } from '@theme'
+import { useNavigation } from '@react-navigation/core'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -16,18 +17,30 @@ export interface LeaderboardsProps {
   route: {
     params: {
       tab?: string
+      goBackRoute?: string
+      goBackRouteParams?: string
     }
   }
 }
 
-export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
+export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
   const width = Device.screenWidth
+  const goBackRoute = route.params?.goBackRoute
+  const goBackRouteParams = route.params?.goBackRouteParams
+  const navigation = useNavigation()
+  const onBackButtonPress = () => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Leaderboards'} />
+      <ScreenHeader title={'Leaderboards'} onBackButtonPress={onBackButtonPress}/>
       <Tab.Navigator
         screenOptions={{
-          lazy: true,
+          lazy: false,
           tabBarIndicatorStyle: styles.IndicatorStyle,
           tabBarActiveTintColor: colors.palette.blue04,
           tabBarInactiveTintColor: colors.palette.grey9E,
