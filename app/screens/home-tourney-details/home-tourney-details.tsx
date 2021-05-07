@@ -61,6 +61,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const tourneyDetailsModalRef = useRef(null)
   const unsubscribeBalance = useRef(null)
 
+  const { personalInformation, resetLoadingProfileDetails } = store.UserStore
+
   const {
     tourneyStatus,
     buyIn,
@@ -175,10 +177,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case 9: {
-        navigation.navigate('HomeNavigator', {
-          screen: 'CashierAddCash',
-          params: { goBackRoute: 'HomeTourneyDetails' },
-        })
+        navigation.navigate('Cashier', { goBackRoute: 'HomeTourneyDetails' })
         break
       }
     }

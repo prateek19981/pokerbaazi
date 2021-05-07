@@ -48,6 +48,8 @@ const PokerModalTopupComponent = memo(
     const navigation = useNavigation()
     const store = useStores()
 
+    const { personalInformation, resetLoadingProfileDetails } = store.UserStore
+
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
     const topUpMessageRef = useRef<TextInput>(null)
@@ -260,7 +262,7 @@ const PokerModalTopupComponent = memo(
                 style={styles.AddCashButton}
                 onPress={() => {
                   closeModal()
-                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                 }}
               >
                 <Text style={styles.SmallText}>ADD CASH</Text>
@@ -355,7 +357,7 @@ const PokerModalTopupComponent = memo(
                 activeOpacity={activeOpacity}
                 onPress={() => {
                   closeModal()
-                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                 }}
                 style={styles.AddCashErrorButton}
               >

@@ -40,7 +40,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     minDepositForApplyiedCode
   } = store.PaymentStore
 
-  const { kycRemainingSteps } = store.UserStore
+  const { kycRemainingSteps, isLoadingProfileDetails } = store.UserStore
 
   const {
     totalBalance,

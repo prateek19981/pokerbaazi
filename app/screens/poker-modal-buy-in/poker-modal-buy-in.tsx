@@ -21,6 +21,8 @@ const PokerModalBuyInComponent = memo(
     const store = useStores()
     const navigation = useNavigation()
 
+    const { personalInformation, resetLoadingProfileDetails } = store.UserStore
+
     const buyInData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -252,7 +254,7 @@ const PokerModalBuyInComponent = memo(
                     style={styles.AddCashButton}
                     onPress={() => {
                       resetTimer()
-                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                      navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                     }}
                   >
                     <Text style={styles.SmallText}>ADD CASH</Text>
@@ -339,7 +341,7 @@ const PokerModalBuyInComponent = memo(
                   activeOpacity={0.6}
                   onPress={() => {
                     buyInRef.current && buyInRef.current.hide()
-                    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                   }}
                   style={styles.AddCashErrorButton}
                 >

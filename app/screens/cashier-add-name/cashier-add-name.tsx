@@ -8,7 +8,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-add-name.styles'
 
-export interface AddNameProps {}
+export interface AddNameProps { }
 
 const ScreenId = 'Cashier.AddName'
 
@@ -18,6 +18,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   const [name, setName] = useState('')
   const [errorMsgForName, setErrorMsgForName] = useState('')
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
+
   useToaster(ScreenId, rootStore.UserStore)
 
   const onSubmit = async () => {
@@ -45,7 +46,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Enter Name'} />
+      <ScreenHeader title={'Enter Name'}/>
       {(isUpdatingProfileDetails || isLoadingProfileDetails) && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>

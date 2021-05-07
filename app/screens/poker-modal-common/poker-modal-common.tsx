@@ -28,6 +28,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const [buttons, setButtons] = useState([])
   const gameState = useGameState(table?.roomId)
 
+  const { personalInformation, resetLoadingProfileDetails } = store.UserStore
+
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
@@ -40,7 +42,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const buyChips = useRef(() => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
   }).current
 
   const setData = useRef((data) => {
