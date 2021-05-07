@@ -1,5 +1,26 @@
 [
   {
+    "time": "2021-05-07T14:30:31.254Z",
+    "version": "2.0.299+staging-test.hard.force",
+    "changes": [
+      "New: 😷 Our app icon now reminds everyone that COVID strains have become more infectious so we need to wear double masks to fight them 😷",
+      "New: 💰 Cash Smash Extreme - India's biggest cash promotions is now live. Prize-pool of 1 Crore+ in just 10 days. Leaderboards are now available under leaderboards section",
+      "Improved: LESS BUGS!🐛🐛 Not that we are saying there were any bugs before. But there are definitely a fewer now",
+      "Improved: We added a lot of haptic vibrations in our first release. I guess we forgot that some of you hate that buzzing sound. Good news! Just go ahead and turn of vibrations in the game table settings",
+      "Improved: Hand strength meter just injected itself with a super soldier serum 💉💉 and is now a lot faster",
+      "Improved: We made adding funds to your account a lot snappier",
+      "Fixed: Our Android app on some phones went bonkers when it received a push notification. Sorry about that! 🤭",
+      "Fixed: We finally found and squashed a bug where on some phones, app would crash on uploading your documents",
+      "Fixed: Your locked amount now gets calculated correctly",
+      "Fixed: Had a free ticket to a tournament and still could not register? Now you'll be able to",
+      "Fixed: Your avatar selection is now consistent across game tables",
+      "Fixed: Fixed a bug where you could not login using your password if your username was less than 5 characters",
+      "Does anybody read these? Hellooooo? Oh, you reached here. Here's a cookie from our side 🍪"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.299.apk"
+  },
+  {
     "time": "2021-05-07T14:03:16.725Z",
     "version": "2.0.298+staging-prod.hard.force",
     "changes": [
