@@ -1,5 +1,18 @@
 [
   {
+    "time": "2021-05-07T05:24:37.242Z",
+    "version": "2.0.295+staging-prod.hard.force",
+    "changes": [
+      "Improvement: Haptic vibration now adheres to your vibration settings on the table",
+      "Bugfix: If you win a satellite, tournament name of which you got ticket is now properly displayed",
+      "Bugfix: Fixed a couple of crashes on app opening",
+      "Bugfix: Avatar selection is now consistent",
+      "Bufgix: UI Issues on smaller height phones"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.295.apk"
+  },
+  {
     "time": "2021-05-07T04:11:17.762Z",
     "version": "2.0.293+staging-prod.hard.force",
     "changes": [
