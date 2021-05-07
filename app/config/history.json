@@ -1,5 +1,40 @@
 [
   {
+    "time": "2021-05-07T14:03:16.725Z",
+    "version": "2.0.298+staging-prod.hard.force",
+    "changes": [
+      "Testing a couple of smileys😀",
+      "more 😅",
+      "more more 💰"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.298.apk"
+  },
+  {
+    "time": "2021-05-07T12:01:24.882Z",
+    "version": "2.0.297+staging-prod.hard.force",
+    "changes": [
+      "New: Updated app icons",
+      "Bugfix: Cash leaderboards",
+      "Bugfix: Sign up code validations",
+      "Bugfix: Crash while adding cash"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.297.apk"
+  },
+  {
+    "time": "2021-05-07T10:29:36.046Z",
+    "version": "2.0.296+staging-test.hard.force",
+    "changes": [
+      "New: Updated app icons",
+      "Bugfix: Cash leaderboards",
+      "Bugfix: Sign up code validations",
+      "Bugfix: Crash while adding cash"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.296.apk"
+  },
+  {
     "time": "2021-05-07T05:24:37.242Z",
     "version": "2.0.295+staging-prod.hard.force",
     "changes": [
