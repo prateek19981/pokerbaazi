@@ -33,7 +33,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   UserDetails: {
+    flex: 1,
     flexDirection: 'column',
+    marginRight: 10
   } as ViewStyle,
 
   UserNickname: {
@@ -64,7 +66,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ProfileArrow: {
-    flex: 1,
     alignItems: 'flex-end',
     marginRight: 24,
   } as ViewStyle,

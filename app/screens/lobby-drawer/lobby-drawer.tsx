@@ -43,7 +43,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <TouchableOpacity activeOpacity={0.6} style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
+          <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>{authDetails.userNickname}</Text>
           {/* <View style={styles.UserLevel}> */}
           {/*  <CustomImage style={styles.UserLevelIcon} source={userLevel}/> */}
           {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
