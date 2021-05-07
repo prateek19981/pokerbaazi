@@ -114,7 +114,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
-    ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.name, label: item.name }))
+    ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map(item => ({ value: item.startTime, label: item.startTime }))
 
   useEffect(() => {
@@ -143,19 +143,18 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     setDatePickerVisibility(false)
   }
 
-  const selectionDoneDateOnly = (itemIndex) => {
+  const selectionDoneDateOnly = (selectedDate) => {
     (async () => {
-      let _date = date
+      let _date = selectedDate
       setIsLoading(true)
       if (Device.isIOS && leaderboardTypeDetails?.startDate === leaderboardTypeDetails?.endDate) {
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { index: itemIndex, date: _date })
+      await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { date: _date })
       setIsLoading(false)
     })()
     setShow(false)
-    setSelectedIndexPicker(itemIndex)
   }
 
   const onChange = (date) => {
@@ -186,8 +185,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         break
       case 'date':
         showDatePicker()
-
-      // selectionDoneDateOnly()
     }
   }
 
@@ -648,7 +645,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               </View>
               <CustomPicker
                 items={leaderBoardPickerItems || []}
-                prompt={'Select Time'}
+                prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
                 isVisible={show}
                 selectedValue={selectedTime}
                 onValueChange={(value, itemIndex) => {
@@ -667,7 +664,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       {show && Device.isAndroid && (
         <CustomPicker
           items={leaderBoardPickerItems || []}
-          prompt={'Select Time'}
+          prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
           isVisible={show}
           selectedValue={selectedTime}
           onValueChange={(value, itemIndex) => {
