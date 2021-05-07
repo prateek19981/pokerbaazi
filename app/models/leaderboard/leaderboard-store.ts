@@ -32,6 +32,7 @@ const LeaderBoardHeaderTypes = types
     filterType: types.string,
     paidPlaces: types.number,
     prizePool: types.number,
+    pointCriteria: types.string,
     leaderboards: types.array(LeaderBoardsType),
     intervals: types.array(LeaderboardIntervalTypes),
   })
@@ -65,6 +66,7 @@ const LeaderboardTypeDetails = types.model('LeaderboardTypeDetails', {
   startDate: types.optional(types.string, ''),
   endDate: types.optional(types.string, ''),
   filterType: types.optional(types.string, ''),
+  pointCriteria: types.optional(types.string, ''),
   leaderboards: types.optional(types.array(LeaderBoardsType), []),
   intervals: types.optional(types.array(LeaderboardIntervalTypes), [])
 })
@@ -137,7 +139,6 @@ const LeaderBoardHeader = types
       self.leaderboarduserlist = data.filter(tournament =>
         tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
       )
-      // console.log('daaatattata', data)
     }
 
     const updateLeaderBoardTopUsers = (data) => {
@@ -154,7 +155,7 @@ const LeaderBoardHeader = types
 
     const updateleaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
-
+        const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -162,7 +163,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-        } = self.cashData[self.selectedIndex]
+          pointCriteria
+        } = cashGame[0]
         self.leaderboardTypeDetails = {
           name,
           startDate,
@@ -170,8 +172,10 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         }
       } else {
+        const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -179,7 +183,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-        } = self.tournamentData[self.selectedIndex]
+          pointCriteria
+        } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
           startDate,
@@ -187,6 +192,7 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
+          pointCriteria
         }
       }
 
@@ -210,7 +216,7 @@ const LeaderBoardHeader = types
 
         self.isLoading = false
       } catch (e) {
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Fetch leaderboard List: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
@@ -233,6 +239,7 @@ const LeaderBoardHeader = types
           case 'date':
             return [
               { key: 'group_id', value: id },
+              { key: 'start_date', value: `${date} 00:00:00` },
             ]
         }
       } else {
@@ -256,13 +263,15 @@ const LeaderBoardHeader = types
     }
 
     const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
-
       try {
         let params = []
+
         if (gameType === "cash") {
-          params = getFilterUserParams(self.cashData[self.selectedIndex] || {}, filter)
+          const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
+          params = getFilterUserParams(cashGame[0] || {}, filter)
         } else {
-          params = getFilterUserParams(self.tournamentData[self.selectedIndex] || {}, filter)
+          const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
+          params = getFilterUserParams(tournamentGame[0] || {}, filter)
         }
 
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -279,30 +288,30 @@ const LeaderBoardHeader = types
         self.lastFilter = filter
       } catch (e) {
         self.isLoadingUserList = false
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         updateLeaderBoardUsers([])
-        switch (e.code) {
-          case 422080 :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-            break
-          case 422110 :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-            break
-          default :
-            self.snackbars.put({
-              id: screenId,
-              status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.noLeaderboardFound',
-            })
-        }
+        // switch (e.code) {
+        //   case 422080 :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        //     break
+        //   case 422110 :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        //     break
+        //   default :
+        //     self.snackbars.put({
+        //       id: screenId,
+        //       status: SnackbarStatusEnum.ERROR,
+        //       error: 'accountApi.noLeaderboardFound',
+        //     })
+        // }
       }
     })
 

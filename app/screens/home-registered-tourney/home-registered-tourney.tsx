@@ -72,7 +72,7 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
       }, 200)
 
       const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+        store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       })
       return unsubscribeVibration
     })

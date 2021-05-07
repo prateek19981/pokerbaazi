@@ -3,7 +3,6 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './ranking-list.styles'
 import { FlatList } from 'react-native-gesture-handler'
 import { RankingListProps } from './ranking-list.props'
-import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 

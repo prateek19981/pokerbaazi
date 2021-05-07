@@ -1,22 +1,13 @@
 import * as React from 'react'
-import { useEffect, useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-mobile-number.styles'
 import { countryCode, Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useLoginMobile } from './guest-login-mobile-number-hook'

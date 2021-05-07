@@ -15,7 +15,7 @@ import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import FastImage from 'react-native-fast-image'
 
 const buttonActiveOpacity = 0.6
@@ -35,9 +35,9 @@ const customProps = {
 const dropDownData = [
   {
     title: 'Leaderboards',
-    IconName: 'leader-boards',
+    IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash' },
+    navigationParams: { screen: 'Cash', goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GameListType.cashGame } },
   },
   {
     title: 'How to play poker',

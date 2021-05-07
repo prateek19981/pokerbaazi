@@ -96,6 +96,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ShareButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: Device.verticalScale(13),
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
@@ -106,7 +108,6 @@ export const styles = StyleSheet.create({
   ShareButtonText: {
     textAlignVertical: 'center',
     textAlign: 'center',
-    lineHeight: 20,
     fontSize: 14,
   } as TextStyle,
 

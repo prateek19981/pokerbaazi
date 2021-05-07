@@ -1,9 +1,9 @@
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
-import { Text, ScrollView } from 'react-native'
+import { ScrollView, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { ScreenHeader, CardView } from '@components'
+import { CardView, ScreenHeader } from '@components'
 import { styles } from './leaderboard-details.style'
 
 export interface SpecialSeriesLeaderboardDetailsProps { }

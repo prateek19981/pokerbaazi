@@ -50,8 +50,8 @@ export const styles = StyleSheet.create({
   CardView: {
     marginHorizontal: 16,
     padding: 10,
-    marginTop: 30,
-    paddingVertical: 15
+    marginVertical: 30,
+    paddingVertical: 15,
   },
 
   InfoText: {

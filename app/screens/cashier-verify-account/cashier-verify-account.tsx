@@ -1,14 +1,7 @@
 import * as React from 'react'
-import { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Button, Input } from 'react-native-elements'
-import {
-  InteractionManager,
-  Keyboard, KeyboardAvoidingView, Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { FunctionComponent as Component, useEffect, useState } from 'react'
+import { Button } from 'react-native-elements'
+import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -16,7 +9,7 @@ import isEmpty from 'lodash/isEmpty'
 import { styles } from './cashier-verify-account.styles'
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, useToaster } from '@components'
 import { colors, Icon } from '@theme'
-import { secureMail, secureMobileNo, validate } from '@utils'
+import { validate } from '@utils'
 
 import MobileLogo from './assets/mobile-logo.svg'
 import Envelope from './assets/envelope-logo.svg'

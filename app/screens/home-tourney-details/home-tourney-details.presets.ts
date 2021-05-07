@@ -13,6 +13,7 @@ import { colors } from '@theme'
 // 9 - BuyChips
 // 10 - Cancelled
 // 11 - Registered
+// 12 - Ticket Unavailable
 
 export default {
   0: {
@@ -62,6 +63,10 @@ export default {
   11: {
     title: 'Registered',
     backgroundColor: colors.palette.green0F,
+  },
+  12: {
+    title: 'Ticket unavailable',
+    backgroundColor: colors.palette.redC5,
   },
 
   // 5: {

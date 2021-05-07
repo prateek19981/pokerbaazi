@@ -21,7 +21,7 @@ export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((pr
   const { topUpRef, table, gameState } = props
 
   const handleOpenTopUp = useCallback(() => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
 
     const gameState = useGameState(table?.roomId)
     topUpRef.current.show(gameState)

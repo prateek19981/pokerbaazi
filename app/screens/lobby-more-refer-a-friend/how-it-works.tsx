@@ -1,10 +1,11 @@
 import * as React from 'react'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './lobby-more-refer-a-friend.styles'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
 import FastImage from 'react-native-fast-image'
 import { Device } from '@utils'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const IMAGE_MAX_WIDTH = 500
 
@@ -19,16 +20,22 @@ export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
   return (
     <View style={styles.HowItWorksContainer}>
-      {referFriendBanner?.imageUri &&
-        <CustomImage
-          style={{
-            width: IMAGE_WIDTH,
-            height: IMAGE_HEIGHT
-          }}
-          resizeMode={FastImage.resizeMode.contain}
-          source={{ uri: referFriendBanner?.imageUri }}
-        />
-      }
+      {referFriendBanner?.imageUri ? (
+        <ScrollView>
+          <CustomImage
+            style={{
+              width: IMAGE_WIDTH,
+              height: IMAGE_HEIGHT
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+            source={{ uri: referFriendBanner?.imageUri }}
+          />
+        </ScrollView>
+      ) : (
+        <View style={styles.NoImageContainer}>
+          <Text style={styles.NoImageText}>Something went wrong. Please try again later.</Text>
+        </View>
+      )}
     </View>
   )
 }

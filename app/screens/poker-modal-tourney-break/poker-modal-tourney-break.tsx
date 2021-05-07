@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Text, TextInput, View } from 'react-native'
 import { styles } from './poker-modal-tourney-break.styles'
 import { SwipeModal } from '@components'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'

@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.284+release.hard.force",
+  "version": "2.0.299+staging-test.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npx react-native start --reset-cache",
@@ -38,7 +38,6 @@
     "@react-native-community/google-signin": "^5.0.0",
     "@react-native-community/netinfo": "^5.9.6",
     "@react-native-community/picker": "^1.6.6",
-    "@react-native-community/push-notification-ios": "^1.8.0",
     "@react-native-firebase/analytics": "^10.8.0",
     "@react-native-firebase/app": "v10.5.0",
     "@react-native-firebase/auth": "^10.5.1",
@@ -58,7 +57,6 @@
     "expo-constants": "~9.2.0",
     "expo-device": "~2.3.0",
     "expo-haptics": "~8.3.0",
-    "expo-image-picker": "~9.1.0",
     "expo-keep-awake": "~8.3.0",
     "expo-local-authentication": "~9.3.0",
     "expo-localization": "~9.0.0",
@@ -99,7 +97,6 @@
     "react-native-picker-select": "^8.0.2",
     "react-native-progress": "^4.1.2",
     "react-native-progress-webview": "^1.2.0",
-    "react-native-push-notification": "^5.1.1",
     "react-native-reanimated": "~1.13.2",
     "react-native-redash": "^14.2.3",
     "react-native-safe-area-context": "3.1.4",

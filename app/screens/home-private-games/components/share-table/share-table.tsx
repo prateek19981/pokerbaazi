@@ -13,6 +13,7 @@ import { LottieView } from '@components'
 import InviteFriend from '../../assets/invite-friend.json'
 import { translate } from '../../../../i18n'
 import { Sentry } from '@services'
+import { ScrollView } from 'react-native-gesture-handler'
 
 export interface SharePrivateTableProps {
   navigation: any
@@ -73,7 +74,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         title: privateTableShareTitle
       })
     } catch (error) {
-      Sentry.log(JSON.stringify({ error }))
+      Sentry.log(`On share table :${JSON.stringify({ error })}`)
       // console.error(error.message)
     }
   }
@@ -89,41 +90,43 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}
       />
-      <View>
-        <View style={styles.LottiWrapper} >
-          <LottieView style={styles.LottiView} source={InviteFriend} autoPlay loop />
+      <ScrollView>
+        <View>
+          <View style={styles.LottiWrapper} >
+            <LottieView style={styles.LottiView} source={InviteFriend} autoPlay loop />
+          </View>
+          {created && <Text style={styles.TableCreatedText} >{translate(`privateTable.privateTableCreated`)}</Text>}
         </View>
-        {created && <Text style={styles.TableCreatedText} >{translate(`privateTable.privateTableCreated`)}</Text>}
-      </View>
-      <View style={styles.ShareablePrivateTableWrapper} >
-        <ListItem
-          item={item}
-          isShareableContent={false}
-          isPlaceholder={false}
-          sharePrivateTable={() => null}
-          modalShow={() => null}
-        />
-      </View>
+        <View style={styles.ShareablePrivateTableWrapper} >
+          <ListItem
+            item={item}
+            isShareableContent={false}
+            isPlaceholder={false}
+            sharePrivateTable={() => null}
+            modalShow={() => null}
+          />
+        </View>
 
-      <View style={styles.InviteCodeWrapper} >
-        <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
-        <View style={styles.InviteCodeView} >
-          <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
-          <Pressable onPress={copyToClipboard}>
-            <View pointerEvents="none">
-              <TextInput
-                ref={inviteCodeRef}
-                style={styles.CopyText}
-                value='COPY'
-                editable={false}
-              />
-            </View>
-          </Pressable>
+        <View style={styles.InviteCodeWrapper} >
+          <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
+          <View style={styles.InviteCodeView} >
+            <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
+            <Pressable onPress={copyToClipboard}>
+              <View pointerEvents="none">
+                <TextInput
+                  ref={inviteCodeRef}
+                  style={styles.CopyText}
+                  value='COPY'
+                  editable={false}
+                />
+              </View>
+            </Pressable>
+          </View>
+          <TouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
+            <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
-          <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
-        </TouchableOpacity>
-      </View>
+      </ScrollView>
     </View>
   )
 })

@@ -1,12 +1,12 @@
-import React, { memo, useEffect, useRef } from 'react'
-import { Text, View, TouchableOpacity, Linking } from 'react-native'
-import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
-import { LottieView } from '../../../../components'
+import React, { memo } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { styles } from './tiny-card.styles'
-import presets from './tiny-card.presets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
+import LinearGradient from "react-native-linear-gradient"
+import { colors } from '@theme'
 
 interface Props {
   preset: string
@@ -24,6 +24,13 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
     return (
       <View style={styles.Container}>
         {tinyCarouselItems.map((tinyCarouselItem, index) => {
+          if (!tinyCarouselItem.imageUri && !tinyCarouselItem.name) {
+            return (
+              <View style={[styles.TinyCarouselItem, styles.LottieView]} key={`lottie-${index}`}>
+                <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]} style={styles.TinyCarouselImagePlaceholder} />
+              </View>
+            )
+          }
           return (
             <TouchableOpacity style={styles.TinyCarouselItem} key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem, true)} activeOpacity={0.6}>
               <View key={index} style={styles.LottieView}>

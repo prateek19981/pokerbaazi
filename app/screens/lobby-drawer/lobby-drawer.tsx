@@ -1,10 +1,10 @@
 import * as React from 'react'
+import { useCallback } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device, getDisplayVersion, isHermes, images } from '@utils'
+import { Device, getDisplayVersion, images, isHermes } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -12,11 +12,9 @@ import { styles } from './lobby-drawer.styles'
 
 // FIXME: Render all these icons using custom font
 import HandHistoryIcon from './assets/hand-history.svg'
-import { config } from '@config'
 
 import { IconAvatar } from '../../components'
-import { Icon, colors } from '@theme'
-import { useCallback } from 'react'
+import { colors, Icon } from '@theme'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
@@ -45,7 +43,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <TouchableOpacity activeOpacity={0.6} style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
+          <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>{authDetails.userNickname}</Text>
           {/* <View style={styles.UserLevel}> */}
           {/*  <CustomImage style={styles.UserLevelIcon} source={userLevel}/> */}
           {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
@@ -77,7 +75,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
           style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Leaderboards')} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
+        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
           style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerHandHistory')} style={styles.Button}><HandHistoryIcon/><Text
           style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>

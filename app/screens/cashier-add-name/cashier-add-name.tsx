@@ -8,7 +8,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-add-name.styles'
 
-export interface AddNameProps {}
+export interface AddNameProps { }
 
 const ScreenId = 'Cashier.AddName'
 
@@ -18,6 +18,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   const [name, setName] = useState('')
   const [errorMsgForName, setErrorMsgForName] = useState('')
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
+
   useToaster(ScreenId, rootStore.UserStore)
 
   const onSubmit = async () => {
@@ -45,32 +46,30 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Enter Name'} />
+      <ScreenHeader title={'Enter Name'}/>
       {(isUpdatingProfileDetails || isLoadingProfileDetails) && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
       )}
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
-        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Full Name'}
-              returnKeyType={'done'}
-              descriptiveText="Enter your full name as per your official govt. approved document"
-              isError={errorMsgForName}
-              allowSpacedValue={true}
-              errorText={errorMsgForName}
-              value={name}
-              autoFocus={true}
-              onChangeText={handleNameTextChange}
-            />
-            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>PROCEED</Text>
-            </TouchableOpacity>
-          </CardView>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+        <CardView style={styles.Form}>
+          <BetterInput
+            placeholder={'Full Name'}
+            returnKeyType={'done'}
+            descriptiveText="Enter your full name as per your official govt. approved document"
+            isError={errorMsgForName}
+            allowSpacedValue={true}
+            errorText={errorMsgForName}
+            value={name}
+            autoFocus={true}
+            onChangeText={handleNameTextChange}
+          />
+          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+            <Text style={styles.ButtonText}>PROCEED</Text>
+          </TouchableOpacity>
+        </CardView>
+      </ScrollView>
     </SafeAreaView>
   )
 })

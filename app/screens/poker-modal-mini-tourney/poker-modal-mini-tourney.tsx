@@ -1,19 +1,10 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect, useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { ActivityIndicator, Alert, View } from 'react-native'
+import { Alert, View } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { GenericErrorLottie, SwipeModal } from '@components'
 import { styles } from './poker-modal-mini-tourney.styles'
-import { colors } from '@theme'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { CustomisedTabBar } from './components/tab/tab'
 import { RankingList } from './components/ranking-list/ranking-list'
@@ -32,6 +23,8 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   const pokerMiniTourneyModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
 
+  const store = useStores()
+
   const {
     tourneyDetails,
     playerEntriesList,
@@ -43,7 +36,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   } = data || { }
 
   const onTabPress = (index) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
   }
 
   useImperativeHandle(ref, () => ({
@@ -169,13 +162,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const onTablePress = useCallback(async item => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     if (isOpenTable) {
-      miniTourneyRef.current.hide()
+      miniTourneyRef.current && miniTourneyRef.current.hide()
     } else {
       const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
-            miniTourneyRef.current.hide()
+            miniTourneyRef.current && miniTourneyRef.current.hide()
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(

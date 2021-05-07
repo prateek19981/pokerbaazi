@@ -159,7 +159,7 @@ const App: React.FunctionComponent = observer(() => {
     (async () => {
 
       // STEP #2 - Do all kinds of slow initialisations.
-      // We MAY NOT render navigation before our session is inisialised.
+      // We MAY NOT render navigation before our session is initialized.
       // This is why we need canRenderNav variable.
       //
       if (starterReady && canRenderApp && !canRenderNav) {
@@ -215,7 +215,9 @@ const App: React.FunctionComponent = observer(() => {
     // On Android we use immersive mode, where action bar won't show. Veriable
     // initialWindowMetrics knows nothing about immersive mode and still thinks
     // action bar is there. So, we help it improve.
-    if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
+    if (Device.isAndroid) {
+      initialWindowMetrics?.insets && (initialWindowMetrics.insets.bottom = 0)
+    }
 
     // Otherwise, we're ready to render the app.
     isLoggedIn = rootStore.AuthDetails.isLoggedIn
@@ -232,7 +234,7 @@ const App: React.FunctionComponent = observer(() => {
     return (
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={rootStore}>
-          <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
+          <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
             {canRenderNav && (
               <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}>
                 <RootNavigator />

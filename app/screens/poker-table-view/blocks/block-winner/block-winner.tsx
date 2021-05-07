@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, ImageStyle, TextInput } from 'react-native'
+import { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
 import { Device, hash, sin } from '@utils'

@@ -58,10 +58,10 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     return () => { task.cancel() }
   }, [])
 
-  const renderItem = useCallback((item, index) => {
+  const renderItem = useCallback(({ item, index }) => {
     return (
       <CardView style={styles.CardConatiner} isTouchable={true} onPress={() => {
-        updateHeaderOnClick(index)
+        updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Tournament)
         navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Tournament }) }}>
         <View>
@@ -107,8 +107,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
-      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
+      actionText={translate(`emptyStateMessages.noTourneyLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.TOURNAMENT_PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 
@@ -121,8 +121,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
             <FlatList
               data={tournamentData}
               getItemLayout={getItemLayout}
-              renderItem={({ item, index }) => renderItem(item, index)}
-              keyExtractor={(item, index) => String(index)}
+              renderItem={renderItem}
+              keyExtractor={(item) => String(item.id)}
               onEndReachedThreshold={0.7}
               ListEmptyComponent={listEmptyComponent}
             />

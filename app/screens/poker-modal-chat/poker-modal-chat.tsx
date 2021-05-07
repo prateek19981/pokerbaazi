@@ -1,27 +1,15 @@
-import React, { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useRef, useState, } from 'react'
-import {
-  ActivityIndicator,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  StatusBar,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { observer } from 'mobx-react-lite'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { styles } from './poker-modal-chat-style'
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
-import { FlatList } from "react-native-gesture-handler"
+import { FlatList } from 'react-native-gesture-handler'
 import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { Device, images } from '@utils'
 import { Entypo } from '@expo/vector-icons'
 import { translate } from '../../i18n'
-import { PokerTableChatHistoryItemModel, PokerTableMiniTourneyModel } from '../poker-table-main/poker-table-main-state.props'
+import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 
 const checkboxIcon = images['image_checkbox']
 const paperPlane = images['image_paper_plane']
@@ -160,13 +148,13 @@ const PokerModalChatComponent = memo(
     }
 
     const hide = useRef(() => {
-      gameModalRef.current.hide()
+      gameModalRef.current && gameModalRef.current.hide()
       StatusBar.setHidden(true)
     }).current
 
     const show = useRef(() => {
       StatusBar.setHidden(false)
-      gameModalRef.current.show()
+      gameModalRef.current && gameModalRef.current.show()
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {

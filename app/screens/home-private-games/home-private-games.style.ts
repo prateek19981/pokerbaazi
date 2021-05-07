@@ -123,11 +123,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.screenWidth * 0.42,
+    minWidth: Device.screenWidth * 0.42,
     height: 35,
     borderWidth: 1,
     borderColor: colors.palette.blue04,
-    borderRadius: 5
+    borderRadius: 5,
+    paddingHorizontal: 5
   },
 
   ActionButtonWrapper: {

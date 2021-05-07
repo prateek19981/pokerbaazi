@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { SwipeModal } from '@components'
 import { styles } from './alert.style'
 import { AlertProps } from './alert.props'

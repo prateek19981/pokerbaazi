@@ -4,10 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-register.styles'
-import { BetterInput, CardView, ScreenHeader, StatusBar } from '../../components'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from './guest-register-hook'
 import { Button } from 'react-native-elements'
+
 // import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 export interface GuestRegisterProps {}

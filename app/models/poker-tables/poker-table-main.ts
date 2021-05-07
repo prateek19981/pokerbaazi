@@ -167,7 +167,7 @@ const pokerTableMainActions = (self) => ({
 
   removeTable: flow(function*(openTable: any = null) {
     if (openTable) {
-      Sentry.log('Removing Table : ' + JSON.stringify(openTable))
+      // Sentry.log('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
       detach(openTable)
     }

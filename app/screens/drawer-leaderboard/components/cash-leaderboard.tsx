@@ -94,15 +94,15 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
-      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
+      actionText={translate(`emptyStateMessages.noCashLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.CASH_PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 
-  const renderItem = useCallback((item, index) => {
+  const renderItem = useCallback(({ item, index }) => {
     return (
       <CardView style={styles.CardConatiner} isTouchable={true} onPress={() => {
-        updateHeaderOnClick(index)
+        updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
         navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash }) }}>
         <View>
@@ -151,8 +151,8 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
             <FlatList
               data={leaderboardGroup}
               getItemLayout={getItemLayout}
-              renderItem={({ item, index }) => renderItem(item, index)}
-              keyExtractor={(item, index) => String(index)}
+              renderItem={renderItem}
+              keyExtractor={(item) => String(item.id)}
               onEndReachedThreshold={0.7}
               ListEmptyComponent={listEmptyComponent}
             />

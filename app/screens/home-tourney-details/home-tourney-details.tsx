@@ -83,9 +83,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const status = tourneyStatus
   const tournamentStatus = status
   let shouldShowTicketAvailability = false
-  if ([1, 8].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
+  if ([1, 4].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
   const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
-  const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
+  const buttonDisabled = [0, 6, 7, 8, 10, 11, 12].includes(status)
   const buttonDetails = Presets[status]
 
   useFocusEffect(useCallback(() => {
@@ -109,7 +109,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
-    commonModal.current.hide()
+    commonModal.current && commonModal.current.hide()
   }
 
   const [regFeedback, setRegFeedback] = useState({
@@ -120,7 +120,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     if (store.HomeTourneysDetails.regMessage) {
-      commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
+      commonModal.current && commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
       setRegFeedback({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
     }
   }, [store.HomeTourneysDetails.regMessage])
@@ -149,7 +149,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case 1:
       case 2:
       case 4: {
-        tourneyDetailsModalRef.current.show()
+        tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
         break
       }
       case 3: {
@@ -175,10 +175,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case 9: {
-        navigation.navigate('HomeNavigator', {
-          screen: 'CashierAddCash',
-          params: { goBackRoute: 'HomeTourneyDetails' },
-        })
+        navigation.navigate('Cashier', { goBackRoute: 'HomeTourneyDetails' })
         break
       }
     }
@@ -244,7 +241,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                     <Text style={styles.TicketAvailable}>Ticket{"\n"}Available</Text>
                   </View>
                 )}
-                <Text style={styles.ButtonTriggerTableText}>{(tournmentCoinType === 8 && !ticketAvailable) ? 'Ticket unavailable' : buttonDetails.title}</Text>
+                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>

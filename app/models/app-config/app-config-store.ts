@@ -3,9 +3,17 @@ import axios from 'axios'
 import { config } from '@config'
 import { Sentry } from '@services'
 
+const DefaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
+const DefaultBanners = {
+  tournamentList: [],
+  freerollList: [],
+  privateTablesList: [],
+  cashGamesList: []
+}
+
 export const AppConfigData = {
-  banners: {},
-  tinyCarousel: {},
+  banners: DefaultBanners,
+  tinyCarousel: DefaultTinyCarouselData,
   tournamentTabs: {},
   referFriendBanner: {}
 }
@@ -31,8 +39,7 @@ export const AppConfigModel = types
         self.tournamentTabs = response?.data?.tournamentTabs
         self.referFriendBanner = response?.data?.referFriendBanner
       } catch (err) {
-        Sentry.log(JSON.stringify({ err }))
-        // console.log(err)
+        Sentry.log(`Fetch app config: ${JSON.stringify({ err })}`)
       }
     })
   }))

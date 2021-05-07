@@ -1,29 +1,29 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Keyboard, TouchableOpacity, View, Text, Platform } from 'react-native'
+import { Text, TouchableOpacity } from 'react-native'
 import RNPickerSelect from 'react-native-picker-select'
-import { BetterInput, CardView, DatePicker, LoadProgress, useToaster } from '@components'
+import { CardView, DatePicker } from '@components'
 import { styles } from './self-exclusion.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
-import { useNavigation } from '@react-navigation/native'
-import DateTimePicker from '@react-native-community/datetimepicker'
 import { colors } from '@theme'
+import { CustomPicker } from '../../../../components/custom-picker/custom-picker'
+import { Device } from '@utils'
+
 const CUSTOM = 'c'
 
 const DEFAULT_OPTION = { label: 'Duration', value: 'default', color: colors.palette.grey57 }
 
 const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
 const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
-const minDate = +new Date()
-const screenId = 'SelfExclusion'
 
 interface SelfExclusionProps {}
 
 export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(props => {
-  const [date, setDate] = useState(new Date(minDate))
+  const [date, setDate] = useState(new Date())
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
+  const [show, setShow] = useState(false)
   const rootStore = useStores()
   const {
     pokerBreakOptionList,
@@ -33,13 +33,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     updateCustomDate,
     onCancelClick,
     isSelfExcluded,
-    uppdateSelfExclusionStatus,
-    isPostPokerBreakDataLoading
+    uppdateSelfExclusionStatus
   } = rootStore.ResponsibleGamingStore.pokerBreakStore
   const authDetails = rootStore.AuthDetails
   const items = pokerBreakOptionList.map(({ label, value }, index) => ({ label, value }))
-
-  useToaster(screenId, rootStore.ResponsibleGamingStore.pokerBreakStore)
 
   const onCloseSelectPicker = () => {
     setShowDatePicker(selectedOption.value === CUSTOM)
@@ -53,10 +50,11 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
-    const { label, value } = items?.[index - 1] || {}
+    const i = Device.isIOS ? index - 1 : index
+    const { label, value } = items?.[i] || {}
     setIsDatePicked(label === CUSTOM)
     label && updateSelectedOption({ label, value })
-    Platform.OS === 'android' && setShowDatePicker(value === CUSTOM)
+    Device.isAndroid && setShowDatePicker(value === CUSTOM)
   }, [items])
 
   useEffect(() => {
@@ -81,7 +79,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }
 
   const onSunmit = () => {
-    postPokerBreakData(screenId)
+    postPokerBreakData('SelfExclusion')
   }
 
   const valueToBeShown = { value: isDatePicked ? dateFormatToShown(date) : selectedOption.label, style: styles.InputStyle }
@@ -96,50 +94,60 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
   return (
-    <>
-      {isPostPokerBreakDataLoading && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
-      )}
-      <CardView style={styles.CardView}>
-        <RNPickerSelect
-          style={{
-            viewContainer: styles.ViewContainer,
-            placeholder: styles.PlaceholderText,
-            inputAndroid: styles.InputAndroidPicker,
-            inputAndroidContainer: styles.InputAndroidContainer
-          }}
-          placeholder={DEFAULT_OPTION}
-          onValueChange={onValueChange}
-          items={items}
-          onDonePress={onCloseSelectPicker}
-          onClose={onCloseSelectPicker}
-          useNativeAndroidPickerStyle={false}
-          textInputProps={valueToBeShown}
-          // value={selectedOption.label}
-          touchableWrapperProps={{
-            style: Platform.OS === 'ios' ? {} : styles.BottomBorder
-          }}
-        />
-        <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
-        <DatePicker
-          date={date}
-          showPicker={showDatePicker}
-          onDateChange={setDate}
-          onDone={onDatePicked}
-          minDate={minDate}
-          onBackDropOrCancel={onBackDropOrCancelDatePicker}
-        />
-        <TouchableOpacity onPress={onSunmit} style={styles.Button}>
-          <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
-        </TouchableOpacity>
-        <Text style={styles.FooterText}>
-          By clicking self exclude, I confirm my self-exclusion and agree to
-          <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-          of Responsible Gaming
-        </Text>
-      </CardView>
-    </>
+    <CardView style={styles.CardView}>
+      {Device.isIOS ? <RNPickerSelect
+        style={{
+          viewContainer: styles.ViewContainer,
+          placeholder: styles.PlaceholderText,
+          inputAndroid: styles.InputAndroidPicker,
+          inputAndroidContainer: styles.InputAndroidContainer,
+        }}
+        placeholder={DEFAULT_OPTION}
+        onValueChange={onValueChange}
+        items={items}
+        onDonePress={onCloseSelectPicker}
+        onClose={onCloseSelectPicker}
+        useNativeAndroidPickerStyle={false}
+        textInputProps={valueToBeShown}
+        // value={selectedOption.label}
+        touchableWrapperProps={{
+          style: Device.isIOS ? {} : styles.BottomBorder,
+        }}
+      />
+        : <>
+          <CustomPicker
+            items={items || []}
+            prompt={DEFAULT_OPTION.label}
+            isVisible={show}
+            selectedValue={selectedOption.label}
+            onValueChange={(value, itemIndex) => {
+              onValueChange(value, itemIndex)
+              setShow(false)
+            }}
+            onBackdropPress={() => setShow(false)}
+            showPickerText={true}
+            onPress={() => setShow(true)}
+            text={selectedOption.label}
+          />
+        </>}
+
+      <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
+      <DatePicker
+        date={date}
+        showPicker={showDatePicker}
+        onDateChange={setDate}
+        onDone={onDatePicked}
+        minDate={new Date()}
+        onBackDropOrCancel={onBackDropOrCancelDatePicker}
+      />
+      <TouchableOpacity onPress={onSunmit} style={styles.Button}>
+        <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
+      </TouchableOpacity>
+      <Text style={styles.FooterText}>
+        By clicking self exclude, I confirm my self-exclusion and agree to
+        <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+        of Responsible Gaming
+      </Text>
+    </CardView>
   )
 })

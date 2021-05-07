@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View } from 'react-native'
-import moment from 'moment'
 
 import { styles } from './drawer-my-ticket-details.styles'
 import { LoadProgress, ScreenHeader } from '@components'

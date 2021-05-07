@@ -1,16 +1,15 @@
 import * as React from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
 import { Device, images, initBranch } from '@utils'
-import { StatusBar, ScreenHeader } from '../../components'
+import { ScreenHeader, StatusBar } from '../../components'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 import { CustomImage, CustomImageBackground } from '@components'
 import FastImage from 'react-native-fast-image'
 import Carousel, { Pagination } from 'react-native-snap-carousel'
-import { useCallback, useEffect, useRef, useState } from 'react'
 
 const pokerBaaziLogo = images['image_pokerbaazi_logo']
 const welcomeBackground = images['image_welcome_background']

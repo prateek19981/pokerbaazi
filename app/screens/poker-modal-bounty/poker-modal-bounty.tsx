@@ -1,12 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View, Alert, Platform, Text } from 'react-native'
+import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { AndroidPermissions, convertNumberToCommasKLC } from '@utils'
-import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
 import CameraRoll from '@react-native-community/cameraroll'
@@ -42,11 +40,11 @@ export const PokerModalBounty = memo(
         winnerContainerRef.current.setNativeProps({ display: 'none' })
       } else {
         if (data.childTournament) {
-          const amount = typeof data.amount === 'number' ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
+          const amount = parseInt(data.amount) ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
           winningTextRef.current.setNativeProps({ text: 'YOU WON' })
-          winningAmountRef.current.setNativeProps({ text: `${amount}` })
+          winningAmountRef.current.setNativeProps({ text: `${amount}`, style: { fontSize: parseInt(data.amount) ? 46 : 30 } })
         } else if (data.amount > 0) {
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
@@ -198,6 +196,8 @@ export const PokerModalBounty = memo(
                   editable={false}
                   textAlignVertical={'bottom'}
                   underlineColorAndroid={null}
+                  multiline={true}
+                  numberOfLines={3}
                 />
                 <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
               </CustomImageBackground>

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
@@ -51,7 +51,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     const table = store.PokerTables.activeTable
     const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
     if (gameState.state?.isBuyInOpen) {
@@ -219,7 +219,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
-        blockerRef.current.hide(200)
+        blockerRef.current && blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import { Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
@@ -46,12 +46,12 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
                 <Text style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</Text>
               </TouchableOpacity>
             ))}
+            <TouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle} activeOpacity={0.6}>
+              <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
+            </TouchableOpacity>
           </View>
         </View>
       </TouchableWithoutFeedback>
-      <TouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle} activeOpacity={0.6}>
-        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
-      </TouchableOpacity>
     </View>
   )
 })

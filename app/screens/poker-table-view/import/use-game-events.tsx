@@ -484,7 +484,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-hand-strength-meter-show') {
-      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show(params.handStrength)
+      if (store.PokerTables.isShowHandStrengthSelected) {
+        blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show(params.handStrength)
+      }
     }
 
     else if (event === 'table-player-hand-strength-meter-hide') {
@@ -492,7 +494,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-hand-strength-meter-update') {
-      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
+      if (store.PokerTables.isShowHandStrengthSelected) {
+        blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
+      }
     }
 
     // -------------------------------------- Modals Events ------------------------------------- //

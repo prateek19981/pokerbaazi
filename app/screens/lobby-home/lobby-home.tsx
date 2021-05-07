@@ -1,17 +1,10 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } from 'react-native'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View } from 'react-native'
 import Svg, { Circle, Ellipse } from 'react-native-svg'
-import { DrawerActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import {
-  CardView,
-  Carousel,
-  IconHeader,
-  Pagination,
-  ScreenHeader,
-  StatusBar,
-} from '../../components'
-import { colors, Icon } from '@theme'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
+import { colors } from '@theme'
 import { Device, initBranch, trackScreenView } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
@@ -19,18 +12,13 @@ import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
-import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
-import { translate } from '../../i18n'
-import { URL } from '../static-screen-urls'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
-
-const mainCarouselData = Object.keys(CardsData)
 
 const getMainCardInfo = () => {
   let showStats = false
@@ -55,13 +43,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const tinyCarouselData = store?.AppConfigStore?.tinyCarousel && Object.keys(store.AppConfigStore.tinyCarousel)
+
+  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
+
   const authDetails = store.AuthDetails
-  const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
+  const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
   const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
-  const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
   const branchUnsubscribe = useRef(null)
 
   useEffect(() => {
@@ -97,7 +86,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = useRef((preset) => {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
+        store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
@@ -151,12 +140,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     [showImage, showStats, props.toolTip, navigation],
   )
 
-  const renderTinyItem = useCallback(({ item }) => <TinyCard preset={item} />, [])
+  const renderTinyItem = useCallback(({ item }) => { return (<TinyCard preset={item} />) }, [])
 
   const renderTinyPagination = useCallback(
-    ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
-    [],
-  )
+    ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
   // const openTestTables = useCallback(async () => {
   //   const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')
@@ -212,7 +199,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             shadowColor: colors.palette.shadowColor,
           },
         ]}
-      >{tinyCarouselData && (
+      >
+        {tinyCarouselData?.length > 0 && (
           <Carousel
             width={tinyCarousel.width}
             itemWidth={tinyCarousel.width}
@@ -226,7 +214,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
         initialIndex={0}
-        data={mainCarouselData}
+        data={Object.keys(CardsData)}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
         autoplay={isFocused}

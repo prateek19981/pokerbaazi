@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     justifyContent: 'space-around',
-    backgroundColor: colors.palette.black00,
+    // backgroundColor: colors.palette.black00,
     borderRadius: 20,
   } as ViewStyle,
 

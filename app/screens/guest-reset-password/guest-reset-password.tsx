@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ProgressBar, ScreenHeader, useToaster, Otp } from '@components'
+import { BetterInput, CardView, Otp, ProgressBar, ScreenHeader, useToaster } from '@components'
 import { colors } from '@theme'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { styles } from './guest-reset-password.styles'

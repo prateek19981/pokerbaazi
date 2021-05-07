@@ -51,11 +51,14 @@ const CashierStore = types
       self.commission = balances.commission.withdrawable || 0
     }
 
-    const getCashierData = flow(function* (screenId: string) {
+    const getCashierData = flow(function* (screenId: string, recalculateCoinCriteria = false) {
       try {
         self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const data = yield Api.getCashierBalances()
+        const payload = [
+          { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
+        ]
+        const data = yield Api.getCashierBalances(payload)
         self.isLoading = false
         if (data.msg.response) {
           updateCashierBalance(data.msg.response.data)
@@ -66,7 +69,7 @@ const CashierStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
-        Sentry.log(`accountApi.getCashierBalancesFailed: ${JSON.stringify({ error })}`)
+        Sentry.log(`Get cashier balances failed: ${JSON.stringify({ error })}`)
         // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
@@ -84,7 +87,7 @@ const CashierStore = types
         yield getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
-        Sentry.log(JSON.stringify({ error }))
+        Sentry.log(`Claim practice chips: ${JSON.stringify({ error })}`)
         if (error.code === 422095) {
           showDialog(
             screenId,

@@ -1,4 +1,5 @@
 import { types } from 'mobx-state-tree'
+import { sortBy } from 'lodash'
 
 const card = types.model({
   cardNo: types.string,
@@ -50,6 +51,7 @@ const NetBankingStore = types
   })).actions((self) => ({
     updateBankList(bankList) {
       self.lastUpdatedTimeStamp = +new Date()
+      bankList = sortBy(bankList, (bank) => (bank.label))
       self.bankList = bankList
     },
     updateLastUsed(lastUsed) {

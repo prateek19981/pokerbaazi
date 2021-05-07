@@ -101,11 +101,12 @@ export const styles = StyleSheet.create({
     // height: 38,
     includeFontPadding: false,
     textAlign: 'center',
+    width: '90%',
   } as TextStyle,
 
   RankAmount: {
     position: 'absolute',
-    top: '33%',
+    top: '31%',
     fontSize: 42,
     fontFamily: fonts.medium,
     color: colors.palette.yellowFB,

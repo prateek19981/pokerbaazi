@@ -89,6 +89,8 @@ const PaymentStore = types
     isValidateDepositAmountLoading: false,
     isDepositValid: false,
     isDepositingCash: false,
+    isHyperSdkInitiating: false,
+    isHyperSdkInitiateFailed: false,
     isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
@@ -108,6 +110,15 @@ const PaymentStore = types
 
     const updateDepositingLoader = (status: boolean) => {
       self.isDepositingCash = status
+    }
+
+    const updateHyperSdkInitiatingLoader = (status: boolean, hasFailed = false) => {
+      self.isHyperSdkInitiating = status
+      if (!status) {
+        self.isHyperSdkInitiateFailed = hasFailed
+      } else {
+        self.isHyperSdkInitiateFailed = false
+      }
     }
 
     const updateIsDepositValid = (value) => {
@@ -273,7 +284,7 @@ const PaymentStore = types
       } catch (error) {
         self.isPaymentGatewayLoading = false
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get payment store data error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -289,7 +300,7 @@ const PaymentStore = types
         self.isValidateDepositAmountLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Validate deposit amount error: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
         if (error.code === 422028) {
@@ -398,7 +409,7 @@ const PaymentStore = types
         }
         self.isDepositingCash = self.selectedPaymentMode === PaymentModes.JUSPAY
       } catch (error) {
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Deposit cash error: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         self.isDepositingCash = false
         if (error.code === 422099) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCardsDetails' })
@@ -432,7 +443,7 @@ const PaymentStore = types
         self.paymentStatusInfo = result.msg
         self.isGettingPaymentStatus = false
       } catch (error) {
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Get payment status error: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         self.isGettingPaymentStatus = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.fetchPaymentStatusFailed' })
       }
@@ -507,6 +518,7 @@ const PaymentStore = types
       updateTransactionId,
       updateDepositingLoader,
       setSaveCard,
+      updateHyperSdkInitiatingLoader
     }
   })
 

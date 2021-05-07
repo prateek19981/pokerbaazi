@@ -1,38 +1,19 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect, useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { AnimatedCircularProgress } from "react-native-circular-progress"
-import { CustomImage, CustomImageRef, RangeSlider, SwipeModal } from '@components'
-import { colors, Icon } from '@theme'
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
+import { CustomImage, RangeSlider, SwipeModal } from '@components'
+import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
-
-enum MESSAGE_CODE {
-  // SUCCESS = 0,
-  // INSUFFICIENT_BALANCE = 101,
-  // MAXIMUM_BALANCE = 102,
-  // OVERRIDE = 103,
-  // NO_BALANCE = 104,
-  // NOT_AVAILABLE = 105
-}
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
@@ -94,7 +75,7 @@ const PokerModalBuyInComponent = memo(
 
     const setReserveSeatMessage = useRef(msg => {
       buyInData.reserveSeatActionMessage = `${msg}`
-      reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
+      reserveSeatMsgRef.current && reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
     }).current
 
     const setIsLoading = useRef(loading => {
@@ -271,7 +252,7 @@ const PokerModalBuyInComponent = memo(
                     style={styles.AddCashButton}
                     onPress={() => {
                       resetTimer()
-                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                      navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                     }}
                   >
                     <Text style={styles.SmallText}>ADD CASH</Text>
@@ -357,8 +338,8 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   onPress={() => {
-                    buyInRef.current.hide()
-                    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                    buyInRef.current && buyInRef.current.hide()
+                    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                   }}
                   style={styles.AddCashErrorButton}
                 >
@@ -369,7 +350,7 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   style={styles.CloseErrorButton}
-                  onPress={() => { buyInRef.current.hide() } }
+                  onPress={() => { buyInRef.current && buyInRef.current.hide() } }
                 >
                   <Text style={styles.BuyInButtonText}>Close</Text>
                 </TouchableOpacity>

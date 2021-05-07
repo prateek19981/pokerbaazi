@@ -34,13 +34,13 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
-    commmonModalRef.current.hide()
+    commmonModalRef.current && commmonModalRef.current.hide()
     messageId.current = null
   }).current
 
   const buyChips = useRef(() => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
   }).current
 
   const setData = useRef((data) => {
@@ -69,7 +69,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
-    commmonModalRef.current.show()
+    commmonModalRef.current && commmonModalRef.current.show()
     setData(data)
   }).current
 

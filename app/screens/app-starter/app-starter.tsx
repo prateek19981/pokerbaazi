@@ -195,7 +195,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           setShowUpdateModal(true)
         })
       } catch (error) {
-        Sentry.log(JSON.stringify({ error }))
+        Sentry.log(`On Update game button press: ${JSON.stringify({ error })}`)
         disconnect()
       }
     })

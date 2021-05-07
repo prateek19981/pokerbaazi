@@ -4,12 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { colors, fonts, Icon } from '@theme'
-import Lock from './assets/lock.svg'
-import InfoIcon from './assets/info.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { types } from 'mobx-state-tree'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
 export interface AddUpiProps {}
@@ -66,26 +62,24 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
         <Text style={styles.AddAmountText}>Amount to be added</Text>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
       </View>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
-        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Enter UPI ID'}
-              keyboardType={'email-address'}
-              returnKeyType={'done'}
-              descriptiveText=""
-              isError={errorMsgForVPA}
-              errorText={errorMsgForVPA}
-              value={vpa}
-              autoFocus={true}
-              onChangeText={handleUpiTextChange}
-            />
-            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>PROCEED</Text>
-            </TouchableOpacity>
-          </CardView>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+        <CardView style={styles.Form}>
+          <BetterInput
+            placeholder={'Enter UPI ID'}
+            keyboardType={'email-address'}
+            returnKeyType={'done'}
+            descriptiveText=""
+            isError={errorMsgForVPA}
+            errorText={errorMsgForVPA}
+            value={vpa}
+            autoFocus={true}
+            onChangeText={handleUpiTextChange}
+          />
+          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+            <Text style={styles.ButtonText}>PROCEED</Text>
+          </TouchableOpacity>
+        </CardView>
+      </ScrollView>
     </SafeAreaView>
   )
 })

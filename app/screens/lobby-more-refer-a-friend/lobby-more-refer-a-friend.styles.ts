@@ -95,4 +95,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  NoImageContainer: {
+    flex: 1,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  NoImageText: {
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC
+  } as TextStyle,
+
 })

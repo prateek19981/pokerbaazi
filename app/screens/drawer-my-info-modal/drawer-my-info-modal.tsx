@@ -1,12 +1,12 @@
 import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native'
+import { useCallback, useState } from 'react'
+import { ScrollView, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { Button } from 'react-native-elements'
 
 import { styles } from './drawer-my-info-modal.styles'
-import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
@@ -36,7 +36,8 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
-  const [currentSelectedIcon, setCurrentSelectedIcon] = useState(personalInformation.avatarImg)
+  const avatarId = Number(authDetails.avatarImage.split('-')[1])
+  const [currentSelectedIcon, setCurrentSelectedIcon] = useState(avatarId)
 
   /**
    * Will show messages for given key thrown by API call
@@ -50,7 +51,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   ), [])
 
   const updateIcon = async (value) => {
-    if (value !== personalInformation.avatarImg) {
+    if (value !== avatarId) {
       await updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
         authDetails.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
       })
@@ -64,7 +65,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
         <Button
           title="APPLY"
           type="solid"
-          disabled={currentSelectedIcon === personalInformation.avatarImg}
+          disabled={currentSelectedIcon === avatarId}
           buttonStyle={styles.ButtonContainer}
           titleStyle={styles.ButtonText}
           onPress={updateIcon.bind(null, currentSelectedIcon)}

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { StyleSheet, View, Text, TouchableOpacity, AppState } from 'react-native'
-import { colors, fonts } from '@theme'
+import { AppState, Text, View } from 'react-native'
 import { styles } from './countdown.style'
 import { useFocusEffect } from '@react-navigation/native'
 

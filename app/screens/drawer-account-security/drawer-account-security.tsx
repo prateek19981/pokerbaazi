@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch } from 'react-native'
+import { Switch, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Icon, colors } from '@theme'
-import { ScreenHeader, CardView, OtpModal, LoadProgress, useToaster } from '@components'
+import { colors, Icon } from '@theme'
+import { CardView, LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
 import { styles } from './drawer-account-security.styles'
 import TwoFAIcon from './assets/two-fa.svg'
 import { CustomImage } from '../../components/custom-image/custom-image'

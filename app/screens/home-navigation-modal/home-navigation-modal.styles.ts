@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   ContentContainer: {
     flexDirection: 'column',
     alignItems: 'center',
-    height: '50%',
+    height: '70%',
     width: '100%',
     justifyContent: 'space-between'
   } as ViewStyle,
@@ -39,10 +39,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CrossIconStyle: {
-    bottom: 100,
-    position: 'absolute',
-    alignSelf: 'center',
-    padding: 16,
   },
 
   contentWrapper: {

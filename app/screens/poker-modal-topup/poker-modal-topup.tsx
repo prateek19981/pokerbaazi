@@ -1,16 +1,6 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState
-} from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
@@ -99,7 +89,7 @@ const PokerModalTopupComponent = memo(
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      topUpRef.current.hide()
+      topUpRef.current && topUpRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
       Keyboard.dismiss()
     }).current
@@ -270,7 +260,7 @@ const PokerModalTopupComponent = memo(
                 style={styles.AddCashButton}
                 onPress={() => {
                   closeModal()
-                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                 }}
               >
                 <Text style={styles.SmallText}>ADD CASH</Text>
@@ -365,7 +355,7 @@ const PokerModalTopupComponent = memo(
                 activeOpacity={activeOpacity}
                 onPress={() => {
                   closeModal()
-                  navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
+                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                 }}
                 style={styles.AddCashErrorButton}
               >
@@ -442,7 +432,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     const table = store.PokerTables.activeTable
     currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
     await table.c.topUpUserChips(topUpAmount)
-    topUpModalRef.current.hide()
+    topUpModalRef.current && topUpModalRef.current.hide()
   }).current
 
   const show = async (gameState) => {

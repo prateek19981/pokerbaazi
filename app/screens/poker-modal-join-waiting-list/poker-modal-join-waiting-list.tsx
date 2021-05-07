@@ -1,11 +1,10 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, TextInput, View } from 'react-native'
+import { TextInput, View } from 'react-native'
 import { styles } from './poker-modal-join-waiting-list.styles'
 import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
 import { useStores } from '@models'
 import { CheckboxButtonGlow } from '@components'
 import { toPosition } from '../../utils/number'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWaitingListProps> = memo(
   forwardRef((props, ref) => {

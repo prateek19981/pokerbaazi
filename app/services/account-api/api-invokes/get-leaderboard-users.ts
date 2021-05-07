@@ -27,8 +27,9 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   }
 
   /** func to transform account-api-invokes response */
-  transformResponse = ({ response }) => {
-    const { data = {} } = response
+  transformResponse = (result) => {
+    if (result?.status === 'fail') return result
+    const { data = {} } = result?.response
     // console.log('data from api', JSON.stringify(data, null, 5))
     const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate } = data
     let currentUserData = {}

@@ -531,6 +531,9 @@ export const images = {
   'image_leaderboard_badge_one': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-one.png')),
   'image_leaderboard_badge_two': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-two.png')),
   'image_leaderboard_badge_three': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-three.png')),
+
+  'image_hand_strength_meter': getSource(require('../screens/poker-table-view/blocks/block-hand-strength-meter/assets/hand-strength-meter.png')),
+
 }
 
 export const initImages = () => {

@@ -12,12 +12,12 @@ import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
-import { CardView, BetterInput, OtpModal, InfoButton, useToaster, LoadProgress } from '../../components'
+import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { Icon, colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { addCommasToNumber, convertNumberToCommasKLC, validate } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
 import { URL } from '../static-screen-urls'
 import { DialogStateEnum } from '../../models/constants'
 import { TdsDialog } from './components/tds-dialog/tds-dialog'
@@ -227,7 +227,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <TDSIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
-              <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+              <Text style={styles.OtherGreySubText}>View our TDS policy</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -368,7 +368,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               {tab({
                 onPress: goToTdsPolicy,
                 title: 'TDS Policy',
-                description: 'Set your deposit limits',
+                description: 'View our TDS policy',
                 Icon: TDSIcon,
                 key: 'tds_policy'
               })}

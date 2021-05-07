@@ -32,7 +32,7 @@ const PokerInsuranceStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isLoading = false
-        Sentry.log(JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR }))
+        Sentry.log(`Poker insurance error: ${JSON.stringify({ id: screenId, status: SnackbarStatusEnum.ERROR })}`)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerInsuranceFailed' })
         // console.log('account-api-invokes.getPokerInsurance.failed')
       }

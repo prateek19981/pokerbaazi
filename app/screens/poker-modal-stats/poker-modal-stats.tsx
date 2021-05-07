@@ -1,21 +1,11 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo, MutableRefObject,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-stats.styles'
-import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
+import { GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
-import { FlatList } from "react-native-gesture-handler"
+import { FlatList } from 'react-native-gesture-handler'
 import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 

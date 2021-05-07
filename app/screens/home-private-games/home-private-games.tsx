@@ -48,9 +48,9 @@ const customProps = {
 const dropDownData = [
   {
     title: 'Leaderboards',
-    IconName: 'leader-boards',
+    IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash' },
+    navigationParams: { screen: 'Cash', goBackRoute: 'HomePrivateGames', goBackRouteParams: null },
   },
   {
     title: 'How to play poker',
@@ -118,7 +118,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     try {
       await store.HomePrivateGames.deletePrivateTable(self.id)
     } catch (error) {
-      Sentry.log(JSON.stringify({ error }))
+      Sentry.log(`Handle to delete private table: ${JSON.stringify({ error })}`)
       // console.log('Error in deleting private table')
     }
   }).current

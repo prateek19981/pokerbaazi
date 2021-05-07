@@ -49,6 +49,10 @@ export const HomeTourneyDetailsModal = memo(
       messageToBeDisplayed = 'Are you sure you want to un-register?'
       buttonText = 'UNREGISTER'
       canRegisterOrUnregister = true
+    } else if (ticketAvailable) {
+      messageToBeDisplayed = 'Are you sure you want to register?'
+      buttonText = 'REGISTER'
+      canRegisterOrUnregister = true
     } else {
       if (tournmentCoinType === 1) {
         if (balance >= buyIn) {
@@ -61,20 +65,14 @@ export const HomeTourneyDetailsModal = memo(
           canRegisterOrUnregister = false
         }
       } else {
-        if (ticketAvailable) {
-          messageToBeDisplayed = 'Are you sure you want to register?'
-          buttonText = 'REGISTER'
-          canRegisterOrUnregister = true
-        } else {
-          messageToBeDisplayed = 'This tournament requires a ticket to register'
-          buttonText = 'TICKET UNAVAILABLE'
-          canRegisterOrUnregister = false
-        }
+        messageToBeDisplayed = 'This tournament requires a ticket to register'
+        buttonText = 'TICKET UNAVAILABLE'
+        canRegisterOrUnregister = false
       }
     }
 
-    const close = () => {
-      modalRef.current.hide()
+    const hide = () => {
+      modalRef.current && modalRef.current.hide()
     }
 
     const getServerId = serverId => {
@@ -88,19 +86,20 @@ export const HomeTourneyDetailsModal = memo(
       setLoading(true)
       await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl, authDetails.userNickname)
       setLoading(false)
-      modalRef.current.hide()
+      modalRef.current && modalRef.current.hide()
     }
 
-    useImperativeHandle(ref, () => ({
-      show: modalRef.current.show,
-      hide: modalRef.current.hide,
-    }))
+    const show = () => {
+      modalRef.current && modalRef.current.show()
+    }
+
+    useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
       <SwipeModal
         ref={modalRef}
-        onBackdropPress={close}
-        onModalHide={close}
+        onBackdropPress={hide}
+        onModalHide={hide}
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.Modal}
@@ -117,7 +116,6 @@ export const HomeTourneyDetailsModal = memo(
             <View style={styles.ContentContainer}>
               <View style={styles.BalanceView}>
                 <View style={styles.BuyInContainer}>
-                  {/* eslint-disable-next-line no-constant-condition */}
                   {tournmentCoinType === 1 && !ticketAvailable ? (
                     <View style={styles.BuyInRow}>
                       <CustomImage style={styles.TableRoundButton} source={buyInSource} />
@@ -142,7 +140,7 @@ export const HomeTourneyDetailsModal = memo(
                   <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
                 </View>
               </View>
-              <TouchableOpacity onPress={canRegisterOrUnregister ? register : close} disabled={isLoading} style={styles.Button}>
+              <TouchableOpacity onPress={canRegisterOrUnregister ? register : hide} disabled={isLoading} style={styles.Button}>
                 {!isLoading ? (
                   <Text style={styles.ButtonText}>
                     {' '}

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 
@@ -8,7 +8,7 @@ import { styles } from './commissions.styles'
 import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 
 import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'

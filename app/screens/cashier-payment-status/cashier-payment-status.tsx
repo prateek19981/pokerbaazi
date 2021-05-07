@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { LoadProgress, LottieView, ScreenHeader } from '@components'
 import { styles } from './cashier-payment-status.styles'
@@ -56,6 +56,7 @@ export const CahierPaymentStatus = observer(() => {
     navigation.navigate('Home')
   }
 
+  const isRcbExist = !!(rcb + '').trim()
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader
@@ -82,16 +83,16 @@ export const CahierPaymentStatus = observer(() => {
                   {totalTickets > 1 ? 'These tickets have been added to your account' : 'This ticket has been added to your account'}
                 </Text>
               )}
-              {rcb && (
+              {isRcbExist && (
                 <View style={styles.DataFieldWrapper}>
                   <Text style={styles.BonusText}>{depositCodeDesc}</Text>
                   <Text style={styles.AmountText}>₹ {rcb}</Text>
                 </View>
               )}
-              {rcb && (
+              {isRcbExist && (
                 <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>
               )}
-              {rcb && (
+              {isRcbExist && (
                 <View style={styles.DataFieldWrapper}>
                   <Text style={styles.TotalText}>Total amount with Bonus</Text>
                   <Text style={styles.AmountText}>₹ {totalAmount}</Text>

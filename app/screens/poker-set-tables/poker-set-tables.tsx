@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { Alert, AlertButton } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { Alert } from 'react-native'
 import { useStores } from '@models'
 import { MAX_OPEN_TABLES } from '../../models/poker-tables/poker-table-main'
 import { observer } from 'mobx-react-lite'

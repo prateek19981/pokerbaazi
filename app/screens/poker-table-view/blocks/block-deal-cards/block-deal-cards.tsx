@@ -1,10 +1,19 @@
 import * as React from 'react'
-import { forwardRef, FunctionComponent, memo, useImperativeHandle, useCallback, useMemo, useEffect, useRef } from 'react'
-import { Animated, Easing, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  forwardRef,
+  FunctionComponent,
+  memo,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from 'react'
+import { Animated, Easing, TextInput, TouchableOpacity } from 'react-native'
 import { CustomImage, IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
-import { percentageWidth, styles } from './block-deal-cards.styles'
-import { Device, isNumber, images } from '@utils'
+import { styles } from './block-deal-cards.styles'
+import { Device, images, isNumber } from '@utils'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
 

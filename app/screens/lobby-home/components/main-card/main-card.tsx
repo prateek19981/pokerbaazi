@@ -1,8 +1,8 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { Alert, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
-import { CardView, LottieView } from '../../../../components'
+import { CardView } from '../../../../components'
 import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
 

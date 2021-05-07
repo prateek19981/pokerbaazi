@@ -1,19 +1,182 @@
 [
   {
-    "time": "2021-04-30T17:27:06.016Z",
-    "version": "2.0.284+release.hard.force",
+    "time": "2021-05-07T14:30:31.254Z",
+    "version": "2.0.299+staging-test.hard.force",
     "changes": [
-      "1. IMPROVED: Enhanced Run It Twice Animation",
-      "2. IMPROVED: Reset player equities during an all-in hand",
-      "3. NEW: Hand strength meter on game table",
-      "4. NEW: Hand history improvements on game table",
-      "5. NEW: My career now shows your statistics for different game types",
-      "6. BUGFIX: Multiple leaderboards for NPS",
-      "7. BUGFIX: Ante now shows when blinds go up in a tournament",
-      "8. Bug fix: If you do not finish in the money, you will now be displayed your rank"
+      "New: 😷 Our app icon now reminds everyone that COVID strains have become more infectious so we need to wear double masks to fight them 😷",
+      "New: 💰 Cash Smash Extreme - India's biggest cash promotions is now live. Prize-pool of 1 Crore+ in just 10 days. Leaderboards are now available under leaderboards section",
+      "Improved: LESS BUGS!🐛🐛 Not that we are saying there were any bugs before. But there are definitely a fewer now",
+      "Improved: We added a lot of haptic vibrations in our first release. I guess we forgot that some of you hate that buzzing sound. Good news! Just go ahead and turn of vibrations in the game table settings",
+      "Improved: Hand strength meter just injected itself with a super soldier serum 💉💉 and is now a lot faster",
+      "Improved: We made adding funds to your account a lot snappier",
+      "Fixed: Our Android app on some phones went bonkers when it received a push notification. Sorry about that! 🤭",
+      "Fixed: We finally found and squashed a bug where on some phones, app would crash on uploading your documents",
+      "Fixed: Your locked amount now gets calculated correctly",
+      "Fixed: Had a free ticket to a tournament and still could not register? Now you'll be able to",
+      "Fixed: Your avatar selection is now consistent across game tables",
+      "Fixed: Fixed a bug where you could not login using your password if your username was less than 5 characters",
+      "Does anybody read these? Hellooooo? Oh, you reached here. Here's a cookie from our side 🍪"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.299.apk"
+  },
+  {
+    "time": "2021-05-07T14:03:16.725Z",
+    "version": "2.0.298+staging-prod.hard.force",
+    "changes": [
+      "Testing a couple of smileys😀",
+      "more 😅",
+      "more more 💰"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.284.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.298.apk"
+  },
+  {
+    "time": "2021-05-07T12:01:24.882Z",
+    "version": "2.0.297+staging-prod.hard.force",
+    "changes": [
+      "New: Updated app icons",
+      "Bugfix: Cash leaderboards",
+      "Bugfix: Sign up code validations",
+      "Bugfix: Crash while adding cash"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.297.apk"
+  },
+  {
+    "time": "2021-05-07T10:29:36.046Z",
+    "version": "2.0.296+staging-test.hard.force",
+    "changes": [
+      "New: Updated app icons",
+      "Bugfix: Cash leaderboards",
+      "Bugfix: Sign up code validations",
+      "Bugfix: Crash while adding cash"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.296.apk"
+  },
+  {
+    "time": "2021-05-07T05:24:37.242Z",
+    "version": "2.0.295+staging-prod.hard.force",
+    "changes": [
+      "Improvement: Haptic vibration now adheres to your vibration settings on the table",
+      "Bugfix: If you win a satellite, tournament name of which you got ticket is now properly displayed",
+      "Bugfix: Fixed a couple of crashes on app opening",
+      "Bugfix: Avatar selection is now consistent",
+      "Bufgix: UI Issues on smaller height phones"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.295.apk"
+  },
+  {
+    "time": "2021-05-07T04:11:17.762Z",
+    "version": "2.0.293+staging-prod.hard.force",
+    "changes": [
+      "Improvement: Haptic vibration now adheres to your vibration settings on the table",
+      "Bugfix: If you win a satellite, tournament name of which you got ticket is now properly displayed",
+      "Bugfix: Fixed a couple of crashes on app opening",
+      "Bugfix: Avatar selection is now consistent",
+      "Bufgix: UI Issues on smaller height phones"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.293.apk"
+  },
+  {
+    "time": "2021-05-07T03:20:02.957Z",
+    "version": "2.0.292+staging-test.hard.force",
+    "changes": [
+      "Improvement: Haptic vibration now adheres to your vibration settings on the table",
+      "Bugfix: If you win a satellite, tournament name of which you got ticket is now properly displayed",
+      "Bugfix: Fixed a couple of crashes on app opening",
+      "Bugfix: Avatar selection is now consistent",
+      "Bufgix: UI Issues on smaller height phones"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.292.apk"
+  },
+  {
+    "time": "2021-05-06T04:01:20.994Z",
+    "version": "2.0.291+staging-prod.hard.force",
+    "changes": [
+      "Bugfix: Fixed a bug where on some phones, app would crash on receving a push notification",
+      "Bugfix: Fixed a bug where on some phones, app would crash on uploading KYC documents",
+      "Bugfix: Optimised process for adding funds to your account",
+      "Bugfix: Your locked amount now gets calculated correctly",
+      "Bugfix: Fixed a bug where you could not register into a tournament even when you had a free ticket",
+      "New: Cash leaderboards implementation"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.291.apk"
+  },
+  {
+    "time": "2021-05-06T03:09:40.141Z",
+    "version": "2.0.290+staging-test.hard.force",
+    "changes": [
+      "Bugfix: Fixed a bug where on some phones, app would crash on receving a push notification",
+      "Bugfix: Fixed a bug where on some phones, app would crash on uploading KYC documents",
+      "Bugfix: Optimised process for adding funds to your account",
+      "Bugfix: Your locked amount now gets calculated correctly",
+      "Bugfix: Fixed a bug where you could not register into a tournament even when you had a free ticket",
+      "New: Cash leaderboards implementation"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.290.apk"
+  },
+  {
+    "time": "2021-05-05T04:12:29.584Z",
+    "version": "2.0.289+staging-prod.hard.force",
+    "changes": [
+      "Fixed a couple of crashes on app launch",
+      "Fixed a scenario where you would see a blank keyboard after minimising/maximising",
+      "Changed PokerBaazi School URL",
+      "Responsible gaming fixes",
+      "Bank list in netbanking is now sorted in an alphabetical order",
+      "Fixed tournament filters not getting applied correctly while selecting a game type",
+      "Improved KYC messages"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.289.apk"
+  },
+  {
+    "time": "2021-05-04T10:29:45.985Z",
+    "version": "2.0.288+staging-prod.hard.force",
+    "changes": [
+      "BUGFIX: Fixed an issue where you could not log in if your username was less than 5 characters long",
+      "Optimised hand strength meter",
+      "Squashed couple of bugs here and there"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.288.apk"
+  },
+  {
+    "time": "2021-05-04T09:15:00.300Z",
+    "version": "2.0.287+staging-prod.hard.force",
+    "changes": [
+      "BUGFIX: Fixed an issue where you could not login if your username was less than 5 characters",
+      "Optimised hand strength meter",
+      "Squashed a couple of bugs here and there"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.287.apk"
+  },
+  {
+    "time": "2021-05-03T14:39:41.454Z",
+    "version": "2.0.286+staging-prod.hard.force",
+    "changes": [
+      "Performance improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.286.apk"
+  },
+  {
+    "time": "2021-05-03T14:31:21.170Z",
+    "version": "2.0.285+staging-prod.hard.force",
+    "changes": [
+      "Squashed some bugs",
+      "Optimised hand strength meter"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.285.apk"
   },
   {
     "time": "2021-04-30T15:32:34.353Z",

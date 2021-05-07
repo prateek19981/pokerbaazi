@@ -414,7 +414,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 221E2B867885A36DBF9B38FB /* Pods-NewPokerBase.debugprod.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-prod";
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
 				BRANCH_URI_SCHEME = pokerbaazimobile;
@@ -553,7 +553,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging-test";
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
@@ -782,7 +782,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 61241D6CC4CEE50F1A75CE60 /* Pods-NewPokerBase.debugtest.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;

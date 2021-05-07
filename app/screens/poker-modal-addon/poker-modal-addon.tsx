@@ -26,7 +26,7 @@ export const PokerModalAddon = memo(
     }).current
 
     const hide = () => {
-      addOnModalRef.current.hide()
+      addOnModalRef.current && addOnModalRef.current.hide()
     }
 
     const addOn = async () => {
@@ -36,7 +36,7 @@ export const PokerModalAddon = memo(
 
     const show = (data) => {
       if (data.isAddOnAllowed) {
-        addOnModalRef.current.show()
+        addOnModalRef.current && addOnModalRef.current.show()
         setAddOnData(data)
       } else {
         hide()

@@ -1,12 +1,9 @@
 import * as React from 'react'
-import { useCallback, useState, useEffect, useRef } from 'react'
-import { Animated, Easing, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
-import { URL } from '../static-screen-urls'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
-import StarIcon from './assets/star-icon.svg'
-import CommissionIcon from './assets/commission-icon.svg'
 import CoinSummary from './assets/coins-summary.svg'
 
 import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
@@ -14,14 +11,12 @@ import { CardView, InfoButton, LoadProgress, useToaster } from '../../components
 import { useStores } from '@models'
 
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
-import { Alert } from './component/alert/alert'
-import { convertNumberToCommasKLC, images, Device } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { config } from '@config'
 import { translate } from '../../i18n'
 
 const cashGamesBuyInIcon = images['image_cash_games_buy_in_icon']
@@ -59,7 +54,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   useToaster(ScreenID, store.UserStore)
 
   const initCashierInfo = async () => {
-    await getCashierData(ScreenID)
+    await getCashierData(ScreenID, true)
     await getKycRemainingSteps(ScreenID)
     await getProfileDetails(ScreenID, ['personal_info'])
   }

@@ -21,6 +21,7 @@ import { Modal } from '../modal/modal'
 import { forEach } from 'ramda'
 import { DialogStateEnum } from '../../../../models/constants'
 import { useNavigation } from '@react-navigation/native'
+import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -122,7 +123,10 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     clearErrors,
     isWinningPlayer,
     isDecreaseLimitMode,
-    resetEditStore
+    resetEditStore,
+    daysForCooldown,
+    updatedDate,
+    showDynamicDialog
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
 
@@ -168,7 +172,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const openIncreasedModal = () => {
     if (isUserInCooldown) {
-      showDialog(ScreenID, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
+      const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
+      showDynamicDialog(
+        ScreenID,
+        DialogStateEnum.FAILURE,
+        'accountApi.coolDownPeriodHeader',
+        'accountApi.coolDownPeriodMessage',
+        { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+      )
     } else {
       if (isWinningPlayer) {
         updateDecreaseLimitMode(false)

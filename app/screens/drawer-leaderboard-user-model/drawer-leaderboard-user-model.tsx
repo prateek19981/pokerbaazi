@@ -1,42 +1,21 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef } from 'react'
-import {
-  ActivityIndicator,
-  Alert,
-  Animated, Easing,
-  FlatList,
-  InteractionManager,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-  ScrollView,
-
-} from 'react-native'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { useCallback } from 'react'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
-import { CardView, SwipeModal, IconAvatar, LoadProgress } from '../../components'
+import { useNavigation } from '@react-navigation/native'
+import { CardView, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { colors, fonts, Icon } from '@theme'
-import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { colors, Icon } from '@theme'
 import TotalPoints from './assets/points-icon.svg'
 import Prize from './assets/prize-icon.svg'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
-import Avatar from './assets/avatar-icon.svg'
-import { LeaderBoardGameType } from '../../models/leaderboard/constant'
 import moment from 'moment'
-import { prop } from 'ramda'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import Medal from '../drawer-my-career/assets/medal.svg'
-import Trophy from '../drawer-my-career/assets/trophy.svg'
-import Cup from '../drawer-my-career/assets/cup.svg'
 
 const totalWinning = images['image_total_winnings']
 
@@ -57,6 +36,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     selectedLeaderboardListIndex,
     topUsers,
     isLoading,
+    leaderboardTypeDetails
   } = store.LeaderBoardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
@@ -78,7 +58,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   const statInfo = [
     [
-      { value: dataName.points, title: 'Points', svg: TotalPoints },
+      { value: dataName.points, title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`, svg: TotalPoints },
       { value: dataName.prize ? dataName.prize.split(' ')[0] : "0", title: 'Prize', svg: Prize, isAmount: true }
     ],
     gameType !== 'cash' && (

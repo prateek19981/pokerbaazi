@@ -1,12 +1,4 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  MutableRefObject,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react'
+import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
 import { images } from '@utils'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
@@ -168,7 +160,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       cardBackItemsList[selectedCardBackIndex.current].key
     )
 
-    themeModalRef.current.hide()
+    themeModalRef.current && themeModalRef.current.hide()
   }
 
   const resetThemes = () => {
@@ -278,7 +270,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     )
   }
   const hideModal = useRef(() => {
-    themeModalRef.current.hide()
+    themeModalRef.current && themeModalRef.current.hide()
   }).current
 
   useEffect(() => {

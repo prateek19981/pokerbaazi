@@ -1,34 +1,21 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-  Animated,
-  TouchableHighlight, Easing, TextInput, Vibration,
-} from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import cardType from 'credit-card-type'
-import { useNavigation, StackActions } from '@react-navigation/native'
-import CardLockIcon from '../assets/card-lock-icon.svg'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { colors, fonts, Icon } from '@theme'
+import { LoadProgress, ScreenHeader, useToaster } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
-import card from '../poker-table-view/blocks/block-open-cards/components/card'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { useJsupaySdk } from '../../services/juspay-payment'
+import { useJuspaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
-import { VISA, MASTER, MAESTRO, AMEX, RUPAY, DISCOVER, JCB, DINERS } from './assets/cards'
+import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
 
 const AXIS = images['image_axis']
 const ICICI = images['image_icici']
@@ -126,12 +113,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateAppliedDepositCode,
     updateSelectedCardDetail,
     cardIcons,
-    setError
+    setError,
+    isHyperSdkInitiating,
+    isHyperSdkInitiateFailed,
+    juspayCustomerId
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
 
-  useJsupaySdk(ScreenId, rootStore.PaymentStore)
+  const { initiateHyperSdk } = useJuspaySdk(ScreenId, rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
 
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
@@ -147,6 +137,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       })
     })
   }, [netBankingStore.lastUpdatedTimeStamp])
+
+  const retryPaymentInitiate = useCallback(() => {
+    initiateHyperSdk(juspayCustomerId)
+  }, [juspayCustomerId])
 
   const paymentThroughCard = () => {
     Keyboard.dismiss()
@@ -223,7 +217,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
       navigation.navigate('CahierPaymentStatus')
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      rootStore.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       updateAppliedDepositCode('')
     }
   }
@@ -263,10 +257,24 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     navigation.navigate('CashierWalletList')
   }
 
+  if (isHyperSdkInitiateFailed) {
+    return (
+      <View style={styles.Container}>
+        <ScreenHeader title={'Add Cash'} />
+        <View style={styles.SdkInitateFailedContainer}>
+          <Text>Failed to initiate payment. Please retry</Text>
+          <TouchableOpacity style={styles.ButtonContainer} onPress={retryPaymentInitiate} activeOpacity={0.6}>
+            <Text style={styles.ButtonText}>RETRY</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
-      {isPaymentGatewayLoading ? (
+      {(isPaymentGatewayLoading || isHyperSdkInitiating) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>

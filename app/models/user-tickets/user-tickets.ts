@@ -89,7 +89,7 @@ const UserTicketsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userTicketFailed',
         }
-        Sentry.log(JSON.stringify({ error: snackbarData }))
+        Sentry.log(`Get user tickets error: ${JSON.stringify({ error: snackbarData })}`)
         self.snackbars.put(snackbarData)
       }
     })

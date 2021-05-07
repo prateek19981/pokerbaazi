@@ -105,18 +105,18 @@ export const styles = StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
-    alignItems: 'flex-start',
-    marginRight: 10,
-    marginLeft: 30,
-    // marginLeft: 10,
+    alignItems: 'center',
+    marginRight: 30,
+    // marginLeft: 30,
+    marginLeft: 10,
     justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
     flex: 0.5,
-    marginRight: 20,
-    marginLeft: 10,
-    alignItems: 'flex-start',
+    marginRight: 30,
+    // marginLeft: 10,
+    alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -164,6 +164,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 12,
+    marginHorizontal: 20
   } as ViewStyle,
 
   PrizeIcon: {

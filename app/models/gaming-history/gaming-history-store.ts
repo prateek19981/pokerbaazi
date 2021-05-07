@@ -153,10 +153,10 @@ const GamingHistoryStore = types
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
       } catch (error) {
-        Sentry.log(JSON.stringify({
+        Sentry.log(`Get table history: ${JSON.stringify({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
-        }))
+        })}`)
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
         self.snackbars.put({
@@ -188,10 +188,10 @@ const GamingHistoryStore = types
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
       } catch (error) {
-        Sentry.log(JSON.stringify({
+        Sentry.log(`Get hand history: ${JSON.stringify({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
-        }))
+        })}`)
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
         self.snackbars.put({
@@ -216,10 +216,10 @@ const GamingHistoryStore = types
         self.handHistoryDetail = detailList
         self.isHandHistoryDetailLoading = false
       } catch (error) {
-        Sentry.log(JSON.stringify({
+        Sentry.log(`Get hand history details: ${JSON.stringify({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
-        }))
+        })}`)
         self.isHandHistoryDetailLoading = false
         self.snackbars.put({
           id: screenId,

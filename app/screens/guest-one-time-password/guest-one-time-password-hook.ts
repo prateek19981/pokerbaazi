@@ -22,7 +22,6 @@ import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes
 import { useNavigation } from '@react-navigation/native'
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
-import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 
 /**
  * This will return respective hook, on the basis of flow type

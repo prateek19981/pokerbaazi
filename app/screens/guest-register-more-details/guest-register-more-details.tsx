@@ -2,23 +2,21 @@ import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './guest-register-more-details.styles'
 import {
+  addRegisterEvent,
   countryCode,
   Device,
   FlowType,
+  getLoginMethod,
   getMessage,
-  getPhoneNumberWithCountryCode,
-  getPhoneNumberWithoutCountryCode,
   getSignUpParams,
   MfaType,
   validate,
-  getLoginMethod, addRegisterEvent
 } from '@utils'
-import { BetterInput, CardView, ScreenHeader, StatusBar } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useStores } from '@models'
 import { useSignUpProvider } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
-import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { Button } from 'react-native-elements'
 

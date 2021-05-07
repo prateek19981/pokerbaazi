@@ -65,9 +65,9 @@ const dropDownData = [
   },
   {
     title: 'Leaderboards',
-    IconName: 'leader-boards',
+    IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { uri: '', screen: 'Tournament' },
+    navigationParams: { uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
   },
   {
     title: 'How to play poker',
@@ -138,7 +138,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         await store.HomeTourneysList.fetch(LobbyType.tourney)
         setShowTourneyLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+          store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
         })
       })
     }

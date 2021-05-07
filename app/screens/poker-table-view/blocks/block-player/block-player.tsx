@@ -1,9 +1,9 @@
-import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View, ViewStyle } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { Device, images, isNumber } from '@utils'
-import { CustomImage, CustomImageBackground, CustomImageRef, IconAvatar } from '@components'
+import { CustomImage, CustomImageBackground, IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player.styles'
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
 

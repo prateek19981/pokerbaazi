@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import moment from 'moment'
 
 import { styles } from './deposits.styles'

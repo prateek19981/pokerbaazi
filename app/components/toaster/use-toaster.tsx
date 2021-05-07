@@ -60,10 +60,13 @@ export function useDialogs(key: string, store: any) {
   const dialogCB = onSnapshot(store, snapshot => {
     try {
       if (store.dialogs && store.dialogs.has(key) && store.dialogs.get(key).message) {
-        const { header, message, status, note, buttons } = store.dialogs.get(key)
+        const { header, message, status, note, buttons, updateDynamicValues } = store.dialogs.get(key)
+        const headerText = updateDynamicValues(getTranslation(header), 'header')
+        const messageText = updateDynamicValues(getTranslation(message), 'message')
+        const noteText = updateDynamicValues(getTranslation(note), 'note')
         store.hideDialog(key)
         setDialogInfo({ header, message })
-        addDialog(getTranslation(header), getTranslation(message), status, getTranslation(note), buttons)
+        addDialog(headerText, messageText, status, noteText, buttons)
       }
     } catch (e) {
       Sentry.log(`Error in modal handling: ${e}`)

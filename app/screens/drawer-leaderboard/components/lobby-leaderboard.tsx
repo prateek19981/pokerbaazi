@@ -1,12 +1,5 @@
 import React, { useRef, useEffect, useCallback, useState, memo } from 'react'
-import {
-  InteractionManager,
-  FlatList,
-  Text,
-  TouchableOpacity,
-  View,
-  Platform,
-} from 'react-native'
+import { InteractionManager, FlatList, Text, TouchableOpacity, View, Platform } from 'react-native'
 import moment from 'moment'
 import { get } from 'lodash'
 import { split } from 'ramda'
@@ -14,9 +7,11 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePickerModal from "react-native-modal-datetime-picker"
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
+
 import {
   LoadProgress,
   ScreenHeader,
@@ -24,7 +19,9 @@ import {
   useToaster,
   SwipeModal, GenericErrorLottie,
 } from '@components'
+
 import { useStores } from '@models'
+
 import { translate } from '../../../i18n'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { CustomImage } from '../../../components/custom-image/custom-image'
@@ -35,7 +32,7 @@ import LeaderBoardTwo from '../assets/winner-two-icon.svg'
 import LeaderBoardThree from '../assets/winner-three-icon.svg'
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { URL } from '../../static-screen-urls'
-import RNPickerSelect from 'react-native-picker-select'
+import { CustomPicker } from '../../../components/custom-picker/custom-picker'
 
 const noResultsImage = images['image_no_leaderboard']
 const prizeIcon = images['image_buyIn_icon']
@@ -59,11 +56,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [floatView, setFloatView] = useState(true)
   const flatListRef = useRef<FlatList>()
   const [isDatePicked, setIsDatePicked] = useState(false)
-  const [date, setDate] = useState('')
+  const [date, setDate] = useState(new Date())
   const [mode, setMode] = useState('date')
   const [show, setShow] = useState(false)
-  const [isVisible, setIsvisible] = useState(false)
-  const ref = useRef(null)
   const { gameType } = props.route?.params
   const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
@@ -71,7 +66,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
-  const pickerRef = useRef(null)
+  const infoRef = useRef(null)
   useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const {
@@ -110,10 +105,17 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         })
         return { date, time: time }
       case 'date':
-        return {}
+        return {
+          date,
+          time: '00:00:00',
+        }
       default: return {}
     }
   }
+
+  const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
+    ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
+    : leaderboardTypeDetails?.intervals?.map(item => ({ value: item.startTime, label: item.startTime }))
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -128,10 +130,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         resetLeaderboardUser()
       }
     })
-  }, [leaderboarduserlist])
+  }, [])
 
   const onModalHide = () => {
-    setIsvisible(false)
+    infoRef.current.hide()
   }
 
   const showDatePicker = () => {
@@ -141,17 +143,35 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     setDatePickerVisibility(false)
   }
 
-  const handleConfirm = (date) => {
-    const dateSliced = date.toISOString().slice(0, 10)
-    setDate(dateSliced)
-    hideDatePicker()
+  const selectionDoneDateOnly = (selectedDate) => {
+    (async () => {
+      let _date = selectedDate
+      setIsLoading(true)
+      if (Device.isIOS && leaderboardTypeDetails?.startDate === leaderboardTypeDetails?.endDate) {
+        _date = leaderboardTypeDetails?.startDate
+        setDate(_date)
+      }
+      await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { date: _date })
+      setIsLoading(false)
+    })()
+    setShow(false)
   }
 
-  useEffect(() => {
-    if (show) {
-      pickerRef.current.togglePicker()
+  const onChange = (date) => {
+    const dateSliced = date.toISOString().slice(0, 10)
+    setDate(dateSliced)
+  }
+
+  const handleConfirm = (date) => {
+    hideDatePicker()
+    const dateSliced = date.toISOString().slice(0, 10)
+    setDate(dateSliced)
+    if (datePickerType === "date_time") {
+      setShow(true)
+    } else {
+      selectionDoneDateOnly(dateSliced)
     }
-  }, [show])
+  }
 
   const filterTypeDate = () => {
     const filterType = leaderboardTypeDetails?.filterType
@@ -164,7 +184,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         showDatePicker()
         break
       case 'date':
-        // selectionDoneDateOnly()
+        showDatePicker()
     }
   }
 
@@ -179,7 +199,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         msgTitle = 'SELECT DIFFERENT DATE AND TIME'
         break
       case 'date':
-        // msgTitle = 'SELECT DIFFERENT Date'
+        msgTitle = 'SELECT DIFFERENT DATE'
         // not showing any picker
         break
     }
@@ -187,11 +207,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const openInfoModal = () => {
-    setIsvisible(true)
+    infoRef.current.show()
   }
 
   const getRightComponent = () => (
-    <TouchableOpacity onPress={() => { leaderboarduserlist && leaderboarduserlist.length && openInfoModal() }}>
+    <TouchableOpacity onPress={() => { leaderboarduserlist && leaderboarduserlist.length && openInfoModal() }} activeOpacity={ leaderboarduserlist?.length ? 0.6 : 1}>
       <Icon name="info-icon-big" color={colors.palette.white}
         size={20}/>
     </TouchableOpacity>
@@ -200,7 +220,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onPressSelected = (index) => {
     setSelectedLeaderboardListIndex(index)
-    navigation.navigate('LeaderboardUserModal', { gameType })
+    navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
 
   const scrollToIndex = (index: number) => {
@@ -226,7 +246,17 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectionDone = (itemIndex) => {
     (async () => {
       setIsLoading(true)
-      await fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: date, time: selectedTime })
+      let time = selectedTime
+      let _date = date
+      if (!time) {
+        time = leaderBoardPickerItems[0].value
+        setSelectedTime(time)
+      }
+      if (Device.isIOS && leaderboardTypeDetails?.startDate === leaderboardTypeDetails?.endDate) {
+        _date = leaderboardTypeDetails?.startDate
+        setDate(_date)
+      }
+      await fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
     })()
     setShow(false)
@@ -248,29 +278,32 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const dateFormate = () => {
     const filterType = leaderboardTypeDetails?.filterType
-    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter?.index || 0] || {}
+    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
     switch (filterType) {
       case 'custom':
-        return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+        return leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
       case 'date_time':
         startTime = moment(startTime, 'HH:mm:ss').format('hh:mm A')
         endTime = moment(endTime, 'HH:mm:ss').format('hh:mm A')
-        return `${moment(lastFilter.date).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+        return `${moment(lastFilter.date || leaderboardTypeDetails?.endDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+
       case 'date':
-        return moment(startDate).format('DD-MM-yyyy')
+        return moment(lastFilter.date).format('DD-MM-yyyy')
+
     }
-    return moment(startDate).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+    return moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+
   }
 
   const lastUpdate = () => {
     return moment(updateDate).format('hh:mm A | DD-MM-YYYY')
   }
 
-  const renderItem = useCallback((item, index) => {
+  const renderItem = useCallback(({ item, index }) => {
     return (
-      <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)} activeOpacity={0.9}>
+      <>
         {item.username === currentUser.username ? (
-          <CardView style={styles.CardContainer}>
+          <CardView isTouchable={true} style={styles.CardContainer} onPress={() => onPressSelected(index)}>
             <Svg height={60} width={Device.screenWidth - 40}>
               <Defs>
                 <LinearGradient id='grad' x1='0' y1='0' x2='1' y2='0'>
@@ -294,14 +327,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 </View>
                 <View style={styles.ThirdItemRowContent}>
                   <Text style={styles.LinearGradientText}>
-                    {convertNumberToCommasKLC(item.points, false, true)}
+                    {convertNumberToCommasKLC(item.points, true, false)}
                   </Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
                   <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
                   {currentUser.prize === ''
                     ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
-                    : <Text numberOfLines={1} style={styles.LinearGradientText}>
+                    : <Text style={styles.LinearGradientText}>
                       {'\u20B9'}{convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
                     </Text>}
                 </View>
@@ -309,7 +342,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </View>
           </CardView>
         ) : (
-          <CardView style={styles.CardContainer}>
+          <CardView isTouchable={true} style={styles.CardContainer} onPress={() => onPressSelected(index)}>
             <View style={styles.FistItemRowContent}>
               <Text style={styles.TextParagraph}>
                 {item.rank}
@@ -323,7 +356,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             <View style={styles.ThirdItemRowContent}>
 
               <Text style={styles.TextPrimaryBlack}>
-                {convertNumberToCommasKLC(item.points, false, true)}
+                {convertNumberToCommasKLC(item.points, true, false)}
               </Text>
             </View>
             <View style={styles.FourthItemRowContent}>
@@ -336,7 +369,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </View>
           </CardView>
         )}
-      </TouchableOpacity>
+      </>
     )
   }, [])
 
@@ -353,239 +386,298 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   )
   const filterHeaderText = filterText()
 
-  const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
-    ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.name, label: item.name }))
-    : leaderboardTypeDetails?.intervals?.map(item => ({ value: item.startTime, label: item.startTime }))
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={`${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
-      {leaderboardTypeDetails && isLoading ? <LoadProgress /> : (
+      {leaderboardTypeDetails && isLoading ? (
+        <LoadProgress />
+      ) : (
         <>
-
           <View style={styles.LeaderboardInfoSection}>
-            <Text style={styles.LeaderboardInfoText}>Leaderboard for { dateFormate() }</Text>
-            {!!filterHeaderText && (<Text
-              style={styles.SelectLeaderboard}
-              onPress={filterTypeDate}>
-              {filterHeaderText}
-            </Text>)}
+            <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormate()}</Text>
+            {!!filterHeaderText && (
+              <Text style={styles.SelectLeaderboard} onPress={filterTypeDate}>
+                {filterHeaderText}
+              </Text>
+            )}
           </View>
-          { leaderboarduserlist.length
-            ? <View style={styles.WinnerTopContainer}>
+          {leaderboarduserlist.length ? (
+            <View style={styles.WinnerTopContainer}>
               <View style={styles.TopWinnerView}>
                 <View style={styles.BadgeInnerView}>
-                  <Text style={styles.WinnerName}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}>
+                  <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
                     {topUsers['rank2'].username}
                   </Text>
                   <TouchableOpacity
                     style={styles.BadgeView}
                     activeOpacity={0.9}
                     onPress={() => {
-                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-                    }
-                    }>
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
+                    }}
+                  >
                     <LeaderBoardTwo style={styles.Badge} />
-                    {topUsers['rank2'].prize === ''
-                      ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
-                      : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={styles.TopUserPoints}>
-                      <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank2'].points, false, true)}
+                    {topUsers['rank2'].prize === '' ? (
+                      <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                    ) : (
+                      <Text style={styles.PrizeText}>
+                        {'\u20B9'}
+                        {convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points</Text>
+                    )}
+                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                      <Text style={styles.Points}>
+                        {convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}
+                      </Text>
+                      <Text style={styles.PointsText}>
+                        {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                      </Text>
                     </View>
-
                   </TouchableOpacity>
                 </View>
                 <View style={styles.BadgeTopWinner}>
-                  <Text style={styles.WinnerName}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}>{topUsers['rank1'].username}</Text>
-                  <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
-                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
-                  }}>
+                  <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+                    {topUsers['rank1'].username}
+                  </Text>
+                  <TouchableOpacity
+                    style={styles.BadgeView}
+                    activeOpacity={0.9}
+                    onPress={() => {
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
+                    }}
+                  >
                     <LeaderBoardOne style={styles.Badge} />
-                    {topUsers['rank1'].prize === ''
-                      ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
-                      : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={styles.TopUserPoints}>
-                      <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank1'].points, false, true)}
+                    {topUsers['rank1'].prize === '' ? (
+                      <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                    ) : (
+                      <Text style={styles.PrizeText}>
+                        {'\u20B9'}
+                        {convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points </Text>
+                    )}
+                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                      <Text style={styles.Points}>
+                        {convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}
+                      </Text>
+                      <Text style={styles.PointsText}>
+                        {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                      </Text>
                     </View>
                   </TouchableOpacity>
-
                 </View>
                 <View style={styles.BadgeInnerView}>
-                  <Text style={styles.WinnerName}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}>{topUsers['rank3'].username}</Text>
-                  <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
-                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
-                  }}>
+                  <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+                    {topUsers['rank3'].username}
+                  </Text>
+                  <TouchableOpacity
+                    style={styles.BadgeView}
+                    activeOpacity={0.9}
+                    onPress={() => {
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
+                    }}
+                  >
                     <LeaderBoardThree style={styles.Badge} />
-                    {topUsers['rank3'].prize === ''
-                      ? (<Text style={styles.PrizeText}>{'\u20B9'} 0</Text>)
-                      : <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}</Text>}
-                    <View style={styles.TopUserPoints}>
-                      <Text style={styles.Points}>
-                        {convertNumberToCommasKLC(topUsers['rank3'].points, false, true)}
+                    {topUsers['rank3'].prize === '' ? (
+                      <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                    ) : (
+                      <Text style={styles.PrizeText}>
+                        {'\u20B9'}
+                        {convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
                       </Text>
-                      <Text style={styles.PointsText}>Points</Text>
+                    )}
+                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                      <Text style={styles.Points}>
+                        {convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}
+                      </Text>
+                      <Text style={styles.PointsText}>
+                        {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                      </Text>
                     </View>
                   </TouchableOpacity>
                 </View>
               </View>
             </View>
-            : null}
+          ) : null}
 
           <View style={{ flex: 1 }}>
-            {
-              leaderboarduserlist.length
-                ? <View style={styles.HeaderContentContainer}>
-                  <View style={styles.RankContainer}>
-                    <Text style={styles.TextCaption}>Rank</Text>
-                  </View>
-                  <View style={[styles.RankContainer, { alignItems: 'flex-start', marginLeft: 15 }]}>
-                    <Text style={styles.TextCaption}>Player</Text>
-                  </View>
-                  <View style={[styles.RankContainer, styles.ML20]}>
-                    <Text style={styles.TextCaption}>Points</Text>
-                  </View>
-                  <View style={styles.RankContainer}>
-                    <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
-                  </View>
+            {leaderboarduserlist.length ? (
+              <View style={styles.HeaderContentContainer}>
+                <View style={styles.RankContainer}>
+                  <Text style={styles.TextCaption}>Rank</Text>
                 </View>
-                : null}
+                <View style={[styles.RankContainer, { alignItems: 'flex-start', marginLeft: 15 }]}>
+                  <Text style={styles.TextCaption}>Player</Text>
+                </View>
+                <View style={[styles.RankContainer, styles.ML20]}>
+                  <Text style={styles.TextCaption}>
+                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                  </Text>
+                </View>
+                <View style={styles.RankContainer}>
+                  <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
+                </View>
+              </View>
+            ) : null}
             {
               <FlatList
                 viewabilityConfig={viewConfigRef.current}
                 onViewableItemsChanged={onViewRef.current}
                 ref={flatListRef}
                 data={leaderboarduserlist}
-                renderItem={({ item, index }) => renderItem(item, index)}
+                renderItem={renderItem}
                 getItemLayout={getItemLayout}
                 keyExtractor={item => String(item.rank)}
                 contentContainerStyle={styles.FlatListContentContainer}
                 ListEmptyComponent={listEmptyComponent}
               />
             }
-            {
-              floatView && leaderboarduserlist.length && currentUser.username
-                ? <TouchableOpacity onPress={
-                  () => {
-                    if (currentUser.rank) {
-                      scrollToIndex(parseInt(currentUser.rank) - 5)
-                      setFloatView(false)
-                    } else {
-                      rootStore.ToasterStore.addSnackbar(translate('accountApi.failedToBeTopUser'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-                    }
+            {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
+              <TouchableOpacity
+                onPress={() => {
+                  if (currentUser.rank) {
+                    scrollToIndex(parseInt(currentUser.rank) - 5)
+                    setFloatView(false)
+                  } else {
+                    rootStore.ToasterStore.addSnackbar(
+                      translate('accountApi.failedToBeTopUser'),
+                      SnackbarStatus.ERROR,
+                      true,
+                      SnackbarDuration.MEDIUM,
+                    )
                   }
-                }
+                }}
                 style={styles.floatView}
-                activeOpacity={0.9}>
-                  <View style={styles.MRB12}>
-                    <Svg height={56} width={Device.screenWidth - 40}>
-                      <Defs>
-                        <LinearGradient id='grad' x1='0' y1='0' x2='1' y2='0'>
-                          <Stop offset='0' stopColor={colors.palette.blue01} stopOpacity='1' />
-                          <Stop offset='1' stopColor={colors.palette.cyan2C} stopOpacity='1' />
-                        </LinearGradient>
-                      </Defs>
-                      <Rect rx={6} ry={6} x='0' y='0' width='100%' height='56' fill='url(#grad)' />
-                    </Svg>
-                    <View style={styles.LinearGradientContainer}>
-                      <View style={styles.LinearGradientContentContainer}>
-                        <View style={styles.FistItemRowContent}>
-                          {currentUser.rank === null ? (<Text style={styles.LinearGradientText}>N/R</Text>) : <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>}
-                        </View>
-                        <View style={styles.SecondItemRowContent}>
-                          <Text style={styles.LinearGradientText}
-                            numberOfLines={1}
-                            ellipsizeMode={'tail'}>{currentUser.username} </Text>
-                        </View>
-                        <View style={styles.ThirdItemRowContent}>
-                          <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(currentUser.points, false, true)}</Text>
-                        </View>
-                        <View style={styles.FourthItemRowContent}>
-                          <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
-                          {currentUser.prize === ''
-                            ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
-                            : <Text style={styles.LinearGradientText}>{'\u20B9'}{convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}</Text>}
-                        </View>
+                activeOpacity={0.9}
+              >
+                <View style={styles.MRB12}>
+                  <Svg height={56} width={Device.screenWidth - 40}>
+                    <Defs>
+                      <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                        <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
+                        <Stop offset="1" stopColor={colors.palette.cyan2C} stopOpacity="1" />
+                      </LinearGradient>
+                    </Defs>
+                    <Rect rx={6} ry={6} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
+                  </Svg>
+                  <View style={styles.LinearGradientContainer}>
+                    <View style={styles.LinearGradientContentContainer}>
+                      <View style={styles.FistItemRowContent}>
+                        {currentUser.rank === null ? (
+                          <Text style={styles.LinearGradientText}>N/R</Text>
+                        ) : (
+                          <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>
+                        )}
+                      </View>
+                      <View style={styles.SecondItemRowContent}>
+                        <Text style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>
+                          {currentUser.username}{' '}
+                        </Text>
+                      </View>
+                      <View style={styles.ThirdItemRowContent}>
+                        <Text style={styles.LinearGradientText}>
+                          {convertNumberToCommasKLC(currentUser.points, true, false)}
+                        </Text>
+                      </View>
+                      <View style={styles.FourthItemRowContent}>
+                        <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+                        {currentUser.prize === '' ? (
+                          <Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>
+                        ) : (
+                          <Text style={styles.LinearGradientText}>
+                            {'\u20B9'}
+                            {convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
+                          </Text>
+                        )}
                       </View>
                     </View>
                   </View>
-                </TouchableOpacity>
-                : null}
+                </View>
+              </TouchableOpacity>
+            ) : null}
           </View>
 
           <DateTimePickerModal
-            onChange={event => handleConfirm(
-              event
-            )}
+            onChange={event => onChange(event)}
             customCancelButtonIOS={props1 => null}
             customHeaderIOS={props1 => null}
             pickerContainerStyleIOS={{ padding: 15, paddingBottom: 0 }}
             modalStyleIOS={{ justifyContent: 'center' }}
             isVisible={isDatePickerVisible}
+            date={new Date(date)}
             mode="date" // always date because using custom time picker
             type={datePickerType} // custom property to check picker type date| datetime|time
-            headerTextIOS={"Select a date for LeaderBoard"}
-            display={Platform.OS === 'ios' ? 'inline' : 'default'}
+            headerTextIOS={'Select a date for LeaderBoard'}
+            display={Device.isIOS ? 'inline' : 'default'}
             minimumDate={new Date(`${leaderboardTypeDetails?.startDate}`)}
-            maximumDate={new Date(`${leaderboardTypeDetails?.endDate}`)}
+            maximumDate={
+              new Date(`${leaderboardTypeDetails?.endDate}`) > new Date()
+                ? new Date()
+                : new Date(`${leaderboardTypeDetails?.endDate}`)
+            }
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
-            onHide={() => setShow(true)}
           />
+          {show && Device.isIOS && (
+            <View style={{ backgroundColor: colors.palette.white, position: 'absolute', bottom: 0, width: '100%' }}>
+              <View
+                style={{
+                  backgroundColor: colors.palette.whiteF8,
+                  height: 44,
+                  justifyContent: 'space-between',
+                  padding: 9,
+                  flexDirection: 'row',
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 15,
+                    color: colors.palette.grey8B,
+                    paddingLeft: 11,
+                  }}
+                >
+                  {leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+                </Text>
+                <Text
+                  style={{ fontSize: 15, color: colors.palette.blueAFF }}
+                  onPress={() => selectionDone(selectedIndexPicker)}
+                >
+                  Done
+                </Text>
+              </View>
+              <CustomPicker
+                items={leaderBoardPickerItems || []}
+                prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+                isVisible={show}
+                selectedValue={selectedTime}
+                onValueChange={(value, itemIndex) => {
+                  setSelectedTime(value)
+                  setSelectedIndexPicker(itemIndex)
+                  Device.isAndroid && selectionDone(itemIndex)
+                  Device.isAndroid && setShow(false)
+                }}
+                onBackdropPress={() => setShow(false)}
+              />
+            </View>
+          )}
+        </>
+      )}
 
-          {show &&
-          <View style={styles.PickerContainer}>
-            {Platform.OS === 'android' && <View style={styles.PickerHeaderContainer}>
-              <Text style={styles.PickerTypeText}>{leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}</Text>
-              <Text style={styles.PickerDone}
-                onPress={() => selectionDone(selectedIndexPicker)}>Done</Text>
-            </View>}
-            <RNPickerSelect
-              ref={pickerRef}
-              style={{
-                viewContainer: styles.ViewContainer,
-                placeholder: styles.PlaceholderText,
-                inputAndroid: styles.InputAndroidPicker,
-                inputAndroidContainer: styles.InputAndroidContainer,
-              }}
-              placeholder={{}}
-              onValueChange={(value, itemIndex) => {
-                setSelectedTime(value)
-                setSelectedIndexPicker(itemIndex)
-              }
-              }
-              InputAccessoryView={() =>
-                <View style={styles.PickerHeaderContainer}>
-                  <Text style={styles.PickerTypeText}>{leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time' }</Text>
-                  <Text style={styles.PickerDone} onPress={() => selectionDone(selectedIndexPicker)}>Done</Text>
-                </View>
-              }
-              items={leaderBoardPickerItems}
-              onDonePress={() => pickerRef.current.togglePicker()}
-              onClose={() => setShow(false)}
-              useNativeAndroidPickerStyle={false}
-              textInputProps={null}
-              touchableWrapperProps={{
-                style: Platform.OS === 'ios' ? {} : styles.BottomBorder,
-              }}
-            />
-          </View>
-          }
-
-        </>)}
+      {show && Device.isAndroid && (
+        <CustomPicker
+          items={leaderBoardPickerItems || []}
+          prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+          isVisible={show}
+          selectedValue={selectedTime}
+          onValueChange={(value, itemIndex) => {
+            setSelectedTime(value)
+            setSelectedIndexPicker(itemIndex)
+            selectionDone(itemIndex)
+            setShow(false)
+          }}
+          onBackdropPress={() => setShow(false)}
+        />
+      )}
       <SwipeModal
-        isVisible={isVisible}
+        ref={infoRef}
         onBackdropPress={onModalHide}
         slideDirection={'top'}
         onModalHide={onModalHide}
@@ -602,10 +694,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
               {!!info && <Field label={'Note'} value={info} />}
               {!!updateNote && <Field label={'Update Note'} value={updateNote} />}
-              <Field label={'Last Updated'}
-                value={lastUpdate()} />
-              <Field label={'Showing Leaderboard'}
-                value={dateFormate()} />
+              <Field label={'Last Updated'} value={lastUpdate()} />
+              <Field label={'Showing Leaderboard'} value={dateFormate()} />
 
               <View style={styles.ModalFD}>
                 <TouchableOpacity style={styles.ButtonContainer} onPress={onModalHide}>

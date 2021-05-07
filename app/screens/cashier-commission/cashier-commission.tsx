@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, Image, Keyboard, TouchableOpacity, InteractionManager } from 'react-native'
-import { observer } from "mobx-react-lite"
-import { useNavigation } from "@react-navigation/native"
-import { Icon, colors } from "@theme"
+import React, { useEffect, useRef, useState } from 'react'
+import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-commission.styles'
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
 
@@ -224,7 +223,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   <TDSIcon/>
                   <View style={styles.TdsPolicyTextContainer}>
                     <Text style={styles.TdsPolicyText}>TDS Policy</Text>
-                    <Text style={styles.TdsPolicySubText}>Set your deposit limits</Text>
+                    <Text style={styles.TdsPolicySubText}>View our TDS policy</Text>
                   </View>
                 </View>
                 <View style={styles.ArrowContainer}>
