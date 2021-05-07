@@ -21,8 +21,6 @@ const PokerModalBuyInComponent = memo(
     const store = useStores()
     const navigation = useNavigation()
 
-    const { personalInformation, resetLoadingProfileDetails } = store.UserStore
-
     const buyInData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,

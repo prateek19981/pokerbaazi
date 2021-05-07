@@ -526,10 +526,6 @@ const UserStore = types
       self.isLoadingProfileDetails = true
     }
 
-    const resetLoadingProfileDetails = () => {
-      self.isLoadingProfileDetails = false
-    }
-
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -554,7 +550,6 @@ const UserStore = types
       setOtpError,
       resetUrl,
       updateEmail,
-      resetLoadingProfileDetails
     }
   })
 

@@ -28,8 +28,6 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const [buttons, setButtons] = useState([])
   const gameState = useGameState(table?.roomId)
 
-  const { personalInformation, resetLoadingProfileDetails } = store.UserStore
-
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)

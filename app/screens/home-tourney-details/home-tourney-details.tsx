@@ -61,8 +61,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const tourneyDetailsModalRef = useRef(null)
   const unsubscribeBalance = useRef(null)
 
-  const { personalInformation, resetLoadingProfileDetails } = store.UserStore
-
   const {
     tourneyStatus,
     buyIn,

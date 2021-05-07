@@ -48,8 +48,6 @@ const PokerModalTopupComponent = memo(
     const navigation = useNavigation()
     const store = useStores()
 
-    const { personalInformation, resetLoadingProfileDetails } = store.UserStore
-
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
     const topUpMessageRef = useRef<TextInput>(null)
