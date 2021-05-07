@@ -51,8 +51,8 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route
           tabBarItemStyle: styles.TabBarContentContainerStyle
         }}
       >
-        <Tab.Screen name="Tournament" component={TournamentLeaderboard} />
         <Tab.Screen name="Cash" component={CashLeaderboard} />
+        <Tab.Screen name="Tournament" component={TournamentLeaderboard} />
       </Tab.Navigator>
     </View>
   )
