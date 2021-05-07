@@ -107,8 +107,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
-      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
+      actionText={translate(`emptyStateMessages.noTourneyLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.TOURNAMENT_PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 

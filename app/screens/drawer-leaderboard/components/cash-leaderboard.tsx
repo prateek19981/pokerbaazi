@@ -94,8 +94,8 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       lottieSource={noResultsImage}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
-      onPress={() => { navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' }) }}
+      actionText={translate(`emptyStateMessages.noCashLeaderBoardAvailableActiontext`)}
+      onPress={() => { navigation.navigate('BrowserView', { uri: URL.CASH_PROMOTIONS_OFFERS, title: 'Promotions' }) }}
     />
   )
 

@@ -271,6 +271,8 @@
     "noLeaderBoardAvailableHeading": "No leaderboards running right now",
     "noLeaderBoardAvailable": "You can view upcoming promotions to stay updated",
     "noLeaderBoardAvailableActiontext": "VIEW ALL PROMOTIONS",
+    "noCashLeaderBoardAvailableActiontext": "All Cash Promotions",
+    "noTourneyLeaderBoardAvailableActiontext": "All Tournament Promotions",
     "noLeaderBoardUsersFound": "Visit after game completion",
     "noMyOffers": "Sorry, no offers available right now. Watch out this space for the latest offers curated specially for you",
     "noOfferAvailable": "Sorry, no offers available right now. Watch out this space for the latest offers",
