@@ -59,8 +59,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [date, setDate] = useState(new Date())
   const [mode, setMode] = useState('date')
   const [show, setShow] = useState(false)
-  const [isVisible, setIsvisible] = useState(false)
-  const ref = useRef(null)
   const { gameType } = props.route?.params
   const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
@@ -68,6 +66,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
+  const infoRef = useRef(null)
   useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const {
@@ -134,7 +133,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }, [])
 
   const onModalHide = () => {
-    setIsvisible(false)
+    infoRef.current.hide()
   }
 
   const showDatePicker = () => {
@@ -165,9 +164,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const handleConfirm = (date) => {
+    hideDatePicker()
     const dateSliced = date.toISOString().slice(0, 10)
     setDate(dateSliced)
-    hideDatePicker()
     if (datePickerType === "date_time") {
       setShow(true)
     } else {
@@ -211,7 +210,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const openInfoModal = () => {
-    setIsvisible(true)
+    infoRef.current.show()
   }
 
   const getRightComponent = () => (
@@ -224,7 +223,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onPressSelected = (index) => {
     setSelectedLeaderboardListIndex(index)
-    navigation.navigate('LeaderboardUserModal')
+    navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
 
   const scrollToIndex = (index: number) => {
@@ -305,9 +304,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const renderItem = useCallback(({ item, index }) => {
     return (
-      <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)} activeOpacity={0.6}>
+      <>
         {item.username === currentUser.username ? (
-          <CardView style={styles.CardContainer}>
+          <CardView isTouchable={true} style={styles.CardContainer} onPress={() => onPressSelected(index)}>
             <Svg height={60} width={Device.screenWidth - 40}>
               <Defs>
                 <LinearGradient id='grad' x1='0' y1='0' x2='1' y2='0'>
@@ -346,7 +345,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </View>
           </CardView>
         ) : (
-          <CardView style={styles.CardContainer}>
+          <CardView isTouchable={true} style={styles.CardContainer} onPress={() => onPressSelected(index)}>
             <View style={styles.FistItemRowContent}>
               <Text style={styles.TextParagraph}>
                 {item.rank}
@@ -373,7 +372,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </View>
           </CardView>
         )}
-      </TouchableOpacity>
+      </>
     )
   }, [])
 
@@ -606,6 +605,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             pickerContainerStyleIOS={{ padding: 15, paddingBottom: 0 }}
             modalStyleIOS={{ justifyContent: 'center' }}
             isVisible={isDatePickerVisible}
+            date={new Date(date)}
             mode="date" // always date because using custom time picker
             type={datePickerType} // custom property to check picker type date| datetime|time
             headerTextIOS={'Select a date for LeaderBoard'}
@@ -680,7 +680,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         />
       )}
       <SwipeModal
-        isVisible={isVisible}
+        ref={infoRef}
         onBackdropPress={onModalHide}
         slideDirection={'top'}
         onModalHide={onModalHide}

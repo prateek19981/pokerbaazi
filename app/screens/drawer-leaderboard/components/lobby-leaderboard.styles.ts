@@ -164,6 +164,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 12,
+    marginHorizontal: 20
   } as ViewStyle,
 
   PrizeIcon: {

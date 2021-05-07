@@ -45,7 +45,7 @@ const dropDownData = [
   },
   {
     title: 'Leaderboards',
-    IconName: 'leader-boards',
+    IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
     navigationParams: { goBackRoute: null, goBackRouteParams: null }
   },
