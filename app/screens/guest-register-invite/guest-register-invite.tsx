@@ -50,6 +50,10 @@ const registrationConstraints = {
       maximum: INVITE_CODE_LENGTH.max,
       message: '^Invalid invite code',
     },
+    format: {
+      pattern: '[a-zA-Z0-9_]*',
+      message: '^Invalid invite code',
+    }
   },
 }
 
