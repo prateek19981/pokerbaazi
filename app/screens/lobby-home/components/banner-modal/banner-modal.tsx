@@ -59,7 +59,7 @@ export const BannerModal: FunctionComponent = observer(() => {
               source={{ uri: homescreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
-              onLoad={onLoad}
+              onLoadStart={onLoad}
             />
         }
       </TouchableOpacity>
