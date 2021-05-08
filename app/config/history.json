@@ -1,5 +1,15 @@
 [
   {
+    "time": "2021-05-08T13:56:51.008Z",
+    "version": "2.0.302+staging-prod.hard.force",
+    "changes": [
+      "Now that the 💰Cash Smash Extreme leaderboards are live, we made looking at them a little soother on the eyes",
+      "Leaderboards now show *Active Leaderboards* on the top"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.302.apk"
+  },
+  {
     "time": "2021-05-08T13:08:25.680Z",
     "version": "2.0.301+staging-test.hard.force",
     "changes": [
