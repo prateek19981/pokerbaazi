@@ -12,8 +12,8 @@ const ScreenId = 'MyCareer.CashGame'
 const filters = [
   { name: 'All', id: 0 },
   { name: 'Texas', id: 1 },
-  { name: 'PLO', id: 2 },
-  { name: '5PLO', id: 17 }
+  { name: '4 PLO', id: 2 },
+  { name: '5 PLO', id: 17 }
 ]
 
 export const CashGames = observer(() => {
