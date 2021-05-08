@@ -40,7 +40,7 @@ export const _formatFilterValues = [
 ]
 export const _categoryFilterValues = [
   {
-    key: 'category.lateRegistration',
+    key: 'categoryLateRegistration',
     title: 'Late Registration',
   },
   {
