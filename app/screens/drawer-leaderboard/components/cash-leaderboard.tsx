@@ -20,6 +20,7 @@ import { translate } from '../../../i18n'
 
 import { useStores } from '@models'
 import { URL } from '../../static-screen-urls'
+import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 export interface TourneyLeaderboard {}
 
@@ -37,6 +38,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
   const [leaderboardGroup, setLeaderboardGroup] = useState([])
   const [filter, setFilter] = useState('all')
   const [isLoading, setIsLoading] = useState(true)
+  const leaderboardCashListBanners = rootStore?.AppConfigStore?.banners?.leaderboardCashList
 
   const {
     fetchHeader,
@@ -139,7 +141,8 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
 
   return (
     <View style={styles.Container}>
-      <View style={styles.FilterContainer}>
+      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} />}
+      <View style={[styles.FilterContainer, leaderboardCashListBanners && styles.FilterContainerBanners]}>
         <FilterButtons
           filters={['All', 'Texas', 'PLO']} toggleData={showFilterData}
         />

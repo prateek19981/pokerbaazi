@@ -19,6 +19,7 @@ import { translate } from '../../../i18n'
 
 import { useStores } from '@models'
 import { URL } from '../../static-screen-urls'
+import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 export interface TourneyLeaderboard {}
 
@@ -40,6 +41,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     tournamentData,
     updateleaderboardTypeDetails
   } = rootStore.LeaderBoardStore
+
+  const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.banners?.leaderboardTournamentList
 
   useToaster(ScreenID, rootStore.LeaderBoardStore)
 
@@ -114,7 +117,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   return (
     <View style={styles.Container}>
-
+      {leaderboardTournamentListBanners && <TinyCarousel tournamentBanners={leaderboardTournamentListBanners} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (<LoadProgress visible={true} />)
           : (
