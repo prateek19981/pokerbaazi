@@ -56,7 +56,9 @@ const UserNotificationsStore = types
       if (reset) {
         self.notifications = result ? result.map((item) => NotificationData.create(item)) : []
       } else {
-        result && self.notifications.push(...result.map((item) => NotificationData.create(item)))
+        if (Array.isArray(result)) {
+          self.notifications.push(...result.map((item) => NotificationData.create(item)))
+        }
       }
     }
 
