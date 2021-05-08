@@ -17,15 +17,15 @@ export interface FilterButtonsProps {
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
   const { filters = [], toggleData } = props
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
+  const buttons = filters.map((_, i) => ({
+    check: useState(i === 0),
+    value: useState(new Animated.Value(i === 0 ? 1 : 0)),
     state: useState(false),
   }))
 
   const filterButton = filters.map(() => useRef(null))
   return useObserver(() => (
-    <View style={styles.Row}>
+    <ScrollView horizontal={true} style={styles.Row}>
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
@@ -110,6 +110,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           </TouchableOpacity>
         )
       })}
-    </View>
+    </ScrollView>
   ))
 })

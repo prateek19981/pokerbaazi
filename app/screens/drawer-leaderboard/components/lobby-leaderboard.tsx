@@ -211,7 +211,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const getRightComponent = () => (
-    <TouchableOpacity onPress={() => { leaderboarduserlist && leaderboarduserlist.length && openInfoModal() }} activeOpacity={ leaderboarduserlist?.length ? 0.6 : 1}>
+    <TouchableOpacity onPress={() => { openInfoModal() }} activeOpacity={0.6}>
       <Icon name="info-icon-big" color={colors.palette.white}
         size={20}/>
     </TouchableOpacity>
@@ -412,7 +412,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     style={styles.BadgeView}
                     activeOpacity={0.9}
                     onPress={() => {
-                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
                     }}
                   >
                     <LeaderBoardTwo style={styles.Badge} />
@@ -442,7 +442,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     style={styles.BadgeView}
                     activeOpacity={0.9}
                     onPress={() => {
-                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
                     }}
                   >
                     <LeaderBoardOne style={styles.Badge} />
@@ -472,7 +472,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     style={styles.BadgeView}
                     activeOpacity={0.9}
                     onPress={() => {
-                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
+                      navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
                     }}
                   >
                     <LeaderBoardThree style={styles.Badge} />
@@ -694,8 +694,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
               {!!info && <Field label={'Note'} value={info} />}
               {!!updateNote && <Field label={'Update Note'} value={updateNote} />}
-              <Field label={'Last Updated'} value={lastUpdate()} />
-              <Field label={'Showing Leaderboard'} value={dateFormate()} />
+              {!!updateDate && <Field label={'Last Updated'} value={lastUpdate()} />}
+              {dateFormate() && <Field label={'Showing Leaderboard'} value={dateFormate()} />}
 
               <View style={styles.ModalFD}>
                 <TouchableOpacity style={styles.ButtonContainer} onPress={onModalHide}>

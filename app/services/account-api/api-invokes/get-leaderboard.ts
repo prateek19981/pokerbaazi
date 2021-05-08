@@ -40,6 +40,7 @@ export class GetLeaderBoard implements BaseApiHandler {
         prizePool: item.prize_pool,
         pointCriteria: item.point_criteria,
         gameType: item.game_type || null,
+        isActive: item.is_active
       }
       let leaderboards = []
       if (item.leaderboards) {

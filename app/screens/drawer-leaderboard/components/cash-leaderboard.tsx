@@ -21,6 +21,7 @@ import { translate } from '../../../i18n'
 import { useStores } from '@models'
 import { URL } from '../../static-screen-urls'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
+import Presets from '../../home-cash-games/components/game-list-item/game-list-item.presets'
 
 export interface TourneyLeaderboard {}
 
@@ -28,6 +29,23 @@ const ITEM_HEIGHT = 274
 const noResultsImage = images['image_no_leaderboard']
 const ScreenID = 'cashLeaderboard'
 
+const gameTypeBadge = {
+  texas: {
+    backgroundColor: colors.palette.blue04,
+  },
+  plo: {
+    backgroundColor: colors.palette.redA80,
+  },
+}
+
+const gameTypeStrip = {
+  texas: {
+    backgroundColor: colors.palette.blueF4,
+  },
+  plo: {
+    backgroundColor: colors.palette.redFFF,
+  },
+}
 export interface CashLeaderboardProps {
 }
 
@@ -103,37 +121,43 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
 
   const renderItem = useCallback(({ item, index }) => {
     return (
-      <CardView style={styles.CardConatiner} isTouchable={true} onPress={() => {
+      <CardView style={styles.CashCardContainer} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
         navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash }) }}>
         <View>
-          <View style={styles.CardName}>
-            <Text style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
-            <Icon name={'ios-arrow-forward'} size={14} />
-          </View>
+          <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
           <View style={{ width: 283 }}>
-            <Text style={styles.Description} numberOfLines={2}>{item.description}</Text>
+            <Text style={[styles.Description, styles.CashDescription]} numberOfLines={2}>{item.description}</Text>
           </View>
-          <View style={styles.ValueConatiner}>
-            <View>
-              <View style={styles.ItemContainer}>
-                <SmallCupIcon/>
-                <Text style={styles.ValueText}> {convertNumberToCommasKLC(item.prizePool, false, true)}</Text>
-              </View>
-              <Text style={styles.ItemText}>Prize Pool</Text>
+          <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
+            <View style={styles.CashItemContainer}>
+              <SmallCupIcon/>
+              <Text style={[styles.ValueText, styles.PrizeText]}> {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, false, true)}`}</Text>
             </View>
-            <View>
-              <View style={styles.ItemContainer}>
-                <Icon name={'player-icon'} color={colors.palette.greyA2}/>
-                <Text style={styles.ValueText}> {item.paidPlaces}</Text>
-              </View>
-              <Text style={styles.ItemText}>Places Paid</Text>
+            <View style={styles.CashItemContainer}>
+              <Icon name={'player-icon'} color={colors.palette.greyA2}/>
+              <Text style={styles.ValueText}> {item.paidPlaces}</Text>
             </View>
+            {item.isActive
+              ? (<View
+                style={styles.ActiveTextContainer}
+              >
+                <Text style={styles.ActiveText}>Active now</Text>
+                <View style={styles.ArrowWrapper}>
+                  <View
+                    style={styles.Arrow}
+                  />
+                </View>
+              </View>)
+              : <View style={styles.InActiveArrow}><Icon name={'ios-arrow-forward'} size={14} /></View>
+            }
           </View>
         </View>
-
+        <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
+          <Text style={styles.GameTypeBadgeText}>{item.gameType.toUpperCase()}</Text>
+        </View>
       </CardView>
 
     )
@@ -144,7 +168,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} />}
       <View style={[styles.FilterContainer, leaderboardCashListBanners && styles.FilterContainerBanners]}>
         <FilterButtons
-          filters={['All', 'Texas', 'PLO']} toggleData={showFilterData}
+          filters={['All Leaderboards', 'Texas Holdem', 'PLO 4 & 5']} toggleData={showFilterData}
         />
       </View>
 

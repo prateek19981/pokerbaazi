@@ -35,6 +35,7 @@ const LeaderBoardHeaderTypes = types
     pointCriteria: types.string,
     leaderboards: types.array(LeaderBoardsType),
     intervals: types.array(LeaderboardIntervalTypes),
+    isActive: types.boolean
   })
 
 const LeaderBoardUserListTypes = types
