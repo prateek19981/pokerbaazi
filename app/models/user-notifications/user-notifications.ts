@@ -52,9 +52,9 @@ const UserNotificationsStore = types
         return []
       }
     }
-    const updateNotifications = (result, reset: boolean) => {
+    const updateNotifications = (result, reset: boolean) => { // FIXME: Refactor this store
       if (reset) {
-        self.notifications = result ? result.map((item) => NotificationData.create(item)) : []
+        self.notifications = result?.length ? result.map((item) => NotificationData.create(item)) : []
       } else {
         if (Array.isArray(result)) {
           self.notifications.push(...result.map((item) => NotificationData.create(item)))
