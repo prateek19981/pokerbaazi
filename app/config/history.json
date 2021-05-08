@@ -1,5 +1,17 @@
 [
   {
+    "time": "2021-05-08T15:54:10.145Z",
+    "version": "2.0.303+release.hard.force",
+    "changes": [
+      "Now that the Cash Smash Extreme leaderboards are live, we made looking at them a little easier on the eyes 👀",
+      "👍👍Great news for your thumb. Leaderboards now show *Active Leaderboards* on the top so that you don’t have to scroll down too much",
+      "Cleaner distinction between Texas and PLO leaderboards",
+      "Some of the tournaments filters were misbehaving😖. Our engineers gave them a good pep talk"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.303.apk"
+  },
+  {
     "time": "2021-05-08T13:56:51.008Z",
     "version": "2.0.302+staging-prod.hard.force",
     "changes": [
