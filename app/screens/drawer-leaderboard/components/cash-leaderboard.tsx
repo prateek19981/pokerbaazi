@@ -48,7 +48,7 @@ const gameTypeStrip = {
 }
 enum GAME_VARIANT{
   texas = `HOLD'EM`,
-  plo = 'PLO'
+  plo = 'PLO 4 & 5'
 }
 export interface CashLeaderboardProps { }
 
