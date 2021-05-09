@@ -90,7 +90,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const intialFilter = () => {
     const { endDate, filterType, intervals } = leaderboardTypeDetails
     const today = moment().format('YYYY-MM-DD')
-    const date = moment(today).isAfter(endDate) ? endDate : today
+    let date = moment(today).isAfter(endDate) ? endDate : today
     const currentTime = moment().format('HH')
     let time = get(intervals, '[0].startTime', '')
     switch (filterType) {
@@ -101,6 +101,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           const hour = startTime.slice(0, 2)
           if (+currentTime >= +hour) {
             time = startTime
+          } else {
+            date = moment().subtract(1, 'day').format('YYYY-MM-DD')
           }
         })
         return { date, time: time }
