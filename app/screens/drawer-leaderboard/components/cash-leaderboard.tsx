@@ -134,7 +134,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
           <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
             <View style={styles.CashItemContainer}>
               <SmallCupIcon/>
-              <Text style={[styles.ValueText, styles.PrizeText]}> {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, false, true)}`}</Text>
+              <Text style={[styles.ValueText, styles.PrizeText]}> {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, true, false)}`}</Text>
             </View>
             <View style={styles.CashItemContainer}>
               <Icon name={'player-icon'} color={colors.palette.greyA2}/>

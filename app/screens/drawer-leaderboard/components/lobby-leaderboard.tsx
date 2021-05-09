@@ -1,32 +1,19 @@
-import React, { useRef, useEffect, useCallback, useState, memo } from 'react'
-import { InteractionManager, FlatList, Text, TouchableOpacity, View, Platform } from 'react-native'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
+import { FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import moment from 'moment'
 import { get } from 'lodash'
-import { split } from 'ramda'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import DateTimePickerModal from "react-native-modal-datetime-picker"
+import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-
-import {
-  LoadProgress,
-  ScreenHeader,
-  CardView,
-  useToaster,
-  SwipeModal, GenericErrorLottie,
-} from '@components'
-
+import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
 import { useStores } from '@models'
-
 import { translate } from '../../../i18n'
-import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
-
 import LeaderBoardOne from '../assets/winner-one-icon.svg'
 import LeaderBoardTwo from '../assets/winner-two-icon.svg'
 import LeaderBoardThree from '../assets/winner-three-icon.svg'
@@ -94,25 +81,35 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const currentTime = moment().format('HH')
     let time = get(intervals, '[0].startTime', '')
     switch (filterType) {
-      case 'custom':
+      case 'custom': {
+        setDate(date)
         return { index: 0 }
+      }
       case 'date_time':
         intervals.forEach(({ startTime }) => {
           const hour = startTime.slice(0, 2)
           if (+currentTime >= +hour) {
             time = startTime
           } else {
-            date = moment().subtract(1, 'day').format('YYYY-MM-DD')
+            if (startDate > today) {
+              date = today
+            } else {
+              date = moment().subtract(1, 'day').format('YYYY-MM-DD')
+            }
           }
         })
-        return { date, time: time }
-      case 'date':
+        setDate(date)
+        return { date, time }
+      case 'date': {
+        setDate(date)
         return {
           date,
           time: '00:00:00',
         }
+      }
       default: return {}
     }
+
   }
 
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
@@ -209,7 +206,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const openInfoModal = () => {
-    infoRef.current.show()
+    infoRef.current && infoRef.current.show()
   }
 
   const getRightComponent = () => (
