@@ -46,8 +46,11 @@ const gameTypeStrip = {
     backgroundColor: colors.palette.redFFF,
   },
 }
-export interface CashLeaderboardProps {
+enum GAME_VARIANT{
+  texas = `HOLD'EM`,
+  plo = 'PLO'
 }
+export interface CashLeaderboardProps { }
 
 export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = observer(props => {
   const navigation = useNavigation()
@@ -156,7 +159,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
           </View>
         </View>
         <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
-          <Text style={styles.GameTypeBadgeText}>{item.gameType.toUpperCase()}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
         </View>
       </CardView>
 
