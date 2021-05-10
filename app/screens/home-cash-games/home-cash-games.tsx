@@ -17,6 +17,7 @@ import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
 import { images } from '@utils'
 import FastImage from 'react-native-fast-image'
+import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 
 const buttonActiveOpacity = 0.6
 const failedImage = images['image_no_internet']
@@ -59,6 +60,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
+
+  const cashGamesListBanners = store?.AppConfigStore?.banners?.cashGamesList
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
   const fetchData = useRef(async () => {
@@ -162,6 +165,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <FilterButtons filterDetails={filterDetails} />
           </>
           : null}
+        {cashGamesListBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
         <View style={styles.ListContainer}>
           {
             isFailed
