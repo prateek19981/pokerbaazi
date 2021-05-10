@@ -1,13 +1,13 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Text, TouchableOpacity, InteractionManager, ViewStyle, Animated, Easing } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device, trackCustomEvent } from '@utils'
+import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
-import { styles } from './active-table-badge.style'
-import { translate } from '../../i18n'
+import { trackCustomEvent } from '@utils'
 import * as Haptics from 'expo-haptics'
+import { observer } from 'mobx-react-lite'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
+import { Animated, Easing, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import { translate } from '../../i18n'
+import { styles } from './active-table-badge.style'
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 interface ActiveTableBadgeProps {}

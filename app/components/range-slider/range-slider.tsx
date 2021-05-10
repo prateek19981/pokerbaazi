@@ -9,8 +9,6 @@ import { colors } from '@theme'
 import { isNumber, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const sliderThumb = images['image_thumb_slilder_gameplay']
-
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {
     const {
@@ -27,7 +25,7 @@ export const RangeSlider = React.memo(
       valueMin = sliderMin,
       valueMax = sliderMax,
       containerStyle,
-      handleImage = sliderThumb,
+      handleImage = images['image_thumb_slilder_gameplay'],
       handleImageRangeMin,
       handleImageRangeMax,
       snapping = true,

@@ -18,12 +18,6 @@ import { colors, Icon } from '@theme'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const userLevel = images['image_user_level']
-const hermesLogo = images['image_hermes_logo']
-const iosLogo = images['image_ios_logo']
-const androidLogo = images['image_android_logo']
-const bug = images['image_bug']
-
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
   const authDetails = store.AuthDetails
@@ -95,10 +89,10 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         </View>
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
-          { Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={iosLogo}/> }
-          { Device.isAndroid && <CustomImage style={styles.AppVersionLogo} source={androidLogo}/> }
-          { isHermes && <CustomImage style={styles.AppVersionLogo} source={hermesLogo}/> }
-          { !Device.isRelease && <CustomImage style={styles.AppVersionLogo} source={bug}/> }
+          { Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']}/> }
+          { Device.isAndroid && <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']}/> }
+          { isHermes && <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']}/> }
+          { !Device.isRelease && <CustomImage style={styles.AppVersionLogo} source={images['image_bug']}/> }
         </View>
       </TouchableOpacity>
     </View>

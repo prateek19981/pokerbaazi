@@ -21,8 +21,6 @@ import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { URL } from '../../static-screen-urls'
 import { CustomPicker } from '../../../components/custom-picker/custom-picker'
 
-const noResultsImage = images['image_no_leaderboard']
-const prizeIcon = images['image_buyIn_icon']
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
 const ITEM_HEIGHT = 50
 
@@ -330,7 +328,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   </Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
-                  <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+                  <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
                   {currentUser.prize === ''
                     ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
                     : <Text style={styles.LinearGradientText}>
@@ -359,7 +357,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               </Text>
             </View>
             <View style={styles.FourthItemRowContent}>
-              <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+              <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
               {item.prize === ''
                 ? (<Text style={styles.TextPrimaryLevel}>{'\u20B9'} 0</Text>)
                 : <Text style={styles.TextPrimaryLevel}>{'\u20B9'}
@@ -376,7 +374,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_leaderboard']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
@@ -577,7 +575,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         </Text>
                       </View>
                       <View style={styles.FourthItemRowContent}>
-                        <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+                        <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
                         {currentUser.prize === '' ? (
                           <Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>
                         ) : (

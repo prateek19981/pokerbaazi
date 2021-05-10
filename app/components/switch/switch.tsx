@@ -1,9 +1,9 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { SwitchProps } from '../switch/switch.props'
-import { TouchableOpacity, Vibration, View } from 'react-native'
 import { colors } from '@theme'
-import { styles } from './switch.styles'
 import * as Haptics from 'expo-haptics'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { TouchableOpacity, View } from 'react-native'
+import { SwitchProps } from '../switch/switch.props'
+import { styles } from './switch.styles'
 import { useStores } from '@models'
 
 const SwitchInternal = forwardRef((props: SwitchProps, ref) => {

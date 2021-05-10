@@ -12,8 +12,6 @@ import { ITEM_WIDTH } from '../prize/prize.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors } from '@theme'
 
-const gamesChipIcon = images['image_games_chip']
-
 const ITEM_HEIGHT = 59
 
 export interface EntriesScreenProps {
@@ -42,7 +40,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
             <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
           </View>
           <View style={styles.ThirdItemRowContent}>
-            <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+            <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
             <Text style={styles.TextPrimaryBlack}>
               {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
             </Text>
@@ -86,7 +84,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           <Text style={styles.LinearGradientText}>{currentUser.userName}</Text>
         </View>
         <View style={styles.ThirdItemRowContent}>
-          <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+          <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
           <Text style={styles.LinearGradientText}>
             {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true) || ' - '}
           </Text>

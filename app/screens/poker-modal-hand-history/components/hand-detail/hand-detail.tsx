@@ -23,7 +23,6 @@ const getActionColorTheme = (action) => {
     default: return { backgroundColor: colors.palette.black46, color: colors.palette.white }
   }
 }
-const noResultsImage = images['image_no_results']
 
 const RoundNameText = {
   'preFlop': 'Preflop',
@@ -100,7 +99,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
       <View ref={noRecordAvailable} style={styles.Center}>
         <GenericErrorLottie
           detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
-          lottieSource={noResultsImage}
+          lottieSource={images['image_no_results']}
           isLottie={false}
           isImage={true}
         />

@@ -6,8 +6,6 @@ import { Icon } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
 import { images } from '@utils'
 
-const slowConnection = images['image_slow_connection']
-
 export interface InternetConnectionModalProps {
   onClose
 }
@@ -22,7 +20,7 @@ export const InternetSlow: React.FunctionComponent<InternetConnectionModalProps>
       <View style={styles.ContentContainer}>
         <CustomImage
           style={styles.SlowConnectionImage}
-          source={slowConnection}
+          source={images['image_slow_connection']}
         />
         <View style={styles.SlowConnectionTitleContainer}>
           <Text style={styles.SlowConnectionTitle}>No Network Available</Text>

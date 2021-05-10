@@ -1,16 +1,14 @@
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { images } from '@utils'
 import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './table-list.styles'
 import { FlatList } from 'react-native-gesture-handler'
 import { TableListProps } from './table-list.props'
-import { images } from '@utils'
-import { colors, Icon } from '@theme'
-import { useStores } from '@models'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
-
-const chips = images['image_chips']
+import { styles } from './table-list.styles'
 
 const ITEM_HEIGHT = 40
 
@@ -46,7 +44,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
         </View>
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableContentIcon}>
-            <CustomImage source={chips} style={styles.MR5} />
+            <CustomImage source={images['image_chips']} style={styles.MR5} />
             <Text style={styles.TableDetails}>
               {store.PokerTables.getFormattedBalance(item.maxStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}
             </Text>

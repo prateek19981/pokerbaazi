@@ -1,14 +1,13 @@
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { secureMail, secureMobileNo } from '@utils'
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { Clipboard, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './otp-modal.styles'
-import { colors, Icon } from '@theme'
-import { ModalOtpProps } from './otp-modal.props'
+import { Button } from 'react-native-elements'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import Lock from './assets/lock.svg'
-import { Button } from 'react-native-elements'
-import { secureMail, secureMobileNo, validate } from '@utils'
-import { useStores } from '@models'
-import { useFocusEffect } from '@react-navigation/native'
+import { ModalOtpProps } from './otp-modal.props'
+import { styles } from './otp-modal.styles'
 
 interface OtpProps {
   isFocused?: boolean

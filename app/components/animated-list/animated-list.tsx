@@ -1,9 +1,7 @@
 import React, { useCallback, useRef } from 'react'
 import { Animated, FlatList, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
-
-import { styles } from './animated-list.styles'
-import { EmptyListComponent } from './animated-list-empty-component'
 import { AnimatedListProps } from './animated-list.props'
+import { styles } from './animated-list.styles'
 import { useAnimatedList } from './use-animated-list'
 
 const FlatListRN = Animated.createAnimatedComponent(FlatList)

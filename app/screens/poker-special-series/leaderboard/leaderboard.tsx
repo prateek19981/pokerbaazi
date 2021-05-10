@@ -10,8 +10,6 @@ import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { AnimatedButton } from './components/animated-button/animated-button'
 
-const cashGamesBuyInIcon = images['image_cash_games_buyIn_icon']
-
 const badegesIndexImages = {
   0: images['image_leaderboard_badge_one'],
   1: images['image_leaderboard_badge_two'],
@@ -52,7 +50,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               : <Text style={styles.Rank}>#{item.rank}</Text>
             }
             <View style={styles.CashGameView}>
-              {!isNaN && <CustomImage style={styles.CashGameIcon} source={cashGamesBuyInIcon} />}
+              {!isNaN && <CustomImage style={styles.CashGameIcon} source={images['image_cash_games_buyIn_icon']} />}
               <Text style={styles.Rank}>
                 {isNaN ? item.prize : '\u20B9' + convertNumberToCommasKLC(item.prize)}
               </Text>

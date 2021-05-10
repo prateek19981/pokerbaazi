@@ -13,14 +13,6 @@ import { AppDebugProps } from './app-debug.props'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { Sentry } from '@services'
 
-const modeProd = images['image_mode_prod']
-const modeTest = images['image_mode_test']
-const modeStage = images['image_mode_stage']
-const storybook = images['image_storybook']
-const door = images['image_door']
-const bug = images['image_bug']
-const ready = images['image_ready']
-
 const testID = 'StartScreen'
 
 export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props) => {
@@ -100,13 +92,13 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
   const startLinks = [{
     enabled: true,
-    icon: modeProd,
+    icon: images['image_mode_prod'],
     title: `Main Application ${Device.isProd ? 'PROD' : 'TEST'}`,
     description: `Use ${Device.isProd ? 'https://prodmain.pokerbaazi.com' : 'https://qamain.alphabetabox.com'}`,
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
     enabled: true,
-    icon: storybook,
+    icon: images['image_storybook'],
     title: 'Storybook prototypes',
     description: 'Components playground',
     onPress: useCallback(() => {
@@ -114,7 +106,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
     }, []),
   }, {
     enabled: false,
-    icon: door,
+    icon: images['image_door'],
     title: 'Application Components',
     description: 'Basic application components tests',
     onPress: useCallback(() => {
@@ -137,7 +129,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
           <Text style={styles.LogoTextSuper}>TM</Text>
         </View>
         <View style={styles.Version}>
-          <CustomImage style={styles.VersionBug} source={bug} />
+          <CustomImage style={styles.VersionBug} source={images['image_bug']} />
           <Text style={styles.VersionLabel}>Debug Version</Text>
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
@@ -167,7 +159,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
         </TouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
-          <CustomImage style={styles.ClearStoreAlertIcon} source={ready} />
+          <CustomImage style={styles.ClearStoreAlertIcon} source={images['image_ready']} />
           <Text style={styles.ClearStoreAlertText}>Ready!</Text>
         </Animated.View>
 

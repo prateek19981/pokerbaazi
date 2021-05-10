@@ -6,10 +6,6 @@ import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { images } from '@utils'
 
-const blindsIcon = images['image_cash_games_blinds_icon']
-const playersIcon = images['image_cash_games_players_icon']
-const buyInIcon = images['image_cash_games_buy_in_icon']
-
 export interface LobbyOfcListItemProps {
   item?: any
 }
@@ -27,7 +23,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             <View style={styles.Content}>
               <CustomImage
                 style={styles.ContentIcon}
-                source={blindsIcon}
+                source={images['image_cash_games_blinds_icon']}
               />
               <Text style={styles.ContentValue}>
                 {item && item.points}
@@ -37,7 +33,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             <View style={styles.Content}>
               <CustomImage
                 style={styles.ContentIcon}
-                source={playersIcon}
+                source={images['image_cash_games_players_icon']}
               />
               <Text style={styles.ContentValue}>
                 {item && item.playersCount}/{item && item.maxPlayer}
@@ -47,7 +43,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             <View style={styles.BottomContent}>
               <CustomImage
                 style={styles.ContentIcon}
-                source={buyInIcon}
+                source={images['image_cash_games_buy_in_icon']}
               />
               <Text style={styles.ContentValue}>{item && item.buyIn}K</Text>
               <Text style={styles.ContentText}>Buy-in</Text>

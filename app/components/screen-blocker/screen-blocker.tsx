@@ -7,8 +7,6 @@ import { colors, Icon } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
 import { images } from '@utils'
 
-const logoIcon = images['image_pokerbaazi_logo']
-
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
@@ -133,7 +131,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     >
 
       <View style={styles.RowContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={logoIcon}/>
+        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
 

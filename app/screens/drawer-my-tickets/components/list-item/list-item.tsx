@@ -11,8 +11,6 @@ import UsedIcon from './assets/used-icon.svg'
 import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const buyInIcon = images['image_buy_in_icon']
-
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, tabName } = props
   const navigation = useNavigation()
@@ -39,7 +37,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         <View style={styles.TicketWorthContainer}>
           <Text style={styles.TicketWorth}>Buy in:</Text>
           <CustomImage style={styles.TicketIcon}
-            source={buyInIcon}
+            source={images['image_buy_in_icon']}
           />
           <Text style={styles.TicketValue}>{convertNumberToCommasKLC(item.buyIn, true, false, false)}</Text>
         </View>

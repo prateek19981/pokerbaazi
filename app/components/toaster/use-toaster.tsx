@@ -1,14 +1,13 @@
 
-import React, { FunctionComponent, useContext, useEffect, useState } from 'react'
-import { DialogStatus, SnackbarDuration, SnackbarStatus } from './constants'
-import { SnackbarStatusEnum } from '../../models/constants'
-import { translate } from '../../i18n'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { Snackbar } from './component/snackbar/snackbar'
-import { Dialog } from './component/dialog/dialog'
-import { onSnapshot } from 'mobx-state-tree'
 import { Sentry } from '@services'
+import { observer } from 'mobx-react-lite'
+import { onSnapshot } from 'mobx-state-tree'
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { translate } from '../../i18n'
+import { Dialog } from './component/dialog/dialog'
+import { Snackbar } from './component/snackbar/snackbar'
+import { SnackbarDuration } from './constants'
 
 interface SnackbarInfo {
   code: string,

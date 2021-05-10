@@ -11,7 +11,6 @@ import { images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 
 const ITEM_HEIGHT = 99
-const noResultsImage = images['image_no_results']
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
@@ -37,7 +36,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         detail={translate(`emptyStateMessages.noTicketsAvailableText`)}
         actionText={translate(`emptyStateMessages.noTicketsAvailableActionText`)}
         onPress={() => { navigation.navigate('CashierOffers') }}
-        lottieSource={noResultsImage}
+        lottieSource={images['image_no_results']}
         isLottie={false}
         isImage={true}
       />

@@ -14,8 +14,6 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import { translate } from '../../i18n'
 import Presets from '../home-cash-games/components/game-list-item/game-list-item.presets'
 
-const Cash = images['image_cash']
-const Coin = images['image_coin']
 const ITEM_HEIGHT = 127
 
 const ScreenID = 'HandHistory.HandHistorySession'
@@ -101,7 +99,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               <View style={styles.ItemBody}>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <CustomImage style={styles.Cash} source={Cash}/>
+                    <CustomImage style={styles.Cash} source={images['image_cash']}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
@@ -124,14 +122,14 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               <View style={styles.ItemBody}>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <CustomImage style={styles.Coin} source={Coin}/>
+                    <CustomImage style={styles.Coin} source={images['image_coin']}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Blinds</Text>
                 </View>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <CustomImage style={styles.Cash} source={Cash}/>
+                    <CustomImage style={styles.Cash} source={images['image_cash']}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

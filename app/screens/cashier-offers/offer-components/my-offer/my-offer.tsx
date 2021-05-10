@@ -22,7 +22,7 @@ const customProps = {
   dropDownHeight: 70,
   dropDownWidth: 140,
 }
-const noResultsImage = images['image_no_results']
+
 const ITEM_HEIGHT = 121
 
 export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observer(props => {
@@ -161,7 +161,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noMyOffers`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
-import { FastImageProps } from 'react-native-fast-image'
 import { Ref } from 'react'
+import { View } from 'react-native'
+import { FastImageProps } from 'react-native-fast-image'
 
 export interface CustomImageBackgroundProps extends FastImageProps{
   children?: React.ReactNode

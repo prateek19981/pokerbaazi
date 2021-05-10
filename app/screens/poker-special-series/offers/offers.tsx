@@ -13,9 +13,7 @@ import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
 import { translate } from '../../../i18n'
 
-const OfferIcon = images['image_offer']
 const ITEM_HEIGHT = 125
-const noResultsImage = images['image_no_results']
 
 const customProps = {
   dropDownHeight: 70,
@@ -92,7 +90,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
                   <CustomImage
                     resizeMode={FastImage.resizeMode.contain}
                     style={styles.CouponIcon}
-                    source={OfferIcon}
+                    source={images['image_offer']}
                   />
                   <Text style={styles.TextMinion}>{item.offerName}</Text>
 
@@ -137,7 +135,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noOfferAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

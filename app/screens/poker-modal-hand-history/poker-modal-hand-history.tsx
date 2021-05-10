@@ -11,9 +11,6 @@ import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
 import { Device, images } from '@utils'
 
-const rightArrow = images['image_right_arrow']
-const leftArrow = images['image_left_arrow']
-
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
     handHistory = [],
@@ -186,7 +183,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
         <View style={styles.FooterContainer}>
           <Pressable ref={leftArrowRef} onPress={goToPreviousHand}>
-            <CustomImage style={styles.Icon} source={leftArrow}/>
+            <CustomImage style={styles.Icon} source={images['image_left_arrow']}/>
           </Pressable>
           <View style={styles.totalHistoryWrapper} >
             <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null}/>
@@ -195,7 +192,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             </View>
           </View>
           <Pressable ref={rightArrowRef} onPress={goToNextHand}>
-            <CustomImage style={styles.Icon} source={rightArrow}/>
+            <CustomImage style={styles.Icon} source={images['image_right_arrow']}/>
           </Pressable>
         </View>
       </View>
