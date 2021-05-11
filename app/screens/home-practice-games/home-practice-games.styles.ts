@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     width: 24,
   },
   IconWallet: {
-    marginRight: 20,
+    marginRight: Device.isShortScreen ? 0 : 20,
     marginLeft: 18,
   },
   IconMore: {

@@ -23,6 +23,10 @@ export const styles = StyleSheet.create({
     marginTop: 8,
   } as ViewStyle,
 
+  TitleTextTwo: {
+    flex: 1
+  } as TextStyle,
+
   ContentCorrection: {
     marginBottom: -12,
   } as ViewStyle,
