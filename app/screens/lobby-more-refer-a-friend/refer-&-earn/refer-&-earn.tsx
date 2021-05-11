@@ -20,8 +20,6 @@ import { ShareDialog } from 'react-native-fbsdk-next'
 import { Sentry } from '@services'
 import FastImage from 'react-native-fast-image'
 
-const Rakeback = images['image_total_winnings']
-const referralImage = images['image_raf']
 const IMAGE_MAX_WIDTH = 500
 const Tab = createMaterialTopTabNavigator()
 
@@ -185,7 +183,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView isTouchable={true}
                   style={styles.FriendInvitedCard}
                   onPress={() => navigation.navigate('Transactions')}>
-                  <CustomImage source={Rakeback} style={styles.Rakeback} />
+                  <CustomImage source={images['image_total_winnings']} style={styles.Rakeback} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.rackbackEarned, true, false)}
                   </Text>
@@ -195,7 +193,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView style={styles.FriendInvitedCard}
                   isTouchable={true}
                   onPress={() => navigation.navigate('Friends Invited')}>
-                  <CustomImage source={Rakeback} style={styles.Rakeback} />
+                  <CustomImage source={images['image_total_winnings']} style={styles.Rakeback} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.moreToEarn, true, false)}
                   </Text>

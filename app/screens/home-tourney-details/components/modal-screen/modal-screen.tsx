@@ -10,8 +10,6 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { SwipeModal } from '@components'
 import { Icon } from '@theme'
 
-const buyInSource = images['image_buy_in']
-
 export interface ModalScreenProps {
   item: {
     status: number
@@ -118,7 +116,7 @@ export const HomeTourneyDetailsModal = memo(
                 <View style={styles.BuyInContainer}>
                   {tournmentCoinType === 1 && !ticketAvailable ? (
                     <View style={styles.BuyInRow}>
-                      <CustomImage style={styles.TableRoundButton} source={buyInSource} />
+                      <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                       <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                     </View>
                   ) : (
@@ -132,7 +130,7 @@ export const HomeTourneyDetailsModal = memo(
 
                 <View style={styles.BalanceContainer}>
                   <View style={styles.BalanceRow}>
-                    <CustomImage style={styles.TableRoundButton} source={buyInSource} />
+                    <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                     <Text style={styles.AmountText}>
                       {convertNumberToCommasKLC(Number(balance), true, false, true)}
                     </Text>

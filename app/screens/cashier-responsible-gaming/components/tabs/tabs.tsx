@@ -11,8 +11,6 @@ import { URL } from '../../../static-screen-urls'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Care = images['image_care']
-
 const ScreenID = 'ResponsibleGamingTabs'
 
 const windowWidth = Device.screenWidth
@@ -145,7 +143,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
         </TouchableOpacity>
         <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
-          <CustomImage style={styles.CareImage} source={Care} />
+          <CustomImage style={styles.CareImage} source={images['image_care']} />
           <Text style={[styles.HaederText, styles.BazeCareText]}>Baazi Care</Text>
           <Icon name={'ios-arrow-forward'} size={10} color={colors.palette.blue67} />
         </TouchableOpacity>

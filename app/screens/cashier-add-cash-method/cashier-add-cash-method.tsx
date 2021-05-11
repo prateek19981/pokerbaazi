@@ -17,36 +17,17 @@ import { useJuspaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
 
-const AXIS = images['image_axis']
-const ICICI = images['image_icici']
-const KOTAK = images['image_kotak']
-const SBI = images['image_sbi']
-const YES = images['image_yes']
-
-const UPI = images['image_upi_logo']
-const PAYTM = images['image_paytm']
-const CASH_FREE = images['image_logo_dark']
-
-const VISA_METHOD = images['image_visa']
-const MASTER_METHOD = images['image_mastercard']
-const RUPAY_METHOD = images['image_rupay_logo']
-const AMEX_METHOD = images['image_amex']
-const PAYTM_METHOND = images['image_paytm']
-const GPAY_METHOD = images['image_gpay']
-const CASH_FREE_METHOD = images['image_logo_dark']
-const PAY_U_METHOD = images['image_payu']
-
 // const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [
-  { img: AXIS, name: 'AXIS', code: 'NB_AXIS' },
-  { img: ICICI, name: 'ICICI', code: 'NB_ICICI' },
-  { img: KOTAK, name: 'KOTAK', code: 'NB_KOTAK' },
-  { img: SBI, name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
-  { img: YES, name: 'YES', code: 'NB_YESB' },
+  { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS' },
+  { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI' },
+  { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK' },
+  { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
+  { img: images['image_yes'], name: 'YES', code: 'NB_YESB' },
 ]
 const PayMethod = [
-  [VISA_METHOD, MASTER_METHOD, RUPAY_METHOD, AMEX_METHOD],
-  [PAYTM_METHOND, GPAY_METHOD, CASH_FREE_METHOD, PAY_U_METHOD],
+  [images['image_visa'], images['image_mastercard'], images['image_rupay_logo'], images['image_amex']],
+  [images['image_paytm'], images['image_gpay'], images['image_logo_dark'], images['image_payu']],
 ]
 
 enum PaymentMethods {
@@ -343,7 +324,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               {selectedPaymentMode === 'juspay' ? (
                 <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
                     <Text style={styles.MoreOptionText}>Pay via UPI</Text>
                   </View>
                   {arrow}
@@ -351,7 +332,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               ) : (
                 <TouchableOpacity onPress={() => { navigation.navigate('CashierUpiList') }} style={styles.MoreOptionWraper}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
                     <Text style={styles.MoreOptionText}>UPI</Text>
                   </View>
                   {arrow}

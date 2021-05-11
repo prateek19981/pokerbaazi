@@ -12,8 +12,6 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
 import { translate } from '@translate'
 
-const userIcon = images['image_user']
-const gamesChipIcon = images['image_games_chip']
 const ITEM_HEIGHT = 59
 
 export interface TablesScreenProps {
@@ -88,11 +86,11 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <CustomImage source={userIcon} style={styles.SecondItemOfRowIcon} />
+            <CustomImage source={images['image_user']} style={styles.SecondItemOfRowIcon} />
             <Text style={styles.TextPrimary}>{item.playerCount}</Text>
           </View>
           <View style={styles.ThirdItemOfRow}>
-            <CustomImage source={gamesChipIcon} style={styles.ThirdItemOfRowIcon} />
+            <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} />
             <Text style={styles.ThirdItemOfRowText}>
               {minStake}/{maxStake}
             </Text>

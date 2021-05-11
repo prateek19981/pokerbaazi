@@ -1,14 +1,9 @@
-import React, { memo, useRef } from 'react'
+import { colors, Icon } from '@theme'
+import { images } from '@utils'
+import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'
 import { styles } from './checkbox-button-glow.styles'
-import { colors, Icon } from '@theme'
-import { CheckBox } from 'react-native-elements'
-import { CustomImage } from '../custom-image/custom-image'
-import { images } from '@utils'
-
-const buttonGlowImage = images['image_button_glow']
-const buttonNoGlowImage = images['image_button_no_glow']
 
 const CheckButton: React.FunctionComponent<CheckboxButtonGlowProps> = (props) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props

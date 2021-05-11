@@ -1,10 +1,9 @@
-import React, { memo } from 'react'
-import { SvgProps } from 'react-native-svg'
-import { View, Animated } from 'react-native'
 import { images } from '@utils'
-import { styles } from './icon-chip.styles'
-import { IconChipProps } from './icon-chip.props'
+import React, { memo } from 'react'
+import { Animated, View } from 'react-native'
 import { CustomImage } from '../custom-image/custom-image'
+import { IconChipProps } from './icon-chip.props'
+import { styles } from './icon-chip.styles'
 export { IconChipTypes } from './icon-chip.props'
 
 export const IconChip: React.FunctionComponent<IconChipProps> = memo((props: IconChipProps) => {

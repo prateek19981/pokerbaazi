@@ -13,8 +13,6 @@ import { convertNumberToCommasKLC, images } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenId = 'HandHistoryModal'
-const upArrow = images['image_up_arrow']
-const downArrow = images['image_down_arrow']
 
 interface DrawerHandHistoryItemModalProps {}
 
@@ -65,7 +63,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-              <CustomImage source={+winLoss > 0 ? upArrow : downArrow} style={styles.ArrowIcon}/>
+              <CustomImage source={+winLoss > 0 ? images['image_up_arrow'] : images['image_down_arrow']} style={styles.ArrowIcon}/>
             </View>
             <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
           </View>

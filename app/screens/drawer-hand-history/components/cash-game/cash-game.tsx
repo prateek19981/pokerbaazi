@@ -15,9 +15,6 @@ import moment from 'moment'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { translate } from '../../../../i18n'
 
-const Cash = images['image_cash']
-const Coin = images['image_coin']
-const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 113
 
 const ScreenID = 'HandHistory.CashGame'
@@ -97,7 +94,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
       detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
       actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
       onPress={() => { navigation.goBack() }}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />
@@ -169,14 +166,14 @@ const CashGameItem = (props) => {
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <CustomImage style={styles.CoinImage} source={Coin}/>
+            <CustomImage style={styles.CoinImage} source={images['image_coin']}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Blinds</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <CustomImage style={styles.CashImage} source={Cash}/>
+            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

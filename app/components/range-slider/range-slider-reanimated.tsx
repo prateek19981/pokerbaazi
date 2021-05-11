@@ -22,8 +22,6 @@ import { colors } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
 import { images } from '@utils'
 
-const sliderThumb = images['image_thumb_slilder_gameplay']
-
 export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = React.memo(props => {
   const {
     type = 'value',
@@ -39,7 +37,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
     valueMax = 4,
     barWidth = 5,
     containerStyle,
-    handleImage = sliderThumb,
+    handleImage = images['image_thumb_slilder_gameplay'],
     handleImageRangeMin,
     handleImageRangeMax,
     snapping = true,

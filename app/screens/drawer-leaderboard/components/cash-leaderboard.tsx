@@ -26,7 +26,6 @@ import Presets from '../../home-cash-games/components/game-list-item/game-list-i
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
-const noResultsImage = images['image_no_leaderboard']
 const ScreenID = 'cashLeaderboard'
 
 const gameTypeBadge = {
@@ -114,7 +113,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_leaderboard']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.noCashLeaderBoardAvailableActiontext`)}

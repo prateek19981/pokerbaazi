@@ -16,7 +16,6 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { translate } from '../../../../i18n'
 
 const ITEM_HEIGHT = 103
-const noResultsImage = images['image_no_results']
 const ScreenID = 'TDS'
 
 export interface TdsScreenProps {
@@ -94,7 +93,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

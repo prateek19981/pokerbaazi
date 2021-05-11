@@ -67,7 +67,7 @@ import {
   LobbyWinnersModal,
   LobbyHome,
   LobbyDrawer,
-  LobbyRewardsStub,
+  LobbyRewards,
   LobbyWinners,
   LobbyMore,
   LobbyMoreStub,

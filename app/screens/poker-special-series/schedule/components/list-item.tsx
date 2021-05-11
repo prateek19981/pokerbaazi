@@ -10,8 +10,6 @@ import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
 import RibbonUpper from '../assets/ribbon-upper.svg'
 import RibbonLower from '../assets/ribbon-lower.svg'
 
-const cashGamesBuyInIcon = images['image_cash_games_buyIn_icon']
-
 const ScheduleListItemComponent = props => {
   const {
     featured = true,
@@ -49,7 +47,7 @@ const ScheduleListItemComponent = props => {
                 </Text>
               </View>
               <View style={styles.BuyInWrapper}>
-                <CustomImage style={[styles.ContentIcon, styles.ContentIconPosition]} source={cashGamesBuyInIcon} />
+                <CustomImage style={[styles.ContentIcon, styles.ContentIconPosition]} source={images['image_cash_games_buyIn_icon']} />
                 <Text
                   style={[
                     styles.ContentValue,

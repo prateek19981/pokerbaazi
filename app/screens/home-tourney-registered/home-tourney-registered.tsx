@@ -25,7 +25,6 @@ export interface TourneyRegisteredProps {
 const customProps = {
   title: 'Registered Tournaments',
 }
-const noResultsImage = images['image_no_results']
 
 export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
   const navigation = useNavigation()
@@ -135,7 +134,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
         title={translate(`emptyStateMessages.noRegisteredTournamentsAvailableHeading`)}
         detail={translate(`emptyStateMessages.noRegisteredTournamentsAvailableText`)}
         actionText={translate(`emptyStateMessages.actionTextViewAllTournaments`)}
-        lottieSource={noResultsImage}
+        lottieSource={images['image_no_results']}
         isLottie={false}
         isImage={true}
         onPress={goBack}

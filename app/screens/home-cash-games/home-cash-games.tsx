@@ -20,8 +20,6 @@ import FastImage from 'react-native-fast-image'
 import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 
 const buttonActiveOpacity = 0.6
-const failedImage = images['image_no_internet']
-const cashBackground = images['cash_background']
 
 export interface HomeCashGamesProps {
   route: any
@@ -143,7 +141,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   return (
     <View style={styles.Container}>
       <CustomImageBackground
-        source={cashBackground}
+        source={images['cash_background']}
         style={styles.ImageContainer}
         resizeMode={FastImage.resizeMode.cover}
       >
@@ -172,7 +170,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               ? (<GenericErrorLottie
                 detail={translate(`emptyStateMessages.noInternetAvailable`)}
                 actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                lottieSource={failedImage}
+                lottieSource={images['image_no_internet']}
                 isLottie={false}
                 isImage={true}
                 onPress={fetchData}

@@ -19,7 +19,6 @@ export interface CommissionsScreenProps {
 
 const ScreenID = 'CommissionsMyTransaction'
 const ITEM_HEIGHT = 100
-const noResultsImage = images['image_no_results']
 
 export const Commissions: React.FunctionComponent<CommissionsScreenProps> = observer(() => {
 
@@ -91,7 +90,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

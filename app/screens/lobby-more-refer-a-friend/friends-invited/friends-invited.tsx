@@ -17,10 +17,6 @@ import Pending from './assets/pending-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
 
-const noResultsImage = images['image_no_private_tables']
-
-const Rakeback = images['image_total_winnings']
-
 const ITEM_HEIGHT = 75
 
 const Tab = createMaterialTopTabNavigator()
@@ -172,7 +168,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noFriendInvitedHeading`)}
       detail={translate(`emptyStateMessages.noFriendInvited`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_private_tables']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}

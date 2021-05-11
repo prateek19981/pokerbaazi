@@ -14,8 +14,6 @@ export interface HandSummaryProps {
   handHistoryRef?: any
 }
 
-const noResultsImage = images['image_no_results']
-
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
@@ -50,7 +48,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
       <View ref={noRecordAvailable} style={styles.Center}>
         <GenericErrorLottie
           detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
-          lottieSource={noResultsImage}
+          lottieSource={images['image_no_results']}
           isLottie={false}
           isImage={true}
         />

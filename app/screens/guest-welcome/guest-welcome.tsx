@@ -11,9 +11,6 @@ import { CustomImage, CustomImageBackground } from '@components'
 import FastImage from 'react-native-fast-image'
 import Carousel, { Pagination } from 'react-native-snap-carousel'
 
-const pokerBaaziLogo = images['image_pokerbaazi_logo']
-const welcomeBackground = images['image_welcome_background']
-
 export interface LoginWelcomeScreenProps {
 }
 
@@ -70,7 +67,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   )
 
   return (
-    <CustomImageBackground style={styles.BackgroundImageContainer} source={welcomeBackground}>
+    <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <SafeAreaView
         accessibilityLabel={testID}
         testID={testID}
@@ -82,7 +79,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
         <View style={styles.Container}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>
-              <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
+              <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
               <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.white} />
             </View>
             <Text style={styles.IndiaKhelgaText}>India's Biggest Poker Platform</Text>

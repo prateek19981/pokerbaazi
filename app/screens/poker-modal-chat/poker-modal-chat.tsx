@@ -11,12 +11,6 @@ import { Entypo } from '@expo/vector-icons'
 import { translate } from '../../i18n'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 
-const checkboxIcon = images['image_checkbox']
-const paperPlane = images['image_paper_plane']
-const sendButton = images['image_send_button']
-const send = images['image_send']
-const noChatsImage = images['image_no_chats']
-
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -170,7 +164,7 @@ const PokerModalChatComponent = memo(
           }}
         >
           <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
-          <CustomImage resizeMode='contain' source={send} style={styles.SendChatLogo} />
+          <CustomImage resizeMode='contain' source={images['image_send']} style={styles.SendChatLogo} />
         </TouchableOpacity>
       )
     }
@@ -206,7 +200,7 @@ const PokerModalChatComponent = memo(
           <CustomImage
             ref={ref => { checkBoxRef[index] = ref }}
             style={store.PokerTables.pokerTableSettings.chatSettings[item.key] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-            source={checkboxIcon}
+            source={images['image_checkbox']}
           />
         </TouchableOpacity>
       )
@@ -230,7 +224,7 @@ const PokerModalChatComponent = memo(
       <GenericErrorLottie
         containerStyle={styles.InvertedEmptyListComponent}
         detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
-        lottieSource={noChatsImage}
+        lottieSource={images['image_no_chats']}
         isLottie={false}
         isImage={true}
       />
@@ -272,7 +266,7 @@ const PokerModalChatComponent = memo(
               underlineColorAndroid={null}
             />
             <TouchableOpacity activeOpacity={0.5} onPress={submitText}>
-              <CustomImage source={sendButton} style={styles.SendButton} resizeMode='contain'/>
+              <CustomImage source={images['image_send_button']} style={styles.SendButton} resizeMode='contain'/>
             </TouchableOpacity>
           </View>
           <Icon

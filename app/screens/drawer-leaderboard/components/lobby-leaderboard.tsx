@@ -21,9 +21,7 @@ import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { URL } from '../../static-screen-urls'
 import { CustomPicker } from '../../../components/custom-picker/custom-picker'
 
-const noResultsImage = images['image_no_leaderboard']
-const prizeIcon = images['image_buyIn_icon']
-const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
+const MAX_SCROLL_ITEMS_OF_FLATLIST = 20
 const ITEM_HEIGHT = 50
 
 export interface LeaderboardInfoProps {
@@ -330,7 +328,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   </Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
-                  <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+                  <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
                   {currentUser.prize === ''
                     ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
                     : <Text style={styles.LinearGradientText}>
@@ -359,7 +357,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               </Text>
             </View>
             <View style={styles.FourthItemRowContent}>
-              <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+              <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
               {item.prize === ''
                 ? (<Text style={styles.TextPrimaryLevel}>{'\u20B9'} 0</Text>)
                 : <Text style={styles.TextPrimaryLevel}>{'\u20B9'}
@@ -376,7 +374,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_leaderboard']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
@@ -423,7 +421,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         {convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
                       </Text>
                     )}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopWinnerPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}
                       </Text>
@@ -453,7 +451,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         {convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
                       </Text>
                     )}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopWinnerPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}
                       </Text>
@@ -483,7 +481,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         {convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
                       </Text>
                     )}
-                    <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
+                    <View style={styles.TopWinnerPoints}>
                       <Text style={styles.Points}>
                         {convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}
                       </Text>
@@ -497,13 +495,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </View>
           ) : null}
 
-          <View style={{ flex: 1 }}>
+          <View style={styles.ListHeaderConatiner}>
             {leaderboarduserlist.length ? (
               <View style={styles.HeaderContentContainer}>
                 <View style={styles.RankContainer}>
                   <Text style={styles.TextCaption}>Rank</Text>
                 </View>
-                <View style={[styles.RankContainer, { alignItems: 'flex-start', marginLeft: 15 }]}>
+                <View style={[styles.RankContainer, styles.PlayerHeader]}>
                   <Text style={styles.TextCaption}>Player</Text>
                 </View>
                 <View style={[styles.RankContainer, styles.ML20]}>
@@ -518,22 +516,22 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
             {
               <FlatList
-                viewabilityConfig={viewConfigRef.current}
-                onViewableItemsChanged={onViewRef.current}
-                ref={flatListRef}
+                contentContainerStyle={styles.FlatListContentContainer}
                 data={leaderboarduserlist}
-                renderItem={renderItem}
                 getItemLayout={getItemLayout}
                 keyExtractor={item => String(item.rank)}
-                contentContainerStyle={styles.FlatListContentContainer}
                 ListEmptyComponent={listEmptyComponent}
+                onViewableItemsChanged={onViewRef.current}
+                ref={flatListRef}
+                renderItem={renderItem}
+                viewabilityConfig={viewConfigRef.current}
               />
             }
             {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
-                    scrollToIndex(parseInt(currentUser.rank) - 5)
+                    scrollToIndex(parseInt(currentUser.rank) - 4)
                     setFloatView(false)
                   } else {
                     rootStore.ToasterStore.addSnackbar(
@@ -543,11 +541,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       SnackbarDuration.MEDIUM,
                     )
                   }
+                  // else if (currentUser.rank === null) {
+                  //   // navigation.navigate('LeaderboardUserModal', { currentUser: currentUser, gameType })
+                  // }
                 }}
                 style={styles.floatView}
                 activeOpacity={0.9}
               >
-                <View style={styles.MRB12}>
+                <View>
                   <Svg height={56} width={Device.screenWidth - 40}>
                     <Defs>
                       <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -577,7 +578,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         </Text>
                       </View>
                       <View style={styles.FourthItemRowContent}>
-                        <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
+                        <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
                         {currentUser.prize === '' ? (
                           <Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>
                         ) : (
@@ -598,8 +599,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onChange={event => onChange(event)}
             customCancelButtonIOS={props1 => null}
             customHeaderIOS={props1 => null}
-            pickerContainerStyleIOS={{ padding: 15, paddingBottom: 0 }}
-            modalStyleIOS={{ justifyContent: 'center' }}
+            pickerContainerStyleIOS={styles.DatePickerContainer}
+            modalStyleIOS={styles.DatePickerModalStyle}
             isVisible={isDatePickerVisible}
             date={new Date(date)}
             mode="date" // always date because using custom time picker
@@ -616,27 +617,17 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onCancel={hideDatePicker}
           />
           {show && Device.isIOS && (
-            <View style={{ backgroundColor: colors.palette.white, position: 'absolute', bottom: 0, width: '100%' }}>
+            <View style={styles.IosPickerContainer}>
               <View
-                style={{
-                  backgroundColor: colors.palette.whiteF8,
-                  height: 44,
-                  justifyContent: 'space-between',
-                  padding: 9,
-                  flexDirection: 'row',
-                }}
+                style={styles.IosPickerHeaderContainer}
               >
                 <Text
-                  style={{
-                    fontSize: 15,
-                    color: colors.palette.grey8B,
-                    paddingLeft: 11,
-                  }}
+                  style={styles.PickerType}
                 >
                   {leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
                 </Text>
                 <Text
-                  style={{ fontSize: 15, color: colors.palette.blueAFF }}
+                  style={styles.DoneButton}
                   onPress={() => selectionDone(selectedIndexPicker)}
                 >
                   Done

@@ -1,11 +1,10 @@
+import { images } from '@utils'
 import * as React from 'react'
-import { Image, View, Animated } from 'react-native'
-
+import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
+import { Animated, View } from 'react-native'
+import { CustomImage } from '../custom-image/custom-image'
 import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
-import { forwardRef, useImperativeHandle, useCallback, useRef } from 'react'
-import { Device, images } from '@utils'
-import { CustomImage } from '../custom-image/custom-image'
 
 export const icons = {
   // 'avatar-0': images['image_avatar_0'],

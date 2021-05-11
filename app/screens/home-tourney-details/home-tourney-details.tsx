@@ -21,12 +21,6 @@ import { images } from '@utils'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 import { translate } from '../../i18n'
 
-const satellitesIcon = images['image_satellites']
-const gameCardsIcon = images['image_game_cards']
-const userIcon = images['image_user']
-const gobletIcon = images['image_goblet']
-const tablesIcon = images['image_tables']
-
 const Tab = createMaterialTopTabNavigator()
 
 const customProps = {
@@ -222,7 +216,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           >
             {satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
-                <CustomImage source={satellitesIcon} style={styles.SatellitesIconStyle} />
+                <CustomImage source={images['image_satellites']} style={styles.SatellitesIconStyle} />
                 <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
               </View>
             )}
@@ -280,22 +274,22 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     () => [
       {
         name: 'Details',
-        icon: gameCardsIcon,
+        icon: images['image_game_cards'],
         Screen: Details,
       },
       {
         name: 'Entries',
-        icon: userIcon,
+        icon: images['image_user'],
         Screen: Entries,
       },
       {
         name: 'Prize',
-        icon: gobletIcon,
+        icon: images['image_goblet'],
         Screen: Prize,
       },
       {
         name: 'Tables',
-        icon: tablesIcon,
+        icon: images['image_tables'],
         Screen: Tables,
       },
     ],

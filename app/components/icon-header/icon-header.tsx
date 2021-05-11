@@ -1,9 +1,8 @@
+import { Icon } from '@theme'
 import * as React from 'react'
-import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native'
-
+import { TouchableOpacity } from 'react-native'
 import { IconHeaderProps } from './icon-header.props'
 import { styles } from './icon-header.styles'
-import { colors, Icon } from '@theme'
 
 export const IconHeader: React.FunctionComponent<IconHeaderProps> = (props) => {
   const { icon, style, disabled, onPress, color, size } = props

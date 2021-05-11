@@ -1,12 +1,12 @@
-import React, { memo, useMemo, FunctionComponent as Component, useRef, useCallback } from 'react'
-import { FlatList, SectionList, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { styles } from './tourney-list.styles'
-import { colors, Icon } from '@theme'
 import { GenericErrorLottie, LoadProgress } from '@components'
+import { useNavigation } from '@react-navigation/native'
+import { colors, Icon } from '@theme'
+import { images } from '@utils'
+import React, { FunctionComponent as Component, memo, useCallback, useMemo } from 'react'
+import { FlatList, Text, View } from 'react-native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 import { translate } from '../../i18n'
-import { images } from '@utils'
+import { styles } from './tourney-list.styles'
 
 export interface TourneysListProps {
   tourneyList?: any

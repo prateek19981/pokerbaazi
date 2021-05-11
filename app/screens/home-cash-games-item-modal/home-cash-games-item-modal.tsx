@@ -26,13 +26,6 @@ import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
 import { IconHighlightActiveTable } from '../../components/icon-highlight-active-table/icon-highlight-active-table'
 
-const BlindsIcon = images['blinds-icon']
-const PlayerLogo = images['player-logo-icon']
-const StakesIcon = images['stakes-icon']
-const Anonymous = images['anonymous-available-icon']
-const Rit = images['rit-icon']
-const Straddle = images['straddle-icon']
-
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
   { title: 'Run it twice', key: 'runItTwice' },
@@ -195,19 +188,19 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isStraddle && (<CustomImage source={Straddle} height={16} width={16}/>)}
+              {isStraddle && (<CustomImage source={images['straddle-icon']} height={16} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isRIT && (<CustomImage source={Rit} height={13} width={32}/>)}
+              {isRIT && (<CustomImage source={images['rit-icon']} height={13} width={32}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isAnonymous && (<CustomImage source={Anonymous} height={17} width={16}/>)}
+              {isAnonymous && (<CustomImage source={images['anonymous-available-icon']} height={17} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
           </View>
@@ -350,7 +343,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={BlindsIcon} height={18} width={18}/>
+                <CustomImage source={images['blinds-icon']} height={18} width={18}/>
                 <Text style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(item.smallBlind, true, false, true)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, true)}
                 </Text>
@@ -359,7 +352,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={PlayerLogo} height={18} width={18} />
+                <CustomImage source={images['player-logo-icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.playersCount}
                   {item && item.playersCount > 0}
@@ -369,7 +362,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={StakesIcon} height={18} width={18} />
+                <CustomImage source={images['stakes-icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</Text>
               </View>
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>

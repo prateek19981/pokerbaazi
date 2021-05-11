@@ -1,16 +1,14 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './tourney-header.styles'
-import { colors, Icon } from '@theme'
-import { GameTableTournamentHeaderProps } from './tourney-header.props'
-import { convertNumberToCommasKLC, images } from '@utils'
-import Preset from './tourney-header.presets'
-import { BlurView } from "expo-blur"
-import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { useStores } from '@models'
+import { Icon } from '@theme'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { BlurView } from "expo-blur"
+import React, { FunctionComponent as Component, memo } from 'react'
+import { Text, View } from 'react-native'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
-
-const cup = images['image_cup']
+import Preset from './tourney-header.presets'
+import { GameTableTournamentHeaderProps } from './tourney-header.props'
+import { styles } from './tourney-header.styles'
 
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 
@@ -104,7 +102,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 <Text style={styles.Contents}>{rank}</Text>
               </View>
               <View style={styles.PrizeAmtContainer}>
-                <CustomImage style={styles.CupImage} source={cup} />
+                <CustomImage style={styles.CupImage} source={images['image_cup']} />
                 <Text style={[styles.Contents, styles.ContentValue]}>{formatPrizeAmount}</Text>
               </View>
               <View style={styles.EntrantsContainer}>
