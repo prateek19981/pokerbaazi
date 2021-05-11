@@ -146,7 +146,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 {customProps.titleOne}
               </Text>
             </View>
-            <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
+            <Text numberOfLines={1} ellipsizeMode='tail' style={[styles.TitleText, styles.TitleTextTwo, { color: customProps.contentTextColor }]}>
               {customProps.titleTwo}
             </Text>
           </View>

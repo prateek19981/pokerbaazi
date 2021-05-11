@@ -5,10 +5,10 @@ import { Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
 import TotalPoints from './assets/points-icon.svg'
 import Prize from './assets/prize-icon.svg'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
@@ -16,8 +16,6 @@ import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import moment from 'moment'
 import { CustomImage } from '../../components/custom-image/custom-image'
-
-const totalWinning = images['image_total_winnings']
 
 export interface DrawerLeaderboardUserProps {
   route: {
@@ -63,7 +61,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     ],
     gameType !== 'cash' && (
       [
-        { value: dataName.totalWinnings, title: 'Total Winnings', img: totalWinning, isAmount: true },
+        { value: dataName.totalWinnings, title: 'Total Winnings', img: images['image_total_winnings'], isAmount: true },
         { value: dataName.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon }
       ]
     ),

@@ -11,7 +11,6 @@ import { images } from '@utils'
 import moment from 'moment'
 import { translate } from '../../../i18n'
 
-const noResultsImage = images['image_no_private_tables']
 const ANIMATION_DURATION = 250
 
 const ITEM_HEIGHT = 125
@@ -177,7 +176,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
       detail={translate(`emptyStateMessages.noInviteTransaction`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_private_tables']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}

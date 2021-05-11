@@ -29,8 +29,6 @@ const useRequestAnimationFrames = () => {
   }, [])
 }
 
-const showCardIcon = images['show-card-icon']
-
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
@@ -194,7 +192,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           activeOpacity={1}
         >
           <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight={false} style={styles.Card} />
-          <CustomImage ref={showCardIconRef} source={showCardIcon} style={styles.ShowCardIcon}/>
+          <CustomImage ref={showCardIconRef} source={images['show-card-icon']} style={styles.ShowCardIcon}/>
         </TouchableOpacity>
       </Animated.View>
     </>

@@ -1,15 +1,13 @@
+import { Carousel, Pagination } from '@components'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { colors } from '@theme'
+import { deeplinkNavigate, images } from '@utils'
 import * as React from 'react'
 import { memo, useCallback } from 'react'
-import { Dimensions, View, ViewStyle, TouchableOpacity } from 'react-native'
-import { CardView, Carousel, Pagination } from '@components'
-import { styles } from './tiny-carousel.styles'
+import { Dimensions, TouchableOpacity, View, ViewStyle } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
-import { images, deeplinkNavigate } from '@utils'
-import { colors } from '@theme'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
-
-const banner = images['image_banner']
+import { styles } from './tiny-carousel.styles'
 
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>

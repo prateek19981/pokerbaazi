@@ -8,13 +8,6 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { CashGameVariants } from '../../../../models/constants'
 import { translate } from '@translate'
 
-const blindsIcon = images['image_cash_games_blinds_icon']
-const playersIcon = images['image_cash_games_players_icon']
-const buyInIcon = images['image_cash_games_buy_in_icon']
-const shareIcon = images['image_share']
-const timerIcon = images['image_timer_left']
-const deleteIcon = images['image_red_delete']
-
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isTouchable = false, isPlaceholder, sharePrivateTable, modalShow, isShareableContent = true } = props
   const {
@@ -55,14 +48,14 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                     {/* <Text style={styles.TimerText} >6 hrs 30m left</Text> */}
                     {/* </View> */}
                     <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
-                      <CustomImage source={deleteIcon} style={styles.DeleteIcon} />
+                      <CustomImage source={images['image_red_delete']} style={styles.DeleteIcon} />
                     </TouchableOpacity>
                   </View>}
                 <View style={styles.Content} >
                   <View style={styles.TopContent}>
                     <CustomImage
                       style={styles.ContentIcon}
-                      source={blindsIcon}
+                      source={images['image_cash_games_blinds_icon']}
                     />
                     <Text style={styles.ContentValue}>
                       {getContentValue(item)}
@@ -73,7 +66,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                     <View style={styles.MiddleContent}>
                       <CustomImage
                         style={styles.ContentIcon}
-                        source={playersIcon}
+                        source={images['image_cash_games_players_icon']}
                       />
                       <Text style={styles.ContentValue}>
                         {item && playersCount}
@@ -83,7 +76,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                   <View style={styles.BottomContent}>
                     <CustomImage
                       style={styles.ContentIcon}
-                      source={buyInIcon}
+                      source={images['image_cash_games_buy_in_icon']}
                     />
                     <Text
                       style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
@@ -94,7 +87,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               {isShareableContent &&
                 <TouchableOpacity activeOpacity={0.5} onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
                   <Text style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</Text>
-                  <CustomImage source={shareIcon} style={styles.shareIcon} />
+                  <CustomImage source={images['image_share']} style={styles.shareIcon} />
                 </TouchableOpacity>}
             </View>
           </>

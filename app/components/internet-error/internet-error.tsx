@@ -4,8 +4,6 @@ import { styles } from './internet-error.styles'
 import { CustomImage } from '../custom-image/custom-image'
 import { images } from '@utils'
 
-const noInternetConnection = images['image_no_internet_connection']
-
 export interface InternetConnectionErrorStateProps {
   onPress?: any,
   title?: string
@@ -30,7 +28,7 @@ export const InternetError: React.FunctionComponent<InternetConnectionErrorState
 
   return (
     <View style={styles.Container}>
-      <CustomImage style={styles.NoConnectionImage} source={noInternetConnection} />
+      <CustomImage style={styles.NoConnectionImage} source={images['image_no_internet_connection']} />
       <Text style={styles.ErrorTitle}>{title}</Text>
       <Text style={styles.ErrorDetail}>{`${detail} `}
         <Text onPress={onPress} style={styles.TryAgain}>{actionText}</Text>

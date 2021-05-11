@@ -18,7 +18,6 @@ import { URL } from '../static-screen-urls'
 import { translate } from '../../i18n'
 
 const Tab = createMaterialTopTabNavigator()
-const failedImage = images['image_no_internet']
 
 export interface MainTourneyProps {
   navigation: any
@@ -243,7 +242,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                     ? <GenericErrorLottie
                       detail={translate(`emptyStateMessages.noInternetAvailable`)}
                       actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      lottieSource={failedImage}
+                      lottieSource={images['image_no_internet']}
                       isLottie={false}
                       isImage={true}
                       onPress={fetchData}

@@ -7,8 +7,6 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
-const guestAutoLogout = images['image_guest_auto_logout']
-const pokerBaaziLogo = images['image_pokerbaazi_logo']
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export interface GuestAutoLogoutProps { }
@@ -28,7 +26,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
     <View style={styles.Wrapper}>
       <StatusBar hidden={isFocused}/>
       <View style={styles.LogoContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
+        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
         <Icon name={'pokerbaazi-text'} size={24} color={colors.palette.white} />
       </View>
       <Text style={styles.ErrorTitle}>Logged Out</Text>

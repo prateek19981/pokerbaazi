@@ -15,7 +15,6 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { translate } from '../../../../i18n'
 
 const ScreenID = 'WithdrawalsMyTransaction'
-const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 106
 
 export interface WithdrawalsScreenProps {
@@ -104,7 +103,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

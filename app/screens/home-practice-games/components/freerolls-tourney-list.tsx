@@ -22,8 +22,6 @@ const styles = StyleSheet.create({
 
 })
 
-const failedImage = images['image_no_internet']
-
 export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListProps> = observer((props) => {
   const store = useStores()
 
@@ -64,7 +62,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
         ? <GenericErrorLottie
           detail={translate(`emptyStateMessages.noInternetAvailable`)}
           actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-          lottieSource={failedImage}
+          lottieSource={images['image_no_internet']}
           onPress={fetchData}
           isLottie={false}
           isImage={true}

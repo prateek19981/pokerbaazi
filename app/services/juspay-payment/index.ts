@@ -61,7 +61,7 @@ export const useJuspaySdk = (screenId, store) => {
 
   const getCardType = useCallback((cardNo = '') => {
     const { type } = cardType((cardNo || '').substr(0, 4))[0] || {}
-    return type.toUpperCase()
+    return type ? type.toUpperCase() : ''
   }, [])
 
   const getPaymentPayLoad = useCallback(() => {

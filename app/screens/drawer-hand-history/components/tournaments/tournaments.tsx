@@ -14,8 +14,6 @@ import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { translate } from '@translate'
 
-const Cash = images['image_cash']
-const noResultsImage = images['image_no_results']
 const ScreenID = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
@@ -96,7 +94,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
       detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
       actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
       onPress={() => { navigation.navigate('Home') }}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />
@@ -164,7 +162,7 @@ const TournamentListItem = (props) => {
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <CustomImage style={styles.CashImage} source={Cash}/>
+            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

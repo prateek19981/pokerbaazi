@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useEffect, useMemo } from 'react'
-import { Modal, Text, TouchableOpacity, View, Platform } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
-import { styles } from './date-picker.style'
+import React, { FunctionComponent } from 'react'
+import { Modal, Platform, Text, TouchableOpacity, View } from 'react-native'
 import { DatePickerProps } from './date-picker.props'
+import { styles } from './date-picker.style'
 
 export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
   const { onDateChange, date, iosMode = 'date', androidMode = 'calendar', showPicker, onBackDropOrCancel, onDone, minDate, maxDate } = props

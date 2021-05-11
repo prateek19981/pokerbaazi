@@ -1,13 +1,12 @@
 import * as React from 'react'
-import { useEffect, useRef, useImperativeHandle, forwardRef, ForwardedRef } from 'react'
-import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { useRef, useImperativeHandle, forwardRef, ForwardedRef } from 'react'
+import { View, ViewStyle } from 'react-native'
 import { styles } from './loader.style'
 import Reanimated, {
   Clock,
   Value,
   Easing,
   block,
-  debug,
   startClock,
   set,
   stopClock,

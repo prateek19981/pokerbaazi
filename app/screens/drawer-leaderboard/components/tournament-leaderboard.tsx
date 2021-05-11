@@ -24,7 +24,6 @@ import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 export interface TourneyLeaderboard {}
 
 const ITEM_HEIGHT = 274
-const noResultsImage = images['image_no_leaderboard']
 const ScreenID = 'tournamentLeaderboard'
 
 export interface TournamentLeaderboardProps {
@@ -107,7 +106,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     <GenericErrorLottie
       title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
       detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_leaderboard']}
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.noTourneyLeaderBoardAvailableActiontext`)}

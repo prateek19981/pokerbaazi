@@ -5,7 +5,7 @@ export interface CardViewProps {
   children: React.ReactNode,
   style?: ViewStyle | ViewStyle[],
   disabled?: boolean,
-  onPress?: () => void,
+  onPress?: (param?) => void,
   speed?: number,
   shadowRatio?: number
   isShowAnimation?: boolean,

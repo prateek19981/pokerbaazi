@@ -22,7 +22,6 @@ export interface CreateTableProps {
   }
 }
 
-const checkedIcon = images['image_blue_tick']
 const customProps = {
   title: translate(`privateTable.createPrivateTableTitle`),
 }
@@ -244,7 +243,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                               <CustomImage
                                 ref={ref => {
                                   imagesRef[item.key][i] = ref }}
-                                source={checkedIcon}
+                                source={images['image_blue_tick']}
                                 style={[
                                   styles.CheckedIcon,
                                   option.selected ? styles.Active : styles.InActive

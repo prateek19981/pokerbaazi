@@ -20,7 +20,6 @@ export interface RewardsScreenProps {
 
 const ScreenID = 'RewardsMyTransaction'
 const ITEM_HEIGHT = 100
-const noResultsImage = images['image_no_results']
 
 export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() => {
 
@@ -92,7 +91,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
-      lottieSource={noResultsImage}
+      lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
     />

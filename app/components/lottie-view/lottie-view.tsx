@@ -4,7 +4,6 @@ import RealLottieView from 'lottie-react-native'
 import { Device, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const stub = images['image_stub']
 export interface AnimationObject {
   v: string
   fr: number
@@ -71,7 +70,7 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((prop
 
   return Device.isExpo ? (
     <View style={props.style}>
-      <CustomImage style={{ width: '100%', height: '100%' }} source={stubImage || stub} />
+      <CustomImage style={{ width: '100%', height: '100%' }} source={stubImage || images['image_stub']} />
     </View>
   ) : (
     <RealLottieView {...props} ref={lottieRef} />

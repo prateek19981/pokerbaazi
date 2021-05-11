@@ -32,11 +32,6 @@ export interface HomePrivateGamesProps {
   }
 }
 
-const createIcon = images['image_create']
-const joinIcon = images['image_join']
-const noResultsImage = images['image_no_private_tables']
-const failedImage = images['image_no_internet']
-
 const buttonActiveOpacity = 0.6
 
 const customProps = {
@@ -229,7 +224,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={translate(`emptyStateMessages.noPrivateTablesHeading`)}
         detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
-        lottieSource={noResultsImage}
+        lottieSource={images['image_no_private_tables']}
         isLottie={false}
         isImage={true}
         onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }}
@@ -306,11 +301,11 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <View style={styles.ActionButtonWrapper} >
         <TouchableOpacity onPress={handleNavigateToCreateTableModal} activeOpacity={0.5} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
-          <CustomImage source={createIcon} style={styles.Icon} />
+          <CustomImage source={images['image_create']} style={styles.Icon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} activeOpacity={0.5} style={styles.ActionButton}>
           <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
-          <CustomImage source={joinIcon} style={styles.Icon} />
+          <CustomImage source={images['image_join']} style={styles.Icon} />
         </TouchableOpacity>
       </View>
       {isLoading
@@ -319,7 +314,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}
             actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-            lottieSource={failedImage}
+            lottieSource={images['image_no_internet']}
             isLottie={false}
             isImage={true}
             onPress={fetchData}

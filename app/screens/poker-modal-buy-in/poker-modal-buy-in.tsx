@@ -11,8 +11,6 @@ import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
 
-const chips = images['image_chips']
-const checkboxIcon = images['image_checkbox_icon']
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
 const PokerModalBuyInComponent = memo(
@@ -226,7 +224,7 @@ const PokerModalBuyInComponent = memo(
           <View style={styles.Header}>
             <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={chips} />
+              <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
                 {`${gameSmallBlind}/${gameBigBlind} `}
                 ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})

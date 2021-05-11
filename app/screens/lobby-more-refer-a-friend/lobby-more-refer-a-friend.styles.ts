@@ -14,6 +14,36 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  TabBarStyle: {
+    elevation: 4.5,
+    height: 43,
+    backgroundColor: colors.palette.white,
+    borderRadius: 0,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    marginBottom: 10
+    // borderWidth: 1
+  } as ViewStyle,
+
+  IndicatorStyle: {
+    height: 3,
+    width: 80,
+    backgroundColor: colors.palette.blue04,
+    marginHorizontal: (Device.screenWidth / 5 - 10) / 8,
+  } as ViewStyle,
+
+  NavigatorIconStyle: {
+    // borderWidth: 2
+    // height: 20,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+  } as ViewStyle,
+
   Wrapper: {
     backgroundColor: colors.palette.white,
     justifyContent: 'center',
@@ -45,6 +75,10 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     justifyContent: 'center',
     alignItems: 'center',
+    fontFamily: fonts.regular,
+    textTransform: 'capitalize',
+    width: Device.screenWidth / 4,
+    textAlign: 'center'
   } as TextStyle,
 
   ForgotPasswordView: {

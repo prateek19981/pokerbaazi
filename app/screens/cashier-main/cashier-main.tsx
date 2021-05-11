@@ -1,5 +1,9 @@
+import { useStores } from '@models'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { observer } from 'mobx-react-lite'
 import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Animated, Easing, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
@@ -7,21 +11,11 @@ import LockIcon from './assets/lock-icon.svg'
 import CoinSummary from './assets/coins-summary.svg'
 
 import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
-
-import { useStores } from '@models'
-
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
+import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
+import { DialogStateEnum } from '../../models/constants'
 import { translate } from '../../i18n'
-
-const cashGamesBuyInIcon = images['image_cash_games_buy_in_icon']
-const info = images['image_info']
-const chip = images['image_chip']
 
 export interface CashierMain {}
 
@@ -29,6 +23,7 @@ const ScreenID = 'CahierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
+  const [loader, setLoader] = useState(true)
   const [value, onChangeText] = useState('')
   const [isPullToRefresh, setPullToRefreshBool] = useState(false)
   let [isFieldActive, setIsFieldActive] = useState(false)
@@ -36,7 +31,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
-  const { getKycRemainingSteps, kycRemainingSteps, isLoadingKYCDetails } = store.UserStore
+  const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
   const {
     getCashierData,
     showDialog,
@@ -44,30 +39,21 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     claimPracticeChips,
     isPracticeChipsClaimed,
     updateLoadingStatus,
-    isLoading
   } = store.CashierStore
   const { isLoggedIn, avatarImage, sessionId } = store.AuthDetails
-  const { personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
-  const nextApiWait = useRef(null)
+  const { personalInformation, getProfileDetails } = store.UserStore
 
   useToaster(ScreenID, store.CashierStore)
   useToaster(ScreenID, store.UserStore)
 
-  const initCashierInfo = async () => {
+  const initCashierInfo = async (isPullToRefresh = false) => {
+    const loaderSetter = isPullToRefresh ? setPullToRefreshBool : setLoader
+    loaderSetter(true)
     await getCashierData(ScreenID, true)
     await getKycRemainingSteps(ScreenID)
     await getProfileDetails(ScreenID, ['personal_info'])
+    loaderSetter(false)
   }
-
-  useEffect(() => {
-    if (isPullToRefresh && !(isLoading || isLoadingKYCDetails || isLoadingProfileDetails)) {
-      nextApiWait.current = setTimeout(() => {
-        setPullToRefreshBool(false)
-      }, 250)
-    } else if (nextApiWait.current) {
-      clearInterval(nextApiWait.current)
-    }
-  }, [isLoading, isLoadingProfileDetails, isLoadingKYCDetails])
 
   const openWithdrawableModal = () => {
     showDialog(
@@ -131,13 +117,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       await initCashierInfo()
     })()
     return () => {
-      setTimeout(() => { updateLoadingStatus(true) }, 500)
+      setTimeout(() => { setLoader(true) }, 500)
     }
   }, []))
 
   const onRefresh = useCallback(async () => {
-    setPullToRefreshBool(true)
-    await initCashierInfo()
+    await initCashierInfo(true)
   }, [])
 
   const onNavigation = () => {
@@ -244,9 +229,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             <View style={styles.CardViewContent}>
               <View style={styles.FieldTextContainer}>
                 <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
-                  <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                  <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
                   <Text numberOfLines={1} style={styles.ContentText}>Withdrawable</Text>
-                  <CustomImage style={styles.InfoIcon} source={info} />
+                  <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </TouchableOpacity>
                 {!!kycRemainingSteps.kycRemainingStep && (
                   <TouchableOpacity
@@ -268,12 +253,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <TouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage
                   style={styles.BuyInIcon}
-                  source={cashGamesBuyInIcon}
+                  source={images['image_cash_games_buy_in_icon']}
                 />
                 <Text numberOfLines={1} style={styles.ContentText}>Real Cash Bonus</Text>
                 <CustomImage
                   style={styles.InfoIcon}
-                  source={info}
+                  source={images['image_info']}
                 />
               </TouchableOpacity>
               <View>
@@ -316,9 +301,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             <View style={styles.CardViewContent}>
               <View style={styles.FieldTextContainer}>
                 <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
-                  <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                  <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
                   <Text numberOfLines={1} style={[styles.ContentText, styles.FieldLabelContainer]}>Commission Balance</Text>
-                  <CustomImage style={styles.InfoIcon} source={info} />
+                  <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => { onWithdraw(true) }}
@@ -355,9 +340,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       <View style={styles.BalnceFieldWrapper}>
         <View style={styles.FieldTextContainer}>
           <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
-            {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <CustomImage style={styles.ChipIcon} source={chip} />}
+            {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <CustomImage style={styles.ChipIcon} source={images['image_chip']} />}
             <Text numberOfLines={1} style={styles.ContentText}>{title}</Text>
-            <CustomImage style={styles.InfoIcon} source={info} />
+            <CustomImage style={styles.InfoIcon} source={images['image_info']} />
           </TouchableOpacity>
           {!!infoButtonText && (
             <InfoButton
@@ -506,6 +491,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const renderRightHeaderComponent = () => (
     <TouchableOpacity
+      disabled={loader || isPullToRefresh}
       onPress={onAddCash}
       style={styles.RightComponent}
     >
@@ -521,7 +507,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />
-      {((isLoading || isLoadingKYCDetails || isLoadingProfileDetails) && !isPullToRefresh) ? (
+      {(loader && !isPullToRefresh) ? (
         <LoadProgress visible={true} />
       ) : (
         <ScrollView

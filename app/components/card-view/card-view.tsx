@@ -1,7 +1,7 @@
-import React, { useRef, memo } from 'react'
-import { Alert, Animated, Text, View, TouchableOpacity } from 'react-native'
+import React, { memo, useRef } from 'react'
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
-import { styles, shadow } from './card-view.styles'
+import { shadow, styles } from './card-view.styles'
 
 const MIN_ELEVATION = 1
 const MAX_ELEVATION = 20

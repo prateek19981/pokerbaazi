@@ -6,7 +6,6 @@ import { images } from '@utils'
 import { CustomImage } from '@components'
 
 const buttonActiveOpacity = 0.6
-const checkedIcon = images['image_blue_tick']
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -72,7 +71,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             <Animated.View
               style={[styles.IconContainer, iconContainerStyle]}
             >
-              <CustomImage source={checkedIcon} style={styles.TickIcon} />
+              <CustomImage source={images['image_blue_tick']} style={styles.TickIcon} />
             </Animated.View>
           )}
         </Animated.View>

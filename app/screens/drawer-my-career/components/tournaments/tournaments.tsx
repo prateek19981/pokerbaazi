@@ -14,8 +14,6 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = images['image_cash']
-
 const ScreenId = 'MyCareer.Tournament'
 const filters = [
   { name: 'All', id: 0 },
@@ -128,7 +126,7 @@ export const Tournaments = observer(() => {
 
   const statsInfo = [
     [
-      { value: totalWinnings, title: 'Total Winnings', img: Cash, isAmount: true },
+      { value: totalWinnings, title: 'Total Winnings', img: images['image_cash'], isAmount: true },
       { value: tournamentsWon, title: 'Tournaments Won', svg: Medal }
     ],
     [

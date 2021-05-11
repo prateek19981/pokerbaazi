@@ -36,8 +36,6 @@ import * as KeepAwake from 'expo-keep-awake'
 import LottieMaintenance from './assets/lottie-maintenance.json'
 import LottieUpdate from './assets/lottie-update.json'
 
-const splash = images['image_splash']
-
 /**
  * The duration (ms) for quick animations.
  */
@@ -320,7 +318,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       <Animated.View style={[styles.SplashContainer, animation.Splash]}>
         <FastImage
           style={styles.SplashImage as unknown}
-          source={splash}
+          source={images['image_splash']}
           onLoad={() => setLoaded(true)}
           resizeMode={'contain'}
         />

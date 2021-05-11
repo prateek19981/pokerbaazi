@@ -15,8 +15,6 @@ import TournamentsWon from './assets/tournament-won-icon.svg'
 import moment from 'moment'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = images['image_total_winnings']
-
 export interface LobbyWinnersModalProps {
   route: {
     params: {
@@ -34,7 +32,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   const userName = route.params.userName
   const statsInfo = [
     [
-      { value: userData.totalWinnings, title: 'Total Cashes', img: totalWinning, isAmount: true },
+      { value: userData.totalWinnings, title: 'Total Cashes', img: images['image_total_winnings'], isAmount: true },
       { value: userData.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon },
     ],
     [

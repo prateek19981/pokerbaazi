@@ -10,9 +10,6 @@ import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 
-const chips = images['image_chips']
-const cashEmoji = images['image_cash_emoji']
-
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
   onTopUpPress: (arg) => void
@@ -236,7 +233,7 @@ const PokerModalTopupComponent = memo(
           <View style={styles.Header}>
             <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={chips} />
+              <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
                 {gameSmallBlind}/{gameBigBlind}
                 ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
@@ -320,7 +317,7 @@ const PokerModalTopupComponent = memo(
             <View style={styles.ContentContainer}>
               <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
                 <CustomImage
-                  style={styles.CashEmoji} source={cashEmoji}
+                  style={styles.CashEmoji} source={images['image_cash_emoji']}
                 />
               </View>
               <TextInput
