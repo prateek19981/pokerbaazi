@@ -30,14 +30,9 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
-    // fontWeight: '500',
     color: colors.palette.blue04,
     marginTop: 13
   } as TextStyle,
-
-  Row: {
-    flexDirection: 'row',
-  },
 
   HeaderContentContainer: {
     borderBottomWidth: 10,
@@ -54,6 +49,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  ListHeaderConatiner: {
+    flex: 1,
+    marginBottom: 15
+  } as ViewStyle,
+
+  PlayerHeader: {
+    alignItems: 'flex-start',
+    marginLeft: 15
+  } as ViewStyle,
+
   TextCaption: {
     marginRight: 10,
     fontSize: 12,
@@ -63,14 +68,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   FlatListContentContainer: {
-    // flexGrow: 1 ,
-    marginVertical: 10,
-    paddingBottom: 20
-  } as ViewStyle,
-
-  EmptyList: {
-    flex: 1,
-    alignItems: 'center',
+    flexGrow: 1,
+    marginBottom: 10,
+    // paddingBottom: 10
   } as ViewStyle,
 
   TextPrimaryBlack: {
@@ -78,11 +78,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black54,
     fontFamily: fonts.regular,
   } as TextStyle,
-
-  ItemContainer: {
-    paddingLeft: 20,
-    paddingRight: 20,
-  } as ViewStyle,
 
   LinearGradientContainer: {
     position: 'absolute',
@@ -134,10 +129,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
-
-  MRB12: {
-    // marginBottom: 12,
-  },
 
   TextParagraph: {
     fontSize: 14,
@@ -210,6 +201,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  TopWinnerPoints: {
+    position: 'absolute',
+    top: 110,
+    alignSelf: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   BadgeView: {
     marginTop: 6,
   } as ViewStyle,
@@ -229,54 +227,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  TournamentFilterText: {
-    fontSize: 12,
-    textAlign: 'left',
-    lineHeight: 17,
-    color: colors.palette.blue04,
-  } as TextStyle,
-
-  ActiveTournamentFilterText: {
-    fontSize: 12,
-    textAlign: 'left',
-    lineHeight: 17,
-    color: colors.palette.white,
-  } as TextStyle,
-
-  TournamentFilterView: {
-    flex: 1,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: colors.palette.blue04,
-    borderRadius: 100,
-    marginLeft: 10,
-    marginVertical: 8,
-  } as ViewStyle,
-
-  ActiveTournamentFilterView: {
-    flex: 1,
-    padding: 10,
-    backgroundColor: colors.palette.blue04,
-    borderRadius: 100,
-    marginLeft: 10,
-    marginVertical: 8,
-  } as ViewStyle,
-
   WinnerTopContainer: {
     marginTop: 9,
     justifyContent: 'center',
   } as ViewStyle,
 
   floatView: {
-    position: 'absolute',
-    bottom: 40,
+    height: 56,
+    borderRadius: 6,
     alignSelf: 'center',
-  } as ViewStyle,
-
-  NoDataAvailable: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
   } as ViewStyle,
 
   MR10: {
@@ -323,13 +282,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
 
-  TopUserPoints: {
-    position: 'absolute',
-    top: 110,
-    alignSelf: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
   ButtonContainer: {
     marginTop: 24,
     height: 41,
@@ -367,19 +319,14 @@ export const styles = StyleSheet.create({
     textAlign: 'left'
   } as TextStyle,
 
-  BottomBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyDB,
-  } as ViewStyle,
-
-  PickerContainer: {
+  IosPickerContainer: {
     backgroundColor: colors.palette.white,
     position: 'absolute',
     bottom: 0,
     width: '100%'
   } as ViewStyle,
 
-  PickerHeaderContainer: {
+  IosPickerHeaderContainer: {
     backgroundColor: colors.palette.whiteF8,
     height: 44,
     justifyContent: 'space-between',
@@ -387,46 +334,24 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  PickerTypeText: {
+  PickerType: {
     fontSize: 15,
     color: colors.palette.grey8B,
     paddingLeft: 11,
   } as TextStyle,
 
-  PickerDone: {
+  DoneButton: {
     fontSize: 15,
     color: colors.palette.blueAFF
   } as TextStyle,
 
-  ViewContainer: {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyBF,
-    paddingVertical: 5,
-    marginBottom: 1
+  DatePickerContainer: {
+    padding: 15,
+    paddingBottom: 0
   } as ViewStyle,
 
-  PlaceholderText: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.palette.darkGrey
-  } as TextStyle,
-
-  InputAndroidPicker: {
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    color: colors.palette.darkGrey,
-    marginBottom: 0,
-    // borderBottomWidth: 1,
-    // borderBottomColor: colors.palette.greyDB,
-    height: 24
-  } as TextStyle,
-
-  InputAndroidContainer: {
-    zIndex: 10,
-    marginRight: 40,
-    borderWidth: 1,
-    borderColor: colors.palette.transparent
+  DatePickerModalStyle: {
+    justifyContent: 'center'
   } as ViewStyle,
 
 })
