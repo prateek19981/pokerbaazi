@@ -1,0 +1,14 @@
+export interface ListItemProps {
+  index: number
+  gameType: string
+  username: string
+  rank: number
+  points: number
+  prize: string
+}
+
+export interface UserListProps {
+  floatView: boolean
+  setFloatView: (value: boolean) => void
+  gameType: string
+}

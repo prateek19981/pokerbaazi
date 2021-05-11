@@ -67,18 +67,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  FlatListContentContainer: {
-    flexGrow: 1,
-    marginBottom: 10,
-    // paddingBottom: 10
-  } as ViewStyle,
-
-  TextPrimaryBlack: {
-    fontSize: 14,
-    color: colors.palette.black54,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
   LinearGradientContainer: {
     position: 'absolute',
     top: 0,
@@ -129,34 +117,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
-
-  TextParagraph: {
-    fontSize: 14,
-    color: colors.palette.black00,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  TextPrimary: {
-    fontSize: 14,
-    color: colors.palette.black00,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  TextPrimaryLevel: {
-    fontSize: 14,
-    color: colors.palette.black54,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  CardContainer: {
-    flex: 1,
-    height: 56,
-    flexDirection: 'row',
-    backgroundColor: colors.palette.white,
-    borderRadius: 6,
-    marginBottom: 12,
-    marginHorizontal: 20
-  } as ViewStyle,
 
   PrizeIcon: {
     width: 16,
