@@ -2,7 +2,7 @@ import axios from 'axios'
 import { getGeneralApiProblem } from './api-problem'
 
 import * as ApiConstants from './api-constants'
-import { getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
+import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
 
 const responseTransformer = (res, transformResponse) => {
@@ -29,6 +29,8 @@ const responseTransformer = (res, transformResponse) => {
 }
 
 const MAX_RETRY = 2
+// This time is in ms and decides how many ms before expiration token should be refreshed
+const REFRESH_TOKEN_TIME = 60 * 1000
 
 interface Options {
   transformRequest?: Function,
@@ -55,13 +57,18 @@ class ApiService {
   axiosClient
 
   private readonly unauthApiCount: {}
+  private tokenExpirationTime: number
 
   /**
    *
    */
   constructor(authToken = '') {
-    if (authToken) ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
+    if (authToken) {
+      ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
+      this.setTokenExpirationTime().then(() => {})
+    }
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
+    this.tokenExpirationTime = +new Date()
     this.unauthApiCount = {}
     this.configureInterceptors()
   }
@@ -85,9 +92,24 @@ class ApiService {
   }
 
   /**
+   *
+   * To set token expiration time
+   * @memberof ApiService
+   */
+  setTokenExpirationTime = async () => {
+    const { issuedAtTime, expirationTime } = await getDecodedToken()
+    const exipryTime = +new Date(expirationTime || '') - +new Date(issuedAtTime || '')
+    const localExipry = +new Date() + exipryTime
+    this.tokenExpirationTime = localExipry
+  }
+
+  /**
    * Updates the auth token
    */
   updateAuthToken = (token: string) => {
+    if (token) {
+      this.setTokenExpirationTime().then(() => {})
+    }
     this.axiosClient.defaults.headers.common.Authorization = `Bearer ${token}`
   }
 
@@ -147,8 +169,14 @@ class ApiService {
    * @memberof ApiService
    */
   configureInterceptors = () => {
-    this.axiosClient.interceptors.request.use((request) => this.requestHandler(request))
-
+    this.axiosClient.interceptors.request.use(async (request) => {
+      if (this.tokenExpirationTime - +new Date() < REFRESH_TOKEN_TIME) {
+        const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
+        request.headers.common.Authorization = 'Bearer ' + idToken
+        this.updateAuthToken(idToken)
+      }
+      return this.requestHandler(request)
+    })
     this.axiosClient.interceptors.response.use(
       (response) => this.successHandler(response),
       (error) => this.errorHandler(error),
