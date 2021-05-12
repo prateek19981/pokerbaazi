@@ -24,7 +24,11 @@ export const setRootNavigation = (ref: React.RefObject<NavigationContainerRef>) 
 /**
  * Gets the current screen from any navigation state.
  */
-export function getActiveRouteName(state: NavigationState | PartialState<NavigationState>) {
+export function getActiveRouteName(state: NavigationState | PartialState<NavigationState> | undefined): string {
+  if (!state || typeof state.index !== 'number') {
+    return 'Unknown'
+  }
+
   const route = state.routes[state.index]
 
   // Found the active route -- return the name

@@ -63,7 +63,6 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('tabPress', e => {
-      console.log(store.NavigationState.currentRouteName)
       if (store.NavigationState.currentRouteName !== 'More') {
         Hansel.trackEvent('more_tab_press', { userId: store.AuthDetails.userId, username: store.AuthDetails.userNickname })
       }
