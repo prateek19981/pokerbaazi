@@ -3,6 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+
 const AmountDepositStore = types.model('AmountDepositStore', {
   amountBalance: types.string,
   amountWithdrawal: types.string,

@@ -1,10 +1,8 @@
-import { PickerProps } from '@react-native-community/picker/typings/Picker'
-
 interface PickerItem {
   value: string
   label: string
 }
-export interface CustomPickerProps extends PickerProps{
+export interface CustomPickerProps {
   items: PickerItem[]
   isVisible: boolean
   onBackdropPress?: () => void,

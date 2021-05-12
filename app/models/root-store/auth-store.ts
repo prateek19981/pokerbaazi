@@ -189,8 +189,8 @@ const authSessionActions = (self) => ({
                   throw Error('Failed to fetch user info')
                 }
               } catch (error) {
-                Sentry.log(`Get user info failed error: ${JSON.stringify({ error })}`)
-                // console.log('Failed to fetch user info request', error)
+                Sentry.log(`Get user info failed error: ${error}`)
+                // console.log(`Get user info failed error: ${error}`)
                 yield self.reset(true, false)
                 yield getFirebaseInstance().auth().signOut()
                 yield self.clearUserSession()
@@ -213,7 +213,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
-            Sentry.log(`Get game token failed :${JSON.stringify({ error })}`)
+            Sentry.log(`Get game token failed :${error}`)
             // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
             if (!Device.isRelease && error.message) {
