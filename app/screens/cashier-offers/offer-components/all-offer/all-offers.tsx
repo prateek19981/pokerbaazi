@@ -79,17 +79,17 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
             <Text style={styles.DropDownText1}>Min Deposit</Text>
             <Text style={styles.DropDownText1}>Coins Criteria</Text>
             <Text style={styles.DropDownText1}>Expiry</Text>
-            {moment(item.expireOn).format('yyyy') !== '2099' ? <Text style={{ fontSize: 8 }}/> : null}
+            {moment(item.expireOn).format('yyyy') <= '2098' ? <Text style={{ fontSize: 8 }}/> : null}
           </View>
           <View style={styles.DropDownItem3}>
             <Text style={styles.DropDownText2}>{'\u20B9'}{item.minDeposit}</Text>
             <Text style={styles.DropDownText2}>{item.coinCriteria}</Text>
-            {moment(item.expireOn).format('yyyy') !== '2099'
+            {moment(item.expireOn).format('yyyy') <= '2098'
               ? <>
                 <Text style={styles.DropDownText2}>{moment(item.expireOn).format('MMM D, yyyy')}</Text>
-                <Text style={styles.DropDownText2}>{moment(item.expireOn).format('h A')}</Text>
+                <Text style={styles.DropDownText2}>{moment(item.expireOn).format('h:m A')}</Text>
               </>
-              : <Text style={styles.DropDownText2}> N/A </Text>
+              : <Text style={styles.DropDownText2}>N/A</Text>
             }
           </View>
         </View>
@@ -124,7 +124,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                 backgroundColor={colors.palette.white}
                 overlayColor={colors.palette.transparent}
                 popover={renderPopover()}
-                height={moment(item.expireOn).format('yyyy') !== '2099' ? customProps.dropDownHeight : 70}
+                height={moment(item.expireOn).format('yyyy') <= '2098' ? customProps.dropDownHeight : 70}
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
               >
