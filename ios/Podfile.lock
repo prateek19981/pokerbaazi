@@ -696,6 +696,7 @@ DEPENDENCIES:
   - hermes-engine (~> 0.7.2)
   - hyper-sdk-react (from `../node_modules/hyper-sdk-react`)
   - libevent (from `../node_modules/react-native/third-party-podspecs/libevent.podspec`)
+  - lottie-ios (from `../node_modules/lottie-ios`)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
   - Permission-AppTrackingTransparency (from `../node_modules/react-native-permissions/ios/AppTrackingTransparency`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
@@ -809,7 +810,6 @@ SPEC REPOS:
     - JuspaySafeBrowser
     - JWT
     - libwebp
-    - lottie-ios
     - nanopb
     - OpenSSL-Universal
     - PromisesObjC
@@ -870,6 +870,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/hyper-sdk-react"
   libevent:
     :podspec: "../node_modules/react-native/third-party-podspecs/libevent.podspec"
+  lottie-ios:
+    :path: "../node_modules/lottie-ios"
   lottie-react-native:
     :path: "../node_modules/lottie-react-native"
   Permission-AppTrackingTransparency:
