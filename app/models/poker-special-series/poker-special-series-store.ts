@@ -15,14 +15,14 @@ export const PokerSpecialSeriesModel = types
     },
   }))
   .actions(self => ({
-    fetchSpecialSeries: flow(function*() {
+    fetchSpecialSeries: flow(function*(apiConfigKey) {
       const instance = axios.create({
-        baseURL: config.APP_SPECIAL_SERIES.baseUrl,
-        timeout: config.APP_SPECIAL_SERIES.timeout,
+        baseURL: config[apiConfigKey].baseUrl,
+        timeout: config[apiConfigKey].timeout,
         headers: { 'Cache-Control': 'no-cache' },
       })
       try {
-        const resp = yield instance.get(config.APP_SPECIAL_SERIES.seriesFileName)
+        const resp = yield instance.get(config[apiConfigKey].seriesFileName)
         const response = resp.data
         self.tabsInfo = response.response.data
         self.setLoading(false)

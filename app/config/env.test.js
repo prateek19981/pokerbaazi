@@ -175,6 +175,11 @@ module.exports = {
     seriesFileName: 'special-series/special-series-config-v2.json',
     timeout: 5000,
   },
+  APP_IMPS_SERIES: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    seriesFileName: 'special-series/special-series-2-config-v2.json',
+    timeout: 5000,
+  },
   APP_REMOTE_MAINTENANCE: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     maintenanceFileName: 'app-maintenance.json',
