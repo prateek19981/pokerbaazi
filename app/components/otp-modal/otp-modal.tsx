@@ -1,6 +1,6 @@
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { secureMail, secureMobileNo } from '@utils'
+import { OTPReader, secureMail, secureMobileNo } from '@utils'
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { Clipboard, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
@@ -23,14 +23,32 @@ export const Otp: Component<OtpProps> = memo(props => {
   const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
-  const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
   const setFocus = gotFocus => {
     setHasFocus(gotFocus)
   }
-  const [input, setInput] = useState('')
   const [value, setValue] = useState('')
   const [errorMsg, setErrorMsg] = useState(message)
+
+  const changeText = value => {
+    if (/^\d*$/.test(value)) {
+      setValue(value)
+      onOTPFilled(value)
+    }
+  }
+
+  const listenOTP = () => {
+    OTPReader.startListeningForOtp((otp) => {
+      changeText(otp)
+    })
+  }
+
+  useEffect(() => {
+    listenOTP()
+    return () => {
+      OTPReader.removeListener()
+    }
+  }, [])
 
   useEffect(() => {
     setErrorMsg(message)
@@ -38,43 +56,26 @@ export const Otp: Component<OtpProps> = memo(props => {
 
   useEffect(() => {
     setValue('')
-    setInput('')
     onOTPFilled('')
   }, [resetOTP])
 
   const isFocus = index => {
-    return hasFocus && index === input.length
+    return hasFocus && index === value.length
       ? { borderColor: colors.palette.blue04, borderBottomWidth: 1 }
       : { borderBottomWidth: 1, borderColor: colors.palette.greyBF }
-  }
-
-  const changeText = value => {
-    flag && setFlag(false)
-    if (/^\d*$/.test(value)) {
-      setValue(value)
-      setInput(value.split(''))
-      onOTPFilled(value)
-    }
   }
 
   const copyClipboard = async () => {
     const clipboardContent = await Clipboard.getString()
     let trimmedClipboardContent = clipboardContent.trim()
 
-    if (trimmedClipboardContent.length === 0) {
-      setFlag(false)
-    }
-
     for (let i = 0; i < 6; i++) {
       if (trimmedClipboardContent[i] === 'e') {
         trimmedClipboardContent = ''
-        setFlag(false)
         break
       }
     }
     trimmedClipboardContent.length !== 0 && changeText(trimmedClipboardContent.substring(0, 6))
-
-    setFlag(false)
   }
 
   useEffect(
@@ -84,7 +85,6 @@ export const Otp: Component<OtpProps> = memo(props => {
         if (isFocused) {
           autoFocus.current.focus()
         } else {
-          setInput('')
           setValue('')
           Keyboard.dismiss()
         }
@@ -98,13 +98,12 @@ export const Otp: Component<OtpProps> = memo(props => {
 
   const _onBlur = () => setFocus(false)
 
-  const handleTouchStart = () => setFlag(true)
+  const handleTouchStart = () => {}
 
   return (
     <View style={styles.NumberView}>
       <View style={styles.HiddenTextInputContainer}>
         <TextInput
-          selection={{ start: value.length, end: value.length }}
           style={styles.TextInput}
           maxLength={6}
           keyboardType="number-pad"
@@ -122,20 +121,15 @@ export const Otp: Component<OtpProps> = memo(props => {
           onTouchStart={handleTouchStart}
           underlineColorAndroid={colors.palette.transparent}
           onSubmitEditing={Keyboard.dismiss}
+          pointerEvents={'none'}
         />
       </View>
-      {/* {flag && ( */}
-      {/*  <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}> */}
-      {/*    <Text style={styles.PasteText}>Paste</Text> */}
-      {/*    <View style={styles.ContextText}/> */}
-      {/*  </TouchableOpacity> */}
-      {/* )} */}
       <View style={styles.ContainerView}>
         <View style={styles.TextOutput}>
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
             return (
               <View key={index} style={[(autoFocussed ? styles.OutputView : styles.BoxView), isFocus(index)]}>
-                <Text style={styles.OutputText}>{input[index]}</Text>
+                <Text style={styles.OutputText}>{value[index]}</Text>
               </View>
             )
           })}
@@ -234,9 +228,8 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in
-                  <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
-                </Text>
+                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in</Text>
+                <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
               </View>
             ) : (
               <TouchableOpacity activeOpacity={0.6} onPress={onResendAction}>

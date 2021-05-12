@@ -66,20 +66,22 @@ export const styles = StyleSheet.create({
 
   TimerContainer: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    flexDirection: 'row'
   } as ViewStyle,
 
   NoOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey8B,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   TimerText: {
     color: colors.palette.redC2,
     fontFamily: fonts.regular,
     fontSize: 12,
+    width: 70
   } as TextStyle,
 
   TimerView: {
