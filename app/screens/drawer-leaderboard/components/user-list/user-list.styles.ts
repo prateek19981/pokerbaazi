@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   FistItemRowContent: {
     flex: 0.4,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   SecondItemRowContent: {
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     marginRight: 30,
     // marginLeft: 30,
     marginLeft: 10,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     paddingEnd: 2,
     justifyContent: 'flex-start',
     flexDirection: 'row',
-    overflow: 'hidden'
+    overflow: 'hidden',
   },
 
   LinearGradientText: {
@@ -89,12 +89,117 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 12,
-    marginHorizontal: 20
+    marginHorizontal: 20,
   } as ViewStyle,
 
   PrizeIcon: {
     width: 16,
     height: 16,
     marginRight: 5,
+  },
+
+  // from leaderboard
+  HeaderContentContainer: {
+    borderBottomWidth: 10,
+    borderColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.white,
+    flexDirection: 'row',
+    paddingVertical: 10,
+    justifyContent: 'space-around',
+  } as ViewStyle,
+
+  RankContainer: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PlayerHeader: {
+    alignItems: 'flex-start',
+    marginLeft: 15,
+  } as ViewStyle,
+
+  TextCaption: {
+    marginRight: 10,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  Points: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    lineHeight: 23,
+  } as TextStyle,
+
+  PointsText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    lineHeight: 15,
+  } as TextStyle,
+
+  PrizeText: {
+    position: 'absolute',
+    alignSelf: 'center',
+    top: 60,
+    color: colors.palette.white,
+    fontSize: 14,
+    textAlign: 'right',
+    lineHeight: 20,
+  } as TextStyle,
+
+  TopWinnerView: {
+    flexDirection: 'row',
+    paddingBottom: 20,
+    marginHorizontal: 5,
+  } as ViewStyle,
+
+  WinnerName: {
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 20,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TopWinnerPoints: {
+    position: 'absolute',
+    top: 110,
+    alignSelf: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  BadgeView: {
+    marginTop: 6,
+  } as ViewStyle,
+
+  Badge: {
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  BadgeInnerView: {
+    flex: 1,
+    top: 40,
+  } as ViewStyle,
+
+  BadgeTopWinner: {
+    flex: 1,
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  WinnerTopContainer: {
+    marginTop: 9,
+    justifyContent: 'center',
+    marginBottom: 52,
+  } as ViewStyle,
+
+  MR10: {
+    marginRight: 10,
+  },
+
+  ML20: {
+    marginLeft: -20,
   },
 })
