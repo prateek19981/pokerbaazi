@@ -260,13 +260,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {
-        store.PokerTables.openTables.length
-          ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
-            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-          </TouchableOpacity>
-          : null
-      }
+      {store.PokerTables.openTables.length
+        ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+        : null}
 
       { canRenderModals && sharedComponents.modals }
 
