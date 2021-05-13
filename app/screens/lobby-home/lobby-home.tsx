@@ -6,7 +6,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
 import { colors } from '@theme'
 import { Device, initBranch, trackScreenView } from '@utils'
-
+import { getAppType } from '../../utils/oauth-params'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
@@ -39,6 +39,9 @@ const getMainCardInfo = () => {
   }
 }
 
+const bannerCategory = 4
+const appType = getAppType()
+
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
@@ -63,7 +66,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }, [])
 
   useEffect(() => {
-    isFocused && getNotificationsStatus('Lobby-home')
+    if (isFocused) {
+      store.AppBannersStore.fetchAppBanners(appType, bannerCategory)
+      getNotificationsStatus('Lobby-home')
+    }
   }, [isFocused])
 
   const renderMainItem = useCallback(

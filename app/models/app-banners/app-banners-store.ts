@@ -3,6 +3,7 @@ import axios from 'axios'
 import { config } from '@config'
 import { DATE_FORMAT, Device, getFormattedDate, getMillis, Storage } from '@utils'
 import { Sentry } from '@services'
+import { Api } from '../../services/account-api/network/api'
 
 export const AppBannersModel = types
   .model('AppBanners', {
@@ -25,20 +26,19 @@ export const AppBannersModel = types
     },
   }))
   .actions(self => ({
-    fetchAppBanners: flow(function*() {
-      const instance = axios.create({
-        baseURL: config.APP_REMOTE_BANNERS.baseUrl,
-        timeout: config.APP_REMOTE_BANNERS.timeout,
-        headers: { 'Cache-Control': 'no-cache' },
-      })
+    fetchAppBanners: flow(function*(appType, bannerCategory) {
+      const payload = [
+        { key: 'app_type', value: appType },
+        { key: 'banner_category', value: bannerCategory }
+      ]
       try {
-        const response = yield instance.get(config.APP_REMOTE_BANNERS.bannersFileName)
-        if (response?.data?.homescreenBanner && response.data.homescreenBanner.lastUpdatedTimestamp) {
-          const lastUpdatedTimestamp = getMillis(response?.data?.homescreenBanner?.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+        const response = yield Api.getAppBanner(payload)
+        if (response?.msg?.homescreenBanner && response.msg.homescreenBanner.lastUpdatedTimestamp) {
+          const lastUpdatedTimestamp = getMillis(response?.msg?.homescreenBanner?.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
 
           const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
 
-          self.homescreenBanner = response.data.homescreenBanner
+          self.homescreenBanner = response.msg.homescreenBanner
 
           if (self.lastUpdatedBannerTimestamp !== lastUpdatedTimestamp) {
             self.lastUpdatedBannerTimestamp = lastUpdatedTimestamp

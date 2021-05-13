@@ -148,4 +148,4 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
-export { getSignInParams, getSignUpParams, getCommonParams }
+export { getSignInParams, getSignUpParams, getCommonParams, getAppType }

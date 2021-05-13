@@ -61,7 +61,6 @@ const App: React.FunctionComponent = observer(() => {
     initFirebaseMessaging()
     appTrackingTransparency()
     rootStore.AppConfigStore.fetchAppConfig()
-    rootStore.AppBannersStore.fetchAppBanners()
     return true
 
   }
