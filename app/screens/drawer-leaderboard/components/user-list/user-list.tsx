@@ -22,7 +22,8 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
   const { currentUser, setSelectedLeaderboardListIndex } = rootStore.LeaderBoardStore
   const navigation = useNavigation()
   const onPressSelected = () => {
-    setSelectedLeaderboardListIndex(index)
+    // To correctly map the data from leaderboarduserlist as Rank section and header are added in the FlatList
+    setSelectedLeaderboardListIndex(index - 2)
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
 

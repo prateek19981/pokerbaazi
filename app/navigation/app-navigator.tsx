@@ -110,7 +110,7 @@ const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const SwitchTabs = createBottomTabNavigator()
+const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
@@ -281,7 +281,7 @@ const LobbyStackNavigator = observer((props) => {
 const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
-      screenOptions={{ lazy: false, headerShown: false }}
+      screenOptions={{ lazy: false }}
       backBehavior={'none'}
       tabBar={() => null}
       {...props}
