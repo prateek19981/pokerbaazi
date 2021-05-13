@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { useStores } from '@models'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage, CustomImageBackground } from '@components'
@@ -7,11 +7,9 @@ import { styles } from '../../poker-table-main.styles'
 import { useNavigation } from '@react-navigation/core'
 import { translate } from '@translate'
 
-interface TableStubInterface { }
-
-export const TableStub: React.FunctionComponent<TableStubInterface> = memo((props) => {
-  const navigation = useNavigation()
+export const TableStub: React.FunctionComponent = () => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const onButtonPress = useRef(() => {
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
@@ -28,13 +26,12 @@ export const TableStub: React.FunctionComponent<TableStubInterface> = memo((prop
         fadeDuration={0}
         resizeMode={'contain'}
       />
-      {/* {showNoTableMessage ? <View style={styles.TableContentContainer}> */}
-      {/*  <Text style={styles.TableText}>{translate('tableErrorMessages.noTableToShow')}</Text> */}
-      {/*  <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={0.6}> */}
-      {/*    <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text> */}
-      {/*  </TouchableOpacity> */}
-      {/* </View> : null} */}
-
+      <View style={styles.TableContentContainer}>
+        <Text style={styles.TableText}>{translate('tableErrorMessages.noTableToShow')}</Text>
+        <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={0.6}>
+          <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
+        </TouchableOpacity>
+      </View>
     </CustomImageBackground>
   )
-})
+}
