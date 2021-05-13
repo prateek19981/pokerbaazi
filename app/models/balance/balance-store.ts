@@ -53,7 +53,7 @@ const BalanceStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBalanceDetailFailed' })
-        Sentry.log(`Get balance detail failed: ${JSON.stringify({ error })}`)
+        Sentry.log(`Get balance detail failed: ${error}`)
         // console.log('account-api-invokes.getBalanceDetail.failed')
       }
     })

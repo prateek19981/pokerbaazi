@@ -78,7 +78,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
       const keys = await AsyncStorage.getAllKeys()
       await AsyncStorage.multiRemove(keys)
     } catch (err) {
-      Sentry.log(`Error while clearing async-storage: ${JSON.stringify({ err })}`)
+      Sentry.log(`Error while clearing async-storage: ${err}`)
       console.error('Error while clearing async-storage: ', err)
     }
   }, [])

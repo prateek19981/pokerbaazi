@@ -68,7 +68,7 @@ const DashboardStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDashboardDataFailed' })
-        Sentry.log(`Get dashboard data failed: ${JSON.stringify(error)}`)
+        Sentry.log(`Get dashboard data failed: ${error}`)
         // console.log('account-api-invokes.getDashboardData.failed')
       }
     })

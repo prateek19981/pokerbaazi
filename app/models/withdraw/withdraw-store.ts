@@ -124,7 +124,7 @@ const WithDrawStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
         }
       } catch (err) {
-        Sentry.log(`Withdraw money error: ${JSON.stringify({ err })}`)
+        Sentry.log(`Withdraw money error: ${err}`)
         // Show error dialog
         self.isWithdrawAmoutLoading = false
         if (err.code === 422006) {
@@ -187,7 +187,7 @@ const WithDrawStore = types
           self.isPostWithdrawAmoutLoading = false
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } catch (error) {
-          Sentry.log(`Post withdraw amount error:${JSON.stringify({ error })}`)
+          Sentry.log(`Post withdraw amount error:${error}`)
           // remove loader
           self.isPostWithdrawAmoutLoading = false
           // Show error dialog
