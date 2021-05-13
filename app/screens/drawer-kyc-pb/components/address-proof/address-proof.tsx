@@ -16,6 +16,7 @@ import { Button } from 'react-native-elements'
 import { useFocusEffect } from '@react-navigation/native'
 import RNPickerSelect from 'react-native-picker-select'
 import { launchImageLibrary } from 'react-native-image-picker'
+import debounce from 'lodash/debounce'
 
 import { styles } from './address-proof.styles'
 import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
@@ -162,7 +163,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     }
   }
 
-  const pickImage = async type => {
+  const pickImageHandler = async type => {
     launchImageLibrary({
       mediaType: 'photo',
       quality: 1
@@ -182,6 +183,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       }
     })
   }
+
+  const throttlePickImageHandler = debounce((value) => pickImageHandler(value), 1000)
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -323,7 +326,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <View style={styles.UploadFrontDocument}>
           <TouchableOpacity
             style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={() => pickImage('front')}
+            onPress={throttlePickImageHandler.bind(null, 'front')}
             activeOpacity={0.75}
             disabled={isLoading}
           >
@@ -341,7 +344,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <View style={styles.UploadBackDocument}>
           <TouchableOpacity
             style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={() => pickImage('back')}
+            onPress={throttlePickImageHandler.bind(null, 'back')}
             activeOpacity={0.75}
             disabled={isLoading}
           >
