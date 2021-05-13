@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, StatusBar, StyleSheet, Text, TextInput, Touchable
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { Sentry } from '@services'
 
 interface NotesInputProps {
   showPlayerInfo: any
@@ -28,11 +29,17 @@ export const NotesInput = memo(
 
     const show = useRef(() => {
       StatusBar.setHidden(false)
+      if (!notesInputModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-notes, method: show, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
+      }
       notesInputModalRef.current && notesInputModalRef.current.show()
     }).current
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
+      if (!notesInputModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-notes, method: hide, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
+      }
       notesInputModalRef.current && notesInputModalRef.current.hide()
     }).current
 

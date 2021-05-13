@@ -9,6 +9,7 @@ import { CashGameLobbyType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { translate } from '../../i18n'
+import { Sentry } from '@services'
 
 interface PokerModalSettingsRef {
   show: () => void
@@ -225,13 +226,27 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const onModalHide = useRef(async () => {
     await saveModalSettings()
+    if (!settingsRef?.current) {
+      Sentry.log(`Screen: poker-modal-settings, method: onModalHide, ref: settingsRef, refValue: ${settingsRef}`)
+    }
     settingsRef.current && settingsRef.current.hide()
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show: settingsRef.current.show,
-    hide: settingsRef.current.hide
-  }))
+  const show = () => {
+    if (!settingsRef?.current) {
+      Sentry.log(`Screen: poker-modal-settings, method: show, ref: settingsRef, refValue: ${settingsRef}`)
+    }
+    settingsRef.current && settingsRef.current.show()
+  }
+
+  const hide = () => {
+    if (!settingsRef?.current) {
+      Sentry.log(`Screen: poker-modal-settings, method: hide, ref: settingsRef, refValue: ${settingsRef}`)
+    }
+    settingsRef.current && settingsRef.current.hide()
+  }
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const showPloMessage = useRef(() => {
     addSnackbar(translate(`tableErrorMessages.ploGameMessage`), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)

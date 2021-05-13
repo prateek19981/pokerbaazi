@@ -8,6 +8,7 @@ import { colors, Icon } from '@theme'
 import { FlatList } from 'react-native-gesture-handler'
 import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { Sentry } from '@services'
 
 interface PokerModalStatsComponentProps{
   username: string
@@ -23,7 +24,6 @@ interface PokerModalStatsComponentProps{
   loaderRef: MutableRefObject<ActivityIndicator>
 }
 
-// const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 40
 
 const getPercent = (value, total) => {
@@ -64,10 +64,21 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   const gameStatsModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
 
-  useImperativeHandle(ref, () => ({
-    show: gameStatsModalRef.current.show,
-    hide: gameStatsModalRef.current.hide
-  }))
+  const show = () => {
+    if (!gameStatsModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-stats, method: show, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
+    }
+    gameStatsModalRef.current && gameStatsModalRef.current.show()
+  }
+
+  const hide = () => {
+    if (!gameStatsModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-stats, method: hide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
+    }
+    gameStatsModalRef.current && gameStatsModalRef.current.hide()
+  }
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -94,6 +105,9 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   const totalDown = showDown + noShowDown
 
   const onModalHide = useRef(() => {
+    if (!gameStatsModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-stats, method: onModalHide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
+    }
     gameStatsModalRef.current && gameStatsModalRef.current.hide()
     onHide()
   }).current
@@ -104,7 +118,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     <SwipeModal
       ref={gameStatsModalRef}
       tag={'PokerModalGameTableStats'}
-      onBackdropPress={() => { gameStatsModalRef.current && gameStatsModalRef.current.hide() }}
+      onBackdropPress={() => { hide() }}
       onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}
@@ -122,7 +136,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       <View ref={mainContainerRef} style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
-            {/* <CustomImage style={styles.StatsIcon} source={stats} /> */}
             <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
             <Text style={styles.HeaderText}>Game Results</Text>
           </View>
@@ -142,7 +155,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               ListEmptyComponent={
                 <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
-                  // lottieSource={noResultsImage}
                   isLottie={false}
                   isImage={false}
                 />
@@ -291,12 +303,18 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
+      if (!gameStatsModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-stats, method: parent show, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
+      }
       gameStatsModalRef.current && gameStatsModalRef.current.show()
       await getData(gameState)
     }
   }
 
   const hide = () => {
+    if (!gameStatsModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-stats, method: parent hide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
+    }
     gameStatsModalRef.current && gameStatsModalRef.current.hide()
     loaderHide()
   }

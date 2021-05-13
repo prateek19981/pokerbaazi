@@ -10,6 +10,7 @@ import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
+import { Sentry } from '@services'
 
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
@@ -187,9 +188,23 @@ const PokerModalBuyInComponent = memo(
       }
     }
 
+    const show = () => {
+      if (!buyInRef?.current) {
+        Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+      }
+      buyInRef.current && buyInRef.current.show()
+    }
+
+    const hide = () => {
+      if (!buyInRef?.current) {
+        Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+      }
+      buyInRef.current && buyInRef.current.hide()
+    }
+
     useImperativeHandle(ref, () => ({
-      show: buyInRef.current.show,
-      hide: buyInRef.current.hide,
+      show,
+      hide,
       setCountDown,
       setBuyInInput,
       setSliderContent,
@@ -336,7 +351,7 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   onPress={() => {
-                    buyInRef.current && buyInRef.current.hide()
+                    hide()
                     navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
                   }}
                   style={styles.AddCashErrorButton}
@@ -348,7 +363,7 @@ const PokerModalBuyInComponent = memo(
                 <TouchableOpacity
                   activeOpacity={0.6}
                   style={styles.CloseErrorButton}
-                  onPress={() => { buyInRef.current && buyInRef.current.hide() } }
+                  onPress={() => { hide() } }
                 >
                   <Text style={styles.BuyInButtonText}>Close</Text>
                 </TouchableOpacity>
@@ -373,6 +388,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   const resetTimer = useRef(() => {
     buyInModalRef.current && buyInModalRef.current.setCountDown(0)
     timer.current && clearInterval(timer.current)
+
+    if (!buyInModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-buy-in, method: resetTimer, ref: buyInModalRef, refValue: ${buyInModalRef}`)
+    }
     buyInModalRef.current && buyInModalRef.current.hide()
   }).current
 
@@ -452,6 +471,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       updateModalUI(data)
     } else {
       resetTimer()
+      if (!buyInModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-buy-in, method: setBuyInData, ref: buyInModalRef, refValue: ${buyInModalRef}`)
+      }
       buyInModalRef.current && buyInModalRef.current.hide()
     }
   }
@@ -465,6 +487,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     StatusBar.setHidden(false)
     currGameState.current = gameState
     buyInModalRef.current && buyInModalRef.current.setIsLoading(true)
+
+    if (!buyInModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-buy-in, method: parent show, ref: buyInModalRef, refValue: ${buyInModalRef}`)
+    }
     buyInModalRef.current && buyInModalRef.current.show()
 
     joinGameInPressed.current = false
@@ -506,6 +532,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()
+    if (!buyInModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-buy-in, method: parent hide, ref: buyInModalRef, refValue: ${buyInModalRef}`)
+    }
     buyInModalRef.current && buyInModalRef.current.hide()
   }
 

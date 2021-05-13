@@ -6,6 +6,7 @@ import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { Sentry } from '@services'
 
 interface PokerModalAddonProps {
   table: PokerTableView
@@ -26,6 +27,9 @@ export const PokerModalAddon = memo(
     }).current
 
     const hide = () => {
+      if (!addOnModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-addon, method: hide, ref: addOnModalRef, refValue: ${addOnModalRef}`)
+      }
       addOnModalRef.current && addOnModalRef.current.hide()
     }
 
@@ -36,6 +40,9 @@ export const PokerModalAddon = memo(
 
     const show = (data) => {
       if (data.isAddOnAllowed) {
+        if (!addOnModalRef?.current) {
+          Sentry.log(`Screen: poker-modal-addon, method: show, ref: addOnModalRef, refValue: ${addOnModalRef}`)
+        }
         addOnModalRef.current && addOnModalRef.current.show()
         setAddOnData(data)
       } else {

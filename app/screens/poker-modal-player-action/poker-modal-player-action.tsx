@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '../../i18n'
+import { Sentry } from '@services'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -21,6 +22,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-action, method: hide, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
       commonModalRef.current && commonModalRef.current.hide()
       Animated.timing(opacity, {
         toValue: 0,
@@ -31,6 +35,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }).current
 
     const show = useRef((data) => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-action, method: show, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
       commonModalRef.current && commonModalRef.current.hide()
       data && setData(data)
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
@@ -46,16 +53,29 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const fold = async () => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-action, method: fold, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
       commonModalRef.current && commonModalRef.current.hide()
       hide()
       await table.c.gameFoldAction()
     }
 
+    const hideCommonModal = () => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-action, method: hideCommonModal, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
+      commonModalRef.current && commonModalRef.current.hide()
+    }
+
     const onFoldPress = async () => {
       if (actionData?.check) {
+        if (!commonModalRef?.current) {
+          Sentry.log(`Screen: poker-modal-player-action, method: onFoldPress, ref: commonModalRef, refValue: ${commonModalRef}`)
+        }
         commonModalRef.current && commonModalRef.current.show({
           message: translate('tableErrorMessages.cardFoldingInfoMessage'),
-          buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: commonModalRef.current.hide }]
+          buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: hideCommonModal }]
         })
         return
       }

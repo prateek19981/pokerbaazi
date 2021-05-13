@@ -8,6 +8,7 @@ import { styles } from './table-top-up.styles'
 import * as Haptics from 'expo-haptics'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { Sentry } from '@services'
 
 interface TableTopUpProps {
   topUpRef: MutableRefObject<{ show: (arg) => void }>
@@ -24,7 +25,10 @@ export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((pr
     store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
 
     const gameState = useGameState(table?.roomId)
-    topUpRef.current.show(gameState)
+    if (!topUpRef?.current) {
+      Sentry.log(`Screen: table-top-up, method: handleOpenTopUp, ref: topUpRef, refValue: ${topUpRef}`)
+    }
+    topUpRef.current && topUpRef.current.show(gameState)
   }, [])
 
   const showTopUpButton = !gameState.state.isTourney && table?.userSeated

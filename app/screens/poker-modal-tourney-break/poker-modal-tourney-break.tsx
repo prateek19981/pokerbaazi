@@ -4,6 +4,7 @@ import { styles } from './poker-modal-tourney-break.styles'
 import { SwipeModal } from '@components'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
+import { Sentry } from '@services'
 
 interface PokerModalTournamentBreakProps { }
 
@@ -41,6 +42,10 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
 
   const hide = () => {
     modalContainerRef.current.setNativeProps({ display: 'none' })
+
+    if (!breakModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-toruney-break, method: hide, ref: breakModalRef, refValue: ${breakModalRef}`)
+    }
     breakModalRef.current && breakModalRef.current.hide()
     clearInterval(timerInterval.current)
   }
@@ -88,7 +93,11 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   const show = (data) => {
     modalContainerRef.current.setNativeProps({ display: 'flex' })
     setData(data)
-    breakModalRef.current.show()
+
+    if (!breakModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-toruney-break, method: show, ref: breakModalRef, refValue: ${breakModalRef}`)
+    }
+    breakModalRef.current && breakModalRef.current.show()
   }
 
   const timeReset = () => {

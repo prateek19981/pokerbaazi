@@ -5,6 +5,7 @@ import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { styles } from './poker-modal-theme.styles'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { Sentry } from '@services'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -159,7 +160,9 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       cardsItemsList[selectedCardIndex.current].key,
       cardBackItemsList[selectedCardBackIndex.current].key
     )
-
+    if (!themeModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-theme, method: applyTheme, ref: themeModalRef, refValue: ${themeModalRef}`)
+    }
     themeModalRef.current && themeModalRef.current.hide()
   }
 
@@ -269,26 +272,34 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       </View>
     )
   }
-  const hideModal = useRef(() => {
-    themeModalRef.current && themeModalRef.current.hide()
-  }).current
 
   useEffect(() => {
     updateTabActiveItems(0)
   }, [])
 
-  useImperativeHandle(ref, () => ({
-    show: themeModalRef.current.show,
-    hide: themeModalRef.current.hide
-  }))
+  const show = () => {
+    if (!themeModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-theme, method: show, ref: themeModalRef, refValue: ${themeModalRef}`)
+    }
+    themeModalRef.current && themeModalRef.current.show()
+  }
+
+  const hide = () => {
+    if (!themeModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-theme, method: hide, ref: themeModalRef, refValue: ${themeModalRef}`)
+    }
+    themeModalRef.current && themeModalRef.current.hide()
+  }
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   // console.log('PokerModalTheme Render')
 
   return (
     <SwipeModal
       ref={themeModalRef}
-      onBackdropPress={hideModal}
-      onModalHide={hideModal}
+      onBackdropPress={hide}
+      onModalHide={hide}
       showHeader={false}
       animationOffset={-300}
       containerStyle={styles.Modal}

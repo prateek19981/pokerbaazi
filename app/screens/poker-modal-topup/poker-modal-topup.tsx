@@ -9,6 +9,7 @@ import { translate } from '../../i18n'
 import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { Sentry } from '@services'
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -86,6 +87,9 @@ const PokerModalTopupComponent = memo(
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
+      if (!topUpRef?.current) {
+        Sentry.log(`Screen: poker-modal-topup, method: hide, ref: topUpRef, refValue: ${topUpRef}`)
+      }
       topUpRef.current && topUpRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
       Keyboard.dismiss()
@@ -168,8 +172,15 @@ const PokerModalTopupComponent = memo(
       topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
     }).current
 
+    const show = () => {
+      if (!topUpRef?.current) {
+        Sentry.log(`Screen: poker-modal-topup, method: show, ref: topUpRef, refValue: ${topUpRef}`)
+      }
+      topUpRef.current && topUpRef.current.show()
+    }
+
     useImperativeHandle(ref, () => ({
-      show: topUpRef.current.show,
+      show,
       hide,
       setTopUpInput,
       setSliderContent,
@@ -429,13 +440,21 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     const table = store.PokerTables.activeTable
     currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
     await table.c.topUpUserChips(topUpAmount)
+    if (!topUpModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-topup, method: onTopUpPress, ref: topUpModalRef, refValue: ${topUpModalRef}`)
+    }
     topUpModalRef.current && topUpModalRef.current.hide()
   }).current
 
   const show = async (gameState) => {
     StatusBar.setHidden(false)
     topUpModalRef.current.setIsLoading(true)
-    topUpModalRef.current.show()
+
+    if (!topUpModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-topup, method: parent show, ref: topUpModalRef, refValue: ${topUpModalRef}`)
+    }
+
+    topUpModalRef.current && topUpModalRef.current.show()
 
     currGameState.current = gameState
     const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
@@ -454,6 +473,9 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }
 
   const hide = () => {
+    if (!topUpModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-topup, method: parent hide, ref: topUpModalRef, refValue: ${topUpModalRef}`)
+    }
     topUpModalRef.current && topUpModalRef.current.hide()
   }
 

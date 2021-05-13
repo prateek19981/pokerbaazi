@@ -17,6 +17,7 @@ import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { translate } from '@translate'
+import { Sentry } from '@services'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -57,15 +58,25 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (gameState.state?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
-    sharedComponents.componentsRef.menu.current.show(gameState)
+
+    if (!sharedComponents?.componentsRef?.menu?.current) {
+      Sentry.log(`Screen: poker-table-main, method: handleOpenMenu, ref: sharedComponents, refValue: ${sharedComponents}`)
+    }
+    sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
   }, [])
 
   const handleOpenStat = useCallback(() => {
     const gameState = useGameState(store.PokerTables.activeTable?.roomId)
     if (gameState.state.isTourney) {
-      sharedComponents.componentsRef.miniTourney.current.show(gameState)
+      if (!sharedComponents?.componentsRef?.miniTourney?.current) {
+        Sentry.log(`Screen: poker-table-main, method: if handleOpenStat, ref: sharedComponents, refValue: ${sharedComponents}`)
+      }
+      sharedComponents?.componentsRef?.miniTourney?.current && sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
-      sharedComponents.componentsRef.stats.current.show(gameState)
+      if (!sharedComponents?.componentsRef?.stats?.current) {
+        Sentry.log(`Screen: poker-table-main, method: else handleOpenStat, ref: sharedComponents, refValue: ${sharedComponents}`)
+      }
+      sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }
   }, [store.PokerTables.activeTable])
 
@@ -103,7 +114,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             ]
           )
         } else {
-          await blockerRef.current.show(200, 'Joining a table...')
+          if (blockerRef?.current) {
+            await blockerRef.current.show(200, 'Joining a table...')
+          } else {
+            Sentry.log(`Screen: poker-modal-menu, method: handleJoinTable, ref: blockerRef, refValue: ${blockerRef}`)
+          }
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
           navigation.navigate(table.id, { disableAnimation: true })
@@ -208,17 +223,32 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
         console.log(Date.now(), 'PokerTableMain - BLOCK')
         if (store.PokerTables.isReplacingTable) {
-          blockerRef.current.show(200, 'Shifting to new table...')
+          if (!blockerRef?.current) {
+            Sentry.log(`Screen: poker-table-main, method: isReplacingTable useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
+          }
+          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
-          blockerRef.current.show(200, 'Cannot connect...')
+          if (!blockerRef?.current) {
+            Sentry.log(`Screen: poker-table-main, method: isCannotConnect useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
+          }
+          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
-          blockerRef.current.show(200, 'Reconnecting...')
+          if (!blockerRef?.current) {
+            Sentry.log(`Screen: poker-table-main, method: isReconnecting useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
+          }
+          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current.show(0, 'Initializing...')
+          if (!blockerRef?.current) {
+            Sentry.log(`Screen: poker-table-main, method: isJoinSimilarInProgress useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
+          }
+          blockerRef.current && blockerRef.current.show(0, 'Initializing...')
         }
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
+        if (!blockerRef?.current) {
+          Sentry.log(`Screen: poker-table-main, method: blocksReady useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
+        }
         blockerRef.current && blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])

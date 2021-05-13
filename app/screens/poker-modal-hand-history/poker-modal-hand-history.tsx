@@ -10,6 +10,7 @@ import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
 import { Device, images } from '@utils'
+import { Sentry } from '@services'
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
@@ -110,10 +111,16 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const show = useRef(() => {
     currentHandIndex.current = 0
-    swipeModalRef.current.show()
+    if (!swipeModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-hand-history, method: show, ref: swipeModalRef, refValue: ${swipeModalRef}`)
+    }
+    swipeModalRef.current && swipeModalRef.current.show()
   }).current
 
   const hide = useRef(() => {
+    if (!swipeModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-hand-history, method: hide, ref: swipeModalRef, refValue: ${swipeModalRef}`)
+    }
     swipeModalRef.current && swipeModalRef.current.hide()
     currentHandIndex.current = -1
     activeTabIndex.current = 0
@@ -257,12 +264,18 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
+      if (!handHistoryRef?.current) {
+        Sentry.log(`Screen: poker-modal-hand-history, method: parent show, ref: handHistoryRef, refValue: ${handHistoryRef}`)
+      }
       handHistoryRef.current && handHistoryRef.current.show()
       await getGameHandHistory(gameState)
     }
   }
 
   const hide = () => {
+    if (!handHistoryRef?.current) {
+      Sentry.log(`Screen: poker-modal-hand-history, method: parent hide, ref: handHistoryRef, refValue: ${handHistoryRef}`)
+    }
     handHistoryRef.current && handHistoryRef.current.hide()
     loaderHide()
   }

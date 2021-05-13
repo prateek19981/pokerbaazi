@@ -6,6 +6,7 @@ import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '@translate'
+import { Sentry } from '@services'
 
 interface PokerModalTourneyMessageProps { }
 
@@ -39,9 +40,17 @@ export const PokerModalTourneyMessage = memo(
     const commonModalRef = useRef(null)
 
     const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-tourney-message, method: hide, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
       commonModalRef.current && commonModalRef.current.hide()
+
       if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble) || tableShifted) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
+
+        if (!tourneyMessageModalRef?.current) {
+          Sentry.log(`Screen: poker-modal-tourney-message, method: hide, ref: tourneyMessageModalRef, refValue: ${tourneyMessageModalRef}`)
+        }
         tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
 
         clearInterval(hideTimerRef.current)
@@ -96,13 +105,27 @@ export const PokerModalTourneyMessage = memo(
       messageRef.current && messageRef.current.setNativeProps({ text: `${data.message}` })
 
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'flex' })
+
+      if (!tourneyMessageModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-tourney-mesage, method: show, ref: tourneyMessageModalRef, refValue: ${tourneyMessageModalRef}`)
+      }
       tourneyMessageModalRef.current && tourneyMessageModalRef.current.show()
     }).current
 
+    const hideCommonModal = () => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-tourney-message, method: hideCommonModal, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
+      commonModalRef.current && commonModalRef.current.hide()
+    }
+
     const onPressHandStarting = useRef(() => {
-      commonModalRef.current.show({
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-tourney-message, method: onPressHandStarting, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
+      commonModalRef.current && commonModalRef.current.show({
         message: translate('tableTourneyMessages.handForHandInfoDescription'),
-        buttons: [{ label: 'Okay', handler: commonModalRef.current.hide }]
+        buttons: [{ label: 'Okay', handler: hideCommonModal }]
       })
     }).current
 
