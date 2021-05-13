@@ -193,7 +193,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           setShowUpdateModal(true)
         })
       } catch (error) {
-        Sentry.log(`On Update game button press: ${JSON.stringify({ error })}`)
+        Sentry.log(`On Update game button press: ${error}`)
         disconnect()
       }
     })
@@ -211,7 +211,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         updateInfo = await update.checkForUpdate()
       } catch (err) {
-        Sentry.log(`Error updating the app: ${JSON.stringify({ err })}`)
+        Sentry.log(`Error updating the app: ${err}`)
         console.error('Error updating the app:', err)
       }
     }
@@ -235,7 +235,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         appMaintenance = await checkAppMaintenance()
       } catch (err) {
-        Sentry.log(`Error in fetching maintenance: ${JSON.stringify({ err })}`)
+        Sentry.log(`Error in fetching maintenance: ${err}`)
         console.error('Error in fetching maintenance:', err)
       }
     }

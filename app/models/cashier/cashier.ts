@@ -69,7 +69,7 @@ const CashierStore = types
       } catch (error) {
         self.isLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
-        Sentry.log(`Get cashier balances failed: ${JSON.stringify({ error })}`)
+        Sentry.log(`Get cashier balances failed: ${error}`)
         // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
@@ -87,7 +87,7 @@ const CashierStore = types
         yield getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
-        Sentry.log(`Claim practice chips: ${JSON.stringify({ error })}`)
+        Sentry.log(`Claim practice chips: ${error}`)
         if (error.code === 422095) {
           showDialog(
             screenId,

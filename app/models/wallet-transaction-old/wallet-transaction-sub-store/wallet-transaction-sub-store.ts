@@ -117,7 +117,7 @@ const TransactionSubTypes = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.getWalletTransactionFailed' }
         self.isWalletTransactionLoading = false
-        Sentry.log(`Fetch wallet transaction data error: ${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Fetch wallet transaction data error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getWalletTransaction.failed')
       }
@@ -141,7 +141,7 @@ const TransactionSubTypes = types
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
-        Sentry.log(`Revert transaction error occur: ${JSON.stringify({ error, id: screenId })}`)
+        Sentry.log(`Revert transaction error occur: ${{ error, id: screenId }}`)
         // console.log("OTPCorrectness", error.code)
         if (error.code === 422006) {
           self.snackbars.put({

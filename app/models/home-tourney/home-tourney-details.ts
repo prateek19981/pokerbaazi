@@ -110,7 +110,7 @@ export const HomeTourneyDetailsModel = types
           yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
 
         } catch (error) {
-          Sentry.log(`Get tourney details: ${JSON.stringify({ error })}`)
+          Sentry.log(`Get tourney details: ${error}`)
           self.isLoading = false
           self.success = false
         }

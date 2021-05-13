@@ -102,7 +102,7 @@ const OFCLimitStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postOfcLimitUpdateFailed' }
         self.isLoading = false
-        Sentry.log(`Post OFC limit data error: ${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }

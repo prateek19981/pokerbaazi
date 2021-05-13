@@ -87,7 +87,7 @@ const getSignInParams = async () => {
       ...signInParams
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign in params: ${JSON.stringify({ error })}`)
+    Sentry.log(`Error while preparing sign in params: ${error}`)
     console.log("Error while preparing sign in params", error)
     // Return required fields with default values
     return {
@@ -117,7 +117,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       ...signUpParams
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign up params: ${JSON.stringify({ error })}`)
+    Sentry.log(`Error while preparing sign up params: ${error}`)
     console.log("Error while preparing sign up params", error)
     // Return required fields with default values
     return {

@@ -65,7 +65,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         title: referShareTitle
       })
     } catch (error) {
-      Sentry.log(`Share my app using refer and earn button: ${JSON.stringify({ error })}`)
+      Sentry.log(`Share my app using refer and earn button: ${error}`)
       // console.error(error.message)
     }
   }

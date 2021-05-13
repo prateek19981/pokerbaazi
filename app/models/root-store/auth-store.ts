@@ -163,7 +163,7 @@ const authSessionActions = (self) => ({
                 self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
-                Sentry.log(`Lobby connection failed: ${JSON.stringify({ err })}`)
+                Sentry.log(`Lobby connection failed: ${err}`)
                 // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 

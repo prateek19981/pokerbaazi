@@ -68,7 +68,7 @@ const PromoCardStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false
-        Sentry.log(`Get error in promo code: ${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Get error in promo code: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getPromoCodes.failed')
       }
@@ -94,7 +94,7 @@ const PromoCardStore = types
           error: 'accountApi.getAllPromoCodesFailed',
         }
         self.isAllPromoCodesLoading = false
-        Sentry.log(`Get all promo codes: ${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Get all promo codes: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         // console.log('account-api-invokes.getAllPromoCodes.failed')
       }

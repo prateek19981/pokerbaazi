@@ -67,7 +67,7 @@ const PokerBreakStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerBreakDataFailed' }
         self.isPokerBreakDataLoading = false
-        Sentry.log(`Get poker break data error:${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Get poker break data error:${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
       }
@@ -95,7 +95,7 @@ const PokerBreakStore = types
         }
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMessage }
         self.isPostPokerBreakDataLoading = false
-        Sentry.log(`Post poker break data error:${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Post poker break data error:${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
         // TODO: Logout user
