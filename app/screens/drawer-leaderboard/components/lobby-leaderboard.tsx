@@ -306,17 +306,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   if (currentUser.rank) {
                     scrollToIndex(parseInt(currentUser.rank) - 4)
                     setFloatView(false)
-                  } else {
-                    rootStore.ToasterStore.addSnackbar(
-                      translate('accountApi.failedToBeTopUser'),
-                      SnackbarStatus.ERROR,
-                      true,
-                      SnackbarDuration.MEDIUM,
-                    )
                   }
-                  // else if (currentUser.rank === null) {
-                  //   // navigation.navigate('LeaderboardUserModal', { currentUser: currentUser, gameType })
-                  // }
+                  else if (currentUser.rank === null) {
+                    navigation.navigate('LeaderboardUserModal', { currentUser: true, gameType })
+                  }
                 }}
                 style={styles.floatView}
                 activeOpacity={0.9}

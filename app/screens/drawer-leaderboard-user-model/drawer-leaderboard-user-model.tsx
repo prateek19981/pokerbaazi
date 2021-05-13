@@ -22,6 +22,7 @@ export interface DrawerLeaderboardUserProps {
     params: {
       gameType?: string,
       rankName?: string
+      currentUser?: string
     }
   }
 }
@@ -34,13 +35,15 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     selectedLeaderboardListIndex,
     topUsers,
     isLoading,
-    leaderboardTypeDetails
+    leaderboardTypeDetails,
+    currentUser
   } = store.LeaderBoardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
 
   dataName = leaderboarduserlist[selectedLeaderboardListIndex]
   if (props.route.params?.rankName)dataName = topUsers[props.route.params?.rankName]
+  if (props.route.params?.currentUser)dataName = currentUser
   const navigation = useNavigation()
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -108,7 +111,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             {dataName.gameName}
           </Text>
           <Text style={styles.UserRank}>
-              Rank: {dataName.rank}
+              Rank: {dataName.rank ?? 'N/R'}
           </Text>
         </View>
 
