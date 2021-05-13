@@ -37,6 +37,12 @@ export const Otp: Component<OtpProps> = memo(props => {
     }
   }
 
+  useEffect(() => {
+    if (!isFocused && !value) {
+      Keyboard.dismiss()
+    }
+  }, [value, isFocused])
+
   const listenOTP = () => {
     OTPReader.startListeningForOtp((otp) => {
       changeText(otp)
@@ -86,7 +92,7 @@ export const Otp: Component<OtpProps> = memo(props => {
           autoFocus.current.focus()
         } else {
           setValue('')
-          Keyboard.dismiss()
+          // Keyboard.dismiss()
         }
       })
 
@@ -121,7 +127,7 @@ export const Otp: Component<OtpProps> = memo(props => {
           onTouchStart={handleTouchStart}
           underlineColorAndroid={colors.palette.transparent}
           onSubmitEditing={Keyboard.dismiss}
-          pointerEvents={'none'}
+          pointerEvents={autoFocussed ? 'none' : 'auto'}
         />
       </View>
       <View style={styles.ContainerView}>
