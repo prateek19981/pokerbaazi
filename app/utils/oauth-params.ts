@@ -3,21 +3,7 @@ import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
 import { getDisplayVersion } from './version'
 import { Sentry } from '../services/sentry'
-
-const getAppType = (): number => {
-  try {
-    switch (Platform.OS) {
-      case "ios":
-        return 12
-      case "android":
-        return 13
-      default:
-        return 14
-    }
-  } catch (e) {
-    return 14
-  }
-}
+import { Device as DeviceInfo } from '@utils'
 
 const getScreenSize = (): string => {
   try {
@@ -80,7 +66,7 @@ const getBuildVersion = (): string => {
 const getCommonParams = async () => {
   return {
     "device_fingerprint": getDeviceId(),
-    "app_type": getAppType(),
+    "app_type": DeviceInfo.appType,
     "screen_size": getScreenSize(),
     "operating_system": getOS(),
     "device_type": "2", // Default for mobile,
@@ -148,4 +134,4 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
-export { getSignInParams, getSignUpParams, getCommonParams, getAppType }
+export { getSignInParams, getSignUpParams, getCommonParams }

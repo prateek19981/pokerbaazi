@@ -48,6 +48,21 @@ function getAspectRatio() {
     : screenWidth / screenHeight
 }
 
+const getAppType = (): number => {
+  try {
+    switch (Platform.OS) {
+      case "ios":
+        return 12
+      case "android":
+        return 13
+      default:
+        return 14
+    }
+  } catch (e) {
+    return 14
+  }
+}
+
 function isIphoneX() {
   return isIOS && !Platform['isPad'] && !Platform['isTVOS'] && (screenHeight >= 812 || screenWidth >= 812)
 }
@@ -128,6 +143,7 @@ export const Device = {
   get tabBarHeight() { return 55 },
   set isTablet(value: boolean) { isTablet = value },
   get statusBarHeight() { return statusBarHeight },
+  get appType() { return getAppType() },
 
   getSafeAreaInsets: () => {
     const orientation = getOrientation(screenHeight, screenWidth)

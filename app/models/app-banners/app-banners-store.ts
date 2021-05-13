@@ -1,7 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
-import axios from 'axios'
 import { config } from '@config'
-import { DATE_FORMAT, Device, getFormattedDate, getMillis, Storage } from '@utils'
+import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
 import { Sentry } from '@services'
 import { Api } from '../../services/account-api/network/api'
 
@@ -26,10 +25,10 @@ export const AppBannersModel = types
     },
   }))
   .actions(self => ({
-    fetchAppBanners: flow(function*(appType, bannerCategory) {
+    fetchAppBanners: flow(function*() {
       const payload = [
-        { key: 'app_type', value: appType },
-        { key: 'banner_category', value: bannerCategory }
+        { key: 'app_type', value: Device.appType },
+        { key: 'banner_category', value: 4 }
       ]
       try {
         const response = yield Api.getAppBanner(payload)
