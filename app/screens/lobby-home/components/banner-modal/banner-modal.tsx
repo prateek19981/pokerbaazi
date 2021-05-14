@@ -26,10 +26,8 @@ export const BannerModal: FunctionComponent = observer(() => {
   }).current
 
   const closeBannerModal = useRef(() => {
-    if (bannerState.visible) {
-      bannerState.visible = false
-      store.AppBannersStore.setVisible(false)
-    }
+    bannerState.visible = false
+    store.AppBannersStore.setVisible(false)
   }).current
 
   const onBannerPress = useRef(() => {

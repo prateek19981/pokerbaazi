@@ -35,7 +35,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   }
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
     navigation.navigate(
-      item.redirectionParams.redirectionUrl, {
+      item.redirectionParams.redirectionUrl.trim(), {
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
         signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',
         ...item.redirectionParams.extraParams
