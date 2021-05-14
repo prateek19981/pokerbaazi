@@ -27,9 +27,13 @@ export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observ
   const store = useStores()
   const { params = { } } = props.route
   const { specialSeriesId = "1" } = params
+  const { getProfileDetails } = store.UserStore
 
   useEffect(() => {
-    store.PokerSpecialSeriesStore.fetchSpecialSeries(apiConfigKeys[specialSeriesId])
+    (async () => {
+      await getProfileDetails("CashierMain", ['personal_info'])
+      store.PokerSpecialSeriesStore.fetchSpecialSeries(apiConfigKeys[specialSeriesId])
+    })()
     return () => {
       store.PokerSpecialSeriesStore.setLoading(true)
     }
