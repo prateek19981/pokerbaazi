@@ -13,7 +13,7 @@ import { AnimatedButton } from '../../home-tourney/components/filter-buttons/ani
 
 const filters = [
   { title: 'schedule', name: 'Schedule' },
-  { title: 'sattySchedule', name: 'Satty Schedule' },
+  // { title: 'sattySchedule', name: 'Satty Schedule' },
   { title: 'featuredEvents', name: 'Featured Events' },
 ]
 const ANIMATION_DURATION = 150

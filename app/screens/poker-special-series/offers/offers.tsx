@@ -27,16 +27,19 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const navigation = useNavigation()
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const offers = tabsInfo?.offers
-  const { appliedDepositCode } = store.PaymentStore
+  const { personalInformation } = store.UserStore
 
   const applyForCoupan = (offer) => {
     store.PaymentStore.updateMinDepositForApplyiedCode(Number(offer.minimumDeposit))
     store.PaymentStore.updateAppliedDepositCode(offer.offerName)
-    navigation.navigate('CashierAddCash')
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash', { coupanApplied: true })
+    } else {
+      navigation.navigate('CashierAddName')
+    }
   }
 
   const renderItem = useCallback((item, index) => {
-    const isCodeApplied = item.offerName === appliedDepositCode
     const renderPopover = () => (
       <View style={styles.DropDownContentContainer}>
         <View style={styles.DropDownItem1}>
@@ -105,18 +108,17 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
               </View>
               <View style={styles.ButtonView}>
                 <Button
-                  disabled={isCodeApplied}
                   disabledStyle={styles.DisableStyle}
                   disabledTitleStyle={styles.DisableText}
-                  title={isCodeApplied ? 'APPLIED' : 'APPLY'}
+                  title={'APPLY'}
                   type={'outline'}
                   titleStyle={{
                     ...styles.ApplyButtonText,
-                    color: isCodeApplied ? colors.palette.green0F : colors.palette.black00,
+                    color: colors.palette.black00,
                   }}
                   buttonStyle={{
                     ...styles.ApplyButton,
-                    borderColor: isCodeApplied ? colors.palette.green0F : colors.palette.black00,
+                    borderColor: colors.palette.black00,
                   }}
                   onPress={() => applyForCoupan(item)}
                 />
@@ -126,7 +128,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
         </CardView>
       </View>
     )
-  }, [appliedDepositCode])
+  }, [])
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
