@@ -3,7 +3,7 @@ import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
 import { getDisplayVersion } from './version'
 import { Sentry } from '../services/sentry'
-import { Device as DeviceInfo } from '@utils'
+import { Device as DeviceInfo } from './device'
 
 const getScreenSize = (): string => {
   try {
