@@ -106,7 +106,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
     ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map(item => {
-      const label = `${moment(item.startTime, 'HH:mm:ss').format('h A')} to ${moment(item.endTime, 'HH:mm:ss').format('h A')}`
+      const label = `${moment(item.startTime, 'HH:mm:ss').format('h:mm A')} to ${moment(item.endTime, 'HH:mm:ss').format('h:mm A')}`
       return { value: item.startTime, label: label }
     })
 
