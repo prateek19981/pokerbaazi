@@ -199,6 +199,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       Sentry.log(`Screen: poker-modal-menu, method: exitTableHandler, ref: commonModalRef, refValue: ${commonModalRef}`)
     }
     commonModalRef.current && commonModalRef.current.hide()
+
+    if (!store?.PokerTables?.activeTable) {
+      Sentry.log(`Screen: poker-modal-menu, store.PokerTables.activeTable value: ${store?.PokerTables?.openTables}`)
+    }
     store.PokerTables.activeTable.setExitInProgress(true)
     !userSeated && hide() // it has already been hidden in case of user seated
     userSeated && exitTable() // Removing table manully from MST instead of onModalHide
