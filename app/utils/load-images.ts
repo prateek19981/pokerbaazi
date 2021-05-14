@@ -533,13 +533,12 @@ export const images = {
   'image_leaderboard_badge_three': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-three.png')),
 
   'image_hand_strength_meter': getSource(require('../screens/poker-table-view/blocks/block-hand-strength-meter/assets/hand-strength-meter.png')),
+  'image_is_live_in': getSource(require('../screens/drawer-leaderboard/components/user-list/live-in.png')),
+  'image_leaderboard_not_started': getSource(require('../screens/drawer-leaderboard/assets/leaderboard-not-started.png'))
 
 }
 
 export const initImages = () => {
-
-  // Temporarily disable image preload in Android
-  //
   if (Device.isAndroid)
     return Promise.resolve(true)
 

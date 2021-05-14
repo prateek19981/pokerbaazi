@@ -202,4 +202,9 @@ export const styles = StyleSheet.create({
   ML20: {
     marginLeft: -20,
   },
+
+  ErrorMessageImageSize: {
+    height: 72,
+    width: 72
+  } as ViewStyle
 })

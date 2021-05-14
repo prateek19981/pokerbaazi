@@ -22,7 +22,14 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.grey
+    color: colors.palette.grey70
+  } as TextStyle,
+
+  LeaderboardUpdateText: {
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.black5F
   } as TextStyle,
 
   SelectLeaderboard: {
@@ -209,5 +216,10 @@ export const styles = StyleSheet.create({
   DatePickerModalStyle: {
     justifyContent: 'center'
   } as ViewStyle,
+
+  ErrorMessageImageSize: {
+    height: 72,
+    width: 72
+  } as ViewStyle
 
 })

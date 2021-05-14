@@ -11,4 +11,5 @@ export interface UserListProps {
   floatView: boolean
   setFloatView: (value: boolean) => void
   gameType: string
+  isActive: boolean
 }

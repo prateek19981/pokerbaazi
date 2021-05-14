@@ -35,7 +35,9 @@ const LeaderBoardHeaderTypes = types
     pointCriteria: types.string,
     leaderboards: types.array(LeaderBoardsType),
     intervals: types.array(LeaderboardIntervalTypes),
-    isActive: types.boolean
+    isActive: types.boolean,
+    startTime: types.string,
+    endTime: types.string
   })
 
 const LeaderBoardUserListTypes = types
@@ -164,7 +166,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-          pointCriteria
+          pointCriteria,
+          isActive
         } = cashGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -173,7 +176,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-          pointCriteria
+          pointCriteria,
+          isActive
         }
       } else {
         const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
@@ -184,7 +188,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-          pointCriteria
+          pointCriteria,
+          isActive
         } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -193,7 +198,8 @@ const LeaderBoardHeader = types
           filterType,
           leaderboards,
           intervals,
-          pointCriteria
+          pointCriteria,
+          isActive
         }
       }
 

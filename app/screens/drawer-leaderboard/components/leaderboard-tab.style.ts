@@ -149,7 +149,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 8,
     paddingHorizontal: 10,
     // paddingVertical: 4,
-    width: 111,
+    width: 120,
     flexDirection: 'row',
     justifyContent: 'space-around',
     height: 32,

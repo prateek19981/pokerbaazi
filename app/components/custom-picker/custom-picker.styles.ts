@@ -1,19 +1,32 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ContainerAndroid: {
     backgroundColor: colors.palette.white,
-    padding: 20,
+    width: Device.screenWidth / 2,
+    alignSelf: 'center',
+    // height: 230
+    // padding: 20,
   },
-  PromptAndroid: { padding: 5, fontSize: 18 },
+  PromptAndroid: {
+    paddingLeft: 18,
+    paddingVertical: 14,
+    fontSize: 22,
+    // backgroundColor: colors.palette.blue67,
+    backgroundColor: colors.palette.blue67,
+    color: colors.palette.white
+  },
 
   ItemContainerAndroid: {
-    padding: 5
+    paddingLeft: 18,
+    paddingVertical: 14
   },
 
   SelectedItemContainerAndroid: {
-    padding: 5,
+    paddingLeft: 18,
+    paddingVertical: 14
   },
 
   ItemLabelAndroid: { fontSize: 18 },

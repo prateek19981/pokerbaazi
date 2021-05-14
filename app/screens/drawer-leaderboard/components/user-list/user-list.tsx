@@ -95,7 +95,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
   )
 })
 
-const UserListComponent = forwardRef(({ floatView, setFloatView, gameType }: UserListProps, ref: Ref<FlatList>) => {
+const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isActive }: UserListProps, ref: Ref<FlatList>) => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { currentUser, leaderboarduserlist, leaderboardTypeDetails, topUsers } = rootStore.LeaderBoardStore
@@ -104,14 +104,16 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType }: Use
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
-      detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
-      lottieSource={images['image_no_leaderboard']}
+      // title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
+      detail={'Leaderboard is live'}
+      lottieSource={images['image_is_live_in']}
+      style={styles.ErrorMessageImageSize}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
+      info={gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes'}
+      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS' }
       onPress={() => {
-        navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' })
+        navigation.navigate('BrowserView', { uri: gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS, title: 'Promotions' })
       }}
     />
   )
@@ -258,8 +260,8 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType }: Use
   }
   return (
     <>
-      {data.length === 2 ? (
-        <>{listEmptyComponent()}</>
+      {data.length === 2 && isActive ? (
+        <View style={{ flex: 0.5, justifyContent: 'flex-start' }}>{listEmptyComponent()}</View>
       ) : (
         <FlatList
           viewabilityConfig={viewConfigRef.current}

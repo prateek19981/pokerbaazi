@@ -15,7 +15,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     const queryString = getQueryString(params)
     // console.log( "paramssss",JSON.stringify(params, null, 5))
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`, {
-      // baseURL: 'https://newdevapi.alphabetabox.com',
+      // baseURL: 'https://nextgenapiqa.alphabetabox.com/',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
