@@ -21,7 +21,7 @@ import {
   NativeModules,
 } from 'react-native'
 import isFunction from 'lodash/isFunction'
-import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
+import { LOGO_TRANSLATE_Y, styles, STARTER_COLOR } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { LottieView, ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
@@ -327,7 +327,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         <ActivityIndicator
           style={styles.StatusIndicator}
           size="small"
-          color="#ffffff"
+          color={STARTER_COLOR}
         />
         <TextInput
           style={styles.StatusLabel}
