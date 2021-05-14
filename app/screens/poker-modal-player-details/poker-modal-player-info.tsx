@@ -8,6 +8,7 @@ import * as Progress from 'react-native-progress'
 import { Device, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useNavigation } from '@react-navigation/native'
+import { Sentry } from '@services'
 
 const ITEM_HEIGHT = 72
 
@@ -191,12 +192,21 @@ export const PlayerInfo = memo(
 
     }).current
 
-    useImperativeHandle(ref, () => ({
-      show: playerInfoModalRef.current.show,
-      hide: playerInfoModalRef.current.hide,
-      setPlayerInfoData,
-      setStasticsData,
-    }))
+    const show = () => {
+      if (!playerInfoModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-info, method: show, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
+      }
+      playerInfoModalRef.current && playerInfoModalRef.current.show()
+    }
+
+    const hide = () => {
+      if (!playerInfoModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-info, method: hide, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
+      }
+      playerInfoModalRef.current && playerInfoModalRef.current.hide()
+    }
+
+    useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStasticsData }))
 
     const colorTag = () => (
       <View style={styles.ColorContainer}>

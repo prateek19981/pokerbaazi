@@ -1,5 +1,3 @@
-import { Options } from "webdriverio"
-
 export interface HomeCashGamesItemInterface {
     id?: number,
     gameId?: number,

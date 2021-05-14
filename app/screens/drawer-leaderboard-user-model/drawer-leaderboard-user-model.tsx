@@ -22,6 +22,7 @@ export interface DrawerLeaderboardUserProps {
     params: {
       gameType?: string,
       rankName?: string
+      currentUser?: string
     }
   }
 }
@@ -34,13 +35,17 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     selectedLeaderboardListIndex,
     topUsers,
     isLoading,
-    leaderboardTypeDetails
+    leaderboardTypeDetails,
+    currentUser
   } = store.LeaderBoardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
 
   dataName = leaderboarduserlist[selectedLeaderboardListIndex]
   if (props.route.params?.rankName)dataName = topUsers[props.route.params?.rankName]
+  if (props.route.params?.currentUser)dataName = currentUser
+
+  console.log(dataName.location, 'location')
   const navigation = useNavigation()
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -90,9 +95,12 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.BreakLine} />
           <View style={styles.UserOtherInfoMain}>
             <View style={styles.UserHistoryView}>
-              <Icon size={14} name={'location-icon'} color={colors.palette.greyA2}/>
-              <Text style={styles.UserHistoryInfo}>Bangalore,
-                  Karnataka</Text>
+              <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
+              {dataName.location ? (
+                <Text style={styles.UserHistoryInfo}>{dataName.location}</Text>
+              ) : (
+                <Text style={styles.UserHistoryInfo}>N/A</Text>
+              )}
             </View>
             <View style={{ flexDirection: 'row' }}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
@@ -108,7 +116,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             {dataName.gameName}
           </Text>
           <Text style={styles.UserRank}>
-              Rank: {dataName.rank}
+              Rank: {dataName.rank ?? 'N/R'}
           </Text>
         </View>
 

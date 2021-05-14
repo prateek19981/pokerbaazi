@@ -11,6 +11,8 @@ const deviceWidth = Device.windowWidth
 const deviceHeight = Device.windowHeight
 
 export const LOGO_TRANSLATE_Y = FOOTER_CONTAINER_HEIGHT / 2
+const isSplashDark = false
+export const STARTER_COLOR = isSplashDark ? colors.palette.white : colors.palette.black00
 
 export const styles = StyleSheet.create({
 
@@ -44,7 +46,7 @@ export const styles = StyleSheet.create({
   },
 
   StatusLabel: {
-    color: colors.palette.white,
+    color: STARTER_COLOR,
     fontSize: 16,
     textAlign: 'center',
   },
@@ -217,7 +219,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     paddingVertical: 12,
-    color: colors.palette.white,
+    color: STARTER_COLOR,
   },
 
   UpdateDialogTitle: {
@@ -241,14 +243,14 @@ export const styles = StyleSheet.create({
 
   FailedDialogButtonText: {
     borderRadius: 5,
-    color: colors.palette.white,
+    color: STARTER_COLOR,
     paddingVertical: 5,
     paddingHorizontal: 10,
     textAlign: 'center',
     backgroundColor: colors.palette.transparent,
     marginRight: 10,
     borderWidth: 1,
-    borderColor: colors.palette.white,
+    borderColor: STARTER_COLOR,
   },
 
   ChangelogContainer: {
@@ -322,14 +324,14 @@ export const styles = StyleSheet.create({
   UpdateStatus: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.white,
+    color: STARTER_COLOR,
     textAlign: 'center',
   },
 
   UpdateStatusProgress: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.white,
+    color: STARTER_COLOR,
     textAlign: 'center',
     width: 50,
   },
@@ -337,7 +339,7 @@ export const styles = StyleSheet.create({
   DownloadProgress: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.white,
+    color: STARTER_COLOR,
     textAlign: 'center',
     marginTop: 10
   },
@@ -355,12 +357,12 @@ export const styles = StyleSheet.create({
   ContainerProgress: {
     borderRadius: 7,
     borderWidth: 1,
-    borderColor: colors.palette.white,
+    borderColor: STARTER_COLOR,
     backgroundColor: colors.palette.transparent,
     marginBottom: 20
   },
   Progress: {
     borderRadius: 7,
-    backgroundColor: colors.palette.white,
+    backgroundColor: STARTER_COLOR,
   }
 })

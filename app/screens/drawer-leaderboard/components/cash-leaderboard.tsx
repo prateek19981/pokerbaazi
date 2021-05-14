@@ -11,7 +11,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, isSameDate } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { styles } from '../components/leaderboard-tab.style'
 import { FilterButtons } from '../components/filter-buttons/filter-buttons'
@@ -22,6 +22,7 @@ import { useStores } from '@models'
 import { URL } from '../../static-screen-urls'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import Presets from '../../home-cash-games/components/game-list-item/game-list-item.presets'
+import moment from 'moment'
 
 export interface TourneyLeaderboard {}
 
@@ -121,12 +122,66 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
     />
   )
 
+  // TODO - refactor both cash and tournament leaderboard tab
+  const renderButtonText = (item) => {
+    const currentTime = moment(moment().format("HH:mm:ss"), "HH:mm:ss")
+    const endTime = moment(item.endTime, "HH:mm:ss")
+    const isAfterEndTime = currentTime.isAfter(endTime)
+    const isEndDateToday = isSameDate(new Date(item.endDate))
+    if (item.isActive) {
+      return { text: 'Active Now' }
+    } else if (new Date(item.endDate) < new Date() || (isEndDateToday && isAfterEndTime)) {
+      return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished' }
+    } else {
+      let time
+      let timeFormat = 'hrs'
+      if (new Date(item?.startDate) < new Date()) {
+        const startTime = moment(item.intervals[0]?.startTime, "HH:mm:ss")
+        const _time = startTime.diff(currentTime, 'hours')
+        if (_time === 0) {
+          time = `${startTime.diff(currentTime, 'minutes')}m`
+          timeFormat = 'mins'
+        } else if (_time < 0) {
+          time = `${24 + _time}h`
+        } else {
+          time = `${_time}h`
+        }
+      } else {
+        const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
+        const currentDate = moment(new Date())
+        const _time = startDate.diff(currentDate, 'days')
+        if (_time > 0) {
+          time = `${_time}d`
+          timeFormat = 'days'
+        } else {
+          const timeInHrs = startDate.diff(currentDate, 'hours')
+          const timeInMin = startDate.diff(currentDate, 'minutes')
+          if (timeInHrs > 0) {
+            time = `${timeInHrs}h`
+          } else {
+            time = `${timeInMin}m`
+            timeFormat = 'mins'
+          }
+        }
+
+      }
+      return {
+        buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
+        textStyle: { color: colors.palette.black },
+        text: `Starts in ${time}`,
+        arrowStyle: { borderColor: colors.palette.black },
+        timeFormat: timeFormat
+      }
+    }
+  }
+
   const renderItem = useCallback(({ item, index }) => {
+    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, timeFormat } = renderButtonText(item)
     return (
       <CardView style={styles.CashCardContainer} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
-        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash }) }}>
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash, startingIn: `${text.slice(0, text.length - 1)} ${timeFormat}` }) }}>
         <View>
           <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
@@ -142,19 +197,17 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
               <Icon name={'player-icon'} color={colors.palette.greyA2}/>
               <Text style={styles.ValueText}> {item.paidPlaces}</Text>
             </View>
-            {item.isActive
-              ? (<View
-                style={styles.ActiveTextContainer}
-              >
-                <Text style={styles.ActiveText}>Active now</Text>
-                <View style={styles.ArrowWrapper}>
-                  <View
-                    style={styles.Arrow}
-                  />
-                </View>
-              </View>)
-              : <View style={styles.InActiveArrow}><Icon name={'ios-arrow-forward'} size={14} /></View>
-            }
+            <View
+              style={[styles.ActiveTextContainer, buttonStyle]}
+            >
+              <Text style={[styles.ActiveText, textStyle]}>{text}</Text>
+              <View style={styles.ArrowWrapper}>
+                <View
+                  style={[styles.Arrow, arrowStyle]}
+                />
+              </View>
+            </View>
+
           </View>
         </View>
         <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>

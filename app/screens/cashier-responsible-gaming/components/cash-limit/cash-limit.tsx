@@ -22,7 +22,8 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
     postCashLimitData,
     updateSelectedOption,
     getFilteredOptionsList,
-    isLoading
+    isLoading,
+    defaultOption
   } = cashLimitStore
   const { kycRemainingSteps } = rootStore.UserStore
   const [show, setShow] = useState(false)
@@ -41,6 +42,8 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
   const onSetLimit = () => {
     postCashLimitData(ScreenID)
   }
+
+  const isButtonDiabled = defaultOption.value === selectedOption.value
 
   return (
     <>
@@ -86,7 +89,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
           </>
         )}
 
-        <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
+        <TouchableOpacity disabled={isButtonDiabled} onPress={onSetLimit} style={[styles.Button, isButtonDiabled && styles.DisableButton]}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>
         </TouchableOpacity>
         <Text style={styles.FooterText}>

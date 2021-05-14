@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState, useEffect } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { Animated, FlatList, Text, View } from 'react-native'
@@ -18,12 +18,6 @@ const badegesIndexImages = {
 
 const ITEM_HEIGHT = 125
 
-const filters = [
-  { title: 'NPS Podium', name: 'NPM Podium' },
-  { title: 'Series', name: 'Series' },
-  { title: 'Daily', name: 'Daily' },
-]
-
 const badgesIndex = [0, 1, 2]
 
 const ANIMATION_DURATION = 150
@@ -35,9 +29,11 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   const navigation = useNavigation()
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const leaderboard = tabsInfo?.leaderboard
-  const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'NPS Podium' ? 1 : 0))).current
+  const segments = leaderboard?.leaderboards?.segments
+  const initialFilter = segments?.[0].filterTitle
+  const buttons = useRef([new Animated.Value(1)])
   const timing = useRef(null)
-  const [filterSelected, setFilter] = useState('NPS Podium')
+  const [filterSelected, setFilter] = useState(initialFilter)
 
   const renderItem = useCallback((item, index) => {
     const isNaN = Number.isNaN(Number(item.prize))
@@ -61,17 +57,23 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
     )
   }, [])
 
+  useEffect(() => {
+    if (leaderboard) {
+      buttons.current = segments.map(el => new Animated.Value(el.filterTitle === initialFilter ? 1 : 0))
+    }
+  }, [leaderboard])
+
   const onPressButtonFilter = index => {
     if (timing.current) {
       timing.current.stop()
       timing.current = null
     }
-    const seletedFilterIndex = filters.findIndex(el => el.title === filterSelected)
+    const seletedFilterIndex = segments.findIndex(el => el.filterTitle === filterSelected)
     if (index === seletedFilterIndex) {
       return
     }
-    const prevAnimatedButton = buttons[seletedFilterIndex]
-    const animatedButton = buttons[index]
+    const prevAnimatedButton = buttons.current[seletedFilterIndex]
+    const animatedButton = buttons.current[index]
 
     timing.current = [
       Animated.timing(animatedButton, {
@@ -87,7 +89,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
     ]
 
     timing.current = Animated.parallel(timing.current).start(() => {
-      setFilter(filters[index].title)
+      setFilter(segments[index].filterTitle)
     })
   }
 
@@ -126,15 +128,15 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
             />
           )}
           <View style={styles.FilterButtonsView}>
-            {filters.map(({ title, name }, index) => {
-              const animatedValue = buttons[index]
+            {segments.map(({ filterTitle }, index) => {
+              const animatedValue = buttons.current?.[index]
 
               return (
                 <AnimatedButton
                   key={'button-' + index}
                   animatedValue={animatedValue}
-                  title={title}
-                  displayTitle={name}
+                  title={filterTitle}
+                  displayTitle={filterTitle}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}

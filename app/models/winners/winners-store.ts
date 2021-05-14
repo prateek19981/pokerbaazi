@@ -108,7 +108,7 @@ const WinnersHeader = types
           error: 'accountApi.winnerListFailed',
         }
         self.isLoading = false
-        Sentry.log(`Fetch tournament winners list: ${JSON.stringify({ error: snackbarData, id: screenId })}`)
+        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
         self.snackbars.put(snackbarData)
       }
     })
@@ -140,7 +140,7 @@ const WinnersHeader = types
         }
         self.isuserDetailLoading = false
         self.isuserDetailLoading = false
-        Sentry.log(`Fetch tournament winners profile details: ${JSON.stringify({ error: snackbarData, id: screenId })}`)
+        Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
         self.snackbars.put(snackbarData)
       }
     })

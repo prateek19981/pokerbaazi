@@ -6,7 +6,14 @@ import { observer } from 'mobx-react-lite'
 import { CardView, ScreenHeader } from '@components'
 import { styles } from './leaderboard-details.style'
 
-export interface SpecialSeriesLeaderboardDetailsProps { }
+export interface SpecialSeriesLeaderboardDetailsProps {
+  route: {
+    params: {
+      description: string;
+      name: string;
+    }
+  }
+}
 
 export const SpecialSeriesLeaderboardDetails: React.FunctionComponent<SpecialSeriesLeaderboardDetailsProps> = observer((props) => {
   const { description, name } = props.route.params

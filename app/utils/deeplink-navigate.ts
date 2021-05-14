@@ -37,7 +37,8 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     navigation.navigate(
       item.redirectionParams.redirectionUrl, {
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
-        signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : ''
+        signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',
+        ...item.redirectionParams.extraParams
       }
     )
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {

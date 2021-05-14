@@ -6,11 +6,14 @@ import { styles } from './user-list.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Device } from '../../../../utils'
 import { colors } from '@theme'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { URL } from '../../../static-screen-urls'
 import { ListItemProps, UserListProps } from './user-list.props'
+import LeaderBoardTwo from '../../assets/winner-two-icon.svg'
+import LeaderBoardOne from '../../assets/winner-one-icon.svg'
+import LeaderBoardThree from '../../assets/winner-three-icon.svg'
 
 const ITEM_HEIGHT = 50
 
@@ -19,7 +22,8 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
   const { currentUser, setSelectedLeaderboardListIndex } = rootStore.LeaderBoardStore
   const navigation = useNavigation()
   const onPressSelected = () => {
-    setSelectedLeaderboardListIndex(index)
+    // To correctly map the data from leaderboarduserlist as Rank section and header are added in the FlatList
+    setSelectedLeaderboardListIndex(index - 2)
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
 
@@ -91,25 +95,30 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
   )
 })
 
-const UserListComponent = forwardRef(({ floatView, setFloatView, gameType }: UserListProps, ref: Ref<FlatList>) => {
+const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isActive }: UserListProps, ref: Ref<FlatList>) => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { currentUser, leaderboarduserlist } = rootStore.LeaderBoardStore
+  const { currentUser, leaderboarduserlist, leaderboardTypeDetails, topUsers } = rootStore.LeaderBoardStore
+
+  const data = [{ section: 'rank' }, { section: 'header' }, ...leaderboarduserlist]
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
-      detail={translate(`emptyStateMessages.noLeaderBoardUsersFound`)}
-      lottieSource={images['image_no_leaderboard']}
+      // title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
+      detail={'Leaderboard is live'}
+      lottieSource={images['image_is_live_in']}
+      style={styles.ErrorMessageImageSize}
       isLottie={false}
       isImage={true}
-      actionText={translate(`emptyStateMessages.noLeaderBoardAvailableActiontext`)}
+      info={gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes'}
+      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS' }
       onPress={() => {
-        navigation.navigate('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions' })
+        navigation.navigate('BrowserView', { uri: gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS, title: 'Promotions' })
       }}
     />
   )
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 })
+
   const onViewRef = React.useRef(({ viewableItems }) => {
     const currentIndex = viewableItems.findIndex(item => {
       return item.item.rank === currentUser.rank
@@ -120,33 +129,154 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType }: Use
       setFloatView(true)
     }
   })
+
   const renderItem = useCallback(({ item, index }) => {
-    return (
-      <ListItem
-        username={item.username}
-        points={item.points}
-        prize={item.prize}
-        index={index}
-        rank={item.rank}
-        gameType={gameType}
-      />
-    )
+    if (item.section === 'rank') {
+      return (
+        <View style={styles.WinnerTopContainer}>
+          <View style={styles.TopWinnerView}>
+            <View style={styles.BadgeInnerView}>
+              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+                {topUsers['rank2'].username}
+              </Text>
+              <TouchableOpacity
+                style={styles.BadgeView}
+                activeOpacity={0.9}
+                onPress={() => {
+                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+                }}
+              >
+                <LeaderBoardTwo style={styles.Badge} />
+                {topUsers['rank2'].prize === '' ? (
+                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                ) : (
+                  <Text style={styles.PrizeText}>
+                    {'\u20B9'}
+                    {convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
+                  </Text>
+                )}
+                <View style={styles.TopWinnerPoints}>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}</Text>
+                  <Text style={styles.PointsText}>
+                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.BadgeTopWinner}>
+              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+                {topUsers['rank1'].username}
+              </Text>
+              <TouchableOpacity
+                style={styles.BadgeView}
+                activeOpacity={0.9}
+                onPress={() => {
+                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+                }}
+              >
+                <LeaderBoardOne style={styles.Badge} />
+                {topUsers['rank1'].prize === '' ? (
+                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                ) : (
+                  <Text style={styles.PrizeText}>
+                    {'\u20B9'}
+                    {convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+                  </Text>
+                )}
+                <View style={styles.TopWinnerPoints}>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}</Text>
+                  <Text style={styles.PointsText}>
+                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.BadgeInnerView}>
+              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+                {topUsers['rank3'].username}
+              </Text>
+              <TouchableOpacity
+                style={styles.BadgeView}
+                activeOpacity={0.9}
+                onPress={() => {
+                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+                }}
+              >
+                <LeaderBoardThree style={styles.Badge} />
+                {topUsers['rank3'].prize === '' ? (
+                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+                ) : (
+                  <Text style={styles.PrizeText}>
+                    {'\u20B9'}
+                    {convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+                  </Text>
+                )}
+                <View style={styles.TopWinnerPoints}>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}</Text>
+                  <Text style={styles.PointsText}>
+                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      )
+    } else if (item.section === 'header') {
+      return (
+        <View style={styles.HeaderContentContainer}>
+          <View style={styles.RankContainer}>
+            <Text style={styles.TextCaption}>Rank</Text>
+          </View>
+          <View style={[styles.RankContainer, styles.PlayerHeader]}>
+            <Text style={styles.TextCaption}>Player</Text>
+          </View>
+          <View style={[styles.RankContainer, styles.ML20]}>
+            <Text style={styles.TextCaption}>
+              {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+            </Text>
+          </View>
+          <View style={styles.RankContainer}>
+            <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
+          </View>
+        </View>
+      )
+    } else {
+      return (
+        <ListItem
+          username={item.username}
+          points={item.points}
+          prize={item.prize}
+          index={index}
+          rank={item.rank}
+          gameType={gameType}
+        />
+      )
+    }
   }, [])
+
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
   return (
-    <FlatList
-      viewabilityConfig={viewConfigRef.current}
-      onViewableItemsChanged={onViewRef.current}
-      ref={ref}
-      data={leaderboarduserlist}
-      renderItem={renderItem}
-      getItemLayout={getItemLayout}
-      keyExtractor={item => String(item.rank)}
-      contentContainerStyle={styles.FlatListContentContainer}
-      ListEmptyComponent={listEmptyComponent}
-    />
+    <>
+      {data.length === 2 && isActive ? (
+        <View style={{ flex: 0.5, justifyContent: 'flex-start' }}>{listEmptyComponent()}</View>
+      ) : (
+        <FlatList
+          viewabilityConfig={viewConfigRef.current}
+          onViewableItemsChanged={onViewRef.current}
+          ref={ref}
+          data={data}
+          renderItem={renderItem}
+          // getItemLayout prop in this particular case causing this issue - https://github.com/facebook/react-native/issues/27576 in Android only
+          // getItemLayout={getItemLayout}
+          keyExtractor={item => String(item.section || item.rank)}
+          contentContainerStyle={styles.FlatListContentContainer}
+          stickyHeaderIndices={[1]}
+        />
+      )}
+    </>
   )
 })
 

@@ -16,6 +16,7 @@ import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
 import { TableTopUp } from './components/table-top-up/table-top-up'
+import { Sentry } from '@services'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -63,6 +64,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
+    if (!table) {
+      Sentry.log(`Screen: poker-table-view, method: useFocusEffect, table value: ${table}`)
+    }
     store.PokerTables.setActiveTable(table)
   }, []))
 
@@ -306,7 +310,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
     } else {
       if (gameState.state?.userSeated) {
-        blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show()
+        if (!blocks?.handStrengthMeter?.current) {
+          Sentry.log(`Screen: poker-table-view, method: useEffect, ref: blocks.handStrengthMeter.current, refValue: ${blocks}`)
+        }
+        blocks?.handStrengthMeter?.current && blocks.handStrengthMeter.current.show()
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])

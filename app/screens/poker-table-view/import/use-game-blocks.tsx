@@ -22,6 +22,7 @@ import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { Sentry } from '@services'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -105,10 +106,16 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.state.isTourney) {
-        modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
+        if (!modals?.buyIn?.current) {
+          Sentry.log(`Screen: poker-table-main, method: onPlayerImagePress, ref: modals.buyIn.current, refValue: ${modals}`)
+        }
+        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
       }
     } else {
-      sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)
+      if (!sharedComponents?.playerDetails?.current) {
+        Sentry.log(`Screen: poker-table-main, method: onPlayerImagePress, ref: sharedComponents.playerDetails.current, refValue: ${sharedComponents}`)
+      }
+      sharedComponents?.playerDetails?.current && sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)
     }
   }, [table])
 

@@ -13,7 +13,7 @@ export class GetLeaderBoard implements BaseApiHandler {
     // TODO: define request type.
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`, {
-      // baseURL: 'https://newdevapi.alphabetabox.com', //use this url to test leaderboardlist and similar process for leaderboard user list
+      // baseURL: 'https://nextgenapiqa.alphabetabox.com/', // use this url to test leaderboardlist and similar process for leaderboard user list
       transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
@@ -40,7 +40,9 @@ export class GetLeaderBoard implements BaseApiHandler {
         prizePool: item.prize_pool,
         pointCriteria: item.point_criteria,
         gameType: item.game_type || null,
-        isActive: item.is_active
+        isActive: item.is_active,
+        startTime: item.start_time,
+        endTime: item.end_time
       }
       let leaderboards = []
       if (item.leaderboards) {

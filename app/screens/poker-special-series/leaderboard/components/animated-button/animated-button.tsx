@@ -25,7 +25,7 @@ export interface AnimatedButtonProps {
 
 // noinspection DuplicatedCode
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
-  const { animatedValue, onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
+  const { animatedValue = new Animated.Value(0), onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
 
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],

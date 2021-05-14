@@ -46,5 +46,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     marginVertical: 6,
+  },
+
+  ErrorInfo: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey70,
+    textAlign: 'center',
+    paddingHorizontal: 20,
+    marginTop: 6,
+    justifyContent: 'center',
   }
 })

@@ -10,6 +10,7 @@ import Share from 'react-native-share'
 import CameraRoll from '@react-native-community/cameraroll'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { Sentry } from '@services'
 
 interface PokerModalBountyProps {}
 
@@ -64,11 +65,17 @@ export const PokerModalBounty = memo(
     }
 
     const show = useRef(data => {
+      if (!bountyModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-bounty, method: show, ref: bountyModalRef, refValue: ${bountyModalRef}`)
+      }
       bountyModalRef.current && bountyModalRef.current.show()
       setData(data)
     }).current
 
     const hide = useRef(() => {
+      if (!bountyModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-bounty, method: hide, ref: bountyModalRef, refValue: ${bountyModalRef}`)
+      }
       bountyModalRef.current && bountyModalRef.current.hide()
     }).current
 

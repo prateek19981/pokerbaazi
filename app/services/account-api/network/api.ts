@@ -69,6 +69,7 @@ import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
 import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
+import { GetAppBanner } from '../api-invokes/get-app-banner'
 
 /**
  * Manages all requests to the API.
@@ -438,6 +439,13 @@ export class Api {
    */
   static async getUserNotificationsStatus() {
     return new GetUserNotificationsStatus().invoke()
+  }
+
+  /**
+   * Get App Banner
+   */
+  static async getAppBanner(payload) {
+    return new GetAppBanner().invoke(payload)
   }
 
   /**

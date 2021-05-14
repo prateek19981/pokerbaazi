@@ -18,7 +18,9 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     containerStyle,
     lottieSource = '',
     lottieRef,
-    imageRef
+    imageRef,
+    info,
+    style
   } = props
 
   return (
@@ -27,9 +29,12 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
       <Text style={styles.ErrorTitle}>{title}</Text>
       }
       {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
-      {isImage && <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />}
+      {isImage && <CustomImage ref={imageRef} style={{ ...styles.LottieView, ...style }} source={lottieSource} {...props} />}
       {detail &&
       <Text style={styles.ErrorDetail}>{`${detail}`}</Text>
+      }
+      {info &&
+      <Text style={styles.ErrorInfo}>{info}</Text>
       }
       {actionText &&
       <TouchableOpacity style={styles.ButtonContainer} onPress={onPress} activeOpacity={0.6}>

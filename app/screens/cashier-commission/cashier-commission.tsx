@@ -233,7 +233,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </CardView>
           </View>
         </ScrollView>}
-      {isOTPDialogOpen[ScreenID] && <OtpModal
+      <OtpModal
         enabled={isOTPDialogOpen[ScreenID]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
@@ -241,7 +241,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         onResend={otpRequest}
         onClose={() => { toggleOTPDialog(ScreenID, false) }}
         isIncorrectOtp={otpError}
-      />}
+      />
       <TdsDialog
         show={isTDSDialogOpen}
         onClose={() => { toggleTDSDialog(false) }}

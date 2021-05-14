@@ -126,7 +126,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     resetEditStore,
     daysForCooldown,
     updatedDate,
-    showDynamicDialog
+    showDynamicDialog,
+    originalStore
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
 
@@ -142,15 +143,29 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const saveUpdatedLimit = () => {
     let hasError = false
+    let hasChanges = false
     Object.values(KEYS).forEach(key => {
+      Object.values(TYPES).forEach(type => {
+        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
+      })
       Object.values(ERROR).forEach(error => {
         hasError = hasError || errors[key][error]
       })
     })
-    if (!hasError) {
+    if (!hasError && hasChanges) {
       setEditableBoolean(DEFAULT_EDIT_STATE)
       postDepositLimitData(ScreenID)
     }
+  }
+
+  const hasValueChanged = () => {
+    let hasChanges = false
+    Object.values(KEYS).forEach(key => {
+      Object.values(TYPES).forEach(type => {
+        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
+      })
+    })
+    return hasChanges
   }
 
   const openTwoTimesIncreaseRequestModal = () => {
@@ -360,7 +375,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               </ScrollView>
               {(isEditable.countLimts || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
-                  <TouchableOpacity onPress={saveUpdatedLimit} style={styles.ButtonContainer}>
+                  <TouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
                     <Text style={styles.ButtonText}>SAVE</Text>
                   </TouchableOpacity>
                   <Text style={styles.FooterText}>

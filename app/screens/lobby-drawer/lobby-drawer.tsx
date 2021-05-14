@@ -56,7 +56,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity activeOpacity={0.6} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.navigate('Cashier') }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
-          style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
+          style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/>
           <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           <View style={styles.ComingSoonContainer}>

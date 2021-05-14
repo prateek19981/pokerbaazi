@@ -174,6 +174,14 @@ export const getTime = (timestamp, convertToLocal = false) => {
   return `${hours}:${minutes}`
 }
 
+export const isSameDate = (a: Date, b: Date = new Date()) => {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  )
+}
+
 export const normalizeText = (number, factor = 0.25) => moderateScale(number, factor)
 
 /**

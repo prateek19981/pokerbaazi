@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useStores } from '@models'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { Sentry } from '@services'
 
 interface PokerModalRebuyProps {
   table: PokerTableView
@@ -54,6 +55,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   const hide = () => {
     resetTimer()
+    if (!reBuyRef?.current) {
+      Sentry.log(`Screen: poker-modal-rebuy, method: hide, ref: reBuyRef, refValue: ${reBuyRef}`)
+    }
     reBuyRef.current && reBuyRef.current.hide()
   }
 
@@ -99,6 +103,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const show = (data) => {
     if (data.isReBuyAllowed) {
       setData(data)
+      if (!reBuyRef?.current) {
+        Sentry.log(`Screen: poker-modal-rebuy, method: parent show, ref: reBuyRef, refValue: ${reBuyRef}`)
+      }
       reBuyRef.current && reBuyRef.current.show()
     } else {
       hide()

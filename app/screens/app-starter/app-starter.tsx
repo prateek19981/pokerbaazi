@@ -21,7 +21,7 @@ import {
   NativeModules,
 } from 'react-native'
 import isFunction from 'lodash/isFunction'
-import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
+import { LOGO_TRANSLATE_Y, styles, STARTER_COLOR } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { LottieView, ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
@@ -193,7 +193,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           setShowUpdateModal(true)
         })
       } catch (error) {
-        Sentry.log(`On Update game button press: ${JSON.stringify({ error })}`)
+        Sentry.log(`On Update game button press: ${error}`)
         disconnect()
       }
     })
@@ -211,7 +211,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         updateInfo = await update.checkForUpdate()
       } catch (err) {
-        Sentry.log(`Error updating the app: ${JSON.stringify({ err })}`)
+        Sentry.log(`Error updating the app: ${err}`)
         console.error('Error updating the app:', err)
       }
     }
@@ -235,7 +235,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       try {
         appMaintenance = await checkAppMaintenance()
       } catch (err) {
-        Sentry.log(`Error in fetching maintenance: ${JSON.stringify({ err })}`)
+        Sentry.log(`Error in fetching maintenance: ${err}`)
         console.error('Error in fetching maintenance:', err)
       }
     }
@@ -327,7 +327,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         <ActivityIndicator
           style={styles.StatusIndicator}
           size="small"
-          color="#ffffff"
+          color={STARTER_COLOR}
         />
         <TextInput
           style={styles.StatusLabel}

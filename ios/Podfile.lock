@@ -483,17 +483,13 @@ PODS:
     - React
   - react-native-image-picker (3.3.2):
     - React-Core
-  - react-native-netinfo (5.9.9):
-    - React-Core
   - react-native-pager-view (5.1.2):
     - React-Core
   - react-native-safe-area-context (3.1.4):
     - React
-  - react-native-splash-screen (3.2.0):
-    - React
   - react-native-view-shot (3.1.2):
     - React
-  - react-native-webview (11.3.1):
+  - react-native-webview (11.4.4):
     - React-Core
   - React-perflogger (0.64.0-rc.2)
   - React-RCTActionSheet (0.64.0-rc.2):
@@ -565,9 +561,9 @@ PODS:
     - React-Core
   - RNCAsyncStorage (1.12.1):
     - React-Core
-  - RNCMaskedView (0.2.3):
+  - RNCMaskedView (0.2.4):
     - React-Core
-  - RNCPicker (1.8.1):
+  - RNCPicker (1.16.0):
     - React-Core
   - RNDateTimePicker (3.0.9):
     - React-Core
@@ -723,10 +719,8 @@ DEPENDENCIES:
   - "react-native-cameraroll (from `../node_modules/@react-native-community/cameraroll`)"
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
-  - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
-  - react-native-splash-screen (from `../node_modules/react-native-splash-screen`)
   - react-native-view-shot (from `../node_modules/react-native-view-shot`)
   - react-native-webview (from `../node_modules/react-native-webview`)
   - React-perflogger (from `../node_modules/react-native/ReactCommon/reactperflogger`)
@@ -745,7 +739,7 @@ DEPENDENCIES:
   - RNBootSplash (from `../node_modules/react-native-bootsplash`)
   - "RNCAsyncStorage (from `../node_modules/@react-native-community/async-storage`)"
   - "RNCMaskedView (from `../node_modules/@react-native-masked-view/masked-view`)"
-  - "RNCPicker (from `../node_modules/@react-native-community/picker`)"
+  - "RNCPicker (from `../node_modules/@react-native-picker/picker`)"
   - "RNDateTimePicker (from `../node_modules/@react-native-community/datetimepicker`)"
   - RNFastImage (from `../node_modules/react-native-fast-image`)
   - "RNFBAnalytics (from `../node_modules/@react-native-firebase/analytics`)"
@@ -915,14 +909,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-fbsdk-next"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
-  react-native-netinfo:
-    :path: "../node_modules/@react-native-community/netinfo"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
-  react-native-splash-screen:
-    :path: "../node_modules/react-native-splash-screen"
   react-native-view-shot:
     :path: "../node_modules/react-native-view-shot"
   react-native-webview:
@@ -960,7 +950,7 @@ EXTERNAL SOURCES:
   RNCMaskedView:
     :path: "../node_modules/@react-native-masked-view/masked-view"
   RNCPicker:
-    :path: "../node_modules/@react-native-community/picker"
+    :path: "../node_modules/@react-native-picker/picker"
   RNDateTimePicker:
     :path: "../node_modules/@react-native-community/datetimepicker"
   RNFastImage:
@@ -1109,12 +1099,10 @@ SPEC CHECKSUMS:
   react-native-cameraroll: 7c6c7ca84844f93b3dac9a87670bbad6541684ec
   react-native-fbsdk-next: 641adea0e1fbc0aa384ad059aa98c8b649b34f21
   react-native-image-picker: 5b2f1ea1f9230b131abbfb8a4aa1eb209aba9ed9
-  react-native-netinfo: 77d133105df525d4a11f10fcaa8d0b8883ea6429
   react-native-pager-view: d728200ac02cad7ccacc5903d0b65ff7b8c00cde
   react-native-safe-area-context: 0ed9288ed4409beabb0817b54efc047286fc84da
-  react-native-splash-screen: 200d11d188e2e78cea3ad319964f6142b6384865
   react-native-view-shot: 08c46c9e8e92f6681e8f2ffa55ac3d06e7e99070
-  react-native-webview: 30f048378c6cee522ed9bbbedbc34acb21e58188
+  react-native-webview: 5483cffa8c9d7e0181587729d4a65eb718c9eba0
   React-perflogger: bca76d7279e5fb9863de266154026e0d5bd79f86
   React-RCTActionSheet: 685edbce7c0ea41c467539899a8c2eea4dc8fde9
   React-RCTAnimation: 325fad5fe7d13823c46753bb76db756737a4df8c
@@ -1130,8 +1118,8 @@ SPEC CHECKSUMS:
   rn-update-apk: 88d620e5044f18d7ee248484e338e4d2f96d0e69
   RNBootSplash: 8bb01ddbcb6c65f7271f15a5c6e61397166503a5
   RNCAsyncStorage: cb9a623793918c6699586281f0b51cbc38f046f9
-  RNCMaskedView: a7b883cfd3e56727631481dea36e71ee5219f70b
-  RNCPicker: 914b557e20b3b8317b084aca9ff4b4edb95f61e4
+  RNCMaskedView: 138134c4d8a9421b4f2bf39055a79aa05c2d47b1
+  RNCPicker: 918e98b54a141791e99614b1c320ef2e58300490
   RNDateTimePicker: 986d4794006e5caaebd089a724f54d35631a8dd4
   RNFastImage: d4870d58f5936111c56218dbd7fcfc18e65b58ff
   RNFBAnalytics: 0b0dcd7ba43ca3ffdd3a4b820b9c68b8a2453e0f

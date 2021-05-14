@@ -16,6 +16,7 @@ import { Button } from 'react-native-elements'
 import { useFocusEffect } from '@react-navigation/native'
 import RNPickerSelect from 'react-native-picker-select'
 import { launchImageLibrary } from 'react-native-image-picker'
+import debounce from 'lodash/debounce'
 
 import { styles } from './address-proof.styles'
 import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
@@ -44,8 +45,8 @@ const CODE_LENGTH = { min: 10, max: 15 }
 
 const accountConstraints = {
   documentType: {
-    length: {
-      minimum: 1,
+    presence: {
+      allowEmpty: false,
       message: '^Invalid document type',
     },
   },
@@ -162,7 +163,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     }
   }
 
-  const pickImage = async type => {
+  const pickImageHandler = async type => {
     launchImageLibrary({
       mediaType: 'photo',
       quality: 1
@@ -182,6 +183,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       }
     })
   }
+
+  const throttlePickImageHandler = debounce((value) => pickImageHandler(value), 1000)
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -249,6 +252,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     setIsLoading(false)
 
   }
+  const pickerText = pickerItems.filter(({ label, value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
   let content = (
     <CardView style={styles.CardViewContainer}>
@@ -285,13 +289,13 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               isVisible={show}
               selectedValue={formState.inputValues.documentType}
               onValueChange={(value, itemIndex) => {
-                textChangeHandler('documentType', itemIndex + 1)
+                textChangeHandler('documentType', value)
                 setShow(false)
               }}
               onBackdropPress={() => setShow(false)}
               showPickerText={true}
               onPress={() => setShow(true)}
-              text={pickerItems?.[formState.inputValues.documentType - 1]?.label || DEFAULT_OPTION.label}
+              text={pickerText}
               pickerStyles={{ pickerText: { fontSize: 12 }, pickerView: { paddingBottom: 4 } }}
             />
           )}
@@ -323,7 +327,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <View style={styles.UploadFrontDocument}>
           <TouchableOpacity
             style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={() => pickImage('front')}
+            onPress={throttlePickImageHandler.bind(null, 'front')}
             activeOpacity={0.75}
             disabled={isLoading}
           >
@@ -341,7 +345,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <View style={styles.UploadBackDocument}>
           <TouchableOpacity
             style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={() => pickImage('back')}
+            onPress={throttlePickImageHandler.bind(null, 'back')}
             activeOpacity={0.75}
             disabled={isLoading}
           >

@@ -24,8 +24,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
-    flexGrow: 1,
-    marginBottom: 15
+    flexGrow: 1
   } as ViewStyle,
 
   MobileVerificationWrapper: {
@@ -73,7 +72,8 @@ export const styles = StyleSheet.create({
     paddingTop: 17,
     paddingBottom: 40,
     justifyContent: 'center',
-    marginTop: 12
+    marginTop: 12,
+    marginBottom: 12
   } as ViewStyle,
 
   VerifyEmailEnvelopeLogoWrapper: {

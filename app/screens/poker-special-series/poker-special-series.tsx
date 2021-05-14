@@ -12,10 +12,28 @@ import { useStores } from '@models'
 
 const SpecialSeriesTabs = createBottomTabNavigator()
 
-export const SpecialSeries = observer(props => {
+interface SpecialSeriesProps {
+    route: {
+      params?: any
+    }
+}
+
+const apiConfigKeys = {
+  "1": "APP_SPECIAL_SERIES",
+  "2": "APP_IMPS_SERIES"
+}
+
+export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observer((props) => {
   const store = useStores()
+  const { params = { } } = props.route
+  const { specialSeriesId = "1" } = params
+  const { getProfileDetails } = store.UserStore
+
   useEffect(() => {
-    store.PokerSpecialSeriesStore.fetchSpecialSeries()
+    (async () => {
+      await getProfileDetails("CashierMain", ['personal_info'])
+      store.PokerSpecialSeriesStore.fetchSpecialSeries(apiConfigKeys[specialSeriesId])
+    })()
     return () => {
       store.PokerSpecialSeriesStore.setLoading(true)
     }

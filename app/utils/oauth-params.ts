@@ -3,21 +3,7 @@ import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
 import { getDisplayVersion } from './version'
 import { Sentry } from '../services/sentry'
-
-const getAppType = (): number => {
-  try {
-    switch (Platform.OS) {
-      case "ios":
-        return 12
-      case "android":
-        return 13
-      default:
-        return 14
-    }
-  } catch (e) {
-    return 14
-  }
-}
+import { Device as DeviceInfo } from './device'
 
 const getScreenSize = (): string => {
   try {
@@ -80,7 +66,7 @@ const getBuildVersion = (): string => {
 const getCommonParams = async () => {
   return {
     "device_fingerprint": getDeviceId(),
-    "app_type": getAppType(),
+    "app_type": DeviceInfo.appType,
     "screen_size": getScreenSize(),
     "operating_system": getOS(),
     "device_type": "2", // Default for mobile,
@@ -101,7 +87,7 @@ const getSignInParams = async () => {
       ...signInParams
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign in params: ${JSON.stringify({ error })}`)
+    Sentry.log(`Error while preparing sign in params: ${error}`)
     console.log("Error while preparing sign in params", error)
     // Return required fields with default values
     return {
@@ -131,7 +117,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       ...signUpParams
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign up params: ${JSON.stringify({ error })}`)
+    Sentry.log(`Error while preparing sign up params: ${error}`)
     console.log("Error while preparing sign up params", error)
     // Return required fields with default values
     return {

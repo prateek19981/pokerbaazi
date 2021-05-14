@@ -39,7 +39,7 @@ const TableLimitStore = types
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTableLimitDataFailed' }
         self.isLoading = false
-        Sentry.log(`Get table limit data error: ${JSON.stringify({ error: snackbarData })}`)
+        Sentry.log(`Get table limit data error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
         console.warn(error)
         showDialog(screenId, DialogStateEnum.FAILURE)

@@ -9,7 +9,11 @@
     <item name="android:windowFullscreen">true</item>
     <item name="windowActionBar">false</item>
     <item name="windowNoTitle">true</item>
+    <item name="android:datePickerDialogTheme">@style/Dialog.Theme</item>
   </style>
   <style name="BootTheme" parent="AppTheme">
+  </style>
+  <style name="Dialog.Theme" parent="Theme.AppCompat.Light.Dialog">
+    <item name="colorAccent">@color/datePicker</item>
   </style>
 </resources>

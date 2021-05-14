@@ -15,7 +15,7 @@ import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { CardView, LoadProgress, ScreenHeader } from '../../components'
-import { FlowType, MfaType } from '@utils'
+import { FlowType, MfaType, OTPReader } from '@utils'
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
@@ -39,27 +39,38 @@ export const Otp = (props) => {
   const setFocus = gotFocus => {
     setHasFocus(gotFocus)
   }
-  const [input, setInput] = useState('')
   const [value, setValue] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
-
-  const isFocus = (index) => {
-    return hasFocus && index === input.length
-      ? { borderColor: '#041B67', borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
-  }
 
   const changeText = (value) => {
     flag && setFlag(false)
     if (/^\d*$/.test(value)) {
       setValue(value)
-      setInput(value.split(''))
       props.onChange && props.onChange(value)
       if (value.length === 6) {
         props.onSubmit && props.onSubmit(value)
       }
     }
     setErrorMsg('')
+  }
+
+  const listenOTP = () => {
+    OTPReader.startListeningForOtp((otp) => {
+      changeText(otp)
+    })
+  }
+
+  useEffect(() => {
+    listenOTP()
+    return () => {
+      OTPReader.removeListener()
+    }
+  }, [])
+
+  const isFocus = (index) => {
+    return hasFocus && index === value.length
+      ? { borderColor: '#041B67', borderBottomWidth: 1 }
+      : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
   }
 
   const copyClipboard = async () => {
@@ -135,7 +146,7 @@ export const Otp = (props) => {
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
             return (
               <View key={index} style={[styles.OutputView, isFocus(index)]}>
-                <Text style={styles.OutputText}>{input[index]}</Text>
+                <Text style={styles.OutputText}>{value[index]}</Text>
               </View>
             )
           })}

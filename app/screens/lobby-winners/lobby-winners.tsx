@@ -18,7 +18,6 @@ import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
 import { convertNumberToCommasKLC, images } from '@utils'
-import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
 export interface LobbyWinners {}

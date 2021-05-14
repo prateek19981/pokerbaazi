@@ -7,6 +7,7 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
 import { useNavigation } from '@react-navigation/native'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { Sentry } from '@services'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -34,6 +35,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
+    if (!commmonModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-common, method: hide, ref: commmonModalRef, refValue: ${commmonModalRef}`)
+    }
     commmonModalRef.current && commmonModalRef.current.hide()
     messageId.current = null
   }).current
@@ -69,6 +73,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
+    if (!commmonModalRef?.current) {
+      Sentry.log(`Screen: poker-modal-common, method: show, ref: commmonModalRef, refValue: ${commmonModalRef}`)
+    }
     commmonModalRef.current && commmonModalRef.current.show()
     setData(data)
   }).current

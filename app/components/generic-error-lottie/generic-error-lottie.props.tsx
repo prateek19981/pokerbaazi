@@ -12,4 +12,6 @@ export interface GenericErrorLottieStateProps {
   containerStyle?: ViewStyle
   lottieRef?: any
   imageRef?: any
+  info?: string
+  style?: ViewStyle
 }

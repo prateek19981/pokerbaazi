@@ -113,22 +113,7 @@ const rootStoreVolatileProps = (self) => ({
 const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
-  },
-
-  get navigationRoute() {
-    const routeStack = []
-    let route = self.NavigationState
-    while (route) {
-      const state = route.state
-      route.name && routeStack.push(route.name)
-      if (state?.routes?.length && state.index < state.routes.length) {
-        route = state.routes[state.index]
-      } else {
-        return routeStack
-      }
-    }
-    return []
-  },
+  }
 })
 
 const rootAppStateActions = (self) => {
