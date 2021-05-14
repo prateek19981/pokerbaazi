@@ -252,6 +252,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     setIsLoading(false)
 
   }
+  const pickerText = pickerItems.filter(({ label, value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
   let content = (
     <CardView style={styles.CardViewContainer}>
@@ -288,13 +289,13 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               isVisible={show}
               selectedValue={formState.inputValues.documentType}
               onValueChange={(value, itemIndex) => {
-                textChangeHandler('documentType', itemIndex + 1)
+                textChangeHandler('documentType', value)
                 setShow(false)
               }}
               onBackdropPress={() => setShow(false)}
               showPickerText={true}
               onPress={() => setShow(true)}
-              text={pickerItems?.[formState.inputValues.documentType - 1]?.label || DEFAULT_OPTION.label}
+              text={pickerText}
               pickerStyles={{ pickerText: { fontSize: 12 }, pickerView: { paddingBottom: 4 } }}
             />
           )}
