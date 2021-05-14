@@ -46,6 +46,11 @@ export const styles = StyleSheet.create({
     marginBottom: 13
   } as ViewStyle,
 
+  DisableButton: {
+    opacity: 0.7,
+    backgroundColor: colors.palette.greyDB,
+  } as ViewStyle,
+
   ButtonText: {
     fontFamily: fonts.regular,
     fontSize: 16,

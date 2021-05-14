@@ -23,12 +23,14 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
     updateSelectedOption,
     postOFCLimitData,
     getFilteredOptionsList,
-    isLoading
+    isLoading,
+    defaultOption
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
   const { kycRemainingSteps } = rootStore.UserStore
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore)
   const ofcLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }, index) => ({ label, value }))
+  const isButtonDiabled = defaultOption.value === selectedOption.value
 
   const onValueChange = useCallback((itemValue, index) => {
     const i = Device.isIOS ? index - 1 : index
@@ -81,7 +83,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
             />
           </>
         )}
-        <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
+        <TouchableOpacity disabled={isButtonDiabled} onPress={onSetLimit} style={[styles.Button, isButtonDiabled && styles.DisableButton]}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>
         </TouchableOpacity>
         <Text style={styles.FooterText}>

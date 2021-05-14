@@ -206,6 +206,10 @@ export const styles = StyleSheet.create({
     alignSelf: 'center'
   } as ViewStyle,
 
+  DisableButton: {
+    backgroundColor: colors.palette.greyDB,
+  } as ViewStyle,
+
   ButtonText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
