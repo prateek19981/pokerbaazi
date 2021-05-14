@@ -398,39 +398,39 @@
     }
   },
   "apiErrorMessages": {
-    "Document verification failed.": {
+    "Document verification failed": {
       "message": "Half way there! "
     },
-    "Partial match found.": {
+    "Partial match found": {
       "message": "Document Verification incomplete."
     },
-    "Wait for our response.": {
+    "Wait for our response": {
       "message": "Please wait for our team to get back to you!"
     },
-    "The doc type field is required.": {
+    "The doc type field is required": {
       "message":
       "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
-    "The selected doc type is invalid.": {
+    "The selected doc type is invalid": {
       "message":
       "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
-    "Unprocessable: document found.": {
+    "Unprocessable: document found": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
-    "The doc no field is required.": {
+    "The doc no field is required": {
       "message": "oh-oh. You have missed the mandatory field of doc number. (DOC FIELD REQUIRED)"
     },
-    "The selected doc number is invalid.": {
+    "The selected doc number is invalid": {
       "message": "oh-oh. The selected doc number is invalid. Try again (INVALID DOC NUMBER)"
     },
     "Uploaded document number already exist": {
       "message": "oh-oh. Looks like the uploaded document number already exist. Try again."
     },
-    "The doc sub type field is required.": {
+    "The doc sub type field is required": {
       "message": "oh-oh. You have missed the mandatory field of doc sub-type."
     },
-    "The selected doc sub-type is invalid.": {
+    "The selected doc sub type is invalid": {
       "message": "oh-oh. The selected doc sub-type is invalid. Try again."
     },
     "Front file docs not exists on bucket": {
@@ -439,19 +439,19 @@
     "Back file docs not exists on bucket": {
       "message": "oh-oh. Looks like you have missed out the back image of the uploaded document. Try again."
     },
-    "The back file name field is required.": {
+    "The back file name field is required": {
       "message": "oh-oh. You have missed the mandatory field of back file name"
     },
-    "The back file name format is invalid.": {
+    "The back file name format is invalid": {
       "message": "oh-oh. You have missed the mandatory field of back file"
     },
-    "The selected  back file name is invalid.": {
+    "The selected  back file name is invalid": {
       "message": "oh-oh. The selected back file name is invalid. Try again"
     },
-    "The front file name field is required.": {
+    "The front file name field is required": {
       "message": "oh-oh. You have missed the mandatory field of front file name"
     },
-    "The selected  front file name is invalid.": {
+    "The selected  front file name is invalid": {
       "message": "oh-oh. The selected front file name is invalid. Try again."
     },
     "The bank_name field is required": {

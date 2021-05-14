@@ -211,13 +211,13 @@ const UserStore = types
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Get Kyc url api error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
-        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: `apiErrorMessages.${error.message}.message`
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
           })
-          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message].message }}`)
+          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
         } else {
           const snackbarData = {
             id: screenId,
@@ -368,13 +368,13 @@ const UserStore = types
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Post acccount details with error codes: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
-        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: `apiErrorMessages.${error.message}.message`
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
           })
-          Sentry.log(`Post acccount details with error messages: ${{ error: Messages.apiErrorMessages[error.message].message }}`)
+          Sentry.log(`Post acccount details with error messages: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
         } else {
           const snackbarData = {
             id: screenId,
@@ -404,13 +404,13 @@ const UserStore = types
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Post doc details error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
-        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: `apiErrorMessages.${error.message}.message`
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
           })
-          Sentry.log(`Post doc details error message: ${{ error: Messages.apiErrorMessages[error.message].message }}`)
+          Sentry.log(`Post doc details error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
         } else {
           const snackbarData = {
             id: screenId,
@@ -448,7 +448,6 @@ const UserStore = types
         yield Api.postDocDetails(payload.verifyPayload)
 
         yield getKycRemainingSteps(screenId)
-
       } catch (error) {
         const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422117]
         const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075, 422122]
@@ -459,13 +458,13 @@ const UserStore = types
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Process Kyc details error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
-        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message]) {
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: `apiErrorMessages.${error.message}.message`
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
           })
-          Sentry.log(`Process Kyc details error message: ${{ error: Messages.apiErrorMessages[error.message].message }}`)
+          Sentry.log(`Process Kyc details error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
         } else {
           const snackbarData = {
             id: screenId,
