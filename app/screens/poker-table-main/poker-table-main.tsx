@@ -120,6 +120,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             Sentry.log(`Screen: poker-modal-menu, method: handleJoinTable, ref: blockerRef, refValue: ${blockerRef}`)
           }
           store.PokerTables.setJoinSimilarInProgress(false)
+          if (!table) {
+            Sentry.log(`Screen: poker-table-main, method: handleJoinTable, table value: ${table}`)
+          }
           store.PokerTables.setActiveTable(table)
           navigation.navigate(table.id, { disableAnimation: true })
         }
@@ -146,6 +149,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
+          if (!tables[tables.length - 1]) {
+            Sentry.log(`Screen: poker-table-view, method: useFocusEffect, table value: ${tables[tables.length - 1]} |||| ${tables}`)
+          }
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
           if (activeTable) requestAnimationFrame(() => { navigation.navigate(activeTable.id, { disableAnimation: true }) })

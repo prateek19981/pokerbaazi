@@ -283,6 +283,8 @@ const SwitchTabsNavigator = observer((props) => {
     <SwitchTabs.Navigator
       screenOptions={{ lazy: false }}
       backBehavior={'none'}
+      removeClippedSubviews={false}
+      swipeEnabled={false}
       tabBar={() => null}
       {...props}
     >

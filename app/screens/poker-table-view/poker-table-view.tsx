@@ -64,6 +64,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
+    if (!table) {
+      Sentry.log(`Screen: poker-table-view, method: useFocusEffect, table value: ${table}`)
+    }
     store.PokerTables.setActiveTable(table)
   }, []))
 
