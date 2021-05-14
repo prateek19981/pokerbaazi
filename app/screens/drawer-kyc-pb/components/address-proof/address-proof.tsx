@@ -45,8 +45,8 @@ const CODE_LENGTH = { min: 10, max: 15 }
 
 const accountConstraints = {
   documentType: {
-    length: {
-      minimum: 1,
+    presence: {
+      allowEmpty: false,
       message: '^Invalid document type',
     },
   },
