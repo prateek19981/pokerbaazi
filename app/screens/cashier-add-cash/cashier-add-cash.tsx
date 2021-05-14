@@ -57,6 +57,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       }
       navigation.navigate(goBackRoute, goBackRouteParams)
     }
+    if (coupanApplied) {
+      updateAppliedDepositCode(null)
+    }
     navigation.goBack()
   }
 

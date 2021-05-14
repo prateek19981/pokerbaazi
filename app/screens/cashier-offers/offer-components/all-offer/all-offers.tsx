@@ -18,6 +18,7 @@ export interface AllOffersScreenProps {
 
 }
 
+const ScreenID = 'All Offers'
 const customProps = {
   dropDownHeight: 86,
   dropDownWidth: 140,
@@ -33,11 +34,14 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const [active, setActive] = useState(false)
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const { getPromoCodes, allPromoCards, isPromoCodesLoading } = rootStore.PromoCardStore
-  const { personalInformation } = rootStore.UserStore
+  const { personalInformation, getProfileDetails } = rootStore.UserStore
 
   useEffect(() => {
     if (!active && isFocused) {
-      getPromoCodes('All Offers', 'other_offers', true)
+      (async () => {
+        await getPromoCodes(ScreenID, 'other_offers', true)
+        await getProfileDetails(ScreenID, ['personal_info'])
+      })()
       setActive(true)
     }
   }, [isFocused])
@@ -45,7 +49,8 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const onRefresh = async () => {
     if (!isPromoCodesLoading) {
       setRefreshing(true)
-      await getPromoCodes('All Offers', 'other_offers')
+      await getPromoCodes(ScreenID, 'other_offers')
+      await getProfileDetails(ScreenID, ['personal_info'])
       setRefreshing(false)
     }
   }
@@ -162,7 +167,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
         </CardView>
       </View>
     )
-  }, [appliedDepositCode])
+  }, [appliedDepositCode, personalInformation.firstName])
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -170,7 +175,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
 
   return (
     <View style={styles.Container} >
-      {isPromoCodesLoading && !refreshing ? (
+      {isPromoCodesLoading && !active && !refreshing ? (
         <LoadProgress visible={true}/>
       ) : (
         <FlatList
