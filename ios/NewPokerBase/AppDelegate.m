@@ -117,7 +117,7 @@ static void InitializeFlipper(UIApplication *application) {
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-  [RNBootSplash initWithStoryboard:@"BootSplash" rootView:rootView];
+  [RNBootSplash initWithStoryboard:@"AppBootSplash" rootView:rootView];
   [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];
 
   return YES;

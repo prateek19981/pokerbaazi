@@ -113,10 +113,10 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>NSFaceIDUsageDescription</key>
-	<string>PokerBaazi requires Face ID to authenticate you</string>
 	<key>NSCameraUsageDescription</key>
 	<string>We require access to your camera to upload pictures</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>PokerBaazi requires Face ID to authenticate you</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -142,7 +142,7 @@
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
-	<string>BootSplash</string>
+	<string>AppBootSplash</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>
