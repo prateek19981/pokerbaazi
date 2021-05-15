@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+
 import { styles } from './cashier-offers.styles'
 import { AllOffersList, MYOffersList } from './offer-components'
-import { useNavigation } from '@react-navigation/native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
 import { BetterInput, ScreenHeader } from '@components'
+
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 
 const Tab = createMaterialTopTabNavigator()
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -24,24 +26,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const { personalInformation } = rootStore.UserStore
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     const task = InteractionManager.runAfterInteractions(() => {
-  //       // couponRef.current.focus()
-  //     })
-  //
-  //     return () => task.cancel()
-  //   }, []),
-  // )
-  //
 
-  useEffect(() => {
-    return () => {
-      // resetting applied deposit code on unmount
-      if (goBackRoute === 'Cashier')
-        updateAppliedDepositCode(null)
-    }
-  }, [])
+  /* comment these line to overcome the code clearing issue on add cash */
+
+  // useEffect(() => {
+  //   return () => {
+  //     // if (goBackRoute === 'Cashier')
+  //       // updateAppliedDepositCode(null)
+  //   }
+  // }, [])
 
   const [coupanCode, updateCoupanCode] = useState('')
 
@@ -52,7 +45,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const AllOffers = () => {
     return (
       <ScrollView
-        // contentContainerStyle={{flexGrow:1}}
         onStartShouldSetResponder={() => {
           keyboardHandler()
           return true
@@ -75,12 +67,10 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     () => [
       {
         name: 'ALL OFFERS',
-        // icon: gameCardsIcon,
         component: AllOffersList,
       },
       {
         name: 'MY OFFERS',
-        // icon: userIcon,
         component: MYOffersList,
       },
     ],
@@ -103,20 +93,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   }
 
   return (
-    // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.Container}>
-
       <ScreenHeader title={'Offers'} />
       {/* Enter Coupon View */}
-      <View
-        style={styles.TopContainer}
-      >
+      <View style={styles.TopContainer}>
         <View style={styles.InputContainer}>
           <BetterInput
             placeholder={'Enter Coupon Code'}
             isAnimationRequired={false}
             autoFocus={false}
-            // placeholderY={null}
             containerStyle={{ flex: 1, borderBottom: 0 }}
             isUnderline={false}
             onChangeText={text => onChangeHandler(text)}
@@ -133,7 +118,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
           </TouchableOpacity>
         </View>
       </View>
-
       <View style={styles.TabsContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
@@ -143,19 +127,14 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             tabBarInactiveTintColor: colors.palette.grey9E,
             tabBarLabelStyle: styles.LabelStyle,
             tabBarPressColor: colors.palette.transparent,
+            lazy: true
           }}
         >
           {tabs.map(({ ...el }) => (
-            <Tab.Screen
-              key={el.name}
-
-              {...el}
-            />
+            <Tab.Screen key={el.name} {...el} />
           ))}
         </Tab.Navigator>
       </View>
-
     </View>
-    // </SafeAreaView>
   )
 })

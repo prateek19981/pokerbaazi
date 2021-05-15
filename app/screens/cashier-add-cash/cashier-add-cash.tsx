@@ -173,7 +173,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const goToOffers = () => { navigation.navigate('CashierOffers') }
+  const goToOffers = () => { navigation.push('CashierOffers') }
   const goToDeopsitLimits = () => { navigation.navigate('ResponsibleGaming') }
 
   const offersAndPromotionsCard = () => {

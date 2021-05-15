@@ -1,21 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { FlatList, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+import { Button } from 'react-native-elements'
+import moment from 'moment'
 
 import { styles } from './offer.styles'
-
-import { useStores } from '@models'
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
-import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../../components/tooltip/tooltip'
 import { images, validate } from '@utils'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 import { translate } from '../../../../i18n'
 
+import { useStores } from '@models'
+
 export interface MyOfferScreenProps {
-  route: any
+  route?: any
 }
 
 const customProps = {
@@ -23,37 +23,32 @@ const customProps = {
   dropDownWidth: 140,
 }
 
+const ScreenID = 'My Offers'
 const ITEM_HEIGHT = 121
 
 export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
-  const [active, setActive] = useState(false)
   const { getPromoCodes, promoCards } = rootStore.PromoCardStore
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const { personalInformation } = rootStore.UserStore
   const promoData = promoCards.map((item) => item)
-  const [isFetching, setIsFetching] = useState(false)
   const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
 
   useEffect(() => {
-    if (!active && isFocused) {
-      // reset()
+    (async () => {
       setIsPromoCodesLoading(true)
-      getPromoCodes('My Offers', 'my_offers', true)
+      await getPromoCodes(ScreenID, 'my_offers', true)
       setIsPromoCodesLoading(false)
-      setActive(true)
-    }
-  }, [isFocused])
+    })()
+  }, [])
 
   const onRefresh = async () => {
-    // if (!isPromoCodesLoading) {
+    if (isPromoCodesLoading) return
     setRefreshing(true)
-    await getPromoCodes('My Offers', 'my_offers', true)
+    await getPromoCodes(ScreenID, 'my_offers', true)
     setRefreshing(false)
-    // }
   }
 
   const applyForCoupan = (coupan) => {
@@ -179,7 +174,6 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
         <LoadProgress visible={true} />
       ) : (
         <FlatList
-          // data={tableList.slice()}
           onRefresh={onRefresh}
           refreshing={refreshing}
           data={promoData}
@@ -189,7 +183,6 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
           getItemLayout={getItemLayout}
           ListEmptyComponent={listEmptyComponent}
         />
-
       )
       }
     </View>
