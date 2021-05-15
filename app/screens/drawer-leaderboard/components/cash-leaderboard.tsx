@@ -139,8 +139,9 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
         const startTime = moment(item.intervals[0]?.startTime, "HH:mm:ss")
         const _time = startTime.diff(currentTime, 'hours')
         if (_time === 0) {
-          time = `${startTime.diff(currentTime, 'minutes')}m`
-          timeFormat = 'mins'
+          const timeInMin = startTime.diff(currentTime, 'minutes')
+          time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
+          timeFormat = timeInMin <= 0 ? '' : 'mins'
         } else if (_time < 0) {
           time = `${24 + _time}h`
         } else {
@@ -159,8 +160,8 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
           if (timeInHrs > 0) {
             time = `${timeInHrs}h`
           } else {
-            time = `${timeInMin}m`
-            timeFormat = 'mins'
+            time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
+            timeFormat = timeInMin <= 0 ? '' : 'mins'
           }
         }
 
@@ -168,7 +169,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       return {
         buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
         textStyle: { color: colors.palette.black },
-        text: `Starts in ${time}`,
+        text: timeFormat === '' ? time : `Starts in ${time}`,
         arrowStyle: { borderColor: colors.palette.black },
         timeFormat: timeFormat
       }
@@ -181,7 +182,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       <CardView style={styles.CashCardContainer} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
-        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash, startingIn: `${text.slice(0, text.length - 1)} ${timeFormat}` }) }}>
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash, startingIn: timeFormat === '' ? text : `${text.slice(0, text.length - 1)} ${timeFormat}` }) }}>
         <View>
           <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
