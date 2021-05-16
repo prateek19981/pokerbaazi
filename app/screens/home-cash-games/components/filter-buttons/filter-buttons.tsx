@@ -82,7 +82,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       }))
     }
 
-    timing.current = Animated.parallel(timing.current).start(() => {
+    Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
         if (key === 'gameTypePlo' && gameTexas.value) {
           filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })

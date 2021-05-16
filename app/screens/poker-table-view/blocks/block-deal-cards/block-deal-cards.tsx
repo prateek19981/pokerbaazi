@@ -294,7 +294,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const initialShowCardsDetails = useMemo(() => {
+    useMemo(() => {
       setInitialShowCardsDetails()
     }, [points.numberOfCards])
 

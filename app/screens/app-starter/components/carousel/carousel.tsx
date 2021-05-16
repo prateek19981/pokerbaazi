@@ -28,7 +28,7 @@ export const Carousel: FunctionComponent<CarouselProps> = (props) => {
     if (animation.current && !autoplay && isAnimated) {
       animation.current.stop()
     } else if (isAnimated) {
-      animation.current = loop(
+      loop(
         sequence(_data.map((el, index) => {
           const isLast = index === _data.length - 1
 

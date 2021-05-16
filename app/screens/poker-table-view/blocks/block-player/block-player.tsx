@@ -453,7 +453,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
                 current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
               }
 
-              meta.statusAnimated = Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+              Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
                 toValue: 0,
                 duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
                 easing: Easing.linear,

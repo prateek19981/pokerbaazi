@@ -88,7 +88,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
       }),
     ]
 
-    timing.current = Animated.parallel(timing.current).start(() => {
+    Animated.parallel(timing.current).start(() => {
       setFilter(segments[index].filterTitle)
     })
   }

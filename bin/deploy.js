@@ -28,7 +28,7 @@ const trimOutput = function(output) {
 
 const refreshFile = function(file, json) {
   return new Promise((resolve, reject) => {
-    fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
+    fs.writeFile(file, JSON.stringify(json, null, '  ') + '\n', err => {
       if (err) {
         console.error(`Could not save ${file} file!`)
         reject(err)

@@ -63,6 +63,7 @@
     "./index.js",
     "./App.tsx",
     "./jest.config.js",
-    "./wdio.config.js"
+    "./wdio.config.js",
+    "./custom.d.ts"
   ]
 }

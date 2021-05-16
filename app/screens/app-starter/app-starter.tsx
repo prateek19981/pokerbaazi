@@ -139,7 +139,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [])
 
-  const fadeInStatus = useCallback(async () => {
+  const fadeInStatus = useCallback(() => {
     if (!statusShown.current) {
       statusShown.current = true
       Animated.timing(timeline, {

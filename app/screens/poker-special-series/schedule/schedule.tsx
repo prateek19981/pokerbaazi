@@ -76,7 +76,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
       }),
     ]
 
-    timing.current = Animated.parallel(timing.current).start(() => {
+    Animated.parallel(timing.current).start(() => {
       setFilter(filters[index].title)
     })
   }

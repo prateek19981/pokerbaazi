@@ -84,7 +84,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       }))
     }
 
-    timing.current = Animated.parallel(timing.current).start(() => {
+    Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
         filterOfTourney.applyFilter({ [key]: newValue })
       })
