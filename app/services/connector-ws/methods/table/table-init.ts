@@ -506,7 +506,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
   if (gameId === 17) gameNumberOfCards = 5
 
   const isPrivateTable = source.tournamentName.includes("Private_")
-
+  const isPracticeGame = source.tournamentName.includes("Practice") || source.tournamentName.toLowerCase().includes("test")
   return {
     availableExtraTime: this.parseInt(source.availableExtraTime),
     userSeated: this.parseInt(source.tableIndex) >= 0,
@@ -541,6 +541,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameNumberOfCards,
     gameId,
     isPrivateTable,
+    isPracticeGame,
   }
 }
 
@@ -678,6 +679,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     isProgressiveBounty,
     isInit,
     isPrivateTable,
+    isPracticeGame,
     gameName,
     anteAmount
   } = getGameStateInfo.call(this, response)
@@ -724,6 +726,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameId = gameId
   gameState.isTourney = isTourney
   gameState.isPrivateTable = isPrivateTable
+  gameState.isPracticeGame = isPracticeGame
   gameState.gameName = gameName
   gameState.anteAmount = anteAmount
   gameState.isProgressiveBounty = isProgressiveBounty

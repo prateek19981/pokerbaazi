@@ -19,7 +19,8 @@ const buttonActiveOpacity = 0.6
 export interface HomePracticeGamesProps {
   route: {
     params: {
-      tab?: string
+      tab?: string,
+      from?: string
     }
   }
 }
@@ -140,7 +141,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame }}>
+          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame, from: props.route?.params?.from }}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 

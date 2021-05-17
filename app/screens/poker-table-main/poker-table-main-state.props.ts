@@ -350,4 +350,6 @@ export interface PokerTableState {
 
   isBuyInOpen: boolean
 
+  isPracticeGame: boolean
+
 }
