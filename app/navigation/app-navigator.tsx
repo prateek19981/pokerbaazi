@@ -227,7 +227,6 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
         {/* <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
-        <LobbyStack.Screen name="CashierMain" component={CashierMain} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierOffers" component={CashierOffers} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierTransactions" component={CashierTransactions} options={styles.mainScreenConfig}/>

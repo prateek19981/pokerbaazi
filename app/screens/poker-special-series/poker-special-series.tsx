@@ -31,7 +31,7 @@ export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observ
 
   useEffect(() => {
     (async () => {
-      await getProfileDetails("CashierMain", ['personal_info'])
+      await getProfileDetails("Cashier", ['personal_info'])
       store.PokerSpecialSeriesStore.fetchSpecialSeries(apiConfigKeys[specialSeriesId])
     })()
     return () => {
