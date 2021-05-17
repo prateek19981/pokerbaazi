@@ -301,7 +301,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           )}
         </View>
         {formState.inputValidities.documentType ? (
-          <Text style={styles.DocumentTypeText}>{formState.inputValidities.documentType}</Text>
+          <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
         ) : (
           <Text style={styles.DocumentTypeText}>Select a document type</Text>
         )}
@@ -425,7 +425,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>

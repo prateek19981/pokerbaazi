@@ -47,6 +47,11 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   } as ViewStyle,
 
+  DocumentTypeErrorText: {
+    fontSize: 10,
+    color: colors.palette.redFF,
+  } as TextStyle,
+
   DocumentTypeText: {
     fontSize: 10,
     fontFamily: fonts.regular,
