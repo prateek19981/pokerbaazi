@@ -61,7 +61,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
           <Text style={styles.LeftText}>
             {item.transId}
           </Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('MMM D, yyyy hh:mmA')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>

@@ -90,7 +90,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
             {moment(item.expireOn).format('yyyy') <= '2098'
               ? <>
                 <Text style={styles.DropDownText2}>{moment(item.expireOn).format('MMM D, yyyy')}</Text>
-                <Text style={styles.DropDownText2}>{moment(item.expireOn).format('h:m A')}</Text>
+                <Text style={styles.DropDownText2}>{moment(item.expireOn).format('hh:mm A')}</Text>
               </>
               : <Text style={styles.DropDownText2}>N/A</Text>
             }
