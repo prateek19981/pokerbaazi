@@ -20,10 +20,12 @@ export const useLoginCredentials = () => {
       if (apiStatus && typeof apiStatus === 'object') {
         if ('status' in apiStatus) {
           // Sign in success. MFA not required. Redirecting user to dashboard
-          await rootStore.AuthDetails.login()
-          await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
-          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-          addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+          const isLoginSuccess = await rootStore.AuthDetails.login()
+          if (isLoginSuccess) {
+            await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+            await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
+            addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+          }
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)

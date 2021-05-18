@@ -86,8 +86,10 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
         if ('status' in apiStatus) {
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           // Sign up success. MFA not required. Redirecting user to dashboard
-          await rootStore.AuthDetails.login()
-          addRegisterEvent(getLoginMethod(provider)).then(() => {})
+          const isLoginSuccess = await rootStore.AuthDetails.login()
+          if (isLoginSuccess) {
+            addRegisterEvent(getLoginMethod(provider)).then(() => {})
+          }
           if (!unmounted) setIsloading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)

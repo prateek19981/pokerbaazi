@@ -65,8 +65,10 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
         if ('status' in apiStatus) {
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           // Sign in success. MFA not required. Redirecting user to dashboard
-          await rootStore.AuthDetails.login()
-          addLoginEvent(getLoginMethod(provider)).then(() => {})
+          const isLoginSuccess = await rootStore.AuthDetails.login()
+          if (isLoginSuccess) {
+            addLoginEvent(getLoginMethod(provider)).then(() => {})
+          }
           if (!unmounted) setIsLoading(false)
         } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsLoading(false)

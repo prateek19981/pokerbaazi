@@ -93,11 +93,13 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
         if ('status' in apiStatus) {
           await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
           // Sign in / sign up opertation success, Redirect user to dashboard
-          await rootStore.AuthDetails.login()
-          if (flowType === FlowType.SignInCredential) {
-            await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+          const isLoginSuccess = await rootStore.AuthDetails.login()
+          if (isLoginSuccess) {
+            if (flowType === FlowType.SignInCredential) {
+              await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+            }
+            addAuthEventTracker()
           }
-          addAuthEventTracker()
           if (!unmounted) setIsloading(false)
         } else {
           setIsloading(false)

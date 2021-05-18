@@ -17,6 +17,7 @@ import {
   getFirebaseCustomClaimsUsername,
   getFirebaseInstance,
   initFirebase,
+  signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import includes from 'lodash/includes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
@@ -60,13 +61,11 @@ const authSessionActions = (self) => ({
   }),
 
   login: flow(function* () {
-
     const completed = yield self.check(true, false)
-
     if (!completed) {
       // Failed to connect to game
       // Sign out from firebase
-      yield getFirebaseInstance().auth().signOut()
+      yield signOutFirebase()
       return false
     }
 
@@ -140,7 +139,7 @@ const authSessionActions = (self) => ({
 
                   } else {
                     self.reset(true, false)
-                    await getFirebaseInstance().auth().signOut()
+                    await signOutFirebase()
                   }
                 }
               })
@@ -168,7 +167,7 @@ const authSessionActions = (self) => ({
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
-                yield getFirebaseInstance().auth().signOut()
+                yield signOutFirebase()
                 yield self.clearUserSession()
 
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.lobbyConnectionFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
@@ -192,7 +191,7 @@ const authSessionActions = (self) => ({
                 Sentry.log(`Get user info failed error: ${error}`)
                 // console.log(`Get user info failed error: ${error}`)
                 yield self.reset(true, false)
-                yield getFirebaseInstance().auth().signOut()
+                yield signOutFirebase()
                 yield self.clearUserSession()
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
                 return false
@@ -223,7 +222,7 @@ const authSessionActions = (self) => ({
             }
             yield self.clearUserSession()
             yield self.reset(true, false)
-            yield getFirebaseInstance().auth().signOut()
+            yield signOutFirebase()
             return false
           }
         }
@@ -233,7 +232,7 @@ const authSessionActions = (self) => ({
       yield self.reset(true, false)
 
       if (user) {
-        yield getFirebaseInstance().auth().signOut()
+        yield signOutFirebase()
       }
 
     }
@@ -255,7 +254,7 @@ const authSessionActions = (self) => ({
     ApiService.getInstance().updateAuthToken('')
     const result = yield Api.gameLogout()
     // Logout from firebase
-    yield getFirebaseInstance().auth().signOut()
+    yield signOutFirebase()
     yield deleteSecondaryFirebase()
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
@@ -269,7 +268,7 @@ const authSessionActions = (self) => ({
 
     yield self.rootStore.appResetSession()
     yield self.reset(true, true)
-    yield getFirebaseInstance().auth().signOut()
+    yield signOutFirebase()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
 
