@@ -12,6 +12,17 @@ function getTimerName(this: TableConnector, response: any) {
   }
 }
 
+function getStatusName(this: TableConnector, response: any) {
+  const source = response.classObj
+  if (source.extraTime) {
+    return 'extraTime'
+  } else if (source.disconnectExtraTime) {
+    return 'disconnectedTime'
+  } else {
+    return 'none'
+  }
+}
+
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -78,17 +89,6 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
   return null
 }
 
-function getStatusName(this: TableConnector, response: any) {
-  const source = response.classObj
-  if (source.extraTime) {
-    return 'extraTime'
-  } else if (source.disconnectExtraTime) {
-    return 'disconnectedTime'
-  } else {
-    return 'none'
-  }
-}
-
 function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   const source = response.classObj
   const result = {
@@ -128,18 +128,21 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
 
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
+
     const gameState: any = { }
-    const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
     const isFolded = getFoldedStatus.call(this, response)
-    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
+
+    const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
+    const isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
-    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
+    gameSpinner.isExtraTimer = isExtraTimer
 
-    if (userStatus.status === 'none' && this.parseBool(source.playing)) {
+    if (this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
       gameState.timestamp = null
 
@@ -147,8 +150,10 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
 
       // Animation events
+
       // Show/Hide user actions
       if (userTurnOptions) {
+        userTurnOptions.userStatus = userStatus.status
         this.fireAnimationEvent('table-player-action-show', userTurnOptions)
         this.fireAnimationEvent('table-player-tab-timer-show', hideState)
       } else {
@@ -170,8 +175,8 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     } else {
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
     }
-
   }
+
 }
 
 export default {

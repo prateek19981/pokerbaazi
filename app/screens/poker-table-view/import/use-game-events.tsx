@@ -502,8 +502,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     // -------------------------------------- Modals Events ------------------------------------- //
 
     else if (event === 'table-player-action-show') {
-      modals.raiseAction.current && modals.raiseAction.current.hide()
-      modals.playerAction.current && modals.playerAction.current.show(params)
+      if (params.userStatus === 'none') {
+        modals.raiseAction.current && modals.raiseAction.current.hide()
+      }
+      if (modals.raiseAction.current && !modals.raiseAction.current.isRaiseActionVisibile()) {
+        modals.playerAction.current && modals.playerAction.current.show(params)
+      }
       modals.raiseAction.current && modals.raiseAction.current.setData(params)
     }
 

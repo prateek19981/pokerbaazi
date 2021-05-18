@@ -1,23 +1,5 @@
 import { TableConnector } from '../../connector'
 
-function getSitOutDetails(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  if (source.sitOutCheckBox) {
-    const data = source.sitOutCheckBox
-
-    return {
-      sitOutAll: this.parseBool(data.sitOutAll),
-      sitOutTourney: this.parseBool(data.sitOutTourney),
-      sitOutNextHand: this.parseBool(data.sitOutNextHand),
-      sitOutNextBB: this.parseBool(data.sitOutNextBB),
-      sitOutCash: this.parseBool(data.sitOutCash)
-    }
-  }
-
-  return { }
-}
-
 function processSitOutDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState = {

@@ -27,6 +27,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseStep = gameState.state?.gameBigBlind || 1
     const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
     const userBalance = user[0]?.stake
+    const isRaiseVisible = useRef(false)
 
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
@@ -55,15 +56,21 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const hide = useRef(() => {
       opacity.setValue(0)
+      isRaiseVisible.current = false
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
     const show = useRef((data) => {
+      isRaiseVisible.current = true
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
       opacity.setValue(1)
     }).current
 
-    useImperativeHandle(ref, () => ({ show, hide, setData }))
+    const isRaiseActionVisibile = () => {
+      return isRaiseVisible.current
+    }
+
+    useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisibile }))
 
     const play = useCallback(async (sound: string) => {
       try {
