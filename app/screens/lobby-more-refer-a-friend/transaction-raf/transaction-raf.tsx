@@ -191,7 +191,6 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
         {!isTransactionlistLoad && !refreshing ? <LoadProgress />
           : <>
             <FilterButtons
-              // css={{marginBottom: 20}}
               filters={['Last 30 Days', 'Older Transactions']}
               fetchReferralTransaction={fetchReferralTransaction}
             />

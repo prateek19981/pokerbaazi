@@ -76,3 +76,9 @@ export async function initFirebase(config) {
     })
   })
 }
+
+export async function signOutFirebase() {
+  if (getFirebaseInstance().auth().currentUser) {
+    await getFirebaseInstance().auth().signOut()
+  }
+}

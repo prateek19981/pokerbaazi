@@ -48,7 +48,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const { isLoading, submitDetails } = useLoginCredentials()
-
+  
   useEffect(() => {
     (async () => {
       const username = await authDetails.getLastUsername()

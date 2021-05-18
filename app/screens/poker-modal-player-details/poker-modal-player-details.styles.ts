@@ -22,8 +22,76 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black4E,
   } as ViewStyle,
 
+  TabContainer: {
+    height: 38,
+    marginTop: 3,
+    backgroundColor: colors.palette.black1C,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  TabLabelText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20
+  } as TextStyle,
+
+  TabLabelContainer: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ActiveTabIndicator: {
+    height: 3,
+    width: 45,
+    borderRadius: 4,
+    backgroundColor: colors.palette.blueE7
+  } as ViewStyle,
+
   StatisticContainer: {
     height: 186,
+  } as ViewStyle,
+
+  TournamentStatisticContainer: {
+    height: 186,
+  } as ViewStyle,
+
+  InfoDataRowWrapper: {
+    height: 92,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  DataItemContainer: {
+    marginVertical: 28,
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  LeftBorder: {
+    borderLeftColor: colors.palette.grey,
+    borderLeftWidth: 0.5
+  } as ViewStyle,
+
+  TopBorder: {
+    borderTopColor: colors.palette.grey,
+    borderTopWidth: 0.5,
+  } as ViewStyle,
+
+  InfoValueText: {
+    fontSize: 16,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+    marginTop: 4
+  } as TextStyle,
+
+  InfoTitleText: {
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.blackE6
   } as ViewStyle,
 
   OverlapedProgressView: {

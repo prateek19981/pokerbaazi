@@ -2,6 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const TAB_WIDTH = Device.screenWidth / 2
+const TAB_INDICATOR_WIDTH = 94
+const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
+
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.greyF2,
@@ -12,10 +16,10 @@ export const styles = StyleSheet.create({
 
   IndicatorStyle: {
     height: 2,
-    width: 94,
+    width: TAB_INDICATOR_WIDTH,
     marginTop: 3,
     backgroundColor: colors.palette.blue04,
-    marginHorizontal: (Device.screenWidth / 7.5)
+    marginHorizontal: TAB_INDICATOR_MARGIN
   } as ViewStyle,
 
   TabBarStyle: {

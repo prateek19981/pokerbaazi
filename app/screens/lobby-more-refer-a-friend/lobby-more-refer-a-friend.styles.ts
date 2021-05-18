@@ -3,7 +3,9 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
-
+const TAB_WIDTH = width / 4
+const TAB_INDICATOR_WIDTH = 80
+const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 export const styles = StyleSheet.create({
 
   BackgroundImage: {
@@ -27,21 +29,14 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 6,
     marginBottom: 10
-    // borderWidth: 1
   } as ViewStyle,
 
   IndicatorStyle: {
-    height: 3,
-    width: 80,
+    height: 2,
+    width: TAB_INDICATOR_WIDTH,
+    marginTop: 3,
     backgroundColor: colors.palette.blue04,
-    marginHorizontal: (Device.screenWidth / 5 - 10) / 8,
-  } as ViewStyle,
-
-  NavigatorIconStyle: {
-    // borderWidth: 2
-    // height: 20,
-    // justifyContent: 'center',
-    // alignItems: 'center',
+    marginHorizontal: TAB_INDICATOR_MARGIN,
   } as ViewStyle,
 
   Wrapper: {
@@ -51,7 +46,6 @@ export const styles = StyleSheet.create({
 
   TopContainer: {
     backgroundColor: colors.palette.blue04,
-    // paddingVertical: 20,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -77,7 +71,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     fontFamily: fonts.regular,
     textTransform: 'capitalize',
-    width: Device.screenWidth / 4,
+    width: width / 4,
     textAlign: 'center'
   } as TextStyle,
 

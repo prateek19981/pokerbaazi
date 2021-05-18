@@ -1,5 +1,7 @@
-import { Platform } from 'react-native'
+import { Platform, NativeModules } from 'react-native'
 import clean from 'semver/functions/clean'
+import { Sentry } from '@services'
+const { BuildConfig } = NativeModules
 
 const VERSION = clean(require('./../../package.json').version)
 
@@ -13,4 +15,23 @@ export const getDisplayVersion = () => {
 
 export const isHermes = () => {
   return !!global['HermesInternal']
+}
+
+export const getPackVersion = () => {
+  try {
+    return `${VERSION.split("+")[0]}`
+  } catch (e) {
+    Sentry.log(`getPackVersion: NOT_FOUND`)
+    return "NOT_FOUND"
+  }
+}
+
+export const getBuildVersion = () => {
+  try {
+    const { VERSION_NAME } = BuildConfig.getConstants()
+    return VERSION_NAME
+  } catch (e) {
+    Sentry.log(`getBuildVersion: NOT_FOUND`)
+    return "NOT_FOUND"
+  }
 }

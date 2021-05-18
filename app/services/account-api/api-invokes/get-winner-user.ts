@@ -5,6 +5,9 @@ import { getAvatarIcon, getQueryString } from '@utils'
 import { API_PATH, API_OK } from '../network/api-constants'
 import { types } from 'mobx-state-tree'
 
+const cache = {}
+const CACHE_AGE = 20 * 60
+
 export class GetWinnersUser implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch step progress
@@ -14,15 +17,22 @@ export class GetWinnersUser implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WINNERS_DETAIL}?${queryString}`, {
-      transformResponse: this.transformResponse
-    })
 
-    const { data = {}, kind = '' } = result
-    if (kind === API_OK) {
-      return { kind, msg: data }
+    const cachedData = cache[queryString]
+    if (cachedData && (Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
+      return { kind: cachedData.kind, msg: cachedData.msg }
     } else {
-      throw new Error(result)
+      const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WINNERS_DETAIL}?${queryString}`, {
+        transformResponse: this.transformResponse
+      })
+
+      const { data = {}, kind = '' } = result
+      if (kind === API_OK) {
+        cache[queryString] = { kind: 'ok', msg: data, cachedTime: Date.now() }
+        return { kind, msg: data }
+      } else {
+        throw new Error(result)
+      }
     }
   }
 
