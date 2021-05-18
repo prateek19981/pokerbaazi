@@ -10,9 +10,9 @@ import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
-import { Device, initImages, initSounds, appTrackingTransparency, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage } from '@utils'
-import { Toaster } from '@components'
-import { Sentry } from '@services'
+import { Device, initImages, initSounds, appTrackingTransparency, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage, AndroidPermissions } from '@utils'
+import { ScreenshotShareModal, Toaster } from '@components'
+import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
 
@@ -30,6 +30,7 @@ const App: React.FunctionComponent = observer(() => {
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
+  const screenshotShareModalRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
   let rootStore = rootStoreRef.current
@@ -39,6 +40,7 @@ const App: React.FunctionComponent = observer(() => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
+  useScreenshotDetector(screenshotShareModalRef)
 
   const appInitialize = async () => {
 
@@ -240,6 +242,7 @@ const App: React.FunctionComponent = observer(() => {
             )}
             <Toaster />
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} />
+            <ScreenshotShareModal ref={screenshotShareModalRef} />
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>
