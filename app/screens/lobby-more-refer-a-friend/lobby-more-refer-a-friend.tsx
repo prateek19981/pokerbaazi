@@ -82,7 +82,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
             tabBarActiveTintColor: colors.palette.blue67,
             tabBarInactiveTintColor: colors.palette.grey9E,
             tabBarLabelStyle: styles.LabelStyle,
-            tabBarIconStyle: styles.NavigatorIconStyle,
             tabBarPressColor: colors.palette.transparent,
             tabBarPressOpacity: 0.6,
           }}
