@@ -1,7 +1,7 @@
 import * as Device from 'expo-device'
 import Constants from 'expo-constants'
 import { Dimensions, Platform } from 'react-native'
-import { getDisplayVersion } from './version'
+import { getBuildVersion, getPackVersion } from './version'
 import { Sentry } from '../services/sentry'
 import { Device as DeviceInfo } from './device'
 
@@ -44,25 +44,6 @@ const getDeviceModel = (): string => {
   }
 }
 
-const getAppVersion = (): string => {
-  try {
-    return getDisplayVersion()
-  } catch (e) {
-    Sentry.log(`getAppVersion: NOT_FOUND`)
-    return "NOT_FOUND"
-  }
-}
-
-// TODO: FIX ME
-const getBuildVersion = (): string => {
-  try {
-    return Device.osBuildId
-  } catch (e) {
-    Sentry.log(`getBuildVersion: NOT_FOUND`)
-    return "NOT_FOUND"
-  }
-}
-
 const getCommonParams = async () => {
   return {
     "device_fingerprint": getDeviceId(),
@@ -72,7 +53,7 @@ const getCommonParams = async () => {
     "device_type": "2", // Default for mobile,
     "device_model": getDeviceModel(),
     "device_unique_id": getDeviceId(),
-    "pack_version": getAppVersion(),
+    "pack_version": getPackVersion(),
     "build_version": getBuildVersion(),
   }
 }
