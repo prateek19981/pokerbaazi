@@ -21,16 +21,23 @@ export class Updater {
   }
 
   private async getLatestVersion() {
-    if (Device.isIOS && Device.isRelease) {
-      const response = await instance.get(`${this.options.url}&timestamp=${Date.now()}`)
-      if (response.data.results && response.data.results.length) {
-        return semverParse(response.data.results[0].version)
+    const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
+
+    const latestVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
+    const isSoft = latestVersion.build.includes('soft')
+
+    if (!isSoft && this.options.storeUrl) {
+      const storeResponse = await instance.get(`${this.options.storeUrl}&timestamp=${Date.now()}`)
+      if (storeResponse.data.results && storeResponse.data.results.length) {
+        const storeVersion = semverParse(storeResponse.data.results[0].version)
+        if (satisfies(storeVersion.version, `= ${latestVersion.version}`)) {
+          return latestVersion
+        }
       } else {
         Sentry.log('App not found : ' + this.options.url)
       }
     } else {
-      const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
-      return semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
+      return latestVersion
     }
   }
 
@@ -39,25 +46,33 @@ export class Updater {
 
     try {
       const currentVersion = semverParse(this.options.version)
-      const remoteVersion = await this.getLatestVersion()
+      let remoteVersion = await this.getLatestVersion()
       if (!remoteVersion) return null
-      const isOutdatedMajor = remoteVersion.major > currentVersion.major
-      const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
 
-      if (
-        satisfies(currentVersion.version, `>= ${remoteVersion.version}`)
-      ) {
+      if (satisfies(currentVersion.version, `>= ${remoteVersion.version}`)) {
         this.info = null
         return null
       }
 
       const historyResponse = await instance.get(`${this.options.history}?timestamp=${Date.now()}`)
+      const isSoft = remoteVersion.build.includes('soft')
+      if (isSoft) {
+        const latestBinaryVersion = semverParse(historyResponse?.data?.find(item => item.version.includes('hard'))?.version)
+        if (satisfies(latestBinaryVersion.version, `> ${currentVersion.version}`)) {
+          remoteVersion = latestBinaryVersion
+          enabled.app = false
+        }
+      }
+
       const historyRange = historyResponse?.data?.filter(
         (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
       )
+
+      const isOutdatedMajor = remoteVersion.major > currentVersion.major
       if (isOutdatedMajor) {
         remoteVersion.version = `${remoteVersion.major}.0.0`
       }
+
       const historyCurrent = historyRange.find(
         (item) => satisfies(item.version, `${remoteVersion.version}`)
       )

@@ -13,6 +13,7 @@ export interface Version {
 
 export interface Options {
   url: string
+  storeUrl: string
   history: string
   version: string
   provider: string

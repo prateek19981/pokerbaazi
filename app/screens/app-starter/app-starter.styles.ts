@@ -154,9 +154,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     height: '100%',
     paddingBottom: 40,
-    paddingLeft: 40,
-    paddingRight: 40,
-    paddingTop: 0,
+    paddingHorizontal: 20,
   },
 
   MaintenanceDialogContainer: {
@@ -226,7 +224,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     backgroundColor: colors.palette.white,
     fontSize: 16,
-    paddingVertical: 16,
+    padding: 16,
     color: colors.palette.black,
     textAlign: 'center',
   },
@@ -235,8 +233,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 10,
     width: '100%',
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    padding: 10,
     justifyContent: "center",
     alignItems: "center"
   },
@@ -254,9 +251,8 @@ export const styles = StyleSheet.create({
   },
 
   ChangelogContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    flex: 1
+    padding: 10,
+    flex: 1,
   },
 
   ChangelogTitle: {
@@ -268,6 +264,7 @@ export const styles = StyleSheet.create({
 
   UpdateDialogButtonContainer: {
     flexDirection: 'row',
+    paddingHorizontal: 16,
   },
 
   UpdateDialogButton: {

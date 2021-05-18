@@ -1,38 +1,22 @@
-import React, {
-  FunctionComponent,
-  memo,
-  forwardRef,
-  useImperativeHandle,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  Ref,
-} from 'react'
-import {
-  ActivityIndicator,
-  Animated,
-  Text,
-  TouchableOpacity,
-  View,
-  StatusBar,
-  TextInput,
-  NativeModules,
-} from 'react-native'
-import isFunction from 'lodash/isFunction'
-import { LOGO_TRANSLATE_Y, styles, STARTER_COLOR } from './app-starter.styles'
-import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
-import { LottieView, ProgressBar, SwipeModal } from '../../components'
-import { Device, images } from '@utils'
-import { Updater, checkAppMaintenance, Sentry } from '@services'
-import { config } from '@config'
-import { FlatList } from 'react-native-gesture-handler'
-import { convertFileSize } from '../../services/updater/utils'
-import FastImage from 'react-native-fast-image'
-import RNBootSplash from 'react-native-bootsplash'
+import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useCallback, useEffect, useMemo, useRef, useState, Ref } from 'react'
+import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput, NativeModules } from 'react-native'
+
 import CodePush from 'react-native-code-push'
+import RNBootSplash from 'react-native-bootsplash'
+import { FlatList } from 'react-native-gesture-handler'
 import * as KeepAwake from 'expo-keep-awake'
+import FastImage from 'react-native-fast-image'
+import isFunction from 'lodash/isFunction'
+
+import { Updater, checkAppMaintenance, Sentry } from '@services'
+import { Device, images } from '@utils'
+import { config } from '@config'
+import { LottieView, ProgressBar, SwipeModal } from '@components'
+
+import { convertFileSize } from '../../services/updater/utils'
+import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
+import { LOGO_TRANSLATE_Y, styles, STARTER_COLOR } from './app-starter.styles'
+
 import LottieMaintenance from './assets/lottie-maintenance.json'
 import LottieUpdate from './assets/lottie-update.json'
 
@@ -69,15 +53,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
-    url: Device.isRelease
-      ? (Device.isIOS ? config.UPDATE_VERSION_URL_RELEASE_IOS : config.UPDATE_VERSION_URL_RELEASE_ANDROID)
+    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE
       : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+    storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
     history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
     provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
     enabled: {
       apk: !Device.isDebug && Device.isAndroid,
       ipa: !Device.isDebug && Device.isIOS,
-      app: !Device.isDebug && !Device.isRelease,
+      app: !Device.isDebug,
     }
   }), [config])
 
@@ -363,7 +347,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
               data={ info?.promo || []}
               renderItem={renderChangeLogItem}
               ListEmptyComponent={renderEmptyChangeLogItem}
-              ListHeaderComponent={renderListHeaderComponent}/>
+              ListHeaderComponent={renderListHeaderComponent}
+              showsVerticalScrollIndicator={false}
+            />
           </View>
           <View style={styles.UpdateDialogButtonContainer}>
             {

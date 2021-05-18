@@ -57,8 +57,8 @@ module.exports = {
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
   // App update
-  UPDATE_VERSION_URL_RELEASE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
-  UPDATE_VERSION_URL_RELEASE_ANDROID: 'https://mobile.pokerbaazi.com/sources/release-version.json',
+  UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
+  UPDATE_VERSION_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-version.json',
   UPDATE_HISTORY_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-history.json',
   UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.new.provider',
 
