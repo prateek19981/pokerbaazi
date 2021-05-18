@@ -217,8 +217,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const show = async (seatId: number, gameState) => {
     currentUserSeatId.current = seatId
     currGameState.current = gameState
-    playerInfoModalRef.current.setStasticsData({})
     const { userSeatId, userSeats, isTourney, gameId, gameAnonymous } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
+    const statsData = {
+      careerStats: {},
+      tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
+    }
+    playerInfoModalRef.current.setStasticsData(statsData)
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
@@ -233,8 +237,14 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     showPlayerInfo()
     getPlayerNote()
     const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId])
-    const stats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
-    playerInfoModalRef.current.setStasticsData(stats)
+    const careerStats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
+    statsData['careerStats'] = careerStats
+    playerInfoModalRef.current.setStasticsData(statsData)
+    if (isTourney) {
+      const tourneyStats = await store.WinnersStore.fetchUserDetails(screenId, userId)
+      statsData['tourneyStats'] = tourneyStats
+      playerInfoModalRef.current.setStasticsData(statsData)
+    }
   }
 
   const onInfoIconPress = useRef(field => {

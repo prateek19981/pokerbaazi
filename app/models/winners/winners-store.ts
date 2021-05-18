@@ -4,6 +4,7 @@ import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { useLocalStore } from 'mobx-react-lite'
 import { Sentry } from '@services'
+import { userData as defaultUserData } from './winners-data'
 
 const WinnersList = types.model('WinnersList', {
   winnerId: types.number,
@@ -132,6 +133,7 @@ const WinnersHeader = types
           })
         }
         self.isuserDetailLoading = false
+        return self.userData
       } catch (e) {
         const snackbarData = {
           id: screenId,
@@ -142,6 +144,7 @@ const WinnersHeader = types
         self.isuserDetailLoading = false
         Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
         self.snackbars.put(snackbarData)
+        return defaultUserData
       }
     })
     const clearRequests = () => {

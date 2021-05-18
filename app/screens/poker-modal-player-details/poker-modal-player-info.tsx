@@ -5,10 +5,13 @@ import { FlatList } from 'react-native-gesture-handler'
 import { styles } from './poker-modal-player-details.styles'
 import { colors, Icon } from '@theme'
 import * as Progress from 'react-native-progress'
-import { Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useNavigation } from '@react-navigation/native'
 import { Sentry } from '@services'
+import Medal from '../drawer-my-career/assets/medal.svg'
+import Trophy from '../drawer-my-career/assets/trophy.svg'
+import Cup from '../drawer-my-career/assets/cup.svg'
 
 const ITEM_HEIGHT = 72
 
@@ -43,7 +46,7 @@ interface PlayerInfoRef {
   show: () => void,
   hide: () => void,
   setPlayerInfoData: (infoData: PlayerInfoData) => void,
-  setStasticsData: (data) => void
+  setStasticsData: (data, tourneyStats) => void
 }
 
 const getAvatarIcon = avatarId => {
@@ -79,6 +82,19 @@ const secondStatisticRowTitle = [
   { title: 'Check/Raise', label: 'checkRaise' }
 ]
 
+const tournametStats = [
+  [
+    { ref: { current: null }, title: 'Total Winnings', label: 'totalWinnings', preFix: '₹' },
+    { ref: { current: null }, title: 'Tournaments Won', label: 'tournamentsWon', preFix: '' }
+  ],
+  [
+    { ref: { current: null }, title: 'Tournaments Cashed', label: 'tournamentsCashed', preFix: '' },
+    { ref: { current: null }, title: 'Tournaments Played', label: 'tournamentsPlayed', preFix: '' }
+  ],
+]
+
+const tabs = ['Game Stats', 'Tournament Stats']
+
 export const PlayerInfo = memo(
   forwardRef((props: PlayerInfoProps, ref: ForwardedRef <PlayerInfoRef>) => {
     const {
@@ -106,6 +122,10 @@ export const PlayerInfo = memo(
     const wonShowDownStatRef = useRef(null)
     const wentToShowDownStatRef = useRef(null)
     const showDownProgressRef = useRef(null)
+    const tabRef = [useRef(null), useRef(null)]
+    const gameStatTabRef = useRef(null)
+    const tournamentStatTabRef = useRef(null)
+    const tabBarRef = useRef(null)
 
     const navigation = useNavigation()
 
@@ -160,14 +180,41 @@ export const PlayerInfo = memo(
       )
     }).current
 
-    const setStasticsData = useRef(data => {
-      const _formatStatsData = formatStatsData(data)
+    const onTabChange = (index) => {
+      if (index === 0) {
+        tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+        gameStatTabRef.current.setNativeProps({ display: 'flex' })
+        tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      } else {
+        tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+        gameStatTabRef.current.setNativeProps({ display: 'none' })
+        tournamentStatTabRef.current.setNativeProps({ display: 'flex' })
+      }
+    }
+
+    const setStasticsData = useRef((stats) => {
+      const { careerStats, tourneyStats } = stats
+      const _formatStatsData = formatStatsData(careerStats)
       statsData.forEach(item => {
         item.ref.current.setNativeProps({ text: _formatStatsData(item.label) })
       })
+      if (tourneyStats) {
+        tabBarRef.current.setNativeProps({ display: 'flex' })
+        tournametStats.forEach(row => {
+          row.forEach(item => {
+            const text = `${item.preFix}${convertNumberToCommasKLC(tourneyStats[item.label] || 0, false, true)}`
+            item.ref.current.setNativeProps({ text })
+          })
+        })
+      } else {
+        tabBarRef.current.setNativeProps({ display: 'none' })
+      }
       wentToShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wtsd') })
       wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
-      showDownProgressRef.current.updateShowDownProgress(data)
+      showDownProgressRef.current.updateShowDownProgress(careerStats)
+      onTabChange(0)
     }).current
 
     const setPlayerInfoData = useRef((infoData: PlayerInfoData) => {
@@ -336,10 +383,43 @@ export const PlayerInfo = memo(
               </View>
             </View>
           </View>
-
-          <View style={styles.StatisticContainer}>
+          <View ref={tabBarRef} style={styles.TabContainer}>
+            {tabs.map((tab, index) => {
+              return (
+                <TouchableOpacity onPress={() => onTabChange(index)} key={tab} style={styles.TabLabelContainer}>
+                  <View style={styles.TabLabelContainer}>
+                    <Text style={styles.TabLabelText}>{tab}</Text>
+                  </View>
+                  <View ref={tabRef[index]} style={styles.ActiveTabIndicator} />
+                </TouchableOpacity>
+              )
+            })}
+          </View>
+          <View ref={gameStatTabRef} style={styles.StatisticContainer}>
             {statsRow()}
             {showDownProgress()}
+          </View>
+          <View ref={tournamentStatTabRef} style={styles.TournamentStatisticContainer}>
+            {tournametStats.map((row, rowIndex) => {
+              return (
+                <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                  {row.map((item, index) => {
+                    return (
+                      <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                        <TextInput
+                          ref={item.ref}
+                          style={styles.PercentageText}
+                          editable={false}
+                          underlineColorAndroid={null}
+                          defaultValue={'0'}
+                        />
+                        <Text style={styles.CategoryText}>{item.title}</Text>
+                      </View>
+                    )
+                  })}
+                </View>
+              )
+            })}
           </View>
           {renderOpponent()}
           {renderLotties()}
