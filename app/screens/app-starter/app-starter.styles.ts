@@ -297,7 +297,8 @@ export const styles = StyleSheet.create({
 
   ChangeLogItem: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginVertical: 2
   },
 
   Bullet: {
@@ -305,13 +306,16 @@ export const styles = StyleSheet.create({
     width: 4,
     borderRadius: 2,
     backgroundColor: colors.palette.black5C,
-    marginEnd: 5
+    marginEnd: 5,
+    alignSelf: 'flex-start',
+    marginTop: 10
   },
 
   TextChange: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.black40,
+    lineHeight: 20,
   },
 
   UpdateStatusContainer: {
