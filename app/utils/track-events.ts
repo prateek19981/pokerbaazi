@@ -339,7 +339,7 @@ const trackScreenViewHansel = async (screenView) => {
 }
 
 const trackCustomEventCleverTap = async (authDetails, eventName, eventData) => {
-  CleverTap.recordEvent(eventName, eventData)
+  CleverTap.recordEvent(eventName, { eventData })
 }
 
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
