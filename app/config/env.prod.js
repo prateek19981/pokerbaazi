@@ -181,4 +181,7 @@ module.exports = {
     biometricsEnabled: 'ENABLED',
     biometricsDisabled: 'DISABLED',
   },
+  NPS_MUSIC_STATE: {
+    musicState: 'NPS_MUSIC_STATE_KEY'
+  }
 }
