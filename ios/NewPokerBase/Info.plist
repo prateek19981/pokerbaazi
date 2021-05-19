@@ -164,5 +164,9 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+	<key>CleverTapAccountID</key>
+	<string>${CLEVERTAP_ACCOUNT_ID}</string>
+	<key>CleverTapToken</key>
+	<string>${CLEVERTAP_TOKEN}</string>
 </dict>
 </plist>
