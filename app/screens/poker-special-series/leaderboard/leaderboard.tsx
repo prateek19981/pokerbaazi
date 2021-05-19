@@ -32,7 +32,6 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   const segments = leaderboard?.leaderboards?.segments
   const initialFilter = segments?.[0].filterTitle
   const buttons = useRef([new Animated.Value(1)])
-  const timing = useRef(null)
   const [filterSelected, setFilter] = useState(initialFilter)
 
   const renderItem = useCallback((item, index) => {
@@ -64,10 +63,6 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   }, [leaderboard])
 
   const onPressButtonFilter = index => {
-    if (timing.current) {
-      timing.current.stop()
-      timing.current = null
-    }
     const seletedFilterIndex = segments.findIndex(el => el.filterTitle === filterSelected)
     if (index === seletedFilterIndex) {
       return
@@ -75,7 +70,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
     const prevAnimatedButton = buttons.current[seletedFilterIndex]
     const animatedButton = buttons.current[index]
 
-    timing.current = [
+    const animations = [
       Animated.timing(animatedButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
@@ -88,7 +83,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
       }),
     ]
 
-    Animated.parallel(timing.current).start(() => {
+    Animated.parallel(animations).start(() => {
       setFilter(segments[index].filterTitle)
     })
   }
