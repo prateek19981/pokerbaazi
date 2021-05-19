@@ -132,22 +132,26 @@ const trackEventHanselLogin = async (userId, username, method, user, deviceParam
   Hansel.trackEvent('user_login', { userId, username, method, deviceParams })
 }
 
-const trackEventCleverTapLogin = async (userId, username, method, user, deviceParams) => {
-  CleverTap.onUserLogin({
+const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+  const onBoardData: any = {
     Identity: userId,
     Name: username,
     Email: user?.email,
     Phone: user?.phoneNumber,
-    method,
-  })
+    medium: 'App',
+  }
+
+  if (signUpCode) onBoardData.signUpCode = signUpCode
+
+  CleverTap.onUserLogin(onBoardData)
 }
 
-export const trackEventRegistration = async (userId, username, signUpCode = '', method = '') => {
+export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventHanselRegistration(userId, username, method, deviceParams)
-
+  await trackEventCleverTapOnBoard(userId, username, user, signUpCode)
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
@@ -155,7 +159,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   await trackEventBranchLogin(userId, username, method, user, deviceParams)
   await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
   await trackEventHanselLogin(userId, username, method, user, deviceParams)
-  await trackEventCleverTapLogin(userId, username, method, user, deviceParams)
+  await trackEventCleverTapOnBoard(userId, username, user)
 }
 
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
@@ -252,7 +256,7 @@ const getInitialFirebaseNotification = async () => {
     })
 }
 
-export const subscribeNotificationTopic = async (topicName) => {
+export const subscribeNotificationTopic = async (topicName: any) => {
   messaging()
     .subscribeToTopic(topicName)
     .then(() => {
@@ -260,7 +264,7 @@ export const subscribeNotificationTopic = async (topicName) => {
     })
 }
 
-export const unsubscribeNotificationTopic = async (topicName) => {
+export const unsubscribeNotificationTopic = async (topicName: any) => {
   messaging()
     .unsubscribeFromTopic(topicName)
     .then(() => {
@@ -309,7 +313,7 @@ export const initFirebaseMessaging = async () => {
   }
 }
 
-const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {
+const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any) => {
   try {
     await analytics().setUserId(authDetails.userId.toString())
     await analytics().logEvent(eventName.toString(), {
@@ -324,7 +328,7 @@ const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", 
   }
 }
 
-const trackScreenViewFirebase = async (screenView) => {
+const trackScreenViewFirebase = async (screenView: string) => {
   await analytics().logScreenView({
     // eslint-disable-next-line @typescript-eslint/camelcase
     screen_name: screenView,
@@ -332,22 +336,22 @@ const trackScreenViewFirebase = async (screenView) => {
     screen_class: screenView,
   })
 }
-const trackScreenViewHansel = async (screenView) => {
+const trackScreenViewHansel = async (screenView: string) => {
   NativeModules.HanselRn.onUnsetScreen()
   NativeModules.HanselRn.onSetScreen(screenView)
   Hansel.trackEvent('page_load', { pageName: screenView })
 }
 
-const trackCustomEventCleverTap = async (authDetails, eventName, eventData) => {
+const trackCustomEventCleverTap = async (authDetails: any, eventName: string, eventData: any) => {
   CleverTap.recordEvent(eventName, { eventData })
 }
 
-export const trackCustomEvent = async (authDetails, eventName, eventData) => {
+export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {
   trackCustomEventFirebase(authDetails, eventName, eventData)
   trackCustomEventCleverTap(authDetails, eventName, eventData)
 }
 
-export const trackScreenView = async (screenView) => {
+export const trackScreenView = async (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
 }
