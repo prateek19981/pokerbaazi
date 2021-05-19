@@ -8,7 +8,7 @@ import { CustomImage } from '../custom-image/custom-image'
 import { Device } from '@utils'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
-import { SwipeModal } from '@components'
+import { SwipeModal } from '../swipe-modal/swipe-modal'
 
 export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModalProps, ref) => {
   const shareScreenshotModalRef = useRef(null)

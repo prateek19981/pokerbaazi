@@ -22,7 +22,8 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 const buttonActiveOpacity = 0.6
 
 export interface HomeCashGamesProps {
-  route: any
+  route: any,
+  showBanners?: boolean
 }
 
 const customProps = {
@@ -50,8 +51,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const navigation = useNavigation()
   const store = useStores()
   const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroups
-
-  const gameListType = props?.route?.params?.gameListType
+  const { showBanners = true, route } = props
+  const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GameListType.cashGame
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -163,7 +164,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <FilterButtons filterDetails={filterDetails} />
           </>
           : null}
-        {cashGamesListBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
         <View style={styles.ListContainer}>
           {
             isFailed
