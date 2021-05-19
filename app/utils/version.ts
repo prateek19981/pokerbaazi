@@ -1,6 +1,6 @@
 import { Platform, NativeModules } from 'react-native'
 import clean from 'semver/functions/clean'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
 const { BuildConfig } = NativeModules
 
 const VERSION = clean(require('./../../package.json').version)

@@ -11,6 +11,7 @@ import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
+import { CleverTap } from '../services/clevertap'
 
 // TODO: Remove console logs from this file
 
@@ -82,7 +83,7 @@ const trackEventHanselRegistration = async (userId, username, method, devicePara
   Hansel.trackEvent('user_register', { userId, username, method, deviceParams })
 }
 
-const trackEventBranchLogin = async (userId, username, method, deviceParams) => {
+const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
     branch.setIdentity(userId.toString())
     const event = new BranchEvent(BranchEvent.Login)
@@ -114,7 +115,7 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
   }
 }
 
-const trackEventFirebaseLogin = async (userId, username, method, deviceParams) => {
+const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
   try {
     await analytics().setUserId(userId.toString())
     await analytics().logLogin({
@@ -127,8 +128,18 @@ const trackEventFirebaseLogin = async (userId, username, method, deviceParams) =
   }
 }
 
-const trackEventHanselLogin = async (userId, username, method, deviceParams) => {
+const trackEventHanselLogin = async (userId, username, method, user, deviceParams) => {
   Hansel.trackEvent('user_login', { userId, username, method, deviceParams })
+}
+
+const trackEventCleverTapLogin = async (userId, username, method, user, deviceParams) => {
+  CleverTap.onUserLogin({
+    Identity: userId,
+    Name: username,
+    Email: user?.email,
+    Phone: user?.phoneNumber,
+    method,
+  })
 }
 
 export const trackEventRegistration = async (userId, username, signUpCode = '', method = '') => {
@@ -139,11 +150,12 @@ export const trackEventRegistration = async (userId, username, signUpCode = '', 
 
 }
 
-export const trackEventLogin = async (userId, username, method) => {
+export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
-  await trackEventBranchLogin(userId, username, method, deviceParams)
-  await trackEventFirebaseLogin(userId, username, method, deviceParams)
-  await trackEventHanselLogin(userId, username, method, deviceParams)
+  await trackEventBranchLogin(userId, username, method, user, deviceParams)
+  await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
+  await trackEventHanselLogin(userId, username, method, user, deviceParams)
+  await trackEventCleverTapLogin(userId, username, method, user, deviceParams)
 }
 
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
@@ -326,13 +338,16 @@ const trackScreenViewHansel = async (screenView) => {
   Hansel.trackEvent('page_load', { pageName: screenView })
 }
 
+const trackCustomEventCleverTap = async (authDetails, eventName, eventData) => {
+  CleverTap.recordEvent(eventName, eventData)
+}
+
 export const trackCustomEvent = async (authDetails, eventName, eventData) => {
-  // console.log('trackCustomEvent', authDetails, eventName, eventData)
   trackCustomEventFirebase(authDetails, eventName, eventData)
+  trackCustomEventCleverTap(authDetails, eventName, eventData)
 }
 
 export const trackScreenView = async (screenView) => {
-  // console.log('trackScreenView', screenView)
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
 }

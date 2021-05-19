@@ -8,6 +8,7 @@ import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.hansel.HanselPackage;
 import com.baazigames.newpoker.utils.UtilsPackage;
+import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
 import com.facebook.react.ReactInstanceManager;
@@ -98,6 +99,7 @@ public class MainApplication extends Application implements ReactApplication {
 
   @Override
   public void onCreate() {
+    ActivityLifecycleCallback.register(this);
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
     RNBranchModule.getAutoInstance(this);

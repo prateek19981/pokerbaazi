@@ -24,5 +24,5 @@ export const addLoginEvent = async (method) => {
   const user = await getFirebaseUser()
   const gameUserId = await getFirebaseCustomClaimsUserId(user)
   const gameUsername = await getFirebaseCustomClaimsUsername(user)
-  trackEventLogin(gameUserId, gameUsername, translate(method))
+  trackEventLogin(gameUserId, gameUsername, user, translate(method))
 }

@@ -195,6 +195,8 @@ android {
         resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "clevertap_token", 'XXXXXX"'
       }
 
       debugTest {
@@ -213,75 +215,83 @@ android {
         resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
+        resValue "string", "clevertap_token", '"TEST-632-bca"'
       }
 
       stagingProd {
-          initWith release
-          matchingFallbacks = ['release']
-          ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a'
-          }
-          debuggable false
-          applicationIdSuffix ".pokerbaazi.new"
-          signingConfig signingConfigs.release
-          minifyEnabled enableProguardInReleaseBuilds
-          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-          buildConfigField 'String', 'MODE', '"prod"'
-          buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-          resValue "string", "app_name", "PokerBaazi"
-          resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
-          resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-          resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-          resValue "string", "facebook_app_id", '"500668337563975"'
-          resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        initWith release
+        matchingFallbacks = ['release']
+        ndk {
+          abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        debuggable false
+        applicationIdSuffix ".pokerbaazi.new"
+        signingConfig signingConfigs.release
+        minifyEnabled enableProguardInReleaseBuilds
+        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        buildConfigField 'String', 'MODE', '"prod"'
+        buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+        resValue "string", "app_name", "PokerBaazi"
+        resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
+        resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+        resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+        resValue "string", "facebook_app_id", '"500668337563975"'
+        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "clevertap_token", '"XXXXXX"'
       }
 
       stagingTest {
-          initWith release
-          matchingFallbacks = ['release']
-          ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a'
-          }
-          debuggable false
-          signingConfig signingConfigs.release
-          minifyEnabled enableProguardInReleaseBuilds
-          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-          applicationIdSuffix ".pokerbaaziqa.new"
-          buildConfigField 'String', 'MODE', '"test"'
-          buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-          resValue "string", "app_name", "PokerBaazi"
-          resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
-          resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
-          resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
-          resValue "string", "facebook_app_id", '"378086333414385"'
-          resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
-          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        initWith release
+        matchingFallbacks = ['release']
+        ndk {
+          abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        debuggable false
+        signingConfig signingConfigs.release
+        minifyEnabled enableProguardInReleaseBuilds
+        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        applicationIdSuffix ".pokerbaaziqa.new"
+        buildConfigField 'String', 'MODE', '"test"'
+        buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+        resValue "string", "app_name", "PokerBaazi"
+        resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
+        resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+        resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+        resValue "string", "facebook_app_id", '"378086333414385"'
+        resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
+        resValue "string", "clevertap_token", '"TEST-632-bca"'
       }
 
       release {
-          ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a'
-          }
-          signingConfig signingConfigs.release
-          minifyEnabled enableProguardInReleaseBuilds
-          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-          applicationIdSuffix ".pokerbaazi.new"
-          buildConfigField 'String', 'MODE', '"prod"'
-          buildConfigField 'String', 'BUILD_TYPE', '"release"'
-          resValue "string", "app_name", "PokerBaazi"
-          resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
-          resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-          resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-          resValue "string", "facebook_app_id", '"500668337563975"'
-          resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-          resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-          resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-          resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        ndk {
+          abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        signingConfig signingConfigs.release
+        minifyEnabled enableProguardInReleaseBuilds
+        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        applicationIdSuffix ".pokerbaazi.new"
+        buildConfigField 'String', 'MODE', '"prod"'
+        buildConfigField 'String', 'BUILD_TYPE', '"release"'
+        resValue "string", "app_name", "PokerBaazi"
+        resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
+        resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+        resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+        resValue "string", "facebook_app_id", '"500668337563975"'
+        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "clevertap_token", '"XXXXXX"'
       }
     }
     flavorDimensions "version"
@@ -318,6 +328,11 @@ dependencies {
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
     implementation 'com.netcore.android:smartech-sdk:3.1.4'
     implementation 'com.netcore.android:smartech-nudges:8.5.3'
+
+    implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
+    //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
       exclude group:'com.facebook.fbjni'
     }
