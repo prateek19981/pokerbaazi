@@ -282,6 +282,7 @@ const LeaderBoardHeader = types
         }
 
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate } = msg
         updateLeaderBoardupdateNote(updateNote)

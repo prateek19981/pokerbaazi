@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     width: Device.screenWidth / 2,
     alignSelf: 'center',
-    // height: 230
+    maxHeight: 230
     // padding: 20,
   },
   PromptAndroid: {

@@ -195,6 +195,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         msgTitle = 'SELECT DIFFERENT DATE'
         break
     }
+    if (filterType === 'custom' && leaderboardTypeDetails?.leaderboards?.length < 2) {
+      msgTitle = ''
+    }
     return msgTitle
   }
 
@@ -266,7 +269,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       case 'date_time':
         startTime = moment(startTime, 'HH:mm:ss').format('hh:mm A')
         endTime = moment(endTime, 'HH:mm:ss').format('hh:mm A')
-        return `${moment(lastFilter.date || leaderboardTypeDetails?.endDate).format(
+        return `${moment(lastFilter.date || new Date()).format(
           'DD-MM-yyyy',
         )} (${startTime} to ${endTime})`
 

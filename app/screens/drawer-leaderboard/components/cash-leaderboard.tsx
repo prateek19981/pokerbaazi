@@ -134,14 +134,14 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
       return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished' }
     } else {
       let time
-      let timeFormat = 'hrs'
+      let alreadyStarted = false
       if (new Date(item?.startDate) < new Date()) {
-        const startTime = moment(item.intervals[0]?.startTime, "HH:mm:ss")
+        const startTime = moment(item.intervals?.[0]?.startTime ?? item.startTime, "HH:mm:ss")
         const _time = startTime.diff(currentTime, 'hours')
         if (_time === 0) {
           const timeInMin = startTime.diff(currentTime, 'minutes')
           time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
-          timeFormat = timeInMin <= 0 ? '' : 'mins'
+          alreadyStarted = true
         } else if (_time < 0) {
           time = `${24 + _time}h`
         } else {
@@ -149,11 +149,10 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
         }
       } else {
         const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
-        const currentDate = moment(new Date())
+        const currentDate = moment(new Date()).utc(true)
         const _time = startDate.diff(currentDate, 'days')
         if (_time > 0) {
           time = `${_time}d`
-          timeFormat = 'days'
         } else {
           const timeInHrs = startDate.diff(currentDate, 'hours')
           const timeInMin = startDate.diff(currentDate, 'minutes')
@@ -161,28 +160,28 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
             time = `${timeInHrs}h`
           } else {
             time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
-            timeFormat = timeInMin <= 0 ? '' : 'mins'
+            alreadyStarted = true
           }
         }
 
       }
+
       return {
         buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
         textStyle: { color: colors.palette.black },
-        text: timeFormat === '' ? time : `Starts in ${time}`,
+        text: alreadyStarted ? time : `Starts in ${time}`,
         arrowStyle: { borderColor: colors.palette.black },
-        timeFormat: timeFormat
       }
     }
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, timeFormat } = renderButtonText(item)
+    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {} } = renderButtonText(item)
     return (
       <CardView style={styles.CashCardContainer} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
-        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash, startingIn: timeFormat === '' ? text : `${text.slice(0, text.length - 1)} ${timeFormat}` }) }}>
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash, startingIn: text }) }}>
         <View>
           <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
