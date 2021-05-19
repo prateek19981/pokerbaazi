@@ -25,7 +25,6 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const schedule = tabsInfo?.schedule
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'schedule' ? 1 : 0))).current
-  const timing = useRef(null)
   const [filterSelected, setFilter] = useState('schedule')
 
   const _renderListItem = ({ item, index }) => {
@@ -52,10 +51,6 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   )
 
   const onPressButtonFilter = index => {
-    if (timing.current) {
-      timing.current.stop()
-      timing.current = null
-    }
     const seletedFilterIndex = filters.findIndex(el => el.title === filterSelected)
     if (index === seletedFilterIndex) {
       return
@@ -63,7 +58,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
     const prevAnimatedButton = buttons[seletedFilterIndex]
     const animatedButton = buttons[index]
 
-    timing.current = [
+    const animations = [
       Animated.timing(animatedButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
@@ -76,7 +71,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
       }),
     ]
 
-    Animated.parallel(timing.current).start(() => {
+    Animated.parallel(animations).start(() => {
       setFilter(filters[index].title)
     })
   }

@@ -534,7 +534,10 @@ export const images = {
 
   'image_hand_strength_meter': getSource(require('../screens/poker-table-view/blocks/block-hand-strength-meter/assets/hand-strength-meter.png')),
   'image_is_live_in': getSource(require('../screens/drawer-leaderboard/assets/live-in.png')),
-  'image_leaderboard_not_started': getSource(require('../screens/drawer-leaderboard/assets/leaderboard-not-started.png'))
+  'image_leaderboard_not_started': getSource(require('../screens/drawer-leaderboard/assets/leaderboard-not-started.png')),
+  'image_play_icon': getSource(require('../components/nps-music/assets/play.png')),
+  'image_pause_icon': getSource(require('../components/nps-music/assets/pause.png')),
+  'image_nps_music_icon': getSource(require('../components/nps-music/assets/nps-icon.png')),
 
 }
 

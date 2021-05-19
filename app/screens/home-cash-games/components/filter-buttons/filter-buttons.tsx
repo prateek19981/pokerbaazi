@@ -30,7 +30,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current
-  const timing = useRef(null)
   const getFilterPrams = (filter) => ({
     title: filter.title,
     key: filter.key,
@@ -50,11 +49,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   }, [buttons, filterValues])
 
   const onPressButtonFilter = (index) => {
-    if (timing.current) {
-      timing.current.stop()
-      timing.current = null
-    }
-
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
     const gameTexas = filterValues[0]
@@ -62,27 +56,27 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const newValue = !value
 
-    timing.current = [Animated.timing(animatedButton, {
+    const animations = [Animated.timing(animatedButton, {
       duration: ANIMATION_DURATION,
       useNativeDriver: false,
       toValue: newValue ? 1 : 0,
     })]
 
     if (totalFilterCount === 0 && newValue) {
-      timing.current.push(Animated.timing(activeButton, {
+      animations.push(Animated.timing(activeButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
         toValue: 1,
       }))
     } else if (totalFilterCount === 1 && !newValue) {
-      timing.current.push(Animated.timing(activeButton, {
+      animations.push(Animated.timing(activeButton, {
         duration: ANIMATION_DURATION,
         useNativeDriver: false,
         toValue: 0,
       }))
     }
 
-    Animated.parallel(timing.current).start(() => {
+    Animated.parallel(animations).start(() => {
       InteractionManager.runAfterInteractions(() => {
         if (key === 'gameTypePlo' && gameTexas.value) {
           filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
