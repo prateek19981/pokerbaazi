@@ -19,6 +19,7 @@ const sounds = {
   turn: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), count: 1 },
   river: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), count: 1 },
   raiseBar: { file: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'), count: 5 },
+  npsMusic: { file: require('../components/nps-music/nps.mp3'), count: 5 },
 }
 
 class Sound {
