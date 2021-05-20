@@ -125,8 +125,9 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [active, setActive] = useState(false)
-  const { fetchReferralTransaction, referralTransacion, isLoading, isTransactionlistLoad } = store.ReferralStore
+  const { fetchReferralTransaction, referralTransacion, isTransactionlistLoad } = store.ReferralStore
   const selectedTransaction = useRef(null)
   const transData = referralTransacion
 
@@ -135,14 +136,15 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
    * */
 
   useEffect(() => {
-    if (!active && isFocused) {
-      // afterCreate()
-      fetchReferralTransaction('ReferralTransaction')
-      setActive(true)
-    }
-  }, [isFocused])
+    (async () => {
+      setIsLoading(true)
+      await fetchReferralTransaction('ReferralTransaction')
+      setIsLoading(false)
+    })()
+  }, [])
 
   const onRefresh = async () => {
+    if (isLoading) return
     setRefreshing(true)
     await fetchReferralTransaction('ReferralTransaction')
     setRefreshing(false)
@@ -187,8 +189,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   return (
     <View style={styles.Container}>
       <View style={styles.TransactionContainer}>
-
-        {!isTransactionlistLoad && !refreshing ? <LoadProgress />
+        {isLoading && !refreshing ? <LoadProgress />
           : <>
             <FilterButtons
               filters={['Last 30 Days', 'Older Transactions']}
@@ -205,7 +206,6 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
               ListEmptyComponent={listEmptyComponent}
             /></>
         }
-
       </View>
     </View>
   )

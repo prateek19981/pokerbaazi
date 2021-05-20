@@ -42,7 +42,8 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  const { fetchReferralCode, referralCode, isLoading } = store.ReferralStore
+  const { fetchReferralCode, referralCode } = store.ReferralStore
+  const [isLoading, setIsLoading] = useState(true)
   const [isCopy, setIsCopy] = useState(false)
   const width = Device.screenWidth
   const referShareTitle = translate(`accountApi.referShareTitle`)
@@ -59,14 +60,12 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const onShare = async () => {
     try {
       const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
-      // const result = await shareBranch(branchObjectLink.branchUniversalObject, referShareTitle, referShareMessage.replace('__LINK__', branchObjectLink.url))
       const result = await Share.share({
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle
       })
     } catch (error) {
       Sentry.log(`Share my app using refer and earn button: ${error}`)
-      // console.error(error.message)
     }
   }
   const onFacebookShare = async () => {
@@ -94,7 +93,6 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const onTwitterShare = async () => {
     const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
     const twitterParameters = []
-    // twitterParameters.push('url=' + encodeURI(branchObjectLink.url))
     twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
     const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')
     Linking.canOpenURL(finalTwitterUrl).then((supported) => {
@@ -104,9 +102,11 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     })
   }
   useEffect(() => {
-    if (isFocused) {
-      fetchReferralCode('ReferAndEarn')
-    }
+    (async () => {
+      setIsLoading(true)
+      await fetchReferralCode('ReferAndEarn')
+      setIsLoading(false)
+    })()
   }, [])
 
   return (
@@ -198,7 +198,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                     {convertNumberToCommasKLC(referralCode.moreToEarn, true, false)}
                   </Text>
                   <Text style={styles.DetailText}>
-                    Bonus Left</Text>
+                      Bonus Left</Text>
                 </CardView>
               </View>
             </View>
