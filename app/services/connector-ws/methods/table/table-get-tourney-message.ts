@@ -23,7 +23,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   gameState.timestamp = null
   hideMessageState.timestamp = null
 
-  if (messageId === 301) { /* Ignore response with messageId 301  */ }
+  if (messageId === 301) { return /* Ignore response with messageId 301  */ }
 
   else if (messageId === 306 || messageId === 307) {
 
@@ -35,6 +35,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   } else if (messageId === 308) {
 
+    // FIXME: Type cast below params - BS
     const rank = source.rank
     const prize = source.prize
     const prizeCoinTypeId = source.prizeCoinTypeId
@@ -134,7 +135,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   }
 
   // Show/Hide tourney message
-  if (gameState.showTableMessages) {
+  if (gameState.showTableMessages && gameState.gameTableMessagesDetails?.message) {
     this.fireAnimationEvent('table-tourney-message-show', gameState)
   } else {
     this.fireAnimationEvent('table-tourney-message-hide', hideMessageState)

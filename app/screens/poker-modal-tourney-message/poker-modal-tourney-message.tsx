@@ -61,6 +61,7 @@ export const PokerModalTourneyMessage = memo(
 
     const show = useRef((data) => {
       messageId.current = data.id
+
       // Second half of Condition is for showing info icon when table is shifted
       if ((data.id === MESSAGE_ID.BLINDS_UP || data.id === MESSAGE_ID.IN_THE_MONEY) && !(data.id === MESSAGE_ID.BLINDS_UP && data.headerLabel === 'Info')) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: -110 } })
@@ -97,12 +98,13 @@ export const PokerModalTourneyMessage = memo(
 
       }
 
-      if (data.id === MESSAGE_ID.BUBBLE) {
+      if (data.id === MESSAGE_ID.BUBBLE) { // Make only Hand for Hand message clickable
         messageBlockRef.current && messageBlockRef.current.setNativeProps({ pointerEvents: 'auto' })
       } else {
         messageBlockRef.current && messageBlockRef.current.setNativeProps({ pointerEvents: 'none' })
       }
-      messageRef.current && messageRef.current.setNativeProps({ text: `${data.message}` })
+
+      messageRef.current && messageRef.current.setNativeProps({ text: `${data.message || ''}` })
 
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'flex' })
 
