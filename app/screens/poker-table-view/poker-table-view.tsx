@@ -94,6 +94,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // Resetting state from custom state management
       gameState.resetGameState(table.roomId)
+      // Setting pointsReady to false on unmounting
+      // to prevent crash in this case - if user is paying on table and exits app using android back button (all screens are unmounted)
+      // initialized is set to false for the above case
+      table.setPointsReady(false)
+      table.setInitialized(false)
 
       // Destroy if player left this table
       if (table.willDestroy)

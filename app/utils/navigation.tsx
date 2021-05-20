@@ -71,7 +71,7 @@ export function useBackButtonHandler(
       }
 
       // we can't exit, so let's turn this into a back action
-      if (navigation.canGoBack()) {
+      if (navigation?.canGoBack()) {
         navigation.goBack()
 
         return true

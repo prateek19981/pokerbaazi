@@ -200,7 +200,7 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
     return () => { // Hmm, is this ever getting called?!
-      AppState.removeEventListener('change', appStateListener)
+      // AppState.removeEventListener('change', appStateListener)
     }
   }, [])
 
