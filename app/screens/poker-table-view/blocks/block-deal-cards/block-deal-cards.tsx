@@ -148,7 +148,10 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       },
       percentage: {
         transform: percentageTransform,
-        opacity: Animated.multiply(seat.percentVisible, showAllPercentages)
+        opacity: Animated.multiply(Animated.multiply(seat.percentVisible, showAllPercentages), isOpen.interpolate({
+          inputRange: [0.9, 1],
+          outputRange: [0, 1],
+        }))
       }
     }
   }, [id, visibleCount, dealing, seat, position, center, cardNumber])
