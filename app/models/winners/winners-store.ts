@@ -19,7 +19,6 @@ const TorneyWinners = types
     date: types.string,
     prize: types.number,
     winners: types.array(WinnersList),
-
   })
 const RecentActivity = types.model('recentActivity', {
   date: types.string,
@@ -44,15 +43,26 @@ const WinnerUserData = types
   })
 const WinnersHeader = types
   .model('WinnersHeader', {
-    winnersList: types.array(TorneyWinners),
-    userData: WinnerUserData,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
-    isLoad: false,
   })
   .volatile(() => ({
-    isLoading: false,
-    loadMore: true,
+    /** @param winnersList: {TorneyWinners} */
+    winnersList: [],
+    userData: {
+      userName: '',
+      fullName: '',
+      image: 0,
+      mobile: '',
+      location: '',
+      regDate: '',
+      totalWinnings: 0,
+      tournamentsWon: 0,
+      tournamentsCashed: 0,
+      tournamentsPlayed: 0,
+      recentAcitivities: []
+    },
+    totalRecords: 0,
     isuserDetailLoading: true,
   }))
   .actions((self) => {
@@ -64,16 +74,10 @@ const WinnersHeader = types
       self.dialogs.delete(screenId)
     }
 
-    const updateLoadingStatus = (status: boolean) => {
-      self.isLoading = status
-    }
-
     const updateWinnerListData = (data, reset) => {
       if (reset) {
-        self.loadMore = data.length >= 10
         self.winnersList = data
       } else {
-        if (data.length < 10) self.loadMore = false
         self.winnersList.push(...data)
       }
     }
@@ -90,7 +94,8 @@ const WinnersHeader = types
           { key: 'limit', value: limit },
         ]
         const { msg } = yield Api.getWinners(params)
-        const { winnersListData } = msg
+        const { winnersListData, totalRecords } = msg
+        self.totalRecords = totalRecords
         if (msg) {
           updateWinnerListData(winnersListData, offset === 0)
         } else {
@@ -100,15 +105,12 @@ const WinnersHeader = types
             error: 'accountApi.winnerListFailed',
           })
         }
-        self.isLoading = false
-        self.isLoad = true
       } catch (e) {
         const snackbarData = {
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.winnerListFailed',
         }
-        self.isLoading = false
         Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
         self.snackbars.put(snackbarData)
       }
@@ -155,7 +157,7 @@ const WinnersHeader = types
       self.snackbars.delete(id)
     }
 
-    return { fetchHeader, fetchUserDetails, updateLoadingStatus, clearRequests, removeRequest }
+    return { fetchHeader, fetchUserDetails, clearRequests, removeRequest }
   })
 
 export default WinnersHeader

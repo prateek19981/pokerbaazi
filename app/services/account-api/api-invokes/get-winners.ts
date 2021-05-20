@@ -26,7 +26,7 @@ export class GetWinners implements BaseApiHandler {
 
   transformResponse = ({ response }) => {
     const { data } = response
-    const { list } = data
+    const { list, total_records: totalRecords } = data
 
     const winnersListData = list.map(item => {
       return {
@@ -44,6 +44,6 @@ export class GetWinners implements BaseApiHandler {
         })
       }
     })
-    return { winnersListData }
+    return { winnersListData, totalRecords }
   }
 }

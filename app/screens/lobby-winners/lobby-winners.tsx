@@ -5,22 +5,20 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  RefreshControl,
   FlatList,
   ActivityIndicator,
 } from 'react-native'
-import { useNavigation, useFocusEffect, useScrollToTop } from '@react-navigation/native'
-import { colors, fonts, Icon } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 import { styles } from '../lobby-winners/lobby-winners.styles'
 import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { useStores } from '@models'
-import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
 export interface LobbyWinners {}
+
 const ITEM_HEIGHT = 274
 
 const ScreenId = 'LobbyWinners'
@@ -29,19 +27,17 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const store = useStores()
   const scrollViewRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
-  const [dataFetched, setDataFetched] = useState(false)
-  const ref = useRef({ offset: 0 }).current
-
+  const [isScrollLoading, setIsScrollLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const {
     fetchHeader,
     winnersList,
     fetchUserDetails,
-    loadMore,
-    updateLoadingStatus,
-    isLoading,
+    totalRecords,
   } = store.WinnersStore
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
+  const ref = useRef({ offset: 0 }).current
 
   useToaster(ScreenId, store.WinnersStore)
 
@@ -49,20 +45,25 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     await fetchHeader(ScreenID, offset, limit)
   }
 
-  useFocusEffect(useCallback(() => {
+  useEffect(() => {
     (async () => {
-      if (!winnersList.length) {
-        updateLoadingStatus(true)
-        await fetch(ScreenId)
-        setDataFetched(true)
-      }
+      setIsLoading(true)
+      await fetch(ScreenId)
+      setIsLoading(false)
     })()
-    return () => {
-      scrollViewRef?.current && scrollViewRef.current.scrollToIndex({ index: 0 })
-    }
-  }, []))
+  }, [])
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('tabPress', e => {
+      if (store.NavigationState.currentRouteName !== 'Winners') {
+        scrollViewRef?.current && scrollViewRef.current.scrollToIndex({ index: 0 })
+      }
+    })
+    return unsubscribe
+  }, [navigation])
 
   const onRefresh = async () => {
+    if (refreshing || isScrollLoading || isLoading) return
     ref.offset = 0
     setRefreshing(true)
     await fetch(ScreenId)
@@ -71,18 +72,20 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   const renderFooterListComponent = () => {
     return (
-      winnersList.length > 0 && loadMore ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size='large' />
-      </View> : null
+      isScrollLoading
+        ? <View style={styles.FooterLoader}>
+          <ActivityIndicator size='large' />
+        </View> : null
     )
   }
 
   const onEndReached = async () => {
-    if (loadMore) {
+    if (refreshing || isScrollLoading || isLoading) return
+    if (totalRecords > winnersList.length) {
       ref.offset = ref.offset + 1
-      // updateLoadingStatus(true)
+      setIsScrollLoading(true)
       await fetch(ScreenId, ref.offset)
-      updateLoadingStatus(false)
+      setIsScrollLoading(false)
     }
   }
 
@@ -121,7 +124,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                         {item.userName}
                       </Text>
                       <View>
-                        <IconAvatar icon={'avatar-' + item.image} style={styles.Avatar}/>
+                        <IconAvatar icon={'avatar-' + item.image} style={styles.Avatar} />
                       </View>
                     </View>
 
@@ -137,9 +140,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
               )}
             </ScrollView>
           </View>
-
         </View>
-
       </CardView>
     )
   }, [])
@@ -159,7 +160,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         <Text style={styles.HeadingText}>
           Recent Big Tournament Winners
         </Text>
-        {(!winnersList.length || isLoading) ? (<LoadProgress visible={true} />)
+        {isLoading ? (<LoadProgress visible={true} />)
           : (
             <FlatList
               data={winnersList}
