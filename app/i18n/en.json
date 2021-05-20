@@ -287,7 +287,7 @@
     "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
     "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
-    "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
+    "leaveSeatInfoMessage": "Are you sure you want to leave your seat? If you are still active in the hand, you will be removed from your seat at the end of the hand",
     "exitTableInfoMessage": "Are you sure you want to exit?",
     "noTableToShow": "This table is now closed",
     "topUpPending": "Top-up will be done before the next hand starts",

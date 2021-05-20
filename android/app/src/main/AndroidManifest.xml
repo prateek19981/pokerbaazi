@@ -77,7 +77,7 @@
       android:exported="true">
       <!-- Branch URI Scheme -->
       <intent-filter>
-        <data android:scheme="pokerapp" />
+        <data android:scheme="@string/UriScheme" />
         <action android:name="android.intent.action.VIEW" />
 
         <category android:name="android.intent.category.DEFAULT" />
