@@ -196,7 +196,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "clevertap_token", 'XXXXXX"'
+        resValue "string", "clevertap_token", '632-bc6"'
       }
 
       debugTest {
@@ -242,7 +242,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "clevertap_token", '"XXXXXX"'
+        resValue "string", "clevertap_token", '"632-bc6"'
       }
 
       stagingTest {
@@ -291,7 +291,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "clevertap_token", '"XXXXXX"'
+        resValue "string", "clevertap_token", '"632-bc6"'
       }
     }
     flavorDimensions "version"
