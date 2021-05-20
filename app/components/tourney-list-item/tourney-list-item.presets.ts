@@ -3,7 +3,7 @@ import { colors } from '@theme'
 export default {
   0: {
     registrationAvailability: 'Announced',
-    backgroundColor: colors.palette.green00,
+    backgroundColor: colors.palette.green0F,
   },
   1: {
     registrationAvailability: 'Registering',

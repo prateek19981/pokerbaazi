@@ -18,7 +18,7 @@ import { colors } from '@theme'
 export default {
   0: {
     title: 'Announced',
-    backgroundColor: colors.palette.green00,
+    backgroundColor: colors.palette.green0F,
   },
   1: {
     title: 'Register',
@@ -26,19 +26,19 @@ export default {
   },
   2: {
     title: 'Unregister',
-    backgroundColor: colors.palette.green0F,
+    backgroundColor: colors.palette.redC5,
   },
   3: {
     title: 'Join My Table',
-    backgroundColor: colors.palette.redC5,
+    backgroundColor: colors.palette.blue04,
   },
   4: {
     title: 'Late Reg',
-    backgroundColor: colors.palette.green0F,
+    backgroundColor: colors.palette.orange,
   },
   5: {
     title: 'Observe Table',
-    backgroundColor: colors.palette.redC5,
+    backgroundColor: colors.palette.blue04,
   },
   6: {
     title: 'Finished',
@@ -50,7 +50,7 @@ export default {
   },
   8: {
     title: 'Seating',
-    backgroundColor: colors.palette.redC5,
+    backgroundColor: colors.palette.orange,
   },
   9: {
     title: 'Buy Chips',
@@ -58,7 +58,7 @@ export default {
   },
   10: {
     title: 'Cancelled',
-    backgroundColor: colors.palette.green0F,
+    backgroundColor: colors.palette.redC5,
   },
   11: {
     title: 'Registered',
