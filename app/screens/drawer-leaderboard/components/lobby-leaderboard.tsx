@@ -144,7 +144,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await fetchLeaderBoardUserLists(ScreenID, leaderboardTypeDetails.gameType, { date: _date })
+      await fetchLeaderBoardUserLists(ScreenID, gameType, { date: _date })
       setIsLoading(false)
     })()
     setShow(false)

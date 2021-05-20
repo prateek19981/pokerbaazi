@@ -186,6 +186,10 @@ export const styles = StyleSheet.create({
   InActiveArrow: {
     marginLeft: 'auto',
     marginRight: 13
+  },
+
+  PB: {
+    paddingBottom: 20
   }
 
 })

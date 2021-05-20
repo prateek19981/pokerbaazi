@@ -232,6 +232,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
         {isLoading ? (<LoadProgress visible={true} />)
           : (
             <FlatList
+              contentContainerStyle={styles.PB}
               data={leaderboardGroup}
               getItemLayout={getItemLayout}
               renderItem={renderItem}
