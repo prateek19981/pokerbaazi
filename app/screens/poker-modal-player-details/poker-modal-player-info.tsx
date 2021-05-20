@@ -84,12 +84,12 @@ const secondStatisticRowTitle = [
 
 const tournametStats = [
   [
-    { ref: { current: null }, title: 'Total Winnings', label: 'totalWinnings', preFix: '₹' },
-    { ref: { current: null }, title: 'Tournaments Won', label: 'tournamentsWon', preFix: '' }
+    { ref: { current: null }, title: 'Total Winnings', label: 'totalWinnings', preFix: '₹', image: 'image_stats_total_cashes' },
+    { ref: { current: null }, title: 'Tournaments Won', label: 'tournamentsWon', preFix: '', image: 'image_stats_tour_won' }
   ],
   [
-    { ref: { current: null }, title: 'Tournaments Cashed', label: 'tournamentsCashed', preFix: '' },
-    { ref: { current: null }, title: 'Tournaments Played', label: 'tournamentsPlayed', preFix: '' }
+    { ref: { current: null }, title: 'Tournaments Cashed', label: 'tournamentsCashed', preFix: '', image: 'image_stats_tour_cashed' },
+    { ref: { current: null }, title: 'Tournaments Played', label: 'tournamentsPlayed', preFix: '', image: 'image_stats_tour_played' }
   ],
 ]
 
@@ -406,6 +406,7 @@ export const PlayerInfo = memo(
                   {row.map((item, index) => {
                     return (
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                        <CustomImage source={images[item.image]} style={styles.StatsImage} />
                         <TextInput
                           ref={item.ref}
                           style={styles.PercentageText}

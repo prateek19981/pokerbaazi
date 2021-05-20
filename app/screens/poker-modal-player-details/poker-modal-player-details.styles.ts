@@ -306,6 +306,12 @@ export const styles = StyleSheet.create({
     width: 32,
   },
 
+  StatsImage: {
+    height: 24,
+    width: 25,
+    marginBottom: 4
+  },
+
   ColorTag: {
     height: 32,
     width: 32,

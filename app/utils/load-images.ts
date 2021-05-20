@@ -538,7 +538,10 @@ export const images = {
   'image_play_icon': getSource(require('../components/nps-music/assets/play.png')),
   'image_pause_icon': getSource(require('../components/nps-music/assets/pause.png')),
   'image_nps_music_icon': getSource(require('../components/nps-music/assets/nps-icon.png')),
-
+  'image_stats_total_cashes': getSource(require('../screens/poker-modal-player-details/assets/stats-total-cashes.png')),
+  'image_stats_tour_cashed': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-cashed.png')),
+  'image_stats_tour_played': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-played.png')),
+  'image_stats_tour_won': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-won.png')),
 }
 
 export const initImages = () => {
