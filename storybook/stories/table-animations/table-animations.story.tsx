@@ -422,6 +422,39 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>
+          <UseCase text="Should display winning percentage">
+            <View style={styles.Column}>
+              <Button
+                title={'Show'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => { dealCardsRef.current.showPercentage({ 0: '0', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60', }, 0) }}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+
+              <Button
+                title={'50%'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.showPercentage({ 0: '50', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' }, 37) }
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'null'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.showPercentage({ 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7' }, null)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <Button
+              title={'Reset'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.current.resetPercentage()}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+          </UseCase>
           <UseCase text={'Hand strength meter'}>
             <View style={styles.Column}>
               <Button
@@ -1026,39 +1059,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               onPress={() => winnerReset()}
-              containerStyle={styles.ButtonContainer}
-            />
-          </UseCase>
-          <UseCase text="Should display winning percentage">
-            <View style={styles.Column}>
-              <Button
-                title={'Show'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => { dealCardsRef.current.showPercentage({ 0: '0', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60', }, 0) }}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-
-              <Button
-                title={'50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.showPercentage({ 0: '50', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' }, 37) }
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'null'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.showPercentage({ 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7' }, null)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <Button
-              title={'Reset'}
-              titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.current.resetPercentage()}
-              buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>
