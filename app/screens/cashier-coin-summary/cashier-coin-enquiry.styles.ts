@@ -94,4 +94,11 @@ export const styles = StyleSheet.create({
   DetailsContainer: {
     flex: 1
   } as ViewStyle,
+
+  SubText: {
+    fontSize: 10,
+    textAlign: 'center',
+    color: colors.palette.grey8B,
+    lineHeight: 15
+  } as TextStyle,
 })

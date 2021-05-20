@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Image, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { LoadProgress, ScreenHeader, useToaster } from '@components'
 import { Device } from '@utils'
@@ -9,6 +9,7 @@ import DateRangeIcon from './assets/date-range-icon.svg'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import moment from 'moment'
 import { useStores } from '@models'
+import { colors } from '@theme'
 
 export interface CashierCoinEnquiryProps {}
 
@@ -94,7 +95,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
           </Text>
         </View>
 
-        <View style={styles.DetailsContainer}>
+        <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}>
           {isLoadingCoinsEnquiry ? (<LoadProgress visible={true} />) : (<>
             {totalCoins.length > 0
               ? <Image source={require('./assets/coins-accumulated.png')} style={{ alignSelf: 'center' }} />
@@ -105,13 +106,14 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
                 <Text style={styles.CoinAccumulatedText}>
                   TOTAL COINS ACCUMULATED
                 </Text>
+                <Text style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</Text>
                 <Text style={styles.CoinAccumulatedValueText}>
                   {totalCoins}
                 </Text></>
               : null}
           </>)
           }
-        </View>
+        </ScrollView>
 
       </View>
 
