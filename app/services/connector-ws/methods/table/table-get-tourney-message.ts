@@ -74,6 +74,12 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       const displayMessage = `${smallBlind}/${bigBlind}${this.parseInt(source.ante) > 0 ? `, ${ante} (Ante)` : ''}`
 
+      // Multi day type 1 means it’s a level based multi day (this tournament ends at a predefined level and surviving players qualify for next tournament)
+      // Multi day type 2 means it’s a percentage based multi day (in this, the tournament ends when certain number of players remain in the tournament,
+      // for e.g. if it’s is configured as 10% and 1000 players play the tournaments, then tournament will end when 100 players remain)
+      // So by this definition multidayFinal will only come as true when multidayType comes as 1
+      // Because in multiday type 2 there is no level. We never know at what level the tournament will end
+
       let subMessage = ''
       if (isMultiday && multidayType === 1 && multidayFinalLevel) {
         subMessage = translate(`tableTourneyMessages.multidayLastLevel`)
@@ -128,6 +134,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       this.fireAnimationEvent('table-emoji-show', emojiState)
 
+    } else if (messageId === 317) {
+      gameState.gameTableMessagesDetails.hideMessage = false
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.multidayLastLevel`)
     }
 
     gameState.showTableMessages = true
