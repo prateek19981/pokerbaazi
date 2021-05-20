@@ -58,39 +58,6 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
   })
 }
 
-const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
-}
-
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(
@@ -316,8 +283,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       pot: null,
     }).current
 
-    const animationRequests = useRequestAnimationFrames()
-
     const totalPotAmountRef = useRef<TextInput>(null)
     const totalChipsAmounts = useRef(initialChips.map(() => []))
     const potsAmounts = useRef([])
@@ -454,22 +419,19 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             })
           }
 
-          animationRequests.create('updateChips', () => {
-            animations.update = Animated.parallel(
-              currentChips.update.map(value =>
-                Animated.timing(value, {
-                  toValue: duration.MOVE_CHIPS_BUMP_BUMP,
-                  duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
-                  useNativeDriver: true,
-                }),
-              ),
-            )
-            animations.update.start(() => {
-              animationRequests.clear('updateChips')
-              currentChips.update.map(value => {
-                value.setValue(duration.MOVE_CHIPS_BUMP_START)
+          animations.update = Animated.parallel(
+            currentChips.update.map(value =>
+              Animated.timing(value, {
+                toValue: duration.MOVE_CHIPS_BUMP_BUMP,
+                duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
+                useNativeDriver: true,
+              }),
+            ),
+          )
+          animations.update.start(() => {
+            currentChips.update.map(value => {
+              value.setValue(duration.MOVE_CHIPS_BUMP_START)
 
-              })
             })
           })
         }
@@ -574,18 +536,15 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         })
         if (isNumber(time) && time < DURATION) {
           time > 0 && metadata.wins.move.setValue(time / DURATION)
-          animationRequests.create('winChips', () => {
-            animations.win = Animated.timing(metadata.wins.move, {
-              toValue: DURATION,
-              duration: DURATION - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            })
-            animations.win.start(() => {
-              resetChips()
-              animations.win = null
-              animationRequests.clear('winChips')
-            })
+          animations.win = Animated.timing(metadata.wins.move, {
+            toValue: DURATION,
+            duration: DURATION - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          })
+          animations.win.start(() => {
+            resetChips()
+            animations.win = null
           })
         } else {
           resetChips()
@@ -604,7 +563,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
         if (!newPots.length) return null
 
-        animationRequests.clear('stack')
+        // animationRequests.clear('stack') // Maybe we need to reset something here
+        // Maybe need to do something like this
+        // if (animations.pot) {
+        //   animations.pot.stop()
+        // }
 
         // update -> create && remove
         const currentAnimatedPots = {
@@ -660,53 +623,50 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             currentAnimatedPots.remove.forEach(value => value.setValue(time - updateDuration))
           }
 
-          animationRequests.create('stack', () => {
-            const arr = []
+          const arr = []
 
-            if (updateDuration) {
-              arr.push(
-                Animated.parallel(
-                  currentAnimatedPots.update.map(value =>
-                    Animated.timing(value, {
-                      toValue: duration.MOVE_CHIPS_POTS_BUMP,
-                      duration: updateDuration,
-                      useNativeDriver: true,
-                    }),
-                  ),
+          if (updateDuration) {
+            arr.push(
+              Animated.parallel(
+                currentAnimatedPots.update.map(value =>
+                  Animated.timing(value, {
+                    toValue: duration.MOVE_CHIPS_POTS_BUMP,
+                    duration: updateDuration,
+                    useNativeDriver: true,
+                  }),
                 ),
-              )
-            }
+              ),
+            )
+          }
 
-            if (createAndRemoveDuration) {
-              arr.push(
-                Animated.parallel([
-                  ...currentAnimatedPots.create.map(value =>
-                    Animated.timing(value, {
-                      toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
-                      duration: createAndRemoveDuration,
-                      useNativeDriver: true,
-                    }),
-                  ),
-                  ...currentAnimatedPots.remove.map(value =>
-                    Animated.timing(value, {
-                      toValue: duration.MOVE_CHIPS_POTS_HIDDEN,
-                      duration: createAndRemoveDuration,
-                      useNativeDriver: true,
-                    }),
-                  ),
-                ]),
-              )
-            }
+          if (createAndRemoveDuration) {
+            arr.push(
+              Animated.parallel([
+                ...currentAnimatedPots.create.map(value =>
+                  Animated.timing(value, {
+                    toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
+                    duration: createAndRemoveDuration,
+                    useNativeDriver: true,
+                  }),
+                ),
+                ...currentAnimatedPots.remove.map(value =>
+                  Animated.timing(value, {
+                    toValue: duration.MOVE_CHIPS_POTS_HIDDEN,
+                    duration: createAndRemoveDuration,
+                    useNativeDriver: true,
+                  }),
+                ),
+              ]),
+            )
+          }
 
-            animations.pot = Animated.sequence(arr)
-            animations.pot.start(() => {
-              animations.pot = null
-              // if (!animations.bet) {
-              //   resetChips()
-              // }
-              animationRequests.clear('stack')
-              currentAnimatedPots.update.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_ACTIVE))
-            })
+          animations.pot = Animated.sequence(arr)
+          animations.pot.start(() => {
+            animations.pot = null
+            // if (!animations.bet) {
+            //   resetChips()
+            // }
+            currentAnimatedPots.update.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_ACTIVE))
           })
         } else {
           // if (!animations.bet) {

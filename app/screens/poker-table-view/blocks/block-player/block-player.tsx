@@ -20,39 +20,6 @@ const getAvatarIcon = (avatarId?: number) => {
 
 const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
 
-const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      delete requests[name]
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
-}
-
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 
 const getBadgeStyle = (turn) => {
@@ -266,8 +233,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       blocksCommonValues
     } = props
 
-    const animationRequests = useRequestAnimationFrames()
-
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const statusAnimated = null // Keeps reference of the animation running to show or hide badge
 
@@ -444,37 +409,34 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
           if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
             onStatusAnimationStart && onStatusAnimationStart()
-            animationRequests.create(`status-${seatId}`, () => {
-              if (meta.statusAnimated) {
-                meta.statusAnimated.stop()
-              }
+            if (meta.statusAnimated) {
+              meta.statusAnimated.stop()
+            }
 
-              if (time > 0) {
-                current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-              }
+            if (time > 0) {
+              current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
+            }
 
-              Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
-                toValue: 0,
-                duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
+            Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+              toValue: 0,
+              duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
+              easing: Easing.linear,
+              useNativeDriver: true
+            }).start(({ finished }) => {
+              if (finished) {
+                meta.setBadgeStatus(userBadgeStatus, statusName)
+              }
+              meta.statusAnimated = null
+              onStatusAnimationEnd && onStatusAnimationEnd()
+
+              Animated.timing(current, {
+                toValue: 1,
+                duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
                 easing: Easing.linear,
                 useNativeDriver: true
-              }).start(({ finished }) => {
-                if (finished) {
-                  meta.setBadgeStatus(userBadgeStatus, statusName)
-                }
-                meta.statusAnimated = null
-                animationRequests.clear(`status-${seatId}`)
-                onStatusAnimationEnd && onStatusAnimationEnd()
-
-                Animated.timing(current, {
-                  toValue: 1,
-                  duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
-                  easing: Easing.linear,
-                  useNativeDriver: true
-                }).start()
-              })
-
+              }).start()
             })
+
           } else {
             meta.setBadgeStatus(userBadgeStatus, statusName)
             current && current.setValue(1)
@@ -506,37 +468,34 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
           if (isNumber(time) && time < duration.PLAYER_IMAGE_STATUS) {
 
-            animationRequests.create(`userStatusImage-${seatId}`, () => {
-              if (meta.statusAnimated) {
-                meta.statusAnimated.stop()
-              }
+            if (meta.statusAnimated) {
+              meta.statusAnimated.stop()
+            }
 
-              if (time > 0) {
-                prvStatus && prvStatus.setValue(time / duration.PLAYER_IMAGE_STATUS)
-              }
+            if (time > 0) {
+              prvStatus && prvStatus.setValue(time / duration.PLAYER_IMAGE_STATUS)
+            }
 
-              meta.statusAnimated = prvStatus && Animated.timing(prvStatus, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
-                toValue: 0,
+            meta.statusAnimated = prvStatus && Animated.timing(prvStatus, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+              toValue: 0,
+              duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
+              easing: Easing.linear,
+              useNativeDriver: true,
+            }).start(({ finished }) => {
+
+              if (finished) {
+                // Setting empty seat if user is seating or game is tourney
+                meta.setImageStatus(statusName)
+              }
+              meta.statusAnimated = null
+              onStatusAnimationEnd && onStatusAnimationEnd()
+
+              currentStatus && Animated.timing(currentStatus, {
+                toValue: 1,
                 duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
                 easing: Easing.linear,
                 useNativeDriver: true,
-              }).start(({ finished }) => {
-
-                if (finished) {
-                  // Setting empty seat if user is seating or game is tourney
-                  meta.setImageStatus(statusName)
-                }
-                meta.statusAnimated = null
-                animationRequests.clear(`userStatusImage-${seatId}`)
-                onStatusAnimationEnd && onStatusAnimationEnd()
-
-                currentStatus && Animated.timing(currentStatus, {
-                  toValue: 1,
-                  duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
-                  easing: Easing.linear,
-                  useNativeDriver: true,
-                }).start()
-              })
+              }).start()
             })
 
           } else {
@@ -604,17 +563,14 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         meta.setAvatar(user.avatarId)
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
-          animationRequests.create(`show-${user.seatId}`, () => {
-            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
-            Animated.timing(meta.visible, {
-              toValue: 1,
-              duration: duration.PLAYER_IMAGE_SHOW - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(() => {
-              animationRequests.clear(`show-${user.seatId}`)
-              onShowAnimationEnd && onShowAnimationEnd()
-            })
+          time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
+          Animated.timing(meta.visible, {
+            toValue: 1,
+            duration: duration.PLAYER_IMAGE_SHOW - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            onShowAnimationEnd && onShowAnimationEnd()
           })
         } else {
           meta.visible.setValue(1)
@@ -651,19 +607,16 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
-          animationRequests.create(`hide-${seatId}`, () => {
-            Animated.timing(meta.visible, {
-              toValue: 0,
-              duration: duration.PLAYER_IMAGE_HIDE - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(() => {
-              update()
-              meta.setAvatar()
-              meta.status.seatStatusImage.setValue(1)
-              animationRequests.clear(`hide-${seatId}`)
-              onHideAnimationEnd && onHideAnimationEnd()
-            })
+          Animated.timing(meta.visible, {
+            toValue: 0,
+            duration: duration.PLAYER_IMAGE_HIDE - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            update()
+            meta.setAvatar()
+            meta.status.seatStatusImage.setValue(1)
+            onHideAnimationEnd && onHideAnimationEnd()
           })
         } else {
           meta.visible.setValue(0)

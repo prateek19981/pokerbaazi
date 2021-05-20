@@ -17,18 +17,6 @@ import { Device, images, isNumber } from '@utils'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
 
-const useRequestAnimationFrames = () => {
-  const tasks = useRef({}).current
-  useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
-  return useCallback((name, task) => {
-    tasks[name] = requestAnimationFrame(() => {
-      task()
-      cancelAnimationFrame(tasks[name])
-      delete tasks[name]
-    })
-  }, [])
-}
-
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
@@ -214,8 +202,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onDealAnimationEnd,
       onCardPress
     } = props
-
-    const animationRequests = useRequestAnimationFrames()
 
     const dealing = useRef(new Animated.Value(0)).current
     const visibleToggle = useRef(new Animated.Value(0)).current
@@ -421,19 +407,17 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
       if (isNumber(time) && time < duration.DEAL_CARDS_REMOVE) {
         onRemoveAnimationStart && onRemoveAnimationStart()
-        animationRequests(`removeCards-${seatId}`, () => {
-          const start = 1 - time / duration.DEAL_CARDS_REMOVE
-          time > 0 && seat.visible.setValue(start)
+        const start = 1 - time / duration.DEAL_CARDS_REMOVE
+        time > 0 && seat.visible.setValue(start)
 
-          Animated.timing(seat.visible, {
-            toValue: 0,
-            duration: duration.DEAL_CARDS_REMOVE - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            seat.open.setValue(0)
-            onRemoveAnimationEnd && onRemoveAnimationEnd()
-          })
+        Animated.timing(seat.visible, {
+          toValue: 0,
+          duration: duration.DEAL_CARDS_REMOVE - time,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(() => {
+          seat.open.setValue(0)
+          onRemoveAnimationEnd && onRemoveAnimationEnd()
         })
       } else {
         seat.visible.setValue(0)
@@ -505,24 +489,22 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
 
       if (isNumber(time) && time < durationCards) {
-        animationRequests('dealCards', () => {
-          onDealAnimationStart && onDealAnimationStart()
-          time > 0 && dealing.setValue(time / durationCards)
-          animations.deal = Animated.timing(dealing, {
-            toValue: 1,
-            duration: durationCards - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          })
-          animations.deal.start(({ finished }) => {
-            onDealAnimationEnd && onDealAnimationEnd()
-            animations.deal = null
-            if (finished) {
-              dealingStatus.current = 2
-              const start = time > durationCards ? time - durationCards : 0
-              openCards(start, userSeats, userCurrentSeatId, frontDeckType, isDealing, onDealAnimationFinished)
-            }
-          })
+        onDealAnimationStart && onDealAnimationStart()
+        time > 0 && dealing.setValue(time / durationCards)
+        animations.deal = Animated.timing(dealing, {
+          toValue: 1,
+          duration: durationCards - time,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        })
+        animations.deal.start(({ finished }) => {
+          onDealAnimationEnd && onDealAnimationEnd()
+          animations.deal = null
+          if (finished) {
+            dealingStatus.current = 2
+            const start = time > durationCards ? time - durationCards : 0
+            openCards(start, userSeats, userCurrentSeatId, frontDeckType, isDealing, onDealAnimationFinished)
+          }
         })
       } else {
         dealingStatus.current = 2
@@ -553,15 +535,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           meta.seat.percentVisible.setValue(1)
         }
       })
-      animationRequests('showPercentage', () => {
-        const animationDuration = (isNumber(time) && time < duration.PERCENTAGE_SHOW) ? (duration.PERCENTAGE_SHOW - time) : 0
-        Animated.timing(showAllPercentages, {
-          toValue: 1,
-          duration: animationDuration,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start()
-      })
+      const animationDuration = (isNumber(time) && time < duration.PERCENTAGE_SHOW) ? (duration.PERCENTAGE_SHOW - time) : 0
+      Animated.timing(showAllPercentages, {
+        toValue: 1,
+        duration: animationDuration,
+        useNativeDriver: true,
+        easing: Easing.linear,
+      }).start()
 
     }).current
 

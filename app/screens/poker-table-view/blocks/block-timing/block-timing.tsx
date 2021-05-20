@@ -17,23 +17,9 @@ import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { images, isNumber } from '@utils'
 import { CustomImage, CustomImageBackground } from '@components'
 
-const useRequestAnimationFrames = () => {
-  const tasks = useRef({}).current
-  useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
-  return useCallback((name, task) => {
-    tasks[name] = requestAnimationFrame(() => {
-      task()
-      cancelAnimationFrame(tasks[name])
-      tasks[name] = null
-    })
-  }, [])
-}
-
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, duration, onShowAnimationStart, onShowAnimationEnd } = props
-
-    const animationRequests = useRequestAnimationFrames()
 
     const toggleRef = useRef<number>(0)
     const positionId = useRef<number>(0)
@@ -138,21 +124,19 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       const meta = metadata[key || toggleRef.current]
       if (meta && !meta.isHide) {
         meta.isHide = true
-        animationRequests('hide', () => {
-          Animated.timing(meta.abort, {
-            toValue: 1,
-            duration: duration.TIMING_HIDE,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            meta.progress.setValue(0)
-            meta.ms.setValue(0)
-            meta.abort.setValue(0)
+        Animated.timing(meta.abort, {
+          toValue: 1,
+          duration: duration.TIMING_HIDE,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(() => {
+          meta.progress.setValue(0)
+          meta.ms.setValue(0)
+          meta.abort.setValue(0)
 
-            meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-            meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-            meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-          })
+          meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+          meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+          meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
         })
       }
     }
@@ -177,24 +161,22 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         meta.timerRef.current && meta.timerRef.current.setNativeProps({ text: `0${meta.timerValue}`.slice(-2) })
 
         meta.isHide = false
-        animationRequests('show', () => {
-          meta.ms.setValue(meta.durationShow)
-          if (isNumber(time) && time < meta.durationShow) {
-            time > 0 && meta.progress.setValue(time / meta.durationShow)
+        meta.ms.setValue(meta.durationShow)
+        if (isNumber(time) && time < meta.durationShow) {
+          time > 0 && meta.progress.setValue(time / meta.durationShow)
 
-            Animated.timing(meta.progress, {
-              toValue: 1,
-              duration: meta.durationShow - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(({ finished }) => {
-              onShowAnimationEnd && onShowAnimationEnd()
-              if (finished) { hide() }
-            })
-          } else {
-            meta.progress.setValue(0)
-          }
-        })
+          Animated.timing(meta.progress, {
+            toValue: 1,
+            duration: meta.durationShow - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(({ finished }) => {
+            onShowAnimationEnd && onShowAnimationEnd()
+            if (finished) { hide() }
+          })
+        } else {
+          meta.progress.setValue(0)
+        }
       }
     }
 

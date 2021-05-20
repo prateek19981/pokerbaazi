@@ -37,39 +37,6 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
-const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
-}
-
 const Winner: React.FunctionComponent<any> = memo(props => {
   const { duration, particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point, blockOpacity } = props
   const opacity = Animated.multiply(Animated.subtract(1, abort), blockOpacity)
@@ -319,7 +286,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
 
     const abort = useRef(new Animated.Value(0)).current
     const progress = useRef(new Animated.Value(0)).current
-    const animationRequests = useRequestAnimationFrames()
+
     const metadata = useMemo(
       () =>
         points.winner.map((point, id) => ({
@@ -346,7 +313,6 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       if (animations.start) {
         animations.start.stop()
         animations.start = null
-        animationRequests.clear('start')
       }
     }
 
@@ -371,37 +337,32 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
         }
       })
 
-      animationRequests.create('show', () => {
-        if (time < duration.WINNER_END) {
-          time > 0 && progress.setValue(time / duration.WINNER_END)
-          animations.start = Animated.timing(progress, {
-            toValue: 1,
-            duration: duration.WINNER_END - time,
-            useNativeDriver: true,
-          })
-          animations.start.start(({ finished }) => {
-            animations.start = null
-            animationRequests.clear('show')
-            onStartAnimationEnd && onStartAnimationEnd()
-            finished && reset()
-          })
-        }
-      })
+      if (time < duration.WINNER_END) {
+        time > 0 && progress.setValue(time / duration.WINNER_END)
+        animations.start = Animated.timing(progress, {
+          toValue: 1,
+          duration: duration.WINNER_END - time,
+          useNativeDriver: true,
+        })
+        animations.start.start(({ finished }) => {
+          animations.start = null
+          onStartAnimationEnd && onStartAnimationEnd()
+          finished && reset()
+        })
+      }
     }
 
     // Only used in storybook
     const hide = (time: number) => {
       const WINNING_HIDE_DURATION = duration.WINNER_END - duration.WINNER_HIDE
       if (animations.start && time < WINNING_HIDE_DURATION) {
-        animationRequests.create('hide', () => {
-          time > 0 && abort.setValue(time / duration.WINNER_END)
-          Animated.timing(abort, {
-            toValue: 1,
-            duration: WINNING_HIDE_DURATION - time,
-            useNativeDriver: true,
-          }).start(({ finished }) => {
-            finished && reset()
-          })
+        time > 0 && abort.setValue(time / duration.WINNER_END)
+        Animated.timing(abort, {
+          toValue: 1,
+          duration: WINNING_HIDE_DURATION - time,
+          useNativeDriver: true,
+        }).start(({ finished }) => {
+          finished && reset()
         })
       }
     }
