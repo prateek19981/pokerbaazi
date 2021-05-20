@@ -604,6 +604,25 @@ function getReservedSeats(this: TableConnector, response: any) {
   return result
 }
 
+function getShowCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { userCards: [], timestamp: 0 }
+
+  if (source.flipPlayerCards) {
+    const userInfo: any = Object.values(source.flipPlayerCards)
+
+    for (const user of userInfo) {
+      const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
+      const seatId = this.parseInt(user.tableIndex)
+      result.userCards.push({ cards, seatId })
+    }
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -634,6 +653,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const bountyDetails = getBountyInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const reservedSeats = getReservedSeats.call(this, response)
+  const showCards = getShowCardsInfo.call(this, response)
 
   const {
     isFolded,
@@ -765,6 +785,10 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Animation events
   this.fireAnimationEvent('table-init', gameState)
   this.fireAnimationEvent('table-user-seated', userSeatedState)
+
+  if (showCards.userCards?.length) {
+    this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
+  }
 
   // Show spinner
   if (gameSpinner.spinnerInfo) {

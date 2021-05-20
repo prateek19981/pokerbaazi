@@ -309,6 +309,119 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       </CustomImageBackground>
       <View style={styles.Buttons}>
         <ScrollView>
+          <UseCase text="Should play deal cards animation">
+            <View style={styles.Column}>
+              <Button
+                title={'Deal Cards'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.dealCards(0, users)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+
+              <Button
+                title={'50%'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, users)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'null'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.dealCards(null, users)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title={'Open'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => {
+                  dealCardsRef.current.openCards(0, users.map((user, i) => ({
+                    ...user,
+                    cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
+                  })))
+                }}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'50%'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.openCards(150, users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
+                })), 0)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'null'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.openCards(null, users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
+                })), 0)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <Button
+              title="Highlight"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => dealCardsRef.current.highlightCards(0, [{
+                seatId: 3,
+                userCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
+              },
+              {
+                seatId: 1,
+                userCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
+              }])}
+              containerStyle={styles.ButtonContainer}
+            />
+            <View style={styles.Column}>
+              <Button
+                title={'remove'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.removeCards(0, 3)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'50%'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.removeCards(125, 3)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'null'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.removeCards(null, 3)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <Button
+              title={'Reset'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.current.resetCards(0)}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Dim'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.current.dimCards(0, 0)}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+          </UseCase>
           <UseCase text={'Hand strength meter'}>
             <View style={styles.Column}>
               <Button
@@ -913,117 +1026,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               onPress={() => winnerReset()}
-              containerStyle={styles.ButtonContainer}
-            />
-          </UseCase>
-          <UseCase text="Should play deal cards animation">
-            <View style={styles.Column}>
-              <Button
-                title={'Deal Cards'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(0, users)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-
-              <Button
-                title={'50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, users)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'null'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(null, users)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title={'Open'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(0, users.map((user, i) => ({
-                  ...user,
-                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
-                })))}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(150, users.map((user, i) => ({
-                  ...user,
-                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
-                })), 0)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'null'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(null, users.map((user, i) => ({
-                  ...user,
-                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
-                })), 0)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <Button
-              title="Highlight"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => dealCardsRef.current.highlightCards(0, [{
-                seatId: 3,
-                userCards: ['3S', '4S'],
-                userWinCards: ['3S', '4S'],
-              },
-              {
-                seatId: 1,
-                userCards: ['3S', '4S'],
-                userWinCards: ['3S', '4S'],
-              }])}
-              containerStyle={styles.ButtonContainer}
-            />
-            <View style={styles.Column}>
-              <Button
-                title={'remove'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.removeCards(0, 3)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.removeCards(125, 3)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'null'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.removeCards(null, 3)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <Button
-              title={'Reset'}
-              titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.current.resetCards(0)}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title={'Dim'}
-              titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.current.dimCards(0, 0)}
-              buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>

@@ -225,9 +225,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const dealingStatus = useRef<number>(0)
     const showCardDetails = useRef({})
     const animations = useRef({
+      open: null,
       reset: null,
-      deal: null,
-      percentage: null
+      deal: null
     }).current
 
     const seats = useMemo(
@@ -373,28 +373,32 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         }
       }
 
-      openSeats.length && animationRequests('openCards', () => {
+      if (openSeats.length) {
         const animationValue = (openSeats.length === 1 && openSeats[0].current) ? openSeats[0].meta.isCurrentUser : openAllCards
         onOpenAnimationStart && onOpenAnimationStart()
 
-        openSeats.map(seat => seat.meta.open.setValue(1))
+        openSeats.forEach(seat => seat.meta.open.setValue(1))
 
         if (isNumber(time) && time < duration.DEAL_CARDS_SCALE) {
           time > 0 && openAllCards.setValue(time / duration.DEAL_CARDS_SCALE / 0.5)
 
-          Animated.timing(animationValue, {
-            toValue: 0.5,
-            duration: duration.DEAL_CARDS_SCALE - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(
-            () => open(animationValue)
-          )
+          if (!animations.open) {
+            animations.open = Animated.timing(animationValue, {
+              toValue: 0.5,
+              duration: duration.DEAL_CARDS_SCALE - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            })
 
+            animations.open.start(() => {
+              animations.open = null
+              open(animationValue)
+            })
+          }
         } else {
           open(animationValue)
         }
-      })
+      }
     }
 
     const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
