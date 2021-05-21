@@ -17,6 +17,7 @@ function processTourneyStakeDetails(this: TableConnector, response: any) {
     }))
   }
 
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
 
   this.fireDataEvent('table-tourney-stake-details', result)

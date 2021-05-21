@@ -2,7 +2,10 @@ import { TableConnector } from '@services'
 
 function processResetGameTable(this: TableConnector, response: any) {
   const result = { turnSeatId: null, handStrength: null, timestamp: 0 }
-  const tabCardsState = { timestamp: null }
+  const tabCardsState = {
+    gameHandId: this.parseInt(response.classObj.playGroupId),
+    timestamp: null
+  }
 
   result.turnSeatId = null
   result.timestamp = response.classObj.timestamp

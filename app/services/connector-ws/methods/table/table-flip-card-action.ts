@@ -46,7 +46,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getShowCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { userCards: [], timestamp: 0 }
+  const result = { userCards: [], gameHandId: null, timestamp: 0 }
 
   if (source.flipPlayerCards) {
     const userInfo: any = Object.values(source.flipPlayerCards)
@@ -58,6 +58,7 @@ function getShowCardsInfo(this: TableConnector, response: any) {
     }
   }
 
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
 
   return result

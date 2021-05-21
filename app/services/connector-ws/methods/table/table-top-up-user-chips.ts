@@ -32,6 +32,7 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
     gameState.isTopUpSuccess = this.parseBool(source.topupLoad)
     gameState.balance = this.parseFloat(source.currentTableAmount)
     gameState.isTopUpPending = false
+    gameState.gameHandId = this.parseInt(source.playGroupId)
     gameState.timestamp = null
 
     // Animation Events

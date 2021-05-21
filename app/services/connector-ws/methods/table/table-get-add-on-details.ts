@@ -14,6 +14,7 @@ function processAutoAddOn(this: TableConnector, response: any) {
   gameState.gameAutoDoubleReBuyAllowed = false
   gameState.gameAutoAddOnAllowed = false
 
+  addOnState.gameHandId = this.parseInt(source.playGroupId)
   addOnState.timestamp = null
 
   this.fireDataEvent('table-show-add-on', gameState)

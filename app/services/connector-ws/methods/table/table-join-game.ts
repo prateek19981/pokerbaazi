@@ -6,8 +6,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   result.userSeatId = this.parseInt(source.tableIndex)
   result.userSeated = true
-  // result.userState = !this.isTourney ? 'waitingForBlinds' : 'none'
-  // result.ritCheckBox = this.parseBool(source.ritCheckBox)
 
   return result
 }
@@ -94,6 +92,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
     shiftSeats.userSeatId = this.parseInt(source.tableIndex)
     shiftSeats.timestamp = source.timestamp
 
+    handStrengthMeterState.gameHandId = this.parseInt(source.playGroupId)
     handStrengthMeterState.timestamp = source.timestamp
 
     this.fireDataEvent('table-join-game-update', gameState)
@@ -129,6 +128,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
   shiftSeats.timestamp = source.timestamp
 
+  handStrengthMeterState.gameHandId = this.parseInt(source.playGroupId)
   handStrengthMeterState.timestamp = source.timestamp
 
   // Data event

@@ -9,6 +9,7 @@ function processBountyDetails(this: TableConnector, response: any) {
   const bountyDetails = {
     earnedBountyAmount: this.parseFloat(source.bountyAmount),
     eliminatedUsersCount: this.parseInt(source.playerCount),
+    gameHandId: this.parseInt(source.playGroupId),
     isBounty: true,
     timestamp: null
   }

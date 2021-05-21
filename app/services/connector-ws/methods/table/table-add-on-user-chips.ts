@@ -17,6 +17,8 @@ function processAddOnChips(this: TableConnector, response: any) {
       addOnShowState.addOnMessage = 'Add on failed!'
     }
 
+    addOnShowState.gameHandId = this.parseInt(source.playGroupId)
+
     addOnShowState.timestamp = null
     addOnHideState.timestamp = null
 

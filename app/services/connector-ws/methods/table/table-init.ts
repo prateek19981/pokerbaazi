@@ -535,8 +535,9 @@ function getGameStateInfo(this: TableConnector, response: any) {
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
     anteAmount: this.parseInt(source.ante),
+    gameName: this.parseString(source.tournamentName),
+    gameHandId: this.parseInt(source.playGroupId),
     isInit: true,
-    gameName: source.tournamentName,
     isProgressiveBounty,
     gameNumberOfCards,
     gameId,
@@ -701,7 +702,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     isPrivateTable,
     isPracticeGame,
     gameName,
-    anteAmount
+    anteAmount,
+    gameHandId
   } = getGameStateInfo.call(this, response)
 
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -750,6 +752,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameName = gameName
   gameState.anteAmount = anteAmount
   gameState.isProgressiveBounty = isProgressiveBounty
+  gameState.gameHandId = gameHandId
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed

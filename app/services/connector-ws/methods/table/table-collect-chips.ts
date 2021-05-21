@@ -42,6 +42,8 @@ function processCollectChips(this: TableConnector, response: any) {
   const usersBalance = getUsersBalanceInfo.call(this, response)
 
   totalPot.gameTotalPotAmount = this.parseFloat(source.potAmount)
+  totalPot.gameHandId = this.parseInt(source.playGroupId)
+
   totalPot.timestamp = source.timestamp
 
   ritMessage.runItTwice = this.parseBool(source.runItTwice)

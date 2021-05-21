@@ -61,6 +61,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
       turnSeatId: null,
       availableExtraTime: null
     },
+    gameHandId: null,
     timestamp: 0
   }
 
@@ -69,6 +70,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
   result.spinnerInfo.turnSeatId = this.parseInt(source.tableIndex)
   result.spinnerInfo.availableExtraTime = this.parseInt(source.availableExtraTime)
 
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
 
   return result

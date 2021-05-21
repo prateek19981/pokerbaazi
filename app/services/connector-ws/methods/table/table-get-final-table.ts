@@ -2,11 +2,19 @@ import { TableConnector } from '@services'
 
 async function processFinalTable(this: TableConnector, response: any) {
   const source = response.classObj
-  const tableDetails = { timestamp: source.timestamp, isFinalTable: false }
 
-  if (source.themeEngineObject.backGroundType === 4 && source.themeEngineObject.tableType === 4) {
-    tableDetails.isFinalTable = true
+  if (this.parseInt(source.themeEngineObject.backGroundType) === 4 && this.parseInt(source.themeEngineObject.tableType) === 4) {
+
+    const tableDetails = {
+      isFinalTable: true,
+      gameHandId: this.parseInt(source.playGroupId),
+      timestamp: source.timestamp
+    }
+
+    // Data event
     this.fireDataEvent('table-final-table', tableDetails)
+
+    // Animation event
     this.fireAnimationEvent('table-final-table', tableDetails)
   }
 

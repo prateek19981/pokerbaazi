@@ -189,6 +189,8 @@ function getMuckInfo(this: TableConnector, response: any) {
 }
 
 function processWinnerDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+
   const gameState: any = { }
   const collectChips: any = { }
   const stopSpinner: any = { }
@@ -200,10 +202,11 @@ function processWinnerDetails(this: TableConnector, response: any) {
   gameState.currentBetAmount = 0
   gameState.timestamp = null
 
+  hideState.gameHandId = this.parseInt(source.playGroupId)
   hideState.timestamp = null
 
-  collectChips.timestamp = response.classObj.timestamp
-  stopSpinner.timestamp = response.classObj.timestamp
+  collectChips.timestamp = source.timestamp
+  stopSpinner.timestamp = source.timestamp
 
   // Data event
   this.fireDataEvent('table-winner-state-update', gameState)

@@ -14,19 +14,19 @@ function chatMessageInfo(this: TableConnector, response: any) {
 }
 
 function processChatMessages(this: TableConnector, response: any) {
-  const result = {
-    chatMessage: { },
-    timestamp: 0,
-  }
+  const source = response.classObj
+  const result = { chatMessage: { }, gameHandId: null, timestamp: 0 }
 
   const chatMessage = chatMessageInfo.call(this, response)
+
   result.chatMessage = chatMessage
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = null
 
   this.fireAnimationEvent('table-chat-message', result)
 
-  if (this.parseBool(response.classObj.chatBubble)) {
-    result.timestamp = response.classObj.timestamp
+  if (this.parseBool(source.chatBubble)) {
+    result.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-chat-bubble-show', result)
   }

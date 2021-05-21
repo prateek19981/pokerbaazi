@@ -20,7 +20,10 @@ function processTourneyMessage(this: TableConnector, response: any) {
     time: null
   }
 
+  gameState.gameHandId = this.parseInt(source.playGroupId)
   gameState.timestamp = null
+
+  hideMessageState.gameHandId = this.parseInt(source.playGroupId)
   hideMessageState.timestamp = null
 
   if (messageId === 301) { return /* Ignore response with messageId 301  */ }

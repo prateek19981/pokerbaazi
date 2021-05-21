@@ -4,11 +4,12 @@ function processShowEmoji(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (!this.parseBool(source.inTheMoney)) {
-    const result = { emojiId: null, emojiSeatId: null, showOnAllPlayers: false, timestamp: 0 }
+    const result = { emojiId: null, emojiSeatId: null, showOnAllPlayers: false, gameHandId: null, timestamp: 0 }
 
     result.emojiId = this.parseInt(source.smilyId)
     result.emojiSeatId = this.parseInt(source.tableIndex)
-    result.timestamp = response.classObj.timestamp
+    result.gameHandId = this.parseInt(source.playGroupId)
+    result.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-emoji-show', result)
   }

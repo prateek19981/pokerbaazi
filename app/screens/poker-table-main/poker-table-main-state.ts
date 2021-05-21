@@ -109,7 +109,11 @@ const state: PokerTableState = {
 
   isBuyInOpen: false,
 
-  isPracticeGame: false
+  isPracticeGame: false,
+
+  gameHandId: null,
+
+  lastGameResetHandId: null
 
 }
 

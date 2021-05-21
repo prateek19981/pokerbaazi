@@ -105,9 +105,10 @@ function processRoundDetails(this: TableConnector, response: any) {
   gameState.timestamp = null
 
   playerBadge.isNextRound = true
-  playerBadge.timestamp = response.classObj.timestamp
+  playerBadge.gameHandId = this.parseInt(source.playGroupId)
+  playerBadge.timestamp = source.timestamp
 
-  advanceAction.timestamp = response.classObj.timestamp
+  advanceAction.timestamp = source.timestamp
 
   // Data event
   this.fireDataEvent('table-reveal-cards', gameState)

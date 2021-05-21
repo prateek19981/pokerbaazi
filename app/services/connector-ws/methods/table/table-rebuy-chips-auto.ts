@@ -11,7 +11,7 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
 
   const source = response.classObj
 
-  const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
+  const userBalanceDetails = { betChipsInfo: [], gameHandId: null, timestamp: 0 }
 
   if (session.USER_ID === this.parseInt(source.userId)) {
     const gameState = {
@@ -31,6 +31,7 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
       seatId: this.parseInt(source.tableIndex)
     }]
 
+    userBalanceDetails.gameHandId = this.parseInt(source.playGroupId)
     userBalanceDetails.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
