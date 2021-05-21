@@ -3,12 +3,13 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { Animated, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CardView, CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, LoadProgress, ScreenHeader, useNpsTabBarHeight } from '@components'
 import { styles } from './leaderboard.style'
 import FastImage from 'react-native-fast-image'
 import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { AnimatedButton } from './components/animated-button/animated-button'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 const badegesIndexImages = {
   0: images['image_leaderboard_badge_one'],
@@ -25,7 +26,9 @@ const ANIMATION_DURATION = 150
 export interface SpecialSeriesLeaderboardProps { }
 
 export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps> = observer(() => {
+  const tabBarHeight = useBottomTabBarHeight()
   const store = useStores()
+  useNpsTabBarHeight(tabBarHeight)
   const navigation = useNavigation()
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const leaderboard = tabsInfo?.leaderboard

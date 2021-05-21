@@ -9,6 +9,7 @@ import { Offers } from './offers/offers'
 import { Leaderboard } from './leaderboard/leaderboard'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useStores } from '@models'
+import { NpsMusicElement } from '../../components/nps-music/nps-music'
 
 const SpecialSeriesTabs = createBottomTabNavigator()
 
@@ -23,11 +24,24 @@ const apiConfigKeys = {
   "2": "APP_IMPS_SERIES"
 }
 
+const screenPrefix = {
+  "1": 'SpecialSeries',
+  "2": 'ImpsSeries'
+}
+
+const tabs = [
+  { component: Info, icon: 'special-info', label: 'Info' },
+  { component: Schedule, icon: 'special-schedule', label: 'Schedule' },
+  { component: Offers, icon: 'special-offers', label: 'Offers' },
+  { component: Leaderboard, icon: 'special-leaderboard', label: 'Leaderboard' },
+]
+
 export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observer((props) => {
   const store = useStores()
   const { params = { } } = props.route
   const { specialSeriesId = "1" } = params
   const { getProfileDetails } = store.UserStore
+  const isNps = specialSeriesId === "1"
 
   useEffect(() => {
     (async () => {
@@ -50,27 +64,20 @@ export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observ
   }, [])
 
   return (
-    <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
-      <SpecialSeriesTabs.Screen
-        name="SpecialSeriesInfo"
-        component={Info}
-        options={getTabOptions('special-info', 'Info')}
-      />
-      <SpecialSeriesTabs.Screen
-        name="SpecialSeriesSchedule"
-        component={Schedule}
-        options={getTabOptions('special-schedule', 'Schedule')}
-      />
-      <SpecialSeriesTabs.Screen
-        name="SpecialSeriesOffers"
-        component={Offers}
-        options={getTabOptions('special-offers', 'Offers')}
-      />
-      <SpecialSeriesTabs.Screen
-        name="SpecialSeriesLeaderboard"
-        component={Leaderboard}
-        options={getTabOptions('special-leaderboard', 'Leaderboard')}
-      />
-    </SpecialSeriesTabs.Navigator>
+    <>
+      {isNps && <NpsMusicElement placeholderType='nps' />}
+      <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} >
+        {
+          tabs.map((tab) => (
+            <SpecialSeriesTabs.Screen
+              key={tab.label}
+              name={screenPrefix[specialSeriesId] + tab.label}
+              component={tab.component}
+              options={getTabOptions(tab.icon, tab.label)}
+            />
+          ))
+        }
+      </SpecialSeriesTabs.Navigator>
+    </>
   )
 })

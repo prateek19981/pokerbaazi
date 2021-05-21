@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CardView, CustomImage, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, GenericErrorLottie, LoadProgress, ScreenHeader, useNpsTabBarHeight } from '@components'
 import { styles } from './offers.style'
 import FastImage from 'react-native-fast-image'
 import { FlatList, Text, View } from 'react-native'
@@ -12,6 +12,7 @@ import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
 import { translate } from '../../../i18n'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 const ITEM_HEIGHT = 125
 
@@ -23,7 +24,9 @@ const customProps = {
 export interface SpecialSeriesOffersProps {}
 
 export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observer(() => {
+  const tabBarHeight = useBottomTabBarHeight()
   const store = useStores()
+  useNpsTabBarHeight(tabBarHeight)
   const navigation = useNavigation()
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const offers = tabsInfo?.offers

@@ -2,11 +2,10 @@ import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { Device } from '../../utils/device'
 
-export const SPECIAL_SERIES_TABBAR_HEIGHT = 45
+export const SPECIAL_SERIES_TABBAR_HEIGHT = Device.isAndroid ? 59 : 79
 
 export const styles = StyleSheet.create({
   NpsMusic: {
-    position: 'absolute',
     flexDirection: 'row',
     borderRadius: 20 * Device.tableScale,
     alignSelf: 'center',
@@ -23,12 +22,18 @@ export const styles = StyleSheet.create({
 
   HomeNpsMusic: {
     borderWidth: 1,
-    borderRadius: 20 * Device.tableScale
+    borderRadius: 20 * Device.tableScale,
   } as ViewStyle,
 
+  OtherScreen: {
+    borderWidth: 1,
+    borderRadius: 20 * Device.tableScale,
+  },
+
   SpecialSeriesNpsMusic: {
+    position: 'absolute',
     borderWidth: 0,
-    borderRadius: 0
+    borderRadius: 0,
   } as ViewStyle,
 
   NpsAnthemText: {
@@ -64,7 +69,6 @@ export const styles = StyleSheet.create({
   },
 
   SpecialSeriesMusicElement: {
-    display: 'none',
     width: '100%',
   } as ViewStyle,
 
@@ -103,6 +107,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayA5,
     borderRadius: 4,
     padding: 5
-  } as ViewStyle
+  } as ViewStyle,
+
+  HitSlop: {
+    top: 15,
+    right: 15,
+    bottom: 15,
+    left: 15,
+  },
 
 })
