@@ -15,6 +15,7 @@ import { ScreenshotShareModal, Toaster } from '@components'
 import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
+import { CleverTap } from './services/clevertap'
 
 ReactScreens.enableScreens()
 
@@ -199,6 +200,8 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
+    CleverTap.createNotificationChannel()
+
     return () => { // Hmm, is this ever getting called?!
       // AppState.removeEventListener('change', appStateListener)
     }
