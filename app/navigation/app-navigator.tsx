@@ -312,7 +312,6 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestResetPassword" component={GuestResetPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestResetPasswordSuccess" component={GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name="GuestSplash" component={GuestSplash} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestForgotPassword" component={GuestForgotPassword} options={styles.mainScreenConfig}/>
