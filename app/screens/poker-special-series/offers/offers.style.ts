@@ -32,7 +32,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   FlatListContentContainer: {
-    flexGrow: 1
+    flexGrow: 1,
+    paddingBottom: 70
   } as ViewStyle,
 
   ItemContainer: {

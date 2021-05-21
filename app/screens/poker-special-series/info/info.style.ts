@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
   BannerContainer: {
     justifyContent: 'center',
     alignItems: 'center',
+    paddingBottom: 70,
   } as ViewStyle,
 
   MainBanner: {

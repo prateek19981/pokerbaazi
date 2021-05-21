@@ -125,6 +125,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
             keyExtractor={item => item.name}
             stickySectionHeadersEnabled={false}
             renderSectionHeader={renderSectionHeader}
+            contentContainerStyle={styles.ListContainer}
           />
         </>
       )}

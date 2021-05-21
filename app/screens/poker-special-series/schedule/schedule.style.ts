@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
+  ListContainer: {
+    paddingBottom: 70
+  } as ViewStyle,
+
   ScreenHeader: {
     backgroundColor: colors.palette.transparent,
     opacity: 1,

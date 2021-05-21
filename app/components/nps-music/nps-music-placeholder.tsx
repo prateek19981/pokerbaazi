@@ -24,6 +24,7 @@ export const NpsMusicPlaceholder: FunctionComponent<NpsMusicPlaceholderProps> = 
   const tabBarInfo = useNpsTabBarHeight()
   const isPlaying = store.PokerSpecialSeriesStore.isPlaying
   const playerInfo = store.PokerSpecialSeriesStore.playerInfo
+  const currentRouteName = store.NavigationState.currentRouteName
 
   const navigation = useNavigation()
   const animatedCircularRef = useRef(null)
@@ -72,7 +73,7 @@ export const NpsMusicPlaceholder: FunctionComponent<NpsMusicPlaceholderProps> = 
         </TouchableOpacity>
 
         <View style={[styles.SpecialSeriesMusicElement, { display: isHome ? 'none' : 'flex' }]}>
-          <BlurView style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 80}>
+          <BlurView style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 80} key={currentRouteName}>
             <View style={styles.NpsIconWrapper} >
               <View style={styles.NpsIconView}>
                 <CustomImage source={images['image_nps_music_icon']} style={styles.NpsIcon} />
@@ -86,5 +87,5 @@ export const NpsMusicPlaceholder: FunctionComponent<NpsMusicPlaceholderProps> = 
         </View>
       </View>
     )
-  }, [tabBarInfo.tabBarHeight, isPlaying, playerInfo])
+  }, [tabBarInfo.tabBarHeight, isPlaying, playerInfo, currentRouteName])
 })

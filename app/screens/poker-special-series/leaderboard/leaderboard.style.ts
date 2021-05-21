@@ -117,6 +117,7 @@ export const styles = StyleSheet.create({
 
   FlatListContentContainer: {
     flexGrow: 1,
+    paddingBottom: 70
   } as ViewStyle,
 
   EmptyList: {
