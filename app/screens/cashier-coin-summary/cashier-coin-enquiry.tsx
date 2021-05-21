@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { LoadProgress, ScreenHeader, useToaster } from '@components'
-import { Device } from '@utils'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-coin-enquiry.styles'
 import DateRangeIcon from './assets/date-range-icon.svg'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import moment from 'moment'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import CoinsAccumulated from './assets/coins-accumulated.svg'
+import { translate } from '@translate'
 
 export interface CashierCoinEnquiryProps {}
 
@@ -98,11 +99,8 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}>
           {isLoadingCoinsEnquiry ? (<LoadProgress visible={true} />) : (<>
             {totalCoins.length > 0
-              ? <Image source={require('./assets/coins-accumulated.png')} style={{ alignSelf: 'center' }} />
-              : <Image source={require('./assets/no-data-available.png')} style={{ alignSelf: 'center' }} />
-            }
-            {totalCoins.length > 0
               ? <>
+                <CoinsAccumulated style={styles.CoinsIcon} />
                 <Text style={styles.CoinAccumulatedText}>
                   TOTAL COINS ACCUMULATED
                 </Text>
@@ -110,7 +108,13 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
                 <Text style={styles.CoinAccumulatedValueText}>
                   {totalCoins}
                 </Text></>
-              : null}
+              : <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noCoinsEarned`)}
+                lottieSource={images['image_no_results']}
+                isLottie={false}
+                isImage={true}
+              />
+            }
           </>)
           }
         </ScrollView>

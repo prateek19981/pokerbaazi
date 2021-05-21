@@ -142,7 +142,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = item.status === 'In-Process' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
+    const statusColor = item.status === 'In-Process' ? 'orange' : item.status === 'Approved' ? 'green0F' : 'redC5'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.textContainer}>

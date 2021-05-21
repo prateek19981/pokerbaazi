@@ -262,6 +262,7 @@
     "noDataAvailableGenericText": "We couldn't find any data for your request",
     "noTransactionsAvailable": "We couldn't find any transactions for this category",
     "noTransactionsHeading": "No transactions found",
+    "noCoinsEarned": "You have not accumulated any coins between this date range",
     "noFriendInvitedHeading": "You have not invited any of your friends yet",
     "noFriendInvited": "Invite your friends and start earning",
     "noInviteTransactionHeading": "No Transactions Found",

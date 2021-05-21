@@ -3,15 +3,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import moment from 'moment'
-
 import { styles } from './deposits.styles'
 import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
-
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-
 import { translate } from '../../../../i18n'
 
 const ScreenID = 'DepositsMyTransaction'
@@ -50,7 +47,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>

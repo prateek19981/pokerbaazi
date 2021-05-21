@@ -3,13 +3,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-
 import { styles } from './bonuses.styles'
 import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
-
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { translate } from '../../../../i18n'
 

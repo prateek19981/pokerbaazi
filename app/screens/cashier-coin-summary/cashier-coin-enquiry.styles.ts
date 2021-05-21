@@ -101,4 +101,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey8B,
     lineHeight: 15
   } as TextStyle,
+
+  CoinsIcon: {
+    alignSelf: 'center',
+    marginVertical: 20,
+  },
 })

@@ -3,14 +3,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-
 import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { styles } from './rewards.styles'
-
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { translate } from '../../../../i18n'
 import RewardsStar from './assets/rewards-star.svg'
@@ -66,7 +63,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
         <View style={styles.CardContent}>
           <View style={styles.Content}>
             <Text style={styles.LeftTextType}>{!isNaN(item.subType) && item.subType ? '\u20B9' : null}{!isNaN(item.subType) && item.subType ? convertNumberToCommasKLC(item.subType, false, true) : item.subType}</Text>
-            <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette['green22'] }]}>{item.status}</Text>
+            <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette['green0F'] }]}>{item.status}</Text>
           </View>
           <RewardsStar width={14} height={14}/>
           <Text style={styles.BalanceText}>{convertNumberToCommasKLC(item.amount, false, true)}</Text>

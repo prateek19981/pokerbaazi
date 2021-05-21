@@ -4,11 +4,9 @@ import { observer } from 'mobx-react-lite'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import moment from 'moment'
-
 import { styles } from './withdrawals.styles'
 import { CardView, GenericErrorLottie, InfoButton, LoadProgress, useToaster } from '@components'
 import { colors } from '@theme'
-
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
@@ -63,7 +61,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
