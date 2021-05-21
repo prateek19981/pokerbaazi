@@ -428,8 +428,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTourneyWinnerDetails.isBounty = false
         gameTourneyWinnerDetails.childTournament = prizeCoinTypeId === 8
 
-      }
-      else {
+      } else {
         gameTableMessagesDetails.headerLabel = ''
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = `Your rank: ${rank}`
@@ -505,8 +504,10 @@ function getGameStateInfo(this: TableConnector, response: any) {
   if (gameId === 2) gameNumberOfCards = 4
   if (gameId === 17) gameNumberOfCards = 5
 
-  const isPrivateTable = source.tournamentName.includes("Private_")
-  const isPracticeGame = source.tournamentName.includes("Practice") || source.tournamentName.toLowerCase().includes("test")
+  const isPrivateTable = this.parseBool(source.privateTable)
+  const isPracticeGame = this.parseInt(source.coinType) === 2
+  const isCashGame = this.parseInt(source.coinType) === 1
+
   return {
     availableExtraTime: this.parseInt(source.availableExtraTime),
     userSeated: this.parseInt(source.tableIndex) >= 0,
@@ -543,6 +544,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameId,
     isPrivateTable,
     isPracticeGame,
+    isCashGame
   }
 }
 
@@ -701,6 +703,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     isInit,
     isPrivateTable,
     isPracticeGame,
+    isCashGame,
     gameName,
     anteAmount,
     gameHandId
@@ -749,6 +752,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.isTourney = isTourney
   gameState.isPrivateTable = isPrivateTable
   gameState.isPracticeGame = isPracticeGame
+  gameState.isCashGame = isCashGame
   gameState.gameName = gameName
   gameState.anteAmount = anteAmount
   gameState.isProgressiveBounty = isProgressiveBounty
