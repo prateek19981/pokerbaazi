@@ -61,16 +61,15 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (apiStatus && typeof apiStatus === 'object') {
-        if ('status' in apiStatus) {
-          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-          // Sign in success. MFA not required. Redirecting user to dashboard
-          const isLoginSuccess = await rootStore.AuthDetails.login()
-          if (isLoginSuccess) {
-            addLoginEvent(getLoginMethod(provider)).then(() => {})
-          }
-          if (!unmounted) setIsLoading(false)
-        } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+      if (typeof apiStatus === 'boolean' && apiStatus) {
+        // Sign in success. MFA not required. Redirecting user to dashboard
+        const isLoginSuccess = await rootStore.AuthDetails.login()
+        if (isLoginSuccess) {
+          addLoginEvent(getLoginMethod(provider)).then(() => {})
+        }
+        if (!unmounted) setIsLoading(false)
+      } else if (apiStatus && typeof apiStatus === 'object') {
+        if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsLoading(false)
           navigation.navigate('GuestOneTimePassword', {
             phoneNo: apiStatus.userInfo.phno.number,

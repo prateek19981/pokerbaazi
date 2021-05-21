@@ -17,15 +17,14 @@ export const useRegisterHook = () => {
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (apiStatus && typeof apiStatus === 'object') {
-        if ('status' in apiStatus) {
-          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-          const isLoginSuccess = await rootStore.AuthDetails.login()
-          if (isLoginSuccess) {
-            addRegisterEvent('signUpInMethods.signUpNormal', creds.extras["sign_up_code"]).then(() => {})
-          }
-          if (!unmounted) setIsloading(false)
-        } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+      if (typeof apiStatus === 'boolean' && apiStatus) {
+        const isLoginSuccess = await rootStore.AuthDetails.login()
+        if (isLoginSuccess) {
+          addRegisterEvent('signUpInMethods.signUpNormal', creds.extras["sign_up_code"]).then(() => {})
+        }
+        if (!unmounted) setIsloading(false)
+      } else if (apiStatus && typeof apiStatus === 'object') {
+        if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           setIsloading(false)
           navigation.navigate('GuestOneTimePassword', {
             creds,
