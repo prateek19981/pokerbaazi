@@ -6,6 +6,7 @@ function getUserStateInfo(this: TableConnector, response: any) {
   const result = {
     seatId: this.parseInt(source.tableIndex),
     status: !this.isTourney ? 'waitingForBlinds' : 'none',
+    gameHandId: this.parseInt(source.playGroupId),
     timestamp: source.timestamp
   }
 

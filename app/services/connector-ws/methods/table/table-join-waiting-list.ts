@@ -11,6 +11,8 @@ function processWaitingList(this: TableConnector, response: any) {
   waitingListDetails.userPosition = source.waitingListUserId.findIndex(userId => session.USER_ID === this.parseInt(userId))
   waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
   waitingListDetails.joined = waitingListDetails.userPosition >= 0
+
+  waitingListDetails.gameHandId = this.parseInt(source.playGroupId)
   waitingListDetails.timestamp = null
 
   // Animation event

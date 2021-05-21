@@ -201,5 +201,8 @@ module.exports = {
   },
   NPS_MUSIC_STATE: {
     musicState: 'NPS_MUSIC_STATE_KEY'
-  }
+  },
+  NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_TEST',
+  NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
+  NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test'
 }

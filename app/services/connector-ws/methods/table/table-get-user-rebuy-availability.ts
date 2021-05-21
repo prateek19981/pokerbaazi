@@ -16,10 +16,8 @@ function processReBuyAvailability(this: TableConnector, response: any) {
        Math.floor(this.parseInt(source.rebuyEntryAmount)),
   }
 
-  // gameState.showRebuy = true
+  gameState.gameHandId = this.parseInt(source.playGroupId)
   gameState.timestamp = null
-
-  // this.fireDataEvent('table-check-rebuy-availability', gameState)
 
   this.fireAnimationEvent('table-rebuy-show', gameState)
 }
@@ -40,7 +38,7 @@ async function reBuyAvailability(this: TableConnector, tableIndex) {
 
     processReBuyAvailability.call(this, response)
   } catch (err) {
-    console.log(err)
+    // console.log(err)
   }
 }
 

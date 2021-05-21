@@ -26,15 +26,16 @@ function processUserFoldAction(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const stopSpinner = { timestamp: 0 }
+  const stopSpinner = { gameHandId: null, timestamp: 0 }
   const foldDetails = { seatId: null, timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
 
   foldDetails.seatId = userStatus.seatId
-  foldDetails.timestamp = response.classObj.timestamp
+  foldDetails.timestamp = source.timestamp
 
-  stopSpinner.timestamp = response.classObj.timestamp
+  stopSpinner.gameHandId = this.parseInt(source.playGroupId)
+  stopSpinner.timestamp = source.timestamp
 
   // Data event
   this.fireDataEvent('table-player-fold-action', userStatus)
@@ -43,8 +44,10 @@ function processUserFoldAction(this: TableConnector, response: any) {
   if (this.parseInt(source.userId) === session.USER_ID) {
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
+
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
+
   if (userStatus.isFolded) {
     this.fireAnimationEvent('table-deal-cards-dim-cards', foldDetails)
   } else {

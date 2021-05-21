@@ -4,7 +4,7 @@ function processSitOutDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState = {
     sitOutNextHand: this.parseBool(source.sitOutCheckBox.sitOutNextHand),
-    timestamp: source.timestamp
+    timestamp: null
   }
 
   this.fireDataEvent('table-sitout-state-update', gameState)

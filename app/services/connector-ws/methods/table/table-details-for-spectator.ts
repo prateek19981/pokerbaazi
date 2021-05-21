@@ -66,7 +66,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seats: [], timestamp: 0 }
+  const result = { seats: [], gameHandId: null, timestamp: 0 }
 
   if (source.details) {
     const userInfo: any = Object.values(source.details)
@@ -97,6 +97,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
     }
   }
 
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
   return result
 }

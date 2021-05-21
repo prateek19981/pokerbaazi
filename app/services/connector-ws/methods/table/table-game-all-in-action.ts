@@ -5,11 +5,13 @@ function getUserStatusInfo(this: TableConnector, response: any) {
   const result = {
     seatId: null,
     status: 'none',
+    gameHandId: null,
     timestamp: 0
   }
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = this.parseString(source.actionPerformed).toLowerCase()
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
 
   return result

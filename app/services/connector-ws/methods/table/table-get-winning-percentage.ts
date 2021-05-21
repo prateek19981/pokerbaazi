@@ -1,10 +1,12 @@
 import { TableConnector } from '@services'
 
 function processWinPercentage(this: TableConnector, response: any) {
-  const result = { winPercentages: null, timestamp: 0 }
+  const source = response.classObj
+  const result = { winPercentages: null, gameHandId: null, timestamp: 0 }
 
-  result.winPercentages = response.classObj.winPercentages
-  result.timestamp = response.classObj.timestamp
+  result.winPercentages = source.winPercentages
+  result.gameHandId = this.parseInt(source.playGroupId)
+  result.timestamp = source.timestamp
 
   this.fireAnimationEvent('table-win-percentage', result)
 

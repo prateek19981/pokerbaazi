@@ -52,12 +52,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
   const store = useStores()
   const navigation = useNavigation()
   const authDetails = store.AuthDetails
-  const { updateLoader } = store.ReferralStore
-  useEffect(() => {
-    return () => {
-      updateLoader()
-    }
-  }, [])
 
   const getTextStyle = (focused) => ({
     color: colors.palette[focused ? 'blue67' : 'grey9E'],

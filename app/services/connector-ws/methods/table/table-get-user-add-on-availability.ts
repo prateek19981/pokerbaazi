@@ -13,6 +13,7 @@ function processAddOnAvailability(this: TableConnector, response: any) {
     addOnChips: this.parseFloat(source.chipsToBeAdded),
   }
 
+  gameState.gameHandId = this.parseInt(source.playGroupId)
   gameState.timestamp = null
 
   // Show addOn modal -> addOn modal hide by manual action only

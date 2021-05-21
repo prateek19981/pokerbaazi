@@ -28,7 +28,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const result = { seatId: null, status: null, timestamp: 0 }
+  const result = { seatId: null, gameHandId: null, status: null, timestamp: 0 }
   const gameState: any = { }
   const hideState: any = { }
 
@@ -36,6 +36,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = 'reserved'
+  result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
 
   if (this.parseInt(source.userId) === session.USER_ID) {
@@ -60,6 +61,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
       gameState.reserveSeatTimer = pendingGameState.reserveSeatTimer
 
       this.fireDataEvent('table-reserve-seat', gameState)
+
       this.fireAnimationEvent('table-buy-in-open', hideState)
       pendingGameState = null
 

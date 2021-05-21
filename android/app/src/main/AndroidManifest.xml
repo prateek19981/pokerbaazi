@@ -87,7 +87,7 @@
       android:exported="true">
       <!-- Branch URI Scheme -->
       <intent-filter>
-        <data android:scheme="pokerapp" />
+        <data android:scheme="@string/UriScheme" />
         <action android:name="android.intent.action.VIEW" />
 
         <category android:name="android.intent.category.DEFAULT" />
@@ -157,6 +157,12 @@
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
       </intent-filter>
     </receiver>
+
+    <service android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+      </intent-filter>
+    </service>
 
   </application>
 </manifest>

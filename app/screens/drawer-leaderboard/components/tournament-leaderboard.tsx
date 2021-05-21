@@ -175,6 +175,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
         {isLoading ? (<LoadProgress visible={true} />)
           : (
             <FlatList
+              contentContainerStyle={styles.PB}
               data={tournamentData}
               getItemLayout={getItemLayout}
               renderItem={renderItem}

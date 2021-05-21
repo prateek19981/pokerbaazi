@@ -296,7 +296,10 @@ const SECURE_FIREBASE_TOKEN = 'FIREBASE_TOKEN'
 const authUserDataActions = (self) => ({
 
   saveCredentials: async (username: string, password: string) => {
-    const userCredentials = { username, password }
+    const userCredentials = {
+      username: username,
+      password: Device.isDebug ? password : ''
+    }
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
     const credentialListToSave = [
       userCredentials,

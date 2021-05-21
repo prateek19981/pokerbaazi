@@ -8,6 +8,7 @@ function processBurstPopup(this: TableConnector, response: any) {
     message: 'You need to add more chips to the table in order to continue.',
     timestamp: null
   }
+  gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
 
   // Show no balance message
   this.fireAnimationEvent('table-common-message-show', gameState)

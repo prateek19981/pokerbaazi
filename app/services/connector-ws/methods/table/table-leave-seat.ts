@@ -23,6 +23,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   userSeatedState.userSeated = false
   userSeatedState.timestamp = null
 
+  handStrength.gameHandId = this.parseInt(source.playGroupId)
   handStrength.timestamp = source.timestamp
 
   this.fireDataEvent('table-free-seat', gameState)
@@ -59,7 +60,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   const handStrength: any = { }
   const hideState: any = { }
   const userSeatedState: any = { }
-  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
+  const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
@@ -81,6 +82,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     // gameState.showPostBlindCheckbox = false
 
     freeSeat.userWasSeated = true
+    freeSeat.gameHandId = this.parseInt(source.playGroupId)
 
     userSeatedState.userSeated = false
     userSeatedState.timestamp = null

@@ -36,30 +36,30 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const store = useStores()
   const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [active, setActive] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const navigation = useNavigation()
-  const { fetchReferralList, referralList, isLoading, isreferralListLoad } = store.ReferralStore
+  const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map((item) => item)
   const width = Device.screenWidth
 
   useToaster(ScreenID, store.ReferralStore)
 
   useEffect(() => {
-    if (!active && isFocused) {
-      // afterCreate()
-      fetchReferralList(ScreenID)
-      setActive(true)
-    }
-  }, [isFocused])
+    (async () => {
+      setIsLoading(true)
+      await fetchReferralList(ScreenID)
+      setIsLoading(false)
+    })()
+  }, [])
 
   const onRefresh = async () => {
-    if (!isLoading) {
-      setRefreshing(true)
-      await fetchReferralList('ReferAndEarn')
-      setRefreshing(false)
-    }
+    if (isLoading) return
+    setRefreshing(true)
+    await fetchReferralList('ReferAndEarn')
+    setRefreshing(false)
   }
 
   const RenderItem = ({ item }) => {
@@ -131,7 +131,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     return (
 
       <CardView
-        // shadowRatio={0.1}
         style={styles.CardView}
       >
         <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow} activeOpacity={0.6}>
@@ -177,11 +176,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   )
 
   return (
-
-    <View
-      style={styles.Container}
-    >
-      {!isreferralListLoad && !refreshing && isLoading ? <LoadProgress />
+    <View style={styles.Container}>
+      {isLoading && !refreshing ? <LoadProgress />
         : <FlatList data={referList}
           onRefresh={onRefresh}
           getItemLayout={getItemLayout}

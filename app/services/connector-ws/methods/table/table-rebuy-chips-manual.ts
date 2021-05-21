@@ -9,6 +9,7 @@ function processReBuyChips(this: TableConnector, response: any) {
   if (session.USER_ID === this.parseInt(source.userId)) {
     const gameState: any = {
       reBuyMessage: source.message,
+      gameHandId: this.parseInt(source.playGroupId),
       timestamp: null
     }
 

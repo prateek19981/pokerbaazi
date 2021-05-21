@@ -33,17 +33,17 @@ const ReferralTransactionTypes = types
 
 const Referral = types
   .model('Referral', {
-    referralCode: ReferralCodeTypes,
-    referralTransacion: types.array(ReferralTransactionTypes),
-    referralList: types.array(ReferralListTypes),
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
   // .views((self) => ({}))
   .volatile(() => ({
-    isLoading: true,
-    isreferralListLoad: false,
-    isTransactionlistLoad: false,
+    /** @param referralCode: {ReferralCodeTypes} */
+    referralCode: {},
+    /** @param referralTransacion: {ReferralTransactionTypes} */
+    referralTransacion: [],
+    /** @param referralList: {ReferralListTypes} */
+    referralList: [],
   }))
   .actions((self) => {
     const updateReferralCodeData = (data) => {
@@ -52,25 +52,16 @@ const Referral = types
 
     const updateReferralTransactionData = (data) => {
       self.referralTransacion = data
-      self.isTransactionlistLoad = true
-    }
-
-    const updateLoader = () => {
-      self.isreferralListLoad = false
-      self.isTransactionlistLoad = false
     }
 
     const updateReferralListData = (data) => {
       self.referralList = data
-      self.isreferralListLoad = true
     }
 
     const fetchReferralCode = flow(function* (screenId: string) {
       try {
-        self.isLoading = true
         const { msg } = yield Api.getReferralCode()
         const { referralCodeData } = msg
-        self.isLoading = false
         updateReferralCodeData(referralCodeData)
       } catch (e) {
         const snackbarData = {
@@ -78,7 +69,6 @@ const Referral = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
         }
-        self.isLoading = false
         Sentry.log(`Fetch referral code error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
       }
@@ -90,10 +80,8 @@ const Referral = types
         { key: 'txn_period', value: tranxPeriod },
       ]
       try {
-        self.isLoading = true
         const { msg } = yield Api.getReferralTransactions(params)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        self.isLoading = false
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
@@ -102,7 +90,6 @@ const Referral = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
         }
-        self.isTransactionlistLoad = false
         Sentry.log(`Fetch referral transaction error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
       }
@@ -111,10 +98,8 @@ const Referral = types
     const fetchReferralList = flow(function* (screenId: string) {
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        self.isLoading = true
         const { msg } = yield Api.getReferralList()
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        self.isLoading = false
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {
@@ -123,7 +108,6 @@ const Referral = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.referralTransaction',
         }
-        self.isLoading = false
         Sentry.log(`Fetch referral list error: ${{ error: snackbarData }}`)
         self.snackbars.put(snackbarData)
       }
@@ -141,7 +125,6 @@ const Referral = types
       fetchReferralCode,
       fetchReferralTransaction,
       fetchReferralList,
-      updateLoader,
       clearRequests,
       removeRequest,
     }

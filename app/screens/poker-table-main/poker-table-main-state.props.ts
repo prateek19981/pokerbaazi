@@ -348,8 +348,12 @@ export interface PokerTableState {
 
   isFinalGame: boolean,
 
-  isBuyInOpen: boolean
+  isBuyInOpen: boolean,
 
-  isPracticeGame: boolean
+  isPracticeGame: boolean,
+
+  gameHandId: number | null,
+
+  lastGameResetHandId: number | null
 
 }

@@ -119,9 +119,25 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   const handleMain = useCallback((event: string, params: any) => {
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
+    let syncTable = false
+    const prvHandId = gameState.state?.gameHandId
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
     // QUEUED EVENTS FROM THE MODEL:
+
+    // Below check is to always sync the game state on basis of handIds from BE, probably remove this once all related bugs gets fixed.
+    if (params?.gameHandId) {
+      if (gameState.state?.gameHandId) {
+        if (gameState.state.gameHandId !== params.gameHandId) {
+          if (gameState.state.lastGameResetHandId !== gameState.state.gameHandId) { // Checking if last table-reset is called or not
+            syncTable = true
+          }
+          gameState.setState(table.roomId, { gameHandId: params.gameHandId })
+        }
+      } else {
+        gameState.setState(table.roomId, { gameHandId: params.gameHandId })
+      }
+    }
 
     if (event === 'table-init') {
 
@@ -176,12 +192,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-reset' || event === 'table-connect') {
+    else if (event === 'table-reset' || event === 'table-connect' || syncTable) {
       let resetTime = time
       flipCardResp = []
       ritWinningHand = []
 
-      if (event === 'table-connect') {
+      if (event === 'table-connect' || syncTable) {
         resetTime = null
         blocks.openCards.current && blocks.openCards.current.reset(null)
       } else {
@@ -197,6 +213,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
       blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.reset()
+
+      if (prvHandId) {
+        gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
+      }
+      if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
     }
 

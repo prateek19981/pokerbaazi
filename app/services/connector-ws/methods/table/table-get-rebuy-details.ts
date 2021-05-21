@@ -6,7 +6,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
 
   const source = response.classObj
   const reBuyDetails = source.userDetails[session.USER_ID]
-  const resetTableDetails = { turnSeatId: null, timestamp: 0 }
+  const resetTableDetails = { turnSeatId: null, gameHandId: null, timestamp: 0 }
   const userBadgeDetails = { seatId: null, status: null, timestamp: 0 }
   const reBuyMessage = {
     gameTableMessagesDetails: {
@@ -24,6 +24,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
     }
   }
 
+  resetTableDetails.gameHandId = this.parseInt(source.playGroupId)
   resetTableDetails.turnSeatId = null
   resetTableDetails.timestamp = null
 
