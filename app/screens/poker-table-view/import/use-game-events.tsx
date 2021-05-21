@@ -217,7 +217,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (prvHandId) {
         gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
       }
-      if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
+      if (syncTable) { table.initialize() } // Sending initRequest again here, because we missed last 'table-reset' event
 
     }
 
@@ -703,7 +703,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds['final'] })
     }
 
-  }, [table.isReady, table?.roomId])
+  }, [table.isReady, table?.roomId, gameState])
 
   const stopEvents = useRef(() => {
     // clearTimeout(timerRef.current)

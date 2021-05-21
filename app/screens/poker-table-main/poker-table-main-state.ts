@@ -139,6 +139,7 @@ function setState (roomId: number, params: any) {
 }
 
 function initializeState (roomId: number) {
+  console.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
   gameState[roomId] = _.cloneDeep(state)
 }
 
