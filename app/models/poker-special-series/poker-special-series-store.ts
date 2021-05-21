@@ -8,6 +8,12 @@ export const PokerSpecialSeriesModel = types
   .volatile(self => ({
     tabsInfo: null,
     isLoading: true,
+    tabBarHeight: 45,
+    isPlaying: false,
+    playerInfo: {
+      currentTime: 0,
+      playerDuration: 0
+    }
   }))
   .actions(self => ({
     setLoading: loading => {
@@ -15,6 +21,15 @@ export const PokerSpecialSeriesModel = types
     },
   }))
   .actions(self => ({
+    setTabBarHeight: (npstabBarHeight) => {
+      self.tabBarHeight = npstabBarHeight
+    },
+    setPlayAndPause: (playerState) => {
+      self.isPlaying = playerState
+    },
+    setPlayerInfo: (playerInfo) => {
+      self.playerInfo = playerInfo
+    },
     fetchSpecialSeries: flow(function*(apiConfigKey) {
       const instance = axios.create({
         baseURL: config[apiConfigKey].baseUrl,

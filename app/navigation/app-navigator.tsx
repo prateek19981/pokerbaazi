@@ -102,7 +102,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { colors } from '@theme'
 import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
 import { translate } from '@translate'
-import { NpsMusicElement } from '../components/nps-music/nps-music'
+import { NpsMusic } from '../services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -272,7 +272,7 @@ const LobbyStackNavigator = observer((props) => {
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
-      <NpsMusicElement/>
+      <NpsMusic/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
     </>

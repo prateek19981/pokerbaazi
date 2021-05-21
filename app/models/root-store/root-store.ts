@@ -148,6 +148,7 @@ const rootNavStateActions = (self) => {
       self.NavigationState = {
         state: navState,
         currentRouteName,
+        previousRouteName
       }
     },
     initialNavState: () => {
