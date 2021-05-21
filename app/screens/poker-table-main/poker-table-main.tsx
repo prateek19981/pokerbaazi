@@ -206,6 +206,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomeTourney', { from: 'PokerTable' })
         } else if (gameState.state?.isPrivateTable) {
           navigation.navigate('HomePrivateGames')
+        } else if (gameState.state?.isPracticeGame) {
+          navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame, from: 'PokerTable' })
         }
