@@ -89,21 +89,18 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (apiStatus && typeof apiStatus === 'object') {
-        if ('status' in apiStatus) {
-          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-          // Sign in / sign up opertation success, Redirect user to dashboard
-          const isLoginSuccess = await rootStore.AuthDetails.login()
-          if (isLoginSuccess) {
-            if (flowType === FlowType.SignInCredential) {
-              await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
-            }
-            addAuthEventTracker()
+      if (typeof apiStatus === 'boolean' && apiStatus) {
+        // Sign in / sign up opertation success, Redirect user to dashboard
+        const isLoginSuccess = await rootStore.AuthDetails.login()
+        if (isLoginSuccess) {
+          if (flowType === FlowType.SignInCredential) {
+            await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
           }
-          if (!unmounted) setIsloading(false)
-        } else {
-          setIsloading(false)
+          addAuthEventTracker()
         }
+        if (!unmounted) setIsloading(false)
+      } else {
+        setIsloading(false)
       }
     })()
     return () => { unmounted = true }

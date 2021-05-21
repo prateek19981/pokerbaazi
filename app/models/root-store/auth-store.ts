@@ -291,7 +291,6 @@ const authSessionActions = (self) => ({
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
-const SECURE_FIREBASE_TOKEN = 'FIREBASE_TOKEN'
 
 const authUserDataActions = (self) => ({
 
@@ -306,14 +305,6 @@ const authUserDataActions = (self) => ({
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
     ]
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
-  },
-
-  saveFirebaseToken: async (firebaseToken: string) => {
-    await Storage.save(SECURE_FIREBASE_TOKEN, firebaseToken, Device.isRelease)
-  },
-
-  getFirebaseToken: async () => {
-    return await Storage.load(SECURE_FIREBASE_TOKEN, Device.isRelease)
   },
 
   getLastUsername: async (): Promise<string> => {
