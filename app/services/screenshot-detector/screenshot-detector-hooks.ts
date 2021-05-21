@@ -5,7 +5,6 @@ import { addScreenshotListener, removeScreenshotListener } from 'react-native-de
 export function useScreenshotDetector(ref) {
 
   const userDidScreenshot = () => {
-    console.log('User took screenshot')
     ref.current && ref.current.captureScreenshot()
   }
 

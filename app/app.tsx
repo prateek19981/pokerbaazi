@@ -41,7 +41,7 @@ const App: React.FunctionComponent = observer(() => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
-  useScreenshotDetector(screenshotShareModalRef)
+  // useScreenshotDetector(screenshotShareModalRef)
 
   const appInitialize = async () => {
 
