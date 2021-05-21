@@ -9,7 +9,7 @@ import { Offers } from './offers/offers'
 import { Leaderboard } from './leaderboard/leaderboard'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useStores } from '@models'
-import { NpsMusicElement } from '../../components/nps-music/nps-music'
+import { NpsMusicPlaceholder } from '../../components/nps-music/nps-music-placeholder'
 
 const SpecialSeriesTabs = createBottomTabNavigator()
 
@@ -65,7 +65,7 @@ export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observ
 
   return (
     <>
-      {isNps && <NpsMusicElement placeholderType='nps' />}
+      {isNps && <NpsMusicPlaceholder placeholderType='nps' />}
       <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} >
         {
           tabs.map((tab) => (

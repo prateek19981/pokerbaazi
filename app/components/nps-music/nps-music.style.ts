@@ -10,19 +10,15 @@ export const styles = StyleSheet.create({
     borderRadius: 20 * Device.tableScale,
     alignSelf: 'center',
     alignItems: 'center',
-    shadowColor: colors.palette.black4D,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 20,
-    elevation: 4.5,
     zIndex: 10,
     borderWidth: 1,
-    borderColor: colors.palette.blueD93
+    borderColor: colors.palette.whiteAD
   } as ViewStyle,
 
   HomeNpsMusic: {
     borderWidth: 1,
     borderRadius: 20 * Device.tableScale,
+    backgroundColor: colors.palette.whiteO1,
   } as ViewStyle,
 
   OtherScreen: {
@@ -49,8 +45,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MusicControlIcon: {
-    height: 8,
-    width: 8,
+    height: 10,
+    width: 10,
     resizeMode: 'contain',
   } as ImageStyle,
 
@@ -64,7 +60,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AnimatedProgress: {
-    backgroundColor: colors.palette.gray52,
+    backgroundColor: colors.palette.black00,
     borderRadius: 20
   },
 
@@ -115,5 +111,12 @@ export const styles = StyleSheet.create({
     bottom: 15,
     left: 15,
   },
+
+  HitSlopText: {
+    left: 0,
+    right: 8,
+    top: 10,
+    bottom: 10,
+  }
 
 })

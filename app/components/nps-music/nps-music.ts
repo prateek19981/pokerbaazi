@@ -1,6 +1,5 @@
 import { FunctionComponent, useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 import { Device, Storage } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { isBoolean } from 'validate.js'
@@ -8,11 +7,11 @@ import { config } from '@config'
 import RnSound from 'react-native-sound'
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 
-interface ActiveTableBadgeProps {}
+interface NpsMusicProps {}
 
-const npsMusicSource = require('./nps-anthem.mp3')
+const npsMusicSource = require('./assets/nps-anthem.mp3')
 
-export const NpsMusic: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
+export const NpsMusic: FunctionComponent<NpsMusicProps> = observer(() => {
 
   const store = useStores()
   const npsMusicAdapter = useRef<RnSound>()

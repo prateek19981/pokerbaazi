@@ -102,7 +102,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { colors } from '@theme'
 import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
 import { translate } from '@translate'
-import { NpsMusic } from '../services'
+import { NpsMusic } from '../components/nps-music/nps-music'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)

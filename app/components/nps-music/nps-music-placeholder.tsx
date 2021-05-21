@@ -12,11 +12,11 @@ import { BlurView } from 'expo-blur'
 import { useNpsTabBarHeight } from '../tabbar-height'
 import { config } from '@config'
 
-interface ActiveTableBadgeProps {
+interface NpsMusicPlaceholderProps {
   placeholderType?: "nps" | 'home'
 }
 
-export const NpsMusicElement: FunctionComponent<ActiveTableBadgeProps> = observer((props) => {
+export const NpsMusicPlaceholder: FunctionComponent<NpsMusicPlaceholderProps> = observer((props) => {
 
   const { placeholderType = 'home' } = props
   const isHome = placeholderType === 'home'
@@ -57,22 +57,22 @@ export const NpsMusicElement: FunctionComponent<ActiveTableBadgeProps> = observe
             <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
           </View>
           <AnimatedCircularProgress
-            size={20}
+            size={28}
             width={2}
             fill={0}
             rotation={0}
             ref={(ref) => { animatedCircularRef.current = ref }}
             style={styles.AnimatedProgress}
-            tintColor={colors.palette.blueD4}
-            backgroundColor={colors.palette.blue67}
+            tintColor={colors.palette.orange}
+            backgroundColor={colors.palette.whiteO1}
           />
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={handleNavigateToNps} >
+        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={0.6} onPress={handleNavigateToNps} >
           <Text style={[styles.NpsAnthemText, { display: isHome ? 'flex' : 'none' }]}>NPS Anthem</Text>
         </TouchableOpacity>
 
         <View style={[styles.SpecialSeriesMusicElement, { display: isHome ? 'none' : 'flex' }]}>
-          <BlurView style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 90}>
+          <BlurView style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 80}>
             <View style={styles.NpsIconWrapper} >
               <View style={styles.NpsIconView}>
                 <CustomImage source={images['image_nps_music_icon']} style={styles.NpsIcon} />

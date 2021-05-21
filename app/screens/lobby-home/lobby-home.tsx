@@ -13,7 +13,7 @@ import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
-import { NpsMusicElement } from '../../components/nps-music/nps-music'
+import { NpsMusicPlaceholder } from '../../components/nps-music/nps-music-placeholder'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -190,7 +190,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
-      <ScreenHeader rightComponent={getRightComponent()} centerComponent={<NpsMusicElement/>} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
+      <ScreenHeader rightComponent={getRightComponent()} centerComponent={<NpsMusicPlaceholder/>} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
       <CardView
         style={[
           styles.Card,
