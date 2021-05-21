@@ -219,7 +219,9 @@
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
     "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
-    "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions"
+    "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
+    "bankDetailFound": "Bank account details not found",
+    "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time."
   },
   "authApi": {
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",

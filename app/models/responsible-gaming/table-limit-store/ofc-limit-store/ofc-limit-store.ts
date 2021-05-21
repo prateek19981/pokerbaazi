@@ -37,8 +37,7 @@ const OFCLimitStore = types
 
     const updateOFCLimitData = (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
-      const isOptionSelected = defaultOption.length > 0
-      const selectedOption = (isOptionSelected && +defaultOption > 0)
+      const selectedOption = (defaultOption && +defaultOption > 0)
         ? options.find((item) => +item.value === +defaultOption)
         : { label: '', value: '' }
       self.defaultOption = selectedOption
@@ -100,10 +99,18 @@ const OFCLimitStore = types
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
-        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postOfcLimitUpdateFailed' }
+        if (error.code === 422025) {
+          showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+        } else {
+          let errorMsg = 'accountApi.postOfcLimitUpdateFailed'
+          if (error.code === 422026) {
+            errorMsg = 'accountApi.putDepositLimitDataAlredayMaximumLimit'
+          }
+          const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
+          Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)
+          self.snackbars.put(snackbarData)
+        }
         self.isLoading = false
-        Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
     })

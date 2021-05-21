@@ -130,11 +130,17 @@ const WithDrawStore = types
         if (err.code === 422006) {
           setOtpError(true)
         } else {
+          let error = 'accountApi.withdrawMoneyFailed'
+          if (err.code === 422045) {
+            error = 'accountApi.bankDetailFound'
+          } else if (err.code === 422043) {
+            error = 'accountApi.withdrawBalanceMismatch'
+          }
           toggleOTPDialog(screenId, false)
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.withdrawMoneyFailed'
+            error
           })
         }
         showDialog(screenId, DialogStateEnum.FAILURE)

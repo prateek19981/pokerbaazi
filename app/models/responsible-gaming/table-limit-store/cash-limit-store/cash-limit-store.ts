@@ -39,8 +39,7 @@ const CashLimitStore = types
 
     const updateCashLimitData = (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
-      const isOptionSelected = defaultOption.length > 0
-      const selectedOption = (isOptionSelected && +defaultOption > 0)
+      const selectedOption = (defaultOption && +defaultOption > 0)
         ? options.find((item) => +item.value === +defaultOption)
         : { label: '', value: '' }
       self.defaultOption = selectedOption
@@ -104,10 +103,18 @@ const CashLimitStore = types
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
-        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitUpdateFailed' }
+        if (error.code === 422025) {
+          showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+        } else {
+          let errorMsg = 'accountApi.postCashLimitUpdateFailed'
+          if (error.code === 422026) {
+            errorMsg = 'accountApi.putDepositLimitDataAlredayMaximumLimit'
+          }
+          const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
+          Sentry.log(`Post cash limit data: ${{ error: snackbarData }}`)
+          self.snackbars.put(snackbarData)
+        }
         self.isLoading = false
-        Sentry.log(`Post cash limit data: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
         // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
