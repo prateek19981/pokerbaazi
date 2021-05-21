@@ -3,7 +3,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import * as React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
@@ -29,6 +29,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
+  const isMounted = useRef(false)
   const navigation = useNavigation()
   const store = useStores()
   const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
@@ -112,12 +113,19 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
+  useEffect(() => {
+    isMounted.current = true
+    return () => { isMounted.current = false }
+  }, [])
+
   useFocusEffect(useCallback(() => {
     (async () => {
       await initCashierInfo()
     })()
     return () => {
-      setTimeout(() => { setLoader(true) }, 500)
+      setTimeout(() => {
+        isMounted.current && setLoader(true)
+      }, 500)
     }
   }, []))
 
