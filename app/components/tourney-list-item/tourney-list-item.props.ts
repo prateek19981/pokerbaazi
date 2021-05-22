@@ -16,4 +16,5 @@ export interface TourneyListItemProps {
   onViewTapped?: (e: GestureResponderEvent) => boolean
   onPress?: () => void
   showTicket?: boolean
+  showNps?: boolean
 }

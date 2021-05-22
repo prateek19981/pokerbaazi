@@ -10,9 +10,11 @@ import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
 const torunamentCardIconUris = {
-  1: images['image_cash_card_icon'],
-  2: images['image_cup_icon'],
-  3: images['image_dart_icon'],
+  1: images['image_tournament_icon'],
+  2: images['image_sattelite_icon'],
+  3: images['image_bounty_icon'],
+  4: images['image_multiday_icon'],
+  5: images['image_timer_icon'],
 }
 
 const TourneyListItemComponent: Component<TourneyListItemProps> = (
@@ -30,6 +32,7 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
     onViewTapped,
     onPress,
     showTicket = true,
+    showNps = false,
   } = props
 
   const date = getDate(currentDate)
@@ -41,7 +44,10 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
         <CustomImage source={torunamentCardIconUris[gameCardIcon]} style={styles.RibbonIcon}/>
         <View style={[styles.ContentContainer, styles.Flex]}>
           <View style={styles.MainContent}>
-            <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+            <View style={styles.TournamentName}>
+              {showNps && <CustomImage source={images['image_nps_mini_logo']} style={styles.NPSIcon}/>}
+              <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+            </View>
             <View style={styles.ContentContainer}>
               <View>
                 <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>

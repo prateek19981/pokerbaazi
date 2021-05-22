@@ -113,12 +113,21 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   )
 
   const renderListItem = ({ item, index }) => {
+    let tournamentType = 1
+    if (item.multiDay !== 0)
+      tournamentType = 4
+    else if (item.bountyTournament)
+      tournamentType = 3
+    else if (item.timerTournament)
+      tournamentType = 5
+    else if (item.parentTournamentId !== 0)
+      tournamentType = 2
     return (
       <>
         { item.itemType === -1
           ? <TourneyListItem
             gameCardTitle={item.name}
-            gameCardIcon={Math.ceil(index % 2) + 1}
+            gameCardIcon={tournamentType}
             featured={item.featured}
             totalValue={item.winAmount}
             totalPlayersCount={item.playerCount}
@@ -141,6 +150,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
               })
             }}
             showTicket={true}
+            showNps={item.name && item.name.includes('NPS')}
           />
           : getSectionTitle(item.itemType)
         }

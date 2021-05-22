@@ -112,7 +112,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.black27,
-    width: '135%'
+    width: '130%'
   } as ViewStyle,
 
   ContentContainer: {
@@ -136,6 +136,17 @@ export const styles = StyleSheet.create({
     height: 34,
     marginHorizontal: 16,
   } as ImageStyle,
+
+  NPSIcon: {
+    width: 12,
+    height: 12,
+    marginRight: 3,
+    alignSelf: 'center'
+  } as ImageStyle,
+
+  TournamentName: {
+    flexDirection: 'row',
+  } as ViewStyle,
 
   ContentIcon: {
     position: 'absolute',
