@@ -1,12 +1,14 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Storybook } from '../../storybook'
-import { useStores } from '@models'
-import { Device, initBranch } from '@utils'
 import { Text, BackHandler, Alert, View, StatusBar } from 'react-native'
-import { IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+
+import { useStores } from '@models'
+import { Device } from '@utils'
+import { IconFooter, ScreenBlocker } from '@components'
+
+import { Storybook } from '../../storybook'
 import * as styles from './app-navigator.styles'
 
 import {
@@ -44,7 +46,6 @@ import {
   GuestRegisterInvite,
   GuestResetPassword,
   GuestResetPasswordSuccess,
-  GuestSplash,
   GuestVerifyMobile,
   GuestWelcome,
   GuestForgotPassword,
@@ -67,7 +68,6 @@ import {
   LobbyWinnersModal,
   LobbyHome,
   LobbyDrawer,
-  LobbyRewards,
   LobbyWinners,
   LobbyMore,
   LobbyMoreStub,
@@ -102,7 +102,6 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { colors } from '@theme'
 import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
 import { translate } from '@translate'
-import { NpsMusic } from '../components/nps-music/nps-music'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -272,7 +271,6 @@ const LobbyStackNavigator = observer((props) => {
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
-      <NpsMusic/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
     </>

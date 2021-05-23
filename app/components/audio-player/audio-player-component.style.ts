@@ -5,34 +5,25 @@ import { Device } from '../../utils/device'
 export const SPECIAL_SERIES_TABBAR_HEIGHT = Device.isAndroid ? 59 : 79
 
 export const styles = StyleSheet.create({
-  NpsMusic: {
+  ContainerMini: {
     flexDirection: 'row',
-    borderRadius: 20 * Device.tableScale,
-    alignSelf: 'center',
     alignItems: 'center',
-    zIndex: 10,
-    borderWidth: 1,
-    borderColor: colors.palette.whiteAD
-  } as ViewStyle,
-
-  HomeNpsMusic: {
     borderWidth: 1,
     borderRadius: 20 * Device.tableScale,
+    borderColor: colors.palette.whiteAD,
     backgroundColor: colors.palette.whiteO1,
   } as ViewStyle,
 
-  OtherScreen: {
-    borderWidth: 1,
-    borderRadius: 20 * Device.tableScale,
-  },
-
-  SpecialSeriesNpsMusic: {
+  ContainerLarge: {
     position: 'absolute',
-    borderWidth: 0,
-    borderRadius: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: 'row',
+    zIndex: 1
   } as ViewStyle,
 
-  NpsAnthemText: {
+  TitleTextMini: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
@@ -68,7 +59,7 @@ export const styles = StyleSheet.create({
     width: '100%',
   } as ViewStyle,
 
-  NpsIcon: {
+  Icon: {
     width: 30,
     height: 30
   } as ImageStyle,
@@ -87,19 +78,19 @@ export const styles = StyleSheet.create({
     paddingVertical: 10
   },
 
-  NpsIconWrapper: {
+  IconWrapper: {
     flexDirection: 'row',
     alignItems: 'center'
   } as ViewStyle,
 
-  NpsAnthemBiggerText: {
+  TitleTextLarge: {
     fontSize: 18,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     marginLeft: 30
   } as TextStyle,
 
-  NpsIconView: {
+  IconView: {
     backgroundColor: colors.palette.grayA5,
     borderRadius: 4,
     padding: 5

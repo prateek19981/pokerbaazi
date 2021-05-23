@@ -10,10 +10,10 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { AudioPlayerComponent } from '@components'
 import CardsData from './components/main-card/main-card-data.json'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
-import { NpsMusicPlaceholder } from '../../components/nps-music/nps-music-placeholder'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -170,6 +170,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     navigation.navigate('UserNotifications')
   }
 
+  const navigateToSpecialSeries = () => {
+    navigation.navigate('SpecialSeries')
+  }
+
   const getRightComponent = () => (
     <>
       <TouchableOpacity onPress={() => navigateToCashier()}>
@@ -184,13 +188,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       </TouchableOpacity>
     </>
   )
+  const getCenterComponent = () => (
+    <AudioPlayerComponent
+      audio={'npsMusic'}
+      loops={-1}
+      playerType={'mini'}
+      onPress={navigateToSpecialSeries}
+      tag={'HOME'}
+    />
+  )
 
   return (
     <View style={styles.Container}>
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
-      <ScreenHeader rightComponent={getRightComponent()} centerComponent={<NpsMusicPlaceholder/>} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
+      <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
       <CardView
         style={[
           styles.Card,

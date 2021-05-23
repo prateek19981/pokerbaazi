@@ -3,23 +3,26 @@ import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, LoadProgress, ScreenHeader, useNpsTabBarHeight } from '@components'
+import { CustomImage, LoadProgress, ScreenHeader, AudioPlayerComponent } from '@components'
 import { styles } from './info.style'
 import { colors } from '@theme'
 import FastImage from 'react-native-fast-image'
 import { useStores } from '@models'
 import CountDown from './components/countdown'
 import { useNavigation } from '@react-navigation/core'
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
-export interface SpecialSeriesInfoProps {}
+import { prop } from 'ramda'
 
-export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(() => {
-  const tabBarHeight = useBottomTabBarHeight()
+export interface SpecialSeriesInfoProps {
+  specialSeriesId: string
+}
+
+export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((props) => {
   const store = useStores()
-  useNpsTabBarHeight(tabBarHeight)
   const navigation = useNavigation()
-  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+
+  const { specialSeriesId } = props
+  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
   const info = tabsInfo?.info
 
   if (!info && !isLoading) {
@@ -32,6 +35,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (

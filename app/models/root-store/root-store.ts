@@ -61,8 +61,15 @@ import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
 import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
+import { AudioPlayerModel } from '../audio-player/audio-player'
 
 const rootStoreProps = {
+  NavigationState: types.frozen({ state: null }),
+  ToasterStore: types.optional(ToasterStore, {}),
+  AppConfigStore: types.optional(AppConfigModel, AppConfigData),
+  AppBannersStore: types.optional(AppBannersModel, {}),
+  AudioPlayerStore: types.optional(AudioPlayerModel, {}),
+
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
   BalanceStore: types.optional(BalanceModel, BalanceStoreData),
   CashierStore: types.optional(CashierModel, CashierData),
@@ -90,8 +97,6 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneyListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
-  NavigationState: types.frozen({ state: null }),
-  ToasterStore: types.optional(ToasterStore, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
@@ -99,8 +104,6 @@ const rootStoreProps = {
   MyCareerStore: types.optional(MyCareerModel, MyCareerData),
   TwoStepStatusStore: types.optional(TwoFactorStore, {}),
   ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData),
-  AppConfigStore: types.optional(AppConfigModel, AppConfigData),
-  AppBannersStore: types.optional(AppBannersModel, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {})
 }
 

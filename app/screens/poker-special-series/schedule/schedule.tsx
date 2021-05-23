@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, LoadProgress, ScreenHeader, useNpsTabBarHeight } from '@components'
+import { AudioPlayerComponent, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './schedule.style'
 import FastImage from 'react-native-fast-image'
 import { useStores } from '@models'
@@ -10,7 +10,6 @@ import { Animated, SectionList, Text, View } from 'react-native'
 import { ScheduleListItem } from './components/list-item'
 import { colors, Icon } from '@theme'
 import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 const filters = [
   { title: 'schedule', name: 'Schedule' },
@@ -22,15 +21,13 @@ const ANIMATION_DURATION = 150
 export interface SpecialSeriesScheduleProps {}
 
 export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = observer(() => {
-  const tabBarHeight = useBottomTabBarHeight()
   const store = useStores()
-  useNpsTabBarHeight(tabBarHeight)
-  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
+  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
   const schedule = tabsInfo?.schedule
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'schedule' ? 1 : 0))).current
   const [filterSelected, setFilter] = useState('schedule')
 
-  const _renderListItem = ({ item, index }) => {
+  const renderListItem = ({ item, index }) => {
     return (
       <ScheduleListItem
         gameCardTitle={item.name}
@@ -90,6 +87,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
+      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (
@@ -120,7 +118,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
             sections={listData()}
             bounces={true}
             overScrollMode={'always'}
-            renderItem={_renderListItem}
+            renderItem={renderListItem}
             maxToRenderPerBatch={10}
             keyExtractor={item => item.name}
             stickySectionHeadersEnabled={false}

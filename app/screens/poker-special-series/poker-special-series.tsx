@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import React, { useCallback, useEffect } from 'react'
+import React, { Component, FunctionComponent, ReactNode, useCallback, useEffect } from 'react'
 import * as styles from '../../navigation/app-navigator.styles'
 import { IconFooter } from '@components'
 import { Text } from 'react-native'
@@ -9,7 +9,6 @@ import { Offers } from './offers/offers'
 import { Leaderboard } from './leaderboard/leaderboard'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { useStores } from '@models'
-import { NpsMusicPlaceholder } from '../../components/nps-music/nps-music-placeholder'
 
 const SpecialSeriesTabs = createBottomTabNavigator()
 
@@ -19,17 +18,7 @@ interface SpecialSeriesProps {
     }
 }
 
-const apiConfigKeys = {
-  "1": "APP_SPECIAL_SERIES",
-  "2": "APP_IMPS_SERIES"
-}
-
-const screenPrefix = {
-  "1": 'SpecialSeries',
-  "2": 'ImpsSeries'
-}
-
-const tabs = [
+const tabs: any[] = [
   { component: Info, icon: 'special-info', label: 'Info' },
   { component: Schedule, icon: 'special-schedule', label: 'Schedule' },
   { component: Offers, icon: 'special-offers', label: 'Offers' },
@@ -39,19 +28,20 @@ const tabs = [
 export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observer((props) => {
   const store = useStores()
   const { params = { } } = props.route
-  const { specialSeriesId = "1" } = params
+  const { specialSeriesId = '1' } = params
   const { getProfileDetails } = store.UserStore
-  const isNps = specialSeriesId === "1"
+  const { prefix } = store.PokerSpecialSeriesStore
 
   useEffect(() => {
     (async () => {
-      await getProfileDetails("Cashier", ['personal_info'])
-      store.PokerSpecialSeriesStore.fetchSpecialSeries(apiConfigKeys[specialSeriesId])
+      await getProfileDetails('Cashier', ['personal_info'])
+      store.PokerSpecialSeriesStore.fetchSpecialSeries(specialSeriesId)
     })()
     return () => {
       store.PokerSpecialSeriesStore.setLoading(true)
     }
   }, [])
+
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = focused => ({
       color: focused ? styles.tabBarOptions.tabBarActiveTintColor : styles.tabBarOptions.tabBarInactiveTintColor,
@@ -65,16 +55,16 @@ export const SpecialSeries: React.FunctionComponent<SpecialSeriesProps> = observ
 
   return (
     <>
-      {isNps && <NpsMusicPlaceholder placeholderType='nps' />}
       <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} >
         {
           tabs.map((tab) => (
             <SpecialSeriesTabs.Screen
               key={tab.label}
-              name={screenPrefix[specialSeriesId] + tab.label}
-              component={tab.component}
+              name={prefix + tab.label}
               options={getTabOptions(tab.icon, tab.label)}
-            />
+            >
+              {() => <tab.component specialSeriesId={specialSeriesId} />}
+            </SpecialSeriesTabs.Screen>
           ))
         }
       </SpecialSeriesTabs.Navigator>

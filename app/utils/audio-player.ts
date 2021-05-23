@@ -6,31 +6,38 @@ import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../services/sentry'
 
 const sounds = {
-  check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), count: 1 },
-  fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), count: 1 },
-  betChips: { file: require('../screens/poker-table-view/assets/sounds/player-action-bet.mp3'), count: 1 },
-  chipCollection: { file: require('../screens/poker-table-view/assets/sounds/chip-collection.mp3'), count: 1 },
-  chipDistribution: { file: require('../screens/poker-table-view/assets/sounds/chip-distribution.mp3'), count: 1 },
-  playerTurn: { file: require('../screens/poker-table-view/assets/sounds/player-turn-act.mp3'), count: 1 },
-  timeEnding: { file: require('../screens/poker-table-view/assets/sounds/player-turn-extra-time.mp3'), count: 1 },
-  cardsDeal: { file: require('../screens/poker-table-view/assets/sounds/card-deal.mp3'), count: 1 },
-  flipCard: { file: require('../screens/poker-table-view/assets/sounds/card-deal-flip-card.mp3'), count: 1 },
-  flop: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), count: 1 },
-  turn: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), count: 1 },
-  river: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), count: 1 },
-  raiseBar: { file: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'), count: 5 },
+  check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
+  fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
+  betChips: { file: require('../screens/poker-table-view/assets/sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
+  chipCollection: { file: require('../screens/poker-table-view/assets/sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
+  chipDistribution: { file: require('../screens/poker-table-view/assets/sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
+  playerTurn: { file: require('../screens/poker-table-view/assets/sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
+  timeEnding: { file: require('../screens/poker-table-view/assets/sounds/player-turn-extra-time.mp3'), title: 'Time Ending', icon: '', count: 1 },
+  cardsDeal: { file: require('../screens/poker-table-view/assets/sounds/card-deal.mp3'), title: 'Deal Cards', icon: '', count: 1 },
+  flipCard: { file: require('../screens/poker-table-view/assets/sounds/card-deal-flip-card.mp3'), title: 'Flip Card', icon: '', count: 1 },
+  flop: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Flop', icon: '', count: 1 },
+  turn: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
+  river: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
+  raiseBar: { file: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
+  npsMusic: { file: require('../components/audio-player/assets/nps-anthem.mp3'), title: 'NPS Anthem', icon: 'image_nps_music_icon', count: 1 },
 }
+
+export type SoundType = keyof typeof sounds
 
 class Sound {
   adapters: RNSound[] = []
   playing: boolean[] = []
   filepath: string
+  title: string
+  icon: string
 
-  load(source, count) {
+  load(source, title, icon, count) {
     return new Promise((resolve, reject) => {
       // Fix CodePush
       const asset = resolveAssetSource(source)
       this.filepath = asset ? asset.uri.replace('file://', '') : source
+      this.title = title
+      this.icon = icon
       let soundsLoadedCount = 0
       for (let i = 0; i < count; i++) {
         this.playing[i] = false
@@ -64,6 +71,38 @@ class Sound {
       }
       this.playing[indexOfFreeSoundAdapter] = false
     }
+  }
+
+  getTitle() {
+    return this.title
+  }
+
+  getIcon() {
+    return this.icon
+  }
+
+  play() {
+    this.adapters[0].play()
+    return this.adapters[0]
+  }
+
+  async pause() {
+    return new Promise(resolve => this.adapters[0].pause(resolve))
+  }
+
+  async getProgress() {
+    return new Promise(resolve => this.adapters[0].getCurrentTime(resolve))
+  }
+
+  getTotalDuration() {
+    return this.adapters[0].getDuration()
+  }
+
+  // -1 => Infinite loops
+  //  0 => Play once
+  // >0 => number of loops
+  setNumberOfLoops(loops: number) {
+    this.adapters[0].setNumberOfLoops(loops)
   }
 
   async stop(adapter? : RNSound) {
@@ -104,13 +143,13 @@ class Sound {
 
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 
-const loadSound = async (id: string, source?: string | number, count = 1): Promise<void | Sound> => {
+const loadSound = async (id: SoundType, source?: string | number, title?: string, icon?: string, count = 1): Promise<void | Sound> => {
   if (!config.ENABLE_AUDIO) return null
   if (assets[id]) {
     return assets[id]
   }
   const sound: Sound = new Sound()
-  assets[id] = sound.load(source, count)
+  assets[id] = sound.load(source, title, icon, count)
     .then(() => {
       assets[id] = sound
     })
@@ -130,10 +169,10 @@ const unloadSounds = async () => {
 
 const loadSounds = async (sounds) => {
   const keys = Object.keys(sounds)
-  await Promise.all(keys.map(id => loadSound(id, sounds[id].file, sounds[id].count)))
+  await Promise.all(keys.map((id: SoundType) => loadSound(id, sounds[id].file, sounds[id].title, sounds[id].icon, sounds[id].count)))
 }
 
-export const playSound = async (id: string, force = false): Promise<Sound | void> => {
+export const playSound = async (id: SoundType, force = false): Promise<Sound | void> => {
   try {
 
     if (assets[id]) {
@@ -150,6 +189,10 @@ export const playSound = async (id: string, force = false): Promise<Sound | void
   }
 }
 
+export const getAudioManager = (id: SoundType): Sound => {
+  return assets[id] as Sound
+}
+
 export const initSounds = async () => {
   await loadSounds(sounds)
 }
@@ -159,4 +202,5 @@ export const AudioPlayer = {
   unloadSounds,
   loadSounds,
   playSound,
+  getAudioManager,
 }

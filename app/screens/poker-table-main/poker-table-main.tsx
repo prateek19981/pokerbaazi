@@ -144,6 +144,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       (async () => {
+        store.AudioPlayerStore.setForcePause(true)
         const openTableIds = (props?.route?.params?.openTableIds) || []
         console.log(Date.now(), 'PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
@@ -164,6 +165,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           }
         }
       })()
+
+      return () => {
+        store.AudioPlayerStore.setForcePause(false)
+      }
+
     }, [props?.route?.params?.openTableIds])
   )
 
