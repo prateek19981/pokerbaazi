@@ -348,7 +348,6 @@ const trackCustomEventCleverTap = async (authDetails: any, eventName: string, ev
 
 export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {
   trackCustomEventFirebase(authDetails, eventName, eventData)
-  trackCustomEventCleverTap(authDetails, eventName, eventData)
 }
 
 export const trackScreenView = async (screenView: string) => {
