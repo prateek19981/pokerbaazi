@@ -141,7 +141,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
         if (_time === 0) {
           const timeInMin = startTime.diff(currentTime, 'minutes')
           time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
-          alreadyStarted = true
+          alreadyStarted = timeInMin <= 0
         } else if (_time < 0) {
           time = `${24 + _time}h`
         } else {
@@ -160,7 +160,7 @@ export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = ob
             time = `${timeInHrs}h`
           } else {
             time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
-            alreadyStarted = true
+            alreadyStarted = timeInMin <= 0
           }
         }
 
