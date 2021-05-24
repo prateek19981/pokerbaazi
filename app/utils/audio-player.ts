@@ -105,6 +105,11 @@ class Sound {
     this.adapters[0].setNumberOfLoops(loops)
   }
 
+  // Set time in seconds
+  setCurrentTime(time: number) {
+    this.adapters[0].setCurrentTime(time)
+  }
+
   async stop(adapter? : RNSound) {
     try {
       if (adapter) {

@@ -70,6 +70,9 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   useEffect(() => {
     (async () => {
       await playPauseMusic(isPlaying && !forcePause)
+      if (currentTime === 0) {
+        await audioManager.current?.setCurrentTime(0)
+      }
     })()
   }, [isPlaying, forcePause])
 
