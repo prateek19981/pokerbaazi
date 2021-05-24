@@ -155,6 +155,20 @@ const App: React.FunctionComponent = observer(() => {
 
   }, [isLoggedIn])
 
+  const startApp = async () => {
+    try {
+      starterRef.current.updateInitStatus('Logging you in')
+      await appCheckSession()
+
+      starterRef.current.updateInitStatus('')
+      setCanRenderNav(true)
+
+    } catch (err) {
+      Sentry.log(`'[appCheckSession]': ${err}`)
+      console.log('[appCheckSession]', err)
+      starterRef.current.disconnect()
+    }
+  }
   useEffect(() => {
 
     (async () => {
@@ -172,18 +186,7 @@ const App: React.FunctionComponent = observer(() => {
           const appShouldUpdate = await starterRef.current.checkForUpdate()
 
           if (!appShouldUpdate) {
-            try {
-              starterRef.current.updateInitStatus('Logging you in')
-              await appCheckSession()
-
-              starterRef.current.updateInitStatus('')
-              setCanRenderNav(true)
-
-            } catch (err) {
-              Sentry.log(`'[appCheckSession]': ${err}`)
-              console.log('[appCheckSession]', err)
-              starterRef.current.disconnect()
-            }
+            await startApp()
           }
         }
 
@@ -245,7 +248,7 @@ const App: React.FunctionComponent = observer(() => {
             )}
             <Toaster />
             <AudioPlayerComponent playerType={'hidden'}/>
-            <AppStarter ref={starterRef} onRendered={handleStarterRendered} />
+            <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
           </SafeAreaProvider>
         </RootStoreProvider>

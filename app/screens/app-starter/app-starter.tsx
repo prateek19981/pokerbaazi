@@ -185,7 +185,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const onLaterPress = useCallback(async () => {
     setShowUpdateModal(false)
-    hide()
+    props.onUpdateLaterPress && props.onUpdateLaterPress()
   }, [])
 
   const checkForUpdate = useCallback(async () => {
