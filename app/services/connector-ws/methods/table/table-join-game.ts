@@ -30,7 +30,8 @@ function getUserNotesInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { joinSeat: { }, timestamp: 0 }
+  const result = { joinSeat: { }, timestamp: null }
+
   const isCity = this.parseString(source.city) && this.parseString(source.city) !== 'none'
   const location = `${isCity ? this.parseString(source.city) : ''}${
     this.parseString(source.state) && this.parseString(source.state) !== 'none'
@@ -61,10 +62,6 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
-
-  // if (!source.playAllowed) {
-  //   result.showPostBlindCheckbox = true
-  // }
 
   return result
 }
@@ -123,6 +120,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 
   const shiftSeats = { userSeatId: null, timestamp: 0 }
   const handStrengthMeterState: any = { }
+
   const joinSeatDetails = getJoinSeatInfo.call(this, response)
 
   shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
@@ -138,6 +136,12 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-player-show', joinSeatDetails)
 
   if (this.parseInt(source.userId) === session.USER_ID) {
+    const userSeatedState: any = { }
+
+    userSeatedState.userSeated = true
+    userSeatedState.timestamp = null
+
+    this.fireAnimationEvent('table-user-seated', userSeatedState)
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
     this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
   }
