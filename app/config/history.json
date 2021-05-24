@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-05-24T16:10:14.989Z",
+    "version": "2.0.331+staging-test.soft",
+    "changes": [
+      "NPS music issue fixed",
+      "App update issue fixed"
+    ]
+  },
+  {
     "time": "2021-05-24T13:21:57.410Z",
     "version": "2.0.330+staging-prod.soft.force",
     "changes": [
