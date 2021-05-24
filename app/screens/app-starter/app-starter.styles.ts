@@ -11,7 +11,7 @@ const deviceWidth = Device.windowWidth
 const deviceHeight = Device.windowHeight
 
 export const LOGO_TRANSLATE_Y = FOOTER_CONTAINER_HEIGHT / 2
-const isSplashDark = false
+const isSplashDark = true
 export const STARTER_COLOR = isSplashDark ? colors.palette.white : colors.palette.black00
 
 export const styles = StyleSheet.create({
