@@ -130,11 +130,11 @@ export const HomeTourneyFilterModel = types
       }
 
       return (
-        (self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
+        ((self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
         (self.categoryUpcoming && checkUpcomingTorney(item)) ||
         (self.categoryStarted && item.status === TourneyStatus.started) ||
-        (self.categoryFinished && item.status === TourneyStatus.finished) ||
-        (self.categoryHideSatellites && !item.type.includes(TourneyType.satellite))
+        (self.categoryFinished && item.status === TourneyStatus.finished)) &&
+        (!self.categoryHideSatellites || !item.type.includes(TourneyType.satellite))
       )
     },
 

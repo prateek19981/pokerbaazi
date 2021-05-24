@@ -11,7 +11,7 @@ import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
 import { Device, initImages, initSounds, appTrackingTransparency, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage, AndroidPermissions } from '@utils'
-import { ScreenshotShareModal, Toaster } from '@components'
+import { AudioPlayerComponent, ScreenshotShareModal, Toaster } from '@components'
 import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
@@ -244,6 +244,7 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <Toaster />
+            <AudioPlayerComponent playerType={'hidden'}/>
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} />
             <ScreenshotShareModal ref={screenshotShareModalRef} />
           </SafeAreaProvider>

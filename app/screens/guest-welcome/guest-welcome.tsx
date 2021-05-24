@@ -40,7 +40,6 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   useEffect(() => {
     (async () => {
-      console.log('Going to initialise branch from GuestWelcome')
       branchUnsubscribe.current = await initBranch(navigation, false)
     })()
     return branchUnsubscribe.current

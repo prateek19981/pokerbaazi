@@ -12,7 +12,7 @@ import { CustomImage } from '../custom-image/custom-image'
 import { styles } from './audio-player-component.style'
 
 interface NpsMusicPlaceholderProps {
-  playerType?: "mini" | 'large'
+  playerType?: "mini" | 'large' | 'hidden'
   audio?: SoundType
   loops?: number,
   tag?: string
@@ -29,6 +29,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   const { playerType = 'mini', audio = 'npsMusic', loops = -1, tag, onPress } = props
   const { title, isPlaying, forcePause, totalDuration, currentTime, currentAudioPlaying } = store.AudioPlayerStore
 
+  const isHidden = playerType === 'hidden'
   const isMiniPlayer = playerType === 'mini'
 
   const animatedCircularRef = useRef(null)
@@ -82,7 +83,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useEffect(() => {
     (async() => {
-      if (audio) {
+      if (audio && !isHidden) {
         if (audio !== store.AudioPlayerStore.currentAudioPlaying && audioAdapter.current) {
           await audioManager.current?.stop(audioAdapter.current)
           store.AudioPlayerStore.setCurrentAudioPlaying(audio)
@@ -93,7 +94,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
           store.AudioPlayerStore.setTitle(audioManager.current.getTitle())
           store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.current.getTotalDuration()))
-          await playPauseMusic(isPlaying)
+          await playPauseMusic(isPlaying && !forcePause)
         }
       }
     })()
@@ -108,7 +109,9 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     }
   }, [])
 
-  if (isMiniPlayer) {
+  if (isHidden) {
+    return null
+  } else if (isMiniPlayer) {
     return (
       <View style={styles.ContainerMini}>
         <TouchableOpacity activeOpacity={0.6} onPress={togglePlayingStatus} style={styles.CircularWrapper}>
