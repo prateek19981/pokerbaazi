@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-05-24T03:21:09.214Z",
+    "version": "2.0.324+staging-prod.soft.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-05-24T03:10:44.479Z",
     "version": "2.0.323+staging-test.soft.force",
     "changes": [
