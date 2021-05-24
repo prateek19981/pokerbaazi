@@ -40,16 +40,16 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   const playPauseMusic = async (play: boolean) => {
     if (play) {
-      audioAdapter.current = audioManager.current.play()
+      audioAdapter.current = audioManager.current?.play()
     } else {
-      await audioManager.current.pause()
+      await audioManager.current?.pause()
     }
   }
 
   const addProgressListener = () => {
     if (!progressInterval.current) {
       progressInterval.current = setInterval(async() => {
-        const progress = Math.round(await audioManager.current.getProgress() as number)
+        const progress = Math.round(await audioManager.current?.getProgress() as number)
         store.AudioPlayerStore.setCurrentTime(progress)
       }, 1000)
     }
@@ -84,15 +84,17 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     (async() => {
       if (audio) {
         if (audio !== store.AudioPlayerStore.currentAudioPlaying && audioAdapter.current) {
-          await audioManager.current.stop(audioAdapter.current)
+          await audioManager.current?.stop(audioAdapter.current)
           store.AudioPlayerStore.setCurrentAudioPlaying(audio)
         }
         audioManager.current = AudioPlayer.getAudioManager(audio)
-        audioManager.current.setNumberOfLoops(loops)
+        if (audioManager.current) {
+          audioManager.current.setNumberOfLoops(loops)
 
-        store.AudioPlayerStore.setTitle(audioManager.current.getTitle())
-        store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.current.getTotalDuration()))
-        await playPauseMusic(isPlaying)
+          store.AudioPlayerStore.setTitle(audioManager.current.getTitle())
+          store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.current.getTotalDuration()))
+          await playPauseMusic(isPlaying)
+        }
       }
     })()
   }, [])
