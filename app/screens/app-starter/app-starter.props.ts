@@ -12,4 +12,5 @@ export default interface IntroScreenProps {
   ref: Ref<IntroScreenRef>
   onFinished?: () => void
   onRendered?: () => void
+  onUpdateLaterPress?: () => void
 }
