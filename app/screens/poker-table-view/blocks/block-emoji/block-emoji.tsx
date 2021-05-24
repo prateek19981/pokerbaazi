@@ -1,11 +1,10 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, View, TouchableOpacity } from 'react-native'
+import { Animated, Easing, TouchableOpacity } from 'react-native'
 import { LottieView } from '@components'
 // FIXME: Animation should not depend on modal preset
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
-import { config } from '@config'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
 const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
@@ -14,18 +13,23 @@ const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
     const { point, seatId, onPressEmoji } = props
 
-    const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
-    const lottieRef = useRef([]).current
-
     const [emojiSource, setEmojiSource] = useState({
       lottieSource: Preset.lottie[0].source,
       stubImage: Preset.lottie[0].image,
       selfEmoji: false,
     })
+
+    const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
 
+    // Using scale here to show and hide lotties instead of setNativeProps because of crash on some android devices.
+    // https://github.com/airbnb/lottie-android/issues/1387
+    // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
+
+    const scale = useRef(new Animated.Value(0)).current
+
     const anim = useMemo(() => {
-      const transform = [{ translateX: point.x }, { translateY: point.y }]
+      const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
       return {
         transform,
       }
@@ -45,7 +49,7 @@ const Emoji = memo(
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none', style: { position: 'relative' } })
+      scale.setValue(0)
     }).current
 
     const fadeOutEmoji = () => {
@@ -69,7 +73,7 @@ const Emoji = memo(
 
     const showEmoji = useRef(() => {
       opacity.stopAnimation()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      scale.setValue(1)
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
@@ -82,10 +86,7 @@ const Emoji = memo(
     return (
       <AnimatedTouchable
         onPress={_onPressEmoji}
-        ref={ref => {
-          emojiAnimatedContainerRef[seatId] = ref
-        }}
-        style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity: opacity }]}
+        style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
         activeOpacity={1}
       >
         <LottieView
