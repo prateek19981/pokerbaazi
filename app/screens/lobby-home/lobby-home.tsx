@@ -193,13 +193,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     </>
   )
   const getCenterComponent = () => (
-    <AudioPlayerComponent
-      audio={'npsMusic'}
-      loops={-1}
-      playerType={'mini'}
-      onPress={navigateToSpecialSeries}
-      tag={'HOME'}
-    />
+    <AudioPlayerComponent playerType={'mini'} onPress={navigateToSpecialSeries} />
   )
 
   return (

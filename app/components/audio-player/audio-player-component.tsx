@@ -26,7 +26,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   const store = useStores()
 
-  const { playerType = 'mini', audio = 'npsMusic', loops = -1, tag, onPress } = props
+  const { playerType = 'mini', audio, loops = -1, tag, onPress } = props
   const { title, isPlaying, forcePause, totalDuration, currentTime, currentAudioPlaying } = store.AudioPlayerStore
 
   const isHidden = playerType === 'hidden'
@@ -39,11 +39,13 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     store.AudioPlayerStore.setPlaying(!isPlaying)
   }
 
-  const playPauseMusic = async (play: boolean) => {
-    if (play) {
-      audioAdapter.current = audioManager.current?.play()
-    } else {
-      await audioManager.current?.pause()
+  const playPauseMusic = async (play: boolean, force = false) => {
+    if (isHidden || force) {
+      if (play) {
+        audioAdapter.current = audioManager.current?.play()
+      } else {
+        await audioManager.current?.pause()
+      }
     }
   }
 
@@ -70,9 +72,6 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   useEffect(() => {
     (async () => {
       await playPauseMusic(isPlaying && !forcePause)
-      if (currentTime === 0) {
-        await audioManager.current?.setCurrentTime(0)
-      }
     })()
   }, [isPlaying, forcePause])
 
@@ -86,19 +85,20 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useEffect(() => {
     (async() => {
-      if (audio && !isHidden) {
+      if (audio) {
         if (audio !== store.AudioPlayerStore.currentAudioPlaying && audioAdapter.current) {
           await audioManager.current?.stop(audioAdapter.current)
           store.AudioPlayerStore.setCurrentAudioPlaying(audio)
         }
         audioManager.current = AudioPlayer.getAudioManager(audio)
         if (audioManager.current) {
-          audioManager.current.setNumberOfLoops(loops)
+          // audioManager.current.setNumberOfLoops(loops)
 
           store.AudioPlayerStore.setTitle(audioManager.current.getTitle())
           store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.current.getTotalDuration()))
-          await playPauseMusic(isPlaying && !forcePause)
         }
+      } else if (audioManager.current) {
+        await playPauseMusic(isPlaying && !forcePause, true)
       }
     })()
   }, [])
@@ -108,6 +108,9 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
       if (progressInterval.current) {
         clearInterval(progressInterval.current)
         progressInterval.current = null
+      }
+      if (isMiniPlayer) {
+        audioManager.current.stop(audioAdapter.current)
       }
     }
   }, [])

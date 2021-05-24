@@ -54,8 +54,7 @@ export async function initStore() {
           emojiUsed: snapshot.PokerTables.emojiUsed
         },
         AppBannersStore: snapshot.AppBannersStore,
-        AppConfigStore: snapshot.AppConfigStore,
-        AudioPlayerStore: snapshot.AudioPlayerStore
+        AppConfigStore: snapshot.AppConfigStore
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })

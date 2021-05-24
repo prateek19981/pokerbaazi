@@ -247,7 +247,7 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <Toaster />
-            <AudioPlayerComponent playerType={'hidden'}/>
+            <AudioPlayerComponent playerType={'hidden'} audio={'npsMusic'}/>
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
           </SafeAreaProvider>
