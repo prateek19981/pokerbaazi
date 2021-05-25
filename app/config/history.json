@@ -1,5 +1,18 @@
 [
   {
+    "time": "2021-05-25T12:04:45.725Z",
+    "version": "2.0.337+release.hard.force",
+    "changes": [
+      "Lockdown Goals ✅ Our app is now a lean, mean poker machine - 30% smaller in size! 🏃‍♀️🏃‍♂️",
+      "Every 🏅-ist needs a killer theme 🎵 and we’ve got yours - the NPS Anthem is live in the app along with its video 👨‍🎤👩‍🎤",
+      "One must learn from the best - especially their competition. Tournament history of opponents is now a part of player stats - start making notes 🗒️🗒️",
+      "We don’t need a therapist to resolve these issues - Cash limits in responsible gaming and leaderboards are now optimised and well adjusted 👨‍⚕️👩‍⚕️",
+      "The next time your CA drills you - be prepared with the details. You can now filter your transactions by year 🗓️🗓️"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.337.apk"
+  },
+  {
     "time": "2021-05-25T10:11:04.604Z",
     "version": "2.0.336+staging-prod.soft.force",
     "changes": [
