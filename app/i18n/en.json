@@ -224,6 +224,7 @@
     "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time."
   },
   "authApi": {
+    "authTokenExpired": "Session expired. Please log in again",
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
     "getGameTokenNotPresent": "Invalid session. Please log in again",
     "lobbyConnectionFailed": "Session expired. Please log in again",

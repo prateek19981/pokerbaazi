@@ -57,7 +57,7 @@ const authSessionActions = (self) => ({
 
   init: flow(function* () {
     yield initFirebase(config)
-    ApiService.init() // Initialize ApiService
+    ApiService.init(self.rootStore) // Initialize ApiService
   }),
 
   login: flow(function* () {
@@ -84,10 +84,12 @@ const authSessionActions = (self) => ({
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
-          const firebaseIdToken = yield user.getIdToken(force)
 
-          ApiService.getInstance(firebaseIdToken) // Initialize ApiService
           try {
+            // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
+            const firebaseIdToken = yield user.getIdToken(force)
+            ApiService.getInstance(firebaseIdToken) // Initialize ApiService
+
             let userSessionData = null
             let gameAuthToken = ''
             if (!force) {
@@ -214,8 +216,10 @@ const authSessionActions = (self) => ({
           } catch (error) {
             Sentry.log(`Get game token failed :${error}`)
             // console.log('Failed to fetch game token', error.code, error.message)
-            // FIXME: Need to remove hardcoded false flag
-            if (!Device.isRelease && error.message) {
+            if (error?.code === 'auth/user-token-expired') {
+              // Token expired/invalidated from backend, showing custom message
+              self.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            } else if (!Device.isRelease && error.message) {
               self.rootStore.ToasterStore.addSnackbar(error.message, SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
             } else {
               self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
