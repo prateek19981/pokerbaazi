@@ -11,7 +11,6 @@ import { MainCardProps } from './main-card.props'
 // import Presets from './main-card.presets'
 import Presets from './main-card-data.json'
 
-// @ts-ignore
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'

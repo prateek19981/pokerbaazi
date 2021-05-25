@@ -1,22 +1,26 @@
 import { TableConnector } from '@services'
 import { Sentry } from '../../../sentry'
 
-// @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
-  else { Sentry.log(`Not found rank in RoundResponse: ${JSON.stringify({ rank })}`) }
+  else {
+    Sentry.log(`Not found rank in RoundResponse: ${JSON.stringify({ rank })}`)
+    return null
+  }
 }
 
-// @ts-ignore
 function getCardSuit(this: TableConnector, suit: string) {
   if (suit === 'heart') return 'H'
   else if (suit === 'spade') return 'S'
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
-  else { Sentry.log(`Not found suit in RoundResponse: ${JSON.stringify({ suit })}`) }
+  else {
+    Sentry.log(`Not found suit in RoundResponse: ${JSON.stringify({ suit })}`)
+    return null
+  }
 }
 
 function getFormattedCards(this: TableConnector, cards: any) {
