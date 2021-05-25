@@ -197,6 +197,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
         resValue "string", "clevertap_token", '632-bc6"'
       }
 
@@ -219,6 +220,7 @@ android {
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
         resValue "string", "clevertap_token", '"TEST-632-bca"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       }
 
       stagingProd {
@@ -245,6 +247,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
         resValue "string", "clevertap_token", '"632-bc6"'
       }
 
@@ -273,6 +276,7 @@ android {
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
         resValue "string", "clevertap_token", '"TEST-632-bca"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       }
 
       release {
@@ -296,6 +300,7 @@ android {
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
         resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
         resValue "string", "clevertap_token", '"632-bc6"'
       }
     }
@@ -333,7 +338,7 @@ dependencies {
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
     implementation 'com.netcore.android:smartech-sdk:3.1.4'
     implementation 'com.netcore.android:smartech-nudges:8.5.3'
-
+    compile 'com.facebook.android:facebook-share:[5,6)'
     implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
     //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
     implementation 'com.android.installreferrer:installreferrer:2.2'

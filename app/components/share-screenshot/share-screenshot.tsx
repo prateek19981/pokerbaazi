@@ -1,21 +1,23 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useRef, useState, useMemo } from 'react'
+import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { IconWidth, styles } from './share-screenshot.styles'
+import { styles } from './share-screenshot.styles'
 import { ScreenshotShareModalProps } from './share-screenshot.props'
-import { colors, Icon } from '@theme'
-import { CustomImage } from '../custom-image/custom-image'
 import { Device } from '@utils'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { ShareDialog } from 'react-native-fbsdk-next'
+import Facebook from './assets/facebook-icon.svg'
+import Twitter from './assets/twitter-icon.svg'
+import Whatsapp from './assets/whatsapp-icon.svg'
+import Instagram from './assets/instagram-icon.svg'
 
 export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModalProps, ref) => {
   const shareScreenshotModalRef = useRef(null)
   const footerRef = useRef(null)
-  const [imageUri, setImageUri] = useState('')
   const shareOptions = useRef({
-    title: 'Share Title',
+    title: 'PokerBaazi.com',
     url: '',
     type: 'image/jpeg',
   })
@@ -32,13 +34,15 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     captureScreen().then(uri => {
       console.log('screenshot captured by view-shot')
       shareOptions.current.url = Device.isAndroid ? 'file://' + uri : uri
-      setImageUri(shareOptions.current.url)
       show()
     })
   }).current
 
-  const shareScreenshot = useRef(() => {
-    Share.open(shareOptions.current)
+  const shareScreenshot = useRef((social?: string) => {
+    const options = { ...shareOptions.current, social }
+    !options.social && delete options.social
+    const shareType = options.social ? 'shareSingle' : 'open'
+    Share[shareType](options)
       .then(res => {
         hide()
         console.log(res)
@@ -48,11 +52,37 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
       })
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, captureScreenshot }))
+  const shareScreenshotFacebook = useRef(() => {
+    ShareDialog.canShow({
+      contentType: 'photo',
+      photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
+    }).then((canShow) => {
+      console.log('canShow', canShow)
+      if (canShow) {
+        ShareDialog.show({
+          contentType: 'photo',
+          photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
+        })
+      }
+    })
+      .catch(err => {
+        err && console.log(err)
+      })
+  }).current
 
-  // const screenshotImage = useMemo(() => {
-  //   return  <CustomImage resizeMode='contain' source={{ uri: imageUri }} style={styles.Screenshot} />
-  // }, [imageUri])
+  const shareScreenshotWhatsapp = useRef(() => {
+    shareScreenshot(Share.Social.WHATSAPP)
+  }).current
+
+  const shareScreenshotTwitter = useRef(() => {
+    shareScreenshot(Share.Social.TWITTER)
+  }).current
+
+  const shareScreenshotInstagram = useRef(() => {
+    shareScreenshot(Share.Social.INSTAGRAM)
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, captureScreenshot }))
 
   return (
     <SwipeModal
@@ -61,21 +91,34 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      modalStyle={styles.ModalStyle}
-      containerStyle={styles.ModalContainerStyle}
       animationOffset={-500}
     >
       <View style={styles.Container}>
-        <CustomImage resizeMode='contain' source={{ uri: imageUri }} style={styles.Screenshot} />
-        <View style={styles.FooterContainer} ref={footerRef} >
-          <TouchableOpacity onPress={shareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
-            <Text style={styles.ShareButtonText}>SHARE</Text>
-          </TouchableOpacity>
-          <View style={styles.IconsContainer}>
-            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
-              <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
+        <View style={styles.ShareContainer} ref={footerRef} >
+          <View style={styles.ShareSocialMediaContainer}>
+            <Text style={styles.ShareHelperText}>You just took a screenshot. Share this with your friends</Text>
+          </View>
+          <View style={styles.ShareSocialMediaContainer}>
+            <TouchableOpacity onPress={shareScreenshotFacebook} style={styles.SocialIcon}>
+              <Facebook height={50} width={50} />
+              <Text style={styles.SocialIconText}>Facebook</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={shareScreenshotTwitter} style={styles.SocialIcon}>
+              <Twitter height={50} width={50} />
+              <Text style={styles.SocialIconText}>Twitter</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={shareScreenshotWhatsapp} style={styles.SocialIcon}>
+              <Whatsapp height={50} width={50} />
+              <Text style={styles.SocialIconText}>WhatsApp</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={shareScreenshotInstagram} style={styles.SocialIcon}>
+              <Instagram height={50} width={50} />
+              <Text style={styles.SocialIconText}>Instagram</Text>
             </TouchableOpacity>
           </View>
+          <TouchableOpacity onPress={() => shareScreenshot()} style={styles.ShareButton} activeOpacity={0.6}>
+            <Text style={styles.ShareButtonText}>SHARE</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
