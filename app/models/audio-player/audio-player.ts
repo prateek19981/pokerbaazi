@@ -8,7 +8,8 @@ export const AudioPlayerModel = types
     title: '',
     totalDuration: 0,
     currentTime: 0,
-    forcePause: false
+    forcePause: false,
+    stop: false
   }))
   .actions((self) => ({
 
@@ -45,6 +46,12 @@ export const AudioPlayerModel = types
     setForcePause: (forcePause: boolean) => {
       if (forcePause !== self.forcePause) {
         self.forcePause = forcePause
+      }
+    },
+
+    setStop: (stop: boolean) => {
+      if (stop !== self.stop) {
+        self.stop = stop
       }
     },
   }))

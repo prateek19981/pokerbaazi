@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
@@ -19,15 +19,17 @@ interface NpsMusicPlaceholderProps {
   onPress?: () => void
 }
 
-const audioManager = { current: null }
-const audioAdapter = { current: null }
+let audioManager = null
+let audioAdapter = null
+let currentAudio = null
 
-export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props) => {
+export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props, ref) => {
 
   const store = useStores()
 
   const { playerType = 'mini', audio, loops = -1, tag, onPress } = props
-  const { title, isPlaying, forcePause, totalDuration, currentTime, currentAudioPlaying } = store.AudioPlayerStore
+  const { title, isPlaying, forcePause, stop, totalDuration, currentTime, currentAudioPlaying } = store.AudioPlayerStore
+  const isAppMinimized = store.isAppMinimized
 
   const isHidden = playerType === 'hidden'
   const isMiniPlayer = playerType === 'mini'
@@ -38,21 +40,40 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   const togglePlayingStatus = () => {
     store.AudioPlayerStore.setPlaying(!isPlaying)
   }
+  const onEnd = async () => {
+    await audioManager?.stop(audioAdapter)
+    store.AudioPlayerStore.setPlaying(false)
+    store.AudioPlayerStore.setCurrentTime(0)
+  }
 
-  const playPauseMusic = async (play: boolean, force = false) => {
-    if (isHidden || force) {
-      if (play) {
-        audioAdapter.current = audioManager.current?.play()
-      } else {
-        await audioManager.current?.pause()
-      }
+  const playAudio = async () => {
+    audioAdapter = audioManager?.play(onEnd)
+    store.AudioPlayerStore.setTitle(audioManager.getTitle())
+    store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
+  }
+
+  const pauseAudio = async () => {
+    await audioManager?.pause()
+  }
+
+  const stopAudio = async () => {
+    await audioManager?.stop(audioAdapter)
+  }
+
+  const loadAudio = async () => {
+    await stopAudio()
+    audioManager = AudioPlayer.getAudioManager(audio)
+    // audioManager.setNumberOfLoops(loops)
+    if (audioManager) {
+      store.AudioPlayerStore.setTitle(audioManager.getTitle())
+      store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
     }
   }
 
   const addProgressListener = () => {
     if (!progressInterval.current) {
       progressInterval.current = setInterval(async() => {
-        const progress = Math.round(await audioManager.current?.getProgress() as number)
+        const progress = Math.round(await audioManager?.getProgress() as number)
         store.AudioPlayerStore.setCurrentTime(progress)
       }, 1000)
     }
@@ -71,9 +92,13 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useEffect(() => {
     (async () => {
-      await playPauseMusic(isPlaying && !forcePause)
+      if (isPlaying && !forcePause && !isAppMinimized) {
+        playAudio()
+      } else {
+        pauseAudio()
+      }
     })()
-  }, [isPlaying, forcePause])
+  }, [isPlaying, forcePause, isAppMinimized])
 
   useEffect(() => {
     if (isMiniPlayer && isPlaying && !forcePause) {
@@ -85,35 +110,40 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useEffect(() => {
     (async() => {
-      if (audio) {
-        if (audio !== store.AudioPlayerStore.currentAudioPlaying && audioAdapter.current) {
-          await audioManager.current?.stop(audioAdapter.current)
-          store.AudioPlayerStore.setCurrentAudioPlaying(audio)
-        }
-        audioManager.current = AudioPlayer.getAudioManager(audio)
-        if (audioManager.current) {
-          // audioManager.current.setNumberOfLoops(loops)
+      if (audio && audio !== currentAudio) {
+        currentAudio = audio
+        await loadAudio()
+      }
+    })()
+  }, [audio])
 
-          store.AudioPlayerStore.setTitle(audioManager.current.getTitle())
-          store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.current.getTotalDuration()))
+  useEffect(() => {
+    (async() => {
+      if (stop) {
+        await stopAudio()
+        store.AudioPlayerStore.setStop(false)
+      }
+    })()
+  }, [stop])
+
+  useEffect(() => {
+    (async () => {
+      if (isMiniPlayer) {
+        store.AudioPlayerStore.setPlaying(true)
+      }
+      return async () => {
+        if (progressInterval.current) {
+          clearInterval(progressInterval.current)
+          progressInterval.current = null
         }
-      } else if (audioManager.current) {
-        await playPauseMusic(isPlaying && !forcePause, true)
+        if (isMiniPlayer) {
+          await stopAudio()
+        }
       }
     })()
   }, [])
 
-  useEffect(() => {
-    return () => {
-      if (progressInterval.current) {
-        clearInterval(progressInterval.current)
-        progressInterval.current = null
-      }
-      if (isMiniPlayer) {
-        audioManager.current.stop(audioAdapter.current)
-      }
-    }
-  }, [])
+  useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 
   if (isHidden) {
     return null
@@ -147,7 +177,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
           <BlurView style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 80}>
             <View style={styles.IconWrapper} >
               <View style={styles.IconView}>
-                <CustomImage source={images[audioManager.current?.getIcon()]} style={styles.Icon} />
+                <CustomImage source={images[audioManager?.getIcon()]} style={styles.Icon} />
               </View>
               <Text style={styles.TitleTextLarge}>{title}</Text>
             </View>
@@ -160,4 +190,6 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     )
   }
 
+}, {
+  forwardRef: true
 })

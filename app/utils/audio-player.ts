@@ -81,8 +81,8 @@ class Sound {
     return this.icon
   }
 
-  play() {
-    this.adapters[0].play()
+  play(onEnd) {
+    this.adapters[0].play(onEnd)
     return this.adapters[0]
   }
 
