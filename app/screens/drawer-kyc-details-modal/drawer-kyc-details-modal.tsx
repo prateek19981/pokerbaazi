@@ -4,7 +4,7 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, useToaster } from '@components'
+import { LoadProgress } from '@components'
 import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'
@@ -37,10 +37,6 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
     addressProof,
     getProfileDetails,
   } = rootStore.UserStore
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

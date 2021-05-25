@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
 import { styles } from './drawer-hand-history-session.styles'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -53,7 +53,6 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     totalRecords
   } = handsHistory
 
-  useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => {
     getHandHistory(ScreenID)
     return () => { resetOffset(OFFSET_KEY) }

@@ -93,7 +93,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             {description.map((text, index) => {
               return <Text key={index} style={styles.InfoText}>{styledText(text)}</Text>
             })}
-            {note && <Text style={styles.NoteText}>{note}</Text>}
+            {!!note && <Text style={styles.NoteText}>{note}</Text>}
             <View style={styles.ButtonWrraper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}

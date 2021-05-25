@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CustomImage, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
+import { CustomImage, OverlapCardHolder, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './drawer-hand-history-item-modal.styles'
@@ -27,7 +27,6 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
     tableRit,
   } = handsHistory.hands[selectedHandIndex]
 
-  useToaster(ScreenId, rootStore.GamingHistoryStore)
   useEffect(() => { getHandHistoryDetail(ScreenId) }, [])
 
   return (

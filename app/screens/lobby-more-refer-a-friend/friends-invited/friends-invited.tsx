@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -44,8 +44,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map((item) => item)
   const width = Device.screenWidth
-
-  useToaster(ScreenID, store.ReferralStore)
 
   useEffect(() => {
     (async () => {

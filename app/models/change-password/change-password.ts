@@ -1,9 +1,10 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { ChangePasswordResponse, AuthType } from '../../services/account-api/network/api-types'
 import { Sentry } from '@services'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const ChangePasswordStore = types
   .model('ChangePasswordStore', {
@@ -17,9 +18,7 @@ const ChangePasswordStore = types
     browserName: types.string,
     branchFingerprintId: types.string,
     screenSize: types.string, */
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     passwordStatus: 0,
     isLoading: false,
@@ -28,12 +27,9 @@ const ChangePasswordStore = types
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
     const setIsPasswordUpdated = (status: boolean) => {
       self.ispasswordUpdated = status
     }
@@ -50,14 +46,14 @@ const ChangePasswordStore = types
           error: 'accountApi.changePasswordStatusFailed',
         }
         self.isPasswordStatusLoading = false
-        self.snackbars.put(data)
+        self.rootStore.ToasterStore.showSnackbar(data)
       }
     })
 
     const changePassword = flow(function* (screenId: string, payload) {
       try {
         self.isLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const reqParams = {
           ...payload,
           // uuid: 'workfromhome24',
@@ -68,7 +64,7 @@ const ChangePasswordStore = types
         const data = yield Api.changePassword(reqParams)
         self.isLoading = false
         setIsPasswordUpdated(true)
-        self.snackbars.put({
+        self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.SUCCESS,
           error: 'accountApi.changePasswordSuccess',
@@ -77,28 +73,28 @@ const ChangePasswordStore = types
         self.isLoading = false
         switch (error.code) {
           case 422036 :
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.changePasswordInvalidCurrentPassword',
             })
             break
           case 422004 :
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.invalidNewPassword',
             })
             break
           case 422037 :
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.samePassword',
             })
             break
           default :
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.changePasswordFailed',
@@ -111,14 +107,6 @@ const ChangePasswordStore = types
       self.isPasswordStatusLoading = true
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog, setIsPasswordUpdated, resetData }
+    return { changePassword, getPasswordStatus, showDialog, setIsPasswordUpdated, resetData }
   })
 export default ChangePasswordStore

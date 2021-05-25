@@ -1,7 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const UserNotificationsStore = types
@@ -9,9 +10,7 @@ const UserNotificationsStore = types
   .props({
     notifications: types.optional(types.array(NotificationData), []), // types.array(NotificationData),
     isNewNotificationsAvailable: types.boolean,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
     totalRecords: 0
@@ -19,11 +18,9 @@ const UserNotificationsStore = types
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
       // console.log(screenId, status, header, message, note, buttons)
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
+
     // formats the account-api-invokes response
     const getTransformedData = (list = []) => {
       if (list) {
@@ -82,7 +79,7 @@ const UserNotificationsStore = types
         }
         Sentry.log(`Clear notifications error: ${{ ErrorOnClearingNotifications: snackbarData }}`)
         self.isLoading = false
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
     const markNotificationRead = flow(function* (screenId, data) {
@@ -100,7 +97,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         Sentry.log(`Mark notification read: ${{ ErrorOnMarkingNotifications: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
     const getNotificationsStatus = flow(function* (screenId: string) {
@@ -119,14 +116,14 @@ const UserNotificationsStore = types
         }
         self.isLoading = false
         Sentry.log(`Get notifications status error: ${{ ErrorOnGettingNotificationsStatus: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
     const getNotifications = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
         self.isLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
           { key: 'limit', value: limit }
@@ -138,7 +135,7 @@ const UserNotificationsStore = types
           const transformedData = getTransformedData(data?.msg?.list) || []
           updateNotifications(transformedData, offset === 0)
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.userNotificationsFailed',
@@ -152,27 +149,16 @@ const UserNotificationsStore = types
         }
         self.isLoading = false
         Sentry.log(`Get notifications error: ${{ ErrorOnGettingNotifications: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
 
     return {
       getNotifications,
       clearNotifications,
       getNotificationsStatus,
       markNotificationRead,
-      clearRequests,
-      removeRequest,
       showDialog,
-      hideDialog,
     }
   })
 export default UserNotificationsStore

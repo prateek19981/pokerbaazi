@@ -4,7 +4,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { styles } from './tds.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -30,8 +30,6 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     tdsTransactions,
     resetData,
   } = rootStore.WalletTransactionStore
-
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {

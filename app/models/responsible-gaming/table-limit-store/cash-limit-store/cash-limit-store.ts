@@ -3,9 +3,10 @@ import { flow, getParent, types } from 'mobx-state-tree'
 import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../../../constants'
+import { DialogStateEnum, SnackbarStatusEnum } from '../../../constants'
 import { Sentry } from '@services'
 import moment from 'moment'
+import { withRootStore } from '../../../extensions/with-root-store'
 
 const transKey = 'message.responsibleGaming.cashLimit'
 
@@ -20,9 +21,8 @@ const CashLimitStore = types
     defaultOption: options,
     selectedOption: options,
     updatedDate: types.string,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     isIncreaesedLimit: false,
     daysForCooldown: 7,
@@ -30,11 +30,7 @@ const CashLimitStore = types
     isLoading: false,
   })).actions((self) => {
     const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string, dynamicValues = {}) => {
-      self.dialogs.put({ id: screenId, status, header, message }).setDynamicValues(dynamicValues)
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
     }
 
     const updateCashLimitData = (pokerStoreData) => {
@@ -89,7 +85,7 @@ const CashLimitStore = types
         'cash_table_limit': self.selectedOption.value,
       }
       self.isLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
         const { response } = msg
@@ -101,7 +97,7 @@ const CashLimitStore = types
           self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
         }
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
           showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
@@ -112,31 +108,19 @@ const CashLimitStore = types
           }
           const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
           Sentry.log(`Post cash limit data: ${{ error: snackbarData }}`)
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
         self.isLoading = false
         // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       updateCashLimitData,
       updateSelectedOption,
       onCancelClick,
       postCashLimitData,
       showDialog,
-      hideDialog,
-      clearRequests,
-      removeRequest,
       getFilteredOptionsList
     }
   })

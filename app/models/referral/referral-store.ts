@@ -1,9 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { DialogStateEnum, SnackbarStatusEnum } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const ReferralCodeTypes = types
@@ -33,9 +34,7 @@ const ReferralTransactionTypes = types
 
 const Referral = types
   .model('Referral', {
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   // .views((self) => ({}))
   .volatile(() => ({
     /** @param referralCode: {ReferralCodeTypes} */
@@ -70,18 +69,18 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         Sentry.log(`Fetch referral code error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
     const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const params = [
         { key: 'txn_period', value: tranxPeriod },
       ]
       try {
         const { msg } = yield Api.getReferralTransactions(params)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
@@ -91,15 +90,15 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         Sentry.log(`Fetch referral transaction error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
     const fetchReferralList = flow(function* (screenId: string) {
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const { msg } = yield Api.getReferralList()
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {
@@ -109,24 +108,14 @@ const Referral = types
           error: 'accountApi.referralTransaction',
         }
         Sentry.log(`Fetch referral list error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
 
     return {
       fetchReferralCode,
       fetchReferralTransaction,
       fetchReferralList,
-      clearRequests,
-      removeRequest,
     }
 
   })

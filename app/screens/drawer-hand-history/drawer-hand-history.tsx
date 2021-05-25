@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { TouchableOpacity, View } from 'react-native'
-import { ScreenHeader, useToaster } from '@components'
+import { ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -14,7 +14,6 @@ export interface HandHistoryProps {}
 export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = observer((props) => {
   const rootStore = useStores()
   const { showDialog } = rootStore.GamingHistoryStore
-  useToaster(ScreenID, rootStore.GamingHistoryStore)
 
   const openDialog = () => {
     showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')

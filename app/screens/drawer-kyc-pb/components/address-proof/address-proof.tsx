@@ -19,7 +19,7 @@ import { launchImageLibrary } from 'react-native-image-picker'
 import debounce from 'lodash/debounce'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, CustomPicker, LoadProgress, useToaster } from '@components'
+import { BetterInput, CardView, CustomPicker, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -126,11 +126,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   const {
     getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, processKycDetails
   } = rootStore.UserStore
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
 
   const pickerItems = kycRemainingSteps.addressDocuments
 

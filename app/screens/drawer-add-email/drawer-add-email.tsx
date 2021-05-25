@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './drawer-add-email.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -33,7 +33,6 @@ export const DrawerAddEmail: React.FunctionComponent<DrawerAddEmailProps> = obse
 
   const rootStore = useStores()
   const { updateEmail } = rootStore.UserStore
-  useToaster(SCREEN_ID, rootStore.UserStore)
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')

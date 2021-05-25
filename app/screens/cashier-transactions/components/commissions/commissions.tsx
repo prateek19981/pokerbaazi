@@ -4,7 +4,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 import { styles } from './commissions.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -31,8 +31,6 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
     commissionsTransactions,
     resetData,
   } = rootStore.WalletTransactionStore
-
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {

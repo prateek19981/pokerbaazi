@@ -2,7 +2,8 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const HandSummaryListItem = types.model('HandSummaryListItem', {
   playerCards: types.array(types.string),
@@ -96,11 +97,9 @@ const GamingHistoryStore = types
     handsHistory: HandsHistory,
     handHistorySummaryList: types.array(HandSummaryListItem),
     handHistoryDetail: HandHistoryDetail,
-    snackbars: types.map(SnackbarModel),
     totalRecords: TotalRecords,
     offsets: Offsets,
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isTableHistoryLoading: {
       cash: false,
@@ -117,13 +116,8 @@ const GamingHistoryStore = types
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
-
     const setGameType = (gameType: string) => { self.gameType = gameType }
     const setSelectedInternalRef = (handRefId: string) => { self.selectedInternalRef = handRefId }
     const setSelectedHandIndex = (index: number) => { self.selectedHandIndex = index }
@@ -161,7 +155,7 @@ const GamingHistoryStore = types
         }`)
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
-        self.snackbars.put({
+        self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getTableHistoryFailed',
@@ -196,7 +190,7 @@ const GamingHistoryStore = types
         }}`)
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
-        self.snackbars.put({
+        self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getHandHistoryFailed',
@@ -223,7 +217,7 @@ const GamingHistoryStore = types
           status: SnackbarStatusEnum.ERROR,
         }}`)
         self.isHandHistoryDetailLoading = false
-        self.snackbars.put({
+        self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getHandHistoryDetailFailed',
@@ -277,17 +271,7 @@ const GamingHistoryStore = types
       self.offsets[offsetKey] = 0
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
-      clearRequests,
-      removeRequest,
       setGameType,
       setFilter,
       getTableHistory,
@@ -298,7 +282,6 @@ const GamingHistoryStore = types
       increaseOffset,
       resetOffset,
       showDialog,
-      hideDialog
     }
   })
 

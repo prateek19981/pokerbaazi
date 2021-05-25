@@ -4,16 +4,15 @@ import { TdsStore } from './tds-store'
 import { formatNumber } from '../../services/account-api/utils'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, DialogStateEnum, typeOfDialogStatus } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const WithDrawStore = types
   .model('WithDrawStore', {
     amount: types.string,
     tdsStore: TdsStore,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isKYCDialogOpen: false,
     isTDSDialogOpen: false,
@@ -64,11 +63,7 @@ const WithDrawStore = types
     }
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
     const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
@@ -94,10 +89,10 @@ const WithDrawStore = types
       setOtpError(false)
       try {
         self.isWithdrawAmoutLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.withdrawAmount(payload)
         self.isWithdrawAmoutLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
         toggleOTPDialog(screenId, false)
         /**
@@ -121,7 +116,7 @@ const WithDrawStore = types
           toggleWithdrawDoneStatus(true)
         }
         if (!isTransfer) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
         }
       } catch (err) {
         Sentry.log(`Withdraw money error: ${err}`)
@@ -137,7 +132,7 @@ const WithDrawStore = types
             error = 'accountApi.withdrawBalanceMismatch'
           }
           toggleOTPDialog(screenId, false)
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error
@@ -165,13 +160,13 @@ const WithDrawStore = types
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
       if (isTransfer && self.intAmount < 1) {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postTransferAmountAtleastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postTransferAmountAtleastFailed' })
       } else if (!isTransfer && self.intAmount < 100) {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
       } else {
         try {
           self.isPostWithdrawAmoutLoading = true
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
           const { tdsRequired = false } = msg
@@ -191,7 +186,7 @@ const WithDrawStore = types
           self.amount = ''
           // remove loader
           self.isPostWithdrawAmoutLoading = false
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } catch (error) {
           Sentry.log(`Post withdraw amount error:${error}`)
           // remove loader
@@ -200,38 +195,38 @@ const WithDrawStore = types
           // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
           if (error.code === 422046) {
             if (error.message.includes('The amount may not be greater than 999999')) {
-              self.snackbars.put({
+              self.rootStore.ToasterStore.showSnackbar({
                 id: screenId,
                 status: SnackbarStatusEnum.ERROR,
                 error: 'accountApi.postWithdrawMaxAmountFailed'
               })
             } else {
-              self.snackbars.put({
+              self.rootStore.ToasterStore.showSnackbar({
                 id: screenId,
                 status: SnackbarStatusEnum.ERROR,
                 error: 'accountApi.postWithdrawAmountAtleastFailed'
               })
             }
           } else if (error.code === 422050) {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.postWithdrawAmountInsufficientFailed'
             })
           } else if (error.code === 422047) {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.postWithdrawKycIncomplete'
             })
           } else if (error.code === 422052) {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.noDepositYet'
             })
           } else {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.postWithdrawAmountFailed'
@@ -251,11 +246,11 @@ const WithDrawStore = types
       try {
         self.sendingOTP = true
         otpRequestStatus(screenId, false)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const response = yield Api.sendOtp(payload)
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response
         if (msg.response) {
           return msg.status
@@ -263,33 +258,25 @@ const WithDrawStore = types
       } catch (error) {
         Sentry.log(`Request Otp for withdrawal: ${JSON.stringify({ error })}`)
         if (error.code === 422006) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.otpLimitExceeded',
           })
         } else if (error.code === 422002) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.invalidEmail',
           })
         } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
           showDialog(screenId, DialogStateEnum.FAILURE)
         }
         toggleOTPDialog(screenId, false)
         self.sendingOTP = false
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
 
     return {
       postWithdrawAmount,
@@ -300,9 +287,6 @@ const WithDrawStore = types
       withdrawMoney,
       setOtpError,
       requestOtp,
-      clearRequests,
-      removeRequest,
-      hideDialog,
       showDialog,
       toggleWithdrawDoneStatus,
       toggleTransferSuccessModal,

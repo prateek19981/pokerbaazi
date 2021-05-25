@@ -3,7 +3,7 @@ import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View 
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-commission.styles'
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 
 import TDSIcon from './assets/tds-icon.svg'
 
@@ -72,8 +72,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     tds = 0,
     fee = 0,
   } = tdsStore
-
-  useToaster(ScreenID, store.WithDrawStore)
 
   const updateCashierData = () => {
     getCashierData(ScreenID)

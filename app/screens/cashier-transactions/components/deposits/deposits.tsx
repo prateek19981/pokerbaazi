@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import moment from 'moment'
 import { styles } from './deposits.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -28,8 +28,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     depositTransactions,
     resetData,
   } = rootStore.WalletTransactionStore
-
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {

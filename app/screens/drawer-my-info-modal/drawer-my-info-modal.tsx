@@ -39,11 +39,6 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const avatarId = Number(authDetails.avatarImage.split('-')[1])
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState(avatarId)
 
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  // useToaster(ScreenID, rootStore.UserStore)
-
   const getLeftComponent = useCallback(() => (
     <TouchableOpacity activeOpacity={0.6} onPress={onBackButtonPress}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />

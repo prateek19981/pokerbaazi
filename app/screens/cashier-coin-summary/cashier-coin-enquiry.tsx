@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { GenericErrorLottie, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-coin-enquiry.styles'
@@ -23,8 +23,6 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const [isStartDatePickerVisible, setStartDatePickerVisibility] = useState(false)
   const [isEndDatePickerVisible, setEndDatePickerVisibility] = useState(false)
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
-
-  useToaster(ScreenID, rootStore.UserStore)
 
   useEffect(() => {
     postUserCoinSummary(ScreenID, startDate, endDate)

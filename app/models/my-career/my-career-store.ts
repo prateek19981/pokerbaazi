@@ -2,14 +2,13 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
+import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { statsPercentage as defaultStatsPercentage } from './static-store-data'
 
 const myCareerStore = types
   .model('myCareerStore', {
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel)
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isStatsLoading: {},
     data: {
@@ -22,11 +21,9 @@ const myCareerStore = types
   .actions((self) => {
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
+
     const setFilter = (screenId: string, miniGameType: number) => {
       self.filter = { ...self.filter, [screenId]: miniGameType }
     }
@@ -48,22 +45,16 @@ const myCareerStore = types
           showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
         } else {
           Sentry.log(`Get my career stats: ${error}`)
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
         }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
         return self.data
       }
     })
 
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
-      removeRequest,
       getMyCareerStats,
       showDialog,
-      hideDialog,
       setFilter
     }
   })

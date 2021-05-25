@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, LoadProgress, useToaster } from '@components'
+import { CardView, CustomPicker, LoadProgress } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
@@ -26,7 +26,6 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
     defaultOption
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
   const { kycRemainingSteps } = rootStore.UserStore
-  useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore)
   const ofcLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }, index) => ({ label, value }))
   const isButtonDiabled = defaultOption.value === selectedOption.value

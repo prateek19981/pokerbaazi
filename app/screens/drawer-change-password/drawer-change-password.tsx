@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './drawer-change-password.styles'
@@ -87,11 +87,6 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.ChangePasswordStore)
 
   const { changePassword, isLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails

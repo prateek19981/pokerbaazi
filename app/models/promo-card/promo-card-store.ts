@@ -3,7 +3,8 @@ import { types, flow } from 'mobx-state-tree'
 import { PromoCard } from './promo-card'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const PROMO_CARD_IN_ONE_PAGE = 3
@@ -16,11 +17,11 @@ const PromoCardStore = types
     numberOfPages: types.number,
     promoCards: types.array(PromoCard),
     allPromoCards: types.array(PromoCard),
-    snackbars: types.map(SnackbarModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     isPromoCodesLoading: true,
-    // isAllPromoCodesLoading: true,
+    isAllPromoCodesLoading: false,
   }))
   .actions((self) => {
 
@@ -59,17 +60,17 @@ const PromoCardStore = types
           withAuth: withAuth,
         }
         self.isPromoCodesLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const data = yield Api.getPromoCards(payload)
         // updatePromoCards(data.msg)
         updatePromoCards(data.msg, codeType)
         self.isPromoCodesLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false
         Sentry.log(`Get error in promo code: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         // console.log('account-api-invokes.getPromoCodes.failed')
       }
     })
@@ -82,11 +83,11 @@ const PromoCardStore = types
     const getAllPromoCodes = flow(function* (screenId: string) {
       try {
         self.isAllPromoCodesLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const data = yield Api.getAllPromoCards()
         updateAllPromoCards(data.msg)
         self.isAllPromoCodesLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
@@ -95,7 +96,7 @@ const PromoCardStore = types
         }
         self.isAllPromoCodesLoading = false
         Sentry.log(`Get all promo codes: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         // console.log('account-api-invokes.getAllPromoCodes.failed')
       }
     })
@@ -119,21 +120,11 @@ const PromoCardStore = types
       updateCurrentPageNumber(Math.ceil(appliedPromoCardIndex / PROMO_CARD_IN_ONE_PAGE))
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       getPromoCodes,
       getAllPromoCodes,
       updateAppliedPromoCode,
       updateCurrentPageNumber,
-      clearRequests,
-      removeRequest,
     }
   })
 

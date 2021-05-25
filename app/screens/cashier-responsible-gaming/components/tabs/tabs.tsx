@@ -4,7 +4,7 @@ import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
-import { CardView, useToaster } from '../../../../components'
+import { CardView } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { URL } from '../../../static-screen-urls'
@@ -37,7 +37,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const { showDialog } = store.ResponsibleGamingStore.depositLimitStore
   const titleRef = useRef(null)
   const activeTab = useRef(null)
-  useToaster(ScreenID, store.ResponsibleGamingStore.depositLimitStore)
   const goToBaaziCare = () => {
     navigation.navigate('BrowserView', { uri: URL.BAAZI_CARE, title: 'Baazi Care' })
   }

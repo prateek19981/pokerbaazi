@@ -9,7 +9,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
+import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '../../../i18n'
 import { CustomImage } from '../../../components/custom-image/custom-image'
@@ -45,7 +45,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const infoRef = useRef(null)
-  useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const {
     leaderboardTypeDetails,
@@ -58,8 +57,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     startDate,
     setSelectedLeaderboardListIndex,
     topUsers,
-    clearRequests,
-    removeRequest,
     resetLeaderboardUser,
     showDialog,
     lastFilter,

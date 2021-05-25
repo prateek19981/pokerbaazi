@@ -9,7 +9,7 @@ import {
 import { useNavigation } from '@react-navigation/native'
 
 import { colors, Icon } from '@theme'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 
 import { convertNumberToCommasKLC, Device, images, isSameDate } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
@@ -43,8 +43,6 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   } = rootStore.LeaderBoardStore
 
   const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.banners?.leaderboardTournamentList
-
-  useToaster(ScreenID, rootStore.LeaderBoardStore)
 
   const fetch = async () => {
     await fetchHeader(ScreenID, LeaderBoardGameType.Tournament)

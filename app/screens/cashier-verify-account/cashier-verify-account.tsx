@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
 import { styles } from './cashier-verify-account.styles'
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -61,12 +61,6 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const [isLoading, setIsLoading] = useState(false)
   const [emailFocus, setEmailFocus] = useState(false)
   const [confirmDialogVisible, setConfirmDialogVisible] = useState(false)
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
-  useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

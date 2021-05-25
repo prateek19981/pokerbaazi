@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, LoadProgress, useToaster } from '@components'
+import { CardView, CustomPicker, LoadProgress } from '@components'
 import { styles } from './cash-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
@@ -27,7 +27,6 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
   const { kycRemainingSteps } = rootStore.UserStore
   const [show, setShow] = useState(false)
 
-  useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.cashLimitStore)
   const cashLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
 
   const items = cashLimitOptionList.map(({ label, value }, index) => ({ label, value }))

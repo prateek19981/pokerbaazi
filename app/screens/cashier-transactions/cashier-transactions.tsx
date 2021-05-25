@@ -12,7 +12,7 @@ import { Bonuses } from './components/bonuses/bonuses'
 
 import { styles } from './cashier-transactions.styles'
 import { colors } from '@theme'
-import { LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
+import { LoadProgress, OtpModal, ScreenHeader } from '@components'
 
 import { useStores } from '@models'
 import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
@@ -46,8 +46,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     isRevertSuccessful,
     otpError
   } = rootStore.WalletTransactionStore
-  useToaster(ScreenID, rootStore.WithDrawStore)
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   const [revertTransId, setRevertTransId] = useState('')
 

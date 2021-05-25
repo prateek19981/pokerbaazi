@@ -3,7 +3,7 @@ import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpaci
 import cardType from 'credit-card-type'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
-import { LoadProgress, ScreenHeader, useToaster } from '@components'
+import { LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
@@ -103,7 +103,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const { personalInformation } = rootStore.UserStore
 
   const { initiateHyperSdk } = useJuspaySdk(ScreenId, rootStore.PaymentStore)
-  useToaster(ScreenId, rootStore.PaymentStore)
 
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 

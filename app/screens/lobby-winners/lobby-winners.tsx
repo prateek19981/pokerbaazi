@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from '../lobby-winners/lobby-winners.styles'
-import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
@@ -38,8 +38,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
-
-  useToaster(ScreenId, store.WinnersStore)
 
   const fetch = async (ScreenID, offset = 0, limit = 10) => {
     await fetchHeader(ScreenID, offset, limit)

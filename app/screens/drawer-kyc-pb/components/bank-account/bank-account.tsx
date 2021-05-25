@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -106,11 +106,6 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   const {
     postAcccountDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, account
   } = rootStore.UserStore
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
 
   const getDetails = async () => {
     await getProfileDetails(ScreenID, ['account_detail'])

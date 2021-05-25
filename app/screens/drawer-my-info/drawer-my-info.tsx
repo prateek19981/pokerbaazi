@@ -9,7 +9,7 @@ import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, fonts, Icon } from '@theme'
-import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -80,11 +80,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const onBackButtonPress = () => {
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
-  /**
-     * Will show messages for given key thrown by API call
-     * */
-  useToaster(ScreenID, rootStore.UserStore)
-  useToaster(ScreenID, rootStore.ChangePasswordStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

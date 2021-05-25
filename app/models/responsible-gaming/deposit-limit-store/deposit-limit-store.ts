@@ -3,8 +3,9 @@ import { types, getRoot, clone, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { cooldownDaysCalculator } from '../../../services/account-api/utils'
-import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+import { SnackbarStatusEnum, DialogStateEnum, typeOfDialogStatus } from '../../constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-store-data'
+import { withRootStore } from '../../extensions/with-root-store'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -37,9 +38,8 @@ const DepositLimitStore = types
     errors: errors,
     updatedDate: types.string,
     isWinningPlayer: types.boolean,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     activeField: { numberOfTransactions: '', depositLimitAmount: '' },
     isDecreaseLimitMode: false,
@@ -59,15 +59,11 @@ const DepositLimitStore = types
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any, dynamicValues = {}) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
     const showDynamicDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, dynamicValues = {}) => {
-      self.dialogs.put({ id: screenId, status, header, message }).setDynamicValues(dynamicValues)
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
     }
 
     const updateUpdatedDate = (value) => {
@@ -137,7 +133,7 @@ const DepositLimitStore = types
 
     const getDespositLimitData = flow(function*(screenId: string) {
       self.isDepositLimitDataLoading = true
-      // self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const response = yield Api.getDespositLimitData()
         const { msg } = response
@@ -147,12 +143,12 @@ const DepositLimitStore = types
         updateOriginalStore(msg)
         updateEditStore(msg)
         self.isDepositLimitDataLoading = false
-        // self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' }
         self.isDepositLimitDataLoading = false
         Sentry.log(`Get desposit limit data error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
@@ -171,21 +167,21 @@ const DepositLimitStore = types
         ? { 'operation_type': 'decrease', ...updatedData }
         : self.isWinningPlayer ? { 'operation_type': 'increase', ...updatedData } : { 'operation_type': 'increase' }
       self.isPostDepositLimitDataLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const { msg } = yield Api.putDepositLimitData(payload)
         self.isPostDepositLimitDataLoading = false
         if (self.isDecreaseLimitMode) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.decreaseDepositeLimitSuccess' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.decreaseDepositeLimitSuccess' })
         } else {
           if (self.isWinningPlayer) {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.SUCCESS,
               error: 'accountApi.increaseDepositeLimitSuccess'
             })
           } else {
-            self.snackbars.put({
+            self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.SUCCESS,
               error: 'accountApi.increaseDepositeLimitRequestedSuccess'
@@ -197,11 +193,11 @@ const DepositLimitStore = types
         self.isPostDepositLimitDataLoading = false
         Sentry.log(`Post deposit limit data error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR, error }}`)
         if (error.code === 422026) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
         } else if (error.code === 422025) {
           showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.postDepositLimitDataFailed'
@@ -336,14 +332,6 @@ const DepositLimitStore = types
       }
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       updateDecreaseLimitMode,
       updateIncreaseLimitMode,
@@ -353,9 +341,6 @@ const DepositLimitStore = types
       postDepositLimitData,
       handleValueChange,
       showDialog,
-      hideDialog,
-      clearRequests,
-      removeRequest,
       updateEditStore,
       clearErrors,
       resetEditStore,

@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './guest-forgot-password.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -35,7 +35,6 @@ const NO_SPACES_REGEX = /^\S*$/
 export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
 
   const rootStore = useStores()
-  useToaster(SCREEN_ID, rootStore.ForgotPasswordStore)
   const { ForgotPasswordStore: { sendOtp } } = rootStore
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)

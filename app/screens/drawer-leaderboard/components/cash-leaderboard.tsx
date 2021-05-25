@@ -9,7 +9,7 @@ import {
 import { useNavigation } from '@react-navigation/native'
 
 import { colors, Icon } from '@theme'
-import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 
 import { convertNumberToCommasKLC, images, isSameDate } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'

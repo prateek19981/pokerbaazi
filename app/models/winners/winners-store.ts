@@ -1,10 +1,11 @@
 import { applySnapshot, flow, types } from 'mobx-state-tree'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { useLocalStore } from 'mobx-react-lite'
 import { Sentry } from '@services'
 import { userData as defaultUserData } from './winners-data'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const WinnersList = types.model('WinnersList', {
   winnerId: types.number,
@@ -42,10 +43,7 @@ const WinnerUserData = types
 
   })
 const WinnersHeader = types
-  .model('WinnersHeader', {
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  .model('WinnersHeader', {}).extend(withRootStore)
   .volatile(() => ({
     /** @param winnersList: {TorneyWinners} */
     winnersList: [],
@@ -68,10 +66,7 @@ const WinnersHeader = types
   .actions((self) => {
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
-    }
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
     const updateWinnerListData = (data, reset) => {
@@ -88,7 +83,7 @@ const WinnersHeader = types
 
     const fetchHeader = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
           { key: 'limit', value: limit },
@@ -99,7 +94,7 @@ const WinnersHeader = types
         if (msg) {
           updateWinnerListData(winnersListData, offset === 0)
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.winnerListFailed',
@@ -112,7 +107,7 @@ const WinnersHeader = types
           error: 'accountApi.winnerListFailed',
         }
         Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
@@ -122,13 +117,13 @@ const WinnersHeader = types
       ]
       try {
         self.isuserDetailLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const { msg } = yield Api.getWinnersUser(params)
         const { winnerUserData } = msg
         if (msg) {
           updateWinnerUserData(winnerUserData)
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.winnerDataFailed',
@@ -145,19 +140,12 @@ const WinnersHeader = types
         self.isuserDetailLoading = false
         self.isuserDetailLoading = false
         Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         return defaultUserData
       }
     })
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
 
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { fetchHeader, fetchUserDetails, clearRequests, removeRequest }
+    return { fetchHeader, fetchUserDetails }
   })
 
 export default WinnersHeader

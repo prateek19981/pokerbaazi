@@ -5,7 +5,7 @@ import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, LoadProgress, useToaster } from '../../components'
+import { BetterInput, CardView, LoadProgress } from '../../components'
 import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { observer } from 'mobx-react-lite'
@@ -47,8 +47,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     availableLimit,
     minimumDeposit
   } = store.CashierStore
-
-  useToaster(ScreenId, store.PaymentStore)
 
   const onBackButtonPress = () => {
     if (goBackRoute) {

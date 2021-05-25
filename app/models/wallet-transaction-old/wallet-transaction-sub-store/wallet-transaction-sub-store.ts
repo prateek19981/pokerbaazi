@@ -5,7 +5,8 @@ import { Api } from '../../../services/account-api/network/api'
 import { TransactionData, TransactionDataType } from '../wallet-transaction-data-store'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../../services/account-api/constants'
-import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../constants'
+import { SnackbarStatusEnum, DialogStateEnum } from '../../constants'
+import { withRootStore } from '../../extensions/with-root-store'
 import { Sentry } from '@services'
 
 const TransactionSubTypes = types
@@ -17,9 +18,8 @@ const TransactionSubTypes = types
     totalPages: types.number,
     transData: types.array(TransactionData),
     transKey: types.string,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     isWalletTransactionLoading: false,
     isRevertWalletTransactionLoading: false,
@@ -32,12 +32,9 @@ const TransactionSubTypes = types
     }
 
     const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message })
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
     }
 
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
     const toggleRevertStatus = (status: boolean) => {
       self.isRevertSuccessful = status
     }
@@ -98,7 +95,7 @@ const TransactionSubTypes = types
       self.offset = self.offset + offset
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const params = [
         { key: 'offset', value: self.offset },
         { key: 'limit', value: self.limit },
@@ -109,7 +106,7 @@ const TransactionSubTypes = types
         const { msg } = yield Api.getWalletTransaction(params)
         const { response } = msg
         const { data } = response
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
         updateTransaData(newData)
@@ -118,7 +115,7 @@ const TransactionSubTypes = types
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.getWalletTransactionFailed' }
         self.isWalletTransactionLoading = false
         Sentry.log(`Fetch wallet transaction data error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         // console.log('account-api-invokes.getWalletTransaction.failed')
       }
     })
@@ -132,11 +129,11 @@ const TransactionSubTypes = types
         'type': 'cash',
       }
       self.isRevertWalletTransactionLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const result = yield Api.revertWalletTransaction(payload)
         self.isRevertWalletTransactionLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'Successfully reverted the transaction' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'Successfully reverted the transaction' })
         // showDialog(screenId, DialogStateEnum.UPDATED)
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
@@ -144,14 +141,14 @@ const TransactionSubTypes = types
         Sentry.log(`Revert transaction error occur: ${{ error, id: screenId }}`)
         // console.log("OTPCorrectness", error.code)
         if (error.code === 422006) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.otpNotVerified',
           })
         } else {
           self.isRevertWalletTransactionLoading = false
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.revertWalletTransactionFailed',
@@ -160,16 +157,7 @@ const TransactionSubTypes = types
         // showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { fetchData, revertTransaction, reset, resetOffset, clearRequests, removeRequest }
+    return { fetchData, revertTransaction, reset, resetOffset }
   })
 
 export default TransactionSubTypes

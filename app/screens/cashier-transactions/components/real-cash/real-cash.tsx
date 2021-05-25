@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './real-cash.styles'
-import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
+import { CardView, InfoButton, LoadProgress, OtpModal } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 import { useStores } from '@models'
@@ -117,8 +117,6 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   const { transData, totalPages, isWalletTransactionLoading, revertTransaction } = transactionSubTypeData
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog } = rootStore.WithDrawStore
-
-  useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
     if (isFocused) {

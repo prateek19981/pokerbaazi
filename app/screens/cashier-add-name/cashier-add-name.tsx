@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -18,8 +18,6 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   const [name, setName] = useState('')
   const [errorMsgForName, setErrorMsgForName] = useState('')
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
-
-  useToaster(ScreenId, rootStore.UserStore)
 
   const onSubmit = async () => {
     Keyboard.dismiss()

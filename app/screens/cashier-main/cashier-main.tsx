@@ -10,7 +10,7 @@ import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import CoinSummary from './assets/coins-summary.svg'
 
-import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
+import { CardView, InfoButton, LoadProgress } from '../../components'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
@@ -43,9 +43,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   } = store.CashierStore
   const { isLoggedIn, avatarImage, sessionId } = store.AuthDetails
   const { personalInformation, getProfileDetails } = store.UserStore
-
-  useToaster(ScreenID, store.CashierStore)
-  useToaster(ScreenID, store.UserStore)
 
   const initCashierInfo = async (isPullToRefresh = false) => {
     const loaderSetter = isPullToRefresh ? setPullToRefreshBool : setLoader

@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { Button } from 'react-native-elements'
 
-import { LoadProgress, ScreenHeader, useToaster } from '@components'
+import { LoadProgress, ScreenHeader } from '@components'
 import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
 
@@ -71,11 +71,6 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

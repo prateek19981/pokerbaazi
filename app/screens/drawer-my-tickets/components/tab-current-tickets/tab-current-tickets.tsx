@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { InteractionManager, View } from 'react-native'
 
-import { LoadProgress, useToaster } from '@components'
+import { LoadProgress } from '@components'
 import { styles } from './tab-current-tickets.styles'
 import { List } from '../'
 
@@ -21,11 +21,6 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
   const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserTicketsStore)
 
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back

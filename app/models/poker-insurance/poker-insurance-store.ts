@@ -3,15 +3,17 @@ import { flow, types } from 'mobx-state-tree'
 import { StepProgress } from './step-progress'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
+
 const PokerInsuranceStore = types
   .model('PokerInsuranceStore', {
     coins: types.number,
     percentLeft: types.number,
     StepProgress: types.array(StepProgress),
-    snackbars: types.map(SnackbarModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
@@ -24,29 +26,21 @@ const PokerInsuranceStore = types
 
     const getPokerInsurance = flow(function* (screenId: string) {
       self.isLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const data = yield Api.getPokerInsurance()
         self.isLoading = false
         updatePokerInsurance(data.msg)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isLoading = false
         Sentry.log(`Poker insurance error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerInsuranceFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerInsuranceFailed' })
         // console.log('account-api-invokes.getPokerInsurance.failed')
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { getPokerInsurance, clearRequests, removeRequest }
+    return { getPokerInsurance }
   })
 
 export default PokerInsuranceStore

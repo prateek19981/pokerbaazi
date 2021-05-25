@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -131,7 +131,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
 
-  useToaster(ScreenID, rootStore.ResponsibleGamingStore.depositLimitStore)
   const [fomData, setFormData] = useState<DepositLimit>(editStore)
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 

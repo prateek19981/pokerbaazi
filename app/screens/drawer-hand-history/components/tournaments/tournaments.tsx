@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster, Filter } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress, Filter } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -40,8 +40,6 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     selectedFilter,
     setFilter
   } = rootStore.GamingHistoryStore
-
-  useToaster(ScreenID, rootStore.GamingHistoryStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

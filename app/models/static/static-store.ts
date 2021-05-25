@@ -2,7 +2,9 @@ import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
+
 const codeInformation = types.model('codeInformation', {
   code: types.identifier,
   title: types.string,
@@ -12,8 +14,7 @@ const codeInformation = types.model('codeInformation', {
 const staticStore = types
   .model('staticStore', {
     codes: types.map(codeInformation),
-    snackbars: types.map(SnackbarModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
@@ -21,12 +22,12 @@ const staticStore = types
     const getStaticData = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         // To load static content like iframe link
         const { msg } = yield Api.getStaticContent()
         self.isLoading = false
         const allCodes = msg.response.data
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         allCodes.forEach((code) => {
           const codeData: any = Object.values(code)[0]
           self.codes.put({
@@ -38,20 +39,12 @@ const staticStore = types
         console.info('Failed to static contents', error)
         Sentry.log(`Failed to static contents: ${error}`)
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getStaticDataFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getStaticDataFailed' })
         // console.log('account-api-invokes.getStaticData.failed')
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { getStaticData, clearRequests, removeRequest }
+    return { getStaticData }
   })
   .views((self) => ({
     getCashTableLimitContent() {

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -17,7 +17,6 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   const navigation = useNavigation()
   const [vpa, setVpa] = useState('')
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
-  useToaster(ScreenId, rootStore.PaymentStore)
   const {
     amount,
     addNewUpi,

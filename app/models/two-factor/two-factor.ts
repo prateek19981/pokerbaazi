@@ -1,20 +1,20 @@
 import { types, flow } from 'mobx-state-tree'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
 import { Api } from '../../services/account-api/network/api'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const TwoFactorStore = types.model('TwoFactorModel', {
-  snackbars: types.map(SnackbarModel),
-}).volatile(() => ({
+}).extend(withRootStore).volatile(() => ({
   twoStepStatus: 0,
   otpError: false,
 })).actions((self) => {
 
   const getTwoStepVerificationStatus = flow(function* (screenId: string) {
     try {
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
       const data = yield Api.getTwoStepVerificationStatus()
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
       self.twoStepStatus = data.status
     } catch (error) {
       const snackbarData = {
@@ -23,7 +23,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
         error: 'accountApi.getTwoStepStatusFailed',
       }
       Sentry.log(`Get two step verification status: ${{ error: snackbarData }}`)
-      self.snackbars.put(snackbarData)
+      self.rootStore.ToasterStore.showSnackbar(snackbarData)
     }
   })
 
@@ -36,7 +36,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
 
   const updateTwoStepVerificationStatus = flow(function* (screenId: string, payload, callback: Function) {
     try {
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const reqParams = {
         ...payload
       }
@@ -44,7 +44,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
       const data = yield Api.updateTwoStepVerificationStatus(reqParams)
       callback && callback()
       self.twoStepStatus = data.status === 'enabled' ? 2 : 0
-      self.snackbars.put({
+      self.rootStore.ToasterStore.showSnackbar({
         id: screenId,
         status: SnackbarStatusEnum.SUCCESS,
         error: 'accountApi.updateTwoStepVerificationStatusSuccess',
@@ -60,24 +60,14 @@ const TwoFactorStore = types.model('TwoFactorModel', {
           error: 'accountApi.updateTwoStepVerificationStatusFailed',
         }
         Sentry.log(`Update two step verification status: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }
   })
 
-  const clearRequests = () => {
-    self.snackbars.clear()
-  }
-
-  const removeRequest = (id: string) => {
-    self.snackbars.delete(id)
-  }
-
   return {
     getTwoStepVerificationStatus,
     updateTwoStepVerificationStatus,
-    clearRequests,
-    removeRequest
   }
 
 })

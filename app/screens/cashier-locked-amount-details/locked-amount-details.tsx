@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useEffect } from 'react'
 import { FlatList, Text, View } from 'react-native'
-import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './locked-amount-details.styles'
@@ -18,8 +18,6 @@ export interface LockedAmountDetailProps {}
 export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(props => {
   const rootStore = useStores()
   const { getLockedAmountDetails, deposit, totalCashBal, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
-
-  useToaster(ScreenID, rootStore.LockedAmountStore)
 
   useEffect(() => { getLockedAmountDetails(ScreenID) }, [])
 

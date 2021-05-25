@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { ScreenHeader, useToaster } from '@components'
+import { ScreenHeader } from '@components'
 import { styles } from './cashier-wallet-list.styles'
 import { convertNumberToCommasKLC } from '@utils'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -21,8 +21,6 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     updateSelectedWallet
   } = rootStore.PaymentStore
   const { walletStore } = paymentMethods
-
-  useToaster(ScreenId, rootStore.PaymentStore)
 
   const onItemPress = (item, index) => {
     updateSelectedWallet(item.code)

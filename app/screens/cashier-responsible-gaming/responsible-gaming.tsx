@@ -3,7 +3,8 @@ import { useEffect } from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
-import { ScreenHeader, useToaster } from '@components'
+import { ScreenHeader } from '@components'
+// import { styles } from './components/'
 import { useStores } from '@models'
 import { DialogStateEnum } from '../../models/constants'
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
@@ -16,7 +17,6 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const rootStore = useStores()
   const { getTableLimitData, showDialog } = rootStore.ResponsibleGamingStore.tableLimitStore
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.pokerBreakStore
-  useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore)
 
   useEffect(() => {
     getTableLimitData(ScreenID)

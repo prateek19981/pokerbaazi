@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native'
-import { CardView, Filter, LoadProgress, useToaster } from '@components'
+import { CardView, Filter, LoadProgress } from '@components'
 import { styles } from './cash-games-style'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors, Icon } from '@theme'
@@ -37,7 +37,6 @@ export const CashGames = observer(() => {
     cbet = 0,
     foldToCbet = 0
   } = data?.[payload.gameType]?.[payload.userId[0]]?.[filter[ScreenId]] || {}
-  useToaster(ScreenId, rootStore.MyCareerStore)
 
   useEffect(() => {
     setFilter(ScreenId, 0)

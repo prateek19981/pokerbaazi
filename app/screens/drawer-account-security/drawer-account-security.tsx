@@ -4,7 +4,7 @@ import { Switch, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { colors, Icon } from '@theme'
-import { CardView, LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { styles } from './drawer-account-security.styles'
 import TwoFAIcon from './assets/two-fa.svg'
 import { CustomImage } from '../../components/custom-image/custom-image'
@@ -47,13 +47,6 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const { passwordStatus } = props.route?.params
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
-  useToaster(ScreenID, rootStore.TwoStepStatusStore)
-  useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
     if (isOTPDialogOpen[ScreenID]) {

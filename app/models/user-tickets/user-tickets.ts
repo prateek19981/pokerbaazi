@@ -2,14 +2,14 @@ import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { UserTicketsConstants } from './user-tickets-data'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const UserTicketsStore = types
   .model('UserTicketsStore')
-  .props({
-    snackbars: types.map(SnackbarModel)
-  })
+  .extend(withRootStore)
+  .props({})
   .volatile(() => ({
     /** @param to use for different offset each time invoking api */
     offset: {},
@@ -55,7 +55,7 @@ const UserTicketsStore = types
 
     const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, ticketType = '') {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         if (offset === 0) {
           self.offset[screenId] = offset
         } else {
@@ -77,7 +77,7 @@ const UserTicketsStore = types
           else
             updatePastTickets(data.msg, self.offset[screenId] === 0, ticketType)
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.userTicketFailed',
@@ -90,7 +90,7 @@ const UserTicketsStore = types
           error: 'accountApi.userTicketFailed',
         }
         Sentry.log(`Get user tickets error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
@@ -99,19 +99,9 @@ const UserTicketsStore = types
       self.pastTickets = []
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       getUserTickets,
       getTicketDataById,
-      clearRequests,
-      removeRequest,
       resetData
     }
   })

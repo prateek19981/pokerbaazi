@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime } from '@utils'
 import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
@@ -18,7 +18,6 @@ const ITEM_HEIGHT = 113
 const ScreenID = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const rootStore = useStores()
-  useToaster(ScreenID, rootStore.UserNotificationsStore)
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = rootStore.UserNotificationsStore
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)

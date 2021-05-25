@@ -2,7 +2,8 @@ import { Sentry } from '@services'
 import { types, getRoot, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+import { SnackbarStatusEnum, DialogStateEnum, typeOfDialogStatus } from '../../constants'
+import { withRootStore } from '../../extensions/with-root-store'
 
 const options = types.model('options', {
   label: types.string,
@@ -15,9 +16,8 @@ const PokerBreakStore = types
     // selectedOption: options,
     defaultOption: options,
     customDate: types.string,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: false,
@@ -38,11 +38,7 @@ const PokerBreakStore = types
     }
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message })
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
     }
 
     const uppdateSelfExclusionStatus = (status: boolean) => {
@@ -56,19 +52,19 @@ const PokerBreakStore = types
 
     const getPokerBreakData = flow(function* (screenId: string) {
       self.isPokerBreakDataLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const data = yield Api.getPokerBreakData()
         const { msg = {} } = data
         const { pokerBreakOptionList } = msg
         self.isPokerBreakDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         updatePokerBreakData(pokerBreakOptionList)
       } catch (error) {
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerBreakDataFailed' }
         self.isPokerBreakDataLoading = false
         Sentry.log(`Get poker break data error:${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
@@ -86,7 +82,7 @@ const PokerBreakStore = types
         const { data } = response
         const { update_status: status } = data
         self.isPostPokerBreakDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         uppdateSelfExclusionStatus(true)
       } catch (error) {
         let errorMessage = 'accountApi.selfExclusionFailed'
@@ -96,31 +92,20 @@ const PokerBreakStore = types
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMessage }
         self.isPostPokerBreakDataLoading = false
         Sentry.log(`Post poker break data error:${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         showDialog(screenId, DialogStateEnum.FAILURE)
         // TODO: Logout user
         // rootStore.userStore.logout()
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       updatePokerBreakData,
       updateSelectedOption,
       updateCustomDate,
       showDialog,
-      hideDialog,
       getPokerBreakData,
       postPokerBreakData,
-      clearRequests,
-      removeRequest,
       onCancelClick,
       uppdateSelfExclusionStatus
     }

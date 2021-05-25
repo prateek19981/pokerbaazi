@@ -2,7 +2,8 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const AmountDepositStore = types.model('AmountDepositStore', {
   amountBalance: types.string,
@@ -42,8 +43,7 @@ const LockedAmountStore = types
     winnings: types.string,
     withdrawableBalance: types.string,
     nonTaxableWithdrawalAmount: types.maybeNull(types.string),
-    snackbars: types.map(SnackbarModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLockedAmountDetailsLoading: false,
     isWithdrawableBalanceLoading: false,
@@ -68,7 +68,7 @@ const LockedAmountStore = types
 
     const getLockedAmountDetails = flow(function* (screenId: string) {
       self.isLockedAmountDetailsLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const payload = [
         { key: 'limit', value: 10 },
         { key: 'offset', value: 0 }
@@ -78,7 +78,7 @@ const LockedAmountStore = types
         const { msg = {} } = data
         updateLockedAmountStore(msg)
         self.isLockedAmountDetailsLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
@@ -87,20 +87,20 @@ const LockedAmountStore = types
         }
         Sentry.log(`Get locked amount details: ${{ error: snackbarData }}`)
         self.isLockedAmountDetailsLoading = false
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         // console.log('account-api-invokes.getLockedAmountDetails.failed')
       }
     })
 
     const getWithDrawableBalance = flow(function* (screenId: string) {
       self.isWithdrawableBalanceLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const data = yield Api.getWithDrawableBalance()
         const { msg = {} } = data
         updateWithdrawableAmountStore(msg)
         self.isWithdrawableBalanceLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
@@ -109,19 +109,12 @@ const LockedAmountStore = types
         }
         Sentry.log(`Get withdrawable balance: ${{ error: snackbarData }}`)
         self.isWithdrawableBalanceLoading = false
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         // console.log('account-api-invokes.getWithDrawableBalance.failed')
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-    return { getLockedAmountDetails, getWithDrawableBalance, clearRequests, removeRequest }
+    return { getLockedAmountDetails, getWithDrawableBalance }
   })
 
 export default LockedAmountStore

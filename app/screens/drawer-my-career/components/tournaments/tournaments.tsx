@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, Filter, LoadProgress, useToaster } from '@components'
+import { CardView, Filter, LoadProgress } from '@components'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors, Icon } from '@theme'
 import Cup from '../../assets/cup.svg'
@@ -50,8 +50,6 @@ export const Tournaments = observer(() => {
     cbet = 0,
     foldToCbet = 0
   } = data?.[payload.gameType]?.[payload.userId[0]]?.[filter[ScreenId]] || {}
-  useToaster(ScreenId, rootStore.MyCareerStore)
-  useToaster(ScreenId, rootStore.WinnersStore)
 
   useEffect(() => {
     (async () => {

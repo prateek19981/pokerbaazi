@@ -2,7 +2,9 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
+
 const Profile = types.model('Profile', {
   profileCompletion: types.number,
   userName: types.string,
@@ -42,8 +44,7 @@ const DashboardStore = types
     summary: Summary,
     responsibleGaming: types.array(ResponsibleGamingSummary),
     ticketsAndOffers: types.array(TicketsAndOffersSummary),
-    snackbars: types.map(SnackbarModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
@@ -58,30 +59,22 @@ const DashboardStore = types
 
     const getDashboardData = flow(function* (screenId: string) {
       self.isLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const data = yield Api.getDashboardData()
         const { msg = {} } = data
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         updateDashboardData(msg)
       } catch (error) {
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDashboardDataFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDashboardDataFailed' })
         Sentry.log(`Get dashboard data failed: ${error}`)
         // console.log('account-api-invokes.getDashboardData.failed')
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { getDashboardData, clearRequests, removeRequest }
+    return { getDashboardData }
   })
 
 export default DashboardStore

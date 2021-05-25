@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, Otp, ProgressBar, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, Otp, ProgressBar, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { styles } from './guest-reset-password.styles'
@@ -81,7 +81,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const rootStore = useStores()
 
-  useToaster(SCREEN_ID, rootStore.ForgotPasswordStore)
   const { ForgotPasswordStore: { sendOtp, resetPassword } } = rootStore
   const { userId } = props.route.params
   const navigation = useNavigation()

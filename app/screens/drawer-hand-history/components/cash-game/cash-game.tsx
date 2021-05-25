@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, useToaster, CustomImage, GenericErrorLottie, Filter } from '@components'
+import { CardView, LoadProgress, CustomImage, GenericErrorLottie, Filter } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -42,7 +42,6 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     setFilter
   } = rootStore.GamingHistoryStore
 
-  useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {

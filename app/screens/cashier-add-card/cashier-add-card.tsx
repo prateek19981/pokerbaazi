@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-card.styles'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, Device } from '@utils'
@@ -55,8 +55,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     updateSelectedPaymentMethod('card')
     depositCash(ScreenId)
   }
-
-  useToaster(ScreenId, rootStore.PaymentStore)
 
   const onSubmit = async () => {
     Keyboard.dismiss()

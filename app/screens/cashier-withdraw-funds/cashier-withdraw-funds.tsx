@@ -12,7 +12,7 @@ import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
-import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../components'
+import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
@@ -98,8 +98,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onUnmount = useCallback(() => {
     timer.current && clearTimeout(timer.current)
   }, [])
-
-  useToaster(ScreenID, rootStore.WithDrawStore)
 
   useFocusEffect(useCallback(() => {
     getLockedAmountDetails(ScreenID)

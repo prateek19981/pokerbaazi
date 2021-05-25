@@ -4,8 +4,10 @@ import MyTickets, { StackType } from './ticket-offers/my-tickets'
 import PastTickets from './ticket-offers/past-tickets'
 import MoreOffers from './ticket-offers/more-offers'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
+
 export const MyTicketsArrayType = types.array(MyTickets)
 export const MyGroupedTicketsArray = types.array(MyTicketsArrayType)
 export const PastTicketsArrayType = types.array(PastTickets)
@@ -22,8 +24,7 @@ const TicketOffersStore = types
     myTicketOptionSelected: MenuOption,
     groupedMyTickets: MyGroupedTicketsArray,
     myTicketsOptionList: MyTicketsOptionListArray,
-    snackbars: types.map(SnackbarModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
@@ -105,10 +106,10 @@ const TicketOffersStore = types
       try {
         fetchMenuItems()
         self.isLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.getTicketOffers(filter)
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
         const { response } = msg
         const { data } = response
@@ -120,7 +121,7 @@ const TicketOffersStore = types
       } catch (error) {
         self.isLoading = false
         Sentry.log(`Get ticket offers failed: ${error}`)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
         // console.log('account-api-invokes.getTicketOffers.failed')
       }
     })
@@ -133,15 +134,7 @@ const TicketOffersStore = types
       self.myTicketOptionSelected = option
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { getTicketOffers, setSelectedOption, clearRequests, removeRequest }
+    return { getTicketOffers, setSelectedOption }
   })
   .views((self) => ({
     // To get array of tickets to display

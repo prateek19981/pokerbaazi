@@ -1,10 +1,11 @@
 import { applySnapshot, flow, types } from 'mobx-state-tree'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { LeaderBoardGameType } from './constant'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
 const LeaderBoardsType = types.model(
@@ -85,9 +86,7 @@ const LeaderBoardHeader = types
     startDate: types.optional(types.string, ''),
     updateNote: types.optional(types.string, ''),
     updateDate: types.optional(types.string, ''),
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .views((self) => ({}))
   .volatile(() => ({
     isLoading: false,
@@ -102,11 +101,7 @@ const LeaderBoardHeader = types
   .actions((self) => {
 
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note })
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note })
     }
 
     const updateLoaderStatus = (status) => {
@@ -225,7 +220,7 @@ const LeaderBoardHeader = types
       } catch (e) {
         Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
     })
 
@@ -281,7 +276,7 @@ const LeaderBoardHeader = types
           params = getFilterUserParams(tournamentGame[0] || {}, filter)
         }
 
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate } = msg
@@ -300,21 +295,21 @@ const LeaderBoardHeader = types
         updateLeaderBoardUsers([])
         // switch (e.code) {
         //   case 422080 :
-        //     self.snackbars.put({
+        //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
         //       status: SnackbarStatusEnum.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
         //     })
         //     break
         //   case 422110 :
-        //     self.snackbars.put({
+        //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
         //       status: SnackbarStatusEnum.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
         //     })
         //     break
         //   default :
-        //     self.snackbars.put({
+        //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
         //       status: SnackbarStatusEnum.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
@@ -322,14 +317,6 @@ const LeaderBoardHeader = types
         // }
       }
     })
-
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
 
     return {
       fetchHeader,
@@ -339,9 +326,6 @@ const LeaderBoardHeader = types
       updateLoaderStatus,
       updateLoaderUserStatus,
       showDialog,
-      hideDialog,
-      clearRequests,
-      removeRequest,
       resetLeaderboardUser,
       updateleaderboardTypeDetails,
     }

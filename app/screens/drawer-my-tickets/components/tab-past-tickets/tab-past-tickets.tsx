@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, InteractionManager } from 'react-native'
 
-import { LoadProgress, useToaster } from '@components'
+import { LoadProgress } from '@components'
 import { styles } from './tab-past-tickets.styles'
 import { FilterButtons, List } from '../'
 
@@ -17,14 +17,9 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, resetData, clearRequests, showFilters } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, resetData, showFilters } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState('pastTickets')
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserTicketsStore)
 
   const fetch = useCallback(async (tab = 'past', offset = 0, ticketType = '') => {
     await getUserTickets(ScreenID, tab, offset, ticketType)
@@ -38,7 +33,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
         setIsLoading(false)
       })()
     })
-    return () => { task.cancel(); resetData(); clearRequests() }
+    return () => { task.cancel(); resetData() }
   }, [])
 
   const showFilterData = useCallback(async (dataType) => {

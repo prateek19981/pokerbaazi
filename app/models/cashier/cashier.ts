@@ -1,10 +1,11 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { UserLoginType } from '../../services/account-api/network/api-types'
 import { Sentry } from '@services'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const CashierStore = types
   .model('CashierStore', {
@@ -18,20 +19,14 @@ const CashierStore = types
     isPracticeChipsClaimed: types.boolean,
     withdrawableAmount: types.number,
     commission: types.number,
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
-  })
+  }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
     isClaimingPracticeChips: false
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
-    }
-
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
     const updateLoadingStatus = (status: boolean) => {
@@ -54,7 +49,7 @@ const CashierStore = types
     const getCashierData = flow(function* (screenId: string, recalculateCoinCriteria = false) {
       try {
         self.isLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const payload = [
           { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
         ]
@@ -62,13 +57,13 @@ const CashierStore = types
         self.isLoading = false
         if (data.msg.response) {
           updateCashierBalance(data.msg.response.data)
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         }
       } catch (error) {
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         Sentry.log(`Get cashier balances failed: ${error}`)
         // console.log('account-api-invokes.getCashierBalances.failed')
       }
@@ -97,20 +92,12 @@ const CashierStore = types
             'accountApi.practiceChipsAlreadyClaimedNote'
           )
         } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
         }
         self.isClaimingPracticeChips = false
       }
     })
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
-    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog, claimPracticeChips, updateLoadingStatus }
+    return { getCashierData, showDialog, claimPracticeChips, updateLoadingStatus }
   })
 export default CashierStore

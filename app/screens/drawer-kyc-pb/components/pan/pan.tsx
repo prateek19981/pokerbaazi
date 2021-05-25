@@ -14,7 +14,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -51,11 +51,6 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
   const {
     postDocDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, panCard
   } = rootStore.UserStore
-
-  /**
-   * Will show messages for given key thrown by API call
-   * */
-  useToaster(ScreenID, rootStore.UserStore)
 
   const getDetails = async () => {
     await getProfileDetails(ScreenID, ['pan_detail'])

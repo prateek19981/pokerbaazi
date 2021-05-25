@@ -10,20 +10,18 @@ import {
   SupportedDocuments,
 } from './user-detail'
 import { UserStoreData } from './index'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { SnackbarStatusEnum } from '../constants'
 import { RootStore } from '../root-store/root-store'
-import { withEnvironment } from '../extensions/with-environment'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
 const UserStore = types
   .model('UserDetailsStore', {
-    snackbars: types.map(SnackbarModel),
-  })
-  .extend(withEnvironment)
+  }).extend(withRootStore)
   .volatile(() => ({
     personalInformation: {
       email: '',
@@ -148,10 +146,10 @@ const UserStore = types
     const getProfileDetails = flow(function* (screenId: string, details: Array<string>) {
       try {
         self.isLoadingProfileDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const params = { key: 'info_params', value: details }
         const data = yield Api.getProfileDetails(params)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
         return data.msg
@@ -163,17 +161,17 @@ const UserStore = types
         }
         self.isLoadingProfileDetails = false
         Sentry.log(`Get user profile details: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
     const getKycRemainingSteps = flow(function* (screenId: string) {
       try {
         self.isLoadingKYCDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         self.kycRemainingSteps = data.msg
         return data.msg
       } catch (error) {
@@ -185,7 +183,7 @@ const UserStore = types
           error: 'accountApi.getKycRemainingStepsFailed',
         }
         Sentry.log(`Get kyc remaining steps error: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
@@ -195,9 +193,9 @@ const UserStore = types
     const getKycUrl = flow(function* (screenId: string) {
       try {
         self.isLoadingProfileDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.getKycUrl()
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         self.isLoadingProfileDetails = false
         self.kycUrl = data.msg
       } catch (error) {
@@ -205,14 +203,14 @@ const UserStore = types
         const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422101]
         const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075]
         if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Get Kyc url api error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
         } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorMessages.${error.message.split('.')[0]}.message`
@@ -225,7 +223,7 @@ const UserStore = types
             error: 'accountApi.getKycUrlFailed',
           }
           Sentry.log(`Kyc url failed: ${{ error: snackbarData }}`)
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     })
@@ -244,21 +242,21 @@ const UserStore = types
       }
       setOtpError(false)
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
         yield getKycRemainingSteps(screenId)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
         const { response } = msg
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
       } catch (err) {
         Sentry.log(`Post kyc verify email Otp: ${{ err, id: screenId }}`)
         if (err.code === 422006) {
           setOtpError(true)
         } else {
           callback && callback()
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.emailVerificationFailed'
@@ -273,7 +271,7 @@ const UserStore = types
     const updateProfileDetails = flow(function* (screenId: string, payload: object, setAvatar?: Function) {
       try {
         self.isUpdatingProfileDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
 
         const data = yield Api.postProfileDetails(payload)
         const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
@@ -286,13 +284,13 @@ const UserStore = types
 
         self.isUpdatingProfileDetails = false
         if (screenId === 'MyProfileModal') {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.SUCCESS,
             error: 'accountApi.updateProfilePicSuccess',
           })
         } else {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.SUCCESS,
             error: 'accountApi.updateProfileDetailsSuccess',
@@ -312,7 +310,7 @@ const UserStore = types
         }
         self.isUpdatingProfileDetails = false
         Sentry.log(`Updated user profile details: ${{ error: snackbarData }}`)
-        self.snackbars.put(snackbarData)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
@@ -321,10 +319,10 @@ const UserStore = types
      */
     const updateEmail = flow(function* (screenId: string, email: string) {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         yield Api.postProfileDetails({ email })
         yield getProfileDetails(screenId, ['personal_info'])
-        self.snackbars.put({
+        self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.SUCCESS,
           error: 'accountApi.emailUpdated',
@@ -333,7 +331,7 @@ const UserStore = types
       } catch (error) {
         if (error?.code === 422002 && error?.message) {
           const message = error.message
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.dynamicError'
@@ -345,7 +343,7 @@ const UserStore = types
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.updateProfileDetailsFailed',
           }
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
         return false
       }
@@ -356,20 +354,20 @@ const UserStore = types
      */
     const postAcccountDetails = flow(function* (screenId: string, payload: object) {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postAccountDetails(payload)
       } catch (error) {
         const errorCodesOneToOne = [422100, 422073, 422119, 422120]
         const errorCodesOneToMultiple = [422070, 422121]
         if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Post acccount details with error codes: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
         } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorMessages.${error.message.split('.')[0]}.message`
@@ -382,7 +380,7 @@ const UserStore = types
             error: 'accountApi.updateAccountDetailsFailed',
           }
           Sentry.log(`Update account details failed: ${{ error: snackbarData }}`)
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     })
@@ -392,20 +390,20 @@ const UserStore = types
      */
     const postDocDetails = flow(function* (screenId: string, payload: object) {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postDocDetails(payload)
       } catch (error) {
         const errorCodesOneToOne = [422100, 422073, 422074, 422076, 422118]
         const errorCodesOneToMultiple = [422070]
         if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Post doc details error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
         } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorMessages.${error.message.split('.')[0]}.message`
@@ -418,7 +416,7 @@ const UserStore = types
             error: 'accountApi.updateDocDetailsFailed',
           }
           Sentry.log(`Update doc details failed: ${{ error: snackbarData }}`)
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     })
@@ -428,7 +426,7 @@ const UserStore = types
      */
     const processKycDetails = flow(function* (screenId: string, payload: any) {
       try {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
 
         const uploadUrls = yield Api.postUploadDetails(payload.urlPayload)
 
@@ -452,14 +450,14 @@ const UserStore = types
         const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422117]
         const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075, 422122]
         if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorCodes.${error.code}.message`
           })
           Sentry.log(`Process Kyc details error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
         } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: `apiErrorMessages.${error.message.split('.')[0]}.message`
@@ -472,7 +470,7 @@ const UserStore = types
             error: 'accountApi.updateKycDetailsFailed',
           }
           Sentry.log(`Update Kyc details failed error: ${{ error: snackbarData }}`)
-          self.snackbars.put(snackbarData)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     })
@@ -484,7 +482,7 @@ const UserStore = types
           { key: 'from_date', value: startDate },
           { key: 'to_date', value: endDate },
         ]
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postUserCoinsEnquiry(params)
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false
@@ -493,14 +491,14 @@ const UserStore = types
         self.isLoadingCoinsEnquiry = false
         if (e.code === 422081) {
           self.totalCoins = ''
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.userDateSelectionError',
           })
         } else {
           Sentry.log(`Post user coin summary error: ${{ error: e, id: screenId }}`)
-          self.snackbars.put({
+          self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.userCoinEnquiry',
@@ -525,14 +523,6 @@ const UserStore = types
       self.isLoadingProfileDetails = true
     }
 
-    const clearRequests = () => {
-      self.snackbars.clear()
-    }
-
-    const removeRequest = (id: string) => {
-      self.snackbars.delete(id)
-    }
-
     return {
       getProfileDetails,
       getKycRemainingSteps,
@@ -543,8 +533,6 @@ const UserStore = types
       postDocDetails,
       postUserCoinSummary,
       processKycDetails,
-      clearRequests,
-      removeRequest,
       resetData,
       setOtpError,
       resetUrl,

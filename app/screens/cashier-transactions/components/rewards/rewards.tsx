@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { styles } from './rewards.styles'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -32,8 +32,6 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
     rewardTransactions,
     resetData,
   } = rootStore.WalletTransactionStore
-
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {

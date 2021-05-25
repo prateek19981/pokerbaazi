@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import moment from 'moment'
 import { styles } from './withdrawals.styles'
-import { CardView, GenericErrorLottie, InfoButton, LoadProgress, useToaster } from '@components'
+import { CardView, GenericErrorLottie, InfoButton, LoadProgress } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -40,9 +40,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     revertTransaction,
     resetData,
   } = rootStore.WalletTransactionStore
-
-  useToaster(ScreenID, rootStore.WithDrawStore)
-  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {
