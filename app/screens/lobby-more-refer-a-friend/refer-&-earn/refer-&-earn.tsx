@@ -18,7 +18,6 @@ import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
 import { ShareDialog } from 'react-native-fbsdk-next'
 import { Sentry } from '@services'
-import FastImage from 'react-native-fast-image'
 
 const IMAGE_MAX_WIDTH = 500
 const Tab = createMaterialTopTabNavigator()
@@ -124,7 +123,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                     height: IMAGE_HEIGHT,
                     justifyContent: 'flex-end',
                   }}
-                  resizeMode={FastImage.resizeMode.contain}
+                  resizeMode={'contain'}
                   source={{ uri: referFriendBanner?.imageUri }}
                 >
                   <Text style={styles.WorkingText}>*How it works ?</Text>

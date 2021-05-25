@@ -4,7 +4,6 @@ import { Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { AudioPlayerComponent, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './schedule.style'
-import FastImage from 'react-native-fast-image'
 import { useStores } from '@models'
 import { Animated, SectionList, Text, View } from 'react-native'
 import { ScheduleListItem } from './components/list-item'
@@ -93,7 +92,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
       ) : (
         <>
           <CustomImage
-            resizeMode={FastImage.resizeMode.contain}
+            resizeMode={'contain'}
             style={styles.MainBanner}
             source={{ uri: schedule.mainBannerUri }}
           />

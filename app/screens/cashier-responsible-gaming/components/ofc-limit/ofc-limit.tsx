@@ -1,13 +1,12 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, LoadProgress, useToaster } from '@components'
+import { CardView, CustomPicker, LoadProgress, useToaster } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { Device } from '../../../../utils/device'
-import { CustomPicker } from '../../../../components/custom-picker/custom-picker'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const ScreenID = 'ResponsibleGaming.OfcLimit'

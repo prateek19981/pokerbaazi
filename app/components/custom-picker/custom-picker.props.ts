@@ -11,5 +11,8 @@ export interface CustomPickerProps extends PickerProps{
   showPickerText?: boolean
   text?: string
   onPress?: () => void,
-  pickerStyles?: any
+  pickerStyles?: any,
+  prompt?: string,
+  selectedValue?: string
+  onValueChange?: (value: any, index: number) => void
 }

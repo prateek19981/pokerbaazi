@@ -5,13 +5,12 @@ import CodePush from 'react-native-code-push'
 import RNBootSplash from 'react-native-bootsplash'
 import { FlatList } from 'react-native-gesture-handler'
 import * as KeepAwake from 'expo-keep-awake'
-import FastImage from 'react-native-fast-image'
 import isFunction from 'lodash/isFunction'
 
 import { Updater, checkAppMaintenance, Sentry } from '@services'
 import { Device, images } from '@utils'
 import { config } from '@config'
-import { LottieView, ProgressBar, SwipeModal } from '@components'
+import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 
 import { convertFileSize } from '../../services/updater/utils'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
@@ -300,12 +299,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     return (<>
       <StatusBar hidden />
       <Animated.View style={[styles.SplashContainer, animation.Splash]}>
-        <FastImage
-          style={styles.SplashImage as unknown}
-          source={images['image_splash']}
-          onLoad={() => setLoaded(true)}
-          resizeMode={'contain'}
-        />
+        <CustomImage style={styles.SplashImage as unknown} source={images['image_splash']} resizeMode={'contain'} onLoad={() => setLoaded(true)}/>
       </Animated.View>
       <Animated.View style={[styles.StatusContainer, animation.Status]}>
         <ActivityIndicator

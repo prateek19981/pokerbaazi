@@ -1,10 +1,10 @@
 import React from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
-import { ReactNativeModal } from 'react-native-modal'
 import { Device } from '@utils'
 import { styles } from './custom-picker.styles'
 import { CustomPickerProps } from './custom-picker.props'
+import { SwipeModal } from '../swipe-modal/swipe-modal'
 
 // Custom Picker for android
 // Needed due to https://github.com/facebook/react-native/issues/31245 - this issue in RN 0.64 causing crash
@@ -43,12 +43,12 @@ const AndroidPicker = (props: CustomPickerProps) => {
   return (
     <>
       {showPickerText && <PickerText text={text} onPress ={onPress} style={pickerStyles} />}
-      <ReactNativeModal isVisible={isVisible} onBackdropPress={onBackdropPress}>
+      <SwipeModal isVisible={isVisible} onBackdropPress={onBackdropPress}>
         <View style={styles.ContainerAndroid}>
           <Text style={styles.PromptAndroid}>{prompt}</Text>
           <FlatList data={items} renderItem={renderPickerItem} keyExtractor={keyExtractor}/>
         </View>
-      </ReactNativeModal>
+      </SwipeModal>
     </>
   )
 }

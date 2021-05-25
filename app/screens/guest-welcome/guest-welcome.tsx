@@ -8,7 +8,6 @@ import { Device, images, initBranch } from '@utils'
 import { ScreenHeader, StatusBar } from '../../components'
 import { colors, Icon } from '@theme'
 import { CustomImage, CustomImageBackground } from '@components'
-import FastImage from 'react-native-fast-image'
 import Carousel, { Pagination } from 'react-native-snap-carousel'
 
 export interface LoginWelcomeScreenProps {
@@ -48,7 +47,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   const renderWelcomeCarousel = useCallback(({ item }) =>
     <View style={styles.CarouselContainer}>
       <View style={styles.CarouselImageContainer}>
-        <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.CarouselImage} source={item.image}/>
+        <CustomImage resizeMode={'contain'} style={styles.CarouselImage} source={item.image}/>
       </View>
     </View>
   , [])

@@ -19,7 +19,7 @@ import { launchImageLibrary } from 'react-native-image-picker'
 import debounce from 'lodash/debounce'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
+import { BetterInput, CardView, CustomPicker, LoadProgress, useToaster } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -28,7 +28,6 @@ import { useStores } from '@models'
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 import { observer } from 'mobx-react-lite'
-import { CustomPicker } from '../../../../components/custom-picker/custom-picker'
 import { translate } from '@translate'
 import { SnackbarDuration, SnackbarStatus } from '../../../../components/toaster/constants'
 

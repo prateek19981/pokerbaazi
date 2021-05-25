@@ -3,7 +3,6 @@ import { Text, View } from 'react-native'
 import { styles } from './lobby-more-refer-a-friend.styles'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
-import FastImage from 'react-native-fast-image'
 import { Device } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
 
@@ -27,7 +26,7 @@ export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
               width: IMAGE_WIDTH,
               height: IMAGE_HEIGHT
             }}
-            resizeMode={FastImage.resizeMode.contain}
+            resizeMode={'contain'}
             source={{ uri: referFriendBanner?.imageUri }}
           />
         </ScrollView>

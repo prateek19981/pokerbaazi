@@ -11,7 +11,6 @@ import {
   ScreenHeader,
 } from '@components'
 import { styles } from './offers.style'
-import FastImage from 'react-native-fast-image'
 import { FlatList, Text, View } from 'react-native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -98,7 +97,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
               >
                 <View style={styles.CouponCode}>
                   <CustomImage
-                    resizeMode={FastImage.resizeMode.contain}
+                    resizeMode={'contain'}
                     style={styles.CouponIcon}
                     source={images['image_offer']}
                   />
@@ -168,7 +167,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
         <>
           {offers?.mainBannerUri && (
             <CustomImage
-              resizeMode={FastImage.resizeMode.contain}
+              resizeMode={'contain'}
               style={styles.MainBanner}
               source={{ uri: offers.mainBannerUri }}
             />

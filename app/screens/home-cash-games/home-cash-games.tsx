@@ -16,7 +16,6 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
 import { images } from '@utils'
-import FastImage from 'react-native-fast-image'
 import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 
 const buttonActiveOpacity = 0.6
@@ -144,7 +143,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       <CustomImageBackground
         source={images['cash_background']}
         style={styles.ImageContainer}
-        resizeMode={FastImage.resizeMode.cover}
       >
         {isCashGames
           ? <>

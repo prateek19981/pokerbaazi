@@ -9,13 +9,12 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
+import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
 import { useStores } from '@models'
 import { translate } from '../../../i18n'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
-import { CustomPicker } from '../../../components/custom-picker/custom-picker'
 import { UserList } from './user-list/user-list'
 import { URL } from '../../static-screen-urls'
 
@@ -41,7 +40,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [show, setShow] = useState(false)
   const { gameType, startingIn } = props.route?.params
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
-  const [datePickerType, setDatePickerType] = useState()
+  const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)

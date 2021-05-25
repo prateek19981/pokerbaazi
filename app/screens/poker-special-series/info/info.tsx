@@ -6,7 +6,6 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, LoadProgress, ScreenHeader, AudioPlayerComponent } from '@components'
 import { styles } from './info.style'
 import { colors } from '@theme'
-import FastImage from 'react-native-fast-image'
 import { useStores } from '@models'
 import CountDown from './components/countdown'
 import { useNavigation } from '@react-navigation/core'
@@ -42,7 +41,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
         <ScrollView>
           {info.mainBannerUri && (
             <CustomImage
-              resizeMode={FastImage.resizeMode.contain}
+              resizeMode={'contain'}
               style={styles.MainBanner}
               source={{ uri: info.mainBannerUri }}
             />
@@ -73,7 +72,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
                 onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
               >
                 <CustomImage
-                  resizeMode={FastImage.resizeMode.contain}
+                  resizeMode={'contain'}
                   style={styles.SecondaryBanner}
                   source={{ uri: banner.imageUri }}
                 />

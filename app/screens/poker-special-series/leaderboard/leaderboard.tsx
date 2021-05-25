@@ -5,7 +5,6 @@ import { Animated, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { AudioPlayerComponent, CardView, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './leaderboard.style'
-import FastImage from 'react-native-fast-image'
 import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { AnimatedButton } from './components/animated-button/animated-button'
@@ -118,7 +117,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
         <>
           {leaderboard?.mainBannerUri && (
             <CustomImage
-              resizeMode={FastImage.resizeMode.contain}
+              resizeMode={'contain'}
               style={styles.MainBanner}
               source={{ uri: leaderboard.mainBannerUri }}
             />
