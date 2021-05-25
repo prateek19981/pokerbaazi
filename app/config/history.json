@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-05-25T10:11:04.604Z",
+    "version": "2.0.336+staging-prod.soft.force",
+    "changes": [
+      "User cards issue fixed"
+    ]
+  },
+  {
     "time": "2021-05-25T10:10:28.420Z",
     "version": "2.0.335+staging-test.soft.force",
     "changes": [
