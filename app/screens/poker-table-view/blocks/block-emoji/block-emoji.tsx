@@ -21,15 +21,17 @@ const Emoji = memo(
 
     const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
+    const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
 
     // Using scale here to show and hide lotties instead of setNativeProps because of crash on some android devices.
     // https://github.com/airbnb/lottie-android/issues/1387
     // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
 
-    const scale = useRef(new Animated.Value(0)).current
+    // const scale = useRef(new Animated.Value(0)).current
+    // Cannot use scale animated value, since it is causing issue with touchablility on avatar on android
 
     const anim = useMemo(() => {
-      const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
+      const transform = [{ translateX: point.x }, { translateY: point.y }]
       return {
         transform,
       }
@@ -49,7 +51,8 @@ const Emoji = memo(
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
-      scale.setValue(0)
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none', style: { position: 'relative' } })
+      // scale.setValue(0)
     }).current
 
     const fadeOutEmoji = () => {
@@ -73,7 +76,8 @@ const Emoji = memo(
 
     const showEmoji = useRef(() => {
       opacity.stopAnimation()
-      scale.setValue(1)
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      // scale.setValue(1)
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
@@ -85,6 +89,9 @@ const Emoji = memo(
     useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
     return (
       <AnimatedTouchable
+        ref={ref => {
+          emojiAnimatedContainerRef[seatId] = ref
+        }}
         onPress={_onPressEmoji}
         style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
         activeOpacity={1}
