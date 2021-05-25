@@ -5,7 +5,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { observer } from 'mobx-react-lite'
 
-import { Details, Entries, Prize, Tables } from './components'
 import { useStores } from '@models'
 
 import { styles } from './home-tourney-details.styles'
@@ -20,6 +19,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 import { translate } from '../../i18n'
+import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator/home-tourney-details-navigator'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -202,8 +202,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [])
 
-  const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
-
   const renderFooter = () => {
     return (
       <CardView style={styles.Footer}>
@@ -270,32 +268,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     </Tooltip>
   )
 
-  const tabs = useMemo(
-    () => [
-      {
-        name: 'Details',
-        icon: images['image_game_cards'],
-        Screen: Details,
-      },
-      {
-        name: 'Entries',
-        icon: images['image_user'],
-        Screen: Entries,
-      },
-      {
-        name: 'Prize',
-        icon: images['image_goblet'],
-        Screen: Prize,
-      },
-      {
-        name: 'Tables',
-        icon: images['image_tables'],
-        Screen: Tables,
-      },
-    ],
-    [],
-  )
-
   const getCenterComponent = () => (
     <View style={{ width: 270 }}>
       <Text
@@ -324,26 +296,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           !isLoading ? (
             <>
               <View style={styles.NavigatorContainer}>
-                <Tab.Navigator
-                  initialLayout={styles.InitialLayout}
-                  screenOptions={{
-                    lazy: false,
-                    tabBarStyle: styles.TabBarStyle,
-                    tabBarIndicatorStyle: styles.IndicatorStyle,
-                    tabBarShowIcon: true,
-                    tabBarActiveTintColor: colors.palette.blue04,
-                    tabBarInactiveTintColor: colors.palette.grey71,
-                    tabBarLabelStyle: styles.LabelStyle,
-                    tabBarIconStyle: styles.NavigatorIconStyle,
-                    tabBarPressColor: colors.palette.transparent
-                  }}
-                >
-                  {tabs.map(({ icon, name, Screen }) => (
-                    <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-                      {props => <Screen {...props} tourneyInfo={item} />}
-                    </Tab.Screen>
-                  ))}
-                </Tab.Navigator>
+                <HomeTourneyDetailsTopNavigator {...props}/>
               </View>
               {renderFooter()}
             </>

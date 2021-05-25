@@ -1,17 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { useRef, useState } from 'react'
+import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-
 import { styles } from './cashier-offers.styles'
-import { AllOffersList, MYOffersList } from './offer-components'
-import { colors } from '@theme'
 import { BetterInput, ScreenHeader } from '@components'
-
 import { useStores } from '@models'
+import { CashierOffersTopNavigator } from '../../navigation/cashier-offers-navigator'
 
-const Tab = createMaterialTopTabNavigator()
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export interface LobbyOffersProps {
@@ -41,41 +36,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const keyboardHandler = () => {
     Keyboard.dismiss()
   }
-
-  const AllOffers = () => {
-    return (
-      <ScrollView
-        onStartShouldSetResponder={() => {
-          keyboardHandler()
-          return true
-        }}
-      />
-    )
-  }
-
-  const MyOffers = () => {
-    return (
-      <ScrollView
-        onStartShouldSetResponder={() => {
-          keyboardHandler()
-          return true
-        }}
-      />
-    )
-  }
-  const tabs = useMemo(
-    () => [
-      {
-        name: 'ALL OFFERS',
-        component: AllOffersList,
-      },
-      {
-        name: 'MY OFFERS',
-        component: MYOffersList,
-      },
-    ],
-    [],
-  )
 
   const onChangeHandler = (text) => {
     updateCoupanCode(text)
@@ -119,21 +79,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
         </View>
       </View>
       <View style={styles.TabsContainer}>
-        <Tab.Navigator
-          initialLayout={styles.InitialLayout}
-          screenOptions={{
-            tabBarIndicatorStyle: styles.IndicatorStyle,
-            tabBarActiveTintColor: colors.palette.blue04,
-            tabBarInactiveTintColor: colors.palette.grey9E,
-            tabBarLabelStyle: styles.LabelStyle,
-            tabBarPressColor: colors.palette.transparent,
-            lazy: true
-          }}
-        >
-          {tabs.map(({ ...el }) => (
-            <Tab.Screen key={el.name} {...el} />
-          ))}
-        </Tab.Navigator>
+        <CashierOffersTopNavigator/>
       </View>
     </View>
   )

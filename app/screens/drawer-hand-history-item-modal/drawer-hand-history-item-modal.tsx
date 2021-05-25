@@ -3,15 +3,12 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './drawer-hand-history-item-modal.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { Summary } from './components/summary/summary'
-import { Detail } from './components/detail/detail'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
-const Tab = createMaterialTopTabNavigator()
 const ScreenId = 'HandHistoryModal'
 
 interface DrawerHandHistoryItemModalProps {}
@@ -69,21 +66,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           </View>
         </View>
       </View>
-      <Tab.Navigator
-        screenOptions={{
-          tabBarIndicatorStyle: styles.IndicatorStyle,
-          tabBarActiveTintColor: colors.palette.blue04,
-          tabBarInactiveTintColor: colors.palette.grey9E,
-          tabBarLabelStyle: styles.LabelStyle,
-          tabBarPressColor: colors.palette.transparent,
-          tabBarBounces: true,
-          tabBarScrollEnabled: true,
-          tabBarItemStyle: styles.TabBarContentContainerStyle
-        }}
-      >
-        <Tab.Screen name={'SUMMARY'} component={Summary}/>
-        <Tab.Screen name={'DETAILS'} component={Detail}/>
-      </Tab.Navigator>
+      <DrawerHandHistoryItemModalTopNavigator/>
     </View>
   )
 })

@@ -8,7 +8,7 @@ import { useStores } from '@models'
 import { Device } from '@utils'
 import { IconFooter, ScreenBlocker } from '@components'
 
-import { Storybook } from '../../storybook'
+import { Storybook } from '../../../storybook'
 import * as styles from './app-navigator.styles'
 
 import {
@@ -93,14 +93,14 @@ import {
   SpecialSeries,
   PokerSetTables,
   SpecialSeriesLeaderboardDetails
-} from '../screens'
+} from '../../screens'
 
 import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { ActiveTableBadge } from '../components/active-table-badge/active-table-badge'
+import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
-import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
+import { BannerModal } from '../../screens/lobby-home/components/banner-modal/banner-modal'
 import { translate } from '@translate'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']

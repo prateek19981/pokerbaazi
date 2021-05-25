@@ -5,14 +5,12 @@ import { Tooltip } from '../../components/tooltip/tooltip'
 import { IconHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { CommonActions, useNavigation } from '@react-navigation/native'
-import { FreerollsTourneyList, Tabs } from './components'
 import { styles } from './home-practice-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
-import { GameListType, LobbyType } from '../../models/constants'
+import { LobbyType } from '../../models/constants'
 import { useStores } from '@models'
 import { URL } from '../static-screen-urls'
+import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 
 const buttonActiveOpacity = 0.6
 
@@ -57,8 +55,6 @@ const dropDownData = [
     navigationParams: { uri: URL.HOW_TO_PLAY_POKER }
   },
 ]
-
-const Tab = createMaterialTopTabNavigator()
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
@@ -123,29 +119,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         }}
       />
       <View style={styles.ListContainer}>
-        <Tab.Navigator
-          initialLayout={styles.InitialLayout}
-          screenOptions={{
-            tabBarStyle: styles.TabBarStyle,
-            tabBarIndicatorStyle: styles.IndicatorStyle,
-            tabBarActiveTintColor: colors.palette.blue04,
-            tabBarInactiveTintColor: colors.palette.grey71,
-            tabBarLabelStyle: styles.LabelStyle,
-            tabBarIconStyle: styles.NavigatorIconStyle,
-            tabBarPressColor: colors.palette.transparent,
-          }}
-          tabBar={ props => <Tabs {...props} />}
-          initialRouteName={tab}
-        >
-          <Tab.Screen name={'TAB1'}>
-            {props => (<FreerollsTourneyList {...props}/>)}
-          </Tab.Screen>
-
-          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame, from: props.route?.params?.from }}>
-            {props => (<FreerollsGamesList {...props} showBanners={false} />)}
-          </Tab.Screen>
-
-        </Tab.Navigator>
+        <HomePracticeGamesTopNavigator {...props}/>
       </View>
     </View>
   )

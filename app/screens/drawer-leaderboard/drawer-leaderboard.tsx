@@ -1,16 +1,10 @@
 import * as React from 'react'
 import { View } from 'react-native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-
 import { ScreenHeader } from '@components'
 import { styles } from './drawer-leaderboard.styles'
 import { Device } from '@utils'
-import { CashLeaderboard } from './components/cash-leaderboard'
-import { TournamentLeaderboard } from './components/tournament-leaderboard'
-import { colors } from '@theme'
 import { useNavigation } from '@react-navigation/core'
-
-const Tab = createMaterialTopTabNavigator()
+import { LeaderboardsTopNavigator } from '../../navigation/drawer-leaderboard-navigator'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -38,22 +32,7 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leaderboards'} onBackButtonPress={onBackButtonPress}/>
-      <Tab.Navigator
-        screenOptions={{
-          lazy: false,
-          tabBarIndicatorStyle: styles.IndicatorStyle,
-          tabBarActiveTintColor: colors.palette.blue04,
-          tabBarInactiveTintColor: colors.palette.grey9E,
-          tabBarLabelStyle: styles.LabelStyle,
-          tabBarPressColor: colors.palette.transparent,
-          tabBarBounces: true,
-          tabBarScrollEnabled: true,
-          tabBarItemStyle: styles.TabBarContentContainerStyle
-        }}
-      >
-        <Tab.Screen name="Cash" component={CashLeaderboard} />
-        <Tab.Screen name="Tournament" component={TournamentLeaderboard} />
-      </Tab.Navigator>
+      <LeaderboardsTopNavigator/>
     </View>
   )
 }

@@ -5,10 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
-import { Tabs } from './components'
 import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
@@ -16,8 +14,7 @@ import { Tooltip } from '../../components/tooltip/tooltip'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 import { translate } from '../../i18n'
-
-const Tab = createMaterialTopTabNavigator()
+import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
 export interface MainTourneyProps {
   navigation: any
@@ -227,38 +224,30 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
           navigation.navigate('LobbyNavigator')
         }}
       />
-      <Tab.Navigator
-        screenOptions={{ lazy: true }}
-        initialLayout={{ width: width, height: 100 }}
-        tabBar={props => <Tabs {...props} />}
-        initialRouteName={tab}
-      >
-        {
-          tabs.map(tab => (
-            <Tab.Screen name={tab.name} key={tab.name}>
-              {props => (
-                <>
-                  {isFailed
-                    ? <GenericErrorLottie
-                      detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                      actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      lottieSource={images['image_no_internet']}
-                      isLottie={false}
-                      isImage={true}
-                      onPress={fetchData}
-                    />
-                    : <TourneyList
-                      tabFocused={props.navigation.isFocused()}
-                      tourneyList={tab.list}
-                      onRefresh={getTourneyList}
-                      isRefreshing={isRefreshing}
-                      isPlaceholderVisible={showTourneyLoader || isLoading}
-                    />}
-                </>
-              )}
-            </Tab.Screen>
-          ))}
-      </Tab.Navigator>
+      <HomeTourneyTopNavigator
+        tabs={tabs}
+        {...props}
+        renderScreen={(props, tab) => (
+          <>
+            {isFailed
+              ? <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                lottieSource={images['image_no_internet']}
+                isLottie={false}
+                isImage={true}
+                onPress={fetchData}
+              />
+              : <TourneyList
+                tabFocused={props.navigation.isFocused()}
+                tourneyList={tab.list}
+                onRefresh={getTourneyList}
+                isRefreshing={isRefreshing}
+                isPlaceholderVisible={showTourneyLoader || isLoading}
+              />}
+          </>
+        )}
+      />
     </View>
   )
 })

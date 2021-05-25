@@ -1,0 +1,45 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+const width = Device.screenWidth
+const TAB_WIDTH = width / 4
+const TAB_INDICATOR_WIDTH = 80
+const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
+
+export const styles = StyleSheet.create({
+  LabelStyle: {
+    fontSize: 12,
+    lineHeight: 17,
+    justifyContent: 'center',
+    alignItems: 'center',
+    fontFamily: fonts.regular,
+    textTransform: 'capitalize',
+    width: width / 4,
+    textAlign: 'center'
+  } as TextStyle,
+
+  TabBarStyle: {
+    elevation: 4.5,
+    height: 43,
+    backgroundColor: colors.palette.white,
+    borderRadius: 0,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    marginBottom: 10
+  } as ViewStyle,
+
+  IndicatorStyle: {
+    height: 2,
+    width: TAB_INDICATOR_WIDTH,
+    marginTop: 3,
+    backgroundColor: colors.palette.blue04,
+    marginHorizontal: TAB_INDICATOR_MARGIN,
+  } as ViewStyle,
+
+})

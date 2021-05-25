@@ -15,11 +15,9 @@ import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-
-const Tab = createMaterialTopTabNavigator()
+import { PokerTableMainTopNavigator } from '../../navigation/poker-table-main-navigator'
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -268,14 +266,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )
 
+  const renderTable = useRef((tableIndex) => {
+    return <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />
+  }).current
+
   const tables = useMemo(() => {
     return (!store.PokerTables.openTables.length) ? (
       <TableStub/>
     ) : (
-      <Tab.Navigator
-        backBehavior={'none'}
-        screenOptions={{ lazy: false, tabBarBounces: false }}
-        sceneContainerStyle={styles.TabSceneContainerStyle}
+      <PokerTableMainTopNavigator
         tabBar={props => (
           sharedComponents.tableTabs({
             ...props,
@@ -284,14 +283,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             onActiveScreenChange: onActiveScreenChange
           })
         )}
-      >
-        {store.PokerTables.openTables.map((table, tableIndex) => (
-          <Tab.Screen key={table.roomId} name={table.id}>
-            {() => <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />}
-          </Tab.Screen>
-        )
-        )}
-      </Tab.Navigator>
+        tabs={store.PokerTables.openTables}
+        renderTable={renderTable}
+      />
     )
   }, [store.PokerTables.openTables.length])
 

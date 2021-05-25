@@ -15,6 +15,7 @@ import { colors } from '@theme'
 import { LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
 
 import { useStores } from '@models'
+import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
 
 const ScreenID = 'MyTransaction'
 const Tab = createMaterialTopTabNavigator()
@@ -90,28 +91,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         </View>
       )}
       <View style={styles.NavigationContainer}>
-        <Tab.Navigator initialRouteName={tab}
-          screenOptions={{
-            lazy: true,
-            tabBarIndicatorStyle: styles.IndicatorStyle,
-            tabBarActiveTintColor: colors.palette.blue04,
-            tabBarInactiveTintColor: colors.palette.grey9E,
-            tabBarLabelStyle: styles.LabelStyle,
-            tabBarPressColor: colors.palette.transparent,
-            tabBarBounces: true,
-            tabBarScrollEnabled: true,
-            tabBarItemStyle: styles.TabBarContentContainerStyle
-          }}
-        >
-          <Tab.Screen name="Deposits" component={Deposits} />
-          <Tab.Screen name="Withdrawals">
-            {() => <Withdrawals onRevert={onRevert} />}
-          </Tab.Screen>
-          <Tab.Screen name="Rewards" component={Rewards} />
-          <Tab.Screen name="Commission" component={Commissions} />
-          <Tab.Screen name="TDS" component={Tds} />
-          <Tab.Screen name="Bonus" component={Bonuses} />
-        </Tab.Navigator>
+        <CashierTransactionsTopNavigator {...props} onRevert={onRevert}/>
       </View>
       <OtpModal
         enabled={isDialogOpen}

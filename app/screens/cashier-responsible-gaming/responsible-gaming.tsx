@@ -4,17 +4,10 @@ import { TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { ScreenHeader, useToaster } from '@components'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-// import { styles } from './components/'
-import { DepositLimit } from './components/deposit-limit/deposit-limit'
-import { SelfExclusion } from './components/self-exclusion/self-exclusion'
-import { CashLimit } from './components/cash-limit/cash-limit'
-import { OFCLimit } from './components/ofc-limit/ofc-limit'
 import { useStores } from '@models'
 import { DialogStateEnum } from '../../models/constants'
-import { styles } from './responsible-gaming.styles'
+import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 
-const Tab = createMaterialTopTabNavigator()
 const ScreenID = 'ResponsibleGaming'
 
 export interface ResponsibleGamingProps {}
@@ -44,32 +37,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
           </TouchableOpacity>
         }
       />
-      <Tab.Navigator
-        screenOptions={{
-          lazy: true,
-          tabBarIndicatorStyle: styles.IndicatorStyle,
-          tabBarActiveTintColor: colors.palette.blue04,
-          tabBarInactiveTintColor: colors.palette.grey9E,
-          tabBarLabelStyle: styles.LabelStyle,
-          tabBarPressColor: colors.palette.transparent,
-          tabBarBounces: true,
-          tabBarScrollEnabled: true,
-          tabBarItemStyle: styles.TabBarContentContainerStyle
-        }}
-      >
-        <Tab.Screen key={'DepositLimit'} name={'Deposit Limits'}>
-          {props => <DepositLimit {...props}/>}
-        </Tab.Screen>
-        <Tab.Screen key={'SelfExclusion'} name={'Self Exclusion'}>
-          {props => <SelfExclusion {...props}/>}
-        </Tab.Screen>
-        <Tab.Screen key={'CashLimits'} name={'Cash Limits'}>
-          {props => <CashLimit {...props}/>}
-        </Tab.Screen>
-        <Tab.Screen key={'OFCLimits'} name={'OFC Limits'}>
-          {props => <OFCLimit {...props}/>}
-        </Tab.Screen>
-      </Tab.Navigator>
+      <ResponsibleGamingTopNavigator/>
     </View>
   )
 })
