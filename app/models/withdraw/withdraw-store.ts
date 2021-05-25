@@ -133,7 +133,7 @@ const WithDrawStore = types
           let error = 'accountApi.withdrawMoneyFailed'
           if (err.code === 422045) {
             error = 'accountApi.bankDetailFound'
-          } else if (err.code === 422043) {
+          } else if (err.code === 422053) {
             error = 'accountApi.withdrawBalanceMismatch'
           }
           toggleOTPDialog(screenId, false)
