@@ -57,12 +57,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       await trackScreenView("Home")
-      store.AudioPlayerStore.setCurrentTime(0)
-      store.AudioPlayerStore.setForcePause(false)
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()
     return () => {
-      store.AudioPlayerStore.setForcePause(true)
+      store.AudioPlayerStore.setStop(true)
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
   }, [])
