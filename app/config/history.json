@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-05-26T08:42:24.424Z",
+    "version": "2.0.338+staging-test.hard",
+    "changes": [
+      "Update flow refactored"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.338.apk"
+  },
+  {
     "time": "2021-05-25T12:04:45.725Z",
     "version": "2.0.337+release.hard.force",
     "changes": [
