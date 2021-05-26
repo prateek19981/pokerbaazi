@@ -25,6 +25,7 @@ export interface LeaderboardInfoProps {
     params?: {
       gameType: string
       startingIn: string
+      isIntervalActive: boolean
     }
   }
 }
@@ -38,7 +39,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const flatListRef = useRef<FlatList>()
   const [date, setDate] = useState(new Date())
   const [show, setShow] = useState(false)
-  const { gameType, startingIn } = props.route?.params
+  const { gameType, startingIn, isIntervalActive } = props.route?.params
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
@@ -62,6 +63,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     lastFilter,
   } = rootStore.LeaderBoardStore
 
+  const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+
   const intialFilter = () => {
     const { endDate, filterType, intervals } = leaderboardTypeDetails
     const today = moment().format('YYYY-MM-DD')
@@ -79,7 +82,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           const endHour = endTime.slice(0, 2)
           if (+currentTime >= +hour) {
             time = startTime
-          } else if (+hour > +endHour && leaderboardTypeDetails.isActive) {
+          } else if (+hour > +endHour && isLeadrboardActive) {
             // In case of mid night leaderboard with 10pm to 4am
             // sending date accoridng to 10pm
             date = moment()
@@ -303,7 +306,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         <LoadProgress />
       ) : (
         <>
-          {leaderboarduserlist.length === 0 && !leaderboardTypeDetails.isActive ? (
+          {leaderboarduserlist.length === 0 && !isLeadrboardActive ? (
             <>
               {new Date(leaderboardTypeDetails.startDate) < new Date() && (
                 <View style={styles.LeaderboardInfoSection}>
@@ -344,7 +347,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   setFloatView={setFloatView}
                   gameType={gameType}
                   ref={flatListRef}
-                  isActive={leaderboardTypeDetails.isActive}
+                  isActive={isLeadrboardActive}
                 />
 
                 {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (

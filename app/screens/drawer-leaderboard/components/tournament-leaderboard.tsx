@@ -62,18 +62,33 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   // TODO - refactor both cash and tournament leaderboard tab
   const renderButtonText = (item) => {
     const currentTime = moment(moment().format("HH:mm:ss"), "HH:mm:ss")
-    const endTime = moment(item.endTime, "HH:mm:ss")
-    const isAfterEndTime = currentTime.isAfter(endTime)
+    const lbStartTime = moment(item.startTime, "HH:mm:ss")
+    const lbEndTime = moment(item.endTime, "HH:mm:ss")
+    const isAfterEndTime = currentTime.isAfter(lbEndTime)
+    const isAfterStartTime = currentTime.isAfter(lbStartTime)
     const isEndDateToday = isSameDate(new Date(item.endDate))
-    if (item.isActive) {
-      return { text: 'Active Now' }
+    const isStartDateToday = isSameDate(new Date(item.startDate))
+    const intervalInfo = item?.intervals.map(i => {
+      const _startTime = moment(i.startTime, "HH:mm:ss")
+      const _endTime = moment(i.endTime, "HH:mm:ss")
+      const inBetweenInterval = currentTime.isBetween(_startTime, _endTime)
+      const diff = _startTime.diff(currentTime, 'seconds')
+      const isActive = !(new Date(item.endDate) < new Date() || (isEndDateToday && isAfterEndTime)) && (new Date(item?.startDate) < new Date() || (isStartDateToday && isAfterStartTime)) && (diff === 0 || inBetweenInterval)
+      return { diff, isActive, startTime: i.startTime }
+    }) || []
+    const isIntervalActive = intervalInfo.filter(i => i.isActive).length > 0
+    const startTimeForNextInterval = intervalInfo.filter(i => i.diff > 0).reduce((prev, curr) => prev?.diff < curr?.diff ? prev : curr, null)
+
+    if (item.isActive || isIntervalActive) {
+      return { text: 'Active Now', isIntervalActive }
     } else if (new Date(item.endDate) < new Date() || (isEndDateToday && isAfterEndTime)) {
       return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished' }
     } else {
       let time
       let alreadyStarted = false
       if (new Date(item?.startDate) < new Date()) {
-        const startTime = moment(item.intervals?.[0]?.startTime ?? item.startTime, "HH:mm:ss")
+        const leaderboardStartTime = startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
+        const startTime = moment(leaderboardStartTime, "HH:mm:ss")
         const _time = startTime.diff(currentTime, 'hours')
         if (_time === 0) {
           const timeInMin = startTime.diff(currentTime, 'minutes')
@@ -100,9 +115,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
             alreadyStarted = timeInMin <= 0
           }
         }
-
       }
-
       return {
         buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
         textStyle: { color: colors.palette.black },
@@ -113,12 +126,12 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {} } = renderButtonText(item)
+    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, isIntervalActive = false } = renderButtonText(item)
     return (
       <CardView style={[styles.CashCardContainer, { paddingTop: 15 }]} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Tournament)
-        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Tournament, startingIn: text }) }}>
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Tournament, startingIn: text, isIntervalActive }) }}>
         <View>
           <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
