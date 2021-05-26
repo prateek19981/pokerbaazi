@@ -44,7 +44,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
     seatId: this.parseInt(source.tableIndex),
     state: !this.isTourney ? 'waitingForBlinds' : 'none',
     stake: this.parseFloat(source.tempBetBalance),
-    username: this.parseString(source.userName),
+    username: this.parseString(source.userName)?.trim() || 'Anon',
     userId: this.parseInt(source.userId),
     avatarId: this.parseInt(source.avatarNumber),
     level: this.parseString(source.tierLevelName),

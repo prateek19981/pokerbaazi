@@ -137,7 +137,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         seatId,
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarNumber),
-        username: this.parseString(user.userName),
+        username: this.parseString(user.userName)?.trim() || 'Anon',
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
