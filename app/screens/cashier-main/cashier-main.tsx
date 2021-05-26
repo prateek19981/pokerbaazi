@@ -4,7 +4,16 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  InteractionManager,
+  RefreshControl,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -120,9 +129,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       await initCashierInfo()
     })()
     return () => {
-      setTimeout(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
         isMounted.current && setLoader(true)
-      }, 500)
+        task.cancel()
+      })
     }
   }, []))
 
