@@ -2,14 +2,13 @@ import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
-import { CardView, LoadProgress } from '../../components'
+import { CardView, CustomBlur, LoadProgress } from '@components'
 
 // FIXME: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'
 import { LobbyOfcList } from './components'
 
 import { useNavigation } from '@react-navigation/native'
-import { BlurView } from 'expo-blur'
 
 import { styles } from './home-open-face.styles'
 import { colors, Icon } from '@theme'
@@ -161,11 +160,10 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
 
   const blurModal = () => (
     <View>
-      <BlurView
+      <CustomBlur
         style={styles.BlurStyle}
-        blurType="dark"
-        blurAmount={20}
-        reducedTransparencyFallbackColor={colors.palette.white}
+        tint="dark"
+        intensity={20}
       />
       <View style={styles.FlatListView}>
         <FlatList

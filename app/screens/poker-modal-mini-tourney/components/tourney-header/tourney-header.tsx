@@ -1,14 +1,13 @@
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { BlurView } from "expo-blur"
 import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, View } from 'react-native'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
+import { CustomBlur, CustomImage } from '@components'
 
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 
@@ -68,7 +67,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
-    <BlurView style={styles.Container} tint={'dark'} intensity={70}>
+    <CustomBlur style={styles.Container} tint={'dark'} intensity={70}>
       <View style={styles.TourneyNameHeader}>
         <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>
@@ -168,7 +167,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
         )}
         <View style={styles.Separator} />
       </View>
-    </BlurView>
+    </CustomBlur>
   )
 }
 )
