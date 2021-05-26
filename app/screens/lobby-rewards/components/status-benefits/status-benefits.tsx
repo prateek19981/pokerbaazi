@@ -4,12 +4,11 @@ import { observer } from "mobx-react-lite"
 import { Button } from 'react-native-elements'
 
 import { tinyCarousel, styles, mainCarousel } from './status-benefits.styles'
-import { CardView, Carousel, CustomImage, Pagination } from '@components'
+import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { HorizontalProgress } from './components/progress/progress'
 import { useCallback } from 'react'
 import { deeplinkNavigate } from '@utils'
-import LinearGradient from 'react-native-linear-gradient'
 
 import RewardsStar from './assets/rewards-star.svg'
 import PowerButton from './assets/actiavte-button.svg'
@@ -147,7 +146,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = (pro
         <View style={styles.PowerUPSBGImageContainer}>
           <ImageBackground source={require('./assets/power-up-bg.png')} style={styles.PowerUPSBGImage}>
             <View style={{ flex: 1 }}>
-              <LinearGradient locations={[0.10, 0.50, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.8, y: 0 }} colors={[colors.palette.greyF2, colors.palette.white, colors.palette.greyF2]}
+              <CustomGradient locations={[0.10, 0.50, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.8, y: 0 }} colors={[colors.palette.greyF2, colors.palette.white, colors.palette.greyF2]}
                 style={styles.CardViewGradient}
               />
             </View>

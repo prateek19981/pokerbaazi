@@ -1,11 +1,10 @@
-import { Carousel, Pagination } from '@components'
+import { Carousel, CustomGradient, Pagination } from '@components'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { deeplinkNavigate, images } from '@utils'
 import * as React from 'react'
 import { memo, useCallback } from 'react'
 import { Dimensions, TouchableOpacity, View, ViewStyle } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
 import { styles } from './tiny-carousel.styles'
 
@@ -22,7 +21,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <View style={styles.CardView}>
-        <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
+        <CustomGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
           style={styles.CardViewGradient}
         />
         {item && !!item?.imageUri && (

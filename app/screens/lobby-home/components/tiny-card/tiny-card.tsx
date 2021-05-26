@@ -2,11 +2,10 @@ import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './tiny-card.styles'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
-import LinearGradient from "react-native-linear-gradient"
 import { colors } from '@theme'
+import { CustomImage, CustomGradient } from '@components'
 
 interface Props {
   preset: string
@@ -27,7 +26,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
           if (!tinyCarouselItem.imageUri && !tinyCarouselItem.name) {
             return (
               <View style={[styles.TinyCarouselItem, styles.LottieView]} key={`lottie-${index}`}>
-                <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]} style={styles.TinyCarouselImagePlaceholder} />
+                <CustomGradient colors={[colors.palette.greyBB, colors.palette.grey9E]} style={styles.TinyCarouselImagePlaceholder} />
               </View>
             )
           }
