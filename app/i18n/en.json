@@ -107,7 +107,7 @@
     "selfExclusionDateShouldGreater": "Date must be greater than today",
     "addCashInvalidOfferCode": "Invalid deposit code",
     "addCashAlredayRedeemedCode": "This deposit code has already been redeemed",
-    "touramentTicketAlredayRedeemedCode": "You already have a ticket to the tournament associated with this code",
+    "touramentTicketAlredayRedeemedCode": "You already have ticket to the tournament(s) associated with this code",
     "newUserCodeFailed": "Code can be redeemed only on your first transaction",
     "revertWalletTransactionFailed": "There is no pending withdrawal with this reference no",
     "otpNotVerified": "Unable to verify OTP",
