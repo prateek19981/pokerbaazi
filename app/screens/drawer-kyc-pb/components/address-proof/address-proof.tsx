@@ -5,23 +5,19 @@ import {
   InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native'
 
 import { Button } from 'react-native-elements'
-import { useFocusEffect } from '@react-navigation/native'
 import RNPickerSelect from 'react-native-picker-select'
-import { launchImageLibrary } from 'react-native-image-picker'
-import debounce from 'lodash/debounce'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, CustomPicker, LoadProgress } from '@components'
+
+import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
-import { validate } from '@utils'
+import { Device, validate } from '@utils'
 
 import { useStores } from '@models'
 
@@ -157,28 +153,25 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     }
   }
 
-  const pickImageHandler = async type => {
-    launchImageLibrary({
-      mediaType: 'photo',
-      quality: 1
-    }, (response) => {
-      if (!response.didCancel) {
-        if (type === 'front') {
-          setFrontImageSource(response.uri)
-          setFrontFileSize((response.fileSize * 0.000001).toFixed(2))
-          textChangeHandler('frontImageName', 'front')
-        } else {
-          setBackImageSource(response.uri)
-          setbackFileSize((response.fileSize * 0.000001).toFixed(2))
-          textChangeHandler('backImageName', 'back')
-        }
-      } else if ((type === 'front' && !frontImageSource) || (type === 'back' && !backImageSource)) {
-        rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      }
-    })
+  const frontImageHandler = (response) => {
+    if (!response.didCancel) {
+      setFrontImageSource(response.uri)
+      setFrontFileSize((response.fileSize * 0.000001).toFixed(2))
+      textChangeHandler('frontImageName', 'front')
+    } else if (!frontImageSource) {
+      rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    }
   }
 
-  const throttlePickImageHandler = debounce((value) => pickImageHandler(value), 1000)
+  const backImageHandler = (response) => {
+    if (!response.didCancel) {
+      setBackImageSource(response.uri)
+      setbackFileSize((response.fileSize * 0.000001).toFixed(2))
+      textChangeHandler('backImageName', 'back')
+    } else if (!backImageSource) {
+      rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    }
+  }
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -257,7 +250,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       <View style={styles.DocumentTypeContainer}>
         <Text style={styles.DocumentTypeText}>Document Type</Text>
         <View>
-          {Platform.OS === 'ios' ? (
+          {Device.isIOS ? (
             <RNPickerSelect
               disabled={isLoading}
               style={{
@@ -273,7 +266,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               items={pickerItems}
               useNativeAndroidPickerStyle={false}
               touchableWrapperProps={{
-                style: Platform.OS === 'ios' ? {} : styles.BottomBorder,
+                style: Device.isIOS ? {} : styles.BottomBorder,
               }}
             />
           ) : (
@@ -315,15 +308,15 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         onSubmitEditing={() => {
           Keyboard.dismiss()
         }}
-        keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+        keyboardType={Device.isIOS ? 'default' : 'visible-password'}
       />
       <View style={styles.UploadDocumentContainer}>
         <View style={styles.UploadFrontDocument}>
-          <TouchableOpacity
+          <CustomImagePicker
             style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={throttlePickImageHandler.bind(null, 'front')}
-            activeOpacity={0.75}
-            disabled={isLoading}
+            mediaType={'photo'}
+            pickedImage={frontImageHandler}
+            isEnabled={isLoading}
           >
             {frontImageSource ? (
               <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
@@ -333,15 +326,15 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
                 <Text style={styles.UploadDocumentButtonTitle}>Front Side</Text>
               </>
             )}
-          </TouchableOpacity>
+          </CustomImagePicker>
           <Text style={styles.ErrorText}>{formState.inputValidities.frontImageName}</Text>
         </View>
         <View style={styles.UploadBackDocument}>
-          <TouchableOpacity
-            style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
-            onPress={throttlePickImageHandler.bind(null, 'back')}
-            activeOpacity={0.75}
-            disabled={isLoading}
+          <CustomImagePicker
+            style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
+            mediaType={'photo'}
+            pickedImage={backImageHandler}
+            isEnabled={isLoading}
           >
             {backImageSource ? (
               <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
@@ -351,7 +344,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
                 <Text style={styles.UploadDocumentButtonTitle}>Back Side</Text>
               </>
             )}
-          </TouchableOpacity>
+          </CustomImagePicker>
           <Text style={styles.ErrorText}>{formState.inputValidities.backImageName}</Text>
         </View>
       </View>
@@ -419,7 +412,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
