@@ -388,6 +388,9 @@ const PaymentStore = types
             'code': self.appliedDepositCode,
             'gateway_code': self.selectedPaymentMode,
           }
+          if (self.selectedPaymentMethod === PaymentMethods.UPI) {
+            payload['vpa'] = self.newUPI
+          }
         }
         self.isDepositingCash = true
         const { msg } = yield Api.postAddCash(payload)
