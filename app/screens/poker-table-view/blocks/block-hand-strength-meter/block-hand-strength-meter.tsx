@@ -17,7 +17,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
       'Straight',
       'Flush',
       'Full house',
-      'Quads',
+      'Four of a kind',
       'Straight flush',
       'Royal flush',
     ]).current
@@ -31,7 +31,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
       color: colors.palette.green2A,
       ref: { current: null }
     }, {
-      rank: 'Quads',
+      rank: 'Four of a kind',
       color: colors.palette.green337,
       ref: { current: null }
     }, {
