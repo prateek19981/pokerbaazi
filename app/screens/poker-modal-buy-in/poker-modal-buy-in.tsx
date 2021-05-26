@@ -298,7 +298,7 @@ const PokerModalBuyInComponent = memo(
                 onChangeText={text => changeText(text)}
                 onBlur={validateBuyInAmount}
                 keyboardType={'number-pad'}
-                maxLength={5}
+                maxLength={7}
                 returnKeyType={'done'}
                 underlineColorAndroid={null}
               />

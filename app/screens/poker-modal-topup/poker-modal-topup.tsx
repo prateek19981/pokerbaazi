@@ -284,7 +284,7 @@ const PokerModalTopupComponent = memo(
                   style={styles.TopUpInput}
                   onChangeText={text => changeText(text)}
                   keyboardType="number-pad"
-                  maxLength={5}
+                  maxLength={7}
                   returnKeyType={'done'}
                   underlineColorAndroid={null}
                 />
