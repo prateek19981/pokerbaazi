@@ -298,9 +298,9 @@
     "topUpMaxBuyin": "Your stack is already more than the maximum buy-in allowed",
     "topUpNotSitting": "You can top-up only after you take seat on this table",
     "topUpMinBalance": "Your balance is less than the minimum top-up amount",
-    "topUpInsufficentFunds": "Insufficient funds avaialable",
+    "topUpInsufficentFunds": "Insufficient funds available",
     "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?",
-    "buyinInsufficient": "Insufficient funds avaialable",
+    "buyinInsufficient": "Insufficient funds available",
     "buyinSeatReserved": "You got a little late. This seat is already taken. Choose a different seat or table",
     "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table"
   },
