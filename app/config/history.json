@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-05-26T11:50:29.349Z",
+    "version": "2.0.340+release.hard.force",
+    "changes": [
+      "One tiny bug 🐛 crawled up in our last release. Our engineers were quick enough to spot it"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.340.apk"
+  },
+  {
     "time": "2021-05-26T09:44:05.336Z",
     "version": "2.0.339+staging-test.hard",
     "changes": [
