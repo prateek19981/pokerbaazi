@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useCallback, useEffect, useMemo, useRef, useState, Ref } from 'react'
-import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput, NativeModules } from 'react-native'
+import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
 
 import CodePush from 'react-native-code-push'
 import RNBootSplash from 'react-native-bootsplash'
@@ -201,7 +201,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
 
     if (updateInfo) {
-      Device.isAndroid && NativeModules.AndroidUtils.clearAndroidCache()
       timeline.setValue(1)
       setShowUpdateModal(true)
       setUpdateInfo(updateInfo)

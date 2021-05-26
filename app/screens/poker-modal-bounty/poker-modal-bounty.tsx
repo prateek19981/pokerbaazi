@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { AndroidPermissions, convertNumberToCommasKLC } from '@utils'
+import { Device, AndroidUtils, convertNumberToCommasKLC } from '@utils'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
 import CameraRoll from '@react-native-community/cameraroll'
@@ -91,7 +91,7 @@ export const PokerModalBounty = memo(
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const options = {
           title: 'Share Title',
-          url: Platform.OS === 'android' ? 'file://' + uri : uri,
+          url: Device.isAndroid ? 'file://' + uri : uri,
           type: 'image/jpeg',
         }
         Share.open(options)
@@ -105,14 +105,14 @@ export const PokerModalBounty = memo(
     }).current
 
     const downloadPrizeImg = useRef(async () => {
-      if (Platform.OS === "android" && !(await AndroidPermissions.hasAndroidPermission(AndroidPermissions.WRITE_EXTERNAL_STORAGE))) {
+      if (Device.isAndroid && !(await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE))) {
         store.ToasterStore.addSnackbar('Storage permission denied. Please try again', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
         return
       }
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       captureScreen().then(uri => {
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        const tag = Platform.OS === 'android' ? 'file://' + uri : uri
+        const tag = Device.isAndroid ? 'file://' + uri : uri
         CameraRoll.save(tag)
           .then(resp => {
             store.ToasterStore.addSnackbar(

@@ -10,7 +10,19 @@ import { RootNavigator, canExit } from '@navigation'
 import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config } from '@config'
-import { Device, initImages, initSounds, appTrackingTransparency, initFirebaseMessaging, setRootNavigation, useBackButtonHandler, RootNavigation, Storage, AndroidPermissions } from '@utils'
+import {
+  Device,
+  initImages,
+  initSounds,
+  appTrackingTransparency,
+  initFirebaseMessaging,
+  setRootNavigation,
+  useBackButtonHandler,
+  RootNavigation,
+  Storage,
+  AndroidUtils,
+  getPackVersion,
+} from '@utils'
 import { AudioPlayerComponent, ScreenshotShareModal, Toaster } from '@components'
 import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
@@ -18,6 +30,8 @@ import './i18n'
 import { CleverTap } from './services/clevertap'
 
 ReactScreens.enableScreens()
+
+const APP_VERSION_KEY = 'APP_VERSION'
 
 const App: React.FunctionComponent = observer(() => {
 
@@ -44,6 +58,14 @@ const App: React.FunctionComponent = observer(() => {
   // useScreenshotDetector(screenshotShareModalRef)
 
   const appInitialize = async () => {
+    if (Device.isAndroid) {
+      const previousAppVersion = await Storage.loadString(APP_VERSION_KEY, Device.isRelease)
+      const currentAppVersion = getPackVersion()
+      if (currentAppVersion !== previousAppVersion) {
+        const result = await AndroidUtils.clearCache()
+        await Storage.saveString(APP_VERSION_KEY, currentAppVersion, Device.isRelease)
+      }
+    }
 
     const result = await Promise.all([
       initFonts(),
