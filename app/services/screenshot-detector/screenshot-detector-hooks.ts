@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { AndroidPermissions, Device } from '@utils'
+import { AndroidUtils, Device } from '@utils'
 import { addScreenshotListener, removeScreenshotListener } from 'react-native-detector'
 
 export function useScreenshotDetector(ref) {
@@ -9,7 +9,7 @@ export function useScreenshotDetector(ref) {
   }
 
   const handleAskPermission = async() => {
-    await AndroidPermissions.hasAndroidPermission(AndroidPermissions.READ_EXTERNAL_STORAGE)
+    await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE)
   }
 
   useEffect(() => {

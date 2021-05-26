@@ -128,12 +128,17 @@ export const HomeTourneyFilterModel = types
       ) {
         return true
       }
-
+      const isCategorySelected = self.categoryLateRegistration || self.categoryUpcoming || self.categoryStarted || self.categoryFinished
       return (
-        ((self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
-        (self.categoryUpcoming && checkUpcomingTorney(item)) ||
-        (self.categoryStarted && item.status === TourneyStatus.started) ||
-        (self.categoryFinished && item.status === TourneyStatus.finished)) &&
+        (
+          !isCategorySelected ||
+          (
+            (self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
+            (self.categoryUpcoming && checkUpcomingTorney(item)) ||
+            (self.categoryStarted && item.status === TourneyStatus.started) ||
+            (self.categoryFinished && item.status === TourneyStatus.finished)
+          )
+        ) &&
         (!self.categoryHideSatellites || !item.type.includes(TourneyType.satellite))
       )
     },
