@@ -1,13 +1,11 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
 import { Device, images, initBranch } from '@utils'
-import { ScreenHeader, StatusBar } from '../../components'
 import { colors, Icon } from '@theme'
-import { CustomImage, CustomImageBackground } from '@components'
+import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar } from '@components'
 import Carousel, { Pagination } from 'react-native-snap-carousel'
 
 export interface LoginWelcomeScreenProps {
@@ -66,7 +64,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
-      <SafeAreaView
+      <CustomSafeAreaView
         accessibilityLabel={testID}
         testID={testID}
         style={styles.Container}
@@ -130,7 +128,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
             </View>
           </View>
         </View>
-      </SafeAreaView>
+      </CustomSafeAreaView>
     </CustomImageBackground>
   )
 }

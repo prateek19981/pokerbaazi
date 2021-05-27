@@ -11,12 +11,10 @@ import {
   View,
 } from 'react-native'
 
-import { SafeAreaView } from 'react-native-safe-area-context'
-
 import { styles } from './guest-activate-legacy-user.styles'
 import { countryCode, Device, FlowType, MfaType, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
@@ -91,7 +89,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Welcome Back! One more detail'}/>
       {
         loadingInit
@@ -144,6 +142,6 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
               </ScrollView>
             </KeyboardAvoidingView>)
       }
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

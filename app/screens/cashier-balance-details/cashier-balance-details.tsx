@@ -1,8 +1,7 @@
 import * as React from 'react'
 import { useEffect } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
-import { ScreenHeader } from '@components'
+import { CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { CashierBalanceDetailsTopNavigator } from '../../navigation/cashier-balance-details-navigator'
 
@@ -17,9 +16,9 @@ export const CashierBalanceDetails: React.FunctionComponent<BalanceDetailsProps>
   useEffect(() => { getWithDrawableBalance(ScreenID) }, [])
 
   return (
-    <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
+    <CustomSafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
       <ScreenHeader title={'Balance Details'}/>
       <CashierBalanceDetailsTopNavigator/>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 }

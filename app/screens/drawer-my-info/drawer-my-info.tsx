@@ -2,14 +2,13 @@ import React, { memo, useEffect, useState } from 'react'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import moment from 'moment'
 
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, fonts, Icon } from '@theme'
-import { CardView, IconAvatar, LoadProgress, ScreenHeader } from '@components'
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -116,7 +115,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
@@ -214,7 +213,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
           </TouchableOpacity>
         </ScrollView>}
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })
 

@@ -1,9 +1,8 @@
 import React from 'react'
 import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, LoadProgress, ScreenHeader, AudioPlayerComponent } from '@components'
+import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader, AudioPlayerComponent } from '@components'
 import { styles } from './info.style'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -26,13 +25,13 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
 
   if (!info && !isLoading) {
     return (
-      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
         <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      </SafeAreaView>
+      </CustomSafeAreaView>
     )
   }
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
       {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
@@ -81,6 +80,6 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
           </View>
         </ScrollView>
       )}
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

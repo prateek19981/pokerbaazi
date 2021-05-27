@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -50,7 +49,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add UPI'} />
       {isDepositingCash && (
         <View style={styles.AbsoluteCenter}>
@@ -79,6 +78,6 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
           </TouchableOpacity>
         </CardView>
       </ScrollView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

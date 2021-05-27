@@ -2,7 +2,6 @@ import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox, Header } from 'react-native-elements'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 
@@ -12,6 +11,7 @@ import { useStores } from '@models'
 import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
 import { Device } from '@utils'
+import { CustomSafeAreaView } from '@components'
 
 const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -227,7 +227,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   )
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>
@@ -313,6 +313,6 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           </View>
         </View>
       </View>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

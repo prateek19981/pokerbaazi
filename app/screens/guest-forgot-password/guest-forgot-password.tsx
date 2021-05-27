@@ -2,12 +2,10 @@ import * as React from 'react'
 import { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { SafeAreaView } from 'react-native-safe-area-context'
-
 import { styles } from './guest-forgot-password.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -63,7 +61,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Enter Email or Username'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
@@ -107,6 +105,6 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -43,7 +42,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Enter Name'}/>
       {(isUpdatingProfileDetails || isLoadingProfileDetails) && (
         <View style={styles.AbsoluteCenter}>
@@ -68,6 +67,6 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
           </TouchableOpacity>
         </CardView>
       </ScrollView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

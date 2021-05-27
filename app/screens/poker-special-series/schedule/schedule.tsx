@@ -1,8 +1,7 @@
 import React, { useRef, useState } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { AudioPlayerComponent, CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './schedule.style'
 import { useStores } from '@models'
 import { Animated, SectionList, Text, View } from 'react-native'
@@ -77,14 +76,14 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
 
   if (!schedule && !isLoading) {
     return (
-      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
         <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      </SafeAreaView>
+      </CustomSafeAreaView>
     )
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
       {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
@@ -126,6 +125,6 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
           />
         </>
       )}
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

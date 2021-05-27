@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
@@ -23,7 +22,7 @@ import {
   AndroidUtils,
   getPackVersion,
 } from '@utils'
-import { AudioPlayerComponent, ScreenshotShareModal, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster } from '@components'
 import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
@@ -244,7 +243,7 @@ const App: React.FunctionComponent = observer(() => {
     // initialWindowMetrics knows nothing about immersive mode and still thinks
     // action bar is there. So, we help it improve.
     if (Device.isAndroid) {
-      initialWindowMetrics?.insets && (initialWindowMetrics.insets.bottom = 0)
+      CustomSafeAreaAssets.initialWindowMetrics?.insets && (CustomSafeAreaAssets.initialWindowMetrics.insets.bottom = 0)
     }
 
     // Otherwise, we're ready to render the app.
@@ -262,7 +261,7 @@ const App: React.FunctionComponent = observer(() => {
     return (
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={rootStore}>
-          <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
+          <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
             {canRenderNav && (
               <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}>
                 <RootNavigator />
@@ -272,7 +271,7 @@ const App: React.FunctionComponent = observer(() => {
             <AudioPlayerComponent playerType={'hidden'} audio={'npsMusic'}/>
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
-          </SafeAreaProvider>
+          </CustomSafeAreaAssets.SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>
     )

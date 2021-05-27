@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-register.styles'
-import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '../../components'
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from './guest-register-hook'
 import { Button } from 'react-native-elements'
@@ -90,7 +89,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Register'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
@@ -183,6 +182,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 }

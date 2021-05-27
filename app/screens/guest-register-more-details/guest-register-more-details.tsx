@@ -12,8 +12,7 @@ import {
   MfaType,
   validate,
 } from '@utils'
-import { BetterInput, CardView, ScreenHeader } from '@components'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useSignUpProvider } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
@@ -140,7 +139,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Few More Details'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
@@ -211,6 +210,6 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
           </CardView>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 }

@@ -2,12 +2,10 @@ import * as React from 'react'
 import { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { SafeAreaView } from 'react-native-safe-area-context'
-
 import { styles } from './guest-login-mobile-number.styles'
 import { countryCode, Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useLoginMobile } from './guest-login-mobile-number-hook'
@@ -73,7 +71,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Login'}/>
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
@@ -135,6 +133,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

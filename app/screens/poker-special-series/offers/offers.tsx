@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import {
   AudioPlayerComponent,
   CardView,
   CustomImage,
+  CustomSafeAreaView,
   GenericErrorLottie,
   LoadProgress,
   ScreenHeader,
@@ -151,14 +151,14 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
 
   if (!offers && !isLoading) {
     return (
-      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
         <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      </SafeAreaView>
+      </CustomSafeAreaView>
     )
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
       {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
@@ -182,6 +182,6 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
           />
         </>
       )}
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

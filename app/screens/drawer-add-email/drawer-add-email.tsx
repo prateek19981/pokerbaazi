@@ -1,13 +1,11 @@
 import * as React from 'react'
 import { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
-
-import { SafeAreaView } from 'react-native-safe-area-context'
-
 import { styles } from './drawer-add-email.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -61,7 +59,7 @@ export const DrawerAddEmail: React.FunctionComponent<DrawerAddEmailProps> = obse
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Enter Email'} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -94,6 +92,6 @@ export const DrawerAddEmail: React.FunctionComponent<DrawerAddEmailProps> = obse
           </CardView>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

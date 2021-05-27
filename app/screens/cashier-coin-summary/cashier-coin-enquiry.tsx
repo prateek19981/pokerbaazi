@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-coin-enquiry.styles'
@@ -61,7 +60,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Coin Enquiry'} />
       <View style={styles.InnerContainer}>
         <View>
@@ -146,7 +145,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         onConfirm={handleEndDateConfirm}
         onCancel={hideEndDatePicker}
       />
-    </SafeAreaView>
+    </CustomSafeAreaView>
 
   )
 })

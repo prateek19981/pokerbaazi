@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-card.styles'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, CustomSafeAreaView } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, Device } from '@utils'
@@ -156,7 +155,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
       {isDepositingCash && (
         <View style={styles.AbsoluteCenter}>
@@ -250,6 +249,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
           </TouchableOpacity>
         </CardView>
       </ScrollView>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

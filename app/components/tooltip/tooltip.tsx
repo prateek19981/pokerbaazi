@@ -5,7 +5,7 @@ import { Device } from '../../utils/device'
 import { styles } from './tooltip.style'
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
 import { colors } from '@theme'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { CustomSafeAreaAssets } from '@components'
 
 const Triangle = ({ style, isDown }) => (
   <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />
@@ -18,7 +18,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     const [xOffset, setXOffset] = useState(0)
     const [elementWidth, setElementWidth] = useState(0)
     const [elementHeight, setElementHeight] = useState(0)
-    const insets = useSafeAreaInsets()
+    const insets = CustomSafeAreaAssets.useSafeAreaInsets()
 
     const {
       withOverlay = true,

@@ -4,10 +4,8 @@ import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedb
 import { styles } from './modal-screen.styles'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { SwipeModal } from '@components'
+import { CustomImage, SwipeModal } from '@components'
 import { Icon } from '@theme'
 
 export interface ModalScreenProps {

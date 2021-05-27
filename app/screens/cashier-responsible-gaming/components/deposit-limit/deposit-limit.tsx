@@ -9,7 +9,6 @@ import {
 } from 'react-native'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { ScrollView } from 'react-native-gesture-handler'

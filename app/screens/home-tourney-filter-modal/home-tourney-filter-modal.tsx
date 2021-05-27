@@ -2,10 +2,9 @@ import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox, Header } from 'react-native-elements'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
-import { RangeSlider } from '../../components/range-slider/range-slider'
+import { CustomSafeAreaView, RangeSlider } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device } from '@utils'
@@ -313,7 +312,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     return <View />
   }
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>
@@ -403,6 +402,6 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
           </View>
         </View>
       </View>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { FunctionComponent } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-tourney-blinds-modal.styles'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
@@ -9,6 +8,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { Header } from 'react-native-elements'
 import { colors, Icon } from '@theme'
+import { CustomSafeAreaView } from '@components'
 
 export interface MainTourneyBlindsModalProps {
   route: any
@@ -68,7 +68,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     </View>
   )
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <Header
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
@@ -99,6 +99,6 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
           />
         </View>
       </View>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })

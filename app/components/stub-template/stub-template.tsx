@@ -7,11 +7,11 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { IconHeader } from '../icon-header/icon-header'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { ScreenHeader } from '../screen-header/screen-header'
 import { colors } from '@theme'
 import { StatusBar } from './../status-bar/status-bar'
+import { CustomSafeAreaView } from '../custom-safe-area-view/custom-safe-area-view'
 
 // FIXME: Known problems:
 //
@@ -60,7 +60,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
   )
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={headerTitle}
@@ -81,6 +81,6 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
             />
           ))}
       </View>
-    </SafeAreaView>
+    </CustomSafeAreaView>
   )
 })
