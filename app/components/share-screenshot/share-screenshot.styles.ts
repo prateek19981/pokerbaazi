@@ -1,8 +1,10 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const IconWidth = 24
+const SCREENSHOT_WIDTH = 150
+const SCREENSHOT_HEIGHT = SCREENSHOT_WIDTH * Device.screenAspectRatio
 
 export const styles = StyleSheet.create({
 
@@ -20,7 +22,16 @@ export const styles = StyleSheet.create({
     padding: 14,
   } as ViewStyle,
 
+  ShareBodyContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
   ShareSocialMediaContainer: {
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ShareSocialMediaRowContainer: {
     marginVertical: 12,
     flexDirection: 'row',
     justifyContent: 'center',
@@ -51,7 +62,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: 50,
-    // maxWidth: 200,
     borderRadius: 8,
     marginVertical: 14,
     marginHorizontal: 20,
@@ -65,5 +75,11 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.regular
   },
+
+  Screenshot: {
+    width: SCREENSHOT_WIDTH,
+    height: SCREENSHOT_HEIGHT,
+    borderRadius: 10
+  } as ImageStyle,
 
 })
