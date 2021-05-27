@@ -14,7 +14,6 @@ import { Button } from 'react-native-elements'
 import RNPickerSelect from 'react-native-picker-select'
 
 import { styles } from './address-proof.styles'
-
 import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Device, validate } from '@utils'

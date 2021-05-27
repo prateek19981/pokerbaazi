@@ -28,7 +28,7 @@ const myCareerStore = types
       self.filter = { ...self.filter, [screenId]: miniGameType }
     }
 
-    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: [], miniGameType = []) {
+    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: [], miniGameType = [], noToaster = false) {
       const payload = { gameType, userId: userId.join(), miniGameType: miniGameType.join() }
       try {
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
@@ -41,11 +41,17 @@ const myCareerStore = types
       } catch (error) {
         self.data[gameType] = {}
         self.noStatisticFound = [121, 103].includes(error.code)
-        if (error.code === 121) {
-          showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
-        } else {
-          Sentry.log(`Get my career stats: ${error}`)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
+        if (!noToaster) {
+          if (error.code === 121) {
+            showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
+          } else {
+            Sentry.log(`Get my career stats: ${error}`)
+            self.rootStore.ToasterStore.showSnackbar({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.getMyCarrerStatsFailed'
+            })
+          }
         }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
         return self.data

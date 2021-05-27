@@ -111,7 +111,7 @@ const WinnersHeader = types
       }
     })
 
-    const fetchUserDetails = flow(function* (screenId: string, winnerId: number) {
+    const fetchUserDetails = flow(function* (screenId: string, winnerId: number, noToaster = false) {
       const params = [
         { key: 'winner_id', value: winnerId },
       ]
@@ -122,7 +122,7 @@ const WinnersHeader = types
         const { winnerUserData } = msg
         if (msg) {
           updateWinnerUserData(winnerUserData)
-        } else {
+        } else if (!noToaster) {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
@@ -140,7 +140,7 @@ const WinnersHeader = types
         self.isuserDetailLoading = false
         self.isuserDetailLoading = false
         Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        !noToaster && self.rootStore.ToasterStore.showSnackbar(snackbarData)
         return defaultUserData
       }
     })

@@ -236,12 +236,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
     showPlayerInfo()
     getPlayerNote()
-    const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId])
+    const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
     const careerStats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
     statsData['careerStats'] = careerStats
     playerInfoModalRef.current.setStasticsData(statsData)
     if (isTourney) {
-      const tourneyStats = await store.WinnersStore.fetchUserDetails(screenId, userId)
+      const tourneyStats = await store.WinnersStore.fetchUserDetails(screenId, userId, true)
       statsData['tourneyStats'] = tourneyStats
       playerInfoModalRef.current.setStasticsData(statsData)
     }
