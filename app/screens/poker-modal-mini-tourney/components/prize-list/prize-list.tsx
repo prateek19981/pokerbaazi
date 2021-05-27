@@ -10,7 +10,7 @@ const ITEM_HEIGHT = 40
 const getItemData = (item, isWinnerList) => {
   const position = isWinnerList ? item.rank : item.label
   const title = isWinnerList ? item.playerName : '-'
-  const value = isWinnerList ? item.winAmount : item.value
+  const value = isWinnerList ? `${item.winAmount}` : item.value
 
   const [money, percents] = typeof value === 'string' ? value.split(' ') : [0, 0]
   return { position, title, money, percents }

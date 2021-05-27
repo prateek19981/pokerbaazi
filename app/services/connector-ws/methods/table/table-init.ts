@@ -1,5 +1,6 @@
 import { Sentry } from '../../../sentry'
 import { TableConnector } from '../../connector'
+import { translate } from '@translate'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -463,8 +464,19 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
       } else if (messageId === 310) {
 
+        gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentCancelled`)
         gameTableMessagesDetails.hideMessage = false
-        gameTableMessagesDetails.message = message
+        gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentCancelledDesc`)
+
+      } else if (messageId === 312) {
+        gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentReschedule`)
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentRescheduleDesc`)
+
+      } else if (messageId === 313) {
+        gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentTimesUp`)
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentTimesUpDesc`)
 
       } else if (messageId === 315) {
 
@@ -476,6 +488,9 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
         this.fireAnimationEvent('table-emoji-show', emojiState)
 
+      } else if (messageId === 317) {
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = translate(`tableTourneyMessages.multidayLastLevel`)
       }
 
       showTableMessages = true
@@ -630,6 +645,16 @@ function getShowCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getTimerTournamentDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  return {
+    timerTournament: this.parseBool(source.timerTournament),
+    timerTournamentRemainingMinutes: this.parseInt(source.timerTournamentRemaingMinutes),
+    timerTournamentRemainingLevel: this.parseInt(source.timerTournamentRemaingLevel)
+  }
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -641,6 +666,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const extraTime: any = { }
   const bountyHide: any = { }
   const userSeatedState: any = { }
+  const timerDetails: any = {}
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -712,6 +738,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     anteAmount,
     gameHandId
   } = getGameStateInfo.call(this, response)
+
+  const { timerTournament, timerTournamentRemainingMinutes, timerTournamentRemainingLevel } = getTimerTournamentDetails.call(this, response)
 
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
 
@@ -791,6 +819,11 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   bountyHide.timestamp = response.classObj.timestamp
 
+  timerDetails.timerTournament = timerTournament
+  timerDetails.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
+  timerDetails.timerTournamentRemainingLevel = timerTournamentRemainingLevel
+  timerDetails.timestamp = response.classObj.timestamp
+
   this.fireDataEvent('table-init', gameState)
 
   // Animation events
@@ -823,6 +856,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
+    this.fireAnimationEvent('table-details-set-data', timerDetails)
   }
 
   // Show/Hide user action

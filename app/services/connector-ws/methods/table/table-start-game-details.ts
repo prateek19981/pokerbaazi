@@ -307,6 +307,14 @@ function getBountyInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getTimerTournamentDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  return {
+    timerTournamentRemainingMinutes: this.parseInt(source.timerTournamentRemaingMinutes),
+    timerTournamentRemainingLevel: this.parseInt(source.timerTournamentRemaingLevel)
+  }
+}
+
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
@@ -348,6 +356,8 @@ function processStartGame(this: TableConnector, response: any) {
 
   const dealCards = getDealCardsInfo.call(this, response, userInGame)
 
+  const { timerTournamentRemainingMinutes, timerTournamentRemainingLevel } = getTimerTournamentDetails.call(this, response)
+
   const reJoinState = {
     isAutoSitout,
     timestamp: null
@@ -366,6 +376,8 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.handStrength = handStrength
   gameState.timestamp = null
 
+  details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
+  details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
   details.gameSmallBlind = gameSmallBlind
   details.gameBigBlind = gameBigBlind
   details.anteAmount = anteAmount

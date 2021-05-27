@@ -321,7 +321,13 @@
     "inTheMoney": "In The Money",
     "tableClosed": "Table closed",
     "tournamentStarting": "Tournament starting",
-    "couldNotStartTourney": "You have a new tournament starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your tournament by going to the tournament lobby."
+    "couldNotStartTourney": "You have a new tournament starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your tournament by going to the tournament lobby.",
+    "tournamentCancelled": "Tournament Cancelled",
+    "tournamentCancelledDesc": "This tournament has been cancelled due to a technical problem. Your buy-ins will be refunded shortly",
+    "tournamentReschedule": "Tournament Rescheduled",
+    "tournamentRescheduleDesc": "Due to a technical problem, this tournament will resume in a new window shortly. Kindly close this table",
+    "tournamentTimesUp": "Time's Up",
+    "tournamentTimesUpDesc": "Tournament will finish when hands on all other tables are completed"
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",

@@ -11,6 +11,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
 
     const gameNameRef = useRef<TextInput>(null)
     const gameInfoRef = useRef<TextInput>(null)
+    const timerInfo = useRef<TextInput>(null)
     const details = useRef({
       gameName: '',
       gameSmallBlind: 0,
@@ -18,6 +19,9 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       anteAmount: 0,
       gameRitAllowed: false,
       isTourney: false,
+      timerTournament: false,
+      timerTournamentRemainingMinutes: 0,
+      timerTournamentRemainingLevel: 0,
       gameId: 1
     })
 
@@ -30,13 +34,23 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         anteAmount,
         gameRitAllowed,
         isTourney,
-        gameId
+        gameId,
+        timerTournamentRemainingMinutes,
+        timerTournamentRemainingLevel,
+        timerTournament
       } = details.current
 
       if (isTourney) {
         gameNameRef.current.setNativeProps({ text: `${gameName}` })
         gameInfoRef.current.setNativeProps({ dislay: 'flex', text: `Blinds: ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
+        if (timerTournament) {
+          timerInfo.current.setNativeProps({
+            display: 'flex',
+            text: `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}`,
+          })
+        }
       } else {
+        timerInfo.current.setNativeProps({ display: 'none' })
         gameInfoRef.current.setNativeProps({ display: 'none' })
         gameNameRef.current.setNativeProps({ text: `${translate(`gameVariants.variant-${gameId}`)} - ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)}${gameRitAllowed ? ' (RIT)' : ''}` })
       }
@@ -54,6 +68,12 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         />
         <TextInput
           ref={gameInfoRef}
+          editable={false}
+          underlineColorAndroid={colors.palette.transparent}
+          style={styles.TableName}
+        />
+        <TextInput
+          ref={timerInfo}
           editable={false}
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}

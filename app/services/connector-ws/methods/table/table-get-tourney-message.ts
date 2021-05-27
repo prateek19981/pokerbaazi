@@ -111,9 +111,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
 
     } else if (messageId === 310) {
-
+      gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentCancelled`)
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = message
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentCancelledDesc`)
 
     } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
       const bubbleType = this.parseInt(source.bubbleType)
@@ -122,6 +122,16 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.handForHand`)
       gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? translate(`tableTourneyMessages.finalBubble`) : translate(`tableTourneyMessages.normalBubble`)
+
+    } else if (messageId === 312) {
+      gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentReschedule`)
+      gameState.gameTableMessagesDetails.hideMessage = false
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentRescheduleDesc`)
+
+    } else if (messageId === 313) {
+      gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentTimesUp`)
+      gameState.gameTableMessagesDetails.hideMessage = false
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentTimesUpDesc`)
 
     } else if (messageId === 315) {
       gameState.gameTableMessagesDetails.headerLabel = ''
