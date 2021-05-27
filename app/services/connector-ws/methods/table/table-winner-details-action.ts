@@ -78,7 +78,7 @@ function getAutoMuckCards(this: TableConnector, response: any) {
 
   const winningUserIds = _.uniq(this.parseString(source.userId)?.split('|') || [])
 
-  const userInfo: { userId: number, autoMuck: number, playersCards: string, tableIndex: string|number }[] = source.otherDetails || { }
+  const userInfo: { userId: number, autoMuck: number, playersCards: string, tableIndex: string | number }[] = source.otherDetails || { }
 
   for (const user in userInfo) {
     if (this.parseInt(userInfo[user].autoMuck) === 0 && winningUserIds?.indexOf(this.parseString(userInfo[user].userId)) === -1) { // Confirm this.
@@ -128,13 +128,23 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
   const showCards = getUserShowCards.call(this, response)
 
   winnerInfo.forEach(winner => {
-    result.push({
-      seatId: this.parseInt(winner.seatId),
-      cards: winner.userCards
-    })
+    if (!showCards.find(cardsInfo => cardsInfo.seatId === winner.seatId)) { // This way we are ensuring that we do not push duplicates from showCardDetails and otherDetails
+      result.push({
+        seatId: winner.seatId,
+        cards: winner.userCards,
+      })
+    }
   })
 
-  result.push(...autoMuckCards)
+  autoMuckCards.forEach(winner => {
+    if (!showCards.find(cardsInfo => cardsInfo.seatId === winner.seatId)) { // This way we are ensuring that we do not push duplicates from showCardDetails and otherDetails
+      result.push({
+        seatId: winner.seatId,
+        cards: winner.cards,
+      })
+    }
+  })
+
   result.push(...showCards)
 
   return result
@@ -150,9 +160,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
   winningUserIds.forEach((userId, index) => {
     const { seatId, balance, userCards, winnerProfit } = getUserInfo.call(this, this.parseInt(userId), source)
 
-    // const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
-    // const userWinCards = getFormattedCards.call(this, this.parseString(source.userWinCards))
-
     result.betChipsInfo.push({ seatId, balance })
 
     result.winnerInfo.push({
@@ -160,8 +167,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
       balance,
       userCards,
       winnerProfit,
-      // bestHandCards,
-      // userWinCards,
     })
 
   })

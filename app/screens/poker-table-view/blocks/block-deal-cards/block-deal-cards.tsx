@@ -331,7 +331,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           })
       }, [])
 
-      const open = (animationValue) => {
+      const open = (animationValue: Animated.Value, shouldSetAnimationValue?: boolean) => {
 
         openSeats.reduce((total, { current, cards, meta }) => {
           if ((animationValue === openAllCards) && current) { meta.isCurrentUser.setValue(1); meta.currentUser = true }
@@ -340,7 +340,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
 
         if (isNumber(time) && time < durationCards) {
-          time > 0 && openAllCards.setValue(time / durationCards)
+          if (time > 0 && shouldSetAnimationValue) animationValue.setValue(time / durationCards)
 
           Animated.timing(animationValue, {
             toValue: 1,
@@ -369,7 +369,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         openSeats.forEach(seat => seat.meta.open.setValue(1))
 
         if (isNumber(time) && time < duration.DEAL_CARDS_SCALE) {
-          time > 0 && openAllCards.setValue(time / duration.DEAL_CARDS_SCALE / 0.5)
+
+          time > 0 && animationValue.setValue((time / duration.DEAL_CARDS_SCALE) * 0.5) // Limiting the animation value between the range
 
           if (!animations.open) {
             animations.open = Animated.timing(animationValue, {
@@ -385,7 +386,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             })
           }
         } else {
-          open(animationValue)
+          open(animationValue, true)
         }
       }
     }
