@@ -60,7 +60,8 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   }, [])
 
   const otpRequest = () => {
-    requestOtp(ScreenID)
+    const payload = { 'send_for': 'revert-withdraw' }
+    requestOtp(ScreenID, payload)
   }
 
   const onRevert = (transId) => {

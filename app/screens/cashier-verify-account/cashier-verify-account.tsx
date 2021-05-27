@@ -27,7 +27,7 @@ const emailConstraints = {
 }
 
 const ScreenID = 'VerifyAccount'
-const OTP_PAYLOAD = { 'send_to': 'email' }
+const OTP_PAYLOAD = { 'send_to': 'email', 'send_for': 'email-verify' }
 
 export interface CashierVerifyAccountScreenProps {
 }

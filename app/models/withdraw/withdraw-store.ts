@@ -240,9 +240,10 @@ const WithDrawStore = types
      * to request otp on mobile & email
      */
 
-    const OTP_PAYLOAD = { 'send_to': 'both' }
+    const requestOtp = flow(function* (screenId: string, payload = {}) {
+      // withdraw/change-pwd/reset-pwd/2fa/app-download/register/login
+      payload = { 'send_to': 'both', ...payload }
 
-    const requestOtp = flow(function* (screenId: string, payload = OTP_PAYLOAD) {
       try {
         self.sendingOTP = true
         otpRequestStatus(screenId, false)

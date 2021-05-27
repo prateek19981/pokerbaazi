@@ -65,7 +65,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const onToggleSwitchHandler = async (value) => {
     setIsLoading(true)
-    await requestOtp(ScreenID)
+    const payload = { 'send_for': '2fa' }
+    await requestOtp(ScreenID, payload)
     setIsLoading(false)
   }
 
@@ -83,7 +84,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   }
 
   const onResendHandler = () => {
-    requestOtp(ScreenID)
+    const payload = { 'send_for': '2fa' }
+    requestOtp(ScreenID, payload)
   }
 
   const onCloseHandler = () => {

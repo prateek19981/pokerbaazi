@@ -126,7 +126,8 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   }, [isFocused])
 
   const otpRequest = () => {
-    requestOtp(ScreenID)
+    const payload = { 'send_for': 'revert-withdraw' }
+    requestOtp(ScreenID, payload)
   }
 
   const onRevert = (transId) => {

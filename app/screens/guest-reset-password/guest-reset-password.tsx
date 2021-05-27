@@ -184,7 +184,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const onResendOtpPress = async () => {
     setIsLoading(true)
     setTimerValue(25)
-    const otpSent = await sendOtp(SCREEN_ID, { "uuid": userId })
+    const otpSent = await sendOtp(SCREEN_ID, { "uuid": userId, 'send_for': 'reset-pwd' })
     setIsLoading(false)
   }
 

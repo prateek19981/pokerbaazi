@@ -111,7 +111,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const otpRequest = () => {
-    !sendingOTP && requestOtp(ScreenID)
+    const payload = { 'send_for': 'withdraw' }
+    !sendingOTP && requestOtp(ScreenID, payload)
   }
 
   useEffect(() => {

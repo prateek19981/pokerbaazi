@@ -1,10 +1,10 @@
-import React, { useEffect, useReducer, useState } from 'react'
+import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './drawer-change-password.styles'
@@ -87,9 +87,19 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
+  const payload = useRef({})
 
   const { changePassword, isLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails
+  const { personalInformation } = rootStore.UserStore
+  const {
+    isOTPDialogOpen,
+    requestOtp,
+    sendingOTP,
+    toggleOTPDialog,
+    otpError,
+    isOtpRequesting,
+  } = rootStore.WithDrawStore
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
@@ -113,6 +123,15 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       setIsPasswordUpdated(false)
     }
   }, [ispasswordUpdated])
+
+  const otpRequest = () => {
+    const payload = { 'send_for': 'change-pwd' }
+    !sendingOTP && requestOtp(ScreenID, payload)
+  }
+
+  const onOTPSubmit = (otp) => {
+    otp && changePassword(ScreenID, { ...payload.current, otp })
+  }
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -150,12 +169,13 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       return
     }
 
-    const payload = {
+    payload.current = {
       'password': formState.inputValues.newPassword,
       'old_password': formState.inputValues.currentPassword,
       'uuid': userNickname,
     }
-    await changePassword(ScreenID, payload)
+
+    otpRequest()
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
@@ -236,6 +256,11 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.Container}
       >
+        {sendingOTP && (
+          <View style={styles.AbsoluteCenter}>
+            <LoadProgress visible={true}/>
+          </View>
+        )}
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
             <BetterInput
@@ -301,6 +326,15 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             </View>
           </CardView>
         </ScrollView>
+        <OtpModal
+          enabled={isOTPDialogOpen[ScreenID]}
+          phoneNo={String(personalInformation.mobile)}
+          email={personalInformation.email}
+          onOTPSubmit={onOTPSubmit}
+          onResend={otpRequest}
+          onClose={() => { toggleOTPDialog(ScreenID, false) }}
+          isIncorrectOtp={otpError}
+        />
       </KeyboardAvoidingView>
     </View>
   )
