@@ -80,6 +80,7 @@ import tableCollectChips from './methods/table/table-collect-chips'
 import tableGetWinningPercentage from './methods/table/table-get-winning-percentage'
 import tableSetShowCards from './methods/table/table-set-show-cards'
 import tableGetFinalTable from './methods/table/table-get-final-table'
+import tableGetPromotionalMessage from './methods/table/table-get-promotional-message'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -649,6 +650,7 @@ export class TableConnector extends BaseConnector {
       'UserSeatActionResponse:reservedcancelaction': tableReserveSeat,
       'UserSeatActionResponse:reservedtimeraction': tableReserveSeat,
       'ThemeEngineResponse': tableGetFinalTable,
+      'PromotionalMessageResponse': tableGetPromotionalMessage
     }
   }
 

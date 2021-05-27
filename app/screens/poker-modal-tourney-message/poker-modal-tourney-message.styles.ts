@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -32,6 +32,11 @@ export const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 6
   } as ViewStyle,
+
+  MaintenanceHeaderIcon: {
+    height: 12,
+    width: 12
+  } as ImageStyle,
 
   HeaderLabel: {
     color: colors.palette.white,

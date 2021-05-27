@@ -528,6 +528,7 @@ export const images = {
   'image_stats_tour_cashed': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-cashed.png')),
   'image_stats_tour_played': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-played.png')),
   'image_stats_tour_won': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-won.png')),
+  'image_maintenance_icon': getSource(require('../screens/poker-modal-tourney-message/assets/maintenance-icon.png'))
 }
 
 export const initImages = () => {

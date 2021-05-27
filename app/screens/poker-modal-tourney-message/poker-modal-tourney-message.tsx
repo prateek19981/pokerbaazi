@@ -16,12 +16,13 @@ enum MESSAGE_ID {
  HAND_START = 309,
  BUBBLE = 311,
  IN_THE_MONEY = 315,
+ SERVER_MAINTENANCE = 1
 }
 
 const image = {
   [MESSAGE_ID.HAND_START]: images['image_hand_starting'],
   [MESSAGE_ID.NO_RANK]: images['image_no_money'],
-  [MESSAGE_ID.IN_THE_MONEY]: images['image_in_the_money']
+  [MESSAGE_ID.IN_THE_MONEY]: images['image_in_the_money'],
 }
 
 export const PokerModalTourneyMessage = memo(
@@ -38,6 +39,15 @@ export const PokerModalTourneyMessage = memo(
     const infoIconRef = useRef(null)
     const imageRef = useRef(null)
     const commonModalRef = useRef(null)
+    const maintenanceIconRef = useRef(null)
+
+    const updateStyles = (messageId) => {
+      if (MESSAGE_ID.SERVER_MAINTENANCE === messageId) {
+        messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 10 } })
+      } else {
+        messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 13 } })
+      }
+    }
 
     const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
       if (!commonModalRef?.current) {
@@ -59,20 +69,38 @@ export const PokerModalTourneyMessage = memo(
       }
     }).current
 
+    const setHeaderIcon = (messageId) => {
+      blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'none' } })
+      infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'none' } })
+      maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'none' } })
+      headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 9 } })
+
+      switch (messageId) {
+        case MESSAGE_ID.BLINDS_UP: {
+          blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'flex' } })
+          break
+        }
+        case MESSAGE_ID.SERVER_MAINTENANCE: {
+          headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 6 } })
+          maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'flex' } })
+          break
+        }
+        default: {
+          infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'flex' } })
+        }
+      }
+    }
+
     const show = useRef((data) => {
       messageId.current = data.id
+      updateStyles(data.id)
+      setHeaderIcon(data.id)
 
       // Second half of Condition is for showing info icon when table is shifted
       if ((data.id === MESSAGE_ID.BLINDS_UP || data.id === MESSAGE_ID.IN_THE_MONEY) && !(data.id === MESSAGE_ID.BLINDS_UP && data.headerLabel === 'Info')) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: -110 } })
-        if (data.id === MESSAGE_ID.BLINDS_UP) {
-          blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'flex' } })
-          infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'none' } })
-        }
       } else {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: 110 } })
-        blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'none' } })
-        infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'flex' } })
       }
 
       if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY].includes(data.id)) {
@@ -170,6 +198,13 @@ export const PokerModalTourneyMessage = memo(
                   <View style={styles.HeaderLabelContainer}>
                     <Icon ref={blindsIconRef} name={'blinds-up-icon'} size={13} color={colors.palette.white} style={styles.Icon} />
                     <Icon ref={infoIconRef} name = {'info-icon-big'} size={13} color={colors.palette.white} style={styles.Icon}/>
+                    <CustomImage
+                      ref={(ref) => { maintenanceIconRef.current = ref }}
+                      source={images['image_maintenance_icon']}
+                      style={styles.MaintenanceHeaderIcon}
+                      fadeDuration={0}
+                      resizeMode={'contain'}
+                    />
                     <TextInput
                       ref={headerLabelRef}
                       style={styles.HeaderLabel}

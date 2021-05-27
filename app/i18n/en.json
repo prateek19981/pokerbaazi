@@ -302,7 +302,9 @@
     "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?",
     "buyinInsufficient": "Insufficient funds available",
     "buyinSeatReserved": "You got a little late. This seat is already taken. Choose a different seat or table",
-    "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table"
+    "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table",
+    "serverMaintenanceMessage": "Cash games will be going under maintenance for a short while. You may close this table",
+    "serverMaintenanceHeader": "Server Maintenance"
   },
   "tableTourneyMessages": {
     "normalBlindsUp": "Blinds Up",
