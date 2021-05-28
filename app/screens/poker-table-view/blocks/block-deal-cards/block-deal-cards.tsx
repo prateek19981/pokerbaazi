@@ -75,7 +75,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       outputRange: [0, 0, 1],
     })
 
-    const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.diffClamp(Animated.add(openAllCards, seat.isCurrentUser), 0, 1)))
+    const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.diffClamp(Animated.add(seat.isAlreadyOpen, Animated.add(openAllCards, seat.isCurrentUser)), 0, 1)))
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
@@ -226,6 +226,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           .map(() => ({
             open: new Animated.Value(0),
             visible: new Animated.Value(0),
+            isAlreadyOpen: new Animated.Value(0), // It will track whether the card is already open or not
             percentVisible: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
             currentUser: false
@@ -294,6 +295,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       seats.forEach(seat => {
         seat.visible.setValue(0)
         seat.open.setValue(0)
+        seat.isAlreadyOpen.setValue(0)
         seat.isCurrentUser.setValue(0)
       })
       metadata.forEach(meta => {
@@ -348,14 +350,15 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
+            openSeats.forEach(seat => seat.meta.isAlreadyOpen.setValue(1)) // Setting the card is already open
             onOpenAnimationEnd && onOpenAnimationEnd()
             if (isDealing) {
               onDealAnimationFinished && onDealAnimationFinished()
             }
           })
-
         } else {
           animationValue.setValue(1)
+          openSeats.forEach(seat => seat.meta.isAlreadyOpen.setValue(1)) // Setting the card is already open
           if (isDealing) {
             onDealAnimationFinished && onDealAnimationFinished()
           }
@@ -423,10 +426,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           easing: Easing.linear,
         }).start(() => {
           seat.open.setValue(0)
+          seat.isAlreadyOpen.setValue(0)
           onRemoveAnimationEnd && onRemoveAnimationEnd()
         })
       } else {
         seat.visible.setValue(0)
+        seat.isAlreadyOpen.setValue(0)
         // seat.open.setValue(0) // ??
       }
     }

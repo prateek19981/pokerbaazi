@@ -338,7 +338,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             </View>
             <View style={styles.Column}>
               <Button
-                title={'Open'}
+                title={'Open Cards'}
                 titleStyle={styles.TableButtonTitle}
                 onPress={() => {
                   dealCardsRef.current.openCards(0, users.map((user, i) => ({

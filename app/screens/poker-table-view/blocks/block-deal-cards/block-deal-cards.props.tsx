@@ -19,7 +19,7 @@ export interface DealCardProps {
   dealing: Animated.Value,
   visibleToggle: Animated.Value
   visibleCount: Animated.Value
-  seat: { open: Animated.Value, visible: Animated.Value, percentVisible: Animated.Value, isCurrentUser: Animated.Value }
+  seat: { open: Animated.Value, visible: Animated.Value, percentVisible: Animated.Value, isCurrentUser: Animated.Value, isAlreadyOpen: Animated.Value }
   openAllCards: Animated.Value
   showAllPercentages: Animated.Value
   onCardPress: (seatId: number, showCardDetails: object) => Promise<boolean>,
