@@ -19,7 +19,7 @@ const ITEM_HEIGHT = 50
 
 const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListItemProps) => {
   const rootStore = useStores()
-  const { currentUser, setSelectedLeaderboardListIndex } = rootStore.LeaderBoardStore
+  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = rootStore.LeaderBoardStore
   const navigation = useNavigation()
   const onPressSelected = () => {
     // To correctly map the data from leaderboarduserlist as Rank section and header are added in the FlatList
@@ -58,7 +58,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
                 ) : (
                   <Text style={styles.LinearGradientText}>
                     {'\u20B9'}
-                    {convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
+                    {isPodium ? currentUser.prize.slice(0, -7) : convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
                   </Text>
                 )}
               </View>
@@ -85,7 +85,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
             ) : (
               <Text style={styles.TextPrimaryLevel}>
                 {'\u20B9'}
-                {convertNumberToCommasKLC(Number(prize.split(' ')[0]), true, false)}
+                {isPodium ? Number(prize.slice(0, -7)) : convertNumberToCommasKLC(Number(prize.split(' ')[0]), true, false)}
               </Text>
             )}
           </View>
@@ -98,7 +98,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
 const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isActive }: UserListProps, ref: Ref<FlatList>) => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { currentUser, leaderboarduserlist, leaderboardTypeDetails, topUsers } = rootStore.LeaderBoardStore
+  const { currentUser, leaderboarduserlist, leaderboardTypeDetails, topUsers, isPodium } = rootStore.LeaderBoardStore
 
   const data = [{ section: 'rank' }, { section: 'header' }, ...leaderboarduserlist]
 
@@ -152,7 +152,7 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isAct
                 ) : (
                   <Text style={styles.PrizeText}>
                     {'\u20B9'}
-                    {convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
+                    {isPodium ? topUsers['rank2'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
                   </Text>
                 )}
                 <View style={styles.TopWinnerPoints}>
@@ -180,7 +180,7 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isAct
                 ) : (
                   <Text style={styles.PrizeText}>
                     {'\u20B9'}
-                    {convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+                    {isPodium ? topUsers['rank1'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
                   </Text>
                 )}
                 <View style={styles.TopWinnerPoints}>
@@ -208,7 +208,7 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isAct
                 ) : (
                   <Text style={styles.PrizeText}>
                     {'\u20B9'}
-                    {convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+                    {isPodium ? topUsers['rank3'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
                   </Text>
                 )}
                 <View style={styles.TopWinnerPoints}>

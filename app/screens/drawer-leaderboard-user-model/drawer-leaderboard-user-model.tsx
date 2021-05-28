@@ -23,6 +23,7 @@ export interface DrawerLeaderboardUserProps {
       gameType?: string,
       rankName?: string
       currentUser?: string
+      isPodium?: boolean
     }
   }
 }
@@ -36,14 +37,16 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     topUsers,
     isLoading,
     leaderboardTypeDetails,
-    currentUser
+    currentUser,
+    isPodium,
   } = store.LeaderBoardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
 
+  console.log(isPodium, 'bhsbdhbshdhsbd')
   dataName = leaderboarduserlist[selectedLeaderboardListIndex]
-  if (props.route.params?.rankName)dataName = topUsers[props.route.params?.rankName]
-  if (props.route.params?.currentUser)dataName = currentUser
+  if (props.route.params?.rankName) dataName = topUsers[props.route.params?.rankName]
+  if (props.route.params?.currentUser) dataName = currentUser
 
   console.log(dataName.location, 'location')
   const navigation = useNavigation()
@@ -61,21 +64,38 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   const statInfo = [
     [
-      { value: dataName.points, title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`, svg: TotalPoints },
-      { value: dataName.prize ? dataName.prize.split(' ')[0] : "0", title: 'Prize', svg: Prize, isAmount: true }
+      {
+        value: dataName.points,
+        title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`,
+        svg: TotalPoints,
+      },
+      {
+        value: dataName.prize || '0',
+        title: 'Prize',
+        svg: Prize,
+        isAmount: true,
+      },
     ],
     gameType !== 'cash' && (
       [
-        { value: dataName.totalWinnings, title: 'Total Winnings', img: images['image_total_winnings'], isAmount: true },
-        { value: dataName.tournamentsWon, title: 'Tournaments Won', svg: TournamentsWon }
+        { value: isPodium ? dataName.tournamentsPlayed : dataName.totalWinnings, title: isPodium ? 'Tournaments Played' : 'Total Winnings', [isPodium ? 'svg' : 'img']: isPodium ? TournamentsPlayed : images['image_total_winnings'], isAmount: !isPodium },
+        { value: dataName.tournamentsWon, title: isPodium ? 'NPS Gold Finish' : 'Tournaments Won', [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_one'] : TournamentsWon },
       ]
     ),
     gameType !== 'cash' && (
       [
-        { value: dataName.tournamentsCashed, title: 'Tournaments Cashed', svg: TournamentCashedAmount },
-        { value: dataName.tournamentsPlayed, title: 'Tournaments Played', svg: TournamentsPlayed }
+        {
+          value: isPodium ? dataName.npsSilver : dataName.tournamentsCashed,
+          title: isPodium ? 'NPS Silver Finish' : 'Tournaments Cashed',
+          [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_two'] : TournamentCashedAmount,
+        },
+        {
+          value: isPodium ? dataName.npsBronze : dataName.tournamentsPlayed,
+          title: isPodium ? 'NPS Bronze Finish' : 'Tournaments Played',
+          [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_three'] : TournamentsPlayed,
+        },
       ]
-    )
+    ),
   ]
 
   const renderItem = useCallback(item => {
@@ -83,12 +103,12 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
           <View style={styles.UserInfoMainView}>
-            <IconAvatar icon={'avatar-' + dataName.img} style={styles.Avatar}/>
+            <IconAvatar icon={'avatar-' + dataName.img} style={styles.Avatar} />
             <View style={styles.Flx}>
               {dataName.username === null ? <Text style={styles.UserName}>- -</Text>
                 : <Text style={styles.UserName}>{dataName.username}</Text>}
               <Text style={styles.UserPhone}>Phone
-                Number: {dataName.mobile}</Text>
+                  Number: {dataName.mobile}</Text>
             </View>
 
           </View>
@@ -130,8 +150,9 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                     const Path = item.svg ? item.svg : item.img
                     return (
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                        {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.StatusIcon} source={Path}/>}
-                        <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''} {convertNumberToCommasKLC(item.value, false, true)}</Text>
+                        {item.svg ? <Path height={30} width={30} />
+                          : <CustomImage style={styles.StatusIcon} source={Path} />}
+                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''} {isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>
                     )

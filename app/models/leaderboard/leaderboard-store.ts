@@ -38,7 +38,8 @@ const LeaderBoardHeaderTypes = types
     intervals: types.array(LeaderboardIntervalTypes),
     isActive: types.boolean,
     startTime: types.string,
-    endTime: types.string
+    endTime: types.string,
+    isPodium: types.boolean,
   })
 
 const LeaderBoardUserListTypes = types
@@ -57,6 +58,8 @@ const LeaderBoardUserListTypes = types
     username: types.optional(types.string, ''),
     points: types.optional(types.number, 0),
     prize: types.optional(types.string, ''),
+    npsSilver: types.optional(types.number, 0),
+    npsBronze: types.optional(types.number, 0)
   })
 
 const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
@@ -96,7 +99,8 @@ const LeaderBoardHeader = types
     cashData: [],
     tournamentData: [],
     leaderboardTypeDetails: {},
-    lastFilter: {}
+    lastFilter: {},
+    isPodium: false
   }))
   .actions((self) => {
 
@@ -119,6 +123,10 @@ const LeaderBoardHeader = types
 
     const updateLeaderBoardupdateNote = (data) => {
       self.updateNote = data
+    }
+
+    const updatePodiumLeaderBoard = (boolean) => {
+      self.isPodium = boolean
     }
 
     const updateLeaderBoardupdateDate = (date) => {
@@ -162,7 +170,8 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria,
-          isActive
+          isActive,
+          isPodium,
         } = cashGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -172,7 +181,8 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria,
-          isActive
+          isActive,
+          isPodium
         }
       } else {
         const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
@@ -184,7 +194,8 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria,
-          isActive
+          isActive,
+          isPodium
         } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -194,7 +205,8 @@ const LeaderBoardHeader = types
           leaderboards,
           intervals,
           pointCriteria,
-          isActive
+          isActive,
+          isPodium
         }
       }
 
@@ -215,7 +227,7 @@ const LeaderBoardHeader = types
           self.tournamentData = msg.leaderboardList
         }
         const { leaderboardList } = msg
-
+        console.log(JSON.stringify(msg, null, 5))
         self.isLoading = false
       } catch (e) {
         Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
@@ -279,7 +291,7 @@ const LeaderBoardHeader = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate } = msg
+        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium } = msg
         updateLeaderBoardupdateNote(updateNote)
         updateLeaderBoardupdateDate(updateDate)
         updateLeaderBoardinfo(info)
@@ -287,6 +299,8 @@ const LeaderBoardHeader = types
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
+        updatePodiumLeaderBoard(isPodium)
+        console.log(userList, 'isPodium')
         self.isLoadingUserList = false
         self.lastFilter = filter
       } catch (e) {

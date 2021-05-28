@@ -357,7 +357,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                         scrollToIndex(parseInt(currentUser.rank) - 4)
                         setFloatView(false)
                       } else if (currentUser.rank === null) {
-                        navigation.navigate('LeaderboardUserModal', { currentUser: true, gameType })
+                        navigation.navigate('LeaderboardUserModal', { currentUser: true, gameType, isPodium: true })
                       }
                     }}
                     style={styles.floatView}

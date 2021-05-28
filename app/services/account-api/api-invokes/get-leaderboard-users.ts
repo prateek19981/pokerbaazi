@@ -15,7 +15,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     const queryString = getQueryString(params)
     // console.log( "paramssss",JSON.stringify(params, null, 5))
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`, {
-      // baseURL: 'https://nextgenapiqa.alphabetabox.com/',
+      // baseURL: 'https://nxtgenapi.pokerbaazi.com/msc',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -31,7 +31,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     if (result?.status === 'fail') return result
     const { data = {} } = result?.response
     // console.log('data from api', JSON.stringify(data, null, 5))
-    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate } = data
+    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, } = data
     let currentUserData = {}
     if (currentUser) {
       currentUserData = {
@@ -46,6 +46,8 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         tournamentsWon: currentUser.tournaments_won,
         tournamentsCashed: currentUser.tournaments_cashed,
         tournamentsPlayed: currentUser.tournaments_played,
+        npsSilver: currentUser.first_runner_up_count,
+        npsBronze: currentUser.second_runner_up_count,
         username: currentUser.username,
         points: currentUser.points,
         prize: currentUser.prize,
@@ -69,6 +71,8 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
           tournamentsWon: item.tournaments_won,
           tournamentsCashed: item.tournaments_cashed,
           tournamentsPlayed: item.tournaments_played,
+          npsSilver: item.first_runner_up_count,
+          npsBronze: item.second_runner_up_count,
           username: item.username,
           points: item.points,
           prize: item.prize,
@@ -86,12 +90,14 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         tournamentsWon: item.tournaments_won,
         tournamentsCashed: item.tournaments_cashed,
         tournamentsPlayed: item.tournaments_played,
+        npsSilver: item.first_runner_up_count,
+        npsBronze: item.second_runner_up_count,
         username: item.username,
         points: item.points,
         prize: item.prize,
       }
     })
-    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate }
+    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate, isPodium }
   }
 
 }
