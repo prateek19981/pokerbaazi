@@ -9,7 +9,6 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Header } from 'react-native-elements'
 import { Device, images, ScrollView, TextInput } from '@utils'
-import RNPickerSelect from 'react-native-picker-select'
 import { translate } from '@translate'
 
 export interface CreateTableProps {

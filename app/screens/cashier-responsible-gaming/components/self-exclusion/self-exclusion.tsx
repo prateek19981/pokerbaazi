@@ -1,7 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity } from 'react-native'
-import RNPickerSelect from 'react-native-picker-select'
-import { CardView, CustomPicker, DatePicker } from '@components'
+import { CardView, CustomPicker, CustomPickerSelect, DatePicker } from '@components'
 import { styles } from './self-exclusion.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -94,7 +93,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }
   return (
     <CardView style={styles.CardView}>
-      {Device.isIOS ? <RNPickerSelect
+      {Device.isIOS ? <CustomPickerSelect
         style={{
           viewContainer: styles.ViewContainer,
           placeholder: styles.PlaceholderText,

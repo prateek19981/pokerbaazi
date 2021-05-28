@@ -11,10 +11,9 @@ import {
 } from 'react-native'
 
 import { Button } from 'react-native-elements'
-import RNPickerSelect from 'react-native-picker-select'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomImagePicker, CustomPicker, CustomPickerSelect, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Device, validate } from '@utils'
 
@@ -250,7 +249,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         <Text style={styles.DocumentTypeText}>Document Type</Text>
         <View>
           {Device.isIOS ? (
-            <RNPickerSelect
+            <CustomPickerSelect
               disabled={isLoading}
               style={{
                 viewContainer: styles.ViewContainer,

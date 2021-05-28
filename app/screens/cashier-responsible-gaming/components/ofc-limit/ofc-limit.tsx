@@ -1,12 +1,11 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, LoadProgress } from '@components'
+import { CardView, CustomPicker, CustomPickerSelect, LoadProgress } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
-import RNPickerSelect from 'react-native-picker-select'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
-import { Device } from '../../../../utils/device'
+import { Device } from '@utils'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const ScreenID = 'ResponsibleGaming.OfcLimit'
@@ -47,7 +46,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
       )}
       <CardView style={styles.CardView}>
         {Device.isIOS ? (
-          <RNPickerSelect
+          <CustomPickerSelect
             style={{
               viewContainer: styles.ViewContainer,
               placeholder: styles.PlaceholderText,
