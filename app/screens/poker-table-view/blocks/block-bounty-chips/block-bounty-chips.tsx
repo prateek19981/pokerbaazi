@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo } from 'react'
-import { Animated, TextInput } from 'react-native'
+import { Animated, TextInput, View } from 'react-native'
 import { Device, images } from '@utils'
-import { CustomImageBackground } from '@components'
+import { CustomImage } from '@components'
 import { styles } from './block-bounty-chips.styles'
 import { BlockBountyChipsProps, ChipProps } from './block-bounty-chips.props'
 
@@ -10,16 +10,32 @@ const { add, Value } = Animated
 const Chip: React.FunctionComponent<ChipProps> = memo(
   (props: ChipProps) => {
     const { point, amountRef, visible, amount } = props
+    const pointXY = Animated.multiply(point.x, point.y)
+    const isMiddleSeat = pointXY.interpolate({
+      inputRange: [-1, 0, 1],
+      outputRange: [0, 1, 0],
+      extrapolate: 'clamp'
+    })
+
+    const positionOnY = point.y.interpolate({
+      inputRange: [-1, 1],
+      outputRange: [-1, 1],
+      extrapolate: 'clamp'
+    })
 
     const bountyChipStyle = useMemo(() => {
       return {
         container: {
           transform: [
-            { translateX: point.x },
+            {
+              translateX: Animated.add(point.x,
+                Animated.multiply(Animated.multiply(isMiddleSeat, positionOnY), -60 * Device.tableScale),
+              )
+            },
             {
               translateY: Animated.add(point.y, Animated.add(
-                Animated.multiply(Animated.diffClamp(point.x, -1, 0), -105 * Device.tableScale),
-                Animated.multiply(Animated.diffClamp(point.x, 0, 1), 105 * Device.tableScale)
+                Animated.multiply(Animated.diffClamp(point.x, -1, 0), -17 * Device.tableScale),
+                Animated.multiply(Animated.diffClamp(point.x, 0, 1), 17 * Device.tableScale)
               ))
             }
           ],
@@ -27,22 +43,21 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
         },
       }
     }, [])
-
     return (
       <Animated.View
         style={[styles.Container, bountyChipStyle.container]}
       >
-        <CustomImageBackground
+        <View style={styles.Background} />
+        <CustomImage
           source={images['image_bounty_chip']}
           style={styles.Image}
-        >
-          <TextInput
-            ref={amountRef}
-            style={styles.Text}
-            editable={false}
-            underlineColorAndroid={null}
-          />
-        </CustomImageBackground>
+        />
+        <TextInput
+          ref={amountRef}
+          style={styles.Text}
+          editable={false}
+          underlineColorAndroid={null}
+        />
       </Animated.View>
     )
   })

@@ -213,12 +213,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const bountyChips = () => {
     bountyChipsRef.current && bountyChipsRef.current.show([
-      { showBountyDetails: true, bountyAmount: 1000 },
-      { showBountyDetails: true, bountyAmount: 2000 },
-      { showBountyDetails: true, bountyAmount: 3000 },
-      { showBountyDetails: true, bountyAmount: 4000 },
-      { showBountyDetails: true, bountyAmount: 5000 },
-      { showBountyDetails: true, bountyAmount: 6000 },
+      { showBounty: true, bountyAmount: '88.88K', seatId: 0 },
+      { showBounty: true, bountyAmount: '88.88K', seatId: 1 },
+      { showBounty: true, bountyAmount: 3000, seatId: 2 },
+      { showBounty: true, bountyAmount: 4000, seatId: 3 },
+      { showBounty: true, bountyAmount: 5000, seatId: 4 },
+      { showBounty: true, bountyAmount: 6000, seatId: 5 },
+      { showBounty: true, bountyAmount: 5000, seatId: 6 },
+      { showBounty: true, bountyAmount: 6000, seatId: 7 },
     ])
   }
 
