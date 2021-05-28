@@ -51,6 +51,7 @@ const ChangePasswordStore = types
     })
 
     const changePassword = flow(function* (screenId: string, payload) {
+      const { toggleOTPDialog } = self.rootStore.WithDrawStore
       try {
         self.isLoading = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -64,6 +65,7 @@ const ChangePasswordStore = types
         const data = yield Api.changePassword(reqParams)
         self.isLoading = false
         setIsPasswordUpdated(true)
+        toggleOTPDialog(screenId, false)
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SnackbarStatusEnum.SUCCESS,
@@ -71,6 +73,7 @@ const ChangePasswordStore = types
         })
       } catch (error) {
         self.isLoading = false
+        toggleOTPDialog(screenId, false)
         switch (error.code) {
           case 422036 :
             self.rootStore.ToasterStore.showSnackbar({
