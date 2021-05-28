@@ -4,7 +4,7 @@ import { ProgressCircle, StackedBarChart } from 'react-native-svg-charts'
 import { styles } from './progress.styles'
 import { colors } from '@theme'
 import * as Progress from 'react-native-progress'
-import { Device } from '../../../../utils/device'
+import { Device } from '@utils'
 
 export const CircleProgress = (props) => {
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props

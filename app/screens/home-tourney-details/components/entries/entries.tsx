@@ -4,12 +4,10 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView } from '../../../../components'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
+import { CustomImage, CardView } from '@components'
 import { useNavigation } from '@react-navigation/core'
 import { ITEM_WIDTH } from '../prize/prize.styles'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors } from '@theme'
 
 const ITEM_HEIGHT = 59
@@ -67,15 +65,15 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
 
   const renderFooter = useCallback(() => (
     <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
-      <Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
-        <Defs>
-          <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-            <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
-          </LinearGradient>
-        </Defs>
-        <Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
-      </Svg>
+      <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
+        <CustomSvg.Defs>
+          <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+            <CustomSvg.Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
+            <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
+          </CustomSvg.LinearGradient>
+        </CustomSvg.Defs>
+        <CustomSvg.Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+      </CustomSvg.Svg>
       <View style={styles.LinearGradientContainer}>
         <View style={styles.FistItemRowContent}>
           <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>

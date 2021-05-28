@@ -1,6 +1,6 @@
 import React from 'react'
 import { Animated, StyleProp, ViewStyle } from 'react-native'
-import { SvgProps } from 'react-native-svg'
+import { CustomSvg } from '@utils'
 
 export enum IconChipTypes {
     Default = "image_chip_default",
@@ -12,7 +12,7 @@ export enum IconChipTypes {
 }
 
 export type IconChipMap = {
-    [key in IconChipTypes]: React.FC<SvgProps>
+    [key in IconChipTypes]: React.FC<typeof CustomSvg.Svg>
 }
 
 export interface IconChipProps {

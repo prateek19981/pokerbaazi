@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { PieChartProps } from './pie-chart.props'
 import { styles } from './pie-chart.styles'
-import Svg, { Circle } from 'react-native-svg'
+import { CustomSvg } from '@utils'
 import { colors } from '@theme'
 
 const PieChartInternal: React.FunctionComponent<PieChartProps> = (props) => {
@@ -35,7 +35,7 @@ const PieChartInternal: React.FunctionComponent<PieChartProps> = (props) => {
   const renderPie = (item, index) => {
     if (item) {
       return (
-        <Circle
+        <CustomSvg.Circle
           key={`Pie-${index}`}
           cx={height / 2}
           cy={width / 2}
@@ -52,8 +52,8 @@ const PieChartInternal: React.FunctionComponent<PieChartProps> = (props) => {
   }
   return (
     <View style={[containerStyle, { height, width }]}>
-      <Svg width={width} height={height} style={containerStyle}>
-        <Circle
+      <CustomSvg.Svg width={width} height={height} style={containerStyle}>
+        <CustomSvg.Circle
           cx={height / 2}
           cy={width / 2}
           r={radius}
@@ -65,7 +65,7 @@ const PieChartInternal: React.FunctionComponent<PieChartProps> = (props) => {
         <View style={[styles.Gauge, gaugeTextContainerStyle]}>
           <Text style={[styles.GaugeText, gaugeTextStyle]}>{gaugeText}</Text>
         </View>
-      </Svg>
+      </CustomSvg.Svg>
     </View>
   )
 }

@@ -1,12 +1,11 @@
 import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './tourney-list-item.styles'
-import Svg, { Defs, LinearGradient, Rect, Stop, } from 'react-native-svg'
 import { TourneyListItemProps } from './tourney-list-item.props'
 import Presets from './tourney-list-item.presets'
 import { CardView } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
+import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
 const torunamentCardIconUris = {
@@ -78,16 +77,16 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
           <View style={styles.ContentPosition}>
             <Text style={[styles.ContentText, styles.CurrentDate]}>{date}</Text>
             <View style={styles.IconPosition}>
-              <Svg style={styles.CurrentTimeGradient} height="20" width="45">
-                <Defs>
-                  <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                    <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
-                    <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
-                  </LinearGradient>
+              <CustomSvg.Svg style={styles.CurrentTimeGradient} height="20" width="45">
+                <CustomSvg.Defs>
+                  <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                    <CustomSvg.Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
+                    <CustomSvg.Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
+                  </CustomSvg.LinearGradient>
                   <Text style={styles.CurrentTime}>{time}</Text>
-                </Defs>
-                <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
-              </Svg>
+                </CustomSvg.Defs>
+                <CustomSvg.Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
+              </CustomSvg.Svg>
             </View>
           </View>
         </View>

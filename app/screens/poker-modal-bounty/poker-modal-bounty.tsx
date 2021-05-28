@@ -4,8 +4,7 @@ import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { Device, AndroidUtils, convertNumberToCommasKLC } from '@utils'
-import { captureScreen } from 'react-native-view-shot'
+import { Device, AndroidUtils, convertNumberToCommasKLC, CaptureShot } from '@utils'
 import Share from 'react-native-share'
 import CameraRoll from '@react-native-community/cameraroll'
 import { useStores } from '@models'
@@ -87,7 +86,7 @@ export const PokerModalBounty = memo(
 
     const captureAndShareScreenshot = useRef(() => {
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      captureScreen().then(uri => {
+      CaptureShot.captureScreen().then(uri => {
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const options = {
           title: 'Share Title',
@@ -110,7 +109,7 @@ export const PokerModalBounty = memo(
         return
       }
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      captureScreen().then(uri => {
+      CaptureShot.captureScreen().then(uri => {
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const tag = Device.isAndroid ? 'file://' + uri : uri
         CameraRoll.save(tag)

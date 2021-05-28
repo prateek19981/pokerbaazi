@@ -2,8 +2,7 @@ import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PlaceholderProps } from './placeholder.props'
 import { styles } from './placeholder.styles'
-import { Device } from '@utils'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { Device, CustomSvg } from '@utils'
 import { colors as appColors } from '@theme'
 
 const windowWidth = Device.screenWidth
@@ -11,7 +10,7 @@ const windowHeight = Device.screenHeight
 
 const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)
-const AnimatedSvg = Animated.createAnimatedComponent(Svg)
+const AnimatedSvg = Animated.createAnimatedComponent(CustomSvg.Svg)
 
 const PlaceholderView: React.FunctionComponent<PlaceholderProps> = (props) => {
   const {
@@ -139,14 +138,14 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = (props) => {
             width="100%"
             height="100%"
           >
-            <Defs>
-              <LinearGradient id="grad" x1={x1} y1={y1} x2={x2} y2={y2}>
+            <CustomSvg.Defs>
+              <CustomSvg.LinearGradient id="grad" x1={x1} y1={y1} x2={x2} y2={y2}>
                 {colors.map((color, index) => (
-                  <Stop key={index} offset={location[index]} stopColor={color} />
+                  <CustomSvg.Stop key={index} offset={location[index]} stopColor={color} />
                 ))}
-              </LinearGradient>
-            </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+              </CustomSvg.LinearGradient>
+            </CustomSvg.Defs>
+            <CustomSvg.Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
           </AnimatedSvg>
         </View>
       </View>

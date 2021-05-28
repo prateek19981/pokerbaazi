@@ -1,16 +1,13 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, Animated, InteractionManager, TouchableOpacity, View } from 'react-native'
-import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
 import { colors } from '@theme'
-import { Device, initBranch, trackScreenView } from '@utils'
+import { Device, initBranch, trackScreenView, CustomSvg } from '@utils'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { AudioPlayerComponent } from '@components'
 import CardsData from './components/main-card/main-card-data.json'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
@@ -150,20 +147,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
-  // const openTestTables = useCallback(async () => {
-  //   const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')
-  //   if (tableGroups?.length) {
-  //     tableGroups.sort()
-  //     const { gameId, gameType, coinType, bigBlind } = tableGroups[0]
-  //     const tables = await store.HomeCashGamesTables.getCashGameTableList(gameId, 1, coinType, bigBlind)
-  //     // tables.sort((t1, t2) => t2.currentPlayersCount - t1.currentPlayersCount)
-  //     InteractionManager.runAfterInteractions(() => {
-  //       const tablesToOpen = tables.slice(0, 3).map(table => ({ ...table, gameId, lobbyId: 1 }))
-  //       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: tablesToOpen } })
-  //     })
-  //   }
-  // }, [])
-
   const navigateToCashier = () => {
     navigation.navigate('Cashier')
   }
@@ -184,9 +167,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <TouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
-        <Svg height="8" width="8" style={styles.NotificationDot}>
-          <Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
-        </Svg>}
+        <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
+          <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
+        </CustomSvg.Svg>}
       </TouchableOpacity>
     </>
   )
@@ -196,9 +179,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   return (
     <View style={styles.Container}>
-      <Svg height="160" width="100%" style={styles.BackgroundImage}>
-        <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
-      </Svg>
+      <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
+        <CustomSvg.Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
+      </CustomSvg.Svg>
       <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
       <CardView
         style={[

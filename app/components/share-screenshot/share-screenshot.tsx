@@ -3,8 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './share-screenshot.styles'
 import { ScreenshotShareModalProps } from './share-screenshot.props'
-import { Device } from '@utils'
-import { captureScreen } from 'react-native-view-shot'
+import { Device, CaptureShot } from '@utils'
 import Share from 'react-native-share'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { ShareDialog } from 'react-native-fbsdk-next'
@@ -32,7 +31,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   }).current
 
   const captureScreenshot = useRef(async () => {
-    captureScreen().then(uri => {
+    CaptureShot.captureScreen().then(uri => {
       console.log('screenshot captured by view-shot')
       shareOptions.current.url = Device.isAndroid ? 'file://' + uri : uri
       show()

@@ -5,10 +5,9 @@ import { get } from 'lodash'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images, CustomSvg } from '@utils'
 import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '../../../i18n'
@@ -364,15 +363,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     activeOpacity={0.6}
                   >
                     <View>
-                      <Svg height={56} width={Device.screenWidth - 40}>
-                        <Defs>
-                          <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                            <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-                            <Stop offset="1" stopColor={colors.palette.cyan2C} stopOpacity="1" />
-                          </LinearGradient>
-                        </Defs>
-                        <Rect rx={6} ry={6} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
-                      </Svg>
+                      <CustomSvg.Svg height={56} width={Device.screenWidth - 40}>
+                        <CustomSvg.Defs>
+                          <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                            <CustomSvg.Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
+                            <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan2C} stopOpacity="1" />
+                          </CustomSvg.LinearGradient>
+                        </CustomSvg.Defs>
+                        <CustomSvg.Rect rx={6} ry={6} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
+                      </CustomSvg.Svg>
                       <View style={styles.LinearGradientContainer}>
                         <View style={styles.LinearGradientContentContainer}>
                           <View style={styles.FistItemRowContent}>

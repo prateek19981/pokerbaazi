@@ -3,11 +3,9 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { styles } from './user-list.styles'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { Device } from '../../../../utils'
 import { colors } from '@theme'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, Device, CustomSvg } from '@utils'
 import { translate } from '@translate'
 import { URL } from '../../../static-screen-urls'
 import { ListItemProps, UserListProps } from './user-list.props'
@@ -31,15 +29,15 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
     <>
       {username === currentUser.username ? (
         <CardView isTouchable={true} style={styles.CardContainer} onPress={onPressSelected}>
-          <Svg height={60} width={Device.screenWidth - 40}>
-            <Defs>
-              <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-                <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
-              </LinearGradient>
-            </Defs>
-            <Rect rx={6} ry={6} x="0" y="0" width="100%" height="60" fill="url(#grad)" />
-          </Svg>
+          <CustomSvg.Svg height={60} width={Device.screenWidth - 40}>
+            <CustomSvg.Defs>
+              <CustomSvg.LinearGradient id='grad' x1='0' y1='0' x2='1' y2='0'>
+                <CustomSvg.Stop offset='0' stopColor={colors.palette.blue01} stopOpacity='1' />
+                <CustomSvg.Stop offset='1' stopColor={colors.palette.cyan37} stopOpacity='1' />
+              </CustomSvg.LinearGradient>
+            </CustomSvg.Defs>
+            <CustomSvg.Rect rx={6} ry={6} x='0' y='0' width='100%' height='60' fill='url(#grad)' />
+          </CustomSvg.Svg>
           <View style={styles.LinearGradientContainer}>
             <View style={styles.LinearGradientContentContainer}>
               <View style={styles.FistItemRowContent}>
@@ -58,7 +56,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
                 ) : (
                   <Text style={styles.LinearGradientText}>
                     {'\u20B9'}
-                    {isPodium ? currentUser.prize.slice(0, -7) : convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
+                    {isPodium ? currentUser.prize : convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}
                   </Text>
                 )}
               </View>
@@ -85,7 +83,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
             ) : (
               <Text style={styles.TextPrimaryLevel}>
                 {'\u20B9'}
-                {isPodium ? Number(prize.slice(0, -7)) : convertNumberToCommasKLC(Number(prize.split(' ')[0]), true, false)}
+                {isPodium ? Number(prize) : convertNumberToCommasKLC(Number(prize.split(' ')[0]), true, false)}
               </Text>
             )}
           </View>
@@ -95,7 +93,12 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType }: ListI
   )
 })
 
-const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isActive }: UserListProps, ref: Ref<FlatList>) => {
+const UserListComponent = forwardRef(({
+  floatView,
+  setFloatView,
+  gameType,
+  isActive,
+}: UserListProps, ref: Ref<FlatList>) => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { currentUser, leaderboarduserlist, leaderboardTypeDetails, topUsers, isPodium } = rootStore.LeaderBoardStore
@@ -111,9 +114,12 @@ const UserListComponent = forwardRef(({ floatView, setFloatView, gameType, isAct
       isLottie={false}
       isImage={true}
       info={gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes'}
-      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS' }
+      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
       onPress={() => {
-        navigation.navigate('BrowserView', { uri: gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS, title: 'Promotions' })
+        navigation.navigate('BrowserView', {
+          uri: gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS,
+          title: 'Promotions',
+        })
       }}
     />
   )

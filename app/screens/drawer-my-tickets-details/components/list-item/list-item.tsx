@@ -6,10 +6,9 @@ import moment from 'moment'
 
 import { styles } from './list-item.styles'
 import { ListItemComponentProps } from './list-item.props'
-import { CardView } from '@components'
+import { CardView, CustomImage } from '@components'
 import { Icon } from '@theme'
-import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { convertNumberToCommasKLC, getDurationFromNow, images, CustomSvg } from '@utils'
 
 const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
   props,
