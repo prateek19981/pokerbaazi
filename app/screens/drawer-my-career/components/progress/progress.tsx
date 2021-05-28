@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 import React from 'react'
-import { ProgressCircle, StackedBarChart } from 'react-native-svg-charts'
 import { styles } from './progress.styles'
 import { colors } from '@theme'
 import * as Progress from 'react-native-progress'
 import { Device } from '@utils'
+import { CustomSvgCharts } from '@components'
 
 export const CircleProgress = (props) => {
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
   return (
     <View>
-      <ProgressCircle
+      <CustomSvgCharts.ProgressCircle
         startAngle={Math.PI * -0.75}
         endAngle={Math.PI * 0.75}
         strokeWidth={7}
@@ -20,7 +20,7 @@ export const CircleProgress = (props) => {
         cornerRadius={0}
       />
       <View style={StyleSheet.absoluteFill}>
-        <ProgressCircle
+        <CustomSvgCharts.ProgressCircle
           startAngle={Math.PI * -0.75}
           endAngle={Math.PI * 0.75}
           strokeWidth={7}
@@ -90,7 +90,7 @@ export const HorizontalPropgress = (props) => {
   const keys = ['progress', 'inactive']
 
   return (
-    <StackedBarChart
+    <CustomSvgCharts.StackedBarChart
       style={style}
       keys={keys}
       colors={colors}

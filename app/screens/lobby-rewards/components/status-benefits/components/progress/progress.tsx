@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import React from 'react'
-import { StackedBarChart } from 'react-native-svg-charts'
+import { CustomSvgCharts } from '@components'
 import { styles } from './progress.styles'
 import { colors } from '@theme'
 
@@ -22,7 +22,7 @@ export const HorizontalProgress = (props) => {
   const keys = ['progress', 'inactive']
 
   return (
-    <StackedBarChart
+    <CustomSvgCharts.StackedBarChart
       style={style}
       keys={keys}
       colors={colors}

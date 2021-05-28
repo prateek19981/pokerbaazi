@@ -313,6 +313,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           <CustomImagePicker
             style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
             mediaType={'photo'}
+            quality={1}
             pickedImage={frontImageHandler}
             isEnabled={isLoading}
           >
@@ -329,8 +330,9 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         </View>
         <View style={styles.UploadBackDocument}>
           <CustomImagePicker
-            style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
+            style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
             mediaType={'photo'}
+            quality={1}
             pickedImage={backImageHandler}
             isEnabled={isLoading}
           >
