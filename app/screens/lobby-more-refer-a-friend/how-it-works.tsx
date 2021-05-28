@@ -3,8 +3,7 @@ import { Text, View } from 'react-native'
 import { styles } from './lobby-more-refer-a-friend.styles'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
-import { Device } from '@utils'
-import { ScrollView } from 'react-native-gesture-handler'
+import { Device, ScrollView } from '@utils'
 
 const IMAGE_MAX_WIDTH = 500
 

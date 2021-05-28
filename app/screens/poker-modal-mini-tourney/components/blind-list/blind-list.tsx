@@ -1,8 +1,7 @@
 import React, { FunctionComponent as Component } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { FlatList } from 'react-native-gesture-handler'
 import { styles } from './blind-list.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, FlatList } from '@utils'
 import { PokerTableStakeDetails } from '../../../poker-table-main/poker-table-main-state.props'
 
 export interface GameTableBlindListProps {

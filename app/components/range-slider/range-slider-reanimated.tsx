@@ -15,12 +15,11 @@ import Animated, {
   eq,
 } from 'react-native-reanimated'
 
-import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
-import { images } from '@utils'
+import { images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 
 export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = React.memo(props => {
   const {

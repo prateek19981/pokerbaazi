@@ -21,3 +21,5 @@ export const isMoveBegan = (state, x) =>
     neq(x, 0),
     or(eq(state, State.BEGAN), eq(state, State.UNDETERMINED)),
   )
+
+export * from 'react-native-gesture-handler'

@@ -2,11 +2,10 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef,
 import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
-import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
-import { isNumber, images } from '@utils'
+import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
 export const RangeSlider = React.memo(

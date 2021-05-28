@@ -8,10 +8,9 @@ import {
   View,
 } from 'react-native'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, ScrollView } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { ScrollView } from 'react-native-gesture-handler'
 import { styles } from './deposit-limit.styles'
 import { colors, fonts, Icon } from '@theme'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'

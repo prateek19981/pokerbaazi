@@ -3,12 +3,11 @@ import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, T
 
 import CodePush from 'react-native-code-push'
 import RNBootSplash from 'react-native-bootsplash'
-import { FlatList } from 'react-native-gesture-handler'
 import * as KeepAwake from 'expo-keep-awake'
 import isFunction from 'lodash/isFunction'
 
 import { Updater, checkAppMaintenance, Sentry } from '@services'
-import { Device, images } from '@utils'
+import { Device, FlatList, images } from '@utils'
 import { config } from '@config'
 import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 

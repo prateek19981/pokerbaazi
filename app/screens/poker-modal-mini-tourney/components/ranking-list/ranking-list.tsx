@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './ranking-list.styles'
-import { FlatList } from 'react-native-gesture-handler'
+import { FlatList } from '@utils'
 import { RankingListProps } from './ranking-list.props'
 import { useStores } from '@models'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'

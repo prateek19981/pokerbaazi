@@ -1,7 +1,6 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
-// import get from 'lodash/get'
-import { PanGestureHandler, State } from 'react-native-gesture-handler'
+import { PanGestureHandler, State } from '@utils'
 import { CarouselProps } from './carousel.props'
 
 const isMoveEnd = (state) => (

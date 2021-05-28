@@ -8,9 +8,8 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Header } from 'react-native-elements'
-import { Device, images } from '@utils'
+import { Device, images, ScrollView, TextInput } from '@utils'
 import RNPickerSelect from 'react-native-picker-select'
-import { ScrollView, TextInput } from 'react-native-gesture-handler'
 import { translate } from '@translate'
 
 export interface CreateTableProps {

@@ -6,10 +6,10 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { styles } from '../lobby-more/lobby-more.styles'
 import { CardView, ScreenHeader } from '@components'
+import { FlatList } from '@utils'
 import { URL } from '../static-screen-urls'
 
 import { useStores } from '@models'
-import { FlatList } from 'react-native-gesture-handler'
 import { Hansel } from '@services'
 
 export interface LobbyMore {}

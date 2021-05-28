@@ -15,9 +15,8 @@ import {
   View,
   ActivityIndicator,
 } from 'react-native'
-import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { styles } from './swipe-modal.styles'
-import { Device } from '@utils'
+import { Device, PanGestureHandler, State } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
 

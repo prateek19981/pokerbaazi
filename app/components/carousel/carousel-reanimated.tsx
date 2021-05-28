@@ -2,9 +2,8 @@ import React, { memo, useMemo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { string } from 'react-native-redash'
 import Animated from 'react-native-reanimated'
-import { PanGestureHandler, State } from 'react-native-gesture-handler'
 
-import { isEventEnd, isMoveEnd } from '@utils'
+import { isEventEnd, isMoveEnd, PanGestureHandler, State } from '@utils'
 
 import { CarouselProps } from './carousel.props'
 import { timing } from './timing'

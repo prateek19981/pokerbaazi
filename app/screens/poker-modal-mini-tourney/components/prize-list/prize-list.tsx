@@ -1,9 +1,8 @@
 import React, { FunctionComponent as Component } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './prize-list.styles'
-import { FlatList } from 'react-native-gesture-handler'
 import { GameTablePrizeListProps } from './prize-list.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, FlatList } from '@utils'
 
 const ITEM_HEIGHT = 40
 

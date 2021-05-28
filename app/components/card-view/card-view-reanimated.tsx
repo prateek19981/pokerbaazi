@@ -2,11 +2,9 @@ import React, { useRef, memo, useEffect } from 'react'
 import { View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
-import { TapGestureHandler, State, TouchableOpacity } from 'react-native-gesture-handler'
+import { isEventEnd, TapGestureHandler, State, TouchableOpacity } from '@utils'
 import Animated from 'react-native-reanimated'
 import { useGestureHandler, useValue, withTimingTransition, useConst } from 'react-native-redash'
-
-import { isEventEnd } from '@utils'
 
 const {
   interpolate,

@@ -7,13 +7,12 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Header } from 'react-native-elements'
-import { Device, generateBranchObjectLink } from '@utils'
+import { Device, generateBranchObjectLink, ScrollView } from '@utils'
 import { ListItem } from '../list-item/list-item'
 import { LottieView } from '@components'
 import InviteFriend from '../../assets/invite-friend.json'
 import { translate } from '../../../../i18n'
 import { Sentry } from '@services'
-import { ScrollView } from 'react-native-gesture-handler'
 
 export interface SharePrivateTableProps {
   navigation: any
