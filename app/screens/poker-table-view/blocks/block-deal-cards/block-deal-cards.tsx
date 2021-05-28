@@ -382,10 +382,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
             animations.open.start(() => {
               animations.open = null
+              openSeats.forEach(seat => { seat.meta.visible.setValue(1) })
               open(animationValue)
             })
           }
         } else {
+          openSeats.forEach(seat => { seat.meta.visible.setValue(1) })
           open(animationValue, true)
         }
       }
@@ -425,6 +427,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
       } else {
         seat.visible.setValue(0)
+        // seat.open.setValue(0) // ??
       }
     }
 
