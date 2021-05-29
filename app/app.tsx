@@ -225,7 +225,7 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
     AppState.addEventListener('change', appStateListener)
     CleverTap.createNotificationChannel()
-
+    CleverTap.registerForPush()
     return () => { // Hmm, is this ever getting called?!
       // AppState.removeEventListener('change', appStateListener)
     }
