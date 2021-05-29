@@ -101,7 +101,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   useEffect(() => {
     currentTableIndex.current = tableIndex
     const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
-    if (currentUser?.cards) {
+    if (currentUser?.cards && currentUser?.cards?.length > 0) {
       sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
     } else {
       sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
