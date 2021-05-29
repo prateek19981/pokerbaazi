@@ -1,5 +1,5 @@
-import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
-import { RefreshControl } from 'react-native'
+import React, { FunctionComponent, memo, useMemo, useRef, useState } from 'react'
+import { RefreshControl, View } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
 import { translate } from '@translate'
@@ -28,6 +28,7 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     ListFooterComponent,
   } = props
 
+  const [listLoaded, setListLoaded] = useState(false)
   const dataProvider = useRef(new DataProvider(rowComparator || ((r1, r2) => r1 !== r2))).current
   const rowRenderer = useRef((type, item, index) => renderItem({ type, item, index })).current
 
@@ -39,37 +40,47 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     }), [data])
 
   const scrollViewProps: any = {}
+
   if (onRefresh) {
     scrollViewProps.refreshControl = (<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />)
+    scrollViewProps.onLayout = () => setListLoaded(true)
   }
 
-  if (data?.length) {
-    return (
-      <RecyclerListView
-        layoutProvider={layoutProvider || defaultLayoutProvider}
-        dataProvider={dataProvider.cloneWithRows(data)}
-        scrollViewProps={scrollViewProps}
-        rowRenderer={rowRenderer}
-        renderFooter={ListFooterComponent}
-      />
-    )
-  } else if (isLoading) {
-    return (
-      <LoadProgress visible={true}/>
-    )
-  } else {
-    return (
-      ListEmptyComponent
-        ? <ListEmptyComponent/>
-        : <GenericErrorLottie
+  const renderEmptyComponent = () => {
+    if (ListEmptyComponent) {
+      return (
+        <ListEmptyComponent/>
+      )
+    } else {
+      return (
+        <GenericErrorLottie
           title={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
           detail={translate(`emptyStateMessages.noTournamentsAvailableText`)}
           lottieSource={images['image_no_results']}
           isLottie={false}
           isImage={true}
         />
-    )
+      )
+    }
   }
+
+  return (
+    <>
+      {
+        data?.length
+          ? <RecyclerListView
+            layoutProvider={layoutProvider || defaultLayoutProvider}
+            dataProvider={dataProvider.cloneWithRows(data)}
+            scrollViewProps={scrollViewProps}
+            rowRenderer={rowRenderer}
+            renderFooter={ListFooterComponent}
+          />
+          : isLoading
+            ? <LoadProgress visible={true}/>
+            : renderEmptyComponent()
+      }
+    </>
+  )
 })
 
 export * from 'recyclerlistview'

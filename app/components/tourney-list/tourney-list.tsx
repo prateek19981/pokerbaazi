@@ -170,6 +170,8 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
         data={data}
         layoutProvider={layoutProvider}
         renderItem={renderItem}
+        isRefreshing={isRefreshing}
+        onRefresh={onRefresh}
       />
     </View>
   )
