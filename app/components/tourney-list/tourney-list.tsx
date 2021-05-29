@@ -1,9 +1,11 @@
-import { GenericErrorLottie, LoadProgress } from '@components'
+import React, { FunctionComponent as Component, memo, useCallback, useEffect, useMemo, useRef } from 'react'
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
+import { GenericErrorLottie, LoadProgress, RecyclerView, LayoutProvider } from '@components'
 import { colors, Icon } from '@theme'
-import { images } from '@utils'
-import React, { FunctionComponent as Component, memo, useCallback, useMemo } from 'react'
-import { FlatList, Text, View } from 'react-native'
+
+import { Device, images } from '@utils'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 import { translate } from '../../i18n'
 import { styles } from './tourney-list.styles'
@@ -24,14 +26,18 @@ enum TITLE {
   FINISHED
 }
 
-const titleDetails =
-  [{ title: 'Late registration available', icon: 'late-reg-available-icon' },
-    { title: 'Starting in next 2 hours', icon: 'starting-next-hours-icon' },
-    { title: 'Starting later', icon: 'starting-later-icon' },
-    { title: 'Started/Finished', icon: 'started-finished-icon' }]
+const titleDetails = [
+  { title: 'Late registration available', icon: 'late-reg-available-icon' },
+  { title: 'Starting in next 2 hours', icon: 'starting-next-hours-icon' },
+  { title: 'Starting later', icon: 'starting-later-icon' },
+  { title: 'Started/Finished', icon: 'started-finished-icon' }
+]
 
 const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
+const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
+
 const TITLE_HEIGHT = 25 + 8 // height + marginVertical
+const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
@@ -39,6 +45,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const navigation = useNavigation()
 
   const titleIndexes = []
+
   const data = useMemo(() => {
     const lateReg = []
     const startingNext = []
@@ -94,15 +101,6 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
 
   }, [tourneyList])
 
-  const getItemLayout = useCallback((data, index) => {
-    const titlesAboveItem = titleIndexes.findIndex((ele, titleIndex) => ele === index
-      ? true
-      : ((ele > index) || ((titleIndex === titleIndexes.length - 1) && (index > titleIndexes[titleIndexes.length - 1]))))
-    const length = data[index].itemType === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-    const offset = (index - titlesAboveItem) * ITEM_HEIGHT + titlesAboveItem * TITLE_HEIGHT
-    return { length, offset, index }
-  }, [titleIndexes])
-
   const getSectionTitle = (title) => (
     titleDetails[title]
       ? <View style={styles.Content}>
@@ -112,7 +110,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
       : null
   )
 
-  const renderListItem = ({ item, index }) => {
+  const renderItem = ({ type, item, index }) => {
     let tournamentType = 1
     if (item.multiDay !== 0)
       tournamentType = 4
@@ -158,36 +156,21 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     )
   }
 
-  const _renderEmptyListComponent = () => {
-    return (
-      <GenericErrorLottie
-        title={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-        detail={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        lottieSource={images['image_no_results']}
-        isLottie={false}
-        isImage={true}
-      />
-    )
-  }
+  const layoutProvider = useMemo(() => new LayoutProvider(
+    (index) => data[index]?.itemType,
+    (type, dim) => {
+      dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
+      dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
+    }), [data])
 
   return (
     <View style={styles.Container}>
-      {isPlaceholderVisible ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <FlatList
-          keyExtractor={(item, index) => item.id + '' + index }
-          data={data}
-          bounces={true}
-          overScrollMode={'always'}
-          // maxToRenderPerBatch={10}
-          renderItem={renderListItem}
-          refreshing={isRefreshing}
-          onRefresh={onRefresh}
-          ListEmptyComponent={_renderEmptyListComponent}
-          getItemLayout={getItemLayout}
-        />
-      )}
+      <RecyclerView
+        isLoading={isPlaceholderVisible}
+        data={data}
+        layoutProvider={layoutProvider}
+        renderItem={renderItem}
+      />
     </View>
   )
 }
