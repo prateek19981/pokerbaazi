@@ -30,16 +30,9 @@ export const getMillis = (date: string, format: string) => moment(date, format).
 
 export const getFormattedDate = (timeInMillis, dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).format(dateFormat)
 
-export const checkUpcomingTorney = (item) => {
-  const nowTime = new Date().getHours()
-  const torneyTime = new Date(item.startTime).getHours()
-
-  const nowDay = new Date().getDay()
-  const torneyDay = new Date(item.startTime).getDay()
-
-  const nowMonth = new Date().getMonth()
-  const torneyMonth = new Date(item.startTime).getMonth()
-  return ((torneyTime - nowTime > 2) && (nowDay <= torneyDay) && (nowMonth <= torneyMonth))
+export const checkUpcomingTourney = (item) => {
+  const tourneyTime = new Date(item.startTime).getTime()
+  return tourneyTime > Date.now()
 }
 
 export const getSplitDateTime = (timeInMilis) => {

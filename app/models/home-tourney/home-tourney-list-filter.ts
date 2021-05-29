@@ -1,6 +1,6 @@
 import { Instance, types } from 'mobx-state-tree'
 import { TourneyStatus, TourneyType } from '../constants'
-import { checkUpcomingTorney } from '../../utils/date'
+import { checkUpcomingTourney } from '../../utils/date'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -91,22 +91,34 @@ export const HomeTourneyFilterModel = types
     totalFilterCount: 0,
   })
   .views(self => ({
+    get isGameTypeFilterEnabled() {
+      return self.gameTypeTexas || self.gameTypePlo
+    },
+    get isFormatFilterEnabled() {
+      return !self.formatAll &&
+        (
+          self.formatFreezeOut ||
+          self.formatReEntry ||
+          self.formatReBuyAddOn ||
+          self.formatTimeBomb ||
+          self.formatMultiFight ||
+          self.formatKnockOut ||
+          self.formatWinTheButtons
+        )
+    },
+    get isCategoryFilterEnabled() {
+      return (
+        self.categoryLateRegistration ||
+        self.categoryUpcoming ||
+        self.categoryStarted ||
+        self.categoryFinished ||
+        self.categoryHideSatellites
+      )
+    }
+  }))
+  .views(self => ({
 
     getFormatFilteredResult(item) {
-      if (
-        self.formatAll ||
-        (!self.formatFreezeOut &&
-          !self.formatReEntry &&
-          !self.formatReBuyAddOn &&
-          !self.formatTimeBomb &&
-          !self.formatMultiFight &&
-          !self.formatKnockOut &&
-          !self.formatWinTheButtons &&
-          !self.formatLiveTournaments)
-      ) {
-        return true
-      }
-
       return (
         (self.formatFreezeOut && !item.isRebuy) ||
         (self.formatReEntry && !item.isAddon) ||
@@ -119,22 +131,13 @@ export const HomeTourneyFilterModel = types
     },
 
     getCategoryFilteredResult(item) {
-      if (
-        !self.categoryLateRegistration &&
-        !self.categoryUpcoming &&
-        !self.categoryStarted &&
-        !self.categoryFinished &&
-        !self.categoryHideSatellites
-      ) {
-        return true
-      }
       const isCategorySelected = self.categoryLateRegistration || self.categoryUpcoming || self.categoryStarted || self.categoryFinished
       return (
         (
           !isCategorySelected ||
           (
             (self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
-            (self.categoryUpcoming && checkUpcomingTorney(item)) ||
+            (self.categoryUpcoming && checkUpcomingTourney(item)) ||
             (self.categoryStarted && item.status === TourneyStatus.started) ||
             (self.categoryFinished && item.status === TourneyStatus.finished)
           )
@@ -201,11 +204,15 @@ export const HomeTourneyFilterModel = types
   }))
   .views(self => ({
     filter: (list = [], type?: number) => {
+      const isGameTypeFilterEnabled = self.isGameTypeFilterEnabled
+      const isFormatFilterEnabled = self.isFormatFilterEnabled
+      const isCategoryFilterEnabled = self.isCategoryFilterEnabled
+
       const filteredList = list.filter(item => {
         let isAllowed = true
-        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.getFormatFilteredResult(item)
-        if (isAllowed) isAllowed = self.getCategoryFilteredResult(item)
+        if (isAllowed && isGameTypeFilterEnabled) isAllowed = self.getGameTypeFilteredResult(item)
+        if (isAllowed && isFormatFilterEnabled) isAllowed = self.getFormatFilteredResult(item)
+        if (isAllowed && isCategoryFilterEnabled) isAllowed = self.getCategoryFilteredResult(item)
         return isAllowed
       })
       self.sortList(filteredList)
