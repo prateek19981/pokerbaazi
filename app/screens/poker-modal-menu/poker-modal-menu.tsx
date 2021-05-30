@@ -307,8 +307,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }, [gameState])
 
-  // console.log('PokerModalMenu Render')
-
   return (
     <View style={styles.Container}>
       <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={onPressUserInfo}>

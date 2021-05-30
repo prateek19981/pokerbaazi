@@ -16,7 +16,6 @@ export class Environment {
   }
 
   getLoginConnector(authToken) {
-    console.log(authToken, 'authToken')
     if (!this.loginConnector && authToken) {
       this.loginConnector = new LoginConnector(config, authToken)
     }

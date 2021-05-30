@@ -115,5 +115,3 @@ export const numberInterpolation = (config: {
     }
   }
 }
-
-// console.log(numberInterpolation({ inputRange: [0, 1], outputRange: [0, 0], extrapolate: 'clamp' })(0.2))

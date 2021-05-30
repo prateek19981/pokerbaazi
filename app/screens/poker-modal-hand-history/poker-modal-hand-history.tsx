@@ -134,8 +134,6 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  // console.log('PokerModalHandHistory Render')
-
   return (
     <SwipeModal
       tag={'PokerModalHandHistory'}
@@ -279,8 +277,6 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
     handHistoryRef.current && handHistoryRef.current.hide()
     loaderHide()
   }
-
-  // console.log('PokerModalHandHistoryComponent Render')
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

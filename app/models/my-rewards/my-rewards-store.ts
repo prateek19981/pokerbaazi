@@ -35,7 +35,6 @@ const MyRewardStore = types
         self.isLoading = false
         Sentry.log(`Get my rewards error: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // console.log('account-api-invokes.updateMyRewards.failed')
       }
     })
 

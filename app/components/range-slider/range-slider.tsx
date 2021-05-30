@@ -371,8 +371,6 @@ export const RangeSlider = React.memo(
     //     currentOffsetMax.current =
     //       Math.round((valueMax - _sliderMin.current) * pointToValueRatio.current) - maxAnimationValue.current
     //     const animationRangeMaxValue = maxAnimationValue.current + currentOffsetMax.current - minimumDifference.current
-    //     // LOG  7527 185 usefect 210 0 25 200 0.028661116418725263 210
-    //     console.log(valueMax, animationRangeMaxValue, 'usefect',from, maxAnimationValue.current, currentOffsetMax.current, minimumDifference.current, _sliderMin.current, pointToValueRatio.current, maxAnimationValue.current)
     //     setMinSliderMaxOffset(animationRangeMaxValue)
     //   }
     // }, [valueMax])

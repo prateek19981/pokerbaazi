@@ -70,7 +70,6 @@ const DashboardStore = types
         self.isLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDashboardDataFailed' })
         Sentry.log(`Get dashboard data failed: ${error}`)
-        // console.log('account-api-invokes.getDashboardData.failed')
       }
     })
 

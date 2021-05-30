@@ -969,7 +969,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
       fromInit: true,
       timestamp: null
     }
-    // console.log('table-tourney-message-show')
     this.fireAnimationEvent('table-tourney-message-show', tableShiftingMessage)
   }
 

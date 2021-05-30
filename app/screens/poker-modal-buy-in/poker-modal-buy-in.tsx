@@ -218,8 +218,6 @@ const PokerModalBuyInComponent = memo(
       setMessageCode
     }))
 
-    // console.log('PokerModalBuyIn Render')
-
     return (
       <SwipeModal
         tag={'PokerModalBuyIn'}
@@ -543,8 +541,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }, [])
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
-  // console.log('PokerModalBuyIn Wrapper Render')
 
   return (
     <PokerModalBuyInComponent

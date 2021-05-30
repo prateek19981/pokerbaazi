@@ -293,8 +293,6 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  // console.log('PokerModalTheme Render')
-
   return (
     <SwipeModal
       ref={themeModalRef}

@@ -36,7 +36,6 @@ const PokerInsuranceStore = types
         self.isLoading = false
         Sentry.log(`Poker insurance error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPokerInsuranceFailed' })
-        // console.log('account-api-invokes.getPokerInsurance.failed')
       }
     })
 

@@ -117,7 +117,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   //   if (store.PokerTables.isTransitionComplete) {
   //     // Hides modal in an animated manner, unveiling
   //     // game table.
-  //     console.log('useEffect')
   //     navigation.goBack()
   //
   //     // Wait till modal dialog completes hiding.

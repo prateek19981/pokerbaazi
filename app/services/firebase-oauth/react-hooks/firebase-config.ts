@@ -65,7 +65,6 @@ export async function initFirebase(config) {
         // user is a anon user
         // used by the SDK to protect some endpoints
         // do nothing
-        // console.log("ANon user registered",user);
       } else {
         // Check if user signed in using custom token
         if (await getFirebaseCustomClaimsUserId(user)) {

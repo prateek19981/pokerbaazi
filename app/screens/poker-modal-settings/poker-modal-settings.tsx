@@ -252,8 +252,6 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     addSnackbar(translate(`tableErrorMessages.ploGameMessage`), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
   }).current
 
-  // console.log('PokerModalSettings Render')
-
   return (
     <SwipeModal
       ref={settingsRef}

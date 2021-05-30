@@ -353,8 +353,6 @@ const PokerModalChatComponent = memo(
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    // console.log('PokerModalChat Render')
-
     return (
       <SwipeModal
         tag={'PokerModalChat'}
@@ -416,8 +414,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }
 
   useImperativeHandle(ref, () => ({ show, hide, addMessage }))
-
-  // console.log('PokerModalChat Wrapper Render')
 
   return (
     <PokerModalChatComponent

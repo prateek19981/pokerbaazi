@@ -12,6 +12,7 @@ import Facebook from './assets/facebook-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Whatsapp from './assets/whatsapp-icon.svg'
 import Instagram from './assets/instagram-icon.svg'
+import { Sentry } from '@services'
 
 export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModalProps, ref) => {
   const shareScreenshotModalRef = useRef(null)
@@ -32,7 +33,6 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
 
   const captureScreenshot = useRef(async () => {
     CaptureShot.captureScreen().then(uri => {
-      console.log('screenshot captured by view-shot')
       shareOptions.current.url = Device.isAndroid ? 'file://' + uri : uri
       show()
     })
@@ -45,11 +45,8 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     Share[shareType](options)
       .then(res => {
         hide()
-        console.log(res)
       })
-      .catch(err => {
-        err && console.log(err)
-      })
+      .catch(err => { Sentry.log(`Share failed : ${err}`) })
   }).current
 
   const shareScreenshotFacebook = useRef(() => {
@@ -57,7 +54,6 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
       contentType: 'photo',
       photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
     }).then((canShow) => {
-      console.log('canShow', canShow)
       if (canShow) {
         ShareDialog.show({
           contentType: 'photo',

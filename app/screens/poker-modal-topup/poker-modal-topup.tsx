@@ -225,8 +225,6 @@ const PokerModalTopupComponent = memo(
       setSliderValue(value)
     }
 
-    // console.log('PokerModalTopUp Render')
-
     return (
       <SwipeModal
         tag={'PokerModalTopUp'}
@@ -480,8 +478,6 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
-  // console.log('PokerModalTopUp Wrapper Render')
 
   return (
     <PokerModalTopupComponent

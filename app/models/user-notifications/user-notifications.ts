@@ -17,7 +17,6 @@ const UserNotificationsStore = types
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      // console.log(screenId, status, header, message, note, buttons)
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 

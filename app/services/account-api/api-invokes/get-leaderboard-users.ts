@@ -13,7 +13,6 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    // console.log( "paramssss",JSON.stringify(params, null, 5))
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`, {
       // baseURL: 'https://nxtgenapi.pokerbaazi.com/msc',
       transformResponse: this.transformResponse
@@ -30,7 +29,6 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
     const { data = {} } = result?.response
-    // console.log('data from api', JSON.stringify(data, null, 5))
     const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, } = data
     let currentUserData = {}
     if (currentUser) {

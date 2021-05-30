@@ -114,10 +114,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const handleEvent = (type: string, event: string, params: any) => {
 
-    // REALTIME EVENTS FROM THE CONNECTOR
-    // const time = Date.now() - params.timestamp
-    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
-
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
@@ -169,10 +165,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
           params.timestamp))
       ) {
-        // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
-        // console.log(`RoomId: ${table.roomId} - ${event} - PROCESS`, table.isReady, table.isActive)
         table.eventQueueManager.emit('model', event, params)
       }
     }

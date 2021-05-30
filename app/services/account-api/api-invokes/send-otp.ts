@@ -6,7 +6,6 @@ import { API_PATH } from '../network/api-constants'
 export class SendOTP implements BaseApiHandler {
   async invoke(payload): Promise<APIResult> {
     const result = await ApiService.getInstance().post(API_PATH.SEND_OTP, payload)
-    // console.log("in send otp: ", result)
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

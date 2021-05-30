@@ -17,7 +17,6 @@ export interface HistoryProps {
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props => {
   const { filters = [], transactionTypeData } = props
   // selectedIndex
-  // console.log('transactionTypeData.selectedIndex', transactionTypeData.selectedIndex)
   const buttons = filters.map(() => ({
     // eslint-disable-next-line
     check: useState(false),

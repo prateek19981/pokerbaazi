@@ -44,9 +44,6 @@ const UserTicketsStore = types
       } else {
         self.pastTickets = [...self.pastTickets, ...Object.values(ticketList)]
       }
-      // console.log("self.pastTickets: ", JSON.stringify(self.pastTickets))
-      // console.log(self.usedPastTickets)
-      // console.log(self.expiredPastTickets) */
     }
 
     const getTicketDataById = (id: string) => {

@@ -227,7 +227,6 @@ const LeaderBoardHeader = types
           self.tournamentData = msg.leaderboardList
         }
         const { leaderboardList } = msg
-        console.log(JSON.stringify(msg, null, 5))
         self.isLoading = false
       } catch (e) {
         Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
@@ -300,7 +299,6 @@ const LeaderBoardHeader = types
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         updatePodiumLeaderBoard(isPodium)
-        console.log(userList, 'isPodium')
         self.isLoadingUserList = false
         self.lastFilter = filter
       } catch (e) {

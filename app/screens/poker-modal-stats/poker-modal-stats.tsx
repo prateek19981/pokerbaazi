@@ -111,8 +111,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onHide()
   }).current
 
-  // console.log('PokerModalGameTableStats Render')
-
   return (
     <SwipeModal
       ref={gameStatsModalRef}
@@ -319,8 +317,6 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
-  // console.log('PokerModalStats Wrapper Render')
 
   return (
     <PokerModalStatsComponent

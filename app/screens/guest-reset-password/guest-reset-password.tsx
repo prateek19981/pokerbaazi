@@ -168,7 +168,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       "password": formState.inputValues.confirmPassword,
       "otp": otp,
     }
-    console.log('Form is validated', payload)
     const completed = await resetPassword(SCREEN_ID, payload)
     setIsLoading(false)
     if (completed) navigation.navigate('GuestResetPasswordSuccess')

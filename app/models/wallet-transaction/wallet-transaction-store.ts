@@ -104,7 +104,6 @@ const WalletTransactionModel = types
           self.bonusTransactions.push(...updatedTrans)
         }
       }
-      // console.log("updated data: ", self.depositTransactions)
     }
 
     const updateTotalPages = (totalPages, screenId) => {
@@ -152,7 +151,6 @@ const WalletTransactionModel = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getWalletTransactionFailed',
         })
-        // console.log('account-api-invokes.getWalletTransaction.failed')
       }
     })
 

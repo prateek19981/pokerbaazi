@@ -122,7 +122,6 @@ const TicketOffersStore = types
         self.isLoading = false
         Sentry.log(`Get ticket offers failed: ${error}`)
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
-        // console.log('account-api-invokes.getTicketOffers.failed')
       }
     })
 

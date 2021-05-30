@@ -54,7 +54,6 @@ const BalanceStore = types
         self.isLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBalanceDetailFailed' })
         Sentry.log(`Get balance detail failed: ${error}`)
-        // console.log('account-api-invokes.getBalanceDetail.failed')
       }
     })
 

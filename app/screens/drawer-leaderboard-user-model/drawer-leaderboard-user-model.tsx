@@ -43,12 +43,10 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   const { gameType = '' } = props.route.params || {}
   let dataName
 
-  console.log(isPodium, 'bhsbdhbshdhsbd')
   dataName = leaderboarduserlist[selectedLeaderboardListIndex]
   if (props.route.params?.rankName) dataName = topUsers[props.route.params?.rankName]
   if (props.route.params?.currentUser) dataName = currentUser
 
-  console.log(dataName.location, 'location')
   const navigation = useNavigation()
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>

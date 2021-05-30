@@ -62,7 +62,6 @@ async function addOnChips(this: TableConnector) {
       }]
     )
   } catch (err) {
-    console.log(err)
   }
 
 }

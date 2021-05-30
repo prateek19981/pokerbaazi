@@ -1,5 +1,6 @@
 import RNOtpVerify from 'react-native-otp-verify'
 import Device from './device'
+import { Sentry } from '@services'
 
 export const OTPReader = {
   ...RNOtpVerify,
@@ -11,7 +12,7 @@ export const OTPReader = {
           const otp = /(\d{6})/g.exec(message)[1]
           otpHandler && otpHandler(otp, message)
         } catch (e) {
-          console.log('startListeningForOtp ', e)
+          Sentry.log(`OTP listening error: ${e}`)
         }
       }))
     }

@@ -20,7 +20,7 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
   const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <ImageBackground style={styles.CardView} source={item.imgSrc}>
-        <TouchableOpacity onPress={() => { console.log('Clicked') }} activeOpacity={0.6} style={{ flex: 1 }}/>
+        <TouchableOpacity onPress={() => { }} activeOpacity={0.6} style={{ flex: 1 }}/>
       </ImageBackground>
     </View>
   )

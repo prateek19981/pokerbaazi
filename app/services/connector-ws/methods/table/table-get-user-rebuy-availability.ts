@@ -38,7 +38,6 @@ async function reBuyAvailability(this: TableConnector, tableIndex) {
 
     processReBuyAvailability.call(this, response)
   } catch (err) {
-    // console.log(err)
   }
 }
 

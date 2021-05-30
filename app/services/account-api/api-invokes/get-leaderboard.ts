@@ -67,7 +67,6 @@ export class GetLeaderBoard implements BaseApiHandler {
 
       return { ...filterTypeCondition, leaderboards, intervals }
     })
-    // console.log(leaderboardList, 'leaderboardList')
 
     return { leaderboardList }
   }

@@ -69,8 +69,6 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
     })
   }
 
-  // console.log('PokerModalMiniTourney Render')
-
   return (
     <SwipeModal
       tag={'PokerModalMiniTourney'}
@@ -248,8 +246,6 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
-  // console.log('PokerModalMiniTourney Wrapper Render')
 
   return (
     <PokerModalMiniTourneyComponent

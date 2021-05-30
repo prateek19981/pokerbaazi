@@ -37,7 +37,6 @@ const BaaziRewardsStore = types
         self.isLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
         Sentry.log(`Get baazi rewards failed: ${error}`)
-        // console.log('account-api-invokes.getBaaziRewards.failed')
       }
     })
 

@@ -205,14 +205,12 @@ export const initBranch = async (navigation, isLoggedIn) => {
     if (params['+non_branch_link']) {
       const nonBranchUrl = params['+non_branch_link']
       // Route non-Branch URL if appropriate.
-      // console.log('Branch --> App opened with nonBranchUrl', nonBranchUrl)
       return
     }
 
     if (!params['+clicked_branch_link']) {
       // Indicates initialization success and some other conditions.
       // No link was opened.
-      // console.log('Branch --> No link was opened.')
       return
     }
 
@@ -225,7 +223,6 @@ export const initBranch = async (navigation, isLoggedIn) => {
     const image = params.$og_image_url
 
     // Now push the view for this URL
-    // console.log('clicked_branch_link')
     handleBranchDeeplink(navigation, params, isLoggedIn)
   })
   return branchUnsubscribe
@@ -233,10 +230,6 @@ export const initBranch = async (navigation, isLoggedIn) => {
 
 const onFirebaseNotificationOpenedApp = async () => {
   messaging().onNotificationOpenedApp(remoteMessage => {
-    // console.log(
-    //   'Notification caused app to open from background state:',
-    //   remoteMessage.notification,
-    // )
     // navigation.navigate(remoteMessage.data.type)
   })
 }
@@ -246,10 +239,6 @@ const getInitialFirebaseNotification = async () => {
     .getInitialNotification()
     .then(remoteMessage => {
       if (remoteMessage) {
-        // console.log(
-        //   'Notification caused app to open from quit state:',
-        //   remoteMessage.notification,
-        // )
         // setInitialRoute(remoteMessage.data.type) // e.g. "Settings"
       }
       // setLoading(false)
@@ -259,17 +248,11 @@ const getInitialFirebaseNotification = async () => {
 export const subscribeNotificationTopic = async (topicName: any) => {
   messaging()
     .subscribeToTopic(topicName)
-    .then(() => {
-      // console.log('Subscribed to topic: ', topicName)
-    })
+    .then(() => {})
 }
 
 export const unsubscribeNotificationTopic = async (topicName: any) => {
-  messaging()
-    .unsubscribeFromTopic(topicName)
-    .then(() => {
-      // console.log('Unsubscribed to topic: ', topicName)
-    })
+  await messaging().unsubscribeFromTopic(topicName)
 }
 const getFirebaseNotificationToken = async () => {
   messaging()

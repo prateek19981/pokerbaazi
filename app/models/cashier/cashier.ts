@@ -65,7 +65,6 @@ const CashierStore = types
         self.isLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         Sentry.log(`Get cashier balances failed: ${error}`)
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
 

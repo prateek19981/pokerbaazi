@@ -40,7 +40,6 @@ const staticStore = types
         Sentry.log(`Failed to static contents: ${error}`)
         self.isLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getStaticDataFailed' })
-        // console.log('account-api-invokes.getStaticData.failed')
       }
     })
 

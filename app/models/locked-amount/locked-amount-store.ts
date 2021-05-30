@@ -88,7 +88,6 @@ const LockedAmountStore = types
         Sentry.log(`Get locked amount details: ${{ error: snackbarData }}`)
         self.isLockedAmountDetailsLoading = false
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // console.log('account-api-invokes.getLockedAmountDetails.failed')
       }
     })
 
@@ -110,7 +109,6 @@ const LockedAmountStore = types
         Sentry.log(`Get withdrawable balance: ${{ error: snackbarData }}`)
         self.isWithdrawableBalanceLoading = false
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // console.log('account-api-invokes.getWithDrawableBalance.failed')
       }
     })
 

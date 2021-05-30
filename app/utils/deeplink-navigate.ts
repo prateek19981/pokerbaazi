@@ -7,7 +7,6 @@ import { config } from '@config'
 
 // TODO: Remove console logs from this file
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
-  // console.log('deeplinkNavigate isLoggedIn, item:', isLoggedIn, item)
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }

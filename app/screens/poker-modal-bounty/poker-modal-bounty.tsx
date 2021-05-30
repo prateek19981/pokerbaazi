@@ -94,12 +94,8 @@ export const PokerModalBounty = memo(
           type: 'image/jpeg',
         }
         Share.open(options)
-          .then(res => {
-            console.log(res)
-          })
-          .catch(err => {
-            err && console.log(err)
-          })
+          .then(res => {})
+          .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
       })
     }).current
 

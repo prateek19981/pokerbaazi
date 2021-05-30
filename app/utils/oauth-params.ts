@@ -69,7 +69,6 @@ const getSignInParams = async () => {
     }
   } catch (error) {
     Sentry.log(`Error while preparing sign in params: ${error}`)
-    console.log("Error while preparing sign in params", error)
     // Return required fields with default values
     return {
       "app_type": 0,
@@ -99,7 +98,6 @@ const getSignUpParams = async (signUpCode?: string) => {
     }
   } catch (error) {
     Sentry.log(`Error while preparing sign up params: ${error}`)
-    console.log("Error while preparing sign up params", error)
     // Return required fields with default values
     return {
       "app_type": 0,

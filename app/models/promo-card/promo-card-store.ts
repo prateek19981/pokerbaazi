@@ -26,10 +26,8 @@ const PromoCardStore = types
   .actions((self) => {
 
     const updatePromoCards = (promoCardsData, codeType) => {
-      // console.log(promoCardsData)
       const data = { ...promoCardsData }
       delete data.status
-      // console.log('promocards', data)
       self.numberOfPages = Math.ceil(promoCardsData.length / PROMO_CARD_IN_ONE_PAGE)
       self.currentPage = CURRENT_PAGE_NUMBER
       // self.promoCards = promoCardsData
@@ -71,7 +69,6 @@ const PromoCardStore = types
         self.isPromoCodesLoading = false
         Sentry.log(`Get error in promo code: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // console.log('account-api-invokes.getPromoCodes.failed')
       }
     })
 
@@ -97,7 +94,6 @@ const PromoCardStore = types
         self.isAllPromoCodesLoading = false
         Sentry.log(`Get all promo codes: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // console.log('account-api-invokes.getAllPromoCodes.failed')
       }
     })
 

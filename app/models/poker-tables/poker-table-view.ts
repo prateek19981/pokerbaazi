@@ -74,9 +74,6 @@ const pokerTableGameState = (self) => ({
 const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
-
-    // console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
-
     self.initializeConnector()
   }),
 
@@ -135,7 +132,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('error', (data) => {
-      console.log('error', data)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -146,7 +142,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
-      console.log('connect_error', JSON.stringify(data))
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {

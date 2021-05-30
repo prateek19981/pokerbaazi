@@ -16,31 +16,27 @@ export const checkBiometrics = async () => {
   }
 
   if (await LocalAuthentication.hasHardwareAsync()) {
-    console.log('Has biometric')
     if (await LocalAuthentication.isEnrolledAsync()) {
-      console.log('has enrolled for biometric')
+      // Has enrolled for biometric
       const localBiometricResult = await LocalAuthentication.authenticateAsync(biometricOptions)
-      console.log('localBiometricResult', localBiometricResult)
       if (localBiometricResult.success) {
-        console.log('biometric successfull')
+        // Biometric successfull
         await Storage.saveString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, config.BIOMETRICS_CONFIG.biometricsEnabled, Device.isRelease)
         return true
       } else {
-        console.log('biometric un-successfull')
+        // Biometric un-successfull
       }
     } else {
-      console.log('NOT enrolled for biometric')
+      // Not enrolled for biometric
     }
   } else {
-    console.log('Does not have biometric')
+    // Does not have biometric
   }
   await Storage.saveString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, config.BIOMETRICS_CONFIG.biometricsDisabled, Device.isRelease)
   return false
 }
 
 export const saveCredentialsInStorage = async (username, password) => {
-  console.log('saveCredentialsInStorage')
-
   const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
   const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
 
@@ -57,20 +53,18 @@ export const authenticateBiometricsLoad = async () => {
   const biometricsEnabled = await Storage.loadString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, Device.isRelease)
   if (biometricsEnabled && biometricsEnabled === config.BIOMETRICS_CONFIG.biometricsEnabled) {
     const validateBiometrics = await checkBiometrics()
-    console.log('validateBiometrics', validateBiometrics)
     if (validateBiometrics) return true
   }
   return false
 }
 
 export const authenticateBiometricsSave = async (shouldSave = false, username, password) => {
-  console.log('authenticateBiometricsSave')
   const biometricsEnabled = await Storage.loadString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, Device.isRelease)
   if (biometricsEnabled && biometricsEnabled === config.BIOMETRICS_CONFIG.biometricsEnabled) {
-    console.log('User has ALREADY OPTED for enabling biometrics, should we save creds?: shouldSave', shouldSave)
+    // User has ALREADY OPTED for enabling biometrics, should we save creds?: shouldSave', shouldSave
     shouldSave && saveCredentialsInStorage(username, password)
   } else if (biometricsEnabled && biometricsEnabled !== config.BIOMETRICS_CONFIG.biometricsEnabled) {
-    console.log('User has NOT YET OPTED for enabling biometrics, going to ask user now if he wants to enable')
+    // User has NOT YET OPTED for enabling biometrics, going to ask user now if he wants to enable
     Alert.alert(
       translate(`commonMessage.enableBiometrics`),
       translate(`commonMessage.enableBitmetricsLogin`),
@@ -79,7 +73,7 @@ export const authenticateBiometricsSave = async (shouldSave = false, username, p
           text: "No",
           style: "cancel",
           onPress: () => {
-            console.log('User DID NOT OPT for enabling biometrics')
+            // User DID NOT OPT for enabling biometrics
             Storage.saveString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, config.BIOMETRICS_CONFIG.biometricsDisabled, Device.isRelease)
           }
         },
@@ -87,10 +81,10 @@ export const authenticateBiometricsSave = async (shouldSave = false, username, p
           text: "Yes",
           style: "default",
           onPress: async () => {
-            console.log('User OPTED for enabling biometrics')
+          // User OPTED for enabling biometrics
             if (await checkBiometrics()) {
               Storage.saveString(config.BIOMETRICS_CONFIG.biometricsEnabledKey, config.BIOMETRICS_CONFIG.biometricsEnabled, Device.isRelease)
-              console.log('Should we save creds?: shouldSave', shouldSave)
+              // Should we save creds?: shouldSave
               shouldSave && saveCredentialsInStorage(username, password)
             }
           }

@@ -114,7 +114,6 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
-                // console.log('Game token not presents', JSON.stringify(gameTokenResponse))
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenNotPresent'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
               }
             }
@@ -165,7 +164,6 @@ const authSessionActions = (self) => ({
 
               } catch (err) {
                 Sentry.log(`Lobby connection failed: ${err}`)
-                // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
@@ -191,7 +189,6 @@ const authSessionActions = (self) => ({
                 }
               } catch (error) {
                 Sentry.log(`Get user info failed error: ${error}`)
-                // console.log(`Get user info failed error: ${error}`)
                 yield self.reset(true, false)
                 yield signOutFirebase()
                 yield self.clearUserSession()
@@ -215,7 +212,6 @@ const authSessionActions = (self) => ({
 
           } catch (error) {
             Sentry.log(`Get game token failed :${error}`)
-            // console.log('Failed to fetch game token', error.code, error.message)
             if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
               self.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)

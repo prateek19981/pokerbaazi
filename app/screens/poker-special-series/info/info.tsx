@@ -50,7 +50,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
               <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
               <CountDown
                 timeLeft={(converToLocalTimestamp(info.countdownSection.countdownEndTime).getTime() - Date.now()) / 1000}
-                onFinish={() => console.log('Finished')}
+                onFinish={() => {}}
               />
             </View>
           )}

@@ -114,7 +114,6 @@ const App: React.FunctionComponent = observer(() => {
   }
 
   const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
-    // console.log('APP-STATE-LISTENER')
     if (!rootStore) return
 
     const appState = appStateRef.current
@@ -186,7 +185,6 @@ const App: React.FunctionComponent = observer(() => {
 
     } catch (err) {
       Sentry.log(`'[appCheckSession]': ${err}`)
-      console.log('[appCheckSession]', err)
       starterRef.current.disconnect()
     }
   }

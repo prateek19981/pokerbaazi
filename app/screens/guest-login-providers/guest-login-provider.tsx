@@ -51,7 +51,6 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        // console.log("Error in sign in credentials", JSON.stringify(apiError))
       }
     }
     setIsLoading(false)

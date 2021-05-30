@@ -151,7 +151,6 @@ function resetGameState (roomId: number) {
 export function useGameState (roomId?: number) {
 
   function updateGameState(roomId: number, event: string, params: any) {
-    // console.log('Event: ', event, JSON.stringify(params))
 
     setState(roomId, params)
 

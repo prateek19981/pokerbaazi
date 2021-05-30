@@ -26,7 +26,6 @@ export function useSignInOTP() {
   const signInWithOTP = (payload: SignInOtp) => {
     signInOtp(payload).subscribe({
       error(err) {
-        // console.log("Error in sign in with OTP", err, JSON.stringify(err))
         setApiErr(err)
       },
       next(val) {
