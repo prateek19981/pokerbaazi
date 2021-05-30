@@ -7,6 +7,7 @@ const barWidth = 18 * Device.tableScale
 export const styles = StyleSheet.create({
 
   Container: {
+    flexDirection: 'column-reverse',
     display: 'none',
     top: Device.tableHeight / 2 + 190 * Device.tableScale,
     position: 'relative',

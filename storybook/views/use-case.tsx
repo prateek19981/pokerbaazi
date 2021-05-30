@@ -73,7 +73,7 @@ export function UseCase(props: UseCaseProps) {
   const style = {
     ...Component,
     ...{ padding: props.noPad ? 0 : 10 },
-    ...{ paddingHorizontal: props.noPad ? 0 : 50 },
+    ...{ paddingHorizontal: props.noPad ? 0 : 30 },
     ...{ paddingVertical: props.noPad ? 0 : 32 },
     ...{ backgroundColor: props.noBackground ? 'rgba(0,0,0,0)' : Component.backgroundColor },
     ...props.style,

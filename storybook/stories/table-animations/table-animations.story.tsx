@@ -11,7 +11,8 @@ import {
   BlockTiming,
   BlockWinner,
   BlockBountyChips,
-  BlockHandStrengthMeter
+  BlockHandStrengthMeter,
+  handStrengthDetails
 } from '../../../app/screens/poker-table-view/blocks'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
@@ -484,76 +485,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View>
             <View style={styles.Column}>
-              <Button
-                title='1'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('High card')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='2'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('One pair')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='3'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Two pair')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='4'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Three of a kind')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='5'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Straight')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='6'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Flush')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='7'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Full house')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='8'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Quads')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='9'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Straight flush')}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title='10'
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => handStrengthMeter.current.update('Royal flush')}
-                containerStyle={styles.ButtonContainer}
-              />
+              {
+                handStrengthDetails.map((handStrength, index) => {
+                  return (<Button
+                    key={`hand-strength-${index + 1}`}
+                    title={`${index + 1}`}
+                    titleStyle={styles.TableButtonTitle}
+                    buttonStyle={styles.Button}
+                    onPress={() => handStrengthMeter.current.update(handStrength.rank)}
+                    containerStyle={styles.ButtonContainer}
+                  />)
+                })
+              }
             </View>
           </UseCase>
           <UseCase text={'Should play card animation'}>
