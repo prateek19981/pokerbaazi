@@ -10,34 +10,26 @@ const { add, Value } = Animated
 const Chip: React.FunctionComponent<ChipProps> = memo(
   (props: ChipProps) => {
     const { point, amountRef, visible, amount } = props
-    const pointXY = Animated.multiply(point.x, point.y)
-    const isMiddleSeat = pointXY.interpolate({
+
+    const isMiddleSeat = point.x.interpolate({
       inputRange: [-1, 0, 1],
       outputRange: [0, 1, 0],
       extrapolate: 'clamp'
     })
 
-    const positionOnY = point.y.interpolate({
-      inputRange: [-1, 1],
-      outputRange: [-1, 1],
-      extrapolate: 'clamp'
-    })
+    const translateX = Animated.add(point.x,
+      Animated.multiply(isMiddleSeat,
+        Animated.multiply(Animated.diffClamp(point.y, -1, 1), -60 * Device.tableScale)))
+
+    const translateY = Animated.add(point.y,
+      Animated.multiply(Animated.subtract(1, isMiddleSeat), 17 * Device.tableScale))
 
     const bountyChipStyle = useMemo(() => {
       return {
         container: {
           transform: [
-            {
-              translateX: Animated.add(point.x,
-                Animated.multiply(Animated.multiply(isMiddleSeat, positionOnY), -60 * Device.tableScale),
-              )
-            },
-            {
-              translateY: Animated.add(point.y, Animated.add(
-                Animated.multiply(Animated.diffClamp(point.x, -1, 0), -17 * Device.tableScale),
-                Animated.multiply(Animated.diffClamp(point.x, 0, 1), 17 * Device.tableScale)
-              ))
-            }
+            { translateX },
+            { translateY }
           ],
           opacity: visible
         },
