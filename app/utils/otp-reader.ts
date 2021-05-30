@@ -1,6 +1,6 @@
 import RNOtpVerify from 'react-native-otp-verify'
 import Device from './device'
-import { Sentry } from '@services'
+import { Sentry } from '../services/sentry'
 
 export const OTPReader = {
   ...RNOtpVerify,
