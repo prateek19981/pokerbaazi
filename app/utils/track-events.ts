@@ -13,8 +13,6 @@ import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 
-// TODO: Remove console logs from this file
-
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -136,8 +134,8 @@ const trackEventCleverTapOnBoard = async (userId: string|number, username: strin
   const onBoardData: any = {
     Identity: userId,
     Name: username,
-    Email: user?.email,
-    Phone: user?.phoneNumber,
+    Email: user?.email || '',
+    Phone: user?.phoneNumber || '',
     medium: 'App',
   }
 
