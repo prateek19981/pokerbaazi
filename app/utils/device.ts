@@ -2,6 +2,7 @@ import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } f
 import Constants from 'expo-constants'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
+import DeviceInfo from 'react-native-device-info'
 
 const orientations = {
   PORTRAIT: 'portrait',
@@ -46,6 +47,38 @@ function getAspectRatio() {
   return screenWidth < screenHeight
     ? screenHeight / screenWidth
     : screenWidth / screenHeight
+}
+
+const getSystemName = (): string => {
+  try {
+    return DeviceInfo.getSystemName()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
+const getSystemVersion = (): string => {
+  try {
+    return DeviceInfo.getSystemVersion()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
+const getModel = (): string => {
+  try {
+    return DeviceInfo.getModel()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
+const getUniqueId = (): string => {
+  try {
+    return DeviceInfo.getUniqueId()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
 }
 
 const getAppType = (): number => {
@@ -144,6 +177,10 @@ export const Device = {
   set isTablet(value: boolean) { isTablet = value },
   get statusBarHeight() { return statusBarHeight },
   get appType() { return getAppType() },
+  get uniqueId() { return getUniqueId() },
+  get model() { return getModel() },
+  get systemName() { return getSystemName() },
+  get systemVersion() { return getSystemVersion() },
 
   getSafeAreaInsets: () => {
     const orientation = getOrientation(screenHeight, screenWidth)

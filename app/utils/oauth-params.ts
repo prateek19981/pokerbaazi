@@ -1,34 +1,54 @@
-import * as Device from 'expo-device'
 import Constants from 'expo-constants'
-import { Dimensions, Platform } from 'react-native'
+import { Dimensions, PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
 import { Sentry } from '../services/sentry'
-import { Device as DeviceInfo } from './device'
+import { Device as CustomDeviceInfo } from './device'
+import RNAdvertisingId from 'react-native-advertising-id'
 
 const getScreenSize = (): string => {
   try {
-    const screenHeight = Dimensions.get('screen').height
-    const screenWidth = Dimensions.get('screen').width
-    // Rounding to keep 2 decimals
-    return `${screenHeight.toFixed(2)} x ${screenWidth.toFixed(2)}`
+    const screenHeight = Math.floor(Dimensions.get('screen').height)
+    const screenWidth = Math.floor(Dimensions.get('screen').width)
+    const actualScreenHeight = Math.floor(screenHeight * PixelRatio.get())
+    const actualScreenWidth = Math.floor(screenWidth * PixelRatio.get())
+    return `${screenWidth}x${screenHeight} (${actualScreenWidth}x${actualScreenHeight}) (${PixelRatio.get()}x)`
   } catch (e) {
     Sentry.log(`getScreenSize: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
 
-const getDeviceId = (): string => {
+const getDeviceFingerprintId = (): string => {
   try {
     return Constants.deviceId
+  } catch (e) {
+    Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
+    return "NOT_FOUND"
+  }
+}
+
+const getDeviceId = (): string => {
+  try {
+    return CustomDeviceInfo.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceId: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
 
+const getDeviceAdId = async () => {
+  try {
+    const getAdvertisingId = await RNAdvertisingId.getAdvertisingId()
+    return getAdvertisingId?.advertisingId || "NOT_FOUND"
+  } catch (e) {
+    Sentry.log(`getDeviceAdId: NOT_FOUND`)
+    return "NOT_FOUND"
+  }
+}
+
 const getOS = (): string => {
   try {
-    return Platform.OS + " " + Platform.Version
+    return CustomDeviceInfo.systemName + " " + CustomDeviceInfo.systemVersion
   } catch (e) {
     Sentry.log(`getOS: NOT_FOUND`)
     return "NOT_FOUND"
@@ -37,7 +57,7 @@ const getOS = (): string => {
 
 const getDeviceModel = (): string => {
   try {
-    return Device.modelName
+    return CustomDeviceInfo.model
   } catch (e) {
     Sentry.log(`getDeviceModel: NOT_FOUND`)
     return "NOT_FOUND"
@@ -46,13 +66,14 @@ const getDeviceModel = (): string => {
 
 const getCommonParams = async () => {
   return {
-    "device_fingerprint": getDeviceId(),
-    "app_type": DeviceInfo.appType,
+    "device_fingerprint": getDeviceFingerprintId(),
+    "app_type": CustomDeviceInfo.appType,
     "screen_size": getScreenSize(),
     "operating_system": getOS(),
     "device_type": "2", // Default for mobile,
     "device_model": getDeviceModel(),
     "device_unique_id": getDeviceId(),
+    "device_ad_identifier": await getDeviceAdId(),
     "pack_version": getPackVersion(),
     "build_version": getBuildVersion(),
   }

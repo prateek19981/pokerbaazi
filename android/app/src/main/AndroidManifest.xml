@@ -78,6 +78,9 @@
     <meta-data
       android:name="CLEVERTAP_USE_GOOGLE_AD_ID"
       android:value="1"/>
+    <meta-data
+      android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+      android:value="true"/>
 
     <activity
       android:name=".MainActivity"
@@ -155,7 +158,7 @@
     </provider>
 
   <!-- Define a FacebookContentProvider for sharing content over facebook app -->
-    <provider 
+    <provider
       android:authorities="@string/facebook_content_provider"
       android:name="com.facebook.FacebookContentProvider"
       android:exported="true"
