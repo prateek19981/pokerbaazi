@@ -25,6 +25,7 @@ export interface LeaderboardInfoProps {
       gameType: string
       startingIn: string
       isIntervalActive: boolean
+      leaderBoardFinished: boolean
     }
   }
 }
@@ -38,7 +39,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const flatListRef = useRef<FlatList>()
   const [date, setDate] = useState(new Date())
   const [show, setShow] = useState(false)
-  const { gameType, startingIn, isIntervalActive } = props.route?.params
+  const { gameType, startingIn, isIntervalActive, leaderBoardFinished } = props.route?.params
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
@@ -286,7 +287,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={'Leaderboard not started'}
+      detail={`Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
       lottieSource={images['image_leaderboard_not_started']}
       style={styles.ErrorMessageImageSize}
       isLottie={false}

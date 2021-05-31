@@ -73,7 +73,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       const _endTime = moment(i.endTime, "HH:mm:ss")
       const inBetweenInterval = currentTime.isBetween(_startTime, _endTime)
       const diff = _startTime.diff(currentTime, 'seconds')
-      const isActive = !(new Date(item.endDate) < new Date() || (isEndDateToday && isAfterEndTime)) && (new Date(item?.startDate) < new Date() || (isStartDateToday && isAfterStartTime)) && (diff === 0 || inBetweenInterval)
+      const isActive = !(new Date(`${item.endDate} ${item.endTime}`) < new Date() || (isEndDateToday && isAfterEndTime)) && (new Date(`${item?.startDate} ${item.startTime}`) < new Date() || (isStartDateToday && isAfterStartTime)) && (diff === 0 || inBetweenInterval)
       return { diff, isActive, startTime: i.startTime }
     }) || []
     const isIntervalActive = intervalInfo.filter(i => i.isActive).length > 0
@@ -81,8 +81,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
     if (item.isActive || isIntervalActive) {
       return { text: 'Active Now', isIntervalActive }
-    } else if (new Date(item.endDate) < new Date() || (isEndDateToday && isAfterEndTime)) {
-      return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished' }
+    } else if (new Date(`${item.endDate} ${item.endTime}`) < new Date() || (isEndDateToday && isAfterEndTime)) {
+      return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished', finished: true }
     } else {
       let time
       let alreadyStarted = false
@@ -126,12 +126,12 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, isIntervalActive = false } = renderButtonText(item)
+    const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, isIntervalActive = false, finished = false } = renderButtonText(item)
     return (
       <CardView style={[styles.CashCardContainer, { paddingTop: 15 }]} isTouchable={true} onPress={() => {
         updateHeaderOnClick(item.id)
         updateleaderboardTypeDetails(LeaderBoardGameType.Tournament)
-        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Tournament, startingIn: text, isIntervalActive }) }}>
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Tournament, startingIn: text, isIntervalActive, leaderBoardFinished: finished }) }}>
         <View>
           <Text style={[styles.CardNameText, styles.CashCardNameText]} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
