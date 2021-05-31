@@ -130,7 +130,7 @@ def jscFlavor = 'org.webkit:android-jsc:+'
  * on project.ext.react, JavaScript will not be compiled to Hermes Bytecode
  * and the benefits of using Hermes will therefore be sharply reduced.
  */
-def enableHermes = project.ext.react.get("enableHermes", false);
+def enableHermes = project.ext.react.get("enableHermes", false)
 
 def getVersionCode = { ->
   return project.hasProperty('versionCode') ? versionCode.toInteger() : 1
@@ -309,7 +309,7 @@ android {
     }
     android.variantFilter { variant ->
       if(variant.buildType.name.endsWith('debug')) {
-        variant.setIgnore(true);
+        variant.setIgnore(true)
       }
     }
     // applicationVariants are e.g. debug, release
@@ -335,11 +335,12 @@ dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
     implementation "io.branch.sdk.android:library:3.0.4"
     implementation "com.facebook.react:react-native:+"  // From node_modules
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
     implementation 'com.netcore.android:smartech-sdk:3.1.4'
     implementation 'com.netcore.android:smartech-nudges:8.5.3'
-    compile 'com.facebook.android:facebook-share:[5,6)'
+    implementation 'com.facebook.android:facebook-share:9.0.0'
     implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
+    implementation 'com.google.android.gms:play-services-base:17.6.0'
     //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
     implementation 'com.android.installreferrer:installreferrer:2.2'
 
@@ -357,7 +358,7 @@ dependencies {
     addUnimodulesDependencies()
 
     if (enableHermes) {
-        def hermesPath = "../../node_modules/hermes-engine/android/";
+        def hermesPath = "../../node_modules/hermes-engine/android/"
         debugImplementation files(hermesPath + "hermes-debug.aar")
         debugProdImplementation files(hermesPath + "hermes-debug.aar")
         debugTestImplementation files(hermesPath + "hermes-debug.aar")
