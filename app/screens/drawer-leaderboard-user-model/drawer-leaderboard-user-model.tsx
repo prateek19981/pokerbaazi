@@ -150,7 +150,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                         {item.svg ? <Path height={30} width={30} />
                           : <CustomImage style={styles.StatusIcon} source={Path} />}
-                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''} {isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
+                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>
                     )
