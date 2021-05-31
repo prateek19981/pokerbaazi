@@ -44,8 +44,6 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
   const signInWithFacebook = useCallback(async () => {
 
-    if (Device.isExpo) return Alert.alert(translate(`accountApi.socialLoginWorks`))
-
     try {
       setIsLoadingFacebook(true)
       const { isCancelled } = await LoginManager.logInWithPermissions(['public_profile', 'email'])
@@ -75,8 +73,6 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
   }, [])
 
   const signInWithGoogle = useCallback(async () => {
-
-    if (Device.isExpo) return Alert.alert(translate(`accountApi.socialLoginWorks`))
 
     try {
       setIsLoadingGoogle(true)
