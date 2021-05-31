@@ -4,9 +4,8 @@ import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { Device, AndroidUtils, convertNumberToCommasKLC, CaptureShot } from '@utils'
+import { Device, AndroidUtils, Camera, convertNumberToCommasKLC, CaptureShot } from '@utils'
 import Share from 'react-native-share'
-import CameraRoll from '@react-native-community/cameraroll'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { Sentry } from '@services'
@@ -103,7 +102,7 @@ export const PokerModalBounty = memo(
       CaptureShot.captureScreen().then(uri => {
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const tag = Device.isAndroid ? 'file://' + uri : uri
-        CameraRoll.save(tag)
+        Camera.save(tag)
           .then(resp => {
             store.ToasterStore.addSnackbar(
               'Downloaded Successfully',

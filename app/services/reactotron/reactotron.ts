@@ -3,8 +3,7 @@ import { RootStore } from '@models'
 import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
-import { Device, RootNavigation } from '@utils'
-import AsyncStorage from '@react-native-community/async-storage'
+import { Device, RootNavigation, Storage } from '@utils'
 import { config } from '@config'
 
 // Teach TypeScript about the bad things we want to do.
@@ -119,7 +118,7 @@ export class Reactotron {
 
       // hookup middleware
       if (this.config.useAsyncStorage) {
-        Tron.setAsyncStorageHandler(AsyncStorage)
+        Tron.setAsyncStorageHandler(Storage.getAsyncStorage())
       }
       // eslint-disable-next-line react-hooks/rules-of-hooks
       Tron.useReactNative({
@@ -148,9 +147,9 @@ export class Reactotron {
           title: 'Reset Root Store',
           description: 'Resets the MST store',
           command: 'resetStore',
-          handler: () => {
+          handler: async () => {
             console.tron.log('resetting store')
-            AsyncStorage.clear()
+            await Storage.clear()
           },
         })
 

@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Tabs } from '../../../app/screens/poker-table-main/components/tabs/tabs'
 import { useCallback, useRef } from 'react'
-import { Button } from 'react-native-elements'
+import { Button } from '@components'
 import { styles } from './table-tabs.styles'
 import { Easing, timing } from 'react-native-reanimated'
 

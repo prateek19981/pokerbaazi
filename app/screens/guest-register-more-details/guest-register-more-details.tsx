@@ -12,12 +12,11 @@ import {
   MfaType,
   validate,
 } from '@utils'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { useStores } from '@models'
 import { useSignUpProvider } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
-import { Button } from 'react-native-elements'
 
 export interface GuestVerifyUserDetailsProps {
   route?: any

@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
-import * as Haptics from 'expo-haptics'
-import { AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
@@ -62,7 +61,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   const vibrate = useCallback(() => {
     try {
       if (table.canVibrate && !store.isAppMinimized) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
+        AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
       Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)

@@ -111,6 +111,36 @@ const remove = async (key: string, securely: boolean, options?: RealSecureStorag
 }
 
 /**
+ * Loads all the keys from storage.
+ *
+ */
+const getAllKeys = async (): Promise<any | null> => {
+  try {
+    const keys = await RealAsyncStorage.getAllKeys()
+    return keys
+  } catch {}
+}
+
+/**
+ * Remove multiple keys from storage.
+ *
+ * @param keys The key to kill.
+ */
+const multiRemove = async (keys: [], securely?: boolean, options?: RealSecureStorage.SecureStoreOptions): Promise<void> => {
+  try {
+    await RealAsyncStorage.multiRemove(keys)
+  } catch {}
+}
+
+/**
+ * Load RealAsyncStorage from here.
+ *
+ */
+const getAsyncStorage = async (): Promise<any | null> => {
+  return RealAsyncStorage
+}
+
+/**
  * Burn it all to the ground.
  */
 const clear = async (): Promise<void> => {
@@ -125,5 +155,8 @@ export const Storage = {
   load,
   save,
   remove,
+  getAllKeys,
+  multiRemove,
+  getAsyncStorage,
   clear,
 }

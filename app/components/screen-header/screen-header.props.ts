@@ -1,4 +1,4 @@
-import { HeaderProps } from 'react-native-elements'
+import { HeaderProps } from '@components'
 
 export interface ScreenHeaderProps extends HeaderProps {
   title?: string

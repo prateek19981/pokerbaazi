@@ -3,13 +3,12 @@ import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } fr
 import { useStores } from '@models'
 import { PokerModalHandHistoryComponentProps, PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
 import { Pressable, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import * as Haptics from 'expo-haptics'
 import { CustomImage, SwipeModal } from '@components'
 import { styles } from './poker-modal-hand-history-style'
 import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
-import { Device, images } from '@utils'
+import { AppHaptics, Device, images } from '@utils'
 import { Sentry } from '@services'
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
@@ -97,7 +96,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   }
 
   const onTabPress = (index: number) => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
         tabsRef[index].setNoRecordAvailable(true)

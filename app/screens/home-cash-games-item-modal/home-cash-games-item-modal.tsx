@@ -10,10 +10,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage } from '../../components'
+import { CardView, CustomImage, Header } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 

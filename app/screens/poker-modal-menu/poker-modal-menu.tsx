@@ -1,13 +1,11 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { CustomImage, CustomImageRef, IconAvatar, SwipeModal } from '@components'
+import { CustomImage, CustomImageRef, IconAvatar, SwipeModal, Divider } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
-import { images } from '@utils'
+import { AppHaptics, images } from '@utils'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
-import { Divider } from 'react-native-elements'
 import { GameListType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { translate } from '../../i18n'
@@ -64,7 +62,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     name: 'Auto Re-buy',
     onPress: async () => {
       const isActive = gameState.state?.gameOptionAutoReBuyChecked
-      store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+      store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       tourneyOptionRef[0].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoReBuy(!isActive ? 1 : 0, false)
     }
@@ -72,7 +70,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     name: 'Auto 2x Re-buy',
     onPress: async () => {
       const isActive = gameState.state?.gameOptionAutoDoubleReBuyChecked
-      store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+      store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       tourneyOptionRef[1].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoReBuy(!isActive ? 1 : 0, true)
     }
@@ -80,7 +78,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     name: 'Auto Add-on',
     onPress: async () => {
       const isActive = gameState.state?.gameOptionAutoAddOnChecked
-      store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+      store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       tourneyOptionRef[2].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoAddOn(!isActive ? 1 : 0)
     }
@@ -256,21 +254,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }, [])
 
   const toggleRit = async () => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setState(table.activeTable.roomId, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
     await table.activeTable.c.setRit(gameState.state?.gameOptionRitChecked)
     ritImageRef.current.setNativeProps({ style: gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
 
   const toggleStraddle = async () => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setState(table.activeTable.roomId, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
     await table.activeTable.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
     straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
 
   const updateStepAwayData = async () => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState.state?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     await table.activeTable.c.userSitOut(sitOut, 1)

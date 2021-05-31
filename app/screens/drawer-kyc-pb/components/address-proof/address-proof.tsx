@@ -10,10 +10,8 @@ import {
   View,
 } from 'react-native'
 
-import { Button } from 'react-native-elements'
-
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, CustomImagePicker, CustomPicker, CustomPickerSelect, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomImagePicker, CustomPicker, CustomPickerSelect, LoadProgress, Button } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Device, validate } from '@utils'
 

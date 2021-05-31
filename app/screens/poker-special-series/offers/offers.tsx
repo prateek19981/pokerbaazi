@@ -9,12 +9,12 @@ import {
   GenericErrorLottie,
   LoadProgress,
   ScreenHeader,
+  Button
 } from '@components'
 import { styles } from './offers.style'
 import { FlatList, Text, View } from 'react-native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Button } from 'react-native-elements'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
 import { translate } from '../../../i18n'

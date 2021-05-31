@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { View } from 'react-native'
-import { Button, CheckBox, Input, Text } from 'react-native-elements'
+import { Button, CheckBox, Input, Text } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 

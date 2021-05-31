@@ -13,8 +13,7 @@ import {
 
 import { styles } from './guest-activate-legacy-user.styles'
 import { countryCode, Device, FlowType, MfaType, validate } from '@utils'
-import { Button } from 'react-native-elements'
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'

@@ -1,7 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { AnimatedCircularProgress } from 'react-native-circular-progress'
 
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -10,6 +9,7 @@ import { Device, images, Storage, AudioPlayer, SoundType, getAudioManager } from
 import { CustomImage } from '../custom-image/custom-image'
 import { CustomBlur } from '../custom-blur/custom-blur'
 import { styles } from './audio-player-component.style'
+import { CustomAnimatedCircularProgress } from '../animated-cicular-progress/animated-cicular-progress'
 
 interface NpsMusicPlaceholderProps {
   playerType?: "mini" | 'large' | 'hidden'
@@ -154,7 +154,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
           <View style={styles.MusicControlButton}>
             <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
           </View>
-          <AnimatedCircularProgress
+          <CustomAnimatedCircularProgress
             size={28}
             width={2}
             fill={0}

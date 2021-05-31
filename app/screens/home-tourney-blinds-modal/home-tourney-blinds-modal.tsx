@@ -6,9 +6,8 @@ import { convertNumberToCommasKLC, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { Header } from 'react-native-elements'
 import { colors, Icon } from '@theme'
-import { CustomSafeAreaView } from '@components'
+import { CustomSafeAreaView, Header } from '@components'
 
 export interface MainTourneyBlindsModalProps {
   route: any

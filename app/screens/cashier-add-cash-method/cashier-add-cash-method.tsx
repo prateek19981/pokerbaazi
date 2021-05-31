@@ -1,17 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import cardType from 'credit-card-type'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
 import { LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useJuspaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
@@ -197,7 +195,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
       navigation.navigate('CahierPaymentStatus')
-      rootStore.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      rootStore.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       updateAppliedDepositCode('')
     }
   }
@@ -374,7 +372,7 @@ const AddedCard = ({ cards, onPayPress }) => {
   return (
     <>
       {(cards || []).map((card, index) => {
-        const { type: typeOfCard } = cardType((card.cardNo || '').substr(0, 4))[0] || {}
+        const { type: typeOfCard } = CreditCard.getCardType(card.cardNo)
         const SVG = cardTypeImage(typeOfCard)
         return (
           <TouchableOpacity

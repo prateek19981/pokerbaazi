@@ -4,13 +4,12 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress } from '@components'
+import { LoadProgress, Header } from '@components'
 import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Device } from '../../utils/device'
-import { Header } from 'react-native-elements'
 
 const ScreenID = 'KYCDetailsModal'
 

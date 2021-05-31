@@ -4,10 +4,9 @@ import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { StyleSheet, Text, View } from 'react-native'
 import Animated from 'react-native-reanimated'
-import { SwipeModalReanimated, SwipeModal } from '@components'
+import { SwipeModalReanimated, SwipeModal, Button } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
-import { Button } from 'react-native-elements'
 
 const { interpolate, Extrapolate } = Animated
 

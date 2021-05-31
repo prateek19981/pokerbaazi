@@ -1,6 +1,6 @@
 import { Ref } from 'react'
 import { KeyboardTypeOptions, ReturnKeyTypeOptions } from 'react-native'
-import { Input } from 'react-native-elements'
+import { Input } from '@components'
 
 export interface BetterInputProps {
   keyboardType?: KeyboardTypeOptions

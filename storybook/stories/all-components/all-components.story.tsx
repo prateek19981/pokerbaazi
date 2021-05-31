@@ -1,10 +1,9 @@
 import * as React from 'react'
 import { StyleSheet, View, ViewStyle, ImageStyle } from 'react-native'
-import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Icon, colors } from '@theme'
-import { Switch, CardView, LottieView, PieChart, RangeSlider } from '@components'
+import { Switch, CardView, LottieView, PieChart, RangeSlider, Button } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'

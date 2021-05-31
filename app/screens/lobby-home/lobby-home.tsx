@@ -3,13 +3,12 @@ import { Alert, Animated, InteractionManager, TouchableOpacity, View } from 'rea
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
 import { colors } from '@theme'
-import { Device, initBranch, trackScreenView, CustomSvg } from '@utils'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg } from '@utils'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
-import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 
 export interface LobbyHomeProps {
@@ -88,7 +87,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = useRef((preset) => {
-        store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
+        store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

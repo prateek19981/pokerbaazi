@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
@@ -11,13 +10,13 @@ import { colors, Icon } from '@theme'
 import { ScreenBlocker, StatusBar } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
-import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { PokerTableMainTopNavigator } from '../../navigation/poker-table-main-navigator'
+import { AppHaptics, AppKeepAwake } from '@utils'
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -50,7 +49,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
     const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
     if (gameState.state?.isBuyInOpen) {
@@ -189,13 +188,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
 
       console.log(Date.now(), 'PokerTableMain - FOCUS')
-      KeepAwake.activateKeepAwake()
+      AppKeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
         console.log(Date.now(), 'PokerTableMain - BLUR')
         store.PokerTables.setFocused(false)
-        KeepAwake.deactivateKeepAwake()
+        AppKeepAwake.deactivateKeepAwake()
       }
 
     }, [])

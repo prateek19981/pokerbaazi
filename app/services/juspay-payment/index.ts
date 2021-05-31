@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { NativeEventEmitter, NativeModules, Platform, BackHandler } from 'react-native'
-import cardType from 'credit-card-type'
 import HyperSdkReact from 'hyper-sdk-react'
 import { capitalize } from 'lodash'
 import { config } from '@config'
-import { Device } from '@utils'
+import { CreditCard, Device } from '@utils'
 import { Sentry } from '../sentry'
 
 export const useJuspaySdk = (screenId, store) => {
@@ -59,11 +58,6 @@ export const useJuspaySdk = (screenId, store) => {
     }
   }, [])
 
-  const getCardType = useCallback((cardNo = '') => {
-    const { type } = cardType((cardNo || '').substr(0, 4))[0] || {}
-    return type ? type.toUpperCase() : ''
-  }, [])
-
   const getPaymentPayLoad = useCallback(() => {
     const payload = {
       "orderId": juspayOrderInfo.orderId,
@@ -77,13 +71,13 @@ export const useJuspaySdk = (screenId, store) => {
         payload["action"] = "cardTxn"
         payload["cardSecurityCode"] = selectedCardCvv
         if (isNewCardAdded) {
-          payload["paymentMethod"] = getCardType(newCard.cardNo)
+          payload["paymentMethod"] = CreditCard.getCardType(newCard.cardNo)
           payload["cardNumber"] = newCard.cardNo
           payload["cardExpMonth"] = expiryMonth
           payload["cardExpYear"] = expiryYear
           payload["saveToLocker"] = saveCard
         } else {
-          payload["paymentMethod"] = getCardType(selectedCardDetail.cardNo)
+          payload["paymentMethod"] = CreditCard.getCardType(selectedCardDetail.cardNo)
           payload["cardToken"] = selectedPaymentMethodId
         }
         break

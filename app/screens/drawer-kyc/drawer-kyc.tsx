@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react'
 import { Image, InteractionManager, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { Button } from 'react-native-elements'
 
-import { LoadProgress, ScreenHeader } from '@components'
+import { LoadProgress, ScreenHeader, Button } from '@components'
 import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
 

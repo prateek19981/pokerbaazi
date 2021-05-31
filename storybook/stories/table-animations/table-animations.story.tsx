@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
-import { Button } from 'react-native-elements'
 import {
   BlockChatBubble,
   BlockDealCards,
@@ -20,7 +19,7 @@ import { styles } from './table-animations.styles'
 import { UseCase } from '../../views'
 import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
-import { CustomImageBackground } from '@components'
+import { CustomImageBackground, Button } from '@components'
 import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 import { BlockPlayer } from '../../../app/screens/poker-table-view/blocks/block-player/block-player'
 

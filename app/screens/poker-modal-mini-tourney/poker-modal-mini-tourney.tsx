@@ -2,7 +2,6 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { Alert, View } from 'react-native'
-import * as Haptics from 'expo-haptics'
 import { GenericErrorLottie, SwipeModal } from '@components'
 import { styles } from './poker-modal-mini-tourney.styles'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
@@ -15,7 +14,7 @@ import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from 
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { translate } from '../../i18n'
-import { images } from '@utils'
+import { AppHaptics, images } from '@utils'
 import { Sentry } from '@services'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
@@ -37,7 +36,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   } = data || { }
 
   const onTabPress = (index) => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
   }
 
   const show = () => {

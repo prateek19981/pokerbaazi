@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
 import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
-import { Header } from 'react-native-elements'
+import { Header } from '../rn-elements/rn-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { colors, commonStyles } from '@theme'

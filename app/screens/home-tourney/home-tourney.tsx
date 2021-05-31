@@ -5,10 +5,9 @@ import { observer } from 'mobx-react-lite'
 import { GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
-import { Device, images } from '@utils'
+import { AppHaptics, Device, images } from '@utils'
 import { useStores } from '@models'
 import { LobbyType } from '../../models/constants'
-import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -134,7 +133,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         await store.HomeTourneysList.fetch(LobbyType.tourney)
         setShowTourneyLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-          store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+          store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
         })
       })
     }

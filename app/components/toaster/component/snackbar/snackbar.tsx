@@ -4,8 +4,8 @@ import { Text, View } from 'react-native'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
 import { styles } from './snackbar.style'
-import * as Haptics from 'expo-haptics'
 import { useStores } from '@models'
+import { AppHaptics } from '@utils'
 
 interface ToastProps {
   remove: Function,
@@ -23,7 +23,7 @@ export function Snackbar(props: ToastProps) {
   useEffect(() => {
     (async () => {
       if (store.PokerTables.isVibrationSelected) {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       }
     })()
     if (props.autoHide) {

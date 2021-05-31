@@ -4,11 +4,10 @@ import { useNavigation } from '@react-navigation/native'
 import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
-import { Device, getVersion, images } from '@utils'
+import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
-import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { Sentry } from '@services'
@@ -75,8 +74,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
   const resetAsyncStorage = useCallback(async () => {
     try {
-      const keys = await AsyncStorage.getAllKeys()
-      await AsyncStorage.multiRemove(keys)
+      const keys = await Storage.getAllKeys()
+      await Storage.multiRemove(keys)
     } catch (err) {
       Sentry.log(`Error while clearing async-storage: ${err}`)
       console.error('Error while clearing async-storage: ', err)

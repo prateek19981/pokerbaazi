@@ -3,10 +3,9 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-register.styles'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '../../components'
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from './guest-register-hook'
-import { Button } from 'react-native-elements'
 
 // import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 

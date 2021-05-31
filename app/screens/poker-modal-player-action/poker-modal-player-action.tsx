@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
-import { Button } from 'react-native-elements'
+import { Button } from '@components'
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'

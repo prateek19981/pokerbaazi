@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
@@ -22,7 +21,7 @@ import {
   AndroidUtils,
   getPackVersion,
 } from '@utils'
-import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster, ThemeProvider } from '@components'
 import { useScreenshotDetector, Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'

@@ -6,11 +6,10 @@ import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './home-tourney-registered.style'
 import { useStores } from '@models'
 import { LobbyType } from '../../models/constants'
-import * as Haptics from 'expo-haptics'
 import { useNavigation } from '@react-navigation/native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 import { translate } from '../../i18n'
-import { images } from '@utils'
+import { AppHaptics, images } from '@utils'
 
 export interface TourneyRegisteredProps {
   navigation: any
@@ -82,7 +81,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
       }, 200)
 
       const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-        store.PokerTables.isVibrationSelected && Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+        store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       })
       return unsubscribeVibration
     })

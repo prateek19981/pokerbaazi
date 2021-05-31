@@ -1,7 +1,6 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CheckBox, Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 
@@ -11,7 +10,7 @@ import { useStores } from '@models'
 import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
 import { Device } from '@utils'
-import { CustomSafeAreaView } from '@components'
+import { CustomSafeAreaView, CheckBox, Header } from '@components'
 
 const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },

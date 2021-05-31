@@ -1,8 +1,7 @@
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
-import { trackCustomEvent } from '@utils'
-import * as Haptics from 'expo-haptics'
+import { AppHaptics, trackCustomEvent } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, InteractionManager, Text, TouchableOpacity } from 'react-native'
@@ -70,7 +69,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   useEffect(() => {
     if (isUserTurn && isVibrationSelected) {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
+      AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
     }
   }, [isUserTurn])
 

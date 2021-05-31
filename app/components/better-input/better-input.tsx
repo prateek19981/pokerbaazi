@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { Input } from 'react-native-elements'
+import { Input } from '../rn-elements/rn-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 import { colors, Icon } from '@theme'

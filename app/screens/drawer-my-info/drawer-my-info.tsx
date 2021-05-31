@@ -1,6 +1,5 @@
 import React, { memo, useEffect, useState } from 'react'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { Button } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
@@ -8,7 +7,7 @@ import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, fonts, Icon } from '@theme'
-import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'

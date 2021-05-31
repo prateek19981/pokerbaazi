@@ -3,9 +3,8 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader } from '@components'
+import { ScreenHeader, Button } from '@components'
 import { styles } from './guest-reset-password-success.styles'
-import { Button } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
 export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() => {

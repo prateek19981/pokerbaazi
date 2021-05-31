@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { InteractionManager, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
-import { Button } from 'react-native-elements'
+import { Button } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'

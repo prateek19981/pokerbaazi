@@ -7,7 +7,7 @@ import * as KeepAwake from 'expo-keep-awake'
 import isFunction from 'lodash/isFunction'
 
 import { Updater, checkAppMaintenance, Sentry } from '@services'
-import { Device, FlatList, images } from '@utils'
+import { AppKeepAwake, Device, FlatList, images } from '@utils'
 import { config } from '@config'
 import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 
@@ -250,10 +250,10 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   useEffect(
     useCallback(() => {
-      KeepAwake.activateKeepAwake()
+      AppKeepAwake.activateKeepAwake()
 
       return () => {
-        KeepAwake.deactivateKeepAwake()
+        AppKeepAwake.deactivateKeepAwake()
       }
 
     }, [])

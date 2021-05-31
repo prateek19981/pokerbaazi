@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
-import { Button } from 'react-native-elements'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 
 import { styles } from './guest-register-invite.styles'
 

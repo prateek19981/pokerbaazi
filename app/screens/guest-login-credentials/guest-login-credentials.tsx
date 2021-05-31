@@ -4,8 +4,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 
 import { styles } from './guest-login-credentials.styles'
 import { Device, validate } from '@utils'
-import { Button } from 'react-native-elements'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useLoginCredentials } from './guest-login-credentials-hook'

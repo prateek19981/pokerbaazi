@@ -2,10 +2,9 @@ import React, { MutableRefObject, useCallback } from 'react'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
 import { TouchableOpacity } from 'react-native'
-import { images } from '@utils'
+import { AppHaptics, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-top-up.styles'
-import * as Haptics from 'expo-haptics'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
@@ -22,7 +21,7 @@ export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((pr
   const { topUpRef, table, gameState } = props
 
   const handleOpenTopUp = useCallback(() => {
-    store.PokerTables.isVibrationSelected && Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     const gameState = useGameState(table?.roomId)
     if (!topUpRef?.current) {

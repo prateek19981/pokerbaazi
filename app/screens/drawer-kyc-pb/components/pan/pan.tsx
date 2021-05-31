@@ -12,9 +12,8 @@ import {
 
 import { useFocusEffect } from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
-import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, LoadProgress, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 

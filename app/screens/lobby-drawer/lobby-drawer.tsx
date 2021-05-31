@@ -5,7 +5,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device, getDisplayVersion, images, isHermes } from '@utils'
-import { Divider } from 'react-native-elements'
+import { Divider } from '@components'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { styles } from './lobby-drawer.styles'

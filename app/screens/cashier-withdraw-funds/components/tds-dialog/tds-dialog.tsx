@@ -5,8 +5,8 @@ import { styles } from './tds-dialog.style'
 import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
 import { useEffect, useState } from 'react'
 import { fonts } from '@theme'
-import * as Haptics from 'expo-haptics'
 import { useStores } from '@models'
+import { AppHaptics } from '@utils'
 
 interface DialogProps {
   header: string
@@ -27,7 +27,7 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
   useEffect(() => {
     (async () => {
       if (store.PokerTables.isVibrationSelected) {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       }
     })()
   }, [])

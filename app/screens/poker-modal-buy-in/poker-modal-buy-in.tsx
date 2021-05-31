@@ -1,12 +1,10 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import * as Haptics from 'expo-haptics'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, images } from '@utils'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { CustomImage, RangeSlider, SwipeModal } from '@components'
+import { CustomAnimatedCircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
@@ -30,7 +28,7 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const loaderRef = useRef<View>(null)
-    const circularProgressRef = useRef<AnimatedCircularProgress>(null)
+    const circularProgressRef = useRef(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
 
@@ -270,7 +268,7 @@ const PokerModalBuyInComponent = memo(
                   </TouchableOpacity>
                 </View>
                 <View style={{ height: 40 }}>
-                  <AnimatedCircularProgress
+                  <CustomAnimatedCircularProgress
                     ref={circularProgressRef}
                     rotation={0}
                     size={40}
@@ -403,7 +401,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   const vibrate = useCallback(() => {
     try {
       if (table.canVibrate && !store.isAppMinimized) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+        AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       }
     } catch (err) {
       console.error('Cannot vibrate: ', err)

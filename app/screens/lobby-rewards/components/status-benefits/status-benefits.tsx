@@ -1,10 +1,9 @@
 import * as React from "react"
 import { View, Text, ScrollView, Image, TouchableOpacity, Dimensions, ImageBackground, StatusBar } from 'react-native'
 import { observer } from "mobx-react-lite"
-import { Button } from 'react-native-elements'
 
 import { tinyCarousel, styles, mainCarousel } from './status-benefits.styles'
-import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
+import { CardView, Carousel, CustomGradient, CustomImage, Pagination, Button } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { HorizontalProgress } from './components/progress/progress'
 import { useCallback } from 'react'

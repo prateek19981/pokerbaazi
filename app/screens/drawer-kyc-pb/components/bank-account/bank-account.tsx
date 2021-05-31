@@ -9,9 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, LoadProgress, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
