@@ -536,6 +536,22 @@ export const images = {
   'image_nps_gold_icon': getSource(require('../screens/drawer-leaderboard/assets/gold-medal.png')),
   'image_nps_silver_icon': getSource(require('../screens/drawer-leaderboard/assets/silver-medal.png')),
   'image_nps_bronze_icon': getSource(require('../screens/drawer-leaderboard/assets/bronze-medal.png')),
+  'image_background_tourney_1': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-1.jpg')),
+  'image_background_tourney_2': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-2.jpg')),
+  'image_background_tourney_3': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-3.jpg')),
+  'image_background_tourney_4': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-4.jpg')),
+  'image_background_tourney_5': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-5.jpg')),
+  'image_background_tourney_6': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-6.jpg')),
+  'image_background_tourney_7': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-7.jpg')),
+  'image_background_tourney_8': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-8.jpg')),
+  'image_desk_tourney_1': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-1.png')),
+  'image_desk_tourney_2': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-2.png')),
+  'image_desk_tourney_3': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-3.png')),
+  'image_desk_tourney_4': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-4.png')),
+  'image_desk_tourney_5': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-5.png')),
+  'image_desk_tourney_6': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-6.png')),
+  'image_desk_tourney_7': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-7.png')),
+  'image_desk_tourney_8': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-8.png')),
 }
 
 export const initImages = () => {

@@ -270,6 +270,14 @@ function getTimerTournamentDetails(this: TableConnector, response: any) {
   }
 }
 
+function getTourneyThemeInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { tableThemeId: 0, timestamp: 0 }
+  result.tableThemeId = this.parseInt(source.themeId)
+
+  return result
+}
+
 function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
@@ -283,6 +291,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
+  const tableThemeInfo = getTourneyThemeInfo.call(this, response)
 
   const {
     isFolded,
@@ -315,6 +324,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
+  gameState.tableThemeId = tableThemeInfo.tableThemeId
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
@@ -353,6 +363,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', details)
+    this.fireAnimationEvent('table-update-theme', tableThemeInfo)
   }
 
   this.fireAnimationEvent('table-player-init', userSeats)

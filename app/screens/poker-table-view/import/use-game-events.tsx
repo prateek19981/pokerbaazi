@@ -16,14 +16,30 @@ const tableDesks = {
   modern: images['image_desk_2'],
   futuristic: images['image_desk_3'],
   retro: images['image_desk_4'],
-  final: images['image_desk_final_table']
+  final: images['image_desk_final_table'],
+  tourneyDesk1: images['image_desk_tourney_1'],
+  tourneyDesk2: images['image_desk_tourney_2'],
+  tourneyDesk3: images['image_desk_tourney_3'],
+  tourneyDesk4: images['image_desk_tourney_4'],
+  tourneyDesk5: images['image_desk_tourney_5'],
+  tourneyDesk6: images['image_desk_tourney_6'],
+  tourneyDesk7: images['image_desk_tourney_7'],
+  tourneyDesk8: images['image_desk_tourney_8'],
 }
 const tableBackgrounds = {
   classic: images['image_background_1'],
   modern: images['image_background_2'],
   futuristic: images['image_background_3'],
   retro: images['image_background_4'],
-  final: images['image_background_final_table']
+  final: images['image_background_final_table'],
+  tourneyBackground1: images['image_background_tourney_1'],
+  tourneyBackground2: images['image_background_tourney_2'],
+  tourneyBackground3: images['image_background_tourney_3'],
+  tourneyBackground4: images['image_background_tourney_4'],
+  tourneyBackground5: images['image_background_tourney_5'],
+  tourneyBackground6: images['image_background_tourney_6'],
+  tourneyBackground7: images['image_background_tourney_7'],
+  tourneyBackground8: images['image_background_tourney_8'],
 }
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
@@ -83,7 +99,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
     const isFinalGame = gameState?.state?.isFinalGame
-    if (!isFinalGame && currentTheme) {
+    const isThemeEngineEnabled = !gameState?.state?.tableThemeId
+    if (!isFinalGame && currentTheme && isThemeEngineEnabled) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
       // Updating Desk image
@@ -701,6 +718,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-final-table') {
       sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks['final'] })
       sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds['final'] })
+    } else if (event === 'table-update-theme') {
+      const { tableThemeId } = params
+      sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[`tourneyDesk${tableThemeId}`] })
+      sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
     }
 
   }, [table.isReady, table?.roomId, gameState])

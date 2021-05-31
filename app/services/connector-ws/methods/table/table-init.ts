@@ -655,6 +655,14 @@ function getTimerTournamentDetails(this: TableConnector, response: any) {
   }
 }
 
+function getTourneyThemeInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { tableThemeId: 0, timestamp: 0 }
+  result.tableThemeId = this.parseInt(source.themeId)
+
+  return result
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -687,6 +695,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const reservedSeats = getReservedSeats.call(this, response)
   const showCards = getShowCardsInfo.call(this, response)
+  const tableThemeInfo = getTourneyThemeInfo.call(this, response)
 
   const {
     isFolded,
@@ -789,6 +798,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.anteAmount = anteAmount
   gameState.isProgressiveBounty = isProgressiveBounty
   gameState.gameHandId = gameHandId
+  gameState.tableThemeId = tableThemeInfo.tableThemeId
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
@@ -857,6 +867,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', timerDetails)
+    this.fireAnimationEvent('table-update-theme', tableThemeInfo)
   }
 
   // Show/Hide user action

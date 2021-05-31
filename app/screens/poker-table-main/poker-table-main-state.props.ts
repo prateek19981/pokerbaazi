@@ -354,6 +354,8 @@ export interface PokerTableState {
 
   gameHandId: number | null,
 
-  lastGameResetHandId: number | null
+  lastGameResetHandId: number | null,
+
+  tableThemeId: number
 
 }
