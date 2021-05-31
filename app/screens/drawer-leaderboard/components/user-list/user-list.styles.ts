@@ -206,5 +206,42 @@ export const styles = StyleSheet.create({
   ErrorMessageImageSize: {
     height: 72,
     width: 72
-  } as ViewStyle
+  } as ViewStyle,
+
+  PodiumBackground: {
+    justifyContent: 'center',
+    paddingBottom: 34,
+    marginBottom: 10,
+  } as ViewStyle,
+
+  PodiumContainer: {
+    marginTop: 10,
+    flexDirection: 'row',
+    paddingBottom: 20,
+    marginHorizontal: 5,
+  } as ViewStyle,
+
+  PodiumPoint: {
+    textAlign: 'right',
+    alignSelf: 'center',
+    color: colors.palette.black,
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+  } as TextStyle,
+
+  PodiumMedal: {
+    height: 127,
+    width: 77,
+    alignSelf: 'center',
+    marginBottom: 3
+  } as TextStyle,
+
+  PodiumPrize: {
+    alignSelf: 'center',
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 20,
+  } as TextStyle
 })

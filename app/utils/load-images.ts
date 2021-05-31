@@ -521,7 +521,6 @@ export const images = {
   'image_leaderboard_badge_one': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-one.png')),
   'image_leaderboard_badge_two': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-two.png')),
   'image_leaderboard_badge_three': getSource(require('../screens/poker-special-series/leaderboard/assets/leaderboard-badge-three.png')),
-
   'image_hand_strength_meter': getSource(require('../screens/poker-table-view/blocks/block-hand-strength-meter/assets/hand-strength-meter.png')),
   'image_is_live_in': getSource(require('../screens/drawer-leaderboard/assets/live-in.png')),
   'image_leaderboard_not_started': getSource(require('../screens/drawer-leaderboard/assets/leaderboard-not-started.png')),
@@ -532,7 +531,11 @@ export const images = {
   'image_stats_tour_cashed': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-cashed.png')),
   'image_stats_tour_played': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-played.png')),
   'image_stats_tour_won': getSource(require('../screens/poker-modal-player-details/assets/stats-tour-won.png')),
-  'image_maintenance_icon': getSource(require('../screens/poker-modal-tourney-message/assets/maintenance-icon.png'))
+  'image_maintenance_icon': getSource(require('../screens/poker-modal-tourney-message/assets/maintenance-icon.png')),
+  'image_nps_bg': getSource(require('../screens/drawer-leaderboard/assets/nps_leaderboard_bg.png')),
+  'image_nps_gold_icon': getSource(require('../screens/drawer-leaderboard/assets/gold-medal.png')),
+  'image_nps_silver_icon': getSource(require('../screens/drawer-leaderboard/assets/silver-medal.png')),
+  'image_nps_bronze_icon': getSource(require('../screens/drawer-leaderboard/assets/bronze-medal.png')),
 }
 
 export const initImages = () => {

@@ -108,7 +108,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CashItemContainer: {
-    width: 130,
+    // width: 130,
+    flex: 0.3,
     flexDirection: 'row',
     alignSelf: 'center',
     alignItems: 'center',
@@ -148,7 +149,6 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 8,
     borderBottomRightRadius: 8,
     paddingHorizontal: 10,
-    // paddingVertical: 4,
     width: 120,
     flexDirection: 'row',
     justifyContent: 'space-around',

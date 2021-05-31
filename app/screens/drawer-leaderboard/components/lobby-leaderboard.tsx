@@ -60,6 +60,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     resetLeaderboardUser,
     showDialog,
     lastFilter,
+    isPodium,
   } = rootStore.LeaderBoardStore
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
@@ -326,7 +327,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </>
           ) : (
             <>
-              <View style={styles.LeaderboardInfoSection}>
+              <View style={[styles.LeaderboardInfoSection, { backgroundColor: (isPodium ? colors.palette.white : colors.palette.greyF2) }]}>
                 <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormate()}</Text>
                 <Text style={styles.LeaderboardUpdateText}>
                   {gameType !== 'cash'

@@ -3,9 +3,9 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { styles } from './user-list.styles'
-import { colors } from '@theme'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
 import { convertNumberToCommasKLC, images, Device, CustomSvg } from '@utils'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { URL } from '../../../static-screen-urls'
 import { ListItemProps, UserListProps } from './user-list.props'
@@ -136,98 +136,178 @@ const UserListComponent = forwardRef(({
     }
   })
 
-  const renderItem = useCallback(({ item, index }) => {
-    if (item.section === 'rank') {
-      return (
-        <View style={styles.WinnerTopContainer}>
-          <View style={styles.TopWinnerView}>
-            <View style={styles.BadgeInnerView}>
-              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-                {topUsers['rank2'].username}
+  const winnersDefault = () => (
+    <View style={styles.WinnerTopContainer}>
+      <View style={styles.TopWinnerView}>
+        <View style={styles.BadgeInnerView}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank2'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+            }}
+          >
+            <LeaderBoardTwo style={styles.Badge} />
+            {topUsers['rank2'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={styles.PrizeText}>
+                {'\u20B9'}
+                {isPodium ? topUsers['rank2'].prize : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
               </Text>
-              <TouchableOpacity
-                style={styles.BadgeView}
-                activeOpacity={0.9}
-                onPress={() => {
-                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-                }}
-              >
-                <LeaderBoardTwo style={styles.Badge} />
-                {topUsers['rank2'].prize === '' ? (
-                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
-                ) : (
-                  <Text style={styles.PrizeText}>
-                    {'\u20B9'}
-                    {isPodium ? topUsers['rank2'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
-                  </Text>
-                )}
-                <View style={styles.TopWinnerPoints}>
-                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}</Text>
-                  <Text style={styles.PointsText}>
-                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <View style={styles.BadgeTopWinner}>
-              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-                {topUsers['rank1'].username}
+            )}
+            <View style={styles.TopWinnerPoints}>
+              <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}</Text>
+              <Text style={styles.PointsText}>
+                {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
               </Text>
-              <TouchableOpacity
-                style={styles.BadgeView}
-                activeOpacity={0.9}
-                onPress={() => {
-                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
-                }}
-              >
-                <LeaderBoardOne style={styles.Badge} />
-                {topUsers['rank1'].prize === '' ? (
-                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
-                ) : (
-                  <Text style={styles.PrizeText}>
-                    {'\u20B9'}
-                    {isPodium ? topUsers['rank1'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
-                  </Text>
-                )}
-                <View style={styles.TopWinnerPoints}>
-                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}</Text>
-                  <Text style={styles.PointsText}>
-                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
             </View>
-            <View style={styles.BadgeInnerView}>
-              <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-                {topUsers['rank3'].username}
-              </Text>
-              <TouchableOpacity
-                style={styles.BadgeView}
-                activeOpacity={0.9}
-                onPress={() => {
-                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
-                }}
-              >
-                <LeaderBoardThree style={styles.Badge} />
-                {topUsers['rank3'].prize === '' ? (
-                  <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
-                ) : (
-                  <Text style={styles.PrizeText}>
-                    {'\u20B9'}
-                    {isPodium ? topUsers['rank3'].prize.slice(0, -7) : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
-                  </Text>
-                )}
-                <View style={styles.TopWinnerPoints}>
-                  <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}</Text>
-                  <Text style={styles.PointsText}>
-                    {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
+          </TouchableOpacity>
         </View>
-      )
+        <View style={styles.BadgeTopWinner}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank1'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+            }}
+          >
+            <LeaderBoardOne style={styles.Badge} />
+            {topUsers['rank1'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={styles.PrizeText}>
+                {'\u20B9'}
+                {isPodium ? topUsers['rank1'].prize : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+              </Text>
+            )}
+            <View style={styles.TopWinnerPoints}>
+              <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}</Text>
+              <Text style={styles.PointsText}>
+                {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.BadgeInnerView}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank3'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+            }}
+          >
+            <LeaderBoardThree style={styles.Badge} />
+            {topUsers['rank3'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={styles.PrizeText}>
+                {'\u20B9'}
+                {isPodium ? topUsers['rank3'].prize : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+              </Text>
+            )}
+            <View style={styles.TopWinnerPoints}>
+              <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}</Text>
+              <Text style={styles.PointsText}>
+                {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  )
+
+  const winnersPodium = () => (
+    <ImageBackground source={images['image_nps_bg']} resizeMode={'cover'} style={styles.PodiumBackground}>
+      <View style={styles.PodiumContainer}>
+        <View style={styles.BadgeInnerView}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank2'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+            }}
+          >
+            <CustomImage style={styles.PodiumMedal} source={images['image_nps_silver_icon']} />
+            {topUsers['rank2'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={[styles.PodiumPrize, { color: colors.palette.grey58 }]}>
+                {'\u20B9'}
+                {topUsers['rank2'].prize}
+              </Text>
+            )}
+            <Text style={styles.PodiumPoint}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}{convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.BadgeTopWinner}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank1'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+            }}
+          >
+            <CustomImage style={styles.PodiumMedal} source={images['image_nps_gold_icon']} />
+            {topUsers['rank1'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={[styles.PodiumPrize, { color: colors.palette.yellowA6 }]}>
+                {'\u20B9'}
+                {topUsers['rank1'].prize}
+              </Text>
+            )}
+            <Text style={styles.PodiumPoint}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}{convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.BadgeInnerView}>
+          <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+            {topUsers['rank3'].username}
+          </Text>
+          <TouchableOpacity
+            style={styles.BadgeView}
+            activeOpacity={0.9}
+            onPress={() => {
+              navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+            }}
+          >
+            <CustomImage style={styles.PodiumMedal} source={images['image_nps_bronze_icon']} />
+            {topUsers['rank3'].prize === '' ? (
+              <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
+            ) : (
+              <Text style={[styles.PodiumPrize, { color: colors.palette.brown99 }]}>
+                {'\u20B9'}
+                {topUsers['rank3'].prize}
+              </Text>
+            )}
+            <Text style={styles.PodiumPoint}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}{convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </ImageBackground>
+  )
+
+  const renderItem = useCallback(({ item, index }) => {
+    if (item.section === 'rank' && !isPodium) {
+      return winnersDefault()
+    } else if (item.section === 'rank' && isPodium) {
+      return winnersPodium()
     } else if (item.section === 'header') {
       return (
         <View style={styles.HeaderContentContainer}>

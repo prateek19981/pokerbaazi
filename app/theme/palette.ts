@@ -166,6 +166,7 @@ export const palette = {
   greyC4: '#C4C4C4',
   grey557: '#555557',
   grayA5: '#b0aaa5',
+  grey58: '#585656',
 
   orange: '#FBA928',
   orangeDarker: '#EB9918',
@@ -284,6 +285,7 @@ export const palette = {
   yellowA3: '#A36208',
   yellowE8: '#E89004',
   yellowC5: '#C59C4F',
+  yellowA6: '#A68243',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
@@ -291,4 +293,5 @@ export const palette = {
   cyan0F: '#0F81EC',
 
   brownAD: '#AD6D00',
+  brown99: '#995541',
 }
