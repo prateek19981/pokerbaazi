@@ -1,7 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
-import axios from 'axios'
 import { config } from '@config'
 import { Sentry } from '@services'
+import { Api } from '../../services/account-api/network/api'
 
 const specialSeriesConfig = {
   '1': {
@@ -44,14 +44,9 @@ export const PokerSpecialSeriesModel = types
   .actions(self => ({
     fetchSpecialSeries: flow(function*(specialSeriesId: string|number) {
       const apiConfigKey = specialSeriesConfig[specialSeriesId].key
-      const instance = axios.create({
-        baseURL: config[apiConfigKey].baseUrl,
-        timeout: config[apiConfigKey].timeout,
-        headers: { 'Cache-Control': 'no-cache' },
-      })
       try {
-        const resp = yield instance.get(config[apiConfigKey].seriesFileName)
-        const response = resp.data
+        const resp = yield Api.getAppSpecialSeries(apiConfigKey)
+        const response = resp.msg
         self.seriesId = specialSeriesId
         self.tabsInfo = response.response.data
         self.setLoading(false)

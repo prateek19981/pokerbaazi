@@ -38,6 +38,7 @@ interface Options {
   transformRequest?: Function,
   transformResponse?: Function,
   baseURL?: string,
+  extras?: any,
 }
 
 class ApiService {
@@ -166,6 +167,9 @@ class ApiService {
       delete data.status
       response.kind = ApiConstants.API_OK
       return { ...response, data }
+    } else if (response.status === 200) {
+      response.kind = ApiConstants.API_OK
+      return response
     } else if (response.status === 401) {
       return this.handleUnauthorizedError(response)
     } else {
@@ -283,6 +287,7 @@ class ApiService {
         validateStatus: () => {
           return true
         },
+        ...options.extras
       })
       .then((response) => {
         return response

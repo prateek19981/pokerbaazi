@@ -1,7 +1,7 @@
-import axios from 'axios'
 import { Device } from '../../utils/device'
 import { config } from '@config'
 import { Sentry } from '../sentry'
+import { Api } from '../account-api/network/api'
 
 export const checkAppMaintenance = async () => {
   const appMaintenance = {
@@ -10,18 +10,13 @@ export const checkAppMaintenance = async () => {
     messageTitle: ""
   }
 
-  const instance = axios.create({
-    baseURL: config.APP_REMOTE_MAINTENANCE.baseUrl,
-    timeout: config.APP_REMOTE_MAINTENANCE.timeout,
-    headers: { 'Cache-Control': 'no-cache' },
-  })
   try {
-    const response = await instance.get(config.APP_REMOTE_MAINTENANCE.maintenanceFileName)
+    const response = await Api.getAppMaintenanceStatus()
     let maintenanceCheck
 
-    if (Device.isIOS) maintenanceCheck = response?.data?.maintenanceCheck?.ios
-    else if (Device.isAndroid) maintenanceCheck = response?.data?.maintenanceCheck?.android
-    else maintenanceCheck = response?.data?.maintenanceCheck?.default
+    if (Device.isIOS) maintenanceCheck = response.msg?.maintenanceCheck?.ios
+    else if (Device.isAndroid) maintenanceCheck = response.msg?.maintenanceCheck?.android
+    else maintenanceCheck = response.msg?.maintenanceCheck?.default
 
     if (maintenanceCheck?.enabled === true) {
       appMaintenance.enabled = true

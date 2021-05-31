@@ -70,6 +70,10 @@ import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
 import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
 import { GetAppBanner } from '../api-invokes/get-app-banner'
+import { GetAppConfig } from '../api-invokes/get-app-config'
+import { GetAppSpecialSeries } from '../api-invokes/get-app-special-series'
+import { GetAppMaintenanceStatus } from '../api-invokes/get-app-maintenance-status'
+import { GetAppInfo } from '../api-invokes/get-app-info'
 
 /**
  * Manages all requests to the API.
@@ -581,5 +585,33 @@ export class Api {
    */
   static async postUserCoinsEnquiry(params) {
     return new PostUserCoinEnquiry().invoke(params)
+  }
+
+  /**
+   * Get App Configs
+   */
+  static async getAppConfig() {
+    return new GetAppConfig().invoke()
+  }
+
+  /**
+   * Get App Special Series
+   */
+  static async getAppSpecialSeries(apiConfigKey) {
+    return new GetAppSpecialSeries().invoke(apiConfigKey)
+  }
+
+  /**
+   * Get App Maintenance Status
+   */
+  static async getAppMaintenanceStatus() {
+    return new GetAppMaintenanceStatus().invoke()
+  }
+
+  /**
+   * Get App Info
+   */
+  static async getAppInfo(url) {
+    return new GetAppInfo().invoke(url)
   }
 }

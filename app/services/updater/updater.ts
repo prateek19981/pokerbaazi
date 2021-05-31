@@ -1,4 +1,3 @@
-import axios from 'axios'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 import { Device, Storage } from '@utils'
@@ -7,8 +6,7 @@ import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
 import { Sentry } from '../sentry'
-
-const instance = axios.create({ timeout: 5000 })
+import { Api } from '../account-api/network/api'
 
 export class Updater {
   public info: UpdaterInfo | null
@@ -21,15 +19,15 @@ export class Updater {
   }
 
   private async getLatestVersion() {
-    const response = await instance.get(`${this.options.url}?timestamp=${Date.now()}`)
+    const response = await Api.getAppInfo(`${this.options.url}?timestamp=${Date.now()}`)
 
-    const latestVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
+    const latestVersion = semverParse(Device.isIOS ? response.msg.ipa_version : response.msg.apk_version)
     const isSoft = latestVersion.build.includes('soft')
 
     if (!isSoft && this.options.storeUrl) {
-      const storeResponse = await instance.get(`${this.options.storeUrl}&timestamp=${Date.now()}`)
-      if (storeResponse.data.results && storeResponse.data.results.length) {
-        const storeVersion = semverParse(storeResponse.data.results[0].version)
+      const storeResponse = await Api.getAppInfo(`${this.options.storeUrl}&timestamp=${Date.now()}`)
+      if (storeResponse.msg.results && storeResponse.msg.results.length) {
+        const storeVersion = semverParse(storeResponse.msg.results[0].version)
         if (satisfies(storeVersion.version, `= ${latestVersion.version}`)) {
           return latestVersion
         }
@@ -54,17 +52,17 @@ export class Updater {
         return null
       }
 
-      const historyResponse = await instance.get(`${this.options.history}?timestamp=${Date.now()}`)
+      const historyResponse = await Api.getAppInfo(`${this.options.history}?timestamp=${Date.now()}`)
       const isSoft = remoteVersion.build.includes('soft')
       if (isSoft) {
-        const latestBinaryVersion = semverParse(historyResponse?.data?.find(item => item.version.includes('hard'))?.version)
+        const latestBinaryVersion = semverParse(historyResponse?.msg?.find(item => item.version.includes('hard'))?.version)
         if (satisfies(latestBinaryVersion.version, `> ${currentVersion.version}`)) {
           remoteVersion = latestBinaryVersion
           enabled.app = false
         }
       }
 
-      const historyRange = historyResponse?.data?.filter(
+      const historyRange = historyResponse?.msg?.filter(
         (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
       )
 

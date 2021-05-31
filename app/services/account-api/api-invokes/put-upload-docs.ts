@@ -2,7 +2,6 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import axios from 'axios'
 
 export class PutUploadDocs implements BaseApiHandler {
   /**
@@ -14,11 +13,6 @@ export class PutUploadDocs implements BaseApiHandler {
     // const formData = new FormData()
     // formData.append('image', payload.uri)
     //
-    // const result = await axios.put(baseURL, formData, {
-    //   headers: {
-    //     'Content-Type': 'multipart/form-data'
-    //   }
-    // })
 
     const response = await fetch(payload.uri)
     const imgBlob = await response.blob()

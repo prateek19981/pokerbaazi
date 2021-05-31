@@ -1,0 +1,37 @@
+import ApiService from '../network/api-service'
+import { BaseApiHandler, DefaultResult } from '../network/api-types'
+
+import { API_PATH, API_OK } from '../network/api-constants'
+import { getQueryString } from '@utils'
+import { config } from '@config'
+
+export class GetAppInfo implements BaseApiHandler {
+  /**
+   * Function to invoke GET API to fetch different-different app info from provided url
+   */
+  async invoke(url) {
+    const result = await ApiService.getInstance().get(``, {
+      baseURL: url,
+      transformRequest: this.transformRequest,
+      extras: {
+        timeout: 5000
+      }
+    })
+
+    const { data = {}, kind = '' } = result
+
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    } else {
+      throw new Error(result)
+    }
+  }
+
+  transformRequest = (data, headers) => {
+    // No need to pass authorization headers app config fetch api
+    headers.common.Authorization && delete headers.common.Authorization
+    headers.Authorization && delete headers.Authorization
+    headers['Cache-Control'] = 'no-cache'
+    return data
+  }
+}
