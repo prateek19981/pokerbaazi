@@ -51,7 +51,7 @@ const Emoji = memo(
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { position: 'relative', transform: [{ scale: 0 }] } })
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none', style: { position: 'relative' } })
       // scale.setValue(0)
     }).current
 
@@ -76,7 +76,7 @@ const Emoji = memo(
 
     const showEmoji = useRef(() => {
       opacity.stopAnimation()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute', transform: [{ scale: 1 }] } })
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       // scale.setValue(1)
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
