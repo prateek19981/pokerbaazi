@@ -33,6 +33,19 @@ foreach i ( 1 2 3 4 )
   sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-${i}@3x.png resize 1284
 end
 
+# custom themes
+foreach i ( 1 2 3 4 5 6 7 8)
+  sharp -i ./assets/tables/custom-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/custom-background-${i}.jpg -q 80 resize 510
+  sharp -i ./assets/tables/custom-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/custom-background-${i}@2x.jpg -q 80 resize 1020
+  sharp -i ./assets/tables/custom-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/custom-background-${i}@3x.jpg -q 80 resize 1530
+end
+
+foreach i ( 1 2 3 4 5 6 7 8)
+  sharp -i ./assets/tables/custom-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/custom-desk-${i}.png resize 428
+  sharp -i ./assets/tables/custom-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/custom-desk-${i}@2x.png resize 856
+  sharp -i ./assets/tables/custom-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/custom-desk-${i}@3x.png resize 1284
+end
+
 # Final table background
 sharp -i ./assets/tables/table-background-final-table.png -o ./app/screens/poker-table-view/assets/backgrounds/background-final-table.jpg -q 80 resize 510
 sharp -i ./assets/tables/table-background-final-table.png -o ./app/screens/poker-table-view/assets/backgrounds/background-final-table@2x.jpg -q 80 resize 1020
