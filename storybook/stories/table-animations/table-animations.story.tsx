@@ -106,9 +106,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     winnerRefs.current.show(
       time,
       [
-        { seatId: 1, profit: 1000 },
-        { seatId: 2, profit: 200 },
-        { seatId: 4, profit: 400 },
+        { seatId: 1, winnerProfit: 100, isWinTheButton: false },
+        { seatId: 2, winnerProfit: 200, isWinTheButton: true },
+        { seatId: 4, winnerProfit: 400, isWinTheButton: false },
       ]
     )
   }

@@ -7,6 +7,8 @@ import { Device, hash, sin } from '@utils'
 import assets from './block-winner.assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import FastImage from 'react-native-fast-image'
+import { LottieView } from '@components'
+import { AVATAR_BASE_RADIUS } from '../block-player/block-player.styles'
 
 const DEFAULT_PARTICLE_COUNT = 10
 
@@ -38,9 +40,15 @@ const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const Winner: React.FunctionComponent<any> = memo(props => {
-  const { duration, particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point, blockOpacity } = props
+  const { duration, particleCount = DEFAULT_PARTICLE_COUNT, meta, abort, progress, blockOpacity } = props
+
+  const { point, visible, amount, isWinTheButton, winTheButtonLottie } = meta
+
+  const isNotWinTheButton = Animated.subtract(1, isWinTheButton)
+
   const opacity = Animated.multiply(Animated.subtract(1, abort), blockOpacity)
   const animatedPoint = { x: Animated.multiply(point.x, blockOpacity), y: Animated.multiply(point.y, blockOpacity) }
+
   const timeline = useMemo(
     () =>
       Animated.multiply(
@@ -143,19 +151,19 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           { rotate: rotate },
           { scale: scale },
         ],
-        opacity: Animated.multiply(fadeInParticles, opacity),
+        opacity: Animated.multiply(isNotWinTheButton, Animated.multiply(fadeInParticles, opacity)),
       }
 
       const key = hash(
         particleDelay +
-          '-' +
-          particleInterval +
-          '-' +
-          particleAngle +
-          '-' +
-          particleMinRadius +
-          '-' +
-          particleMaxRadius,
+        '-' +
+        particleInterval +
+        '-' +
+        particleAngle +
+        '-' +
+        particleMinRadius +
+        '-' +
+        particleMaxRadius,
       )
 
       result.push(<AnimatedCustomImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
@@ -197,21 +205,11 @@ const Winner: React.FunctionComponent<any> = memo(props => {
             styles.Container,
             {
               zIndex: 1,
-              opacity: fadeIn,
+              opacity: Animated.multiply(isNotWinTheButton, fadeIn),
               transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }, { scale: scale }],
             },
           ]}
         >
-          {/* <Image */}
-          {/*  source={assets.winnerBottomGlow} */}
-          {/*  style={styles.WinnerImage} */}
-          {/*  resizeMode={'contain'} */}
-          {/* /> */}
-          {/* <Image */}
-          {/*  source={assets.winnerMidGlow} */}
-          {/*  style={styles.WinnerImage} */}
-          {/*  resizeMode={'contain'} */}
-          {/* /> */}
           <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
         <AnimatedCustomImage
@@ -219,7 +217,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           style={[
             styles.WinnerImageAnim as unknown,
             {
-              opacity: fadeIn,
+              opacity: Animated.multiply(isNotWinTheButton, fadeIn),
               transform: [
                 { translateX: animatedPoint.x },
                 { translateY: animatedPoint.y },
@@ -235,7 +233,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           style={[
             styles.WinnerImageAnim as unknown,
             {
-              opacity: fadeIn,
+              opacity: Animated.multiply(isNotWinTheButton, fadeIn),
               transform: [
                 { translateX: animatedPoint.x },
                 { translateY: animatedPoint.y },
@@ -254,6 +252,19 @@ const Winner: React.FunctionComponent<any> = memo(props => {
     <>
       {particles}
       {background}
+      <Animated.View
+        ref={meta.winTheButtonLottieContainer}
+        style={[styles.LottieContainer, {
+          opacity: Animated.multiply(isWinTheButton, fadeIn),
+          transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
+        }]}>
+        <LottieView
+          loop={true}
+          ref={meta.winTheButtonLottie}
+          source={assets.winTheButtonLottie}
+        />
+      </Animated.View>
+
       <AnimatedTextInput
         ref={amount}
         editable={false}
@@ -293,9 +304,11 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
           id,
           point,
           visible: new Animated.Value(0),
-          amount: {
-            current: null,
-          },
+          isWinTheButton: new Animated.Value(0),
+
+          amount: { current: null },
+          winTheButtonLottie: { current: null },
+          winTheButtonLottieContainer: { current: null },
         })),
       [points],
     )
@@ -307,7 +320,13 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
         if (meta.visible) {
           meta.visible.stopAnimation()
           meta.visible.setValue(0)
+          meta.isWinTheButton.setValue(0)
           meta.amount.current && meta.amount.current.setNativeProps({ text: `0` })
+          if (meta.winTheButtonLottie.current) {
+            meta.winTheButtonLottie.current.pause()
+            meta.winTheButtonLottie.current.reset()
+          }
+          meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: 0 } })
         }
       })
       if (animations.start) {
@@ -327,6 +346,11 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       uniq(winners, 'seatId').forEach((winner, index) => {
         const meta = metadata[index]
         if (meta) {
+          if (winner.isWinTheButton) {
+            meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: 2 } })
+            meta.isWinTheButton.setValue(1)
+            meta.winTheButtonLottie.current && meta.winTheButtonLottie.current.play()
+          }
           points.shiftPoint(winner.seatId, meta.point)
           if (meta.amount.current && winner.winnerProfit) {
             meta.amount.current.setNativeProps({
@@ -373,15 +397,13 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       <Winner
         duration={duration}
         key={meta.id}
+        meta={meta}
         abort={abort}
-        point={meta.point}
         progress={progress}
-        visible={meta.visible}
-        amount={meta.amount}
         blockOpacity={points.seatOpacity}
       />
     ))
 
     return <>{components}</>
-  }),
+  })
 )
