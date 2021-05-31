@@ -39,17 +39,12 @@ export const PokerModalBounty = memo(
         bountyContainerRef.current.setNativeProps({ display: 'flex' })
         winnerContainerRef.current.setNativeProps({ display: 'none' })
       } else {
-        if (data.childTournament) {
+        if (data.childTournament || data.amount > 0) {
           const amount = parseInt(data.amount) ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
           winningTextRef.current.setNativeProps({ text: 'YOU WON' })
-          winningAmountRef.current.setNativeProps({ text: `${amount}`, style: { fontSize: parseInt(data.amount) ? 46 : 30 } })
-        } else if (data.amount > 0) {
-          shareButtonRef.current.setNativeProps({ display: 'flex' })
-          downloadRef.current.setNativeProps({ display: 'flex' })
-          winningTextRef.current.setNativeProps({ text: 'YOU WON' })
-          winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
+          winningAmountRef.current.setNativeProps({ text: `${amount}`, style: { fontSize: parseInt(data.amount) ? 46 : 24 } })
         } else {
           shareButtonRef.current.setNativeProps({ display: 'none' })
           downloadRef.current.setNativeProps({ display: 'none' })
@@ -183,7 +178,7 @@ export const PokerModalBounty = memo(
                   editable={false}
                   underlineColorAndroid={null}
                   multiline={true}
-                  numberOfLines={4}
+                  numberOfLines={3}
                 />
                 <TextInput
                   ref={winningTextRef}
@@ -196,7 +191,6 @@ export const PokerModalBounty = memo(
                   ref={winningAmountRef}
                   style={styles.WinnerAmount}
                   editable={false}
-                  textAlignVertical={'bottom'}
                   underlineColorAndroid={null}
                   multiline={true}
                   numberOfLines={3}

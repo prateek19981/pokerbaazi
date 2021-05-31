@@ -114,13 +114,13 @@ export const styles = StyleSheet.create({
 
   WinRankText: {
     position: 'relative',
-    top: '55%',
+    top: Device.isIOS ? '55%' : '60%',
   },
 
   TournamentName: {
     // position: 'absolute',
     width: '90%',
-    top: '43%',
+    top: Device.isIOS ? '43%' : '60%',
     fontSize: 22,
     fontFamily: fonts.regular,
     color: colors.palette.yellowE00,
