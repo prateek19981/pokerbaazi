@@ -65,15 +65,6 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((prop
     resume: getAction('resume'),
   }), [getAction])
 
-  // The Lottie SDK is currently considered to be under Expo's "DangerZone" because it's implementation is still in Alpha.
-  // Importing Lottie 3 files causes the previewer to crash without a visible error, because Expo relies on lottie-react-native v2.
-
-  return Device.isExpo ? (
-    <View style={props.style}>
-      <CustomImage style={{ width: '100%', height: '100%' }} source={stubImage || images['image_stub']} />
-    </View>
-  ) : (
-    <RealLottieView {...props} ref={lottieRef} />
-  )
+  return (<RealLottieView {...props} ref={lottieRef} />)
 
 })

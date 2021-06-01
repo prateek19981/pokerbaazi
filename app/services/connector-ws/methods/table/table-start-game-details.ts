@@ -315,10 +315,11 @@ function getTimerTournamentDetails(this: TableConnector, response: any) {
   }
 }
 
-function getTourneyThemeInfo(this: TableConnector, response: any) {
+function getFinalTableDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { tableThemeId: 0, timestamp: 0 }
-  result.tableThemeId = this.parseInt(source.themeId)
+  const result: any = { isFinalTable: false }
+  result.isFinalTable = this.parseBool(source.finalTable)
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -340,7 +341,7 @@ function processStartGame(this: TableConnector, response: any) {
   const totalPot = getTotalPotInfo.call(this, response)
   const postBlinds = getPostBlindInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
-  const tableThemeInfo = getTourneyThemeInfo.call(this, response)
+  const finalTableDetails = getFinalTableDetails.call(this, response)
 
   const {
     isFolded,
@@ -384,7 +385,6 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.gameLevel = gameLevel
   gameState.handStrength = handStrength
   gameState.timestamp = null
-  gameState.tableThemeId = tableThemeInfo.tableThemeId
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
@@ -438,11 +438,15 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
   }
 
+  if (finalTableDetails.isFinalTable) {
+    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.fireAnimationEvent('table-final-table', finalTableDetails)
+  }
+
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', details)
-    this.fireAnimationEvent('table-update-theme', tableThemeInfo)
   }
 
   // Show/Hide rejoin

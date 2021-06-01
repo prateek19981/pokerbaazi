@@ -56,8 +56,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 }
 
 function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
-  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number }[] = winnerInfo.otherDetails || { }
-
+  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number, isWinTheButton: boolean }[] = winnerInfo.otherDetails || { }
   for (const user in userInfo) {
     if (playerId === this.parseInt(userInfo[user].userId)) {
       return {
@@ -65,6 +64,7 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         balance: this.parseFloat(userInfo[user].tempBetBalance),
         userCards: getFormattedCards.call(this, this.parseString(userInfo[user].playersCards)),
         winnerProfit: Math.abs(this.parseFloat(userInfo[user].profit)),
+        isWinTheButton: this.parseInt(playerId) === this.parseInt(winnerInfo.winTheButtonUserId)
       }
     }
   }
@@ -152,13 +152,12 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-
   const result = { winnerInfo: [], userCards: [], timestamp: 0, betChipsInfo: [] }
 
   const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
 
   winningUserIds.forEach((userId, index) => {
-    const { seatId, balance, userCards, winnerProfit } = getUserInfo.call(this, this.parseInt(userId), source)
+    const { seatId, balance, userCards, winnerProfit, isWinTheButton } = getUserInfo.call(this, this.parseInt(userId), source)
 
     result.betChipsInfo.push({ seatId, balance })
 
@@ -167,6 +166,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
       balance,
       userCards,
       winnerProfit,
+      isWinTheButton
     })
 
   })

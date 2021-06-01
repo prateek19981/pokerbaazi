@@ -4,6 +4,8 @@ import { Device } from '@utils'
 
 const height = 70
 const width = 70
+const lottieHeight = height + 20
+const lottieWidth = width + 20
 
 export const styles = StyleSheet.create({
   Container: {
@@ -58,4 +60,13 @@ export const styles = StyleSheet.create({
     fontSize: 17 * Device.tableScale,
     zIndex: 5,
   } as TextStyle,
+
+  LottieContainer: {
+    position: 'absolute',
+    zIndex: 2,
+    left: (-lottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-lottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
+    width: lottieWidth * Device.tableScale,
+    height: lottieHeight * Device.tableScale,
+  } as ViewStyle
 })
