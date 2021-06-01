@@ -287,7 +287,7 @@ class ApiService {
         validateStatus: () => {
           return true
         },
-        ...options.extras
+        ...options?.extras
       })
       .then((response) => {
         return response

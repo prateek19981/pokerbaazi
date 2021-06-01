@@ -17,13 +17,15 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
 export const baseModalConfig: NativeStackNavigationOptions = {
   stackPresentation: Device.isIOS ? 'modal' : 'push',
   stackAnimation: Device.isIOS ? 'default' : 'fade',
-  contentStyle: { backgroundColor: 'transparent' },
+  headerShown: Device.isIOS ? undefined : false,
+  contentStyle: { backgroundColor: 'transparent' }
 }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
   stackAnimation: 'none',
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+  headerShown: Device.isIOS ? undefined : false
 }
 
 export const drawerStyle: StyleProp<ViewStyle> = {

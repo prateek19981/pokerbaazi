@@ -270,10 +270,11 @@ function getTimerTournamentDetails(this: TableConnector, response: any) {
   }
 }
 
-function getTourneyThemeInfo(this: TableConnector, response: any) {
+function getFinalTableDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { tableThemeId: 0, timestamp: 0 }
-  result.tableThemeId = this.parseInt(source.themeId)
+  const result: any = { isFinalTable: false }
+  result.isFinalTable = this.parseBool(source.finalTable)
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -291,7 +292,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
-  const tableThemeInfo = getTourneyThemeInfo.call(this, response)
+  const finalTableDetails = getFinalTableDetails.call(this, response)
 
   const {
     isFolded,
@@ -324,7 +325,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
-  gameState.tableThemeId = tableThemeInfo.tableThemeId
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
@@ -359,11 +359,15 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 
+  if (finalTableDetails.isFinalTable) {
+    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.fireAnimationEvent('table-final-table', finalTableDetails)
+  }
+
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', details)
-    this.fireAnimationEvent('table-update-theme', tableThemeInfo)
   }
 
   this.fireAnimationEvent('table-player-init', userSeats)
