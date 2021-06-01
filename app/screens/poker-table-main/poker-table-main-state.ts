@@ -115,7 +115,9 @@ const state: PokerTableState = {
 
   lastGameResetHandId: null,
 
-  tableThemeId: 0
+  tableThemeId: 0,
+
+  finalTableThemeId: 0
 }
 
 const gameState: PokerTableState | { } = { }
