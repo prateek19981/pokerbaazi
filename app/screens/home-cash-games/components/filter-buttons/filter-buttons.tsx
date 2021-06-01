@@ -92,7 +92,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <ScrollView
+        <ScrollView // FIXME: Why we are using ScrollView here?
           style={styles.ScrollViewContainer}
           contentContainerStyle={styles.FilterPanelContentContainer}
           horizontal={true}

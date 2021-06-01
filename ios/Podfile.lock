@@ -492,7 +492,7 @@ PODS:
     - React
   - react-native-image-picker (3.3.2):
     - React-Core
-  - react-native-pager-view (5.1.2):
+  - react-native-pager-view (5.1.10):
     - React-Core
   - react-native-safe-area-context (3.1.4):
     - React
@@ -608,8 +608,9 @@ PODS:
     - React-Core
   - RNReanimated (1.13.2):
     - React-Core
-  - RNScreens (2.18.1):
+  - RNScreens (3.3.0):
     - React-Core
+    - React-RCTImage
   - RNSentry (2.4.0):
     - React-Core
     - Sentry (= 6.1.4)
@@ -1127,7 +1128,7 @@ SPEC CHECKSUMS:
   react-native-detector: a79ecec69e4334de5c8a540aea4a1be7e39362be
   react-native-fbsdk-next: 641adea0e1fbc0aa384ad059aa98c8b649b34f21
   react-native-image-picker: 5b2f1ea1f9230b131abbfb8a4aa1eb209aba9ed9
-  react-native-pager-view: d728200ac02cad7ccacc5903d0b65ff7b8c00cde
+  react-native-pager-view: 30d972691913da1f3d85dfa7f5cab62a571e5f1a
   react-native-safe-area-context: 0ed9288ed4409beabb0817b54efc047286fc84da
   react-native-view-shot: 08c46c9e8e92f6681e8f2ffa55ac3d06e7e99070
   react-native-webview: 5483cffa8c9d7e0181587729d4a65eb718c9eba0
@@ -1160,7 +1161,7 @@ SPEC CHECKSUMS:
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
   RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
-  RNScreens: f7ad633b2e0190b77b6a7aab7f914fad6f198d8d
+  RNScreens: bf59f17fbf001f1025243eeed5f19419d3c11ef2
   RNSentry: b0d55027200c96f52e26b9bfb20296d47fc5051d
   RNShare: 2db8b0346a4859f83d15528602ed5b6120a0452a
   RNSound: c980916b596cc15c8dcd2f6ecd3b13c4881dbe20

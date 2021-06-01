@@ -14,6 +14,10 @@ const ANIMATION_DURATION = 250
 export interface HistoryProps {
 }
 
+// FIXME: Refactor this component
+//  Do not supress errors instead of solving them.
+//  Do not push unnecessary comments.
+
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props => {
   const { filters = [], transactionTypeData } = props
   // selectedIndex
@@ -25,7 +29,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props 
   }))
   // eslint-disable-next-line
   const _filterButton = filters.map(() => useRef(null))
-  return useObserver(() => (
+  return (
     <View style={styles.Row}>
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
@@ -99,7 +103,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props 
         )
       })}
     </View>
-  ))
+  )
 }
 
 /**

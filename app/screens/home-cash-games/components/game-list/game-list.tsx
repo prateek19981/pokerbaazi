@@ -40,7 +40,7 @@ export interface GameListProps {
   onRefresh
   onItemPress
   showEmptyFooter: boolean
-  flatlistStyle
+  flatlistStyle?
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {

@@ -214,7 +214,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const setTabHighlight = (tableIndex: number) => {
     absolutePosition && absolutePosition.setValue(tableIndex)
-    updateIndex && updateIndex(tableIndex)
   }
 
   useImperativeHandle(ref, () => ({

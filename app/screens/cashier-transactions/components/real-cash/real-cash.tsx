@@ -5,7 +5,6 @@ import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './real-cash.styles'
 import { CardView, InfoButton, LoadProgress, OtpModal } from '../../../../components'
 import { colors, Icon } from '@theme'
-import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -15,10 +14,15 @@ const ScreenID = 'RealCashMyTransaction'
 
 export interface RealCashScreenProps {}
 
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props => {
+// FIXME: Refactor this component
+//  Do not supress errors instead of solving them.
+//  Do not push unnecessary comments.
+
+export const FilterButtons: React.FunctionComponent<any> = props => {
   const { filters = [], transactionTypeData } = props
   // selectedIndex
-  const buttons = filters.map(() => ({
+  // console.log('transactionTypeData.selectedIndex', transactionTypeData.selectedIndex)
+  const buttons = filters.map(() => ({ // FIXME: Remove hooks from callbacks. Please refer hooks rules.
     // eslint-disable-next-line
     check: useState(false),
     // eslint-disable-next-line
@@ -26,7 +30,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props 
   }))
   // eslint-disable-next-line
   const _filterButton = filters.map(() => useRef(null))
-  return useObserver(() => (
+  return (
     <View style={styles.Row}>
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
@@ -99,7 +103,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props 
         )
       })}
     </View>
-  ))
+  )
 }
 
 export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(props => {
