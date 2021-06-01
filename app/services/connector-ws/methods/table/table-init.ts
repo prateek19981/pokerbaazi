@@ -604,10 +604,7 @@ function getHandStrengthInfo(this: TableConnector, response: any) {
 function getFinalTableDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { isFinalTable: false }
-
-  if (source.themeEngineObject?.backGroundType === 4 && source.themeEngineObject?.tableType === 4) {
-    result.isFinalTable = true
-  }
+  result.isFinalTable = this.parseBool(source.finalTable)
 
   result.timestamp = source.timestamp
 
