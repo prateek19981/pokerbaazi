@@ -1,30 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import {
-  View,
-  Text,
-  FlatList,
-  InteractionManager,
-} from 'react-native'
+import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-
 import { colors, Icon } from '@theme'
-import { CardView, GenericErrorLottie, IconAvatar, LoadProgress, ScreenHeader } from '@components'
-
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images, isSameDate } from '@utils'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { styles } from '../components/leaderboard-tab.style'
 import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
 import { translate } from '../../../i18n'
-
 import { useStores } from '@models'
 import { URL } from '../../static-screen-urls'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
-import Presets from '../../home-cash-games/components/game-list-item/game-list-item.presets'
 import moment from 'moment'
 
-export interface TourneyLeaderboard {}
+export interface TourneyLeaderboard { }
 
 const ITEM_HEIGHT = 274
 const ScreenID = 'cashLeaderboard'

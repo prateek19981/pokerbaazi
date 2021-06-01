@@ -35,7 +35,7 @@ export const HomeCashGamesTablesListModel = types
         filteredListData = self.filterDetails.sortList(filteredListData)
         return filteredListData
       }
-      return self.filterDetails.sortList(self.list.toJS())
+      return self.filterDetails.sortList(self.list.toJSON())
     },
 
   }))

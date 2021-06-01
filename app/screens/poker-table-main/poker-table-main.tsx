@@ -265,7 +265,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )
 
-  const renderTable = useRef((tableIndex) => {
+  const renderTable = useRef((tableIndex: number) => {
     return <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />
   }).current
 

@@ -299,6 +299,7 @@ const LeaderBoardHeader = types
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         updatePodiumLeaderBoard(isPodium)
+
         self.isLoadingUserList = false
         self.lastFilter = filter
       } catch (e) {

@@ -1,15 +1,11 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { useObserver } from 'mobx-react-lite'
 import { CardView } from '../../../../components'
 import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
-
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
-// import Presets from './main-card.presets'
 import Presets from './main-card-data.json'
-
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
@@ -57,10 +53,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       !!onViewTapped && onViewTapped(preset)
     }, [onViewTapped, preset, info])
 
-    // const _onSeatTapped = useCallback((e) => {
-    //   !!onSeatTapped && onSeatTapped(e)
-    // }, [onSeatTapped])
-
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
@@ -104,7 +96,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       return imageSrc
     }, [])
 
-    return useObserver(() => (
+    return (
       <CardView
         shadowRatio={2}
         style={[styles.Container, { backgroundColor: customProps.backgroundColor }]}
@@ -206,6 +198,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           </View>
         </View>
       </CardView>
-    ))
-  },
+    )
+  }
 )
