@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import { assets } from './poker-table-view.assets'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -17,23 +17,9 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
 import { TableTopUp } from './components/table-top-up/table-top-up'
 import { Sentry } from '@services'
+import { tableBackgrounds, tableDesks } from './assets'
 
 const PERIMETER_POINTS_COUNT = 500
-
-const tableDesks = {
-  classic: images['image_desk_1'],
-  modern: images['image_desk_2'],
-  futuristic: images['image_desk_3'],
-  retro: images['image_desk_4'],
-  final: images['image_desk_final_table']
-}
-const tableBackgrounds = {
-  classic: images['image_background_1'],
-  modern: images['image_background_2'],
-  futuristic: images['image_background_3'],
-  retro: images['image_background_4'],
-  final: images['image_background_final_table']
-}
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 

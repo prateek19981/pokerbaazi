@@ -657,8 +657,9 @@ function getTimerTournamentDetails(this: TableConnector, response: any) {
 
 function getTourneyThemeInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { tableThemeId: 0, timestamp: 0 }
-  result.tableThemeId = this.parseInt(source.themeId)
+  const result = { tableThemeId: 0, timestamp: 0, finalTableThemeId: 0 }
+  result.tableThemeId = this.parseInt(source.customThemeId)
+  result.finalTableThemeId = this.parseInt(source.themeEngineObject?.tableType)
 
   return result
 }
@@ -799,6 +800,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.isProgressiveBounty = isProgressiveBounty
   gameState.gameHandId = gameHandId
   gameState.tableThemeId = tableThemeInfo.tableThemeId
+  gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
@@ -963,9 +965,13 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
   }
 
-  if (finalTableDetails.isFinalTable) {
-    this.fireDataEvent('table-final-table', finalTableDetails)
-    this.fireAnimationEvent('table-final-table', finalTableDetails)
+  if (this.isTourney) {
+    if (finalTableDetails.isFinalTable) {
+      this.fireDataEvent('table-final-table', finalTableDetails)
+      this.fireAnimationEvent('table-final-table', finalTableDetails)
+    } else if (tableThemeInfo.tableThemeId) {
+      this.fireAnimationEvent('table-update-theme', tableThemeInfo)
+    }
   }
 
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys
