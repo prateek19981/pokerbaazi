@@ -4,9 +4,14 @@ import { GameListType } from '../models/constants'
 import { Storage } from './storage'
 import { Device } from './device'
 import { config } from '@config'
+import { colors } from '@theme'
 
 // TODO: Remove console logs from this file
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+  if (item.redirectionType && item.redirectionType === "EXIT") {
+    navigation.goBack()
+    return
+  }
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
@@ -42,9 +47,11 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     )
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
     if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
-      navigation.navigate('BrowserView', {
+      navigation.push('BrowserView', {
         uri: item.redirectionParams.redirectionUrl,
         title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
+        showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
+        headerColor: (item.redirectionParams.headerColor ? item.redirectionParams.headerColor : colors.palette.blue04),
       })
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()

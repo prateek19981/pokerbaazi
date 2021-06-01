@@ -8,4 +8,6 @@ export interface ScreenHeaderProps extends HeaderProps {
   avatarImage?
   onUserAvatarPress?: () => void
   showTitleDropDown?: boolean
+  backButtonColor?: string
+  titleColor?: string
 }

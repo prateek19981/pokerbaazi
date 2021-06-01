@@ -26,18 +26,20 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     showTitleDropDown,
     avatarImage,
     onUserAvatarPress,
+    backButtonColor = colors.palette.white,
+    titleColor = colors.palette.white,
   } = props
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
   const openDrawer = DrawerActions.toggleDrawer()
 
-  const getBackButtonComponent = () => (
+  const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
       icon="header-back"
       size={34}
-      color={colors.palette.white}
+      color={backButtonColor}
       style={styles.IconBack}
     />
   )
@@ -58,9 +60,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     </TouchableOpacity>
   )
 
-  const getTitleComponent = () => ({
+  const getTitleComponent = (titleColor) => ({
     text: title,
-    style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth],
+    style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth, { color: titleColor }],
   })
 
   const getRightComponent = () => (
@@ -80,9 +82,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     <Header
       barStyle={'light-content'}
       containerStyle={[styles.Container, Device.isAndroid && { paddingTop: StatusBar.currentHeight, height: 50 + StatusBar.currentHeight }, containerStyle]}
-      leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent()) }
+      leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor)) }
       rightComponent={getRightComponent()}
-      centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}
+      centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />
   )
 }
