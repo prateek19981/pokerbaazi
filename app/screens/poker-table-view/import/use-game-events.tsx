@@ -643,6 +643,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.buyIn.current && modals.buyIn.current.hide()
     }
 
+    else if (event === 'table-deal-making-action-show') {
+      modals.dealAction.current && modals.dealAction.current.show()
+    }
+
+    else if (event === 'table-deal-making-action-hide') {
+      modals.dealAction.current && modals.dealAction.current.hide()
+    }
+
+    else if (event === 'table-deal-making-list-show') {
+      modals.deal.current && modals.deal.current.show(params)
+    }
+
+    else if (event === 'table-deal-making-list-hide') {
+      modals.deal.current && modals.deal.current.hide()
+    }
+
     else if (event === 'table-player-tab-timer-show') {
       sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(currentTableIndex.current, true)
       table.setTableTabTimer(true)

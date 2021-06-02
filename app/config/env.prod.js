@@ -124,6 +124,8 @@ module.exports = {
     tourneyAddOnAction: enableViewModals || false,
     tourneyMessageModal: enableViewModals || false,
     commonModal: enableViewModals || false,
+    dealAction: enableViewModals || false,
+    pokerModalDeal: enableViewModals || false,
 
     // Common Modals
     pokerModalMenu: enableMainModals || false,

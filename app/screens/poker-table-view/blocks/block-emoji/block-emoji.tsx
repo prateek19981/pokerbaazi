@@ -21,10 +21,11 @@ const Emoji = memo(
 
     const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
+    const scale = useRef(new Animated.Value(0)).current
     const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
 
     const anim = useMemo(() => {
-      const transform = [{ translateX: point.x }, { translateY: point.y }]
+      const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
       return {
         transform,
       }
@@ -47,6 +48,7 @@ const Emoji = memo(
       // Changing zIndex to move behind user avatar
       // https://github.com/airbnb/lottie-android/issues/1387
       // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
+      scale.setValue(0)
       emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 0 } })
     }).current
 
@@ -72,6 +74,7 @@ const Emoji = memo(
     const showEmoji = useRef(() => {
       opacity.stopAnimation()
       // Changing zIndex to move in front of user avatar
+      scale.setValue(1)
       emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 5 } })
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
