@@ -15,7 +15,7 @@ interface PokerModalMenuComponentProps {
   gameState
   hide: () => void
   settingsRef: MutableRefObject<{show: () => void}>
-  themeRef: MutableRefObject<{show: () => void}>
+  themeRef: MutableRefObject<{show: (themeConfig) => void}>
   topUpRef: MutableRefObject<{show: (arg?) => void}>
   commonModalRef: MutableRefObject<{show: (arg?) => void, hide: () => void}>
   exitTable: () => void
@@ -127,11 +127,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onThemeSettingsPress = () => {
     hide()
+    const themeConfig = {
+      themeEnabled: (!gameState?.state?.isFinalGame && !gameState?.state?.tableThemeId),
+      cardEnabled: true,
+      cardBackEnabled: true
+    }
     requestAnimationFrame(() => {
       if (!themeRef?.current) {
         Sentry.log(`Screen: poker-modal-menu, method: onThemeSettingsPress, ref: themeRef, refValue: ${themeRef}`)
       }
-      themeRef.current && themeRef.current.show()
+      themeRef.current && themeRef.current.show(themeConfig)
     })
   }
 

@@ -6,6 +6,7 @@ import { styles } from './poker-modal-theme.styles'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
+import { translate } from '@translate'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -49,7 +50,7 @@ const cardBackTabItems = [
 ]
 
 interface PokerModalThemeRef {
-  show: () => void
+  show: (themeConfig) => void
   hide: () => void
 }
 
@@ -69,6 +70,9 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const currentDeskRef = useRef<CustomImageRef>(null)
   const currentCardTheme = useRef(null)
   const currentCardBackTheme = useRef(null)
+  const themeConfig = useRef({ themeEnabled: true, cardEnabled: true, cardBackEnabled: true })
+  const footerButtonRef = useRef(null)
+  const footerTextRef = useRef(null)
 
   const tabItemsList = useRef(tabItems).current
   const themeItemsList = useRef(themeTabItems).current
@@ -90,7 +94,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const setSelectedTheme = useRef((newThemeIndex: number) => {
     if (newThemeIndex < 0) newThemeIndex = 0
 
-    if (selectedThemeIndex.current !== newThemeIndex) {
+    if (selectedThemeIndex.current !== newThemeIndex && themeConfig.current.themeEnabled) {
       if (selectedThemeIndex.current > -1) {
         themeItemsList[selectedThemeIndex.current].isActive = false
         setThemeImage(currentDeskRef, themeItemsList, selectedThemeIndex.current)
@@ -106,7 +110,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
 
   const setSelectedCards = useRef((newCardIndex) => {
     if (newCardIndex < 0) newCardIndex = 0
-    if (selectedCardIndex.current !== newCardIndex) {
+    if (selectedCardIndex.current !== newCardIndex && themeConfig.current.cardEnabled) {
       if (selectedCardIndex.current > -1) {
         cardsItemsList[selectedCardIndex.current].isActive = false
         const cardInfo = cardsItemsList[selectedCardIndex.current]
@@ -126,7 +130,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
 
   const setSelectedCardsBack = useRef((newCardBackIndex) => {
     if (newCardBackIndex < 0) newCardBackIndex = 0
-    if (selectedCardBackIndex.current !== newCardBackIndex) {
+    if (selectedCardBackIndex.current !== newCardBackIndex && themeConfig.current.cardBackEnabled) {
       if (selectedCardBackIndex.current > -1) {
         cardBackItemsList[selectedCardBackIndex.current].isActive = false
 
@@ -238,15 +242,34 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }
 
   const renderFooter = () => (
-    <View style={styles.Footer}>
-      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
-        <Text style={styles.ButtonText}>Reset</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
-        <Text style={styles.ButtonText}>Apply</Text>
-      </TouchableOpacity>
-    </View>
+    <>
+      <View ref={footerButtonRef} style={styles.FooterButton}>
+        <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
+          <Text style={styles.ButtonText}>Reset</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
+          <Text style={styles.ButtonText}>Apply</Text>
+        </TouchableOpacity>
+      </View>
+      <View ref={footerTextRef} style={styles.FooterText}>
+        <Text style={styles.DiableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</Text>
+      </View>
+    </>
   )
+
+  const updateConfig = () => {
+    const { themeEnabled = true, cardEnabled = true, cardBackEnabled = true } = themeConfig.current
+    footerButtonRef.current && footerButtonRef.current.setNativeProps({ display: 'flex' })
+    footerTextRef.current && footerTextRef.current.setNativeProps({ display: 'none' })
+    if (
+      (!themeEnabled && selectedTabIndex.current === 0) ||
+      (!cardEnabled && selectedTabIndex.current === 1) ||
+      (!cardBackEnabled && selectedTabIndex.current === 2)
+    ) {
+      footerButtonRef.current && footerButtonRef.current.setNativeProps({ display: 'none' })
+      footerTextRef.current && footerTextRef.current.setNativeProps({ display: 'flex' })
+    }
+  }
 
   const updateTabActiveItems = newIndex => {
     if (newIndex !== selectedTabIndex.current) {
@@ -259,6 +282,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       tabRefs[newIndex].setNativeProps({ display: 'flex' })
       bottomBarRefs[newIndex].setNativeProps({ opacity: 1 })
       selectedTabIndex.current = newIndex
+      updateConfig()
     }
   }
 
@@ -277,7 +301,9 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     updateTabActiveItems(0)
   }, [])
 
-  const show = () => {
+  const show = (configData) => {
+    themeConfig.current = { ...themeConfig.current, ...configData }
+    updateConfig()
     if (!themeModalRef?.current) {
       Sentry.log(`Screen: poker-modal-theme, method: show, ref: themeModalRef, refValue: ${themeModalRef}`)
     }

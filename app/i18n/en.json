@@ -331,7 +331,8 @@
     "tournamentReschedule": "Tournament Rescheduled",
     "tournamentRescheduleDesc": "Due to a technical problem, this tournament will resume in a new window shortly. Kindly close this table",
     "tournamentTimesUp": "Time's Up",
-    "tournamentTimesUpDesc": "Tournament will finish when hands on all other tables are completed"
+    "tournamentTimesUpDesc": "Tournament will finish when hands on all other tables are completed",
+    "tourneyThemeDisabled": "Theme update is diabled for this table"
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",

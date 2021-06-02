@@ -78,11 +78,24 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white02,
     alignItems: 'center',
   },
-  Footer: {
+  FooterButton: {
     flexDirection: 'row',
     alignItems: 'stretch',
     flex: 1,
     justifyContent: 'center',
+    display: 'flex'
+  },
+  FooterText: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    flex: 1,
+    justifyContent: 'center',
+    display: 'none'
+  },
+  DiableText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12
   },
   Header: {
     borderBottomColor: colors.palette.black15,

@@ -885,7 +885,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', timerDetails)
-    this.fireAnimationEvent('table-update-theme', tableThemeInfo)
   }
 
   // Show/Hide user action
