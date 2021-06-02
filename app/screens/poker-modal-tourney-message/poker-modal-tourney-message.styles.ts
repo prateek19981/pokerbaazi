@@ -33,6 +33,11 @@ export const styles = StyleSheet.create({
     marginBottom: 6
   } as ViewStyle,
 
+  TimerContainer: {
+    display: 'none',
+    marginBottom: 10
+  } as ViewStyle,
+
   MaintenanceHeaderIcon: {
     height: 12,
     width: 12

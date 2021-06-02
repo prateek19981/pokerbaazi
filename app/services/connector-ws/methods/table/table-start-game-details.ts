@@ -307,6 +307,15 @@ function getBountyInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getDealMakingInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = {
+    timestamp: null,
+    isDealMaking: this.parseBool(source.isDealMaking)
+  }
+  return result
+}
+
 function getTimerTournamentDetails(this: TableConnector, response: any) {
   const source = response.classObj
   return {
@@ -341,6 +350,7 @@ function processStartGame(this: TableConnector, response: any) {
   const totalPot = getTotalPotInfo.call(this, response)
   const postBlinds = getPostBlindInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
+  const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
 
   const {
@@ -447,6 +457,15 @@ function processStartGame(this: TableConnector, response: any) {
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
     this.fireAnimationEvent('table-details-set-data', details)
+  }
+
+  // Show/Hide deal
+  if (this.isTourney) {
+    if (dealMakingInfo.isDealMaking) {
+      this.fireAnimationEvent('table-deal-making-action-show', dealMakingInfo)
+    } else {
+      this.fireAnimationEvent('table-deal-making-action-hide', dealMakingInfo)
+    }
   }
 
   // Show/Hide rejoin

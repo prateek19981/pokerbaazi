@@ -1,0 +1,201 @@
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
+import { PokerModalDealProps } from './poker-modal-deal.props'
+import { styles } from './poker-modal-deal.style'
+import { CheckboxButtonGlow, SwipeModal } from '@components'
+import { View, Text, TextInput } from 'react-native'
+import { colors, Icon } from '@theme'
+import { convertNumberToCommasKLC } from '@utils'
+import { Button } from 'react-native-elements'
+
+const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
+const maximumPlayer = 8
+const dealInfoLabels = ['rank', 'userName', 'chips', 'payout', 'icm', 'dealStatus']
+
+export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) => {
+  const { table } = props
+  const swipeModalRef = useRef(null)
+  const agreeIcmButton = useRef(null)
+  const rejectDealButton = useRef(null)
+  const glowButtonRef = useRef(null)
+  const dealAcceptedState = useRef(false)
+  const isBackdropPressEnabled = useRef(true)
+
+  const rowsData = []
+  for (let i = 1; i < maximumPlayer; i++) {
+    const info = dealInfoLabels.map((label) => {
+      if (label === 'dealStatus') {
+        return { label, check: { ref: { current: null } }, cross: { ref: { current: null } } }
+      } else {
+        return { label, ref: { current: null } }
+      }
+    })
+    rowsData.push({ info, ref: { current: null } })
+  }
+
+  const setDealsData = (deals) => {
+    rowsData.map((row, index) => {
+      if (deals[index]) {
+        row.ref.current.setNativeProps({ display: 'flex' })
+        row.info && row.info.map((cell) => {
+          let value = deals[index]?.[cell.label]
+          if (['chips', 'payout', 'icm'].includes(cell.label)) {
+            value = convertNumberToCommasKLC(value, false, true)
+          }
+          if (cell.label === 'dealStatus') {
+            if (value) {
+              cell.check.ref.current.setNativeProps({ display: 'flex' })
+              cell.cross.ref.current.setNativeProps({ display: 'none' })
+            } else {
+              cell.cross.ref.current.setNativeProps({ display: 'flex' })
+              cell.check.ref.current.setNativeProps({ display: 'none' })
+            }
+          } else {
+            cell.ref.current.setNativeProps({
+              text: `${value || ''}`,
+              color: deals[index]['isCurrentUser'] ? colors.palette.yellow85 : colors.palette.white
+            })
+          }
+        })
+      } else {
+        row.ref.current.setNativeProps({ display: 'none' })
+      }
+    })
+  }
+
+  const setButtonType = (buttonType) => {
+    if (buttonType === 1) {
+      isBackdropPressEnabled.current = true
+      agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'flex' })
+      rejectDealButton.current && rejectDealButton.current.setNativeProps({ display: 'none' })
+    } else if (buttonType === 2) {
+      isBackdropPressEnabled.current = false
+      agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'none' })
+      rejectDealButton.current && rejectDealButton.current.setNativeProps({ display: 'flex' })
+    }
+  }
+
+  const toggleDealAccepted = (dealAccepted) => {
+    dealAcceptedState.current = dealAccepted
+    glowButtonRef.current && glowButtonRef.current.toggleCheck(dealAccepted)
+  }
+
+  const show = useRef((data) => {
+    const { deals, dealAccepted, buttonType } = data
+    setDealsData(deals)
+    setButtonType(buttonType)
+    toggleDealAccepted(dealAccepted)
+    swipeModalRef.current && swipeModalRef.current.show()
+  }).current
+
+  const hide = useRef(() => {
+    swipeModalRef.current && swipeModalRef.current.hide()
+  }).current
+
+  const onBackdropPress = useRef(() => {
+    isBackdropPressEnabled.current && hide()
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  const fieldHeader = useRef(() => {
+    return (
+      <View style={styles.TableHeaderContainer}>
+        {tableHeader.map((item, index) => {
+          return (
+            <View key={`${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
+              <Text style={styles.TitleText}>{item}</Text>
+            </View>
+          )
+        })}
+      </View>
+    )
+  }).current
+
+  const fieldRows = useRef(() => {
+    return rowsData.map((row, indexRow) => {
+      return (
+        <View ref={row.ref} key={`row-${indexRow}`} style={styles.FieldContainer}>
+          {row.info && row.info.map((cell, index) => {
+            return (
+              <View key={`cell-${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
+                {cell.label === 'dealStatus' ? (
+                  <>
+                    <View ref={cell.check.ref}>
+                      <Icon name={'tick'} style={styles.CheckIcon} size={20}/>
+                    </View>
+                    <View ref={cell.cross.ref}>
+                      <Icon name={'header-cross'} style={styles.CrossIcon} size={20}/>
+                    </View>
+                  </>
+                ) : (
+                  <TextInput
+                    ref={cell.ref}
+                    style={styles.RowInfoText}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    defaultValue={'0'}
+                  />
+                )}
+              </View>
+            )
+          })}
+        </View>
+      )
+    })
+  }).current
+
+  const onAgreeICM = useCallback(() => {
+    table.c.agreeDealMaking(!dealAcceptedState.current)
+  }, [])
+
+  const onRejectDeal = useCallback(() => {
+    table.c.agreeDealMaking(false)
+    hide()
+  }, [])
+
+  return (
+    <SwipeModal
+      ref={swipeModalRef}
+      animationDuration={400}
+      onBackdropPress={onBackdropPress}
+      showHeader={false}
+      inOutAnimation={'fade'}
+      animationInDuration={75}
+      animationOutDuration={75}
+      tag={'PokerModalPlayerDetails PlayerInfo'}
+    >
+      <View style={styles.Container}>
+        <View style={styles.Header}>
+          <View style={styles.HeaderSpace}/>
+          <Text style={styles.HeaderText}>Deal Making</Text>
+          <View style={styles.HeaderSpace}>
+            <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
+          </View>
+        </View>
+        {fieldHeader()}
+        {fieldRows()}
+        <View style={styles.ButtonContainer}>
+          <View ref={agreeIcmButton}>
+            <CheckboxButtonGlow
+              ref={glowButtonRef}
+              containerStyle={styles.GlowButtonContainer}
+              onPress={onAgreeICM}
+              title={'Agree ICM Chop Deal'}
+              isChecked={true}
+              titleStyle={styles.ButtonText}
+            />
+          </View>
+          <View ref={rejectDealButton}>
+            <Button
+              title={'Reject Deal'}
+              containerStyle={styles.RejectButtonContainer}
+              buttonStyle={styles.ButtonReject}
+              titleStyle={styles.RejectButtonText}
+              onPress={onRejectDeal}
+            />
+          </View>
+        </View>
+      </View>
+    </SwipeModal>
+  )
+}))
