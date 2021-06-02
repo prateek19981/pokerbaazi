@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { TextInput, TouchableOpacity, View } from 'react-native'
-import { CustomImage, SwipeModal } from '@components'
+import { CustomImage, SwipeModal, Timer } from '@components'
 import { styles } from './poker-modal-tourney-message.styles'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
@@ -16,6 +16,10 @@ enum MESSAGE_ID {
  HAND_START = 309,
  BUBBLE = 311,
  IN_THE_MONEY = 315,
+ DEAL_IN_PROGRESS = 322,
+ DEAL_SUCCESSFUL_TOURNEY_FINISH = 323,
+ DEAL_UNSUCCESSFUL = 324,
+ DEAL_SUCCESSFUL = 325,
  SERVER_MAINTENANCE = 1
 }
 
@@ -23,6 +27,10 @@ const image = {
   [MESSAGE_ID.HAND_START]: images['image_hand_starting'],
   [MESSAGE_ID.NO_RANK]: images['image_no_money'],
   [MESSAGE_ID.IN_THE_MONEY]: images['image_in_the_money'],
+  [MESSAGE_ID.DEAL_IN_PROGRESS]: images['image_deal_icon'],
+  [MESSAGE_ID.DEAL_SUCCESSFUL]: images['image_deal_icon'],
+  [MESSAGE_ID.DEAL_UNSUCCESSFUL]: images['image_deal_icon'],
+  [MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH]: images['image_deal_icon']
 }
 
 export const PokerModalTourneyMessage = memo(
@@ -39,13 +47,31 @@ export const PokerModalTourneyMessage = memo(
     const infoIconRef = useRef(null)
     const imageRef = useRef(null)
     const commonModalRef = useRef(null)
+    const timerRef = useRef(null)
+    const timerContainerRef = useRef(null)
+    const messageContainerRef = useRef(null)
     const maintenanceIconRef = useRef(null)
 
-    const updateStyles = (messageId) => {
-      if (MESSAGE_ID.SERVER_MAINTENANCE === messageId) {
+    const startTimer = (time) => {
+      if (time) {
+        timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'flex' })
+        timerRef.current && timerRef.current.startTimer(time)
+      }
+    }
+
+    const onFinishCountDown = () => {
+      timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'none' })
+    }
+
+    const styleUpdates = (messageId) => {
+      if ([MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.DEAL_SUCCESSFUL, MESSAGE_ID.DEAL_UNSUCCESSFUL, MESSAGE_ID.SERVER_MAINTENANCE, MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH].includes(messageId)) {
+        imageRef.current && imageRef.current.setNativeProps({ style: { height: 50, width: 50 } })
         messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 10 } })
+        messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 10 } })
       } else {
+        imageRef.current && imageRef.current.setNativeProps({ style: { height: 33, width: 33 } })
         messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 13 } })
+        messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 20 } })
       }
     }
 
@@ -85,6 +111,12 @@ export const PokerModalTourneyMessage = memo(
           maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'flex' } })
           break
         }
+        case MESSAGE_ID.DEAL_IN_PROGRESS:
+        case MESSAGE_ID.DEAL_SUCCESSFUL:
+        case MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH:
+        case MESSAGE_ID.DEAL_UNSUCCESSFUL: {
+          break
+        }
         default: {
           infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'flex' } })
         }
@@ -93,9 +125,8 @@ export const PokerModalTourneyMessage = memo(
 
     const show = useRef((data) => {
       messageId.current = data.id
-      updateStyles(data.id)
+      styleUpdates(data.id)
       setHeaderIcon(data.id)
-
       // Second half of Condition is for showing info icon when table is shifted
       if ((data.id === MESSAGE_ID.BLINDS_UP || data.id === MESSAGE_ID.IN_THE_MONEY) && !(data.id === MESSAGE_ID.BLINDS_UP && data.headerLabel === 'Info')) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: -110 } })
@@ -103,7 +134,7 @@ export const PokerModalTourneyMessage = memo(
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: 110 } })
       }
 
-      if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY].includes(data.id)) {
+      if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY, MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.DEAL_SUCCESSFUL, MESSAGE_ID.DEAL_UNSUCCESSFUL, MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH].includes(data.id)) {
         imageRef.current && imageRef.current.setNativeProps({ source: image[data.id], style: { display: 'flex' } })
       } else {
         imageRef.current && imageRef.current.setNativeProps({ style: { display: 'none' } })
@@ -124,6 +155,12 @@ export const PokerModalTourneyMessage = memo(
           }, data.time)
         }
 
+      }
+
+      if (data.countDown) {
+        startTimer(data.countDown)
+      } else {
+        timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'none' })
       }
 
       if (data.id === MESSAGE_ID.BUBBLE) { // Make only Hand for Hand message clickable
@@ -177,7 +214,7 @@ export const PokerModalTourneyMessage = memo(
           >
             <View pointerEvents={'none'} ref={messageBlockRef}>
               <TouchableOpacity style={styles.Container} onPress={onPressHandStarting} activeOpacity={0.6} >
-                <View style={styles.MessageContainer}>
+                <View ref={messageContainerRef} style={styles.MessageContainer}>
                   <CustomImage
                     ref={(ref) => { imageRef.current = ref }}
                     source={image[MESSAGE_ID.NO_RANK]}
@@ -193,7 +230,9 @@ export const PokerModalTourneyMessage = memo(
                     pointerEvents={'none'}
                   />
                 </View>
-
+                <View ref={timerContainerRef} style={styles.TimerContainer}>
+                  <Timer ref={timerRef} onTimeFinish={onFinishCountDown}/>
+                </View>
                 <View style={styles.HeaderContainer} ref={headerRef}>
                   <View style={styles.HeaderLabelContainer}>
                     <Icon ref={blindsIconRef} name={'blinds-up-icon'} size={13} color={colors.palette.white} style={styles.Icon} />

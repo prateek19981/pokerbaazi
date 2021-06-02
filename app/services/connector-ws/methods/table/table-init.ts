@@ -642,6 +642,15 @@ function getShowCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getDealMakingInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = {
+    timestamp: null,
+    isDealMaking: this.parseBool(source.isDealMaking)
+  }
+  return result
+}
+
 function getTimerTournamentDetails(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -656,7 +665,7 @@ function getTourneyThemeInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { tableThemeId: 0, timestamp: 0, finalTableThemeId: 0 }
   result.tableThemeId = this.parseInt(source.customThemeId)
-  result.finalTableThemeId = this.parseInt(source.themeEngineObject?.tableType)
+  result.finalTableThemeId = this.parseInt(source.finalThemeId)
 
   return result
 }
@@ -693,6 +702,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const reservedSeats = getReservedSeats.call(this, response)
   const showCards = getShowCardsInfo.call(this, response)
+  const dealMakingInfo = getDealMakingInfo.call(this, response)
   const tableThemeInfo = getTourneyThemeInfo.call(this, response)
 
   const {
@@ -860,6 +870,15 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     reservedSeats.forEach(seats => {
       this.fireAnimationEvent('table-player-status', seats)
     })
+  }
+
+  // Show/Hide deal
+  if (this.isTourney) {
+    if (dealMakingInfo.isDealMaking) {
+      this.fireAnimationEvent('table-deal-making-action-show', dealMakingInfo)
+    } else {
+      this.fireAnimationEvent('table-deal-making-action-hide', dealMakingInfo)
+    }
   }
 
   // Show/hide bounty in tourneys

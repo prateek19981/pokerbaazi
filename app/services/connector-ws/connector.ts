@@ -80,6 +80,8 @@ import tableCollectChips from './methods/table/table-collect-chips'
 import tableGetWinningPercentage from './methods/table/table-get-winning-percentage'
 import tableSetShowCards from './methods/table/table-set-show-cards'
 import tableGetFinalTable from './methods/table/table-get-final-table'
+import tableDealMakingButton from './methods/table/table-get-deal-making'
+import tableDealMakingAction from './methods/table/table-deal-making-action'
 import tableGetPromotionalMessage from './methods/table/table-get-promotional-message'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
@@ -564,6 +566,8 @@ export class TableConnector extends BaseConnector {
   setAutoAddOn = tableSetAutoAddOn.requestMethod
   setAutoRebuy = tableSetAutoRebuy.requestMethod
   setShowCards = tableSetShowCards.requestMethod
+  getDealMakingData = tableDealMakingButton.requestMethod
+  agreeDealMaking = tableDealMakingAction.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number
@@ -650,6 +654,8 @@ export class TableConnector extends BaseConnector {
       'UserSeatActionResponse:reservedcancelaction': tableReserveSeat,
       'UserSeatActionResponse:reservedtimeraction': tableReserveSeat,
       'ThemeEngineResponse': tableGetFinalTable,
+      'DealResponse': tableDealMakingButton,
+      'DealProcessResponse': tableDealMakingAction,
       'PromotionalMessageResponse': tableGetPromotionalMessage
     }
   }
