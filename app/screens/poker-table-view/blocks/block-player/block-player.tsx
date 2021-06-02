@@ -364,8 +364,19 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     const status = (time: number, seatId: number, statusName: string) => {
       const meta = metadata[seatId]
       if (meta) {
-
         // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
+
+        // This is for handling the use case when user rejoins in a Tournament
+        // only for this case, we will get 'rejoin' status
+        // Do nothing if user is folded and rejoins
+        // Changing status to none so that user will be active when user is 'sitout' and rejoins
+        if (meta.statusName.label === 'fold' && statusName === 'rejoin') return
+
+        if (meta.statusName.label === 'sitOut' && statusName === 'rejoin') {
+          statusName = 'none'
+        }
+
+        // if(meta.sta)
 
         // Fade player image and badge
         if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
