@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 export const AudioPlayerModel = types
   .model({
   }).volatile(self => ({
-    isPlaying: true,
+    isPlaying: false,
     currentAudioPlaying: '',
     title: '',
     totalDuration: 0,
