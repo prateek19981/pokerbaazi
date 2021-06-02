@@ -10,10 +10,9 @@ import React, {
 } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import FastImage from 'react-native-fast-image'
 
 import { useStores } from '@models'
-import { IconCard, Loader, LottieView, CustomImage } from '@components'
+import { IconCard, Loader, LottieView, CustomImage, AnimatedFastImage } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '../../../../i18n'
@@ -22,7 +21,6 @@ import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import loader from './assets/table-tab-loader.json'
 
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 interface TabsInfoRef {
@@ -255,7 +253,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 resizeMode={'contain'}
               />
 
-              <AnimatedCustomImage
+              <AnimatedFastImage
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: Animated.subtract(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={images['image_table_switch_active']}

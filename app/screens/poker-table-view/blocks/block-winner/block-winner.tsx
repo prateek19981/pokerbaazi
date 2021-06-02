@@ -6,8 +6,7 @@ import { styles } from './block-winner.styles'
 import { Device, hash, sin } from '@utils'
 import assets from './block-winner.assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
-import FastImage from 'react-native-fast-image'
-import { LottieView } from '@components'
+import { LottieView, AnimatedFastImage } from '@components'
 import { AVATAR_BASE_RADIUS } from '../block-player/block-player.styles'
 
 const DEFAULT_PARTICLE_COUNT = 10
@@ -37,7 +36,6 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 }
 
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const Winner: React.FunctionComponent<any> = memo(props => {
   const { duration, particleCount = DEFAULT_PARTICLE_COUNT, meta, abort, progress, blockOpacity } = props
@@ -166,7 +164,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         particleMaxRadius,
       )
 
-      result.push(<AnimatedCustomImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
+      result.push(<AnimatedFastImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
     }
     return result
   }, [particleCount, timeline, animatedPoint.x, animatedPoint.y, fadeInParticles])
@@ -212,7 +210,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         >
           <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
-        <AnimatedCustomImage
+        <AnimatedFastImage
           source={assets.streaksBottom}
           style={[
             styles.WinnerImageAnim as unknown,
@@ -228,7 +226,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           ]}
           resizeMode={'contain'}
         />
-        <AnimatedCustomImage
+        <AnimatedFastImage
           source={assets.streaksTop}
           style={[
             styles.WinnerImageAnim as unknown,

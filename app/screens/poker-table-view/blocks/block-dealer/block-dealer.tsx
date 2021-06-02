@@ -4,9 +4,7 @@ import assets from './block-dealer.assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { isNumber } from '@utils'
-import FastImage from 'react-native-fast-image'
-
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
+import { AnimatedFastImage } from '@components'
 
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
@@ -83,7 +81,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
       { translateY: Animated.multiply(point.y, points.seatOpacity) },
     ]
     return (
-      <AnimatedCustomImage
+      <AnimatedFastImage
         key={key}
         style={[styles.Dealer, { opacity, transform }]}
         source={assets.dealerMark}
