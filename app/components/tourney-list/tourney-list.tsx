@@ -42,6 +42,13 @@ const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
 
+  const tabFocusedRef = useRef(tabFocused)
+
+  // Note: Keep the value of tabFocused in a reference because renderItem is not being rerendered again and it keeps the old value of tabFocused.
+  if (tabFocusedRef.current !== tabFocused) {
+    tabFocusedRef.current = tabFocused
+  }
+
   const navigation = useNavigation()
 
   const titleIndexes = []
@@ -133,7 +140,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
             currentDate={item.startTime}
             preset={item.status}
             onPress={() => {
-              if (!tabFocused) {
+              if (!tabFocusedRef.current) {
                 return
               }
               navigation.navigate('HomeTourneyDetails', {
