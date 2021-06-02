@@ -21,18 +21,4 @@ export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: For
 
 })
 
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
-
-export const AnimatedFastImage = forwardRef(({ source, style, ...rest }: any, ref: ForwardedRef<CustomImageRef>) => {
-
-  const imageRef = useRef(null)
-
-  const setNativeProps = (nativeProps: any) => {
-    imageRef.current.setNativeProps(nativeProps)
-  }
-
-  useImperativeHandle(ref, () => ({ setNativeProps }))
-
-  return <AnimatedCustomImage ref={imageRef} source={source} style={style} {...rest}/>
-
-})
+export const AnimatedFastImage = Animated.createAnimatedComponent(FastImage)
