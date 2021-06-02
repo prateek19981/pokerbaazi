@@ -100,9 +100,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
   }, [tableIndex])
 
-  let flipCardResp = []
-  let ritWinningHand = []
-
   const handleMain = useCallback((event: string, params: any) => {
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -181,8 +178,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-reset' || event === 'table-connect' || syncTable) {
       let resetTime = time
-      flipCardResp = []
-      ritWinningHand = []
 
       if (event === 'table-connect' || syncTable) {
         resetTime = null
@@ -374,12 +369,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-cards-open-cards') {
-      if (flipCardResp.length !== params.userCards.length) {
-        blocks.player.current && blocks.player.current.clean(false, true, false)
-        flipCardResp = [...params.userCards]
-        play('flipCard').then(() => {})
-        blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType)
-      }
+      blocks.player.current && blocks.player.current.clean(false, true, false)
+      play('flipCard').then(() => {})
+      blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType)
     }
 
     else if (event === 'table-deal-cards-deal-cards') {

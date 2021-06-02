@@ -75,7 +75,12 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       outputRange: [0, 0, 1],
     })
 
-    const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.diffClamp(Animated.add(seat.isAlreadyOpen, Animated.add(openAllCards, seat.isCurrentUser)), 0, 1)))
+    // const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.diffClamp(Animated.add(seat.isAlreadyOpen, Animated.add(openAllCards, seat.isCurrentUser)), 0, 1)))
+    const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.add(seat.isAlreadyOpen, Animated.add(openAllCards, seat.isCurrentUser)).interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    }))) // Using interpolation becuase diffClamp changes value when openAllCards value changes even when seat.isAlreadyOpen is set to 1
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
