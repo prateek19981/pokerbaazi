@@ -6,9 +6,7 @@ const selfEmojiRadius = 150 * Device.tableScale
 
 export const styles = {
   AnimatedContainer: {
-    display: 'none',
-    position: 'relative',
-    zIndex: 100,
+    position: 'absolute',
     top: Device.tableHeight / 2 - seatEmojiRadius / 2,
     left: Device.tableWidth / 2 - seatEmojiRadius / 2,
     height: seatEmojiRadius,

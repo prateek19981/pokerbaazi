@@ -23,13 +23,6 @@ const Emoji = memo(
     const opacity = useRef(new Animated.Value(0)).current
     const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
 
-    // Using scale here to show and hide lotties instead of setNativeProps because of crash on some android devices.
-    // https://github.com/airbnb/lottie-android/issues/1387
-    // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
-
-    // const scale = useRef(new Animated.Value(0)).current
-    // Cannot use scale animated value, since it is causing issue with touchablility on avatar on android
-
     const anim = useMemo(() => {
       const transform = [{ translateX: point.x }, { translateY: point.y }]
       return {
@@ -51,8 +44,10 @@ const Emoji = memo(
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none', style: { position: 'relative' } })
-      // scale.setValue(0)
+      // Changing zIndex to move behind user avatar
+      // https://github.com/airbnb/lottie-android/issues/1387
+      // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 0 } })
     }).current
 
     const fadeOutEmoji = () => {
@@ -76,8 +71,8 @@ const Emoji = memo(
 
     const showEmoji = useRef(() => {
       opacity.stopAnimation()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      // scale.setValue(1)
+      // Changing zIndex to move in front of user avatar
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 5 } })
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
@@ -89,18 +84,14 @@ const Emoji = memo(
     useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
     return (
       <AnimatedTouchable
-        ref={ref => {
-          emojiAnimatedContainerRef[seatId] = ref
-        }}
+        ref={ref => { emojiAnimatedContainerRef[seatId] = ref }}
         onPress={_onPressEmoji}
         style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
         activeOpacity={1}
       >
         <LottieView
           loop={true}
-          ref={ref => {
-            lottieRef[seatId] = ref
-          }}
+          ref={ref => { lottieRef[seatId] = ref }}
           source={emojiSource.lottieSource}
           stubImage={emojiSource.stubImage}
           style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
