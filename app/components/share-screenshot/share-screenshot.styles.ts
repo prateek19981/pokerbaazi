@@ -54,7 +54,8 @@ export const styles = StyleSheet.create({
   SocialIcon: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 14,
+    marginHorizontal: 2,
+    width: 75
   } as ViewStyle,
 
   ShareButton: {
