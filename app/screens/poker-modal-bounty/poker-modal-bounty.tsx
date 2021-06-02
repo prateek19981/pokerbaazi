@@ -83,7 +83,7 @@ export const PokerModalBounty = memo(
       CaptureShot.captureScreen().then(uri => {
         footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const options = {
-          title: 'Share Title',
+          title: 'PokerBaazi.com',
           url: Device.isAndroid ? 'file://' + uri : uri,
           type: 'image/jpeg',
         }

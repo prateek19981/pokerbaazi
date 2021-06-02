@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './share-screenshot.styles'
 import { ScreenshotShareModalProps } from './share-screenshot.props'
 import { Device, CaptureShot } from '@utils'
@@ -22,6 +22,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     url: '',
     type: 'image/jpeg',
   })
+  const [imageUrl, setImageUrl] = useState(null)
 
   const show = useRef(() => {
     shareScreenshotModalRef.current.show()
@@ -34,6 +35,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   const captureScreenshot = useRef(async () => {
     CaptureShot.captureScreen().then(uri => {
       shareOptions.current.url = Device.isAndroid ? 'file://' + uri : uri
+      setImageUrl(shareOptions.current.url)
       show()
     })
   }).current
@@ -60,10 +62,10 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
           photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
         })
       }
+    }).catch(err => {
+      Alert.alert('Facebook app is not installed')
+      err && console.log(err)
     })
-      .catch(err => {
-        err && console.log(err)
-      })
   }).current
 
   const shareScreenshotWhatsapp = useRef(() => {
@@ -95,7 +97,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
             <Text style={styles.ShareHelperText}>You just took a screenshot. Share this with your friends</Text>
           </View>
           <View style={styles.ShareBodyContainer}>
-            <CustomImage resizeMode='contain' source={{ uri: shareOptions.current.url }} style={styles.Screenshot} />
+            <CustomImage resizeMode='contain' source={{ uri: imageUrl }} style={styles.Screenshot} />
             <View style={styles.ShareSocialMediaContainer}>
               <View style={styles.ShareSocialMediaRowContainer}>
                 <TouchableOpacity onPress={shareScreenshotFacebook} style={styles.SocialIcon}>
