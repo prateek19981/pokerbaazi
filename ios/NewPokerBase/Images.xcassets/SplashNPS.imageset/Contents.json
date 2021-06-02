@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "app_splash.png",
+      "filename" : "splash_nps.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "app_splash@2x.png",
+      "filename" : "splash_nps@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "app_splash@3x.png",
+      "filename" : "splash_nps@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
