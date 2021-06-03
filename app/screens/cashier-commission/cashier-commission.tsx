@@ -250,7 +250,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
           { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
           { info: 'Fee', value: addCommasToNumber(fee) },
-          { info: 'TDS - On withdrawing more than 10,000 of winnings', value: addCommasToNumber(tds) },
+          { info: 'TDS - TDS applicable on winnings', value: addCommasToNumber(tds) },
           { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' }
         ]}
         buttons={[{ actionText: 'PROCEED', action: onTdsProceed, style: { button: {}, text: {} } }]}
