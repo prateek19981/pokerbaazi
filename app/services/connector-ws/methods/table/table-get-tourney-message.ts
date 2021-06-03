@@ -100,6 +100,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentFinished`)
 
+      this.fireAnimationEvent('table-deal-making-action-hide', {})
+
     } else if (messageId === 305) {
       gameState.gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.breakStarting`)

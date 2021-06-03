@@ -16,12 +16,15 @@ import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { withEnvironment } from '../../models/extensions/with-environment'
 
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
 const UserStore = types
   .model('UserDetailsStore', {
-  }).extend(withRootStore)
+  })
+  .extend(withEnvironment)
+  .extend(withRootStore)
   .volatile(() => ({
     personalInformation: {
       email: '',
