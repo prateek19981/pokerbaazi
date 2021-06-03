@@ -156,12 +156,12 @@ module.exports = {
   },
   APP_SPECIAL_SERIES: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    seriesFileName: 'special-series/special-series-config-v2.json',
+    seriesFileName: 'special-series/special-series-config-v3.json',
     timeout: 5000,
   },
   APP_IMPS_SERIES: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    seriesFileName: 'special-series/special-series-2-config-v2.json',
+    seriesFileName: 'special-series/special-series-2-config-v3.json',
     timeout: 5000,
   },
   APP_REMOTE_MAINTENANCE: {

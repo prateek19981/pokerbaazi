@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react'
-import { Device } from '@utils'
+import { deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { AudioPlayerComponent, CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './schedule.style'
 import { useStores } from '@models'
-import { Animated, SectionList, Text, View } from 'react-native'
+import { Animated, SectionList, Text, TouchableOpacity, View } from 'react-native'
 import { ScheduleListItem } from './components/list-item'
 import { colors, Icon } from '@theme'
 import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
+import { useNavigation } from '@react-navigation/core'
 
 const filters = [
   { title: 'schedule', name: 'Schedule' },
@@ -20,10 +21,15 @@ export interface SpecialSeriesScheduleProps {}
 
 export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = observer(() => {
   const store = useStores()
+  const navigation = useNavigation()
   const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
   const schedule = tabsInfo?.schedule
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'schedule' ? 1 : 0))).current
   const [filterSelected, setFilter] = useState('schedule')
+
+  const MAIN_BANNER_WIDTH_ASPECT_RATIO = schedule?.mainBanner?.width / schedule?.mainBanner?.height
+  const MAIN_BANNER_WIDTH = Device.screenWidth
+  const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
   const renderListItem = ({ item, index }) => {
     return (
@@ -90,11 +96,16 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
         <LoadProgress visible />
       ) : (
         <>
-          <CustomImage
-            resizeMode={'contain'}
-            style={styles.MainBanner}
-            source={{ uri: schedule.mainBannerUri }}
-          />
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, true)}
+          >
+            <CustomImage
+              resizeMode={'contain'}
+              style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
+              source={{ uri: schedule.mainBanner?.uri }}
+            />
+          </TouchableOpacity>
           <View style={styles.FilterButtonsView}>
             {filters.map(({ title, name }, index) => {
               const animatedValue = buttons[index]

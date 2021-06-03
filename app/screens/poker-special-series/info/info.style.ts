@@ -2,14 +2,9 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const MAIN_BANNER_WIDTH_ASPECT_RATIO = 375 / 470
-const MAIN_BANNER_WIDTH = Device.screenWidth
-const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
-
-const SECONDARY_BANNER_WIDTH_ASPECT_RATIO = 1020 / 510
-const SECONDARY_BANNER_MARGIN_HORIZONTAL = 35
-const SECONDARY_BANNER_WIDTH = Device.screenWidth - SECONDARY_BANNER_MARGIN_HORIZONTAL
-const SECONDARY_BANNER_HEIGHT = SECONDARY_BANNER_WIDTH / SECONDARY_BANNER_WIDTH_ASPECT_RATIO
+const SECONDARY_BANNER_MARGIN_HORIZONTAL = 20
+export const SECONDARY_BANNER_WIDTH = Device.screenWidth - (2 * SECONDARY_BANNER_MARGIN_HORIZONTAL)
+export const SECONDARY_BANNER_HORIZONTAL_WIDTH = 280
 
 export const styles = StyleSheet.create({
 
@@ -35,17 +30,15 @@ export const styles = StyleSheet.create({
     paddingBottom: 70,
   } as ViewStyle,
 
-  MainBanner: {
-    resizeMode: 'contain',
-    height: MAIN_BANNER_HEIGHT,
-    width: MAIN_BANNER_WIDTH,
-  } as ImageStyle,
-
   SecondaryBanner: {
     resizeMode: 'contain',
     marginHorizontal: SECONDARY_BANNER_MARGIN_HORIZONTAL,
-    height: SECONDARY_BANNER_HEIGHT,
-    width: SECONDARY_BANNER_WIDTH,
+    marginBottom: 20,
+  } as ImageStyle,
+
+  SecondaryBannerHorizontal: {
+    resizeMode: 'contain',
+    marginLeft: SECONDARY_BANNER_MARGIN_HORIZONTAL,
     marginBottom: 20,
   } as ImageStyle,
 
@@ -79,6 +72,29 @@ export const styles = StyleSheet.create({
   Banner: {
     height: 200,
     marginHorizontal: 20
-  }
+  },
+
+  BannerScrollableContainer: {
+    flex: 1,
+    marginVertical: 8,
+  } as ViewStyle,
+
+  BannerScrollableView: {
+    marginRight: 20,
+  } as ViewStyle,
+
+  BannerMainTitle: {
+    color: colors.palette.white,
+    fontSize: 18,
+    marginHorizontal: SECONDARY_BANNER_MARGIN_HORIZONTAL,
+    marginVertical: 4,
+  } as TextStyle,
+
+  BannerSubTitle: {
+    color: colors.palette.whiteAD,
+    fontSize: 14,
+    marginHorizontal: SECONDARY_BANNER_MARGIN_HORIZONTAL,
+    marginBottom: 10,
+  } as TextStyle,
 
 })

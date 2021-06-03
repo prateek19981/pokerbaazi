@@ -1,6 +1,6 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { Animated, FlatList, Text, View } from 'react-native'
+import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
+import { Animated, FlatList, Text, View, TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { AudioPlayerComponent, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './leaderboard.style'
@@ -31,6 +31,10 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   const initialFilter = segments?.[0].filterTitle
   const buttons = useRef([new Animated.Value(1)])
   const [filterSelected, setFilter] = useState(initialFilter)
+
+  const MAIN_BANNER_WIDTH_ASPECT_RATIO = leaderboard?.mainBanner?.width / leaderboard?.mainBanner?.height
+  const MAIN_BANNER_WIDTH = Device.screenWidth
+  const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
   const renderItem = useCallback((item, index) => {
     const isNaN = Number.isNaN(Number(item.prize))
@@ -114,12 +118,17 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
         <LoadProgress visible />
       ) : (
         <>
-          {leaderboard?.mainBannerUri && (
-            <CustomImage
-              resizeMode={'contain'}
-              style={styles.MainBanner}
-              source={{ uri: leaderboard.mainBannerUri }}
-            />
+          {leaderboard?.mainBanner?.uri && (
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, true)}
+            >
+              <CustomImage
+                resizeMode={'contain'}
+                style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
+                source={{ uri: leaderboard.mainBanner?.uri }}
+              />
+            </TouchableOpacity>
           )}
           <View style={styles.FilterButtonsView}>
             {segments.map((segment, index) => {

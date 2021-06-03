@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Device, images } from '@utils'
+import { Device, images, deeplinkNavigate } from '@utils'
 import { observer } from 'mobx-react-lite'
 import {
   AudioPlayerComponent,
@@ -12,7 +12,7 @@ import {
   Button
 } from '@components'
 import { styles } from './offers.style'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, Text, View, TouchableOpacity } from 'react-native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Tooltip } from '../../../components/tooltip/tooltip'
@@ -34,6 +34,10 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
   const offers = tabsInfo?.offers
   const { personalInformation } = store.UserStore
+
+  const MAIN_BANNER_WIDTH_ASPECT_RATIO = offers?.mainBanner?.width / offers?.mainBanner?.height
+  const MAIN_BANNER_WIDTH = Device.screenWidth
+  const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
   const applyForCoupan = (offer) => {
     store.PaymentStore.updateMinDepositForApplyiedCode(Number(offer.minimumDeposit))
@@ -165,12 +169,17 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
         <LoadProgress visible />
       ) : (
         <>
-          {offers?.mainBannerUri && (
-            <CustomImage
-              resizeMode={'contain'}
-              style={styles.MainBanner}
-              source={{ uri: offers.mainBannerUri }}
-            />
+          {offers?.mainBanner?.uri && (
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, true)}
+            >
+              <CustomImage
+                resizeMode={'contain'}
+                style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
+                source={{ uri: offers.mainBanner?.uri }}
+              />
+            </TouchableOpacity>
           )}
           <FlatList
             data={offers?.items || []}
