@@ -7,9 +7,9 @@ export const styles = StyleSheet.create({
     display: 'none',
     position: 'relative',
     bottom: 70 * Device.tableScale,
-    right: 0 * Device.tableScale,
+    right: 0,
     alignItems: 'center',
-    zIndex: 11,
+    zIndex: 2,
     flexDirection: 'row',
     paddingLeft: 15,
     justifyContent: 'flex-end'
