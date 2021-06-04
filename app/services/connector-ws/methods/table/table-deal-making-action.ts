@@ -4,7 +4,17 @@ function processDealMakingStatus(this: TableConnector, response: any) {
   const source = response.classObj
   const dealMakingInfo: any = { }
 
-  dealMakingInfo.deals = source.deals.map((dealItem) => ({ ...dealItem, isCurrentUser: dealItem.userId === source.userId }))
+  dealMakingInfo.deals = source.deals.map((dealItem) => ({
+    isCurrentUser: dealItem.userId === source.userId,
+    icm: this.parseInt(dealItem.icm),
+    chips: this.parseInt(dealItem.chips),
+    payout: this.parseInt(dealItem.payout),
+    rank: this.parseInt(dealItem.rank),
+    dealStatus: this.parseBool(dealItem.dealStatus),
+    userName: this.parseString(dealItem.userName),
+    userId: this.parseInt(dealItem.userId)
+  }))
+  dealMakingInfo.deals.sort((a, b) => a.rank > b.rank ? 1 : -1)
   dealMakingInfo.dealAccepted = this.parseBool(source.dealAccepted)
   dealMakingInfo.buttonType = this.parseInt(source.buttonType)
   dealMakingInfo.remainingSeconds = this.parseInt(source.remainingSeconds)

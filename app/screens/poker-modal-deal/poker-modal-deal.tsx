@@ -91,7 +91,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     circularProgressRef.current && circularProgressRef.current.animate(100 * value / totalProgressValue.current, 500)
   }).current
 
-  const show = useRef((data) => {
+  const updateData = (data) => {
     const { deals, dealAccepted, buttonType, remainingSeconds } = data
     setDealsData(deals)
     setButtonType(buttonType)
@@ -102,6 +102,10 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       }
       setCountDown(remainingSeconds)
     }
+  }
+
+  const show = useRef((data) => {
+    updateData(data)
     swipeModalRef.current && swipeModalRef.current.show()
   }).current
 
@@ -113,8 +117,6 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const onBackdropPress = useRef(() => {
     isBackdropPressEnabled.current && hide()
   }).current
-
-  useImperativeHandle(ref, () => ({ show, hide }))
 
   const fieldHeader = useRef(() => {
     return (
@@ -171,6 +173,8 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     table.c.agreeDealMaking(false)
     hide()
   }, [])
+
+  useImperativeHandle(ref, () => ({ show, hide, updateData }))
 
   return (
     <SwipeModal

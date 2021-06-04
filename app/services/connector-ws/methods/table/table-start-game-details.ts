@@ -463,8 +463,10 @@ function processStartGame(this: TableConnector, response: any) {
   if (this.isTourney) {
     if (dealMakingInfo.isDealMaking) {
       this.fireAnimationEvent('table-deal-making-action-show', dealMakingInfo)
+      this.fireAnimationEvent('table-deal-making-get-data', {})
     } else {
       this.fireAnimationEvent('table-deal-making-action-hide', dealMakingInfo)
+      this.fireAnimationEvent('table-deal-making-list-hide', {})
     }
   }
 

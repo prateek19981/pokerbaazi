@@ -58,6 +58,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tableClosed`)
 
+      this.fireAnimationEvent('table-deal-making-action-hide', {})
+      this.fireAnimationEvent('table-deal-making-list-hide', {})
+
     } else if (messageId === 303) {
 
       const bigBlind = convertNumberToCommasKLC(this.parseInt(source.bigBlind), true, false, true)
@@ -101,6 +104,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentFinished`)
 
       this.fireAnimationEvent('table-deal-making-action-hide', {})
+      this.fireAnimationEvent('table-deal-making-list-hide', {})
 
     } else if (messageId === 305) {
       gameState.gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
@@ -198,6 +202,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   if (gameState.showTourneyBreak) {
     this.fireAnimationEvent('table-tourney-break-show', gameState)
     this.fireAnimationEvent('table-tourney-message-hide', hideMessageState) // Hiding message with id 305
+    this.fireAnimationEvent('table-deal-making-list-hide', {})
 
     // Set tourney timer
     if (gameState.tourneyBreakTimer) {
@@ -210,6 +215,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
   // Show tourney winner
   if (gameState.showTourneyWinner) {
     this.fireAnimationEvent('table-tourney-winner-show', gameState)
+    this.fireAnimationEvent('table-deal-making-action-hide', {})
+    this.fireAnimationEvent('table-deal-making-list-hide', {})
   }
 
 }

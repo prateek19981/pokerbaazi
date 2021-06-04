@@ -25,7 +25,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
     }).current
 
     const handleDealModal = useCallback(() => {
-      table.c.getDealMakingData()
+      table.c.getDealMakingData(true)
     }, [])
 
     useImperativeHandle(ref, () => ({ show, hide }))

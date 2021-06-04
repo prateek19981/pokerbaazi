@@ -182,6 +182,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (event === 'table-connect' || syncTable) {
         resetTime = null
         blocks.openCards.current && blocks.openCards.current.reset(null)
+        modals.dealAction.current && modals.dealAction.current.hide()
+        modals.deal.current && modals.deal.current.hide()
       } else {
         blocks.openCards.current && blocks.openCards.current.reset(0)
       }
@@ -643,6 +645,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.buyIn.current && modals.buyIn.current.hide()
     }
 
+    else if (event === 'table-deal-making-get-data') {
+      table.c.getDealMakingData(false)
+    }
+
     else if (event === 'table-deal-making-action-show') {
       modals.dealAction.current && modals.dealAction.current.show()
     }
@@ -653,6 +659,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-making-list-show') {
       modals.deal.current && modals.deal.current.show(params)
+    }
+
+    else if (event === 'table-deal-making-list-update') {
+      modals.deal.current && modals.deal.current.updateData(params)
     }
 
     else if (event === 'table-deal-making-list-hide') {
