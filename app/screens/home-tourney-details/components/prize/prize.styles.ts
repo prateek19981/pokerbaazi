@@ -122,7 +122,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   IconHeaderStyle: {
-    marginLeft: 5,
+    marginLeft: -5,
     marginRight: 5,
     height: 19,
     width: 19,
@@ -162,6 +162,7 @@ export const styles = StyleSheet.create({
   ContainerCentered: {
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   HeaderSecondContentContainer: {

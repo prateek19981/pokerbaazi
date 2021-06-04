@@ -17,9 +17,6 @@ enum MESSAGE_ID {
  BUBBLE = 311,
  IN_THE_MONEY = 315,
  DEAL_IN_PROGRESS = 322,
- DEAL_SUCCESSFUL_TOURNEY_FINISH = 323,
- DEAL_UNSUCCESSFUL = 324,
- DEAL_SUCCESSFUL = 325,
  SERVER_MAINTENANCE = 1
 }
 
@@ -28,9 +25,6 @@ const image = {
   [MESSAGE_ID.NO_RANK]: images['image_no_money'],
   [MESSAGE_ID.IN_THE_MONEY]: images['image_in_the_money'],
   [MESSAGE_ID.DEAL_IN_PROGRESS]: images['image_deal_icon'],
-  [MESSAGE_ID.DEAL_SUCCESSFUL]: images['image_deal_icon'],
-  [MESSAGE_ID.DEAL_UNSUCCESSFUL]: images['image_deal_icon'],
-  [MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH]: images['image_deal_icon']
 }
 
 export const PokerModalTourneyMessage = memo(
@@ -64,7 +58,7 @@ export const PokerModalTourneyMessage = memo(
     }
 
     const styleUpdates = (messageId) => {
-      if ([MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.DEAL_SUCCESSFUL, MESSAGE_ID.DEAL_UNSUCCESSFUL, MESSAGE_ID.SERVER_MAINTENANCE, MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH].includes(messageId)) {
+      if ([MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.SERVER_MAINTENANCE].includes(messageId)) {
         imageRef.current && imageRef.current.setNativeProps({ style: { height: 50, width: 50 } })
         messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 10 } })
         messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 10 } })
@@ -111,10 +105,7 @@ export const PokerModalTourneyMessage = memo(
           maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'flex' } })
           break
         }
-        case MESSAGE_ID.DEAL_IN_PROGRESS:
-        case MESSAGE_ID.DEAL_SUCCESSFUL:
-        case MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH:
-        case MESSAGE_ID.DEAL_UNSUCCESSFUL: {
+        case MESSAGE_ID.DEAL_IN_PROGRESS: {
           break
         }
         default: {
@@ -134,7 +125,7 @@ export const PokerModalTourneyMessage = memo(
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: 110 } })
       }
 
-      if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY, MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.DEAL_SUCCESSFUL, MESSAGE_ID.DEAL_UNSUCCESSFUL, MESSAGE_ID.DEAL_SUCCESSFUL_TOURNEY_FINISH].includes(data.id)) {
+      if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY, MESSAGE_ID.DEAL_IN_PROGRESS].includes(data.id)) {
         imageRef.current && imageRef.current.setNativeProps({ source: image[data.id], style: { display: 'flex' } })
       } else {
         imageRef.current && imageRef.current.setNativeProps({ style: { display: 'none' } })

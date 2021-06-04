@@ -31,7 +31,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
     useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
-      <TouchableOpacity ref={containerRef} style={styles.ButtonDeal} onPress={handleDealModal}>
+      <TouchableOpacity activeOpacity={0.6} ref={containerRef} style={styles.ButtonDeal} onPress={handleDealModal}>
         <CustomImage
           style={styles.ButtonDealGlowImage}
           source={images['image_table_switch_active']}

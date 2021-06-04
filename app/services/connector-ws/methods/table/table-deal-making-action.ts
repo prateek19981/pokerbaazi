@@ -7,6 +7,7 @@ function processDealMakingStatus(this: TableConnector, response: any) {
   dealMakingInfo.deals = source.deals.map((dealItem) => ({ ...dealItem, isCurrentUser: dealItem.userId === source.userId }))
   dealMakingInfo.dealAccepted = this.parseBool(source.dealAccepted)
   dealMakingInfo.buttonType = this.parseInt(source.buttonType)
+  dealMakingInfo.remainingSeconds = this.parseInt(source.remainingSeconds)
 
   this.fireAnimationEvent('table-deal-making-list-show', dealMakingInfo)
 }

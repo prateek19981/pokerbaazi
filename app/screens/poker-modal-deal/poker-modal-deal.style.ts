@@ -54,6 +54,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RejectButtonContainer: {
+    alignItems: 'center'
   } as ViewStyle,
 
   ButtonReject: {
@@ -69,12 +70,37 @@ export const styles = StyleSheet.create({
     fontSize: 12
   } as TextStyle,
 
+  DealInfoText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    marginTop: 5,
+  } as ViewStyle,
+
   HeaderSpace: {
     flex: 1,
     alignItems: 'flex-end',
     justifyContent: 'center',
     marginRight: 16
   } as ViewStyle,
+
+  TimerContainer: {
+    alignItems: 'flex-start',
+    paddingLeft: 16
+  } as ViewStyle,
+
+  ProgressNumber: {
+    color: colors.palette.white,
+    fontSize: 18,
+    textAlign: 'center',
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    padding: 0,
+    includeFontPadding: false
+  } as TextStyle,
 
   HeaderText: {
     color: colors.palette.white,

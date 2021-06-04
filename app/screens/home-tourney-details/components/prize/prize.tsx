@@ -83,22 +83,17 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 <CustomImage source={images['image_goblet']} style={styles.IconHeaderStyle} />
                 <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
               </View>
+              <View style={styles.PrizePoolContainer}>
+                <Text style={styles.TextMinion}>Prize Pool</Text>
+              </View>
             </View>
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <CustomImage source={images['image_user']} style={styles.IconHeaderStyle} />
                 <Text style={styles.TextHeadline}>{prizeList?.length || 0}</Text>
               </View>
-            </View>
-          </View>
-          <View style={styles.RowContainer}>
-            <View style={styles.PrizePoolContainer}>
-              <Text style={styles.TextMinion}>Prize Pool</Text>
-            </View>
-            <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Text style={styles.TextMinion}>Places Paid</Text>
-                <Icon name={'healp'} size={19} color={colors.palette.lightblue} style={styles.IconHeaderStyle} />
               </View>
             </View>
           </View>

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
-import { CheckboxButtonGlow, SwipeModal } from '@components'
+import { CheckboxButtonGlow, CustomAnimatedCircularProgress, SwipeModal } from '@components'
 import { View, Text, TextInput } from 'react-native'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
@@ -19,6 +19,10 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const glowButtonRef = useRef(null)
   const dealAcceptedState = useRef(false)
   const isBackdropPressEnabled = useRef(true)
+  const circularProgressRef = useRef(null)
+  const countDownRef = useRef(null)
+  const countDownContainerRef = useRef(null)
+  const totalProgressValue = useRef(0)
 
   const rowsData = []
   for (let i = 1; i < maximumPlayer; i++) {
@@ -65,10 +69,13 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const setButtonType = (buttonType) => {
     if (buttonType === 1) {
       isBackdropPressEnabled.current = true
+      countDownContainerRef.current && countDownContainerRef.current.setNativeProps({ display: 'none' })
       agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'flex' })
       rejectDealButton.current && rejectDealButton.current.setNativeProps({ display: 'none' })
     } else if (buttonType === 2) {
+      table.c.fireAnimationEvent('table-deal-making-action-hide', {})
       isBackdropPressEnabled.current = false
+      countDownContainerRef.current && countDownContainerRef.current.setNativeProps({ display: 'flex' })
       agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'none' })
       rejectDealButton.current && rejectDealButton.current.setNativeProps({ display: 'flex' })
     }
@@ -79,15 +86,27 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     glowButtonRef.current && glowButtonRef.current.toggleCheck(dealAccepted)
   }
 
+  const setCountDown = useRef(value => {
+    countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
+    circularProgressRef.current && circularProgressRef.current.animate(100 * value / totalProgressValue.current, 500)
+  }).current
+
   const show = useRef((data) => {
-    const { deals, dealAccepted, buttonType } = data
+    const { deals, dealAccepted, buttonType, remainingSeconds } = data
     setDealsData(deals)
     setButtonType(buttonType)
     toggleDealAccepted(dealAccepted)
+    if (buttonType === 2) {
+      if (totalProgressValue.current === 0) {
+        totalProgressValue.current = remainingSeconds
+      }
+      setCountDown(remainingSeconds)
+    }
     swipeModalRef.current && swipeModalRef.current.show()
   }).current
 
   const hide = useRef(() => {
+    totalProgressValue.current = 0
     swipeModalRef.current && swipeModalRef.current.hide()
   }).current
 
@@ -166,7 +185,28 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.HeaderSpace}/>
+          <View style={[styles.HeaderSpace, styles.TimerContainer]}>
+            <View ref={countDownContainerRef} style={{ height: 30 }}>
+              <CustomAnimatedCircularProgress
+                ref={circularProgressRef}
+                rotation={0}
+                size={30}
+                width={2}
+                fill={100}
+                prefill={100}
+                tintColor={colors.palette.blue06}
+                backgroundColor={colors.palette.black}
+              />
+              <TextInput
+                ref={countDownRef}
+                style={styles.ProgressNumber}
+                textAlignVertical={'center'}
+                editable={false}
+                defaultValue={'9'}
+                underlineColorAndroid={null}
+              />
+            </View>
+          </View>
           <Text style={styles.HeaderText}>Deal Making</Text>
           <View style={styles.HeaderSpace}>
             <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
@@ -185,14 +225,14 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
               titleStyle={styles.ButtonText}
             />
           </View>
-          <View ref={rejectDealButton}>
+          <View ref={rejectDealButton} style={styles.RejectButtonContainer}>
             <Button
               title={'Reject Deal'}
-              containerStyle={styles.RejectButtonContainer}
               buttonStyle={styles.ButtonReject}
               titleStyle={styles.RejectButtonText}
               onPress={onRejectDeal}
             />
+            <Text style={styles.DealInfoText}>Deal will be auto accepted unless you reject it</Text>
           </View>
         </View>
       </View>

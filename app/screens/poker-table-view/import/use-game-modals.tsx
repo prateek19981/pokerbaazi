@@ -22,6 +22,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { Sentry } from '@services'
 import { PokerModalDealAction } from '../../poker-modal-deal-action/poker-modal-deal-action'
 import { PokerModalDeal } from '../../poker-modal-deal/poker-modal-deal'
+import { PokerModalDealMessage } from '../../poker-modal-deal-message/poker-modal-deal-message'
 
 interface Blocks {
   show: (arg1?) => void
@@ -51,6 +52,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     buyIn: useRef<Blocks>(null),
     dealAction: useRef<Blocks>(null),
     deal: useRef<Blocks>(null),
+    dealMessage: useRef<Blocks>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -90,6 +92,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
       {config.ENABLED_MODALS.pokerModalBuyIn && !isTourney && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
 
+      {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
       {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table}/>}
       {config.ENABLED_MODALS.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}

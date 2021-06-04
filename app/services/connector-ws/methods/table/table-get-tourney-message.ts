@@ -157,25 +157,22 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.countDown = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
     } else if (messageId === 323) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
-      gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.headerLabel = ''
-      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tourneyFinishOnDealSuccessful`)
-      gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.countDown = ''
+      this.fireAnimationEvent('table-deal-making-message-show', {
+        id: messageId,
+        message: translate(`tableTourneyMessages.tourneyFinishOnDealSuccessful`)
+      })
     } else if (messageId === 324) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
-      gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.headerLabel = ''
-      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.dealUnsuccessful`)
-      gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.countDown = ''
+      this.fireAnimationEvent('table-deal-making-message-show', {
+        id: messageId,
+        message: translate(`tableTourneyMessages.dealUnsuccessful`)
+      })
     } else if (messageId === 325) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
-      gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.headerLabel = ''
-      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.dealSuccessful`)
-      gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.countDown = ''
+      this.fireAnimationEvent('table-deal-making-message-show', {
+        id: messageId,
+        message: translate(`tableTourneyMessages.dealSuccessful`)
+      })
     } else if (messageId === 317) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.multidayLastLevel`)

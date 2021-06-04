@@ -260,6 +260,7 @@ export const palette = {
   red121: '#BC2121',
   redA80: '#A8040A',
   redFFF: '#FFF7F7',
+  redCCC: '#F8CCCC',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',
