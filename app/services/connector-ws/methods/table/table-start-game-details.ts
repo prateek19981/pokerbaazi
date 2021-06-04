@@ -395,6 +395,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.gameLevel = gameLevel
   gameState.handStrength = handStrength
   gameState.timestamp = null
+  gameState.isDealMaking = dealMakingInfo.isDealMaking
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

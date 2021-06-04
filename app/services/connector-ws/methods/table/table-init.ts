@@ -808,6 +808,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameHandId = gameHandId
   gameState.tableThemeId = tableThemeInfo.tableThemeId
   gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
+  gameState.isDealMaking = dealMakingInfo.isDealMaking
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed

@@ -646,7 +646,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-making-get-data') {
-      table.c.getDealMakingData(false)
+      const isDealMaking = gameState.state?.isDealMaking
+      if (isDealMaking) {
+        table.c.getDealMakingData(false)
+      }
     }
 
     else if (event === 'table-deal-making-action-show') {
@@ -666,7 +669,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-making-list-hide') {
-      modals.deal.current && modals.deal.current.hide()
+      modals.deal.current && modals.deal.current.hide(params)
     }
 
     else if (event === 'table-deal-making-message-show') {

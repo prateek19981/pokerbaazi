@@ -359,4 +359,6 @@ export interface PokerTableState {
   tableThemeId: number
 
   finalTableThemeId: number
+
+  isDealMaking: boolean
 }

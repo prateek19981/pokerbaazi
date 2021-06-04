@@ -202,7 +202,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
   if (gameState.showTourneyBreak) {
     this.fireAnimationEvent('table-tourney-break-show', gameState)
     this.fireAnimationEvent('table-tourney-message-hide', hideMessageState) // Hiding message with id 305
-    this.fireAnimationEvent('table-deal-making-list-hide', {})
+    if (source.remainingMinutes >= 5) {
+      this.fireAnimationEvent('table-deal-making-get-data', {})
+    }
 
     // Set tourney timer
     if (gameState.tourneyBreakTimer) {

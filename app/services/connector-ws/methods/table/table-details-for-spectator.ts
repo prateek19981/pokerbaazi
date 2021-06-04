@@ -335,6 +335,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
+  gameState.isDealMaking = dealMakingInfo.isDealMaking
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

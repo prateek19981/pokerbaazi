@@ -41,8 +41,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       if (deals[index]) {
         row.ref.current.setNativeProps({ display: 'flex' })
         row.info && row.info.map((cell) => {
+          const isNumberValue = ['chips', 'payout', 'icm'].includes(cell.label)
           let value = deals[index]?.[cell.label]
-          if (['chips', 'payout', 'icm'].includes(cell.label)) {
+          if (isNumberValue) {
             value = convertNumberToCommasKLC(value, false, true)
           }
           if (cell.label === 'dealStatus') {
@@ -55,7 +56,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
             }
           } else {
             cell.ref.current.setNativeProps({
-              text: `${value || ''}`,
+              text: `${value || (isNumberValue ? 0 : '')}`,
               color: deals[index]['isCurrentUser'] ? colors.palette.yellow85 : colors.palette.white
             })
           }
