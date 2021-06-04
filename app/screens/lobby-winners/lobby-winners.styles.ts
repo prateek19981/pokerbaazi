@@ -33,7 +33,8 @@ export const styles = StyleSheet.create({
   InnerCard: {
     width: 90,
     margin: 6,
-    backgroundColor: colors.palette.greyF5
+    backgroundColor: colors.palette.greyF5,
+    paddingTop: 4
   } as ViewStyle,
 
   TourneyAmount: {
@@ -87,7 +88,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
-    marginTop: 4
   } as TextStyle,
 
   UserName: {
@@ -129,6 +129,42 @@ export const styles = StyleSheet.create({
   FooterLoader: {
     marginTop: 20,
     alignItems: 'center'
+  } as ViewStyle,
+
+  RankContainer: {
+    flexDirection: 'row',
+    paddingLeft: 5,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TooltipContainer: {
+    alignItems: 'center',
+    marginLeft: -5,
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 4.5,
+    zIndex: 1,
+    padding: 5
+  } as ViewStyle,
+
+  TooltipText: {
+    fontSize: 10,
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    lineHeight: 15,
+    color: colors.palette.grey3B
+  } as TextStyle,
+
+  DealDoneContainer: {
+    alignSelf: 'center',
+    marginLeft: 6
   } as ViewStyle,
 
 })

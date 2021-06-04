@@ -13,6 +13,7 @@ const WinnersList = types.model('WinnersList', {
   rank: types.maybeNull(types.number),
   amount: types.number,
   image: types.number,
+  dealDone: types.boolean,
 })
 const TorneyWinners = types
   .model('TorneyWinners', {

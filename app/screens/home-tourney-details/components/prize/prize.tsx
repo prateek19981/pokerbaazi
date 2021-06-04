@@ -10,6 +10,7 @@ import { convertNumberToCommasKLC, images, fixedToDecimal, CustomSvg } from '@ut
 
 import { CardView, CustomImage } from '@components'
 import { useNavigation } from '@react-navigation/core'
+import { Tooltip } from '../../../../components/tooltip/tooltip'
 
 const ITEMS_HEIGHT = 59
 
@@ -27,6 +28,10 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const onItemPress = useRef(item => {
     navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
   }).current
+
+  const renderPopover = () => (
+    <Text style={styles.TooltipText}>A Deal was successfully made between the players on the final table</Text>
+  )
 
   const renderItem = useCallback(({ item }) => {
     const winPercent = `(${fixedToDecimal((Number(item.amount) / Number(prizeAmount)) * 100, 2, false)}%)`
@@ -48,6 +53,23 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           <View style={styles.SecondItemRowContent}>
             <Text style={styles.TextPrimary}>{item.userName || '-'}</Text>
           </View>
+
+          <View style={styles.DealDone} >
+            <Tooltip
+              closeOnlyOnBackdropPress={true}
+              skipAndroidStatusBar={true}
+              pointerColor={colors.palette.white}
+              containerStyle={styles.TooltipContainer}
+              backgroundColor={colors.palette.white}
+              overlayColor={colors.palette.transparent}
+              popover={renderPopover()}
+              height={63}
+              width={139}
+            >
+              {item.dealDone && <CustomImage source={images['image_deal_icon']} height={16} width={16} /> }
+            </Tooltip>
+          </View>
+
           {isTicket
             ? (
               <View style={styles.ThirdItemRowContent}>

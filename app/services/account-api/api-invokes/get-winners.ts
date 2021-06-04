@@ -40,6 +40,7 @@ export class GetWinners implements BaseApiHandler {
             rank: item.rank,
             userName: item.username,
             winnerId: item.winner_id,
+            dealDone: item.deal_making_accepted || false
           }
         })
       }

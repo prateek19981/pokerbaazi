@@ -209,4 +209,32 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
+
+  DealDone: {
+    justifyContent: 'center',
+    marginRight: 10
+  } as ViewStyle,
+
+  TooltipContainer: {
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.5,
+    shadowRadius: 6,
+    elevation: 3.45,
+    zIndex: 3,
+    padding: 5
+  } as ViewStyle,
+
+  TooltipText: {
+    fontSize: 10,
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    lineHeight: 15,
+    color: colors.palette.grey3B
+  } as TextStyle
 })

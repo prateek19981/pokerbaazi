@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import {
   View,
@@ -13,9 +13,11 @@ import { styles } from '../lobby-winners/lobby-winners.styles'
 import { CardView, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import TotalPrize from './assets/prize/total-prize.svg'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import moment from 'moment'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { colors } from '@theme'
 
 export interface LobbyWinners {}
 
@@ -38,6 +40,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
+  const refer = useRef(false)
 
   const fetch = async (ScreenID, offset = 0, limit = 10) => {
     await fetchHeader(ScreenID, offset, limit)
@@ -87,6 +90,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     }
   }
 
+  const renderPopover = () => (
+    <Text style={styles.TooltipText}>A Deal was successfully made between the players on the final table</Text>
+  )
+
   const tourneyWinners = useCallback(({ item, index }) => {
     return (
       <CardView style={styles.Margin}>
@@ -114,10 +121,29 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                       winnerId: item.winnerId,
                       userName: item.userName,
                     })}>
-                    <View style={styles.PH}>
+                    <View style={styles.RankContainer}>
                       <Text style={styles.Rank}>
                           Rank #{item.rank}
                       </Text>
+
+                      <View style={styles.DealDoneContainer} >
+                        <Tooltip
+                          closeOnlyOnBackdropPress={true}
+                          skipAndroidStatusBar={true}
+                          pointerColor={colors.palette.white}
+                          containerStyle={styles.TooltipContainer}
+                          backgroundColor={colors.palette.white}
+                          overlayColor={colors.palette.transparent}
+                          popover={renderPopover()}
+                          height={63}
+                          width={139}
+                        >
+                          {item.dealDone && <CustomImage source={images['image_deal_icon']} height={16} width={16} />}
+                        </Tooltip>
+                      </View>
+                    </View>
+                    <View style={styles.PH}>
+
                       <Text style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
                         {item.userName}
                       </Text>

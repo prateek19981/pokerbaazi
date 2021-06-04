@@ -22,6 +22,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       userName: this.parseString(winner.userName),
       userId: this.parseInt(winner.userId),
       amount: this.parseFloat(winner.prizeDetails?.split(' ')[0]),
+      dealDone: this.parseBool(winner.dealMakingProcessed)
     }))
   } else {
     data.prizeList = source.tournamentPriceList.map(prize => ({
