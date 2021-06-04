@@ -41,7 +41,7 @@ export const Summary = observer((props: SummaryProps) => {
 })
 
 const HandRecord = (props) => {
-  const { playerCards, position, username, winLoss, winType } = props
+  const { playerCards, position, username, winLoss, winType, isMuckEnabled } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   return (
     <CardView style={styles.CardContainer}>
@@ -58,7 +58,7 @@ const HandRecord = (props) => {
             <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
             <SVG/>
           </View>
-          <Text style={styles.PostionText}>{winType}</Text>
+          <Text style={styles.PostionText}>{isMuckEnabled ? 'Muck' : winType}</Text>
         </View>
       </View>
     </CardView>
