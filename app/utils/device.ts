@@ -32,7 +32,7 @@ let tableWidth = 0
 let tableHeight = 0
 let tableRatio = 0
 let tableScale = 0
-let tabsTop = 0
+let tableTabsTop = 0
 
 function setStatusBarHeight() {
   const { StatusBarManager } = NativeModules
@@ -120,7 +120,7 @@ function initializeTable() {
   tableRatio = baseTableRatio
   tableScale = tableHeight / baseTableHeight
   tableShift = insetTop + tableHeaderHeight + availableHeight / 2 - tableHeight / 2
-  tabsTop = isAndroid ? (insetTop || StatusBar.currentHeight * tableScale) : insetTop
+  tableTabsTop = isAndroid ? (insetTop || StatusBar.currentHeight * tableScale) : insetTop
 }
 
 export function updateConstants(dimensions: any) {
@@ -183,7 +183,7 @@ export const Device = {
   get model() { return getModel() },
   get systemName() { return getSystemName() },
   get systemVersion() { return getSystemVersion() },
-  get tableTabsTop() { return tabsTop },
+  get tableTabsTop() { return tableTabsTop },
 
   getSafeAreaInsets: () => {
     const orientation = getOrientation(screenHeight, screenWidth)
