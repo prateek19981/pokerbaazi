@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
     top: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 10
+    zIndex: 8
   } as ViewStyle,
 
   ModalBackdropContainer: {
