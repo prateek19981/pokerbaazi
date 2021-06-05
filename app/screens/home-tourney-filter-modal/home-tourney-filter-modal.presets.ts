@@ -23,7 +23,7 @@ export const _formatFilterValues = [
   },
   {
     key: 'formatMultiFight',
-    title: 'Multi-Fight',
+    title: 'Multi-Flight',
   },
   {
     key: 'formatKnockOut',
@@ -31,7 +31,7 @@ export const _formatFilterValues = [
   },
   {
     key: 'formatWinTheButtons',
-    title: 'Win The Buttons',
+    title: 'Win The Button',
   },
   // { // This field is not present in the web application
   //   key: 'liveTournaments',
