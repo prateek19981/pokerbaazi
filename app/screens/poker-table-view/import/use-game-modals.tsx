@@ -11,7 +11,7 @@ import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 import { PokerModalTourneyBreak } from '../../poker-modal-tourney-break/poker-modal-tourney-break'
 import { PokerModalRebuy } from '../../poker-modal-rebuy/poker-modal-rebuy'
 import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
-import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
+import { PokerModalWinner } from '../../poker-modal-winner/poker-modal-winner'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
 import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
@@ -97,7 +97,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table}/>}
       {config.ENABLED_MODALS.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
       {config.ENABLED_MODALS.addOnModal && isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
-      {config.ENABLED_MODALS.bountyModal && isTourney && <PokerModalBounty ref={modals.bounty} />}
+      {config.ENABLED_MODALS.winnerModal && isTourney && <PokerModalWinner ref={modals.bounty} />}
       {config.ENABLED_MODALS.reBuyModal && isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {config.ENABLED_MODALS.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}

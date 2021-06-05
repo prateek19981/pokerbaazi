@@ -137,7 +137,7 @@ module.exports = {
     tourneyBreak: enableViewModals || false,
     reJoinTable: enableViewModals || false,
     addOnModal: enableViewModals || false,
-    bountyModal: enableViewModals || false,
+    winnerModal: enableViewModals || false,
     reBuyModal: enableViewModals || false,
     tourneyAddOnAction: enableViewModals || false,
     tourneyMessageModal: enableViewModals || false,

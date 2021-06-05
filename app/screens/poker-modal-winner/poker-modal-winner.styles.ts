@@ -1,4 +1,4 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -10,10 +10,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black90
   } as ViewStyle,
 
-  ModalContainerStyle: {
-    flex: 1,
+  ModalContentContainer: {
+    height: '100%',
+    width: '100%',
     justifyContent: 'center',
-    alignItems: 'center',
+    marginTop: Device.tableTabsTop,
   } as ViewStyle,
 
   Container: {
@@ -23,27 +24,18 @@ export const styles = StyleSheet.create({
 
   InnerContainer: {
     display: 'none',
-    marginTop: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop,
-    justifyContent: 'center',
+    marginTop: Device.tableTabsTop + 10,
     alignItems: 'center',
     height: '100%',
     width: Device.windowWidth,
   } as ViewStyle,
 
-  PopupContainer: {
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-  } as ViewStyle,
-
   FooterContainer: {
-    position: 'absolute',
-    zIndex: 10000,
-    bottom: Device.insetBottom,
-    alignItems: 'center',
+    flex: 0.25,
+    marginBottom: Device.insetBottom,
     alignSelf: 'center',
     width: 175,
-  },
+  } as ViewStyle,
 
   ShareButton: {
     backgroundColor: colors.palette.green4E,
@@ -53,13 +45,13 @@ export const styles = StyleSheet.create({
     height: 50,
     borderRadius: 4,
     marginBottom: 14
-  },
+  } as ViewStyle,
 
   ShareButtonText: {
     color: colors.palette.white,
     fontSize: 18,
     fontFamily: fonts.regular
-  },
+  } as TextStyle,
 
   IconsContainer: {
     width: '80%',
@@ -67,7 +59,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'space-around',
-  },
+  } as ViewStyle,
 
   IconContainer: {
     height: 50,
@@ -81,61 +73,94 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue48,
   } as ViewStyle,
 
-  CardWinner: {
-    position: 'absolute',
-    height: 356,
-    width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ImageStyle,
-
-  WinnerAmount: {
-    fontSize: 46,
-    fontFamily: fonts.medium,
-    color: colors.palette.yellow79,
-    textShadowColor: colors.palette.yellow05,
-    textShadowOffset: { width: 3, height: 3 },
-    textShadowRadius: 2,
-    top: '60%',
-    paddingVertical: 0,
-    // height: 38,
-    includeFontPadding: false,
-    textAlign: 'center',
-    width: '90%',
-  } as TextStyle,
-
   RankAmount: {
-    position: 'absolute',
-    top: '31%',
+    marginTop: 25,
     fontSize: 42,
     fontFamily: fonts.medium,
     color: colors.palette.yellowFB,
-  },
+    alignSelf: 'center',
+    textAlign: 'center',
+    includeFontPadding: false,
+    paddingVertical: 0,
+  } as TextStyle,
 
   WinRankText: {
     position: 'relative',
     top: Device.isIOS ? '55%' : '60%',
-  },
+  } as TextStyle,
 
   TournamentName: {
-    // position: 'absolute',
-    width: '90%',
-    top: Device.isIOS ? '43%' : '60%',
+    marginHorizontal: 15,
     fontSize: 22,
     fontFamily: fonts.regular,
     color: colors.palette.yellowE00,
     paddingVertical: 0,
     includeFontPadding: false,
     textAlign: 'center',
-  },
+    textAlignVertical: 'top',
+    paddingTop: 0,
+    paddingBottom: 0,
+  } as TextStyle,
+
+  WinningText: {
+    fontSize: 34,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellowE00,
+    textShadowColor: colors.palette.yellowA3,
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 1,
+    includeFontPadding: false,
+    textAlign: 'center',
+    flex: 0.2,
+  } as TextStyle,
+
+  WinnerAmount: {
+    fontSize: 46,
+    marginHorizontal: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellow79,
+    textShadowColor: colors.palette.yellow05,
+    textShadowOffset: { width: 3, height: 3 },
+    textShadowRadius: 2,
+    paddingVertical: 0,
+    includeFontPadding: false,
+    textAlign: 'center',
+    flex: 0.8,
+  } as TextStyle,
+
+  SheildImageContainer: {
+    height: 310,
+    width: '100%',
+    overflow: 'hidden',
+  } as ViewStyle,
+
+  ShieldImage: {
+    height: 300,
+    width: '100%',
+    overflow: 'hidden',
+    alignSelf: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
+
+  WinnerContainer: {
+    display: 'none',
+    flex: 0.75,
+    alignItems: 'center',
+    marginTop: 50,
+  } as ViewStyle,
+
+  TournamentNameContainer: {
+    flex: 0.30,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
+  RankContainer: {
+    flex: 0.70,
+    justifyContent: 'center'
+  } as ViewStyle,
 
   // ------------------ Bounty Popup ------------------- //
-
-  BountyPopupContainer: {
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-  } as ViewStyle,
 
   WonText: {
     fontSize: 34,
@@ -146,10 +171,9 @@ export const styles = StyleSheet.create({
     textShadowRadius: 1,
     position: 'absolute',
     top: '55%',
-    // height: 38,
     includeFontPadding: false,
     textAlign: 'center',
-  },
+  } as TextStyle,
 
   BountyAmount: {
     fontSize: 46,
@@ -158,10 +182,8 @@ export const styles = StyleSheet.create({
     textShadowColor: colors.palette.yellow05,
     textShadowOffset: { width: 3, height: 3 },
     textShadowRadius: 2,
-
     position: 'absolute',
     top: '67%',
-    // height: 38,
     includeFontPadding: false,
     textAlign: 'center',
   } as TextStyle,
@@ -181,23 +203,23 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardBountyWon: {
-    // position: 'absolute',
     height: 356,
     width: '100%',
-    // top: 0,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden'
   } as ImageStyle,
 
   CardBountyKO: {
-    // position: 'absolute',
     height: 171,
     width: 242,
-    // top: 200,
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center'
   } as ImageStyle,
+
+  WinningTextContainer: {
+    height: 200
+  } as ViewStyle
 
 })

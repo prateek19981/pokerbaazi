@@ -1,21 +1,20 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { IconWidth, styles } from './poker-modal-bounty.styles'
-import assets from './poker-modal-bounty.assets'
+import { IconWidth, styles } from './poker-modal-winner.styles'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { Device, AndroidUtils, Camera, convertNumberToCommasKLC, CaptureShot } from '@utils'
+import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, Device, images } from '@utils'
 import Share from 'react-native-share'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { Sentry } from '@services'
 
-interface PokerModalBountyProps {}
+interface PokerModalWinnerProps { }
 
 const screenShotConfig = { format: 'jpg', quality: 0.9 }
 
-export const PokerModalBounty = memo(
-  forwardRef((props: PokerModalBountyProps, ref) => {
+export const PokerModalWinner = memo(
+  forwardRef((props: PokerModalWinnerProps, ref) => {
     const store = useStores()
     const bountyModalRef = useRef(null)
     const bountyContainerRef = useRef<View>(null)
@@ -79,9 +78,9 @@ export const PokerModalBounty = memo(
     useImperativeHandle(ref, () => ({ show, hide, setTournamentName }))
 
     const captureAndShareScreenshot = useRef(() => {
-      footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      footerRef.current.setNativeProps({ opacity: 0 })
       CaptureShot.captureScreen().then(uri => {
-        footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        footerRef.current.setNativeProps({ opacity: 1 })
         const options = {
           title: 'PokerBaazi.com',
           url: Device.isAndroid ? 'file://' + uri : uri,
@@ -98,9 +97,9 @@ export const PokerModalBounty = memo(
         store.ToasterStore.addSnackbar('Storage permission denied. Please try again', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
         return
       }
-      footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      footerRef.current.setNativeProps({ opacity: 0 })
       CaptureShot.captureScreen().then(uri => {
-        footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        footerRef.current.setNativeProps({ opacity: 1 })
         const tag = Device.isAndroid ? 'file://' + uri : uri
         Camera.save(tag)
           .then(resp => {
@@ -124,53 +123,60 @@ export const PokerModalBounty = memo(
         onModalHide={hide}
         showHeader={false}
         modalStyle={styles.ModalStyle}
-        containerStyle={styles.ModalContainerStyle}
+        contentContainerStyle={styles.ModalContentContainer}
         animationOffset={-500}
       >
-        <View style={styles.Container}>
-          {/* Bounty */}
-          <View ref={bountyContainerRef} style={styles.InnerContainer}>
-            <View style={styles.BountyPopupContainer}>
-              <CustomImageBackground
-                resizeMode={'contain'}
-                style={styles.CardBountyWon}
-                source={assets.bountyWon}
-              >
-                <Text style={styles.WonText}>BOUNTY WON</Text>
+
+        {/* Bounty */}
+        <View ref={bountyContainerRef} style={styles.InnerContainer}>
+          <CustomImageBackground
+            resizeMode={'contain'}
+            style={styles.CardBountyWon}
+            source={images['image_bounty_won']}
+          >
+            <Text style={styles.WonText}>BOUNTY WON</Text>
+            <TextInput
+              ref={bountyAmountRef}
+              style={styles.BountyAmount}
+              editable={false}
+              underlineColorAndroid={null}
+              textAlignVertical={'bottom'}
+            />
+
+          </CustomImageBackground>
+          <CustomImageBackground
+            resizeMode={'contain'}
+            style={styles.CardBountyKO}
+            source={images['image_bounty_ko']}>
+            <TextInput
+              ref={eliminatedPlayersRef}
+              style={styles.KOPlayersText}
+              editable={false}
+              underlineColorAndroid={null}
+              textAlignVertical={'bottom'}
+            />
+          </CustomImageBackground>
+        </View>
+
+        {/* Winner Content */}
+
+        <View ref={winnerContainerRef} style={styles.WinnerContainer}>
+
+          <View style={styles.SheildImageContainer}>
+            <CustomImageBackground
+              resizeMode={'contain'}
+              source={images['image_tournament_rank']}
+              style={styles.ShieldImage}
+            >
+              <View style={styles.RankContainer}>
                 <TextInput
-                  ref={bountyAmountRef}
-                  style={styles.BountyAmount}
+                  ref={rankRef}
+                  style={styles.RankAmount}
                   editable={false}
                   underlineColorAndroid={null}
-                  textAlignVertical={'bottom'}
                 />
-
-              </CustomImageBackground>
-              <CustomImageBackground
-                resizeMode={'contain'}
-                style={styles.CardBountyKO}
-                source={assets.bountyKO}>
-                <TextInput
-                  ref={eliminatedPlayersRef}
-                  style={styles.KOPlayersText}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  textAlignVertical={'bottom'}
-                />
-              </CustomImageBackground>
-
-            </View>
-          </View>
-
-          {/* Winner */}
-
-          <View ref={winnerContainerRef} style={styles.InnerContainer}>
-            <View style={styles.PopupContainer}>
-              <CustomImageBackground
-                resizeMode={'contain'}
-                style={styles.CardWinner}
-                source={assets.tournamentRank}
-              >
+              </View>
+              <View style={styles.TournamentNameContainer}>
                 <TextInput
                   ref={tournamentNameRef}
                   style={styles.TournamentName}
@@ -179,41 +185,45 @@ export const PokerModalBounty = memo(
                   multiline={true}
                   numberOfLines={3}
                 />
-                <TextInput
-                  ref={winningTextRef}
-                  style={[styles.WonText, styles.WinRankText]}
-                  editable={false}
-                  textAlignVertical={'bottom'}
-                  underlineColorAndroid={null}
-                />
-                <TextInput
-                  ref={winningAmountRef}
-                  style={styles.WinnerAmount}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  multiline={true}
-                  numberOfLines={3}
-                />
-                <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
-              </CustomImageBackground>
-            </View>
+              </View>
+            </CustomImageBackground>
           </View>
 
-          {/* Footer */}
-          <View style={styles.FooterContainer} ref={footerRef}>
-            <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
-              <Text style={styles.ShareButtonText}>SHARE</Text>
+          <View style={styles.WinningTextContainer}>
+            <TextInput
+              ref={winningTextRef}
+              style={styles.WinningText}
+              editable={false}
+              underlineColorAndroid={null}
+            />
+            <TextInput
+              ref={winningAmountRef}
+              style={styles.WinnerAmount}
+              editable={false}
+              underlineColorAndroid={null}
+              multiline={true}
+              numberOfLines={3}
+              textAlignVertical={'top'}
+            />
+          </View>
+
+        </View>
+
+        {/* Footer */}
+        <View style={styles.FooterContainer} ref={footerRef}>
+          <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
+            <Text style={styles.ShareButtonText}>SHARE</Text>
+          </TouchableOpacity>
+          <View style={styles.IconsContainer}>
+            <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+              <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
             </TouchableOpacity>
-            <View style={styles.IconsContainer}>
-              <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
-                <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
-                <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
+              <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
+            </TouchableOpacity>
           </View>
         </View>
+
       </SwipeModal>
     )
   }),
