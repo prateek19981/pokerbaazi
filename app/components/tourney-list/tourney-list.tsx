@@ -179,6 +179,8 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
+        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
+        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
       />
     </View>
   )

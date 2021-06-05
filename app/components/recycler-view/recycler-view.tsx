@@ -9,6 +9,7 @@ import { GenericErrorLottie } from '../generic-error-lottie/generic-error-lottie
 import { LoadProgress } from '../load-progress/load-progress'
 
 import { RecyclerViewProps } from './recycler-view.props'
+import { styles } from './recycler-view.styles'
 
 export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: RecyclerViewProps) => {
 
@@ -22,6 +23,8 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     isRefreshing = false,
     onRefresh,
     isLoading = false,
+    emptyListTitle,
+    emptyListMessage,
     LoaderComponent,
     ListEmptyComponent,
     ListHeaderComponent,
@@ -54,13 +57,22 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     } else {
       return (
         <GenericErrorLottie
-          title={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-          detail={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+          title={emptyListTitle}
+          detail={emptyListMessage}
           lottieSource={images['image_no_results']}
           isLottie={false}
           isImage={true}
         />
       )
+    }
+  }
+  const renderFooterComponent = () => {
+    if (ListFooterComponent) {
+      return (
+        <ListFooterComponent/>
+      )
+    } else {
+      return (<View style={styles.Footer}/>)
     }
   }
 
@@ -73,7 +85,7 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
             dataProvider={dataProvider.cloneWithRows(data)}
             scrollViewProps={scrollViewProps}
             rowRenderer={rowRenderer}
-            renderFooter={ListFooterComponent}
+            renderFooter={renderFooterComponent}
           />
           : isLoading
             ? <LoadProgress visible={true}/>

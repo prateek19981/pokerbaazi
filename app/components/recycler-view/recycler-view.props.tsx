@@ -16,6 +16,9 @@ export interface RecyclerViewProps {
   isLoading?: boolean
   LoaderComponent?: () => JSX.Element
 
+  emptyListTitle?: string
+  emptyListMessage?: string
+
   ListEmptyComponent?: () => JSX.Element
   ListHeaderComponent?: () => JSX.Element
   ListFooterComponent?: () => JSX.Element
