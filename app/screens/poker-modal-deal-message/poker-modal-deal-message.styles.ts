@@ -3,22 +3,17 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  SwipeModalContainer: {
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    top: Device.tableTabsTop + 45 * Device.tableScale,
-  },
-
   Container: {
-    width: (Dimensions.get('window').width - 20),
-    display: 'flex',
+    display: 'none',
     flexDirection: 'row',
+    top: Device.tableTabsTop + 45 * Device.tableScale,
+    left: Device.horizontalScale(20),
+    right: Device.horizontalScale(20),
     backgroundColor: colors.palette.blue3B,
     borderRadius: 8,
     borderBottomWidth: 3,
     borderColor: colors.palette.black00,
     paddingVertical: 15,
-    justifyContent: 'space-between',
   } as ViewStyle,
 
   MessageIcon: {
@@ -27,6 +22,16 @@ export const styles = StyleSheet.create({
     marginLeft: 15
   } as ViewStyle,
 
+  Message: {
+    flex: 1,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textAlign: 'center',
+    lineHeight: 17,
+    paddingHorizontal: 10
+  } as TextStyle,
+
   CrossTouchable: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -34,20 +39,10 @@ export const styles = StyleSheet.create({
     paddingLeft: Device.horizontalScale(5)
   } as ViewStyle,
 
-  Message: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    textAlign: 'center',
-    lineHeight: 17,
-    paddingLeft: Device.horizontalScale(5),
-    width: Device.horizontalScale(220)
-  } as TextStyle,
-
   CrossIcon: {
     backgroundColor: colors.palette.redCCC,
-    height: 30,
-    width: 30,
+    height: Device.horizontalScale(30),
+    width: Device.horizontalScale(30),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 15
