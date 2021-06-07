@@ -1,5 +1,16 @@
 [
   {
+    "time": "2021-06-07T14:45:43.299Z",
+    "version": "2.0.358+release.hard.force",
+    "changes": [
+      "Deal Making",
+      "New themes added in tournaments",
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.358.apk"
+  },
+  {
     "time": "2021-06-07T10:34:14.280Z",
     "version": "2.0.357+staging-prod.soft",
     "changes": [
