@@ -61,6 +61,12 @@ function processTourneyMessage(this: TableConnector, response: any) {
       this.fireAnimationEvent('table-deal-making-action-hide', {})
       this.fireAnimationEvent('table-deal-making-list-hide', {})
 
+      const timerDetails = {
+        timerTournamentRemainingMinutes: 0,
+        timerTournamentRemainingLevel: 0
+      }
+      this.fireAnimationEvent('table-details-set-data', timerDetails)
+
     } else if (messageId === 303) {
 
       const bigBlind = convertNumberToCommasKLC(this.parseInt(source.bigBlind), true, false, true)
@@ -102,6 +108,12 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentFinished`)
+
+      const timerDetails = {
+        timerTournamentRemainingMinutes: 0,
+        timerTournamentRemainingLevel: 0
+      }
+      this.fireAnimationEvent('table-details-set-data', timerDetails)
 
       this.fireAnimationEvent('table-deal-making-action-hide', {})
       this.fireAnimationEvent('table-deal-making-list-hide', {})
