@@ -129,21 +129,24 @@ export const PokerModalWinner = memo(
 
         {/* Bounty */}
         <View ref={bountyContainerRef} style={styles.InnerContainer}>
-          <CustomImageBackground
-            resizeMode={'contain'}
-            style={styles.CardBountyWon}
-            source={images['image_bounty_won']}
-          >
-            <Text style={styles.WonText}>BOUNTY WON</Text>
-            <TextInput
-              ref={bountyAmountRef}
-              style={styles.BountyAmount}
-              editable={false}
-              underlineColorAndroid={null}
-              textAlignVertical={'bottom'}
-            />
-
-          </CustomImageBackground>
+          <View style={styles.BountyContainer}>
+            <CustomImageBackground
+              resizeMode={'contain'}
+              style={styles.CardBountyWon}
+              source={images['image_bounty_won']}
+            >
+              <View style={styles.BountyTextContainer}>
+                <Text style={styles.WonText}>BOUNTY WON</Text>
+                <TextInput
+                  ref={bountyAmountRef}
+                  style={styles.BountyAmount}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  textAlignVertical={'top'}
+                />
+              </View>
+            </CustomImageBackground>
+          </View>
           <CustomImageBackground
             resizeMode={'contain'}
             style={styles.CardBountyKO}

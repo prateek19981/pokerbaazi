@@ -24,10 +24,9 @@ export const styles = StyleSheet.create({
 
   InnerContainer: {
     display: 'none',
-    marginTop: Device.tableTabsTop + 10,
+    flex: 0.75,
     alignItems: 'center',
-    height: '100%',
-    width: Device.windowWidth,
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   FooterContainer: {
@@ -160,6 +159,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  BountyTextContainer: {
+    height: 295,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  } as ViewStyle,
+
   // ------------------ Bounty Popup ------------------- //
 
   WonText: {
@@ -169,10 +174,9 @@ export const styles = StyleSheet.create({
     textShadowColor: colors.palette.yellowA3,
     textShadowOffset: { width: 2, height: 2 },
     textShadowRadius: 1,
-    position: 'absolute',
-    top: '55%',
-    includeFontPadding: false,
     textAlign: 'center',
+    includeFontPadding: false,
+    textAlignVertical: 'bottom'
   } as TextStyle,
 
   BountyAmount: {
@@ -182,10 +186,8 @@ export const styles = StyleSheet.create({
     textShadowColor: colors.palette.yellow05,
     textShadowOffset: { width: 3, height: 3 },
     textShadowRadius: 2,
-    position: 'absolute',
-    top: '67%',
-    includeFontPadding: false,
     textAlign: 'center',
+    includeFontPadding: false,
   } as TextStyle,
 
   KOPlayersText: {
@@ -203,23 +205,28 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardBountyWon: {
-    height: 356,
+    height: 370,
     width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden'
+    justifyContent: 'flex-start',
   } as ImageStyle,
 
   CardBountyKO: {
+    flex: 0.4,
     height: 171,
     width: 242,
     justifyContent: 'center',
     alignItems: 'center',
-    alignSelf: 'center'
+    alignSelf: 'center',
   } as ImageStyle,
 
   WinningTextContainer: {
     height: 200
-  } as ViewStyle
+  } as ViewStyle,
+
+  BountyContainer: {
+    flex: 0.6,
+    width: '100%',
+    overflow: 'hidden',
+  } as ViewStyle,
 
 })
