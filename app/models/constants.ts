@@ -35,11 +35,11 @@ export enum TourneyType {
 
 export enum TourneyStatus {
   upcoming = 0,
-  registering,
-  seating,
-  started,
+  registering = 1,
+  seating = 2,
+  started = 3,
   finished = 5,
-  cancelled,
+  cancelled = 6,
   lateRegistration = 8,
 }
 
