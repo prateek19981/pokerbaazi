@@ -71,6 +71,7 @@ const ChangePasswordStore = types
           status: SnackbarStatusEnum.SUCCESS,
           error: 'accountApi.changePasswordSuccess',
         })
+        self.rootStore.AuthDetails.logout()
       } catch (error) {
         self.isLoading = false
         toggleOTPDialog(screenId, false)

@@ -325,15 +325,18 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             </View>
           </CardView>
         </ScrollView>
-        <OtpModal
-          enabled={isOTPDialogOpen[ScreenID]}
-          phoneNo={String(personalInformation.mobile)}
-          email={personalInformation.email}
-          onOTPSubmit={onOTPSubmit}
-          onResend={otpRequest}
-          onClose={() => { toggleOTPDialog(ScreenID, false) }}
-          isIncorrectOtp={otpError}
-        />
+        {
+          isOTPDialogOpen[ScreenID] &&
+            <OtpModal
+              enabled={isOTPDialogOpen[ScreenID]}
+              phoneNo={String(personalInformation.mobile)}
+              email={personalInformation.email}
+              onOTPSubmit={onOTPSubmit}
+              onResend={otpRequest}
+              onClose={() => { toggleOTPDialog(ScreenID, false) }}
+              isIncorrectOtp={otpError}
+            />
+        }
       </KeyboardAvoidingView>
     </View>
   )

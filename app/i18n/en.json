@@ -62,7 +62,7 @@
     "cashLimitMessage": "Cash Table Limit is a Responsible Gaming feature which lets you set your maximum stake preference for any cash table. You can play games at your selected maximum stakes, but not at stakes above them.",
     "ofcLimitHeader": "OFC Limits",
     "ofcLimitMessage": "OFC Limit is a Responsible Gaming feature which lets you set your maximum stake preference for any OFC table. You can play games at your selected maximum stakes, but not at stakes above them",
-    "changePasswordSuccess": "Your password was changed successfully",
+    "changePasswordSuccess": "Your password was changed successfully, Please login again to continue",
     "changePasswordFailed": "We could not update your password. Please try again or contact support",
     "changePasswordInvalidCurrentPassword": "Incorrect current password",
     "forgotPaswordWrongOtp": "You have entered a wrong OTP",
