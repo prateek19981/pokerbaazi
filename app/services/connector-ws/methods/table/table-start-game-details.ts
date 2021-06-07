@@ -143,8 +143,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 
       const state = getUserCaption.call(this, user)
       const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
-      const isCity = user.city && user.city !== 'none'
-      const location = `${isCity ? user.city : ''}${user.state && user.state !== 'none' ? `${isCity && `, `}${user.state}` : ''}`
+      const location = user.state && user.state !== 'none'
+        ? this.parseString(user.state)
+        : ''
       result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),

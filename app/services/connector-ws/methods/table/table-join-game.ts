@@ -32,12 +32,10 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { joinSeat: { }, timestamp: null }
 
-  const isCity = this.parseString(source.city) && this.parseString(source.city) !== 'none'
-  const location = `${isCity ? this.parseString(source.city) : ''}${
-    this.parseString(source.state) && this.parseString(source.state) !== 'none'
-      ? `${isCity && `, `}${this.parseString(source.state)}`
-      : ''
-  }`
+  const location = source.state && source.state !== 'none'
+    ? this.parseString(source.state)
+    : ''
+
   const userNotes = getUserNotesInfo.call(this, response)
 
   result.joinSeat = {

@@ -129,12 +129,7 @@ export const PlayerInfo = memo(
     const navigation = useNavigation()
 
     const setLocation = useRef(location => {
-      let stateName = location
-      const locations = location.split(',')
-      if (locations.length > 1) {
-        stateName = locations[1].trim()
-      }
-      userLocationRef.current.setNativeProps({ text: stateName })
+      userLocationRef.current.setNativeProps({ text: location })
     }).current
 
     const setIsOpponent = useRef((isOpponent: boolean, isAnonymus: boolean) => {
