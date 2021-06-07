@@ -9,6 +9,7 @@ import { ScheduleListItem } from './components/list-item'
 import { colors, Icon } from '@theme'
 import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
 import { useNavigation } from '@react-navigation/core'
+import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 const filters = [
   { title: 'schedule', name: 'Schedule' },
@@ -106,6 +107,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
               source={{ uri: schedule.mainBanner?.uri }}
             />
           </TouchableOpacity>
+          {schedule.banners && <TinyCarousel tournamentBanners={schedule.banners} />}
           <View style={styles.FilterButtonsView}>
             {filters.map(({ title, name }, index) => {
               const animatedValue = buttons[index]

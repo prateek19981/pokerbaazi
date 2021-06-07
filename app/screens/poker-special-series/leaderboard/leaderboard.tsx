@@ -7,6 +7,7 @@ import { styles } from './leaderboard.style'
 import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { AnimatedButton } from './components/animated-button/animated-button'
+import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 const badegesIndexImages = {
   0: images['image_leaderboard_badge_one'],
@@ -130,6 +131,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               />
             </TouchableOpacity>
           )}
+          {leaderboard.banners && <TinyCarousel tournamentBanners={leaderboard.banners} />}
           <View style={styles.FilterButtonsView}>
             {segments.map((segment, index) => {
               return (

@@ -18,6 +18,7 @@ import { colors, Icon } from '@theme'
 import { Tooltip } from '../../../components/tooltip/tooltip'
 import { useNavigation } from '@react-navigation/core'
 import { translate } from '../../../i18n'
+import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 const ITEM_HEIGHT = 125
 
@@ -181,6 +182,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
               />
             </TouchableOpacity>
           )}
+          {offers.banners && <TinyCarousel tournamentBanners={offers.banners} />}
           <FlatList
             data={offers?.items || []}
             renderItem={({ item, index }) => renderItem(item, index)}
