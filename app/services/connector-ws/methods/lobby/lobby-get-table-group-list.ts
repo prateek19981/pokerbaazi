@@ -78,6 +78,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             timerTournament: this.parseBool(tourney.timerTournament),
             bountyTournament: this.parseBool(tourney.bountyTournament),
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
+            isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
           })
         })
     }
@@ -123,7 +124,8 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           winTheButtons: this.parseBool(tourney.winTheButton),
           timerTournament: this.parseBool(tourney.timerTournament),
           bountyTournament: this.parseBool(tourney.bountyTournament),
-          winAmount: this.parseFloat(tourney.tournamentWinAmount)
+          winAmount: this.parseFloat(tourney.tournamentWinAmount),
+          isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
         })
       })
     })

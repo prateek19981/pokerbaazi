@@ -142,7 +142,7 @@ export const HomeTourneyFilterModel = types
             (self.categoryFinished && item.status === TourneyStatus.finished)
           )
         ) &&
-        (!self.categoryHideSatellites || !item.type.includes(TourneyType.satellite))
+        (!self.categoryHideSatellites || !item.isSatellite)
       )
     },
 

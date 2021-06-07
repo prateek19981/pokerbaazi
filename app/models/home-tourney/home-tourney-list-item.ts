@@ -28,6 +28,7 @@ export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   tourneyId: 0,
   multiDay: 0,
   gameId: 1,
+  isSatellite: false,
 })
 
 export interface HomeTourneyListItemInstance extends IMSTArray<typeof HomeTourneyListItemModel> { }
