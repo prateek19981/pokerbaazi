@@ -11,13 +11,13 @@ import { Sentry } from '@services'
 interface PokerModalTourneyMessageProps { }
 
 enum MESSAGE_ID {
- BLINDS_UP = 303,
- NO_RANK = 308,
- HAND_START = 309,
- BUBBLE = 311,
- IN_THE_MONEY = 315,
- DEAL_IN_PROGRESS = 322,
- SERVER_MAINTENANCE = 1
+  BLINDS_UP = 303,
+  NO_RANK = 308,
+  HAND_START = 309,
+  BUBBLE = 311,
+  IN_THE_MONEY = 315,
+  DEAL_IN_PROGRESS = 322,
+  SERVER_MAINTENANCE = 1
 }
 
 const image = {

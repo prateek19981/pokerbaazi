@@ -1,6 +1,8 @@
 import { TableConnector } from '@services'
 import { translate } from '@translate'
 
+const AUTO_HIDE_MESSAGE_TIME = 3000
+
 function processPromotionalMessage(this: TableConnector, response: any) {
   const source = response.classObj
   const messageId = this.parseInt(source.messageId)
@@ -14,7 +16,8 @@ function processPromotionalMessage(this: TableConnector, response: any) {
   }
 
   if (messageId === 1) {
-    gameState.gameTableMessagesDetails.hideMessage = false
+    gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+    gameState.gameTableMessagesDetails.hideMessage = true
     gameState.gameTableMessagesDetails.headerLabel = translate(`tableErrorMessages.serverMaintenanceHeader`)
     gameState.gameTableMessagesDetails.message = translate(`tableErrorMessages.serverMaintenanceMessage`)
     gameState.showTableMessages = true
