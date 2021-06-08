@@ -221,7 +221,8 @@
     "cashierResponsibleGamingTitle": "Responsible Gaming",
     "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
     "bankDetailFound": "Bank account details not found",
-    "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time."
+    "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time.",
+    "getPromoCodesFailed": "Failed to refresh all offers."
   },
   "authApi": {
     "authTokenExpired": "Session expired. Please log in again",

@@ -47,7 +47,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const onRefresh = async () => {
     if (isPromoCodesLoading) return
     setRefreshing(true)
-    await getPromoCodes(ScreenID, 'other_offers')
+    await getPromoCodes(ScreenID, 'other_offers', true)
     await getProfileDetails(ScreenID, ['personal_info'])
     setRefreshing(false)
   }
