@@ -3,10 +3,8 @@ import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './share-screenshot.styles'
 import { ScreenshotShareModalProps } from './share-screenshot.props'
-import { Device, CaptureShot } from '@utils'
-import Share from 'react-native-share'
+import { Device, CaptureShot, RNShare, RNFbsdk } from '@utils'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
-import { ShareDialog } from 'react-native-fbsdk-next'
 import { CustomImage } from '../custom-image/custom-image'
 import Facebook from './assets/facebook-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
@@ -46,7 +44,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     const options = { ...shareOptions.current, social, ...(Device.isIOS && social === Share.Social.WHATSAPP && { message: '' }) }
     !options.social && delete options.social
     const shareType = options.social ? 'shareSingle' : 'open'
-    Share[shareType](options)
+    RNShare[shareType](options)
       .then(res => {
         hide()
       })
@@ -54,12 +52,12 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   }).current
 
   const shareScreenshotFacebook = useRef(() => {
-    ShareDialog.canShow({
+    RNFbsdk.ShareDialog.canShow({
       contentType: 'photo',
       photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
     }).then((canShow) => {
       if (canShow) {
-        ShareDialog.show({
+        RNFbsdk.ShareDialog.show({
           contentType: 'photo',
           photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
         })
@@ -71,15 +69,15 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   }).current
 
   const shareScreenshotWhatsapp = useRef(() => {
-    shareScreenshot(Share.Social.WHATSAPP)
+    shareScreenshot(RNShare.Social.WHATSAPP)
   }).current
 
   const shareScreenshotTwitter = useRef(() => {
-    shareScreenshot(Share.Social.TWITTER)
+    shareScreenshot(RNShare.Social.TWITTER)
   }).current
 
   const shareScreenshotInstagram = useRef(() => {
-    shareScreenshot(Share.Social.INSTAGRAM)
+    shareScreenshot(RNShare.Social.INSTAGRAM)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide, captureScreenshot }))

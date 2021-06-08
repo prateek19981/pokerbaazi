@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImageBackground, LoadProgress, Button } from '@components'
 import { styles } from './refer-&-earn.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images } from '@utils'
+import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images, RNFbsdk } from '@utils'
 import { useStores } from '@models'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
@@ -15,7 +15,6 @@ import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 import { translate } from '../../../i18n'
-import { ShareDialog } from 'react-native-fbsdk-next'
 import { Sentry } from '@services'
 
 const IMAGE_MAX_WIDTH = 500
@@ -73,9 +72,9 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       contentUrl: branchObjectLink.url,
       quote: referShareMessage.replace('__LINK__', branchObjectLink.url),
     }
-    ShareDialog.canShow(shareLinkContent).then((canShow) => {
+    RNFbsdk.ShareDialog.canShow(shareLinkContent).then((canShow) => {
       if (canShow) {
-        ShareDialog.show(shareLinkContent)
+        RNFbsdk.ShareDialog.show(shareLinkContent)
       }
     })
   }

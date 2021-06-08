@@ -4,7 +4,7 @@ import { Picker } from '@react-native-picker/picker'
 import { Device } from '@utils'
 import { styles } from './custom-picker.styles'
 import { CustomPickerProps } from './custom-picker.props'
-import { ReactNativeModal } from 'react-native-modal'
+import { ReactNativeModal } from '../rn-modal/rn-modal'
 
 // Custom Picker for android
 // Needed due to https://github.com/facebook/react-native/issues/31245 - this issue in RN 0.64 causing crash

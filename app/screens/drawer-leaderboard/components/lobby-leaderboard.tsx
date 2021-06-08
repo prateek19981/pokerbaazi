@@ -4,11 +4,10 @@ import moment from 'moment'
 import { get } from 'lodash'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import { colors, Icon } from '@theme'
 import { styles } from './lobby-leaderboard.styles'
 import { convertNumberToCommasKLC, Device, images, CustomSvg } from '@utils'
-import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal } from '@components'
+import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, RNDateTimePickerModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '../../../i18n'
 import { CustomImage } from '../../../components/custom-image/custom-image'
@@ -413,7 +412,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             </>
           )}
 
-          <DateTimePickerModal
+          <RNDateTimePickerModal
             onChange={event => onChange(event)}
             customCancelButtonIOS={props1 => null}
             customHeaderIOS={props1 => null}

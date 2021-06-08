@@ -2,9 +2,15 @@ import React, { useRef, memo, useEffect } from 'react'
 import { View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
-import { isEventEnd, TapGestureHandler, State, TouchableOpacity } from '@utils'
+import { isEventEnd, TapGestureHandler, State, TouchableOpacity, RNRedash } from '@utils'
 import Animated from 'react-native-reanimated'
-import { useGestureHandler, useValue, withTimingTransition, useConst } from 'react-native-redash'
+
+const {
+  useGestureHandler,
+  useValue,
+  withTimingTransition,
+  useConst
+} = RNRedash
 
 const {
   interpolate,

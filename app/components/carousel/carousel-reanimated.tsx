@@ -1,12 +1,15 @@
 import React, { memo, useMemo, useEffect, useRef } from 'react'
 import { View } from 'react-native'
-import { string } from 'react-native-redash'
 import Animated from 'react-native-reanimated'
 
-import { isEventEnd, isMoveEnd, PanGestureHandler, State } from '@utils'
+import { isEventEnd, isMoveEnd, PanGestureHandler, State, RNRedash } from '@utils'
 
 import { CarouselProps } from './carousel.props'
 import { timing } from './timing'
+
+const {
+  string
+} = RNRedash
 
 const {
   set,

@@ -1,9 +1,8 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { IconAvatar, SwipeModal } from '@components'
+import { IconAvatar, SwipeModal, RNProgress } from '@components'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors, Icon } from '@theme'
-import * as Progress from 'react-native-progress'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useNavigation } from '@react-navigation/native'
@@ -445,7 +444,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
 
   return (
     <View>
-      <Progress.Bar
+      <RNProgress.Bar
         progress={progress.wentToShowDownProgress}
         color={colors.palette.yellow42}
         borderColor={colors.palette.black}
@@ -454,7 +453,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
         height={7}
       />
       <View style={styles.OverlapedProgressView}>
-        <Progress.Bar
+        <RNProgress.Bar
           progress={1}
           color={colors.palette.blueE3}
           width={progress.wonShowDownProgress}

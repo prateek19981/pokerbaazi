@@ -1,9 +1,9 @@
-import Constants from 'expo-constants'
 import { Dimensions, PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
 import { Sentry } from '../services/sentry'
 import { Device as CustomDeviceInfo } from './device'
 import RNAdvertisingId from 'react-native-advertising-id'
+import { ExpoConstants } from './expo-contants'
 
 const getScreenSize = (): string => {
   try {
@@ -20,7 +20,7 @@ const getScreenSize = (): string => {
 
 const getDeviceFingerprintId = (): string => {
   try {
-    return Constants.deviceId
+    return ExpoConstants.deviceId
   } catch (e) {
     Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
     return "NOT_FOUND"

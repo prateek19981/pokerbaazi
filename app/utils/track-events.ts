@@ -1,5 +1,4 @@
 import { NativeModules } from 'react-native'
-import branch, { BranchEvent } from 'react-native-branch'
 import analytics from '@react-native-firebase/analytics'
 import messaging from '@react-native-firebase/messaging'
 import { config } from '@config'
@@ -12,6 +11,7 @@ import { Storage } from './storage'
 import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
+import { RNBranch } from './rn-branch'
 
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
@@ -59,8 +59,8 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
 
 const trackEventBranchRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    branch.setIdentity(userId.toString())
-    const event = new BranchEvent(BranchEvent.CompleteRegistration)
+    RNBranch.default.setIdentity(userId.toString())
+    const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.CompleteRegistration)
     event.customData = {
       'method': method.toString(),
       'userId': userId.toString(),
@@ -83,8 +83,8 @@ const trackEventHanselRegistration = async (userId, username, method, devicePara
 
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
-    branch.setIdentity(userId.toString())
-    const event = new BranchEvent(BranchEvent.Login)
+    RNBranch.default.setIdentity(userId.toString())
+    const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Login)
     event.customData = {
       'method': method.toString(),
       'userId': userId.toString(),
@@ -171,7 +171,7 @@ export const shareBranch = async (branchUniversalObject, messageHeader, messageB
 }
 
 export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
-  const branchUniversalObject = await branch.createBranchUniversalObject('canonicalIdentifier', {
+  const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
     title: title,
     contentDescription: contentDescription,
@@ -193,7 +193,7 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
 }
 
 export const initBranch = async (navigation, isLoggedIn) => {
-  const branchUnsubscribe = await branch.subscribe(({ error, params, uri }) => {
+  const branchUnsubscribe = await RNBranch.default.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
       return

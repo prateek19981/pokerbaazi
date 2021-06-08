@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
-import * as Haptics from 'expo-haptics'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC } from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'

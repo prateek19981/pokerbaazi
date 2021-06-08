@@ -1,12 +1,12 @@
+import { codePush } from '@utils'
 import { number } from 'mobx-state-tree/dist/internal'
-import codePush, { RemotePackage, LocalPackage } from 'react-native-code-push'
 import { UpdateInfo, Version, Options } from './types'
 
 export class UpdaterCodePush {
   public type: string
   public info: UpdateInfo
-  private remotePackage: RemotePackage
-  private localPackage: LocalPackage
+  private remotePackage: codePush.RemotePackage
+  private localPackage: codePush.LocalPackage
 
   constructor(options: Options, info: UpdateInfo) {
     this.type = 'code-push'
@@ -14,7 +14,7 @@ export class UpdaterCodePush {
   }
 
   async checkForUpdate (remoteVersion: Version) {
-    this.remotePackage = await codePush.checkForUpdate()
+    this.remotePackage = await codePush.default.checkForUpdate()
     return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === remoteVersion.raw
   }
 
@@ -36,6 +36,6 @@ export class UpdaterCodePush {
   }
 
   install = async () => {
-    return this.localPackage.install(codePush.InstallMode.IMMEDIATE)
+    return this.localPackage.install(codePush.default.InstallMode.IMMEDIATE)
   }
 }

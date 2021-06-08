@@ -2,9 +2,8 @@ import { StyleSheet, View } from 'react-native'
 import React from 'react'
 import { styles } from './progress.styles'
 import { colors } from '@theme'
-import * as Progress from 'react-native-progress'
 import { Device } from '@utils'
-import { CustomSvgCharts } from '@components'
+import { CustomSvgCharts, RNProgress } from '@components'
 
 export const CircleProgress = (props) => {
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
@@ -52,7 +51,7 @@ export const StackedProgress = (props) => {
 
   return (
     <View>
-      <Progress.Bar
+      <RNProgress.Bar
         progress={wtsd}
         color={WTSDProgressColor}
         borderColor={inactiveProgressColor}
@@ -61,7 +60,7 @@ export const StackedProgress = (props) => {
         height={7}
       />
       <View style={styles.OverlapedProgressView}>
-        <Progress.Bar
+        <RNProgress.Bar
           progress={1}
           color={WSDProgressColor}
           width={wsd}

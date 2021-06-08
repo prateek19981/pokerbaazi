@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Alert, TouchableOpacity, Text } from 'react-native'
-import Branch, { BranchEvent } from 'react-native-branch'
+import { RNBranch } from '@utils'
 import { Box } from '../components/box'
 
 export interface BranchServiceProps {
@@ -8,14 +8,14 @@ export interface BranchServiceProps {
 
 export const BranchService: React.FunctionComponent<BranchServiceProps> = () => {
   useEffect(() => {
-    Branch.setIdentity('testID')
+    RNBranch.default.setIdentity('testID')
   }, [])
 
   const send = async () => {
-    const branchUniversalObject = await Branch.createBranchUniversalObject('canonicalIdentifier', {
+    const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
       locallyIndex: true,
     })
-    branchUniversalObject.logEvent(BranchEvent.ViewItem)
+    branchUniversalObject.logEvent(RNBranch.BranchEvent.ViewItem)
     Alert.alert('Branch. Send Content Event(View Item)')
   }
   return (

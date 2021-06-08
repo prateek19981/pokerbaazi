@@ -1,5 +1,5 @@
 import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, StatusBar } from 'react-native'
-import Constants from 'expo-constants'
+import { ExpoConstants } from '../utils/expo-contants'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
 import DeviceInfo from 'react-native-device-info'
@@ -211,7 +211,7 @@ export const Device = {
   },
 
   get isExpo() {
-    return Constants.appOwnership === 'expo'
+    return ExpoConstants.appOwnership === 'expo'
   },
 
   get mode (): string {

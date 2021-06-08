@@ -1,13 +1,11 @@
 import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useCallback, useEffect, useMemo, useRef, useState, Ref } from 'react'
 import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
 
-import CodePush from 'react-native-code-push'
 import RNBootSplash from 'react-native-bootsplash'
-import * as KeepAwake from 'expo-keep-awake'
 import isFunction from 'lodash/isFunction'
 
 import { Updater, checkAppMaintenance, Sentry } from '@services'
-import { AppKeepAwake, Device, FlatList, images } from '@utils'
+import { AppKeepAwake, Device, FlatList, images, codePush } from '@utils'
 import { config } from '@config'
 import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 
@@ -313,7 +311,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         />
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
-        <TouchableOpacity activeOpacity={0.5} onPress={() => CodePush.restartApp()}>
+        <TouchableOpacity activeOpacity={0.5} onPress={() => codePush.default.restartApp()}>
           <Text style={styles.FailedDialogButtonText}> Retry </Text>
         </TouchableOpacity>
         <Text style={styles.FailedTitle}>Your Internet is disconnected.</Text>

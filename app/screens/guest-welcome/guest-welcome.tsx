@@ -5,8 +5,9 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
 import { Device, images, initBranch } from '@utils'
 import { colors, Icon } from '@theme'
-import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar } from '@components'
-import Carousel, { Pagination } from 'react-native-snap-carousel'
+import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel } from '@components'
+
+const { Carousel, Pagination } = RNSnapCarousel
 
 export interface LoginWelcomeScreenProps {
 }

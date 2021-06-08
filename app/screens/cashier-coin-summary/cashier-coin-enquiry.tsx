@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal } from '@components'
 import { Device, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-coin-enquiry.styles'
 import DateRangeIcon from './assets/date-range-icon.svg'
-import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import moment from 'moment'
 import { useStores } from '@models'
 import CoinsAccumulated from './assets/coins-accumulated.svg'
@@ -118,7 +117,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
       </View>
 
-      <DateTimePickerModal
+      <RNDateTimePickerModal
         date={new Date(startDate)}
         customCancelButtonIOS={props1 => null}
         pickerContainerStyleIOS={styles.PickerContainer}
@@ -132,7 +131,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         onCancel={hideStartDatePicker}
       />
 
-      <DateTimePickerModal
+      <RNDateTimePickerModal
         date={new Date(endDate)}
         customCancelButtonIOS={props1 => null}
         pickerContainerStyleIOS={styles.PickerContainer}

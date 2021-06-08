@@ -4,12 +4,11 @@ import firebaseAuth from '@react-native-firebase/auth'
 import { Sentry } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { Device } from '@utils'
+import { Device, RNFbsdk } from '@utils'
 import * as React from 'react'
 import { useCallback, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { Button } from '@components'
-import { AccessToken, LoginManager } from 'react-native-fbsdk-next'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import FacebookIcon from './assets/facebook-logo.svg'
@@ -46,15 +45,15 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
     try {
       setIsLoadingFacebook(true)
-      const { isCancelled } = await LoginManager.logInWithPermissions(['public_profile', 'email'])
+      const { isCancelled } = await RNFbsdk.LoginManager.logInWithPermissions(['public_profile', 'email'])
       if (isCancelled) throw new Error('User authentication failed')
-      const { accessToken } = await AccessToken.getCurrentAccessToken()
+      const { accessToken } = await RNFbsdk.AccessToken.getCurrentAccessToken()
       if (!accessToken) throw new Error('User authentication failed')
       const facebookCredential = firebaseAuth.FacebookAuthProvider.credential(accessToken)
       await getFirebaseInstance().auth().signInWithCredential(facebookCredential)
       const userInfo: any = await getUserInfo()
       // Logout from facebook, we are maintaing firebase session
-      LoginManager.logOut()
+      RNFbsdk.LoginManager.logOut()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
       Sentry.log(`SignIn with facebook: ${error}`)

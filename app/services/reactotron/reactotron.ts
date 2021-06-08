@@ -118,7 +118,7 @@ export class Reactotron {
 
       // hookup middleware
       if (this.config.useAsyncStorage) {
-        Tron.setAsyncStorageHandler(await Storage.getAsyncStorage())
+        Tron.setAsyncStorageHandler(Storage.getAsyncStorage())
       }
       // eslint-disable-next-line react-hooks/rules-of-hooks
       Tron.useReactNative({

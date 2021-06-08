@@ -3,8 +3,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { IconWidth, styles } from './poker-modal-winner.styles'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
-import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, Device, images } from '@utils'
-import Share from 'react-native-share'
+import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { Sentry } from '@services'
@@ -86,7 +85,7 @@ export const PokerModalWinner = memo(
           url: Device.isAndroid ? 'file://' + uri : uri,
           type: 'image/jpeg',
         }
-        Share.open(options)
+        RNShare.open(options)
           .then(res => {})
           .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
       })

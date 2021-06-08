@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
-import codePush from 'react-native-code-push'
 import { styles } from '../check-services.styles'
 import { Sentry } from '@services'
+import { codePush } from '@utils'
 
 export const CodePushScreen: React.FunctionComponent = () => {
   const [hasLoading, setLoading] = useState<boolean>(false)
@@ -11,11 +11,11 @@ export const CodePushScreen: React.FunctionComponent = () => {
   const onCheck = async () => {
     setLoading(true)
     try {
-      const isUpdate = await codePush.checkForUpdate()
+      const isUpdate = await codePush.default.checkForUpdate()
       if (isUpdate) {
-        await codePush.sync()
+        await codePush.default.sync()
       } else {
-        const update = await codePush.getUpdateMetadata(codePush.UpdateState.RUNNING)
+        const update = await codePush.default.getUpdateMetadata(codePush.default.UpdateState.RUNNING)
         if (update) {
           setMetadata({
             version: `${update.appVersion}-${update.label}`,
