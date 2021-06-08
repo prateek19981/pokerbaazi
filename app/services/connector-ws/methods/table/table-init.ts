@@ -822,6 +822,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameBigBlind = gameBigBlind
   gameState.gameSmallBlind = gameSmallBlind
   gameState.gameAntiBankingTime = gameAntiBankingTime
+  gameState.tableShifting = isShiftingTable
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

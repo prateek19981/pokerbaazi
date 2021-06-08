@@ -178,7 +178,7 @@ export interface AnimatedPoint {
 export interface PlayerPoints {
   initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
 
-  shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean) => void,
+  shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean, tableShifting?: boolean) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
 
   renderTestPoints?: () => JSX.Element,
@@ -238,8 +238,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     const chips = []
     const playerChips = []
 
-    const shiftSeats = function(seatId, animationDuration = 500, viaCenter = true) {
-      if (seatShift !== (playerPoints.length - seatId)) {
+    const shiftSeats = function(seatId, animationDuration = 500, viaCenter = true, tableShifting = false) {
+      if ((seatShift !== (playerPoints.length - seatId)) || tableShifting) {
         seatShift = (playerPoints.length - seatId) % playerPoints.length
         if (viaCenter) {
           animationDuration = animationDuration || 1
