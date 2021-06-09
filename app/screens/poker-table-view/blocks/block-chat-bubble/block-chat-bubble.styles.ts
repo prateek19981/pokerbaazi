@@ -1,13 +1,14 @@
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const tableScale = Device.tableScale
 const isIOS = Device.isIOS
 
 export const styles = StyleSheet.create({
   Container: {
-    zIndex: 100,
+    zIndex: Z_INDEX_BLOCKS.CHAT_BUBBLE,
     top: Device.tableHeight / 2 - (80 * Device.tableScale),
     left: Device.tableWidth / 2 - 10 * Device.tableScale,
     height: 46 * tableScale,

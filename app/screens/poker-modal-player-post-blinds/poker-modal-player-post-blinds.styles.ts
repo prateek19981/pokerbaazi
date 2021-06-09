@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -10,7 +11,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     display: 'none',
     bottom: Device.insetBottom + Device.verticalScale(6),
-    zIndex: 10,
+    zIndex: Z_INDEX_MODALS.PLAYER_POST_BLINDS,
   },
 
   ButtonContainer: {

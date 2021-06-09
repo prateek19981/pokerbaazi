@@ -1,6 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const barWidth = 18 * Device.tableScale
 
@@ -12,7 +13,7 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight / 2 + 190 * Device.tableScale,
     position: 'relative',
     left: 2 * Device.tableScale,
-    zIndex: 12
+    zIndex: Z_INDEX_BLOCKS.HAND_STRENGTH_METER
   } as ViewStyle,
 
   ModalContainer: {

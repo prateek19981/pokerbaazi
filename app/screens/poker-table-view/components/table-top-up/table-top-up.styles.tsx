@@ -1,5 +1,6 @@
 import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const styles = StyleSheet.create({
 
@@ -11,7 +12,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + (62 * Device.tableScale),
     left: 10 * Device.tableScale,
-    zIndex: 2,
+    zIndex: Z_INDEX_BLOCKS.TOP_UP,
   } as ViewStyle,
 
   TopUpIcon: {

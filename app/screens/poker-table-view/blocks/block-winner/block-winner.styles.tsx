@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const height = 70
 const width = 70
@@ -25,7 +26,7 @@ export const styles = StyleSheet.create({
     height: 10 * Device.tableScale,
     left: (-10 / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-10 / 2) * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1,
+    zIndex: Z_INDEX_BLOCKS.WINNER_PARTICLES,
   } as ImageStyle,
   WinnerImage: {
     height: 120 * Device.tableScale,
@@ -33,7 +34,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -25 * Device.tableScale,
     width: 120 * Device.tableScale,
-    zIndex: 1,
+    zIndex: Z_INDEX_BLOCKS.WINNER_IMAGE,
   } as ImageStyle,
   WinnerImageAnim: {
     position: 'absolute',
@@ -41,7 +42,7 @@ export const styles = StyleSheet.create({
     top: (-25 - height / 2) * Device.tableScale + Device.tableHeight / 2,
     height: 120 * Device.tableScale,
     width: 120 * Device.tableScale,
-    zIndex: 1,
+    zIndex: Z_INDEX_BLOCKS.WINNER_STREACKS_BOTTOM,
   } as ImageStyle,
 
   AmountTextContainer: {
@@ -63,7 +64,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     position: 'absolute',
-    zIndex: 2,
+    zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
     left: (-lottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-lottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
     width: lottieWidth * Device.tableScale,

@@ -1,6 +1,7 @@
 import { ImageBackground, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const seatAvatarSize = 60
 const spinnerImageSize = 120
@@ -8,7 +9,7 @@ const EDGING_SIZE_RADIUS = 63.25
 
 export const styles = StyleSheet.create({
   SpinnerContainer: {
-    zIndex: 1.3,
+    zIndex: Z_INDEX_BLOCKS.TIMING_SPINNER,
     alignItems: 'center',
     width: (seatAvatarSize - 7) * Device.tableScale,
     height: (seatAvatarSize - 7) * Device.tableScale,
@@ -25,7 +26,7 @@ export const styles = StyleSheet.create({
     height: spinnerImageSize * Device.tableScale,
     left: (-spinnerImageSize / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-spinnerImageSize / 2) * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1.3,
+    zIndex: Z_INDEX_BLOCKS.TIMING_PROGRESS,
     display: 'none'
   } as ViewStyle,
 
@@ -96,7 +97,7 @@ export const styles = StyleSheet.create({
     width: 28 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 11,
+    zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
   },
 
   ExtraTimerText: {

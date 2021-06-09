@@ -1,6 +1,7 @@
 import { StyleSheet, Platform, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const totalPotTextWidth = 150
 
@@ -21,7 +22,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: chipWidth,
-    zIndex,
+    zIndex: Z_INDEX_BLOCKS.CHIPS_BOUNTY,
     overflow: 'hidden',
     borderTopRightRadius: chipHeight / 2,
     borderBottomRightRadius: chipHeight / 2,

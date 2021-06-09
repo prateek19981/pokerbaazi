@@ -1,3 +1,4 @@
+import { Z_INDEX_BLOCKS } from '../../../poker-table-view.config'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
   faceSmall: {
     flexDirection: 'row-reverse',
     left: 0,
-    zIndex: 1000,
+    zIndex: Z_INDEX_BLOCKS.OPEN_CARDS_RIVER_FACE_SMALL,
   },
   side: {
     backfaceVisibility: 'hidden',

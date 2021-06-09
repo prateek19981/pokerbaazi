@@ -1,12 +1,13 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const IconWidth = 24
 
 export const styles = StyleSheet.create({
   ModalStyle: {
-    zIndex: 150,
+    zIndex: Z_INDEX_MODALS.BOUNTY,
     backgroundColor: colors.palette.black90
   } as ViewStyle,
 

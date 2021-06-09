@@ -1,6 +1,7 @@
 import { StyleSheet, Platform, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device, toRound } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const totalPotTextWidth = 150
 
@@ -8,7 +9,7 @@ export const chipHeight = toRound(18 * Device.tableScale, 2)
 export const imageSize = toRound(16 * Device.tableScale, 2)
 export const chipWidth = toRound(70 * Device.tableScale, 2)
 export const textWidth = chipWidth - imageSize
-const zIndex = 4.5
+const zIndex = Z_INDEX_BLOCKS.MOVE_CHIPS
 
 export const styles = StyleSheet.create({
   TextTotalPot: {

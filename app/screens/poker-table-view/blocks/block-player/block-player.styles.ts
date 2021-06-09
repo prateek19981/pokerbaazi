@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const AVATAR_BASE_RADIUS = 62
 
@@ -28,7 +29,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -containerHeight / 2 + 2 * Device.tableScale,
     alignSelf: 'flex-start',
-    zIndex: 5,
+    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE_LABELS,
   } as ViewStyle,
 
   ImageContainer: {
@@ -120,7 +121,7 @@ export const styles = StyleSheet.create({
     borderRadius: 35 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 4
+    zIndex: Z_INDEX_BLOCKS.PLAYER_SEAT_STATUS
   } as ViewStyle,
 
   StatusContainer: {

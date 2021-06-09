@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   BalanceContainer: {
@@ -181,7 +182,7 @@ export const styles = StyleSheet.create({
   },
 
   ModalStyle: {
-    zIndex: 101
+    zIndex: Z_INDEX_MODALS.REBUY
   } as ViewStyle,
 
 })

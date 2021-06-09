@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -91,7 +92,7 @@ export const styles = StyleSheet.create({
   ModalBackdropContainer: {
     height: null,
     width: 219,
-    zIndex: 9
+    zIndex: Z_INDEX_MODALS.TOURNEY_MESSAGE
   } as ViewStyle,
 
   ModalContainer: {

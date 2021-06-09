@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   ButtonDeal: {
@@ -9,7 +10,7 @@ export const styles = StyleSheet.create({
     bottom: 70 * Device.tableScale,
     right: 0,
     alignItems: 'center',
-    zIndex: 2,
+    zIndex: Z_INDEX_MODALS.DEAL_ACTION,
     flexDirection: 'row',
     paddingLeft: 15,
     justifyContent: 'flex-end'

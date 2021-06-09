@@ -1,6 +1,7 @@
 import { colors } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
     display: 'none',
     bottom: Device.insetBottom + Device.verticalScale(6),
     marginHorizontal: 5,
-    zIndex: 5,
+    zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
     alignSelf: 'flex-start',
   } as ViewStyle,
 

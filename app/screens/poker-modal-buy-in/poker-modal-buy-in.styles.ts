@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
 
@@ -335,7 +336,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Modal: {
-    zIndex: 2
+    zIndex: Z_INDEX_MODALS.BUY_IN
   } as ViewStyle,
 
   FS17: {
