@@ -22,6 +22,8 @@
 #import <Smartech/Smartech.h>
 #import <SmartechNudges/Hansel-umbrella.h>
 
+#import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
+
 #if RCT_DEV
 #import <React/RCTDevLoadingView.h>
 #endif
@@ -58,6 +60,9 @@ static void InitializeFlipper(UIApplication *application) {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+
+  // Register WebP format support
+  [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
 
   // Clear keychain on first run in case of reinstallation
   // -- NOTE --
