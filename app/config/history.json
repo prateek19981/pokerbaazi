@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-06-08T12:38:51.177Z",
+    "version": "2.0.359+release.hard.force",
+    "changes": [
+      "Fixed an issue where sometimes we could not verify your correct CVV number while making a payment"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.359.apk"
+  },
+  {
     "time": "2021-06-07T14:45:43.299Z",
     "version": "2.0.358+release.hard.force",
     "changes": [
