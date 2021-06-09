@@ -20,6 +20,8 @@ import { getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '../../
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { Tooltip } from '../../../../components/tooltip/tooltip'
+import { translate } from '@translate'
 
 export interface DetailsScreenProps {
   tourneyInfo: any
@@ -28,8 +30,8 @@ export interface DetailsScreenProps {
 const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
 
 const customProps = {
-  dropDownHeight: 112,
-  dropDownWidth: 226,
+  dropDownHeight: 79,
+  dropDownWidth: 205,
 }
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
@@ -62,7 +64,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     status,
     ticketAvailable,
     tournmentCoinType,
-    tournmentEndTime
+    tournmentEndTime,
+    dealMakingEnabled,
+    dealMakingContinue
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -153,8 +157,29 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     timeTitle = 'Late registration closed'
   }
 
+  const renderPopover = () => (
+    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourneyDetailMessage.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
+  )
+
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
+      {dealMakingEnabled && <View style={styles.DealBadgeContainer}>
+        <Tooltip
+          closeOnlyOnBackdropPress={true}
+          skipAndroidStatusBar={true}
+          containerStyle={styles.DealBadgeTooltipContainer}
+          backgroundColor={colors.palette.white}
+          overlayColor={colors.palette.transparent}
+          popover={renderPopover()}
+          height={customProps.dropDownHeight}
+          width={customProps.dropDownWidth}>
+          <View style={styles.DealBadgeIconContainer}>
+            <CustomImage source={images['image_deal_icon']} height={16} width={16} />
+            <Text style={styles.DealBadgeText}>DEAL</Text>
+          </View>
+        </Tooltip>
+      </View>}
+
       <View style={styles.TimeContentContainer}>
         <Text style={styles.TimeTitle}>{timeHeading}</Text>
         <View style={styles.RowContainer}>

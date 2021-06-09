@@ -15,6 +15,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   const data: any = { }
 
   data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
+  data.dealMakingContinue = this.parseBool(source.dealMakingContinue)
+  data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => ({
