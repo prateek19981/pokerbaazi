@@ -64,12 +64,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
 
-      // Stop events so that timeout-enabled events terminate gracefully.
-      // For example, we call setTimeout for playing time-is-out sound with a delay.
-      // If we don't clearTimeout, the sound will still play. Even after table has
-      // unmounted.
-      events.stopEvents()
-
       // Hide animation blocks (user feedback first of all).
       blocks.hideBlocks()
 
@@ -161,8 +155,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
       // Updating handler when the room id changes due to exiting or replacing a table
-
-      events.stopEvents()
 
       // Hide animation blocks (user feedback first of all).
       blocks.hideBlocks()

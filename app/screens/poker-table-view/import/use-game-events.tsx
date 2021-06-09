@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, SoundType } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
@@ -17,7 +17,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   const currentTableIndex = useRef(tableIndex)
   const gameState = useGameState(table?.roomId)
 
-  const play = useCallback(async (sound: string) => {
+  const play = useCallback(async (sound: SoundType) => {
     try {
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
         await AudioPlayer.playSound(sound, false)
@@ -727,13 +727,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   }, [table.isReady, table?.roomId, gameState])
 
-  const stopEvents = useRef(() => {
-    // clearTimeout(timerRef.current)
-  }).current
-
   return {
-    handleMain,
-    stopEvents
+    handleMain
   }
 
 }
