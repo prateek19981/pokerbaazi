@@ -25,7 +25,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const totalProgressValue = useRef(0)
 
   const rowsData = []
-  for (let i = 1; i < maximumPlayer; i++) {
+  for (let i = 0; i < maximumPlayer; i++) {
     const info = dealInfoLabels.map((label) => {
       if (label === 'dealStatus') {
         return { label, check: { ref: { current: null } }, cross: { ref: { current: null } } }
@@ -186,7 +186,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       inOutAnimation={'fade'}
       animationInDuration={75}
       animationOutDuration={75}
-      tag={'PokerModalPlayerDetails PlayerInfo'}
+      tag={'PokerModalDealMaking'}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
