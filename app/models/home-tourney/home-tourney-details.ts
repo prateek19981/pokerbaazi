@@ -50,7 +50,9 @@ const initialState = {
   buyInDetails: [],
   ticketAvailable: false,
   tournmentCoinType: 1,
-  success: true
+  success: true,
+  dealMakingEnabled: false,
+  dealMakingContinue: false
 }
 
 export const HomeTourneyDetailsModel = types

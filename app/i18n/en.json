@@ -335,6 +335,10 @@
     "tournamentTimesUpDesc": "Tournament will finish when hands on all other tables are completed",
     "tourneyThemeDisabled": "Theme update is diabled for this table"
   },
+  "tourneyDetailMessage": {
+    "dealHigherRank": "This tournament supports deal on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",
+    "dealAwardedRank": "This tournament supports deal on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal"
+  },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",
     "retry": "TRY AGAIN"

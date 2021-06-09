@@ -293,4 +293,51 @@ export const styles = StyleSheet.create({
     shadowRadius: 1.84,
     // elevation: 4.5,
   },
+
+  DealBadgeContainer: {
+    height: 20,
+    width: 66,
+    alignItems: 'flex-start',
+    marginTop: -20,
+    marginLeft: -20
+  } as ViewStyle,
+
+  DealBadgeText: {
+    marginLeft: 7,
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 15,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  DealBadgeTooltipContainer: {
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    padding: 6,
+  } as ViewStyle,
+
+  DealBadgeTooltipText: {
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 15,
+    color: colors.palette.grey3B
+  } as TextStyle,
+
+  DealBadgeIconContainer: {
+    height: 20,
+    width: 66,
+    flexDirection: 'row',
+    backgroundColor: colors.palette.redEB,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomRightRadius: 6,
+    borderTopLeftRadius: 6,
+  } as ViewStyle
 })
