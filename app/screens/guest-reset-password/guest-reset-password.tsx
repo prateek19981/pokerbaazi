@@ -3,12 +3,13 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, Otp, ProgressBar, ScreenHeader, Button } from '@components'
+import { BetterInput, Button, CardView, Otp, ProgressBar, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { styles } from './guest-reset-password.styles'
 
 import { useStores } from '@models'
+import { useResetPassword } from './guest-reset-password-hook'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 8, max: 16 }
@@ -80,12 +81,13 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const rootStore = useStores()
 
-  const { ForgotPasswordStore: { sendOtp, resetPassword } } = rootStore
+  const { ForgotPasswordStore: { sendOtp } } = rootStore
   const { userId } = props.route.params
   const navigation = useNavigation()
   const [timerValue, setTimerValue] = useState(25)
   const [otp, setOtp] = useState('')
-  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [isLoadingOtp, setIsLoadingOtp] = useState<boolean>(false)
+  const { submitDetails, isLoading } = useResetPassword()
 
   useEffect(() => {
     let timerInterval
@@ -98,8 +100,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       clearTimeout(timerInterval)
     }
   }, [timerValue])
-
-  const { changePassword, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
@@ -129,7 +129,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   }, [formState.inputValues.newPassword])
 
   const onSubmit = async () => {
-    setIsLoading(true)
     Keyboard.dismiss()
     let errors = validate(passwordConstraints, {
       newPassword: formState.inputValues.newPassword,
@@ -162,14 +161,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       return
     }
 
-    const payload = {
-      "uuid": userId,
-      "password": formState.inputValues.confirmPassword,
-      "otp": otp,
-    }
-    const completed = await resetPassword(SCREEN_ID, payload)
-    setIsLoading(false)
-    if (completed) navigation.navigate('GuestResetPasswordSuccess')
+    submitDetails(userId, formState.inputValues.confirmPassword, otp)
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
@@ -180,10 +172,10 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   }
 
   const onResendOtpPress = async () => {
-    setIsLoading(true)
+    setIsLoadingOtp(true)
     setTimerValue(25)
-    const otpSent = await sendOtp(SCREEN_ID, { "uuid": userId, 'send_for': 'reset-pwd' })
-    setIsLoading(false)
+    const otpSent = await sendOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
+    setIsLoadingOtp(false)
   }
 
   const onOtpChange = (otp) => {
@@ -300,8 +292,8 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 title='RESET PASSWORD'
                 type='solid'
                 raised={true}
-                disabled={isFormValid() || isLoading}
-                loading={isLoading}
+                disabled={isFormValid() || isLoading || isLoadingOtp}
+                loading={isLoading || isLoadingOtp}
                 buttonStyle={[styles.ChangeButton]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}

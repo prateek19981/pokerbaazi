@@ -13,6 +13,8 @@ import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
 import { ActivateLegacyUserStatus, SignUpFlowTypes } from './api-types'
 import { config } from '@config'
 import { UpdatePass } from './types/legacy-user/update-pass'
+import { ChangePassword } from './types/legacy-user/change-password'
+import { ForgetPassword } from './types/legacy-user/forget-password'
 
 export function sendOtpActivateLegacyUser(creds: ActivateSendOtp): Observable<ActivateLegacyUserStatus> {
   if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
@@ -65,6 +67,30 @@ export function updatePassword(creds: UpdatePass): Observable<boolean> {
   return ajax({
     url: `${config.AUTH_URL}/oauth/activate/update_pass`,
     method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(creds),
+  }).pipe(map(_ => !!validateAjaxResp<null>(_)))
+}
+
+export function forgetPassword(creds: ForgetPassword): Observable<boolean> {
+
+  return ajax({
+    url: `${config.AUTH_URL}/oauth/activate/forget-password`,
+    method: 'put',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(creds),
+  }).pipe(map(_ => !!validateAjaxResp<null>(_)))
+}
+
+export function changePassword(creds: ChangePassword): Observable<boolean> {
+
+  return ajax({
+    url: `${config.AUTH_URL}/oauth/activate/change-password`,
+    method: 'put',
     headers: {
       'Content-Type': 'application/json',
     },

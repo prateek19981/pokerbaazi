@@ -38,4 +38,8 @@ export interface ModalOtpProps {
    * to check if OTP is incorrect
    */
   isIncorrectOtp?: boolean
+/**
+ * to show loader on submit otp button
+ */
+  isLoading?: boolean
 }

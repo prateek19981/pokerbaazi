@@ -147,9 +147,8 @@ export const Otp: Component<OtpProps> = memo(props => {
 })
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
-  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {} } = props
+  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
   const [timerValue, setTimerValue] = useState(25)
-  const [isLoading, setIsloading] = useState<boolean>(false)
   const [visible, setVisible] = useState(enabled)
   const [otp, setOTP] = useState('')
   const [message, setMessage] = useState('')

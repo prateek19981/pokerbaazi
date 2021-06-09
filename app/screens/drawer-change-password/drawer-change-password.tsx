@@ -1,15 +1,16 @@
-import React, { useEffect, useReducer, useRef, useState } from 'react'
+import React, { useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, Button } from '@components'
+import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './drawer-change-password.styles'
 
 import { useStores } from '@models'
 import { PasswordProgress } from './components/password-progress'
+import { useUpdatePassword } from './drawer-change-password-hook'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 1, max: 16 }
@@ -86,9 +87,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
-  const payload = useRef({})
-
-  const { changePassword, isLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
+  const { isLoading, submitDetails } = useUpdatePassword()
   const { userNickname } = rootStore.AuthDetails
   const { personalInformation } = rootStore.UserStore
   const {
@@ -116,20 +115,16 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const [passwordStrength, setPasswordStrength] = useState(0)
   const [showPasswordStrength, setShowPasswordStregth] = useState('')
 
-  useEffect(() => {
-    if (ispasswordUpdated) {
-      ispasswordUpdated && navigation.navigate('DrawerMyInfo', { goBackRoute: null })
-      setIsPasswordUpdated(false)
-    }
-  }, [ispasswordUpdated])
-
   const otpRequest = () => {
     const payload = { 'send_for': 'change-pwd' }
     !sendingOTP && requestOtp(ScreenID, payload)
   }
 
   const onOTPSubmit = (otp) => {
-    otp && changePassword(ScreenID, { ...payload.current, otp })
+    if (otp) {
+      const { currentPassword, newPassword } = formState.inputValues
+      submitDetails(userNickname, currentPassword, newPassword, otp).then(() => {})
+    }
   }
 
   const onSubmit = async () => {
@@ -166,12 +161,6 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
     if (errors && errors.confirmPassword) {
       dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.confirmPassword, errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
       return
-    }
-
-    payload.current = {
-      'password': formState.inputValues.newPassword,
-      'old_password': formState.inputValues.currentPassword,
-      'uuid': userNickname,
     }
 
     otpRequest()
@@ -335,6 +324,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
               onResend={otpRequest}
               onClose={() => { toggleOTPDialog(ScreenID, false) }}
               isIncorrectOtp={otpError}
+              isLoading={isLoading}
             />
         }
       </KeyboardAvoidingView>

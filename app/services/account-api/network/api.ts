@@ -1,6 +1,5 @@
 import * as Types from './api-types'
 
-import { ChangePassword } from '../api-invokes/change-password'
 import { ChangePasswordStatus } from '../api-invokes/change-password-status'
 import { CreateUser } from '../api-invokes/create-user'
 import { GetAllPromoCards } from '../api-invokes/get-all-promo-cards'
@@ -63,7 +62,6 @@ import { GameLogin } from '../api-invokes/game-login'
 import { GameLogout } from '../api-invokes/game-logout'
 import { GetKycUrl } from '../api-invokes/get-kyc-url'
 import { PostKycVerifyEmailOtp } from '../api-invokes/post-kyc-verfiy-email-otp'
-import { ForgotPassword } from '../api-invokes/forgot-password'
 import { PostAccountDetails } from '../api-invokes/post-account-details'
 import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
@@ -394,20 +392,6 @@ export class Api {
    */
   static async getUserCredentials(username: string) {
     return new GetUserCredentials().invoke(username)
-  }
-
-  /**
-   * Change Password of the user
-   */
-  static async changePassword(payload: Types.ChangePasswordRequest) {
-    return new ChangePassword().invoke(payload)
-  }
-
-  /**
-   * Reset the password
-   */
-  static async forgotPassword(payload) {
-    return new ForgotPassword().invoke(payload)
   }
 
   /**

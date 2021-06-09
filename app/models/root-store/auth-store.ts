@@ -287,6 +287,23 @@ const authSessionActions = (self) => ({
       self.isVerified = true
     }
   }),
+
+  getFirebaseIdToken: flow(function* () {
+    const user = yield getFirebaseUser()
+    try {
+      // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
+      return yield user.getIdToken()
+    } catch (error) {
+      Sentry.log(`get firebase idToken failed :${error}`)
+      if (error?.code === 'auth/user-token-expired') {
+        // Token expired/invalidated from backend, showing custom message
+        self.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        yield self.clearUserSession()
+        yield self.reset(true, false)
+        yield signOutFirebase()
+      }
+    }
+  })
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'

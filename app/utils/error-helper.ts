@@ -37,6 +37,9 @@ const Messages = {
   },
   "124": {
     "message": "Seems like your phone number is not verified yet. Kindly authenticate your phone number"
+  },
+  "422006": {
+    "message": "You have entered a wrong OTP"
   }
 }
 
