@@ -31,20 +31,22 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
     useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
-      <TouchableOpacity activeOpacity={0.6} ref={containerRef} style={styles.ButtonDeal} onPress={handleDealModal}>
-        <CustomImage
-          style={styles.ButtonDealGlowImage}
-          source={images['image_table_switch_active']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-        <CustomImage
-          style={styles.HandShakeIconContainer}
-          source={images['image_deal_icon']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-        <Text style={styles.DealText}>DEAL</Text>
-      </TouchableOpacity>
+      <View ref={containerRef} style={styles.Container}>
+        <TouchableOpacity activeOpacity={0.6} style={styles.ButtonDeal} onPress={handleDealModal}>
+          <CustomImage
+            style={styles.ButtonDealGlowImage}
+            source={images['image_table_switch_active']}
+            fadeDuration={0}
+            resizeMode={'contain'}
+          />
+          <CustomImage
+            style={styles.HandShakeIconContainer}
+            source={images['image_deal_icon']}
+            fadeDuration={0}
+            resizeMode={'contain'}
+          />
+          <Text style={styles.DealText}>DEAL</Text>
+        </TouchableOpacity>
+      </View>
     )
   }))

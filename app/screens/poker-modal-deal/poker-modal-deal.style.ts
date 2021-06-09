@@ -1,13 +1,18 @@
 import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
+  Modal: {
+    zIndex: Z_INDEX_MODALS.DEAL_LIST
+  } as ViewStyle,
+
   Container: {
     width: Dimensions.get('window').width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
-    borderColor: colors.palette.black4E,
+    borderColor: colors.palette.black4E
   } as ViewStyle,
 
   Header: {

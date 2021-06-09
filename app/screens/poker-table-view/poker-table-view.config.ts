@@ -143,6 +143,8 @@ export const Z_INDEX_MODALS = {
   REBUY: 101,
 
   BOUNTY: 150,
+
+  DEAL_LIST: 110
 }
 
 export type Z_INDEX_MODAL = typeof Z_INDEX_MODALS

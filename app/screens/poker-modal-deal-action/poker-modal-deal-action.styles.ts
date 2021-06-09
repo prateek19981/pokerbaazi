@@ -4,16 +4,21 @@ import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
-  ButtonDeal: {
+  Container: {
     display: 'none',
     position: 'relative',
     bottom: 70 * Device.tableScale,
     right: 0,
-    alignItems: 'center',
     zIndex: Z_INDEX_MODALS.DEAL_ACTION,
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  ButtonDeal: {
+    justifyContent: 'flex-end',
+    alignItems: 'center',
     flexDirection: 'row',
     paddingLeft: 15,
-    justifyContent: 'flex-end'
+    width: 58
   } as ViewStyle,
 
   ButtonDealGlowImage: {

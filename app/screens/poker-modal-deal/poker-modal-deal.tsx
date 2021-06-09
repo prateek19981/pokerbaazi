@@ -74,7 +74,6 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'flex' })
       rejectDealButton.current && rejectDealButton.current.setNativeProps({ display: 'none' })
     } else if (buttonType === 2) {
-      table.c.fireAnimationEvent('table-deal-making-action-hide', {})
       isBackdropPressEnabled.current = false
       countDownContainerRef.current && countDownContainerRef.current.setNativeProps({ display: 'flex' })
       agreeIcmButton.current && agreeIcmButton.current.setNativeProps({ display: 'none' })
@@ -187,6 +186,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       animationInDuration={75}
       animationOutDuration={75}
       tag={'PokerModalDealMaking'}
+      modalStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
@@ -220,7 +220,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
         {fieldHeader()}
         {fieldRows()}
         <View style={styles.ButtonContainer}>
-          <View ref={agreeIcmButton}>
+          <View ref={agreeIcmButton} style={styles.RejectButtonContainer}>
             <CheckboxButtonGlow
               ref={glowButtonRef}
               containerStyle={styles.GlowButtonContainer}
@@ -229,6 +229,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
               isChecked={true}
               titleStyle={styles.ButtonText}
             />
+            <Text style={styles.DealInfoText}>Current ICM payouts as per stack at the starting of the hand</Text>
           </View>
           <View ref={rejectDealButton} style={styles.RejectButtonContainer}>
             <Button
