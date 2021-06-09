@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { CustomImage, CustomImageRef, IconAvatar, SwipeModal, Divider } from '@components'
+import { CustomImage, CustomImageRef, Divider, IconAvatar, SwipeModal } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
 import { AppHaptics, images } from '@utils'
@@ -308,6 +308,19 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'none' })
       }
     }
+
+    if (gameState?.state?.userSeated) {
+      sitOutImageRef.current && sitOutImageRef.current.setNativeProps({ style: gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    }
+
+    if (gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed) {
+      straddleImageRef.current && straddleImageRef.current.setNativeProps({ style: gameState?.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    }
+
+    if (!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed) {
+      ritImageRef.current && ritImageRef.current.setNativeProps({ style: gameState?.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    }
+
   }, [gameState])
 
   return (
@@ -371,7 +384,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               </View>
               <CustomImage
                 ref={sitOutImageRef}
-                style={gameState?.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                style={styles.CheckBoxImage}
                 source={images['image_checkbox']}
               />
             </TouchableOpacity>
@@ -447,7 +460,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
             <CustomImage
               ref={straddleImageRef}
-              style={gameState?.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              style={styles.CheckBoxImage}
               source={images['image_checkbox']}
             />
           </TouchableOpacity>
@@ -461,7 +474,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
             <CustomImage
               ref={ritImageRef}
-              style={gameState?.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              style={styles.CheckBoxImage}
               source={images['image_checkbox']}
             />
           </TouchableOpacity>
