@@ -40,7 +40,7 @@ target 'NewPokerBase' do
   )
 
   pod 'Smartech-iOS-SDK' , '~> 3.1.3'
-  pod 'SmartechNudges', '~> 8.5.5'
+  pod 'SmartechNudges', '~> 8.5.3'
   pre_install do |installer|
     codegen_pre_install(installer)
   end

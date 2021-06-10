@@ -337,7 +337,7 @@ dependencies {
     implementation "com.facebook.react:react-native:+"  // From node_modules
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
     implementation 'com.netcore.android:smartech-sdk:3.1.4'
-    implementation 'com.netcore.android:smartech-nudges:8.5.8'
+    implementation 'com.netcore.android:smartech-nudges:8.5.3'
     implementation 'com.facebook.android:facebook-share:9.0.0'
     implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
     implementation 'com.google.android.gms:play-services-base:17.6.0'
