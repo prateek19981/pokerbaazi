@@ -2,6 +2,7 @@ import { Platform } from 'react-native'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
+import { Buffer } from 'buffer'
 import { hash } from '@utils'
 
 import loginAuthenticate from './methods/login/login-authenticate'
@@ -395,6 +396,14 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public parseBool(value, defaultValue = false): boolean {
     return (value === undefined || value === null) ? defaultValue : !!value
+  }
+
+  public encodeBase64(value: string): string {
+    return Buffer.from(value).toString("base64")
+  }
+
+  public decodeBase64(value: string): string {
+    return Buffer.from(value, "base64").toString()
   }
 
   public getId(prefix: string, value: string) {
