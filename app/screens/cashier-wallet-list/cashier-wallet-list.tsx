@@ -18,7 +18,8 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const {
     amount,
     paymentMethods,
-    updateSelectedWallet
+    updateSelectedWallet,
+    selectedPaymentMode
   } = rootStore.PaymentStore
   const { walletStore } = paymentMethods
 
@@ -29,6 +30,9 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const renderItem = useCallback(({ item, index }) => {
     const { code, logo, name } = item
+    if (code && code.toLowerCase() === 'paytm') {
+      return null
+    }
     return (
       <TouchableOpacity style={styles.BankNameContainer} onPress={() => onItemPress(item, index)}>
         <Text>{name}</Text>

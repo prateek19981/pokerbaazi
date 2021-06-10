@@ -95,7 +95,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     setError,
     isHyperSdkInitiating,
     isHyperSdkInitiateFailed,
-    juspayCustomerId
+    juspayCustomerId,
+    updateSelectedWallet
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
@@ -265,6 +266,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.AddAmountContainer}>
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+            </View>
+            <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
+            <View style={styles.RecommendedContainer}>
+              <View style={styles.MoreOptionWraper}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                  <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
+                </View>
+                <TouchableOpacity style={styles.QuickPayButton} onPress={() => { updateSelectedWallet('PAYTM') }}>
+                  <Text style={styles.QuickPayButtonText}>Pay</Text>
+                </TouchableOpacity>
+              </View>
             </View>
             <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
             <View style={styles.SaveCardSectionContainer}>

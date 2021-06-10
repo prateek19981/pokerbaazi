@@ -336,5 +336,34 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.white,
     lineHeight: 20,
-  } as TextStyle
+  } as TextStyle,
+
+  PaytmLogo: {
+    height: 15,
+    width: 50
+  } as ImageStyle,
+
+  RecommendedContainer: {
+    backgroundColor: colors.palette.white,
+    paddingRight: 15,
+    paddingLeft: 16,
+    marginBottom: 20
+  } as ViewStyle,
+
+  QuickPayButton: {
+    height: 30,
+    marginLeft: 14,
+    backgroundColor: colors.palette.green22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: Device.horizontalScale(60),
+    borderRadius: 4
+  } as ViewStyle,
+
+  QuickPayButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    lineHeight: 20,
+  } as TextStyle,
 })
