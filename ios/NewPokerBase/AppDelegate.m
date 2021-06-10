@@ -122,7 +122,7 @@ static void InitializeFlipper(UIApplication *application) {
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-  [RNBootSplash initWithStoryboard:@"SplashNPS" rootView:rootView];
+  [RNBootSplash initWithStoryboard:@"SplashNPSSketch" rootView:rootView];
   [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];
 
   return YES;
