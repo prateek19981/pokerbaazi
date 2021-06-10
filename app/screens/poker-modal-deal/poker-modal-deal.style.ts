@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     height: 40,
     flexDirection: 'row',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.palette.grey
+    borderBottomColor: colors.palette.grey,
   } as ViewStyle,
 
   FieldCell: {
@@ -93,6 +93,27 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start',
     paddingLeft: 16
   } as ViewStyle,
+
+  AnimatedBg: {
+    width: '100%',
+    position: 'absolute',
+    top: 0,
+    height: 40,
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  MovementIconContainer: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  MovementIcon: {
+    height: 8,
+    width: 8,
+    marginRight: 4,
+    display: 'none'
+  } as ImageStyle,
 
   ProgressNumber: {
     color: colors.palette.white,
