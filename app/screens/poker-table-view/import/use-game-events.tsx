@@ -668,7 +668,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-making-list-hide') {
-      modals.deal.current && modals.deal.current.hide(params)
+      modals.deal.current && modals.deal.current.hide()
     }
 
     else if (event === 'table-deal-making-message-show') {

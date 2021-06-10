@@ -92,6 +92,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       inOutAnimation={'fade'}
       animationDuration={75}
       contentContainerStyle={styles.Container}
+      modalStyle={styles.Modal}
     >
 
       <TextInput

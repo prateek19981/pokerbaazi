@@ -2,17 +2,18 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } fro
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
 import { CheckboxButtonGlow, CustomAnimatedCircularProgress, SwipeModal } from '@components'
-import { View, Text, TextInput } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity } from 'react-native'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { Button } from 'react-native-elements'
+import { translate } from '@translate'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
 const maximumPlayer = 8
 const dealInfoLabels = ['rank', 'userName', 'chips', 'payout', 'icm', 'dealStatus']
 
 export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) => {
-  const { table } = props
+  const { table, modals } = props
   const swipeModalRef = useRef(null)
   const agreeIcmButton = useRef(null)
   const rejectDealButton = useRef(null)
@@ -112,6 +113,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const hide = useRef(() => {
     totalProgressValue.current = 0
     swipeModalRef.current && swipeModalRef.current.hide()
+    modals.commonMessage.current && modals.commonMessage.current.hide()
   }).current
 
   const onBackdropPress = useRef(() => {
@@ -165,6 +167,13 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     })
   }).current
 
+  const onInfoPress = () => {
+    modals.commonMessage.current && modals.commonMessage.current.show({
+      message: translate('tableTourneyMessages.touneyDealInfo'),
+      header: 'Tournament Deal'
+    })
+  }
+
   const onAgreeICM = useCallback(() => {
     table.c.agreeDealMaking(!dealAcceptedState.current)
   }, [])
@@ -214,7 +223,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           </View>
           <Text style={styles.HeaderText}>Deal Making</Text>
           <View style={styles.HeaderSpace}>
-            <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
+            <TouchableOpacity activeOpacity={0.6} onPress={onInfoPress}>
+              <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
+            </TouchableOpacity>
           </View>
         </View>
         {fieldHeader()}

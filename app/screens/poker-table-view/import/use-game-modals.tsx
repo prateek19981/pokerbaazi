@@ -94,7 +94,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
 
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
-      {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table}/>}
+      {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
       {config.ENABLED_MODALS.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
       {config.ENABLED_MODALS.addOnModal && isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
       {config.ENABLED_MODALS.winnerModal && isTourney && <PokerModalWinner ref={modals.bounty} />}

@@ -333,7 +333,8 @@
     "tournamentRescheduleDesc": "Due to a technical problem, this tournament will resume in a new window shortly. Kindly close this table",
     "tournamentTimesUp": "Time's Up",
     "tournamentTimesUpDesc": "Tournament will finish when hands on all other tables are completed",
-    "tourneyThemeDisabled": "Theme update is diabled for this table"
+    "tourneyThemeDisabled": "Theme update is diabled for this table",
+    "touneyDealInfo": "Deal option is only available on the final table. You may opt in for a deal by clicking the 'Agree ICM Chop Deal'.\n\nICM (Independent Chip Model) is a mathematical model used to approximately calculate a player's overall equity in a tournament. This model uses stack sizes to determine how often a player will finish in each position.\n\nOnce all the players agree for ICM Chop Deal, tournament will go on a break for 30s where you will have an option to give a final confirmation for the deal"
   },
   "tourneyDetailMessage": {
     "dealHigherRank": "This tournament supports deal on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",

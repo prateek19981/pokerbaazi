@@ -2,5 +2,6 @@ import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 
 export interface PokerModalDealProps {
-  table: PokerTableView
+  table: PokerTableView,
+  modals: any
 }

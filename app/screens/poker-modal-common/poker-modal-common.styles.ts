@@ -1,7 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
+  Modal: {
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL
+  } as ViewStyle,
 
   Container: {
     backgroundColor: colors.palette.black18,
@@ -12,7 +16,7 @@ export const styles = StyleSheet.create({
 
   HeaderText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 10,
@@ -22,7 +26,7 @@ export const styles = StyleSheet.create({
   ContentText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 12,
     textAlign: 'center',
     marginVertical: 20,
     marginHorizontal: 24,
