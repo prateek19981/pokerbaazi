@@ -634,14 +634,14 @@ PODS:
   - Sentry (6.1.4):
     - Sentry/Core (= 6.1.4)
   - Sentry/Core (6.1.4)
-  - Smartech-iOS-SDK (3.1.3)
+  - Smartech-iOS-SDK (3.1.4)
   - smartech-reactnative-module (1.0.2):
     - React
     - Smartech-iOS-SDK
-  - Smartech-ReactNative-Nudges (1.0.4):
+  - Smartech-ReactNative-Nudges (1.0.6):
     - React
     - SmartechNudges (>= 8.5.0)
-  - SmartechNudges (8.5.3):
+  - SmartechNudges (8.5.5):
     - Smartech-iOS-SDK (>= 3.1.0)
   - SSZipArchive (2.2.3)
   - UMAppLoader (1.4.0)
@@ -773,10 +773,10 @@ DEPENDENCIES:
   - RNSound (from `../node_modules/react-native-sound`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
-  - Smartech-iOS-SDK (~> 3.1.3)
+  - Smartech-iOS-SDK (~> 3.1.4)
   - smartech-reactnative-module (from `../node_modules/smartech-reactnative-module`)
   - Smartech-ReactNative-Nudges (from `../node_modules/smartech-reactnative-nudges`)
-  - SmartechNudges (~> 8.5.3)
+  - SmartechNudges (~> 8.5.5)
   - UMAppLoader (from `../node_modules/react-native-unimodules/node_modules/unimodules-app-loader/ios`)
   - UMBarCodeScannerInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-barcode-scanner-interface/ios`)
   - UMCameraInterface (from `../node_modules/react-native-unimodules/node_modules/unimodules-camera-interface/ios`)
@@ -1170,10 +1170,10 @@ SPEC CHECKSUMS:
   SDWebImage: e378178472b735e84b007bfb55514c97948a0598
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 9d055e2de30a77685e86b219acf02e59b82091fc
-  Smartech-iOS-SDK: cafb2149ac4214b044ac9c5008cf98978860567a
+  Smartech-iOS-SDK: 449fc9b3682b455164860acb6fb66086ec183988
   smartech-reactnative-module: ca08528c03a21826224ad24fcd1693e472325502
-  Smartech-ReactNative-Nudges: 42350e554b66feefe722c9cc76671c30bfddd49c
-  SmartechNudges: 97ae822658cc607c47c9f63663c5ea073098b152
+  Smartech-ReactNative-Nudges: 7dc63caf7bd7c96ff491aeeb7e0841b7f17979fe
+  SmartechNudges: 3470a9cb642bf50e871fbec8812281c989f12578
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 515d02d30e29cf05bbe58f77c59f896840cc5895
   UMBarCodeScannerInterface: 77a5bebdc21106979a363bb057c4fbb46aacc171
@@ -1191,6 +1191,6 @@ SPEC CHECKSUMS:
   Yoga: 17d4f4db4e2efbaa7c3bc316ce4f762d02c4023d
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 468e63677067f80bd03f6113ac45f20d5bf83037
+PODFILE CHECKSUM: 8d331cd18c6856ac2e3391937cd150106f0ee159
 
 COCOAPODS: 1.10.1
