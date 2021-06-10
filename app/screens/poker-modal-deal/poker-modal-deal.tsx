@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
-import { CheckboxButtonGlow, CustomAnimatedCircularProgress, SwipeModal } from '@components'
-import { View, Text, TextInput, TouchableOpacity } from 'react-native'
+import { CheckboxButtonGlow, CustomAnimatedCircularProgress, CustomImage, SwipeModal } from '@components'
+import { View, Text, TextInput, Easing, Animated, TouchableOpacity } from 'react-native'
 import { colors, Icon } from '@theme'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { Button } from 'react-native-elements'
 import { translate } from '@translate'
 
@@ -24,18 +24,31 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const countDownRef = useRef(null)
   const countDownContainerRef = useRef(null)
   const totalProgressValue = useRef(0)
+  const previousDeal = useRef(null)
+  const highlightTimeline = new Animated.Value(0)
 
   const rowsData = []
   for (let i = 0; i < maximumPlayer; i++) {
     const info = dealInfoLabels.map((label) => {
       if (label === 'dealStatus') {
         return { label, check: { ref: { current: null } }, cross: { ref: { current: null } } }
+      } else if (label === 'icm') {
+        return { label, ref: { current: null }, iconRef: { current: null } }
       } else {
         return { label, ref: { current: null } }
       }
     })
-    rowsData.push({ info, ref: { current: null } })
+    rowsData.push({ info, ref: { current: null }, bgRef: { current: null } })
   }
+
+  const hideMovementIcon = useRef(() => {
+    rowsData.map((row, index) => {
+      row.bgRef.current.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
+      row.info && row.info.map((cell) => {
+        cell.iconRef && cell.iconRef.current && cell.iconRef.current.setNativeProps({ display: 'none' })
+      })
+    })
+  }).current
 
   const setDealsData = (deals) => {
     rowsData.map((row, index) => {
@@ -44,6 +57,16 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
         row.info && row.info.map((cell) => {
           const isNumberValue = ['chips', 'payout', 'icm'].includes(cell.label)
           let value = deals[index]?.[cell.label]
+          if (cell.label === 'icm' && previousDeal.current) {
+            const previousValue = (previousDeal.current.find(item => item.userName === deals[index]?.['userName']) || { icm: value })['icm']
+            const color = value > previousValue ? colors.palette.green4C : value < previousValue ? colors.palette.red06 : colors.palette.transparent
+            row.bgRef.current.setNativeProps({ style: { backgroundColor: color } })
+            cell.iconRef.current && cell.iconRef.current.setNativeProps({
+              display: value === previousValue ? 'none' : 'flex',
+              source: value > previousValue ? images['image_up_green_icon'] : images['image_down_red_icon'],
+              style: { marginBottom: value > previousValue ? 2 : 0 }
+            })
+          }
           if (isNumberValue) {
             value = convertNumberToCommasKLC(value, false, true)
           }
@@ -65,6 +88,16 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       } else {
         row.ref.current.setNativeProps({ display: 'none' })
       }
+    })
+    previousDeal.current = deals
+    Animated.timing(highlightTimeline, {
+      toValue: 1,
+      duration: 1000,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    }).start(() => {
+      highlightTimeline.setValue(0)
+      hideMovementIcon()
     })
   }
 
@@ -112,6 +145,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
 
   const hide = useRef(() => {
     totalProgressValue.current = 0
+    previousDeal.current = null
     swipeModalRef.current && swipeModalRef.current.hide()
     modals.commonMessage.current && modals.commonMessage.current.hide()
   }).current
@@ -137,31 +171,53 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const fieldRows = useRef(() => {
     return rowsData.map((row, indexRow) => {
       return (
-        <View ref={row.ref} key={`row-${indexRow}`} style={styles.FieldContainer}>
-          {row.info && row.info.map((cell, index) => {
-            return (
-              <View key={`cell-${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
-                {cell.label === 'dealStatus' ? (
-                  <>
-                    <View ref={cell.check.ref}>
-                      <Icon name={'tick'} style={styles.CheckIcon} size={20}/>
-                    </View>
-                    <View ref={cell.cross.ref}>
-                      <Icon name={'header-cross'} style={styles.CrossIcon} size={20}/>
-                    </View>
-                  </>
-                ) : (
-                  <TextInput
-                    ref={cell.ref}
-                    style={styles.RowInfoText}
-                    editable={false}
-                    underlineColorAndroid={null}
-                    defaultValue={'0'}
-                  />
-                )}
-              </View>
-            )
-          })}
+        <View key={`row-${indexRow}`}>
+          <View ref={row.ref} style={styles.FieldContainer}>
+            {row.info && row.info.map((cell, index) => {
+              return (
+                <View key={`cell-${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
+                  {cell.label === 'dealStatus' ? (
+                    <>
+                      <View ref={cell.check.ref}>
+                        <Icon name={'tick'} style={styles.CheckIcon} size={20}/>
+                      </View>
+                      <View ref={cell.cross.ref}>
+                        <Icon name={'header-cross'} style={styles.CrossIcon} size={20}/>
+                      </View>
+                    </>
+                  ) : (
+                    cell.label === 'icm' ? (
+                      <View style={styles.MovementIconContainer}>
+                        <CustomImage ref={cell.iconRef} source={images['image_up_green_icon']} style={styles.MovementIcon} />
+                        <TextInput
+                          ref={cell.ref}
+                          style={styles.RowInfoText}
+                          editable={false}
+                          underlineColorAndroid={null}
+                          defaultValue={'0'}
+                        />
+                      </View>
+                    ) : (
+                      <TextInput
+                        ref={cell.ref}
+                        style={styles.RowInfoText}
+                        editable={false}
+                        underlineColorAndroid={null}
+                        defaultValue={'0'}
+                      />
+                    )
+                  )}
+                </View>
+              )
+            })}
+            <Animated.View ref={row.bgRef} style={[styles.AnimatedBg, {
+              opacity: highlightTimeline.interpolate({
+                inputRange: [0, 0.25, 0.75, 1],
+                outputRange: [0, 0.2, 0.2, 0],
+                extrapolate: 'clamp',
+              })
+            }]}/>
+          </View>
         </View>
       )
     })

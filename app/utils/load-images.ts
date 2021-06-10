@@ -553,6 +553,8 @@ export const images = {
   'image_desk_tourney_6': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-6.png')),
   'image_desk_tourney_7': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-7.png')),
   'image_desk_tourney_8': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-8.png')),
+  'image_up_green_icon': getSource(require('../screens/poker-modal-deal/assets/up-green-icon.png')),
+  'image_down_red_icon': getSource(require('../screens/poker-modal-deal/assets/down-red-icon.png')),
 }
 
 export const initImages = () => {
