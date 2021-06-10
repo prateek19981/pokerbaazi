@@ -17,10 +17,11 @@ interface OtpProps {
   message?: string
   resetOTP?: boolean
   autoFocussed?: boolean
+  isOpen?: boolean
 }
 
 export const Otp: Component<OtpProps> = memo(props => {
-  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
+  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true, isOpen } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [hasFocus, setHasFocus] = useState(false)
@@ -50,7 +51,14 @@ export const Otp: Component<OtpProps> = memo(props => {
   }
 
   useEffect(() => {
-    listenOTP()
+    if (isOpen) {
+      listenOTP()
+    } else {
+      OTPReader.removeListener()
+    }
+  }, [isOpen])
+
+  useEffect(() => {
     return () => {
       OTPReader.removeListener()
     }
@@ -229,7 +237,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
           </Text>
-          <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP}/>
+          <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>
