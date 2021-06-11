@@ -56,7 +56,7 @@ const LeaderBoardUserListTypes = types
     tournamentsCashed: types.maybeNull(types.number),
     tournamentsPlayed: types.maybeNull(types.number),
     username: types.optional(types.string, ''),
-    points: types.optional(types.number, 0),
+    points: types.frozen(),
     prize: types.optional(types.string, ''),
     npsSilver: types.optional(types.number, 0),
     npsBronze: types.optional(types.number, 0)
@@ -89,6 +89,7 @@ const LeaderBoardHeader = types
     startDate: types.optional(types.string, ''),
     updateNote: types.optional(types.string, ''),
     updateDate: types.optional(types.string, ''),
+    isDummyList: types.optional(types.boolean, false)
   }).extend(withRootStore)
   .views((self) => ({}))
   .volatile(() => ({
@@ -100,7 +101,8 @@ const LeaderBoardHeader = types
     tournamentData: [],
     leaderboardTypeDetails: {},
     lastFilter: {},
-    isPodium: false
+    isPodium: false,
+    isErrorUserList: false
   }))
   .actions((self) => {
 
@@ -212,7 +214,14 @@ const LeaderBoardHeader = types
 
     }
 
-    const resetLeaderboardUser = () => { applySnapshot(self, {}) }
+    const resetLeaderboardUser = () => {
+      updateLeaderBoardupdateNote('')
+      updateLeaderBoardupdateDate('')
+      updateLeaderBoardinfo('')
+      updateLeaderBoardTopUsers({})
+      updateLeaderBoardUsers([])
+      self.isDummyList = false
+    }
 
     const fetchHeader = flow(function* (screenId: string, gameType: LeaderBoardGameType) {
       const params = [
@@ -256,20 +265,9 @@ const LeaderBoardHeader = types
             ]
         }
       } else {
-        switch (filterType) {
-          case 'custom':
-            return [
-              { key: 'group_id', value: id },
-            ]
-          case 'date_time':
-            return [
-              { key: 'group_id', value: id },
-            ]
-          case 'date':
-            return [
-              { key: 'group_id', value: id },
-            ]
-        }
+        return [
+          { key: 'group_id', value: id },
+        ]
       }
 
       return []
@@ -288,9 +286,10 @@ const LeaderBoardHeader = types
         }
 
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.isErrorUserList = false
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium } = msg
+        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList } = msg
         updateLeaderBoardupdateNote(updateNote)
         updateLeaderBoardupdateDate(updateDate)
         updateLeaderBoardinfo(info)
@@ -299,11 +298,11 @@ const LeaderBoardHeader = types
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         updatePodiumLeaderBoard(isPodium)
-
+        self.isDummyList = isDummyList
         self.isLoadingUserList = false
-        self.lastFilter = filter
       } catch (e) {
         self.isLoadingUserList = false
+        self.isErrorUserList = true
         Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
         updateLeaderBoardUsers([])
         // switch (e.code) {

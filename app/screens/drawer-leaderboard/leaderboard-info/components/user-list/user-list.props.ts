@@ -5,6 +5,7 @@ export interface ListItemProps {
   rank: number
   points: number
   prize: string
+  showEmptyComponentInList: boolean
 }
 
 export interface UserListProps {
@@ -12,4 +13,6 @@ export interface UserListProps {
   setFloatView: (value: boolean) => void
   gameType: string
   isActive: boolean
+  leaderBoardFinished: boolean
+  startingIn: string
 }

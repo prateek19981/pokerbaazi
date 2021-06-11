@@ -1,77 +1,47 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '../../../utils/device'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Container: {
-    flexGrow: 1, backgroundColor: colors.palette.greyF2,
-  } as ViewStyle,
-
-  FilterContainer: {
-    marginLeft: 20,
-    marginTop: 20,
-    marginBottom: 5
-  } as ViewStyle,
-
-  FilterContainerBanners: {
-    marginTop: 0,
-  } as ViewStyle,
-
-  FlatListContainer: {
-    flex: 1,
-    paddingTop: 16,
-  } as ViewStyle,
-
-  CardConatiner: {
-    paddingVertical: 16,
-    paddingHorizontal: 8,
-    marginHorizontal: 16,
-    marginBottom: 16,
-  } as ViewStyle,
-
-  CashCardContainer: {
+  CardContainer: {
     paddingTop: 25,
     paddingHorizontal: 0,
     marginHorizontal: 16,
     marginTop: 16,
-    marginBottom: 8
+    marginBottom: 8,
   } as ViewStyle,
+
+  TournamentCardContainer: { paddingTop: 15 },
 
   CardName: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   CardNameText: {
     fontFamily: fonts.medium,
     fontSize: 14,
     lineHeight: 20,
-    textAlign: 'left'
+    textAlign: 'left',
+    marginLeft: 8,
   } as TextStyle,
-
-  CashCardNameText: {
-    marginLeft: 8
-  },
 
   Description: {
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
     textAlign: 'left',
-    color: colors.palette.grey70
-  } as TextStyle,
-
-  CashDescription: {
+    color: colors.palette.grey70,
     marginLeft: 8,
-    marginTop: 4
-  } as ViewStyle,
+    marginTop: 4,
+  } as TextStyle,
 
   ValueText: {
     fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 20,
-    textAlign: 'left'
+    textAlign: 'left',
   } as TextStyle,
 
   PrizeText: {
@@ -83,13 +53,13 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     textAlign: 'center',
-    color: colors.palette.grey70
+    color: colors.palette.grey70,
   } as TextStyle,
 
   ValueConatiner: {
     justifyContent: 'space-around',
     flexDirection: 'row',
-    marginTop: 30
+    marginTop: 30,
   } as ViewStyle,
 
   CashValueContainer: {
@@ -98,13 +68,13 @@ export const styles = StyleSheet.create({
     marginTop: 14,
     alignItems: 'center',
     borderBottomRightRadius: 8,
-    borderBottomLeftRadius: 8
+    borderBottomLeftRadius: 8,
   } as ViewStyle,
 
   ItemContainer: {
     flexDirection: 'row',
     alignSelf: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   CashItemContainer: {
@@ -113,14 +83,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'center',
     alignItems: 'center',
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   EmptyList: {
     justifyContent: 'center',
     alignItems: 'center',
     width: Device.screenWidth,
-    position: 'absolute'
+    position: 'absolute',
   } as ViewStyle,
 
   GameTypeBadge: {
@@ -154,7 +124,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     height: 32,
     alignItems: 'center',
-    backgroundColor: colors.palette.green0F
+    backgroundColor: colors.palette.green0F,
   } as ViewStyle,
 
   ActiveText: {
@@ -185,11 +155,10 @@ export const styles = StyleSheet.create({
 
   InActiveArrow: {
     marginLeft: 'auto',
-    marginRight: 13
+    marginRight: 13,
   },
 
   PB: {
-    paddingBottom: 20
-  }
-
+    paddingBottom: 20,
+  },
 })

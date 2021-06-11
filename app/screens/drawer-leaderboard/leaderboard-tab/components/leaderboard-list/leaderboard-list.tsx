@@ -1,0 +1,217 @@
+import React, { useCallback } from 'react'
+import { FlatList, Text, View } from 'react-native'
+import { styles } from './leaderboard-list.styles'
+import { CardView, GenericErrorLottie } from '@components'
+import { translate } from '@translate'
+import { convertNumberToCommasKLC, images, isSameDate } from '@utils'
+import { URL } from '../../../../static-screen-urls'
+import moment from 'moment'
+import { colors, Icon } from '@theme'
+import SmallCupIcon from '../../../assets/small-cup-icon.svg'
+import { useNavigation } from '@react-navigation/native'
+import { LeaderBoardGameType } from '../../../../../models/leaderboard/constant'
+import { useStores } from '@models'
+const ITEM_HEIGHT = 274
+
+const gameTypeBadge = {
+  texas: {
+    backgroundColor: colors.palette.blue04,
+  },
+  plo: {
+    backgroundColor: colors.palette.redA80,
+  },
+}
+
+const gameTypeStrip = {
+  texas: {
+    backgroundColor: colors.palette.blueF4,
+  },
+  plo: {
+    backgroundColor: colors.palette.redFFF,
+  },
+}
+enum GAME_VARIANT {
+  texas = `HOLD'EM`,
+  plo = 'PLO 4 & 5',
+}
+
+const getItemLayout = (data, index) => {
+  return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+}
+const _keyExtractor = item => item.id
+
+const renderButtonText = item => {
+  const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
+  const currentDate = moment(new Date()).utc(true)
+  const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
+  const isAfterStartTime = currentDate.isAfter(startDate)
+  const endDate = moment(new Date(`${item.endDate} ${item.endTime}`))
+  const isAfterEndTime = currentDate.isAfter(endDate)
+  // Calculating active interval or next interval to be started on the basis of current time
+  // for handling multiple interval scenario
+  const intervalInfo =
+    item?.intervals.map(i => {
+      const _startTime = moment(i.startTime, 'HH:mm:ss')
+      const _endTime = moment(i.endTime, 'HH:mm:ss')
+      const inBetweenInterval = currentTime.isBetween(_startTime, _endTime)
+      const diff = _startTime.diff(currentTime, 'seconds')
+      const isActive =
+        !(isAfterEndTime) &&
+        isAfterStartTime &&
+        (diff === 0 || inBetweenInterval)
+      return { diff, isActive, startTime: i.startTime }
+    }) || []
+  const isIntervalActive = intervalInfo.filter(i => i.isActive).length > 0
+  const startTimeForNextInterval = intervalInfo
+    .filter(i => i.diff > 0)
+    .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
+
+  if (item.isActive || isIntervalActive) {
+    return { text: 'Active Now', isIntervalActive, isAfterStartTime }
+  } else if (isAfterEndTime) {
+    return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: 'Finished', finished: true, isAfterStartTime }
+  } else {
+    let time
+    let alreadyStarted = false
+    if (new Date(item?.startDate) < new Date()) {
+      const leaderboardStartTime =
+        startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
+      const startTime = moment(leaderboardStartTime, 'HH:mm:ss')
+      const _time = startTime.diff(currentTime, 'hours')
+      if (_time === 0) {
+        const timeInMin = startTime.diff(currentTime, 'minutes')
+        time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
+        alreadyStarted = timeInMin <= 0
+      } else if (_time < 0) {
+        time = `${24 + _time}h`
+      } else {
+        time = `${_time}h`
+      }
+    } else {
+      const _time = startDate.diff(currentDate, 'days')
+      if (_time > 0) {
+        time = `${_time}d`
+      } else {
+        const timeInHrs = startDate.diff(currentDate, 'hours')
+        const timeInMin = startDate.diff(currentDate, 'minutes')
+        if (timeInHrs > 0) {
+          time = `${timeInHrs}h`
+        } else {
+          time = timeInMin <= 0 ? 'Starting soon' : `${timeInMin}m`
+          alreadyStarted = timeInMin <= 0
+        }
+      }
+    }
+    return {
+      buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
+      textStyle: { color: colors.palette.black },
+      text: alreadyStarted ? time : `Starts in ${time}`,
+      arrowStyle: { borderColor: colors.palette.black },
+      isAfterStartTime
+    }
+  }
+}
+
+export const LeaderboardListItem = ({ item, listType }) => {
+  const rootStore = useStores()
+  const navigation = useNavigation()
+
+  const { updateHeaderOnClick, updateleaderboardTypeDetails } = rootStore.LeaderBoardStore
+  const {
+    buttonStyle = {},
+    textStyle = {},
+    text,
+    arrowStyle = {},
+    isIntervalActive = false,
+    finished = false,
+    isAfterStartTime
+  } = renderButtonText(item)
+
+  const onPress = () => {
+    updateHeaderOnClick(item.id)
+    updateleaderboardTypeDetails(listType)
+    navigation.navigate('LeaderboardInfo', {
+      gameType: listType,
+      startingIn: text,
+      isIntervalActive,
+      leaderBoardFinished: finished,
+      isAfterStartTime
+    })
+  }
+  return (
+    <CardView
+      style={[styles.CardContainer, listType === LeaderBoardGameType.Tournament && styles.TournamentCardContainer]}
+      isTouchable={true}
+      onPress={onPress}
+    >
+      <Text style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
+        {item.name}
+      </Text>
+
+      <Text style={styles.Description} numberOfLines={2}>
+        {item.description}
+      </Text>
+      <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
+        <View style={styles.CashItemContainer}>
+          <SmallCupIcon />
+          <Text style={[styles.ValueText, styles.PrizeText]}>
+            {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, true, false)}`}
+          </Text>
+        </View>
+        <View style={styles.CashItemContainer}>
+          <Icon name={'player-icon'} color={colors.palette.greyA2} />
+          <Text style={styles.ValueText}> {item.paidPlaces}</Text>
+        </View>
+        <View style={[styles.ActiveTextContainer, buttonStyle]}>
+          <Text style={[styles.ActiveText, textStyle]}>{text}</Text>
+          <View style={styles.ArrowWrapper}>
+            <View style={[styles.Arrow, arrowStyle]} />
+          </View>
+        </View>
+      </View>
+      {listType === LeaderBoardGameType.Cash && (
+        <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
+          <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
+        </View>
+      )}
+    </CardView>
+  )
+}
+export const LeaderboardList = ({ listData, listType }) => {
+  const navigation = useNavigation()
+
+  const listEmptyComponent = useCallback(
+    () => (
+      <GenericErrorLottie
+        title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
+        detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
+        lottieSource={images['image_no_leaderboard']}
+        isLottie={false}
+        isImage={true}
+        actionText={translate(`emptyStateMessages.noCashLeaderBoardAvailableActiontext`)}
+        onPress={() => {
+          navigation.navigate('BrowserView', {
+            uri: listType === LeaderBoardGameType.Cash ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS,
+            title: 'Promotions',
+          })
+        }}
+      />
+    ),
+    [],
+  )
+
+  const renderItem = useCallback(({ item, index }) => {
+    return <LeaderboardListItem item={item} listType={listType} />
+  }, [])
+  return (
+    <FlatList
+      contentContainerStyle={styles.PB}
+      data={listData}
+      getItemLayout={getItemLayout}
+      renderItem={renderItem}
+      keyExtractor={_keyExtractor}
+      onEndReachedThreshold={0.7}
+      ListEmptyComponent={listEmptyComponent}
+    />
+  )
+}

@@ -1,8 +1,7 @@
 import * as React from 'react'
 import { View } from 'react-native'
 import { ScreenHeader } from '@components'
-import { styles } from './drawer-leaderboard.styles'
-import { Device } from '@utils'
+import { styles } from './leaderboards.styles'
 import { useNavigation } from '@react-navigation/core'
 import { LeaderboardsTopNavigator } from '../../navigation/drawer-leaderboard-navigator'
 
@@ -18,7 +17,6 @@ export interface LeaderboardsProps {
 }
 
 export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
-  const width = Device.screenWidth
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()

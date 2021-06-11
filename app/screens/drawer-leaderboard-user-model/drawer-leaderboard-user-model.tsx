@@ -62,7 +62,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   const statInfo = [
     [
       {
-        value: dataName.points,
+        value: dataName.points ?? '-',
         title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`,
         svg: TotalPoints,
       },
@@ -75,19 +75,19 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     ],
     gameType !== 'cash' && (
       [
-        { value: isPodium ? dataName.tournamentsPlayed : dataName.totalWinnings, title: isPodium ? 'Tournaments Played' : 'Total Winnings', [isPodium ? 'svg' : 'img']: isPodium ? TournamentsPlayed : images['image_total_winnings'], isAmount: !isPodium },
-        { value: dataName.tournamentsWon, title: isPodium ? 'NPS Gold Finish' : 'Tournaments Won', [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_one'] : TournamentsWon },
+        { value: isPodium ? dataName.tournamentsPlayed : dataName.totalWinnings ?? '-', title: isPodium ? 'Tournaments Played' : 'Total Winnings', [isPodium ? 'svg' : 'img']: isPodium ? TournamentsPlayed : images['image_total_winnings'], isAmount: !isPodium },
+        { value: dataName.tournamentsWon ?? '-', title: isPodium ? 'NPS Gold Finish' : 'Tournaments Won', [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_one'] : TournamentsWon },
       ]
     ),
     gameType !== 'cash' && (
       [
         {
-          value: isPodium ? dataName.npsSilver : dataName.tournamentsCashed,
+          value: isPodium ? dataName.npsSilver : dataName.tournamentsCashed ?? '-',
           title: isPodium ? 'NPS Silver Finish' : 'Tournaments Cashed',
           [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_two'] : TournamentCashedAmount,
         },
         {
-          value: isPodium ? dataName.npsBronze : dataName.tournamentsPlayed,
+          value: isPodium ? dataName.npsBronze : dataName.tournamentsPlayed ?? '-',
           title: isPodium ? 'NPS Bronze Finish' : 'Tournaments Played',
           [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_three'] : TournamentsPlayed,
         },
@@ -105,7 +105,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               {dataName.username === null ? <Text style={styles.UserName}>- -</Text>
                 : <Text style={styles.UserName}>{dataName.username}</Text>}
               <Text style={styles.UserPhone}>Phone
-                  Number: {dataName.mobile}</Text>
+                  Number: {dataName.mobile || 'N/A'}</Text>
             </View>
 
           </View>
@@ -113,17 +113,13 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.UserOtherInfoMain}>
             <View style={styles.UserHistoryView}>
               <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-              {dataName.location ? (
-                <Text style={styles.UserHistoryInfo}>{dataName.location}</Text>
-              ) : (
-                <Text style={styles.UserHistoryInfo}>N/A</Text>
-              )}
+              <Text style={styles.UserHistoryInfo}>{dataName.location || 'N/A'}</Text>
             </View>
             <View style={{ flexDirection: 'row' }}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                   Since </Text>
-              <Text style={styles.UserHistoryInfo}>{moment(dataName.regDate).format('MMM, yyyy')}</Text>
+              <Text style={styles.UserHistoryInfo}>{dataName.regDate ? moment(dataName.regDate).format('MMM, yyyy') : 'N/A'}</Text>
             </View>
           </View>
         </CardView>
@@ -149,7 +145,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                         {item.svg ? <Path height={30} width={30} />
                           : <CustomImage style={styles.StatusIcon} source={Path} />}
-                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
+                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>
                     )

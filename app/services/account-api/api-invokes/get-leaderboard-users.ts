@@ -29,7 +29,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
     const { data = {} } = result?.response
-    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, } = data
+    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, prize_list: prizeList } = data
     let currentUserData = {}
     if (currentUser) {
       currentUserData = {
@@ -53,9 +53,12 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     }
 
     // const currentUserData = {}
+    const isDummyList = Array.isArray(prizeList)
+    const listData = isDummyList ? prizeList : users
+
     const topUsers = {}
 
-    const userList = users.map(item => {
+    const userList = listData.map(item => {
       if (item.rank === 1 || item.rank === 2 || item.rank === 3) {
         topUsers['rank' + item.rank] = {
           rank: item.rank,
@@ -95,7 +98,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         prize: item.prize,
       }
     })
-    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate, isPodium }
+    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate, isPodium, isDummyList }
   }
 
 }

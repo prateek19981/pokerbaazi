@@ -7,24 +7,15 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   } as ViewStyle,
 
+  CashEmptyComponent: { justifyContent: 'flex-start', flexGrow: 0.4 },
+
+  TournamentEmptyComponent: { paddingVertical: 40 },
+
   TextPrimaryBlack: {
     fontSize: 14,
     color: colors.palette.black54,
     fontFamily: fonts.regular,
   } as TextStyle,
-
-  LinearGradientContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  LinearGradientContentContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
 
   FistItemRowContent: {
     flex: 0.4,
@@ -57,12 +48,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
   },
-
-  LinearGradientText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-  } as TextStyle,
 
   TextParagraph: {
     fontSize: 14,
