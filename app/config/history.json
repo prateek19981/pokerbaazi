@@ -1,5 +1,16 @@
 [
   {
+    "time": "2021-06-11T16:06:58.754Z",
+    "version": "2.0.371+release.hard.force",
+    "changes": [
+      "Introducing 🤝Deal-Making🤝 in tournaments",
+      "Make a deal with your opponents on the final table✌️",
+      "See real time updates of your 🏆payouts🏆 according to ICM (Independent Chip Model)"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.371.apk"
+  },
+  {
     "time": "2021-06-11T03:28:13.272Z",
     "version": "2.0.370+staging-prod.soft",
     "changes": [
@@ -103,9 +114,13 @@
     "time": "2021-06-07T14:45:43.299Z",
     "version": "2.0.358+release.hard.force",
     "changes": [
-      "Deal Making",
-      "New themes added in tournaments",
-      "Bug fixes & improvements"
+      "More ways to express yourself. Check out our new emoticons 😂😢😤😎",
+      "Featured tournaments now have brand new eye-catching themes",
+      "🥊Knockout tournaments🥊 now show the bounty on your opponents more neatly",
+      "Win the button tournaments now show a sleek new animation when someone wins the button",
+      "From coffee to news to your favorite poker app, it just doesn’t work without a filter. Tournament filters now work correctly",
+      "The hand strength meter now recognizes four of a kind hands correctly",
+      "Some bugs🐛 can blossom into butterflies🦋. The new release irons out all the pesky little bugs that managed to sneak past us in the last build"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.358.apk"
