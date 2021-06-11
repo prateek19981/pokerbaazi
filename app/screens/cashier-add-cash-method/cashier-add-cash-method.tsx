@@ -267,16 +267,43 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
-            <View style={styles.RecommendedContainer}>
-              <View style={styles.MoreOptionWraper}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
-                </View>
-                <TouchableOpacity style={styles.QuickPayButton} onPress={() => { updateSelectedWallet('PAYTM') }}>
-                  <Text style={styles.QuickPayButtonText}>Pay</Text>
+            {/* <Text style={styles.SectionTitleText}>RECOMMENDED</Text> */}
+            {/* <View style={styles.RecommendedContainer}> */}
+            {/*  <View style={styles.MoreOptionWraper}> */}
+            {/*    <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}> */}
+            {/*      <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/> */}
+            {/*    </View> */}
+            {/*    <TouchableOpacity style={styles.QuickPayButton} onPress={() => { updateSelectedWallet('PAYTM') }}> */}
+            {/*      <Text style={styles.QuickPayButtonText}>Pay</Text> */}
+            {/*    </TouchableOpacity> */}
+            {/*  </View> */}
+            {/* </View> */}
+            <Text style={styles.SectionTitleText}>UPI & Wallets</Text>
+            <View style={styles.MoreOptionContainer}>
+              {selectedPaymentMode === 'juspay' ? (
+                <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
+                    <Text style={styles.MoreOptionText}>Pay via UPI</Text>
+                  </View>
+                  {arrow}
                 </TouchableOpacity>
-              </View>
+              ) : (
+                <TouchableOpacity onPress={() => { navigation.navigate('CashierUpiList') }} style={styles.MoreOptionWraper}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
+                    <Text style={styles.MoreOptionText}>UPI</Text>
+                  </View>
+                  {arrow}
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity onPress={onWalletPress} style={styles.MoreOptionWraper}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                  <View style={styles.OptionWrapper}><Wallet/></View>
+                  <Text style={styles.MoreOptionText}>Wallets</Text>
+                </View>
+                {arrow}
+              </TouchableOpacity>
             </View>
             <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
             <View style={styles.SaveCardSectionContainer}>
@@ -325,33 +352,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 style={styles.MoreBankWrapper}
               >
                 <Text style={styles.MoreBankText}>MORE BANKS</Text>
-                {arrow}
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
-            <View style={styles.MoreOptionContainer}>
-              {selectedPaymentMode === 'juspay' ? (
-                <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
-                    <Text style={styles.MoreOptionText}>Pay via UPI</Text>
-                  </View>
-                  {arrow}
-                </TouchableOpacity>
-              ) : (
-                <TouchableOpacity onPress={() => { navigation.navigate('CashierUpiList') }} style={styles.MoreOptionWraper}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
-                    <Text style={styles.MoreOptionText}>UPI</Text>
-                  </View>
-                  {arrow}
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={onWalletPress} style={styles.MoreOptionWraper}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}><Wallet/></View>
-                  <Text style={styles.MoreOptionText}>Wallets</Text>
-                </View>
                 {arrow}
               </TouchableOpacity>
             </View>

@@ -35,6 +35,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey70,
     marginLeft: 8,
     marginTop: 4,
+    width: 283
   } as TextStyle,
 
   ValueText: {
