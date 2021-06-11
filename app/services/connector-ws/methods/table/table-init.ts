@@ -671,6 +671,25 @@ function getTourneyThemeInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getExtraTimer(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = {
+    seatId: null,
+    status: null,
+    timestamp: null,
+  }
+
+  if (source.timerResponse && (source.timerResponse.extraTime || source.timerResponse.disconnectExtraTime)) {
+    const status = source.timerResponse.extraTime ? 'extraTime' : 'disconnectedTime'
+    result.seatId = this.parseInt(source.timerResponse.tableIndex)
+    result.status = status
+    result.timestamp = source.timestamp
+  }
+
+  return result
+
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -705,6 +724,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const showCards = getShowCardsInfo.call(this, response)
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const tableThemeInfo = getTourneyThemeInfo.call(this, response)
+  const extraTimeSeat = getExtraTimer.call(this, response)
 
   const {
     isFolded,
@@ -873,6 +893,11 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     reservedSeats.forEach(seats => {
       this.fireAnimationEvent('table-player-status', seats)
     })
+  }
+
+  // Show extra/disconnected time status
+  if (extraTimeSeat.status) {
+    this.fireAnimationEvent('table-player-status', extraTimeSeat)
   }
 
   // Show/Hide deal
