@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
     paddingLeft: 20,
     paddingRight: 15,
-    marginBottom: 24
+    marginBottom: 12
   } as ViewStyle,
 
   BanksWraper: {
@@ -79,6 +79,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingRight: 15,
     paddingLeft: 16,
+    marginBottom: 15,
   } as ViewStyle,
 
   MoreOptionWraper: {
@@ -91,7 +92,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PayMethod: {
-    marginTop: 12,
+    // marginTop: 12,
     marginHorizontal: 15,
     marginBottom: 35
   } as ViewStyle,
@@ -172,7 +173,7 @@ export const styles = StyleSheet.create({
 
   SaveCardSectionContainer: {
     backgroundColor: colors.palette.white,
-    marginBottom: 29
+    marginBottom: 18
   } as ViewStyle,
 
   AddNewCardContainer: {
