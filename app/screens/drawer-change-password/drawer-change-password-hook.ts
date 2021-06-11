@@ -3,7 +3,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { getMessage, getSignInParams } from '@utils'
 import {
-  INVALID_CREDENTIALS,
+  INVALID_TOKEN,
   OTP_VALIDATION,
   PASSWORD_VALIDATION,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
@@ -49,6 +49,11 @@ export const useUpdatePassword = () => {
         addSnackbar(translate('accountApi.forgotPaswordWrongOtp'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         setIsloading(false)
         setOtpError(true)
+        return
+      } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
+        addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        toggleOTPDialog(ScreenID, false)
+        rootStore.AuthDetails.logout()
         return
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_VALIDATION.errCode) {
         addSnackbar(translate('accountApi.invalidNewPassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
