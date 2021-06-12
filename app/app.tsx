@@ -22,7 +22,7 @@ import {
   getPackVersion,
 } from '@utils'
 import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster, ThemeProvider } from '@components'
-import { useScreenshotDetector, Sentry } from '@services'
+import { Sentry, ScreenshotDetector } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
 import { CleverTap } from './services/clevertap'
@@ -44,6 +44,7 @@ const App: React.FunctionComponent = observer(() => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
+  const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
   let rootStore = rootStoreRef.current
@@ -53,7 +54,6 @@ const App: React.FunctionComponent = observer(() => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
-  useScreenshotDetector(screenshotShareModalRef)
 
   const appInitialize = async () => {
     if (Device.isAndroid) {
@@ -112,6 +112,16 @@ const App: React.FunctionComponent = observer(() => {
 
   }
 
+  const onScreenshot = useRef(() => {
+    screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
+  }).current
+
+  const attachScreenshotListener = useRef(async () => {
+    if (!screenshotListenerRef.current) {
+      screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
+    }
+  }).current
+
   const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
     if (!rootStore) return
 
@@ -125,12 +135,16 @@ const App: React.FunctionComponent = observer(() => {
       // so need to make sure our session is still valid.
       // await rootStore.AuthDetails.check()
 
+      attachScreenshotListener()
     }
 
     else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
       // await rootStore.AuthDetails.reset()
       await rootStore.setAppMinimized(true)
+      if (screenshotListenerRef.current) {
+        ScreenshotDetector.removeScreenshotListener(screenshotListenerRef.current)
+      }
 
     }
 
@@ -220,9 +234,12 @@ const App: React.FunctionComponent = observer(() => {
   }, [starterReady, canRenderApp, canRenderNav])
 
   useEffect(() => {
-    AppState.addEventListener('change', appStateListener)
-    CleverTap.createNotificationChannel()
-    CleverTap.registerForPush()
+    (async () => {
+      AppState.addEventListener('change', appStateListener)
+      CleverTap.createNotificationChannel()
+      CleverTap.registerForPush()
+      await attachScreenshotListener()
+    })()
     return () => { // Hmm, is this ever getting called?!
       // AppState.removeEventListener('change', appStateListener)
     }
