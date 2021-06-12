@@ -297,6 +297,7 @@ export const PlayerInfo = memo(
                 placeholderTextColor={colors.palette.grey83}
                 underlineColorAndroid={null}
                 multiline={true}
+                textAlignVertical={'top'}
               />
             </TouchableOpacity>
           </ScrollView>
