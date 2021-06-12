@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { IconAvatar, SwipeModal, RNProgress } from '@components'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
@@ -286,17 +286,20 @@ export const PlayerInfo = memo(
           <Text style={styles.UserDetailText}>Player Notes</Text>
         </View>
         <View style={styles.NotesContainer}>
-          <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1} style={styles.NotesInput}>
-            <TextInput
-              pointerEvents={'none'}
-              editable={false}
-              ref={playerNoteTextRef}
-              style={styles.NotesPlaceholder}
-              placeholder={'Type here for player notes'}
-              placeholderTextColor={colors.palette.grey83}
-              underlineColorAndroid={null}
-            />
-          </TouchableOpacity>
+          <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
+            <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1} style={styles.NotesInput}>
+              <TextInput
+                pointerEvents={'none'}
+                editable={false}
+                ref={playerNoteTextRef}
+                style={styles.NotesPlaceholder}
+                placeholder={'Type here for player notes'}
+                placeholderTextColor={colors.palette.grey83}
+                underlineColorAndroid={null}
+                multiline={true}
+              />
+            </TouchableOpacity>
+          </ScrollView>
           {colorTag()}
           <Text style={styles.StaticText}>You can color tag this player</Text>
         </View>

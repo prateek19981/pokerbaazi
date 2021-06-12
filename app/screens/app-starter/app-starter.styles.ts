@@ -312,6 +312,7 @@ export const styles = StyleSheet.create({
   },
 
   TextChange: {
+    flex: 1,
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.black40,

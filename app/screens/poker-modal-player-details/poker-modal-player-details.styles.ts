@@ -290,8 +290,8 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
-    marginLeft: 10,
-    marginTop: 10,
+    margin: 10,
+    minHeight: 102
   } as TextStyle,
 
   ColorContainer: {
