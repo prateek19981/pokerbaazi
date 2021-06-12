@@ -1,1 +1,1 @@
-export * from './screenshot-detector-hooks'
+export * from './screenshot-detector'

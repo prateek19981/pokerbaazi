@@ -41,7 +41,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   const shareScreenshot = useRef((social?: string) => {
     // 'message' key required and must not be null for Whatsapp image sharing to work in iOS
     // Check react-native-share/ios/WhatsAppShare.m - react-native-share@6.2.0 for the issue
-    const options = { ...shareOptions.current, social, ...(Device.isIOS && social === Share.Social.WHATSAPP && { message: '' }) }
+    const options = { ...shareOptions.current, social, ...(Device.isIOS && social === RNShare.Social.WHATSAPP && { message: '' }) }
     !options.social && delete options.social
     const shareType = options.social ? 'shareSingle' : 'open'
     RNShare[shareType](options)
