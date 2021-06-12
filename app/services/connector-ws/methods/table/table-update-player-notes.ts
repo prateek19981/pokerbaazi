@@ -1,68 +1,59 @@
 import { TableConnector } from '../../connector'
 
-function getUserNotesInfo(this: TableConnector, response: any) {
+function processPlayerNotes(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { userNotes: [], timestamp: 0, userId: null }
 
   if (source.players) {
-    const userInfo: any = Object.values(source.players)
-    for (const user of userInfo) {
-      result.push({
-        username: this.parseString(user.name),
-        message: this.parseString(user.message),
-        color: this.parseString(user.color)
+    const players: any = Object.values(source.players)
+    for (const player of players) {
+      result.userNotes.push({
+        userId: this.parseInt(player.userId),
+        color: this.decodeBase64(this.parseString(player.color)),
+        message: this.decodeBase64(this.parseString(player.message))
       })
     }
+
+    result.userId = source.opponentUserId
+    result.timestamp = response.timestamp
+
+    this.fireDataEvent('table-user-update-player-notes', result)
+    this.fireAnimationEvent('table-user-update-player-notes', result)
   }
 
   return result
 }
 
-function processPlayerNotes(this: TableConnector, response: any) {
-  const result = { userNotes: [], timestamp: 0 }
-
-  const userNotes = getUserNotesInfo.call(this, response)
-
-  result.userNotes = userNotes
-  result.timestamp = response.classObj.timestamp
-
-  return result
-}
-
-async function updatePlayerNotes(this: TableConnector, userName, message, color, seatId) {
+async function updatePlayerNotes(this: TableConnector, opponentUserId, message, color) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+  const params: any = {
+    roomId: this.roomId,
+    opponentUserId: opponentUserId,
+    type: 'add',
+    sessionId: session.SESSION_ID,
+  }
 
+  if (message || message === '') {
+    params.message = this.encodeBase64(message)
+  }
+  if (color || color === '') {
+    params.color = this.encodeBase64(color)
+  }
   try {
-    const response: any = await this.emitAsync(
-      'PlayerNotesRequest', {
-        roomId: this.roomId,
-        gameType: this.gameType,
-        message: message,
-        color: color,
-        userName: userName,
-        type: 'add',
-        onPress: 'PlayerNotesRequest',
-        clickAction: 'ADD_PLAYER',
-        sessionId: session.SESSION_ID,
-      }, [{
-        triggerAction: 'PlayerNotesResponse',
-        processMethod: processPlayerNotes,
-      }],
-    )
+    const response: any = await this.emitAsync('PlayerNotesRequest', params)
+    const result = processPlayerNotes.call(this, response)
 
-    this.fireAnimationEvent('table-user-update-player-notes', {
-      userNotes: response.PlayerNotesResponse.userNotes,
-      userName,
-      seatId,
-    })
-
-    return { success: true, ...response.PlayerNotesResponse }
+    return { success: true }
   } catch {
     return { success: false }
   }
 }
 
 export default {
-  requestMethod: updatePlayerNotes
+  requestMethod: updatePlayerNotes,
+  responseHandlers: [{
+    triggerAction: 'PlayerNotesResponse',
+    processMethod: processPlayerNotes
+  }]
 }
