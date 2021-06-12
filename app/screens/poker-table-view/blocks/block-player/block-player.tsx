@@ -274,13 +274,13 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
       }
 
-      const setBorderColor = (name?: string, userNotes = []) => {
+      const setBorderColor = (userId?: number, userNotes = []) => {
         const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
-        const userNote = userNotes.find(user => user.username.toLowerCase() === name.toLowerCase())
+        const userNote = userNotes.find(user => user.userId === userId)
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
-          } else if (userNote?.color === "0") {
+          } else if (userNote?.color === '') {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({
               borderColor: colors.palette.grey70,
               borderWidth: 0.5 * Device.tableScale
@@ -570,7 +570,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         status(time, user.seatId, user.state)
         meta.setName(user.username)
         meta.setBalance(user.stake)
-        meta.setBorderColor(user.username, userNotes)
+        meta.setBorderColor(user.userId, userNotes)
         meta.setAvatar(user.avatarId)
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
@@ -658,7 +658,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (meta) {
           meta.setName(user.username)
           meta.setBalance(user.stake)
-          meta.setBorderColor(user.username, userNotes)
+          meta.setBorderColor(user.userId, userNotes)
           meta.setAvatar(user.avatarId)
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
@@ -680,9 +680,10 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const updateBorder = ({ userNotes, userName, seatId }) => {
+    const updateBorder = (seatId, params) => {
+      const { userId, userNotes } = params
       const meta = metadata[seatId]
-      meta && meta.setBorderColor(userName, userNotes)
+      meta && meta.setBorderColor(userId, userNotes)
     }
 
     useImperativeHandle(ref, () => ({ init, show, hide, status, clean, updateAvatar, balance, updateBorder }))

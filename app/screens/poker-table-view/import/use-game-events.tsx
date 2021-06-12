@@ -456,7 +456,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-user-update-player-notes') {
-      blocks.player.current && blocks.player.current.updateBorder(params)
+      const currentUser = gameState.state?.userSeats.find(seat => seat.userId === params.userId)
+      blocks.player.current && blocks.player.current.updateBorder(currentUser.seatId, params)
     }
 
     else if (event === 'table-set-user-avatar') {

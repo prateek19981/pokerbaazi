@@ -163,9 +163,9 @@ function getUserNotesInfo(this: TableConnector, response: any) {
     const userInfo: any = Object.values(source.players)
     for (const user of userInfo) {
       result.push({
-        username: this.parseString(user.name),
-        color: this.parseString(user.color),
-        message: this.parseString(user.message)
+        userId: this.parseInt(user.userId),
+        color: this.decodeBase64(this.parseString(user.color)),
+        message: this.decodeBase64(this.parseString(user.message))
       })
     }
   }

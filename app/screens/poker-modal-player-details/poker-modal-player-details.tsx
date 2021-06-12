@@ -9,6 +9,7 @@ import { translate } from '../../i18n'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import Preset from './poker-modal-player-details.presets'
 import { Sentry } from '@services'
+import { SnackbarStatusEnum } from '../../models/constants'
 
 const colorLiterals = [
   colors.palette.white,
@@ -85,7 +86,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const notesInputModalRef = useRef(null)
   const initialPlayerNote = useRef('')
   const playerNote = useRef('')
-  const currentUserName = useRef('')
+  const currentUserId = useRef(0)
   const activeColorIndex = useRef(0)
   const playerNoteRef = useRef<TextInput>(null)
   const colorRefs = useRef([]).current
@@ -154,36 +155,51 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     notesInputModalRef.current && notesInputModalRef.current.hide()
   }).current
 
-  const savePlayerNotes = useCallback(async () => {
+  const updatePlayerNotes = useCallback(async (playerNote: string, color: string) => {
     const table = store.PokerTables.activeTable
     if (table) {
-      const color = activeColorIndex.current === 0 ? 0 : colorLiterals[activeColorIndex.current]
-      const data = await table.c.updatePlayerNotes(
-        currentUserName.current,
-        playerNote.current,
-        color, currentUserSeatId.current)
-      if (data.success) {
-        currGameState.current.setState(table.roomId, { userNotes: [...data.userNotes] })
-      }
+      const response = await table.c.updatePlayerNotes(currentUserId.current, playerNote, color)
+      if (response?.success) { return true }
     }
+    store.ToasterStore.showSnackbar({
+      id: screenId,
+      status: SnackbarStatusEnum.ERROR,
+      error: 'tableErrorMessages.playerNotesUpdateFail'
+    })
+    return false
 
-    initialPlayerNote.current = playerNote.current
-    showPlayerInfo()
   }, [])
+
+  const onSavePlayerNotePress = useCallback(async () => {
+    if (initialPlayerNote.current !== playerNote.current) {
+      if (await updatePlayerNotes(playerNote.current, null)) {
+        initialPlayerNote.current = playerNote.current
+        showPlayerInfo()
+      }
+    } else {
+      showPlayerInfo()
+    }
+  }, [])
+
+  const onColorTagPress = useRef(async index => {
+    if (index !== activeColorIndex.current) {
+      setColorActive(index)
+      const color = activeColorIndex.current ? colorLiterals[activeColorIndex.current] : ''
+      await updatePlayerNotes(null, color)
+    }
+  }).current
 
   const getPlayerNote = useCallback(() => {
     const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: [] }
     const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
-    const { username } = userInfo
+    const { userId } = userInfo
 
-    if (userNotes && userNotes.length && username) {
-      const playerNote = userNotes.find(playerNote => playerNote.username.toLowerCase() === username.toLowerCase())
+    if (userNotes && userNotes.length && userId) {
+      const playerNote = userNotes.find(playerNote => playerNote.userId === userId)
       const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
-      // default color come as 0 type string
-      // eslint-disable-next-line eqeqeq
-      setColorActive(color == 0 ? 0 : colorLiterals.findIndex(cl => color === cl))
+      setColorActive(color ? colorLiterals.findIndex(cl => color === cl) : 0)
     } else {
       setPlayerNote('')
     }
@@ -199,9 +215,10 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [store.PokerTables.activeTable])
 
   const setData = (userInfo, isOpponent, isAnonymous = false) => {
-    const { level, avatarId, username, location, device } = userInfo || { }
+    const { userId, username, level, avatarId, location, device } = userInfo || { }
 
     playerInfoModalRef.current.setPlayerInfoData({
+      userId,
       username,
       level,
       location,
@@ -210,7 +227,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       isOpponent,
       isAnonymous,
     })
-    currentUserName.current = username
+    currentUserId.current = userId
     notesInputModalRef.current.setUserName(username)
   }
 
@@ -261,11 +278,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     }
   }).current
 
-  const onPressColorTag = useRef(index => {
-    setColorActive(index)
-    savePlayerNotes().then(() => {})
-  }).current
-
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
@@ -275,7 +287,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         hideModal={hide}
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
-        onPressColorTag={onPressColorTag}
+        onPressColorTag={onColorTagPress}
         emojiHandler={emojiHandler}
         emojiData={emojiData}
         playerNoteTextRef={playerNoteTextRef}
@@ -287,7 +299,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         ref={notesInputModalRef}
         showPlayerInfo={showPlayerInfo}
         setPlayerNote={setPlayerNote}
-        playerNotesHandler={savePlayerNotes}
+        playerNotesHandler={onSavePlayerNotePress}
         playerNoteRef={playerNoteRef}
       />
       <PokerModalCommon ref={commonModal} />

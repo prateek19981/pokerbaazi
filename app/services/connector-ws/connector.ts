@@ -399,11 +399,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public encodeBase64(value: string): string {
-    return Buffer.from(value).toString("base64")
+    return Buffer.from(value).toString('base64')
   }
 
   public decodeBase64(value: string): string {
-    return Buffer.from(value, "base64").toString()
+    return Buffer.from(value, 'base64').toString()
   }
 
   public getId(prefix: string, value: string) {
@@ -416,6 +416,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public fireAnimationEvent(type, params) {
     return this.emit('connector', 'animation', type, params)
+  }
+
+  public fireRequestEvent(type, params) {
+    return this.emit('connector', 'request', type, params)
   }
 
   // Allows to hook into socket events when game table screen mounts
