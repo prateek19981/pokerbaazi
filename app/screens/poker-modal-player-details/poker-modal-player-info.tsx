@@ -287,7 +287,7 @@ export const PlayerInfo = memo(
         </View>
         <View style={styles.NotesContainer}>
           <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
-            <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1} style={styles.NotesInput}>
+            <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
               <TextInput
                 pointerEvents={'none'}
                 editable={false}

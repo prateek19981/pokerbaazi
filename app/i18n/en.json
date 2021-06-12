@@ -306,7 +306,7 @@
     "buyinTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table",
     "serverMaintenanceMessage": "Cash games will be going under maintenance for a short while. You may close this table",
     "serverMaintenanceHeader": "Server Maintenance",
-    "playerNotesUpdateFail": "Player notes not saved. Facing some technical issues."
+    "playerNotesUpdateFail": "There was an error saving your note. Please try again in sometime"
   },
   "tableTourneyMessages": {
     "normalBlindsUp": "Blinds Up",
