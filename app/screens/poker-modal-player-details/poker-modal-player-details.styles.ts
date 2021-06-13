@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotesContainer: {
-    height: 191,
+    height: Device.verticalScale(160),
   } as ViewStyle,
 
   SubUserDetailContainer: {
@@ -280,9 +280,8 @@ export const styles = StyleSheet.create({
   NotesInput: {
     backgroundColor: colors.palette.grey42,
     borderRadius: 4,
-    marginTop: 5,
-    marginHorizontal: 7,
-    height: 102,
+    margin: Device.horizontalScale(5),
+    height: Device.verticalScale(102),
   } as ViewStyle,
 
   NotesPlaceholder: {
@@ -290,8 +289,9 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
-    margin: 10,
-    minHeight: 102
+    marginHorizontal: Device.horizontalScale(10),
+    marginVertical: Device.verticalScale(5),
+    minHeight: Device.verticalScale(92)
   } as TextStyle,
 
   ColorContainer: {
