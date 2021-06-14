@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
   card: {
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
+    zIndex: Z_INDEX_BLOCKS.OPEN_CARDS
   },
   faceLarge: {
     flexDirection: 'row',

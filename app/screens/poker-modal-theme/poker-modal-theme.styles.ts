@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
@@ -27,6 +28,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
+
+  ModalStyle: {
+    zIndex: Z_INDEX_MODALS.THEME
+  },
+
   Balance: {
     color: colors.palette.white,
     textAlign: 'center',

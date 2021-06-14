@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
 
@@ -23,6 +24,10 @@ export const styles = StyleSheet.create({
     fontSize: 17,
     paddingLeft: 5,
   } as TextStyle,
+
+  ModalStyle: {
+    zIndex: Z_INDEX_MODALS.ADD_ON_ACTION
+  } as ViewStyle,
 
   BalanceChips: {
     marginLeft: 15,

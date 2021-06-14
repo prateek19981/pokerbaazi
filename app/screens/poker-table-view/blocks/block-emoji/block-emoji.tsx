@@ -5,7 +5,7 @@ import { LottieView } from '@components'
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
-import { DURATION_BLOCKS } from '../../poker-table-view.config'
+import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -75,7 +75,7 @@ const Emoji = memo(
       opacity.stopAnimation()
       // Changing zIndex to move in front of user avatar
       scale.setValue(1)
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 5 } })
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.EMOJI } })
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current

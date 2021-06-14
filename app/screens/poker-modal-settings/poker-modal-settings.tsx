@@ -260,6 +260,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       showHeader={false}
       onModalOpening={handleTableSetting}
       animationOffset={-300}
+      modalStyle={styles.ModalStyle}
       containerStyle={styles.Modal}
     >
       <View style={styles.Container}>

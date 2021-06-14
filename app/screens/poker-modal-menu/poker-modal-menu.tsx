@@ -566,6 +566,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
       onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
+      modalStyle={styles.Modal}
       animationOffset={-200}
       animationDuration={300}
       containerStyle={styles.PokerMenuModal}

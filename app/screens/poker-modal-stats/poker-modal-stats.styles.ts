@@ -1,6 +1,7 @@
 import { Dimensions, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -12,6 +13,10 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black13,
     backgroundColor: colors.palette.blue112,
     justifyContent: 'space-between',
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.STATS
   } as ViewStyle,
 
   StatsContainer: {

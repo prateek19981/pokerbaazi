@@ -1,6 +1,7 @@
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -12,6 +13,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
+    zIndex: Z_INDEX_BLOCKS.DETAILS
   } as ViewStyle,
 
   TableName: {

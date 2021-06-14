@@ -326,6 +326,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       onModalHide={hide}
       showHeader={false}
       animationOffset={-300}
+      modalStyle={styles.ModalStyle}
       containerStyle={styles.Modal}
       tag={'PokerModalTheme'}
       onModalOpening={getValue}

@@ -22,6 +22,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  ModalStyle: {
+    zIndex: Z_INDEX_MODALS.DEAL_ACTION
+  } as ViewStyle,
+
   TableHeaderContainer: {
     height: 30,
     flexDirection: 'row',

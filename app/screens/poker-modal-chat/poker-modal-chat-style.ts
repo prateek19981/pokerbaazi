@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 const chatContainerHeight = Device.isIOS ? 105 : 85
 
@@ -18,6 +19,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
     paddingLeft: Device.horizontalScale(10),
     height: Device.isIOS ? 85 : 65,
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.CHAT
   } as ViewStyle,
 
   ChatActionIcon: {

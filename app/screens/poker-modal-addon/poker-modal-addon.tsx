@@ -61,7 +61,7 @@ export const PokerModalAddon = memo(
         showHeader={false}
         animationOffset={-200}
         containerStyle={styles.Modal}
-        modalStyle={{ zIndex: 12 }}
+        modalStyle={styles.ModalStyle}
         contentContainerStyle={styles.Container}
       >
 

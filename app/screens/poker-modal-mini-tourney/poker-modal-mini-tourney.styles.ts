@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   BottomContainer: {
@@ -14,6 +15,10 @@ export const styles = StyleSheet.create({
 
   TabBarIOS: {
     backgroundColor: colors.palette.black,
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.MINI_TOURNEY
   } as ViewStyle,
 
   TabBarAndroid: {

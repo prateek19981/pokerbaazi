@@ -125,6 +125,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
       lazy={true}
+      modalStyle={styles.Modal}
       onModalShow={setModalOpen}
       renderContent={renderContent}
       loaderContainerRef={loaderContainerRef}

@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet } from 'react-native'
 import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const styles = StyleSheet.create({
 
@@ -12,6 +13,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 60,
     width: 206,
+    zIndex: Z_INDEX_BLOCKS.RIT
   } as ImageStyle
 
 })

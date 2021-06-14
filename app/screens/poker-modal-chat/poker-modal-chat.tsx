@@ -363,6 +363,7 @@ const PokerModalChatComponent = memo(
         slideDirection={'right'}
         showHeader={false}
         lazy={true}
+        modalStyle={styles.Modal}
         renderContent={renderContent}
         containerStyle={styles.ModalContainer}
         contentContainerStyle={styles.MainContainer}

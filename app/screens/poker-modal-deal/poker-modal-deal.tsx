@@ -248,10 +248,10 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       onBackdropPress={onBackdropPress}
       showHeader={false}
       inOutAnimation={'fade'}
+      modalStyle={styles.Modal}
       animationInDuration={75}
       animationOutDuration={75}
       tag={'PokerModalDealMaking'}
-      modalStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>

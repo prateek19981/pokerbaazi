@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   ModalContainer: {
@@ -21,6 +22,10 @@ export const styles = StyleSheet.create({
     right: 0,
     left: 0,
     alignSelf: 'center',
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.HAND_HISTORY
   } as ViewStyle,
 
   Icon: {

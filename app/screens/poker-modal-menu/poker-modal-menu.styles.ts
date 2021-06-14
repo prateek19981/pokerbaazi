@@ -1,6 +1,7 @@
 import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 const screenWidth = Device.screenWidth
 
@@ -11,6 +12,10 @@ export const styles = StyleSheet.create({
     width: screenWidth * 0.8,
     backgroundColor: colors.transparent,
     alignSelf: 'flex-start'
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.MENU
   } as ViewStyle,
 
   Container: {

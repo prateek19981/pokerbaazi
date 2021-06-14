@@ -1,5 +1,6 @@
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const seatEmojiRadius = 100 * Device.tableScale
 const selfEmojiRadius = 150 * Device.tableScale

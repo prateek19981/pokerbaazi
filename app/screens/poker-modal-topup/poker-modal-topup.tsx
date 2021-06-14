@@ -235,6 +235,7 @@ const PokerModalTopupComponent = memo(
         animationOffset={-500}
         containerStyle={styles.SwipeModalWrapper}
         avoidKeyboard={true}
+        modalStyle={styles.ModalStyle}
         keyboardVerticalOffset={-100}
         enableSwipe={false}
       >

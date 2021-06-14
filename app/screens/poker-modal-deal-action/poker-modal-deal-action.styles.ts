@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
   ButtonDeal: {
     justifyContent: 'flex-end',
     alignItems: 'center',
+    zIndex: Z_INDEX_MODALS.DEAL_ACTION,
     flexDirection: 'row',
     paddingLeft: 15,
     width: 58

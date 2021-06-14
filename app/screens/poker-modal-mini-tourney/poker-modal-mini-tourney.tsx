@@ -82,6 +82,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
       slideDirection={'right'}
       animationOffset={-200}
       animationDuration={300}
+      modalStyle={styles.Modal}
       animatedContainerStyle={styles.ModalContainer}
       contentContainerStyle={styles.ModalContainer}
       lazy={true}

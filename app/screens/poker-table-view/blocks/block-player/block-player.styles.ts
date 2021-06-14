@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
   ImageContainer: {
     height: seatAvatarRadius,
     width: seatAvatarRadius,
-    zIndex: 1
+    zIndex: Z_INDEX_BLOCKS.PLAYER
   } as ViewStyle,
 
   BadgeContainer: {
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.grey70,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 5
+    zIndex: Z_INDEX_BLOCKS.PLAYER_INFO_BADGE
   } as ViewStyle,
 
   BadgeBlackOutContainer: {
