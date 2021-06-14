@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Animated, InteractionManager, TouchableOpacity, View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler } from 'react-native'
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
 import { colors } from '@theme'
 import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg } from '@utils'
@@ -10,6 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
 import { GameListType } from '../../models/constants'
+import { translate } from '@translate'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -48,6 +49,27 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        Alert.alert("Hold on!", translate(`commonMessage.exitPokerbaazi`), [
+          {
+            text: "Cancel",
+            onPress: () => null,
+            style: "cancel"
+          },
+          { text: "YES", onPress: () => BackHandler.exitApp() }
+        ])
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, [])
+  )
 
   useEffect(() => {
     (async () => {
