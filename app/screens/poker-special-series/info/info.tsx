@@ -9,8 +9,6 @@ import { useStores } from '@models'
 import CountDown from './components/countdown'
 import { useNavigation } from '@react-navigation/core'
 
-import { prop } from 'ramda'
-
 export interface SpecialSeriesInfoProps {
   specialSeriesId: string
 }

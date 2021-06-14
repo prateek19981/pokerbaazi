@@ -54,7 +54,6 @@ import {
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
   HomeNavigationModal,
-  HomeOpenFace,
   HomeTourneyBlindsModal,
   HomeTourneyDetails,
   HomeTourneyFilterModal,
@@ -203,8 +202,6 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyRegistered" component={HomeTourneyRegistered} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
-        {/* <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierOffers" component={CashierOffers} options={styles.mainScreenConfig}/>

@@ -15,11 +15,11 @@ def codegen_pre_install(installer, options={})
     schema_file = dir + "/schema-#{native_module_spec_name}.json"
     srcs_dir = "#{prefix}/Libraries"
     schema_generated = system("node #{codegen_path}/lib/cli/combine/combine-js-to-schema-cli.js #{schema_file} #{srcs_dir}") or raise "Could not generate Native Module schema"
-    specs_generated = system("node #{prefix}/scripts/generate-native-modules-specs-cli.js ios #{schema_file} #{srcs_dir}/#{native_module_spec_name}/#{native_module_spec_name}") or raise "Could not generate code for #{native_module_spec_name}"
+    specs_generated = system("node #{prefix}/scripts/generate-specs-cli.js ios #{schema_file} #{srcs_dir}/#{native_module_spec_name}/#{native_module_spec_name}") or raise "Could not generate code for #{native_module_spec_name}"
   end
 end
 
-platform :ios, '10.0'
+platform :ios, '11.0'
 
 project 'NewPokerBase', {
   'DebugTest' => :debug,

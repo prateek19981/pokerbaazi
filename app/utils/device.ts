@@ -1,5 +1,4 @@
 import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, StatusBar } from 'react-native'
-import { ExpoConstants } from '../utils/expo-contants'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
 import DeviceInfo from 'react-native-device-info'
@@ -208,10 +207,6 @@ export const Device = {
 
   horizontalScale: (value) => {
     return isNumber(value) ? horizontalScreenRatio * value : value
-  },
-
-  get isExpo() {
-    return ExpoConstants.appOwnership === 'expo'
   },
 
   get mode (): string {

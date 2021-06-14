@@ -14,7 +14,7 @@ getStorybookUI({
   port: 9001,
   host: 'localhost',
   onDeviceUI: false,
-  asyncStorage: require('@react-native-community/async-storage').default || require('react-native').AsyncStorage || null
+  asyncStorage: require('@react-native-async-storage/async-storage').default || require('react-native').AsyncStorage || null
 })
 
 const Stack = createStackNavigator()

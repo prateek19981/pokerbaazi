@@ -6,7 +6,6 @@ import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal
 import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { Device, FlatList, images } from '@utils'
-import { Entypo } from '@expo/vector-icons'
 import { translate } from '../../i18n'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
@@ -295,15 +294,14 @@ const PokerModalChatComponent = memo(
             size={Device.horizontalScale(24)}
             color={colors.palette.grey}
           />
-          <Entypo
+          <Icon
+            name={'table-chat-more'}
             onPress={toggleOptionSheet}
             style={styles.ChatActionIcon}
-            name={'dots-three-horizontal'}
             size={Device.horizontalScale(24)}
             color={colors.palette.grey}
           />
         </View>
-        {/* </Animated.View> */}
         <SwipeModal
           ref={actionSheetRef}
           animationOffset={-500}

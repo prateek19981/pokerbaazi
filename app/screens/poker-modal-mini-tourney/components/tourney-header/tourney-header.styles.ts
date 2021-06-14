@@ -151,7 +151,8 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-  },
+    backgroundColor: colors.palette.black28,
+  } as ViewStyle,
 
   TourneyNameHeader: {
     backgroundColor: colors.palette.black11,

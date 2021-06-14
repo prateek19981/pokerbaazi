@@ -1,4 +1,4 @@
-import RealAsyncStorage from '@react-native-community/async-storage'
+import RealAsyncStorage from '@react-native-async-storage/async-storage'
 import * as RealSecureStorage from 'expo-secure-store'
 
 /**

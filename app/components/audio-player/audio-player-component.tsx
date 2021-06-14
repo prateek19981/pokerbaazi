@@ -1,13 +1,12 @@
-import React, { FunctionComponent, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
-import { Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, useEffect, useImperativeHandle, useRef } from 'react'
+import { Easing, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Device, images, Storage, AudioPlayer, SoundType, getAudioManager } from '@utils'
+import { AudioPlayer, images, SoundType } from '@utils'
 
 import { CustomImage } from '../custom-image/custom-image'
-import { CustomBlur } from '../custom-blur/custom-blur'
 import { styles } from './audio-player-component.style'
 import { CustomAnimatedCircularProgress } from '../animated-cicular-progress/animated-cicular-progress'
 
@@ -174,7 +173,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     return (
       <View style={styles.ContainerLarge}>
         <View style={styles.SpecialSeriesMusicElement}>
-          <CustomBlur style={styles.BlurView} tint={'dark'} intensity={Device.isAndroid ? 145 : 80}>
+          <View style={styles.BlurView}>
             <View style={styles.IconWrapper} >
               <View style={styles.IconView}>
                 <CustomImage source={images[audioManager?.getIcon()]} style={styles.Icon} />
@@ -184,7 +183,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
               <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicBiggerControlIcon} />
             </TouchableOpacity>
-          </CustomBlur>
+          </View>
         </View>
       </View>
     )

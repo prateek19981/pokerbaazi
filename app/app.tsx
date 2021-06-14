@@ -4,25 +4,24 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { RootNavigator, canExit } from '@navigation'
-import { AppStarter, PokerSetTables as SetTables } from '@screens'
-import { RootStoreProvider, RootStore, initStore } from '@models'
-import { config } from '@config'
+import { canExit, RootNavigator } from '@navigation'
+import { AppStarter } from '@screens'
+import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
+  AndroidUtils,
+  appTrackingTransparency,
   Device,
+  getPackVersion,
+  initFirebaseMessaging,
   initImages,
   initSounds,
-  appTrackingTransparency,
-  initFirebaseMessaging,
+  ScreenshotDetector,
   setRootNavigation,
-  useBackButtonHandler,
-  RootNavigation,
   Storage,
-  AndroidUtils,
-  getPackVersion,
+  useBackButtonHandler,
 } from '@utils'
-import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster, ThemeProvider } from '@components'
-import { Sentry, ScreenshotDetector } from '@services'
+import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
+import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
 import { CleverTap } from './services/clevertap'

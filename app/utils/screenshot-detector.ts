@@ -1,0 +1,29 @@
+import { AndroidUtils } from './android-utils.android'
+import { Device } from './device'
+import { NativeEventEmitter, NativeModules } from 'react-native'
+
+const { Detector } = NativeModules
+
+enum EventsName {
+  UserDidTakeScreenshot = 'UIApplicationUserDidTakeScreenshotNotification'
+}
+
+export const ScreenshotDetector = {
+
+  addScreenshotListener: async (listener) => {
+    if (Device.isIOS || await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE)) {
+      const eventEmitter = new NativeEventEmitter(Detector)
+      eventEmitter.addListener(
+        EventsName.UserDidTakeScreenshot,
+        () => listener(),
+        {}
+      )
+      return eventEmitter
+    }
+    return null
+  },
+  removeScreenshotListener(eventEmitter: NativeEventEmitter) {
+    eventEmitter.removeAllListeners(EventsName.UserDidTakeScreenshot)
+    if (Device.isAndroid) Detector.stopScreenshotDetection()
+  }
+}

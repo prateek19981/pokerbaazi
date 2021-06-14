@@ -1,20 +1,14 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
-
-import { CardView, CustomBlur, LoadProgress } from '@components'
-
+import { CardView, LoadProgress } from '@components'
 // FIXME: Use own buttons panel
-// import { MainTourneyFilterButtonsPanel } from '../../components'
 import { LobbyOfcList } from './components'
-
 import { useNavigation } from '@react-navigation/native'
-
 import { styles } from './home-open-face.styles'
 import { colors, Icon } from '@theme'
 
-export interface LobbyOfcScreenProps {
-}
+export interface LobbyOfcScreenProps { }
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const tournamentFilter = ['Regular', 'Progressive', 'Ultimate', 'Low']
@@ -160,11 +154,11 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
 
   const blurModal = () => (
     <View>
-      <CustomBlur
-        style={styles.BlurStyle}
-        tint="dark"
-        intensity={20}
-      />
+      {/* <CustomBlur */}
+      {/*  style={styles.BlurStyle} */}
+      {/*  tint="dark" */}
+      {/*  intensity={20} */}
+      {/* /> */}
       <View style={styles.FlatListView}>
         <FlatList
           data={DATA_ARR}

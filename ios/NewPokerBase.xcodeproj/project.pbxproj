@@ -11,6 +11,7 @@
 		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		21EF353226727A8D00E3193A /* DetectorModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 21EF353126727A8D00E3193A /* DetectorModule.m */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
 		5433C38A262A75F6001A2DC3 /* HanselModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5433C389262A75F6001A2DC3 /* HanselModule.m */; };
 		8474A30225C01FE600F49131 /* SplashNPSSketch.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* SplashNPSSketch.storyboard */; };
@@ -30,6 +31,8 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = NewPokerBase/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = NewPokerBase/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = NewPokerBase/main.m; sourceTree = "<group>"; };
+		21EF353026727A6000E3193A /* DetectorModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DetectorModule.h; sourceTree = "<group>"; };
+		21EF353126727A8D00E3193A /* DetectorModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DetectorModule.m; sourceTree = "<group>"; };
 		221E2B867885A36DBF9B38FB /* Pods-NewPokerBase.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugprod.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugprod.xcconfig"; sourceTree = "<group>"; };
 		37E334852586364A00268BED /* NewPokerBase-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NewPokerBase-Bridging-Header.h"; sourceTree = "<group>"; };
 		37E334862586364A00268BED /* generate-bridging-header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "generate-bridging-header.swift"; sourceTree = "<group>"; };
@@ -112,6 +115,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				21EF353026727A6000E3193A /* DetectorModule.h */,
+				21EF353126727A8D00E3193A /* DetectorModule.m */,
 				5433C389262A75F6001A2DC3 /* HanselModule.m */,
 				5433C387262A757C001A2DC3 /* HanselModule.h */,
 				84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */,
@@ -464,6 +469,7 @@
 				"${PODS_ROOT}/Smartech-iOS-SDK/Frameworks/Smartech/Smartech.framework",
 				"${PODS_ROOT}/SmartechNudges/SmartechNudges/framework/SmartechNudges.framework",
 				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/iphoneos/hermes.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
@@ -472,6 +478,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Smartech.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SmartechNudges.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -508,6 +515,7 @@
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				37E334872586364A00268BED /* generate-bridging-header.swift in Sources */,
+				21EF353226727A8D00E3193A /* DetectorModule.m in Sources */,
 				5433C38A262A75F6001A2DC3 /* HanselModule.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);

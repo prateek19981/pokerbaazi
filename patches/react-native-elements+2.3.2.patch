@@ -1,20 +1,240 @@
+diff --git a/node_modules/react-native-elements/src/avatar/Accessory.js b/node_modules/react-native-elements/src/avatar/Accessory.js
+index ec37640..ee50a61 100644
+--- a/node_modules/react-native-elements/src/avatar/Accessory.js
++++ b/node_modules/react-native-elements/src/avatar/Accessory.js
+@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
+ import { TouchableHighlight, View, Platform, StyleSheet } from 'react-native';
+ import { withTheme } from '../config';
+ import Image from '../image/Image';
+-import Icon from '../icons/Icon';
+ 
+ function Accessory({
+   size,
+@@ -30,7 +29,7 @@ function Accessory({
+       onLongPress={onLongPress}
+     >
+       <View>
+-        {source ? (
++        {source && (
+           <Image
+             style={{
+               width: size,
+@@ -39,8 +38,6 @@ function Accessory({
+             }}
+             {...props}
+           />
+-        ) : (
+-          <Icon size={size * 0.8} {...props} />
+         )}
+       </View>
+     </TouchableHighlight>
+diff --git a/node_modules/react-native-elements/src/avatar/Avatar.js b/node_modules/react-native-elements/src/avatar/Avatar.js
+index 89ff983..8432cf8 100644
+--- a/node_modules/react-native-elements/src/avatar/Avatar.js
++++ b/node_modules/react-native-elements/src/avatar/Avatar.js
+@@ -15,7 +15,6 @@ import isEqual from 'lodash.isequal';
+ import { withTheme } from '../config';
+ import { renderNode, nodeType, ImageSourceType } from '../helpers';
+ 
+-import Icon from '../icons/Icon';
+ import Image from '../image/Image';
+ import Accessory from './Accessory';
+ 
+@@ -93,13 +92,13 @@ const AvatarComponent = ({
+       </Text>
+     )) ||
+     (icon && (
+-      <Icon
+-        style={iconStyle && iconStyle}
+-        color={icon.color || 'white'}
+-        name={icon.name || 'user'}
+-        size={icon.size || iconSize}
+-        type={icon.type && icon.type}
+-      />
++      renderNode(null, icon, {
++        style: iconStyle && iconStyle,
++        color: icon.color || 'white',
++        name: icon.name || 'user',
++        size: icon.size || iconSize,
++        type: icon.type && icon.type,
++      })
+     ));
+ 
+   // Remove placeholder styling if we're not using image
+diff --git a/node_modules/react-native-elements/src/buttons/Button.js b/node_modules/react-native-elements/src/buttons/Button.js
+index 1d8183f..1071013 100644
+--- a/node_modules/react-native-elements/src/buttons/Button.js
++++ b/node_modules/react-native-elements/src/buttons/Button.js
+@@ -13,7 +13,6 @@ import Color from 'color';
+ 
+ import { withTheme } from '../config';
+ import { renderNode, nodeType, conditionalStyle, color } from '../helpers';
+-import Icon from '../icons/Icon';
+ 
+ const defaultLoadingProps = (type, theme) => ({
+   color: type === 'solid' ? 'white' : theme.colors.primary,
+@@ -134,7 +133,7 @@ class Button extends Component {
+             {!loading &&
+               icon &&
+               !iconRight &&
+-              renderNode(Icon, icon, {
++              renderNode(null, icon, {
+                 containerStyle: StyleSheet.flatten([
+                   styles.iconContainer,
+                   iconContainerStyle,
+@@ -150,7 +149,7 @@ class Button extends Component {
+             {!loading &&
+               icon &&
+               iconRight &&
+-              renderNode(Icon, icon, {
++              renderNode(null, icon, {
+                 containerStyle: StyleSheet.flatten([
+                   styles.iconContainer,
+                   iconContainerStyle,
+diff --git a/node_modules/react-native-elements/src/checkbox/CheckBox.js b/node_modules/react-native-elements/src/checkbox/CheckBox.js
+index 709ea47..0b47e97 100644
+--- a/node_modules/react-native-elements/src/checkbox/CheckBox.js
++++ b/node_modules/react-native-elements/src/checkbox/CheckBox.js
+@@ -54,7 +54,7 @@ const CheckBox = (props) => {
+           wrapperStyle && wrapperStyle,
+         ])}
+       >
+-        {!iconRight && <CheckBoxIcon {...props} checkedColor={checkedColor} />}
++        {!iconRight && !!CheckBoxIcon && <CheckBoxIcon {...props} checkedColor={checkedColor} />}
+ 
+         {React.isValidElement(title)
+           ? title
+@@ -73,7 +73,7 @@ const CheckBox = (props) => {
+               </TextElement>
+             )}
+ 
+-        {iconRight && <CheckBoxIcon {...props} checkedColor={checkedColor} />}
++        {iconRight && !!CheckBoxIcon && <CheckBoxIcon {...props} checkedColor={checkedColor} />}
+       </View>
+     </Component>
+   );
 diff --git a/node_modules/react-native-elements/src/checkbox/CheckBoxIcon.js b/node_modules/react-native-elements/src/checkbox/CheckBoxIcon.js
-index 5db6737..1663d69 100644
+index 5db6737..18e4ecc 100644
 --- a/node_modules/react-native-elements/src/checkbox/CheckBoxIcon.js
 +++ b/node_modules/react-native-elements/src/checkbox/CheckBoxIcon.js
-@@ -1,6 +1,6 @@
- import React from 'react';
- import PropTypes from 'prop-types';
+@@ -1,8 +1,5 @@
+-import React from 'react';
+-import PropTypes from 'prop-types';
 -import FAIcon from 'react-native-vector-icons/FontAwesome';
-+import FAIcon from '@expo/vector-icons/FontAwesome';
-
- import getIconType from '../helpers/getIconType';
-
+-
+-import getIconType from '../helpers/getIconType';
++import React from 'react'
++import PropTypes from 'prop-types'
+ 
+ const CheckBoxIcon = ({
+   checked,
+@@ -23,18 +20,9 @@ const CheckBoxIcon = ({
+     return uncheckedIcon;
+   }
+ 
+-  const VectorIcon = iconType ? getIconType(iconType) : FAIcon;
++  console.warn('You forgot to pass Icon. By default icons have been removed from react-native-elements')
+ 
+-  return (
+-    <VectorIcon
+-      color={checked ? checkedColor : uncheckedColor}
+-      name={checked ? checkedIcon : uncheckedIcon}
+-      size={size || 24}
+-      style={{ minWidth: size || 24 }}
+-      onLongPress={onLongIconPress}
+-      onPress={onIconPress}
+-    />
+-  );
++  return null
+ };
+ 
+ CheckBoxIcon.propTypes = {
+diff --git a/node_modules/react-native-elements/src/header/Header.js b/node_modules/react-native-elements/src/header/Header.js
+index 4ab49d7..2b99042 100644
+--- a/node_modules/react-native-elements/src/header/Header.js
++++ b/node_modules/react-native-elements/src/header/Header.js
+@@ -12,7 +12,6 @@ import { getStatusBarHeight, withTheme } from '../config';
+ import { renderNode, nodeType, ImageSourceType } from '../helpers';
+ 
+ import Text from '../text/Text';
+-import Icon from '../icons/Icon';
+ 
+ const ALIGN_STYLE = {
+   left: 'flex-start',
+@@ -24,20 +23,12 @@ const Children = ({ style, placement, children }) => (
+   <View
+     style={StyleSheet.flatten([{ alignItems: ALIGN_STYLE[placement] }, style])}
+   >
+-    {children == null || children === false
++    {children == null || children === false || children.icon
+       ? null
+       : children.text
+       ? renderNode(Text, children.text, { numberOfLines: 1, ...children })
+-      : children.icon
+-      ? renderNode(Icon, {
+-          ...children,
+-          name: children.icon,
+-          containerStyle: StyleSheet.flatten([
+-            { alignItems: ALIGN_STYLE[placement] },
+-            children.containerStyle,
+-          ]),
+-        })
+-      : renderNode(Text, children)}
++      : !children.icon
++      && renderNode(Text, children)}
+   </View>
+ );
+ 
+diff --git a/node_modules/react-native-elements/src/helpers/getIconStyle.js b/node_modules/react-native-elements/src/helpers/getIconStyle.js
+deleted file mode 100644
+index 26371a5..0000000
+--- a/node_modules/react-native-elements/src/helpers/getIconStyle.js
++++ /dev/null
+@@ -1,38 +0,0 @@
+-export default (type, extraProps) => {
+-  switch (type) {
+-    case 'zocial':
+-      return {};
+-    case 'octicon':
+-      return {};
+-    case 'material':
+-      return {};
+-    case 'material-community':
+-      return {};
+-    case 'ionicon':
+-      return {};
+-    case 'foundation':
+-      return {};
+-    case 'evilicon':
+-      return {};
+-    case 'entypo':
+-      return {};
+-    case 'font-awesome':
+-      return {};
+-    case 'font-awesome-5':
+-      return {
+-        solid: extraProps.solid || false,
+-        brand: extraProps.brand || false,
+-      };
+-    case 'simple-line-icon':
+-      return {};
+-    case 'feather':
+-      return {};
+-    case 'antdesign':
+-    case 'ant-design':
+-      return {};
+-    case 'fontisto':
+-      return {};
+-    default:
+-      return {};
+-  }
+-};
 diff --git a/node_modules/react-native-elements/src/helpers/getIconType.js b/node_modules/react-native-elements/src/helpers/getIconType.js
-index 621aef0..438a93b 100644
+deleted file mode 100644
+index 621aef0..0000000
 --- a/node_modules/react-native-elements/src/helpers/getIconType.js
-+++ b/node_modules/react-native-elements/src/helpers/getIconType.js
-@@ -1,17 +1,34 @@
++++ /dev/null
+@@ -1,59 +0,0 @@
 -import ZocialIcon from 'react-native-vector-icons/Zocial';
 -import OcticonIcon from 'react-native-vector-icons/Octicons';
 -import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
@@ -29,37 +249,1912 @@ index 621aef0..438a93b 100644
 -import FeatherIcon from 'react-native-vector-icons/Feather';
 -import AntIcon from 'react-native-vector-icons/AntDesign';
 -import Fontisto from 'react-native-vector-icons/Fontisto';
-+import ZocialIcon from '@expo/vector-icons/Zocial';
-+import OcticonIcon from '@expo/vector-icons/Octicons';
-+import MaterialIcon from '@expo/vector-icons/MaterialIcons';
-+import MaterialCommunityIcon from '@expo/vector-icons/MaterialCommunityIcons';
-+import Ionicon from '@expo/vector-icons/Ionicons';
-+import FoundationIcon from '@expo/vector-icons/Foundation';
-+import EvilIcon from '@expo/vector-icons/EvilIcons';
-+import EntypoIcon from '@expo/vector-icons/Entypo';
-+import FAIcon from '@expo/vector-icons/FontAwesome';
-+import FA5Icon from '@expo/vector-icons/FontAwesome5';
-+import SimpleLineIcon from '@expo/vector-icons/SimpleLineIcons';
-+import FeatherIcon from '@expo/vector-icons/Feather';
-+import AntIcon from '@expo/vector-icons/AntDesign';
-+import Fontisto from '@expo/vector-icons/Fontisto';
-+
-+// import {
-+//   ZocialIcon,
-+//   OcticonIcon,
-+//   MaterialIcon,
-+//   MaterialCommunityIcon,
-+//   Ionicon,
-+//   FoundationIcon,
-+//   EvilIcon,
-+//   EntypoIcon,
-+//   FAIcon,
-+//   FA5Icon,
-+//   SimpleLineIcon,
-+//   FeatherIcon,
-+//   AntIcon,
-+//   Fontisto,
-+// } from '@expo/vector-icons';
-
- const customIcons = {};
-
+-
+-const customIcons = {};
+-
+-export const registerCustomIconType = (id, customIcon) => {
+-  customIcons[id] = customIcon;
+-};
+-
+-export default (type) => {
+-  switch (type) {
+-    case 'zocial':
+-      return ZocialIcon;
+-    case 'octicon':
+-      return OcticonIcon;
+-    case 'material':
+-      return MaterialIcon;
+-    case 'material-community':
+-      return MaterialCommunityIcon;
+-    case 'ionicon':
+-      return Ionicon;
+-    case 'foundation':
+-      return FoundationIcon;
+-    case 'evilicon':
+-      return EvilIcon;
+-    case 'entypo':
+-      return EntypoIcon;
+-    case 'font-awesome':
+-      return FAIcon;
+-    case 'font-awesome-5':
+-      return FA5Icon;
+-    case 'simple-line-icon':
+-      return SimpleLineIcon;
+-    case 'feather':
+-      return FeatherIcon;
+-    case 'antdesign':
+-    case 'ant-design':
+-      return AntIcon;
+-    case 'fontisto':
+-      return Fontisto;
+-    default:
+-      if (Object.prototype.hasOwnProperty.call(customIcons, type)) {
+-        return customIcons[type];
+-      }
+-      return MaterialIcon;
+-  }
+-};
+diff --git a/node_modules/react-native-elements/src/helpers/index.js b/node_modules/react-native-elements/src/helpers/index.js
+index 35e75f8..ad7b43b 100644
+--- a/node_modules/react-native-elements/src/helpers/index.js
++++ b/node_modules/react-native-elements/src/helpers/index.js
+@@ -1,7 +1,6 @@
+ import { Platform, Dimensions } from 'react-native';
+ import color from 'color';
+ import renderNode from './renderNode';
+-import getIconType from './getIconType';
+ import normalizeText from './normalizeText';
+ import nodeType from './nodeType';
+ import { ImageSourceType } from './types';
+@@ -24,7 +23,6 @@ export const patchWebProps = ({
+ 
+ export {
+   renderNode,
+-  getIconType,
+   normalizeText,
+   nodeType,
+   ScreenWidth,
+diff --git a/node_modules/react-native-elements/src/icons/Icon.js b/node_modules/react-native-elements/src/icons/Icon.js
+deleted file mode 100644
+index 0b05a2d..0000000
+--- a/node_modules/react-native-elements/src/icons/Icon.js
++++ /dev/null
+@@ -1,181 +0,0 @@
+-import React from 'react';
+-import PropTypes from 'prop-types';
+-import {
+-  Platform,
+-  TouchableHighlight,
+-  View,
+-  StyleSheet,
+-  TouchableNativeFeedback,
+-} from 'react-native';
+-import Color from 'color';
+-
+-import getIconType from '../helpers/getIconType';
+-import getIconStyle from '../helpers/getIconStyle';
+-import { withTheme } from '../config';
+-
+-const Icon = (props) => {
+-  const {
+-    type,
+-    name,
+-    size,
+-    color: colorProp,
+-    iconStyle,
+-    iconProps,
+-    underlayColor,
+-    reverse,
+-    raised,
+-    containerStyle,
+-    reverseColor: reverseColorProp,
+-    disabled,
+-    disabledStyle,
+-    onPress,
+-    Component = onPress
+-      ? Platform.select({
+-          android: TouchableNativeFeedback,
+-          default: TouchableHighlight,
+-        })
+-      : View,
+-    solid,
+-    brand,
+-    theme,
+-    ...attributes
+-  } = props;
+-  const color = colorProp || theme.colors.black;
+-  const reverseColor = reverseColorProp || theme.colors.white;
+-
+-  const IconComponent = getIconType(type);
+-  const iconSpecificStyle = getIconStyle(type, { solid, brand });
+-  const getBackgroundColor = () => {
+-    if (reverse) {
+-      return color;
+-    }
+-
+-    return raised ? theme.colors.white : 'transparent';
+-  };
+-
+-  const buttonStyles = {
+-    borderRadius: size + 4,
+-    height: size * 2 + 4,
+-    width: size * 2 + 4,
+-  };
+-
+-  if (Platform.OS === 'android' && !attributes.background) {
+-    if (Platform.Version >= 21) {
+-      attributes.background = TouchableNativeFeedback.Ripple(
+-        Color(color).alpha(0.2).rgb().string(),
+-        true
+-      );
+-    }
+-  }
+-
+-  return (
+-    <View
+-      style={StyleSheet.flatten([
+-        styles.container,
+-        (reverse || raised) && styles.button,
+-        (reverse || raised) && buttonStyles,
+-        raised && styles.raised,
+-        iconStyle && iconStyle.borderRadius
+-          ? {
+-              borderRadius: iconStyle.borderRadius,
+-            }
+-          : {},
+-        containerStyle && containerStyle,
+-      ])}
+-    >
+-      <Component
+-        {...attributes}
+-        {...(onPress && {
+-          onPress,
+-          disabled,
+-          underlayColor: reverse ? color : underlayColor,
+-          activeOpacity: 0.3,
+-        })}
+-      >
+-        <View
+-          style={StyleSheet.flatten([
+-            (reverse || raised) && buttonStyles,
+-            {
+-              backgroundColor: getBackgroundColor(),
+-              alignItems: 'center',
+-              justifyContent: 'center',
+-            },
+-            disabled && styles.disabled,
+-            disabled && disabledStyle,
+-          ])}
+-        >
+-          <IconComponent
+-            testID="iconIcon"
+-            style={StyleSheet.flatten([
+-              { backgroundColor: 'transparent' },
+-              iconStyle && iconStyle,
+-            ])}
+-            size={size}
+-            name={name}
+-            color={reverse ? reverseColor : color}
+-            {...iconSpecificStyle}
+-            {...iconProps}
+-          />
+-        </View>
+-      </Component>
+-    </View>
+-  );
+-};
+-
+-Icon.propTypes = {
+-  type: PropTypes.string,
+-  name: PropTypes.string,
+-  size: PropTypes.number,
+-  color: PropTypes.string,
+-  Component: PropTypes.elementType,
+-  underlayColor: PropTypes.string,
+-  reverse: PropTypes.bool,
+-  raised: PropTypes.bool,
+-  containerStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  iconStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  onPress: PropTypes.func,
+-  reverseColor: PropTypes.string,
+-  disabled: PropTypes.bool,
+-  disabledStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  solid: PropTypes.bool,
+-  brand: PropTypes.bool,
+-};
+-
+-Icon.defaultProps = {
+-  underlayColor: 'transparent',
+-  reverse: false,
+-  raised: false,
+-  size: 24,
+-  disabled: false,
+-  type: 'material',
+-  solid: false,
+-  brand: false,
+-};
+-
+-const styles = StyleSheet.create({
+-  container: {
+-    overflow: 'hidden',
+-  },
+-  button: {
+-    margin: 7,
+-  },
+-  raised: {
+-    ...Platform.select({
+-      android: {
+-        elevation: 2,
+-      },
+-      default: {
+-        shadowColor: 'rgba(0,0,0, .4)',
+-        shadowOffset: { height: 1, width: 1 },
+-        shadowOpacity: 1,
+-        shadowRadius: 1,
+-      },
+-    }),
+-  },
+-  disabled: {
+-    backgroundColor: '#D1D5D8',
+-  },
+-});
+-
+-export { Icon };
+-export default withTheme(Icon, 'Icon');
+diff --git a/node_modules/react-native-elements/src/icons/__tests__/Icon.js b/node_modules/react-native-elements/src/icons/__tests__/Icon.js
+deleted file mode 100644
+index 5a3f502..0000000
+--- a/node_modules/react-native-elements/src/icons/__tests__/Icon.js
++++ /dev/null
+@@ -1,133 +0,0 @@
+-import React from 'react';
+-import { Platform } from 'react-native';
+-import { shallow } from 'enzyme';
+-import toJson from 'enzyme-to-json';
+-import { create } from 'react-test-renderer';
+-
+-import { ThemeProvider } from '../../config';
+-
+-import ThemedIcon, { Icon } from '../Icon';
+-
+-const theme = {
+-  colors: {
+-    black: 'black',
+-    white: 'white',
+-  },
+-};
+-
+-describe('Icon component', () => {
+-  it('should render without issues', () => {
+-    const component = shallow(<Icon name="wifi" theme={theme} />);
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should render with icon type', () => {
+-    const component = shallow(
+-      <Icon
+-        name="alert"
+-        type="octicon"
+-        reverse
+-        color="red"
+-        iconStyle={{ backgroundColor: 'peru', borderRadius: 30 }}
+-        onPress={jest.fn()}
+-        theme={theme}
+-      />
+-    );
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should have onPress event', () => {
+-    const onPress = jest.fn();
+-    const component = shallow(
+-      <Icon onPress={onPress} name="wifi" theme={theme} />
+-    );
+-    const touchable = component.childAt(0);
+-    touchable.simulate('press');
+-    expect(onPress).toHaveBeenCalledTimes(1);
+-  });
+-
+-  it('should apply default disabled styles', () => {
+-    const onPress = jest.fn();
+-    const component = shallow(
+-      <Icon onPress={onPress} name="wifi" disabled theme={theme} />
+-    );
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should apply custom disabled styles', () => {
+-    const onPress = jest.fn();
+-    const component = shallow(
+-      <Icon
+-        onPress={onPress}
+-        name="wifi"
+-        disabled
+-        disabledStyle={{ backgroundColor: 'pink' }}
+-        theme={theme}
+-      />
+-    );
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should apply container style', () => {
+-    const component = shallow(
+-      <Icon
+-        name="wifi"
+-        containerStyle={{ backgroundColor: 'blue' }}
+-        theme={theme}
+-      />
+-    );
+-
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should apply reverse styles', () => {
+-    const component = shallow(<Icon name="wifi" reverse theme={theme} />);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should set underlayColor to color when styles when underlayColor absent', () => {
+-    const component = shallow(
+-      <Icon name="wifi" underlayColor={null} theme={theme} />
+-    );
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should apply raised styles', () => {
+-    const component = shallow(<Icon name="wifi" raised theme={theme} />);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('works on android with onPress', () => {
+-    Platform.OS = 'android';
+-    Platform.Version = 25;
+-
+-    const component = shallow(
+-      <Icon name="wifi" onPress={jest.fn()} theme={theme} />
+-    );
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should apply values from theme', () => {
+-    const localTheme = {
+-      Icon: {
+-        size: 26,
+-      },
+-      ...theme,
+-    };
+-
+-    const component = create(
+-      <ThemeProvider theme={localTheme}>
+-        <ThemedIcon />
+-      </ThemeProvider>
+-    );
+-
+-    expect(component.root.findByProps({ testID: 'iconIcon' }).props.size).toBe(
+-      26
+-    );
+-    expect(component.toJSON()).toMatchSnapshot();
+-  });
+-});
+diff --git a/node_modules/react-native-elements/src/icons/__tests__/__snapshots__/Icon.js.snap b/node_modules/react-native-elements/src/icons/__tests__/__snapshots__/Icon.js.snap
+deleted file mode 100644
+index 0ab12a3..0000000
+--- a/node_modules/react-native-elements/src/icons/__tests__/__snapshots__/Icon.js.snap
++++ /dev/null
+@@ -1,415 +0,0 @@
+-// Jest Snapshot v1, https://goo.gl/fbAQLP
+-
+-exports[`Icon component should apply container style 1`] = `
+-<View
+-  style={
+-    Object {
+-      "backgroundColor": "blue",
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <View>
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "transparent",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component should apply custom disabled styles 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <ForwardRef
+-    activeOpacity={0.3}
+-    disabled={true}
+-    onPress={[MockFunction]}
+-    underlayColor="transparent"
+-  >
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "pink",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </ForwardRef>
+-</View>
+-`;
+-
+-exports[`Icon component should apply default disabled styles 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <ForwardRef
+-    activeOpacity={0.3}
+-    disabled={true}
+-    onPress={[MockFunction]}
+-    underlayColor="transparent"
+-  >
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "#D1D5D8",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </ForwardRef>
+-</View>
+-`;
+-
+-exports[`Icon component should apply raised styles 1`] = `
+-<View
+-  style={
+-    Object {
+-      "borderRadius": 28,
+-      "height": 52,
+-      "margin": 7,
+-      "overflow": "hidden",
+-      "shadowColor": "rgba(0,0,0, .4)",
+-      "shadowOffset": Object {
+-        "height": 1,
+-        "width": 1,
+-      },
+-      "shadowOpacity": 1,
+-      "shadowRadius": 1,
+-      "width": 52,
+-    }
+-  }
+->
+-  <View>
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "white",
+-          "borderRadius": 28,
+-          "height": 52,
+-          "justifyContent": "center",
+-          "width": 52,
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component should apply reverse styles 1`] = `
+-<View
+-  style={
+-    Object {
+-      "borderRadius": 28,
+-      "height": 52,
+-      "margin": 7,
+-      "overflow": "hidden",
+-      "width": 52,
+-    }
+-  }
+->
+-  <View>
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "black",
+-          "borderRadius": 28,
+-          "height": 52,
+-          "justifyContent": "center",
+-          "width": 52,
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="white"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component should apply values from theme 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <View
+-    replaceTheme={[Function]}
+-    updateTheme={[Function]}
+-  >
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "transparent",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Text
+-        allowFontScaling={false}
+-        style={
+-          Array [
+-            Object {
+-              "color": "black",
+-              "fontSize": 26,
+-            },
+-            Object {
+-              "backgroundColor": "transparent",
+-            },
+-            Object {
+-              "fontFamily": "Material Icons",
+-              "fontStyle": "normal",
+-              "fontWeight": "normal",
+-            },
+-            Object {},
+-          ]
+-        }
+-        testID="iconIcon"
+-      >
+-        
+-      </Text>
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component should render with icon type 1`] = `
+-<View
+-  style={
+-    Object {
+-      "borderRadius": 30,
+-      "height": 52,
+-      "margin": 7,
+-      "overflow": "hidden",
+-      "width": 52,
+-    }
+-  }
+->
+-  <ForwardRef
+-    activeOpacity={0.3}
+-    disabled={false}
+-    onPress={[MockFunction]}
+-    underlayColor="red"
+-  >
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "red",
+-          "borderRadius": 28,
+-          "height": 52,
+-          "justifyContent": "center",
+-          "width": 52,
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="white"
+-        name="alert"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "peru",
+-            "borderRadius": 30,
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </ForwardRef>
+-</View>
+-`;
+-
+-exports[`Icon component should render without issues 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <View>
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "transparent",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component should set underlayColor to color when styles when underlayColor absent 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <View>
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "transparent",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`Icon component works on android with onPress 1`] = `
+-<View
+-  style={
+-    Object {
+-      "overflow": "hidden",
+-    }
+-  }
+->
+-  <ForwardRef
+-    activeOpacity={0.3}
+-    disabled={false}
+-    onPress={[MockFunction]}
+-    underlayColor="transparent"
+-  >
+-    <View
+-      style={
+-        Object {
+-          "alignItems": "center",
+-          "backgroundColor": "transparent",
+-          "justifyContent": "center",
+-        }
+-      }
+-    >
+-      <Icon
+-        allowFontScaling={false}
+-        color="black"
+-        name="wifi"
+-        size={24}
+-        style={
+-          Object {
+-            "backgroundColor": "transparent",
+-          }
+-        }
+-        testID="iconIcon"
+-      />
+-    </View>
+-  </ForwardRef>
+-</View>
+-`;
+diff --git a/node_modules/react-native-elements/src/index.d.ts b/node_modules/react-native-elements/src/index.d.ts
+index 47e50e7..11522de 100644
+--- a/node_modules/react-native-elements/src/index.d.ts
++++ b/node_modules/react-native-elements/src/index.d.ts
+@@ -24,10 +24,6 @@ import {
+   TouchableHighlightProps,
+ } from 'react-native';
+ import { RatingProps, AirbnbRatingProps } from 'react-native-ratings';
+-import {
+-  IconButtonProps,
+-  IconProps as VectorIconProps,
+-} from 'react-native-vector-icons/Icon';
+ 
+ export interface TouchableComponent extends TouchableHighlightProps {}
+ 
+@@ -1147,11 +1143,6 @@ export interface IconProps extends IconButtonProps {
+   brand?: boolean;
+ }
+ 
+-/**
+- * Icon component
+- */
+-export class Icon extends React.Component<IconProps> {}
+-
+ export interface ScaleProps extends TouchableWithoutFeedbackProps {
+   style?: StyleProp<ViewStyle>;
+   defaultNumber?: number;
+@@ -2096,16 +2087,6 @@ export const colors: Colors;
+ 
+ /* Utility Functions */
+ 
+-/**
+- * TODO make the Icon Type an export of the react-native-vector-icons type definitions.
+- */
+-export function getIconType(type: IconType): any;
+-
+-/**
+- * Method to normalize size of fonts across devices
+- */
+-export function normalize(size: number): number;
+-
+ /**
+  * Registers custom icons
+  */
+@@ -2129,7 +2110,6 @@ export interface FullTheme {
+   CheckBox: Partial<CheckBoxProps>;
+   Divider: Partial<DividerProps>;
+   Header: Partial<HeaderProps>;
+-  Icon: Partial<IconProps>;
+   Image: Partial<ImageProps>;
+   Input: Partial<InputProps>;
+   ListItem: Partial<ListItemProps>;
+diff --git a/node_modules/react-native-elements/src/index.js b/node_modules/react-native-elements/src/index.js
+index d083edb..e45e4e8 100644
+--- a/node_modules/react-native-elements/src/index.js
++++ b/node_modules/react-native-elements/src/index.js
+@@ -7,9 +7,7 @@
+ import Button from './buttons/Button';
+ import Input from './input/Input';
+ 
+-import Icon from './icons/Icon';
+ import ListItem from './list/ListItem';
+-import SocialIcon from './social/SocialIcon';
+ import Overlay from './overlay/Overlay';
+ 
+ // Utilities
+@@ -45,7 +43,6 @@ import {
+   ThemeContext,
+   withTheme,
+ } from './config';
+-import getIconType, { registerCustomIconType } from './helpers/getIconType';
+ import normalize from './helpers/normalizeText';
+ 
+ const AirbnbRating = withTheme(BaseAirbnbRating, 'AirbnbRating');
+@@ -61,15 +58,11 @@ export {
+   ListItem,
+   PricingCard,
+   Tooltip,
+-  SocialIcon,
+   Text,
+   Divider,
+   CheckBox,
+   SearchBar,
+-  Icon,
+   colors,
+-  getIconType,
+-  registerCustomIconType,
+   normalize,
+   Tile,
+   Slider,
+diff --git a/node_modules/react-native-elements/src/input/Input.js b/node_modules/react-native-elements/src/input/Input.js
+index d40233e..f34b29b 100644
+--- a/node_modules/react-native-elements/src/input/Input.js
++++ b/node_modules/react-native-elements/src/input/Input.js
+@@ -13,8 +13,6 @@ import {
+ import { nodeType, renderNode, patchWebProps } from '../helpers';
+ import { fonts, withTheme } from '../config';
+ 
+-import Icon from '../icons/Icon';
+-
+ const renderText = (content, defaultProps, style) =>
+   renderNode(Text, content, {
+     ...defaultProps,
+@@ -111,7 +109,7 @@ class Input extends React.Component {
+                 leftIconContainerStyle,
+               ])}
+             >
+-              {renderNode(Icon, leftIcon)}
++              {leftIcon}
+             </View>
+           )}
+ 
+@@ -140,7 +138,7 @@ class Input extends React.Component {
+                 rightIconContainerStyle,
+               ])}
+             >
+-              {renderNode(Icon, rightIcon)}
++              {rightIcon}
+             </View>
+           )}
+         </Animated.View>
+diff --git a/node_modules/react-native-elements/src/list/ListItem.js b/node_modules/react-native-elements/src/list/ListItem.js
+index ce94447..d0d2653 100644
+--- a/node_modules/react-native-elements/src/list/ListItem.js
++++ b/node_modules/react-native-elements/src/list/ListItem.js
+@@ -13,7 +13,6 @@ import { withTheme } from '../config';
+ 
+ import Avatar from '../avatar/Avatar';
+ import Badge from '../badge/Badge';
+-import Icon from '../icons/Icon';
+ import Text from '../text/Text';
+ 
+ import ListItemContent from './ListItemContent';
+@@ -36,12 +35,6 @@ const renderAvatar = (content) =>
+     rounded: true,
+   });
+ 
+-const renderIcon = (content, theme) =>
+-  renderNode(Icon, content, {
+-    color: Platform.select(theme.colors.platform).grey,
+-    size: 24,
+-  });
+-
+ const ListItem = (props) => {
+   const {
+     title,
+@@ -231,7 +224,10 @@ const ListItem = (props) => {
+         pad={pad}
+       >
+         {renderNode(Text, leftElement)}
+-        {renderIcon(leftIcon, theme)}
++        {renderNode(null, leftIcon, {
++          color: Platform.select(theme.colors.platform).grey,
++          size: 24,
++        })}
+         {renderAvatar(leftAvatar)}
+ 
+         {(!!title || !!subtitle) && (
+@@ -272,9 +268,9 @@ const ListItem = (props) => {
+         {badge && <Badge {...badge} />}
+         {buttonGroup && <ListItemButtonGroup {...buttonGroup} />}
+         {renderAvatar(rightAvatar)}
+-        {renderIcon(rightIcon, theme)}
++        {renderNode(null, rightIcon, theme)}
+         {renderNode(Text, rightElement)}
+-        {renderNode(Icon, checkmark, checkmarkDefaultProps(theme))}
++        {renderNode(null, checkmark, checkmarkDefaultProps(theme))}
+         {chevron && <ListItemChevron />}
+         {children}
+       </PadView>
+diff --git a/node_modules/react-native-elements/src/list/ListItemChevron.js b/node_modules/react-native-elements/src/list/ListItemChevron.js
+index c5ba697..d4b5a6d 100644
+--- a/node_modules/react-native-elements/src/list/ListItemChevron.js
++++ b/node_modules/react-native-elements/src/list/ListItemChevron.js
+@@ -1,25 +1,10 @@
+-import React from 'react';
+-import { StyleSheet, Platform } from 'react-native';
++import React from 'react'
+ 
+-import { withTheme } from '../config';
+-import Icon from '../icons/Icon';
++import { renderNode } from '../helpers'
++import { withTheme } from '../config'
+ 
+-function ListItemChevron({ containerStyle, ...props }) {
+-  return (
+-    <Icon
+-      type={Platform.OS === 'ios' ? 'ionicon' : 'material'}
+-      color="#D1D1D6"
+-      name={
+-        Platform.OS === 'ios' ? 'ios-arrow-forward' : 'keyboard-arrow-right'
+-      }
+-      size={16}
+-      containerStyle={StyleSheet.flatten([
+-        { alignSelf: 'center' },
+-        containerStyle,
+-      ])}
+-      {...props}
+-    />
+-  );
++function ListItemChevron({ icon, containerStyle, ...props }) {
++  return renderNode(null, icon, {...containerStyle, ...props})
+ }
+ 
+ export default withTheme(ListItemChevron, 'ListItemChevron');
+diff --git a/node_modules/react-native-elements/src/pricing/PricingCard.js b/node_modules/react-native-elements/src/pricing/PricingCard.js
+index b532ae4..5b41d3c 100644
+--- a/node_modules/react-native-elements/src/pricing/PricingCard.js
++++ b/node_modules/react-native-elements/src/pricing/PricingCard.js
+@@ -2,12 +2,11 @@ import React from 'react';
+ import PropTypes from 'prop-types';
+ import { View, Platform, StyleSheet } from 'react-native';
+ 
+-import { normalizeText } from '../helpers';
++import { normalizeText, renderNode } from '../helpers';
+ import { fonts, withTheme } from '../config';
+ 
+ import Text from '../text/Text';
+ import Button from '../buttons/Button';
+-import Icon from '../icons/Icon';
+ 
+ const PricingCard = (props) => {
+   const { theme, ...rest } = props;
+@@ -99,14 +98,7 @@ const PricingButton = (props) => {
+       ])}
+       titleStyle={titleStyle}
+       onPress={onButtonPress}
+-      icon={
+-        React.isValidElement(icon) ? (
+-          icon
+-        ) : typeof icon === 'string' ? (
+-          <Icon name={icon} size={15} color="white" />
+-        ) : (
+-          <Icon {...icon} />
+-        )
++      icon={renderNode(icon)
+       }
+       {...buttonProps}
+     />
+diff --git a/node_modules/react-native-elements/src/searchbar/SearchBar-android.js b/node_modules/react-native-elements/src/searchbar/SearchBar-android.js
+index 9ab7ce3..2e3b010 100644
+--- a/node_modules/react-native-elements/src/searchbar/SearchBar-android.js
++++ b/node_modules/react-native-elements/src/searchbar/SearchBar-android.js
+@@ -5,7 +5,6 @@ import { StyleSheet, View, ActivityIndicator } from 'react-native';
+ import { nodeType, renderNode } from '../helpers';
+ 
+ import Input from '../input/Input';
+-import Icon from '../icons/Icon';
+ 
+ const defaultSearchIcon = (theme) => ({
+   type: 'material',
+@@ -115,11 +114,11 @@ class SearchBar extends Component {
+           ])}
+           leftIcon={
+             hasFocus
+-              ? renderNode(Icon, cancelIcon, {
++              ? renderNode(null, cancelIcon, {
+                   ...defaultCancelIcon(theme),
+                   onPress: this.cancel,
+                 })
+-              : renderNode(Icon, searchIcon, defaultSearchIcon(theme))
++              : renderNode(null, searchIcon, defaultSearchIcon(theme))
+           }
+           leftIconContainerStyle={StyleSheet.flatten([
+             styles.leftIconContainerStyle,
+@@ -135,7 +134,7 @@ class SearchBar extends Component {
+                 />
+               )}
+               {!isEmpty &&
+-                renderNode(Icon, clearIcon, {
++                renderNode(null, clearIcon, {
+                   ...defaultClearIcon(theme),
+                   key: 'cancel',
+                   onPress: this.clear,
+diff --git a/node_modules/react-native-elements/src/searchbar/SearchBar-default.js b/node_modules/react-native-elements/src/searchbar/SearchBar-default.js
+index 3a5deac..46c3b4b 100644
+--- a/node_modules/react-native-elements/src/searchbar/SearchBar-default.js
++++ b/node_modules/react-native-elements/src/searchbar/SearchBar-default.js
+@@ -5,7 +5,6 @@ import { ActivityIndicator, View, StyleSheet } from 'react-native';
+ import { renderNode, nodeType } from '../helpers';
+ 
+ import Input from '../input/Input';
+-import Icon from '../icons/Icon';
+ 
+ const defaultSearchIcon = (theme) => ({
+   type: 'material',
+@@ -110,7 +109,7 @@ class SearchBar extends React.Component {
+             inputContainerStyle,
+           ])}
+           containerStyle={styles.inputContainer}
+-          leftIcon={renderNode(Icon, searchIcon, defaultSearchIcon(theme))}
++          leftIcon={renderNode(null, searchIcon, defaultSearchIcon(theme))}
+           leftIconContainerStyle={StyleSheet.flatten([
+             styles.leftIconContainerStyle,
+             leftIconContainerStyle,
+@@ -126,7 +125,7 @@ class SearchBar extends React.Component {
+               )}
+ 
+               {!isEmpty &&
+-                renderNode(Icon, clearIcon, {
++                renderNode(null, clearIcon, {
+                   ...defaultClearIcon(theme),
+                   key: 'cancel',
+                   onPress: this.clear,
+diff --git a/node_modules/react-native-elements/src/searchbar/SearchBar-ios.js b/node_modules/react-native-elements/src/searchbar/SearchBar-ios.js
+index f1ad10d..7a81d8e 100644
+--- a/node_modules/react-native-elements/src/searchbar/SearchBar-ios.js
++++ b/node_modules/react-native-elements/src/searchbar/SearchBar-ios.js
+@@ -11,7 +11,6 @@ import {
+ } from 'react-native';
+ 
+ import Input from '../input/Input';
+-import Icon from '../icons/Icon';
+ import { renderNode, nodeType } from '../helpers';
+ 
+ const defaultSearchIcon = (theme) => ({
+@@ -148,7 +147,7 @@ class SearchBar extends Component {
+             hasFocus && { marginRight: this.state.cancelButtonWidth },
+             inputContainerStyle,
+           ])}
+-          leftIcon={renderNode(Icon, searchIcon, defaultSearchIcon(theme))}
++          leftIcon={renderNode(null, searchIcon, defaultSearchIcon(theme))}
+           leftIconContainerStyle={StyleSheet.flatten([
+             styles.leftIconContainerStyle,
+             leftIconContainerStyle,
+@@ -166,7 +165,7 @@ class SearchBar extends Component {
+                 />
+               )}
+               {!isEmpty &&
+-                renderNode(Icon, clearIcon, {
++                renderNode(null, clearIcon, {
+                   ...defaultClearIcon(theme),
+                   key: 'cancel',
+                   onPress: this.clear,
+diff --git a/node_modules/react-native-elements/src/social/SocialIcon.js b/node_modules/react-native-elements/src/social/SocialIcon.js
+deleted file mode 100644
+index 32ca1f4..0000000
+--- a/node_modules/react-native-elements/src/social/SocialIcon.js
++++ /dev/null
+@@ -1,227 +0,0 @@
+-import React from 'react';
+-import PropTypes from 'prop-types';
+-import {
+-  View,
+-  StyleSheet,
+-  Platform,
+-  TouchableHighlight,
+-  ActivityIndicator,
+-} from 'react-native';
+-
+-import Icon from '../icons/Icon';
+-import Text from '../text/Text';
+-import fonts from '../config/fonts';
+-
+-import { withTheme } from '../config';
+-
+-const colors = {
+-  'github-alt': '#000000',
+-  'google-plus-official': '#dd4b39',
+-  google: '#dd4b39',
+-  'reddit-alien': '#fc461e',
+-  'stack-overflow': '#f27f33',
+-  angellist: '#1c4082',
+-  codepen: '#000000',
+-  envelope: '#000000',
+-  etsy: '#f2581e',
+-  facebook: '#4267B2',
+-  flickr: '#ff0084',
+-  foursquare: '#0072b1',
+-  github: '#000000',
+-  gitlab: '#e14329',
+-  instagram: '#517fa4',
+-  linkedin: '#007bb6',
+-  medium: '#02b875',
+-  pinterest: '#cb2027',
+-  quora: '#a82400',
+-  soundcloud: '#f50',
+-  steam: '#c6c3c1',
+-  stumbleupon: '#EB4823',
+-  tumblr: '#32506d',
+-  twitch: '#6441A5',
+-  twitter: '#00aced',
+-  vimeo: '#aad450',
+-  vk: '#5181b8',
+-  wechat: '#7bb32e',
+-  weibo: '#e6162d',
+-  wordpress: '#21759b',
+-  youtube: '#bb0000',
+-};
+-
+-const SocialIcon = (props) => {
+-  const {
+-    activityIndicatorStyle,
+-    button,
+-    disabled,
+-    fontFamily,
+-    fontStyle,
+-    fontWeight,
+-    iconType,
+-    iconColor,
+-    iconSize,
+-    iconStyle,
+-    light,
+-    loading,
+-    onLongPress,
+-    onPress,
+-    Component = onPress || onLongPress ? TouchableHighlight : View,
+-    raised,
+-    small,
+-    style,
+-    title,
+-    type,
+-    underlayColor,
+-    ...attributes
+-  } = props;
+-
+-  return (
+-    <Component
+-      {...attributes}
+-      underlayColor={light ? 'white' : underlayColor || colors[type]}
+-      onLongPress={disabled ? null : onLongPress}
+-      onPress={disabled ? null : onPress}
+-      disabled={disabled}
+-      style={StyleSheet.flatten([
+-        raised && styles.raised,
+-        styles.container,
+-        button && styles.button,
+-        !button && raised && styles.icon,
+-        !button &&
+-          !light &&
+-          !raised && {
+-            width: iconSize * 2 + 4,
+-            height: iconSize * 2 + 4,
+-            borderRadius: iconSize * 2,
+-          },
+-        { backgroundColor: colors[type] },
+-        light && { backgroundColor: 'white' },
+-        style && style,
+-      ])}
+-    >
+-      <View style={styles.wrapper}>
+-        <Icon
+-          iconStyle={StyleSheet.flatten([iconStyle && iconStyle])}
+-          color={light ? colors[type] : iconColor}
+-          name={type}
+-          size={iconSize}
+-          type={iconType}
+-        />
+-        {button && title && (
+-          <Text
+-            style={StyleSheet.flatten([
+-              styles.title,
+-              light && { color: colors[type] },
+-              fontFamily && { fontFamily },
+-              fontWeight && { fontWeight },
+-              fontStyle && fontStyle,
+-            ])}
+-          >
+-            {title}
+-          </Text>
+-        )}
+-
+-        {loading && (
+-          <ActivityIndicator
+-            animating
+-            style={StyleSheet.flatten([
+-              styles.activityIndicatorStyle,
+-              activityIndicatorStyle,
+-            ])}
+-            color={iconColor || 'white'}
+-            size={(small && 'small') || 'large'}
+-          />
+-        )}
+-      </View>
+-    </Component>
+-  );
+-};
+-
+-SocialIcon.propTypes = {
+-  Component: PropTypes.elementType,
+-  type: PropTypes.string,
+-  button: PropTypes.bool,
+-  onPress: PropTypes.func,
+-  onLongPress: PropTypes.func,
+-  iconType: PropTypes.string,
+-  iconStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  style: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  iconColor: PropTypes.string,
+-  underlayColor: PropTypes.string,
+-  title: PropTypes.string,
+-  raised: PropTypes.bool,
+-  disabled: PropTypes.bool,
+-  loading: PropTypes.bool,
+-  activityIndicatorStyle: PropTypes.oneOfType([
+-    PropTypes.object,
+-    PropTypes.array,
+-  ]),
+-  small: PropTypes.string,
+-  iconSize: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+-  light: PropTypes.bool,
+-  fontWeight: PropTypes.string,
+-  fontStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+-  fontFamily: PropTypes.string,
+-};
+-
+-SocialIcon.defaultProps = {
+-  raised: true,
+-  iconType: 'font-awesome',
+-  iconColor: 'white',
+-  iconSize: 24,
+-  button: false,
+-};
+-
+-const styles = StyleSheet.create({
+-  container: {
+-    margin: 7,
+-    borderRadius: 30,
+-    flexDirection: 'row',
+-    justifyContent: 'center',
+-    alignItems: 'center',
+-  },
+-  button: {
+-    paddingTop: 14,
+-    paddingBottom: 14,
+-  },
+-  raised: {
+-    ...Platform.select({
+-      android: {
+-        elevation: 2,
+-      },
+-      default: {
+-        shadowColor: 'rgba(0,0,0, .4)',
+-        shadowOffset: { height: 1, width: 1 },
+-        shadowOpacity: 1,
+-        shadowRadius: 1,
+-      },
+-    }),
+-  },
+-  wrapper: {
+-    flexDirection: 'row',
+-    justifyContent: 'center',
+-    alignItems: 'center',
+-  },
+-  title: {
+-    color: 'white',
+-    marginLeft: 15,
+-    ...Platform.select({
+-      android: {
+-        ...fonts.android.black,
+-      },
+-      default: {
+-        fontWeight: 'bold',
+-      },
+-    }),
+-  },
+-  icon: {
+-    height: 52,
+-    width: 52,
+-  },
+-  activityIndicatorStyle: {
+-    marginHorizontal: 10,
+-    height: 0,
+-  },
+-});
+-
+-export { SocialIcon };
+-export default withTheme(SocialIcon, 'SocialIcon');
+diff --git a/node_modules/react-native-elements/src/social/__tests__/SocialIcon.js b/node_modules/react-native-elements/src/social/__tests__/SocialIcon.js
+deleted file mode 100644
+index 75d61e1..0000000
+--- a/node_modules/react-native-elements/src/social/__tests__/SocialIcon.js
++++ /dev/null
+@@ -1,119 +0,0 @@
+-import React from 'react';
+-import { ActivityIndicator } from 'react-native';
+-import { shallow } from 'enzyme';
+-import toJson from 'enzyme-to-json';
+-import { create } from 'react-test-renderer';
+-
+-import { ThemeProvider } from '../../config';
+-
+-import ThemedSocialIcon, { SocialIcon } from '../SocialIcon';
+-
+-describe('SocialIcon component', () => {
+-  it('should render without issues', () => {
+-    const component = shallow(<SocialIcon type="twitter" />);
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should show loading indicator', () => {
+-    const component = shallow(<SocialIcon type="twitter" loading />);
+-
+-    expect(component.find('ActivityIndicator').length).toBe(1);
+-  });
+-
+-  it('should show loading indicator in small size', () => {
+-    const component = create(<SocialIcon loading small="small" />);
+-
+-    const activityIndicator = component.root.findByType(ActivityIndicator);
+-    expect(activityIndicator.props.size).toEqual('small');
+-  });
+-
+-  it('should show loading indicator in white color', () => {
+-    const component = create(<SocialIcon loading iconColor={null} />);
+-
+-    const activityIndicator = component.root.findByType(ActivityIndicator);
+-    expect(activityIndicator.props.color).toEqual('white');
+-  });
+-
+-  it('should render light social icon', () => {
+-    const component = shallow(
+-      <SocialIcon light raised={false} type="medium" />
+-    );
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should have width and height based on iconSize', () => {
+-    const component = shallow(
+-      <SocialIcon button={false} light={false} raised={false} />
+-    );
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should use style and font from props', () => {
+-    const component = shallow(
+-      <SocialIcon
+-        button
+-        light
+-        title="title"
+-        type="github"
+-        fontFamily="arial"
+-        fontWeight="bold"
+-        style={{ backgroundColor: 'pink' }}
+-        iconStyle={{ borderWidth: 1 }}
+-        fontStyle={{ justifyContent: 'center' }}
+-      />
+-    );
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should render social icon button', () => {
+-    const component = shallow(
+-      <SocialIcon title="Sign In With Facebook" button type="facebook" />
+-    );
+-
+-    expect(component.length).toBe(1);
+-    expect(toJson(component)).toMatchSnapshot();
+-  });
+-
+-  it('should have onPress event', () => {
+-    const onPress = jest.fn();
+-    const component = shallow(<SocialIcon onPress={onPress} type="gitlab" />);
+-
+-    component.simulate('press');
+-    expect(onPress).toHaveBeenCalled();
+-  });
+-
+-  it('should NOT have onPress event when disabled', () => {
+-    const onPress = jest.fn();
+-    const component = shallow(<SocialIcon onPress={onPress} disabled />);
+-
+-    component.simulate('press');
+-    expect(onPress).not.toHaveBeenCalled();
+-  });
+-
+-  it('should apply values from theme', () => {
+-    const theme = {
+-      SocialIcon: {
+-        type: 'facebook',
+-      },
+-    };
+-
+-    const component = create(
+-      <ThemeProvider theme={theme}>
+-        <ThemedSocialIcon />
+-      </ThemeProvider>
+-    );
+-
+-    expect(
+-      component.root.findByType(ThemedSocialIcon).children[0].props.type
+-    ).toBe('facebook');
+-    expect(component.toJSON()).toMatchSnapshot();
+-  });
+-});
+diff --git a/node_modules/react-native-elements/src/social/__tests__/__snapshots__/SocialIcon.js.snap b/node_modules/react-native-elements/src/social/__tests__/__snapshots__/SocialIcon.js.snap
+deleted file mode 100644
+index 55e77f7..0000000
+--- a/node_modules/react-native-elements/src/social/__tests__/__snapshots__/SocialIcon.js.snap
++++ /dev/null
+@@ -1,355 +0,0 @@
+-// Jest Snapshot v1, https://goo.gl/fbAQLP
+-
+-exports[`SocialIcon component should apply values from theme 1`] = `
+-<View
+-  replaceTheme={[Function]}
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": "#4267B2",
+-      "borderRadius": 30,
+-      "flexDirection": "row",
+-      "height": 52,
+-      "justifyContent": "center",
+-      "margin": 7,
+-      "shadowColor": "rgba(0,0,0, .4)",
+-      "shadowOffset": Object {
+-        "height": 1,
+-        "width": 1,
+-      },
+-      "shadowOpacity": 1,
+-      "shadowRadius": 1,
+-      "width": 52,
+-    }
+-  }
+-  theme={
+-    Object {
+-      "SocialIcon": Object {
+-        "type": "facebook",
+-      },
+-      "colors": Object {
+-        "black": "#242424",
+-        "disabled": "hsl(208, 8%, 90%)",
+-        "divider": "#bcbbc1",
+-        "error": "#ff190c",
+-        "grey0": "#393e42",
+-        "grey1": "#43484d",
+-        "grey2": "#5e6977",
+-        "grey3": "#86939e",
+-        "grey4": "#bdc6cf",
+-        "grey5": "#e1e8ee",
+-        "greyOutline": "#bbb",
+-        "platform": Object {
+-          "android": Object {
+-            "error": "#f44336",
+-            "grey": "rgba(0, 0, 0, 0.54)",
+-            "primary": "#2196f3",
+-            "secondary": "#9C27B0",
+-            "success": "#4caf50",
+-            "warning": "#ffeb3b",
+-          },
+-          "ios": Object {
+-            "error": "#ff3b30",
+-            "grey": "#7d7d7d",
+-            "primary": "#007aff",
+-            "searchBg": "#dcdce1",
+-            "secondary": "#5856d6",
+-            "success": "#4cd964",
+-            "warning": "#ffcc00",
+-          },
+-        },
+-        "primary": "#2089dc",
+-        "searchBg": "#303337",
+-        "secondary": "#ca71eb",
+-        "success": "#52c41a",
+-        "warning": "#faad14",
+-        "white": "#ffffff",
+-      },
+-    }
+-  }
+-  underlayColor="#4267B2"
+-  updateTheme={[Function]}
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <View
+-      style={
+-        Object {
+-          "overflow": "hidden",
+-        }
+-      }
+-    >
+-      <View
+-        replaceTheme={[Function]}
+-        updateTheme={[Function]}
+-      >
+-        <View
+-          style={
+-            Object {
+-              "alignItems": "center",
+-              "backgroundColor": "transparent",
+-              "justifyContent": "center",
+-            }
+-          }
+-        >
+-          <Text
+-            allowFontScaling={false}
+-            style={
+-              Array [
+-                Object {
+-                  "color": "white",
+-                  "fontSize": 24,
+-                },
+-                Object {
+-                  "backgroundColor": "transparent",
+-                },
+-                Object {
+-                  "fontFamily": "FontAwesome",
+-                  "fontStyle": "normal",
+-                  "fontWeight": "normal",
+-                },
+-                Object {},
+-              ]
+-            }
+-            testID="iconIcon"
+-          >
+-            
+-          </Text>
+-        </View>
+-      </View>
+-    </View>
+-  </View>
+-</View>
+-`;
+-
+-exports[`SocialIcon component should have width and height based on iconSize 1`] = `
+-<View
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": undefined,
+-      "borderRadius": 48,
+-      "flexDirection": "row",
+-      "height": 52,
+-      "justifyContent": "center",
+-      "margin": 7,
+-      "width": 52,
+-    }
+-  }
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <Themed.Icon
+-      color="white"
+-      iconStyle={Object {}}
+-      size={24}
+-      type="font-awesome"
+-    />
+-  </View>
+-</View>
+-`;
+-
+-exports[`SocialIcon component should render light social icon 1`] = `
+-<View
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": "white",
+-      "borderRadius": 30,
+-      "flexDirection": "row",
+-      "justifyContent": "center",
+-      "margin": 7,
+-    }
+-  }
+-  underlayColor="white"
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <Themed.Icon
+-      color="#02b875"
+-      iconStyle={Object {}}
+-      name="medium"
+-      size={24}
+-      type="font-awesome"
+-    />
+-  </View>
+-</View>
+-`;
+-
+-exports[`SocialIcon component should render social icon button 1`] = `
+-<View
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": "#4267B2",
+-      "borderRadius": 30,
+-      "flexDirection": "row",
+-      "justifyContent": "center",
+-      "margin": 7,
+-      "paddingBottom": 14,
+-      "paddingTop": 14,
+-      "shadowColor": "rgba(0,0,0, .4)",
+-      "shadowOffset": Object {
+-        "height": 1,
+-        "width": 1,
+-      },
+-      "shadowOpacity": 1,
+-      "shadowRadius": 1,
+-    }
+-  }
+-  underlayColor="#4267B2"
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <Themed.Icon
+-      color="white"
+-      iconStyle={Object {}}
+-      name="facebook"
+-      size={24}
+-      type="font-awesome"
+-    />
+-    <Themed.Text
+-      style={
+-        Object {
+-          "color": "white",
+-          "fontWeight": "bold",
+-          "marginLeft": 15,
+-        }
+-      }
+-    >
+-      Sign In With Facebook
+-    </Themed.Text>
+-  </View>
+-</View>
+-`;
+-
+-exports[`SocialIcon component should render without issues 1`] = `
+-<View
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": "#00aced",
+-      "borderRadius": 30,
+-      "flexDirection": "row",
+-      "height": 52,
+-      "justifyContent": "center",
+-      "margin": 7,
+-      "shadowColor": "rgba(0,0,0, .4)",
+-      "shadowOffset": Object {
+-        "height": 1,
+-        "width": 1,
+-      },
+-      "shadowOpacity": 1,
+-      "shadowRadius": 1,
+-      "width": 52,
+-    }
+-  }
+-  underlayColor="#00aced"
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <Themed.Icon
+-      color="white"
+-      iconStyle={Object {}}
+-      name="twitter"
+-      size={24}
+-      type="font-awesome"
+-    />
+-  </View>
+-</View>
+-`;
+-
+-exports[`SocialIcon component should use style and font from props 1`] = `
+-<View
+-  style={
+-    Object {
+-      "alignItems": "center",
+-      "backgroundColor": "pink",
+-      "borderRadius": 30,
+-      "flexDirection": "row",
+-      "justifyContent": "center",
+-      "margin": 7,
+-      "paddingBottom": 14,
+-      "paddingTop": 14,
+-      "shadowColor": "rgba(0,0,0, .4)",
+-      "shadowOffset": Object {
+-        "height": 1,
+-        "width": 1,
+-      },
+-      "shadowOpacity": 1,
+-      "shadowRadius": 1,
+-    }
+-  }
+-  underlayColor="white"
+->
+-  <View
+-    style={
+-      Object {
+-        "alignItems": "center",
+-        "flexDirection": "row",
+-        "justifyContent": "center",
+-      }
+-    }
+-  >
+-    <Themed.Icon
+-      color="#000000"
+-      iconStyle={
+-        Object {
+-          "borderWidth": 1,
+-        }
+-      }
+-      name="github"
+-      size={24}
+-      type="font-awesome"
+-    />
+-    <Themed.Text
+-      style={
+-        Object {
+-          "color": "#000000",
+-          "fontFamily": "arial",
+-          "fontWeight": "bold",
+-          "justifyContent": "center",
+-          "marginLeft": 15,
+-        }
+-      }
+-    >
+-      title
+-    </Themed.Text>
+-  </View>
+-</View>
+-`;
+diff --git a/node_modules/react-native-elements/src/tile/FeaturedTile.js b/node_modules/react-native-elements/src/tile/FeaturedTile.js
+index bb9f93b..add8639 100644
+--- a/node_modules/react-native-elements/src/tile/FeaturedTile.js
++++ b/node_modules/react-native-elements/src/tile/FeaturedTile.js
+@@ -6,7 +6,6 @@ import { BackgroundImage, withTheme } from '../config';
+ import { renderNode, ImageSourceType } from '../helpers';
+ 
+ import Text from '../text/Text';
+-import Icon from '../icons/Icon';
+ 
+ const renderText = (content, defaultProps, style) =>
+   renderNode(Text, content, {
+@@ -104,7 +103,7 @@ const FeaturedTile = (props) => {
+               iconContainerStyle && iconContainerStyle,
+             ])}
+           >
+-            {icon && <Icon {...icon} />}
++            {icon && renderNode(null, icon)}
+           </View>
+           <Text
+             testID="featuredTileTitle"
+diff --git a/node_modules/react-native-elements/src/tile/Tile.js b/node_modules/react-native-elements/src/tile/Tile.js
+index 7d54725..4f9f378 100644
+--- a/node_modules/react-native-elements/src/tile/Tile.js
++++ b/node_modules/react-native-elements/src/tile/Tile.js
+@@ -7,8 +7,8 @@ import { ImageSourceType } from '../helpers';
+ 
+ import Image from '../image/Image';
+ import Text from '../text/Text';
+-import Icon from '../icons/Icon';
+ import FeaturedTile from './FeaturedTile';
++import { renderNode } from '../helpers';
+ 
+ const Tile = (props) => {
+   const {
+@@ -89,7 +89,7 @@ const Tile = (props) => {
+             iconContainerStyle && iconContainerStyle,
+           ])}
+         >
+-          {icon && <Icon {...icon} />}
++          {icon && renderNode(null, icon)}
+         </View>
+       </ImageComponent>
+ 

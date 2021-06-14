@@ -7,7 +7,7 @@ import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
-import { CustomBlur, CustomImage } from '@components'
+import { CustomImage } from '@components'
 
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 
@@ -67,7 +67,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
-    <CustomBlur style={styles.Container} tint={'dark'} intensity={70}>
+    <View style={styles.Container}>
       <View style={styles.TourneyNameHeader}>
         <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>
@@ -167,7 +167,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
         )}
         <View style={styles.Separator} />
       </View>
-    </CustomBlur>
+    </View>
   )
 }
 )

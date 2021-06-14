@@ -1,5 +1,4 @@
-import { contains } from 'ramda'
-
+import _ from 'lodash/'
 const ValidateJS = require('validate.js')
 
 // HACK(steve): Weird TypeScript situation because of strange typings.
@@ -10,7 +9,7 @@ const Validate: any = ValidateJS.default ? ValidateJS.default : ValidateJS
  */
 Validate.validators.excludes = function custom(value, options, key, attributes) {
   const list = attributes[options.attribute] || []
-  if (value && contains(value, list)) {
+  if (value && _.includes(value, list)) {
     return options.message || `${value} is in the list`
   }
 }
