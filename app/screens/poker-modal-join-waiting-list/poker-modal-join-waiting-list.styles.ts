@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignContent: 'flex-start',
-    // justifyContent: 'left',
     alignItems: 'center',
     position: 'relative',
     display: 'none',
@@ -17,15 +16,6 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
     alignSelf: 'flex-start',
   } as ViewStyle,
-
-  // ButtonContainer: {
-  //   position: 'relative',
-  //   display: 'none',
-  //   bottom: Device.verticalScale(0),
-  //   marginBottom: Device.insetBottom,
-  //   zIndex: 5,
-  //   alignItems: 'center',
-  // },
 
   Button: {
     width: 115,
@@ -36,8 +26,6 @@ export const styles = StyleSheet.create({
 
   WaitingListText: {
     color: colors.palette.white,
-    // marginTop: 2,
-    // height: 35,
     textAlign: 'left',
     fontSize: 12,
     lineHeight: 14,

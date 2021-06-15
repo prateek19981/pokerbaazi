@@ -35,9 +35,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     getProfileDetails
   } = rootStore.UserStore
 
-  const {
-    requestOtp, toggleOTPDialog, isOTPDialogOpen
-  } = rootStore.WithDrawStore
+  const { requestOtp, toggleOTPDialog, isOTPDialogOpen } = rootStore.OtpStore
 
   const {
     getTwoStepVerificationStatus, updateTwoStepVerificationStatus, twoStepStatus, otpError

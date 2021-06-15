@@ -119,7 +119,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
   const { transData, totalPages, isWalletTransactionLoading, revertTransaction } = transactionSubTypeData
   const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog } = rootStore.WithDrawStore
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog } = rootStore.OtpStore
 
   useEffect(() => {
     if (isFocused) {
@@ -187,7 +187,12 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
       />
-      <OtpModal enabled={isOTPDialogOpen[ScreenID]} phoneNo={personalInformation.mobile} email={personalInformation.email} onOTPSubmit={onOTPSubmit} onResend={otpRequest}/>
+      <OtpModal
+        enabled={isOTPDialogOpen[ScreenID]}
+        phoneNo={personalInformation.mobile}
+        email={personalInformation.email}
+        onOTPSubmit={onOTPSubmit}
+        onResend={otpRequest}/>
     </View>
   )
 })

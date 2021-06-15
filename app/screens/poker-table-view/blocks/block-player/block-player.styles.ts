@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   TouchableContainer: {
     height: seatAvatarRadius + containerHeight,
     width: containerWidth,
-    zIndex: 5,
+    zIndex: Z_INDEX_BLOCKS.PLAYER_OVERLAY,
   } as ViewStyle,
 
   BadgeLabelContainer: {
@@ -89,7 +89,6 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   UserStatusIcon: {
-    // margin: 2 * Device.tableScale,
     height: 52 * Device.tableScale,
     width: 52 * Device.tableScale
   } as ImageStyle,

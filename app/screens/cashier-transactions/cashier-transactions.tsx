@@ -27,17 +27,11 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const { tab } = props.route?.params || {}
   const rootStore = useStores()
   const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const {
-    isOTPDialogOpen,
-    toggleOTPDialog,
-    requestOtp,
-    sendingOTP,
-  } = rootStore.WithDrawStore
+  const { isOTPDialogOpen, toggleOTPDialog, requestOtp, sendingOTP, otpError } = rootStore.OtpStore
 
   const {
     revertTransaction,
     isRevertSuccessful,
-    otpError
   } = rootStore.WalletTransactionStore
 
   const [revertTransId, setRevertTransId] = useState('')

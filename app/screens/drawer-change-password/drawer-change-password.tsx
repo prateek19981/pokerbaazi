@@ -90,14 +90,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const { isLoading, submitDetails } = useUpdatePassword()
   const { userNickname } = rootStore.AuthDetails
   const { personalInformation } = rootStore.UserStore
-  const {
-    isOTPDialogOpen,
-    requestOtp,
-    sendingOTP,
-    toggleOTPDialog,
-    otpError,
-    isOtpRequesting,
-  } = rootStore.WithDrawStore
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = rootStore.OtpStore
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
@@ -314,19 +307,16 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             </View>
           </CardView>
         </ScrollView>
-        {
-          isOTPDialogOpen[ScreenID] &&
-            <OtpModal
-              enabled={isOTPDialogOpen[ScreenID]}
-              phoneNo={String(personalInformation.mobile)}
-              email={personalInformation.email}
-              onOTPSubmit={onOTPSubmit}
-              onResend={otpRequest}
-              onClose={() => { toggleOTPDialog(ScreenID, false) }}
-              isIncorrectOtp={otpError}
-              isLoading={isLoading}
-            />
-        }
+        <OtpModal
+          enabled={isOTPDialogOpen[ScreenID]}
+          phoneNo={String(personalInformation.mobile)}
+          email={personalInformation.email}
+          onOTPSubmit={onOTPSubmit}
+          onResend={otpRequest}
+          onClose={() => { toggleOTPDialog(ScreenID, false) }}
+          isIncorrectOtp={otpError}
+          isLoading={isLoading}
+        />
       </KeyboardAvoidingView>
     </View>
   )

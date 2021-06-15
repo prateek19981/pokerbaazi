@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ModalStyle: {
-    zIndex: Z_INDEX_MODALS.ADD_ON_ACTION
+    zIndex: Z_INDEX_MODALS.ADD_ON
   } as ViewStyle,
 
   BalanceChips: {
