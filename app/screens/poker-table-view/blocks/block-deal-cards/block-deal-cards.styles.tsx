@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts, cardAspectRatio } from '@theme'
+import { cardAspectRatio, colors, fonts } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const cardWidth = 34 * Device.tableScale
@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
 
   Input: {
     position: 'absolute',
-    zIndex: Z_INDEX_BLOCKS.DEAL_CARDS_INPUT,
+    zIndex: Z_INDEX_BLOCKS.PERCENTAGE,
     left: (Device.tableWidth - cardWidth - percentageWidth) / 2 + (20 * Device.tableScale),
     top: Device.tableHeight / 2 + 6 * Device.tableScale,
     borderRadius: 2 * Device.tableScale,

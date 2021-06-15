@@ -5,17 +5,6 @@ import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
 
-  // AddOnButtonContainer: {
-  //   display: 'flex',
-  //   position: 'absolute',
-  //   bottom: 0,
-  //   alignItems: 'center',
-  //   alignSelf: 'center',
-  //   justifyContent: 'center',
-  //   zIndex: 11,
-  //   paddingBottom: Device.insetBottom + 16
-  // } as ViewStyle,
-
   AddOnButton: {
     display: 'none',
     position: 'relative',

@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight / 2 - 70 * Device.tableScale,
     position: 'relative',
     left: 24 * Device.tableScale,
-    zIndex: 12,
+    zIndex: Z_INDEX_BLOCKS.HAND_STRENGTH_METER,
     height: 304 * Device.tableScale,
     width: 172 * Device.tableScale,
     backgroundColor: colors.palette.black1C,
