@@ -32,7 +32,7 @@ const NO_SPACES_REGEX = /^\S*$/
 export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
 
   const rootStore = useStores()
-  const { ForgotPasswordStore: { sendOtp } } = rootStore
+  const { requestOtp } = rootStore.OtpStore
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -46,8 +46,9 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
         setErrorMsgForEmailUsername(error.emailUsername[0])
       }
     } else {
-      const otpSent = await sendOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
+      const otpSent = await requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
+      console.log("Status", otpSent)
       if (otpSent) navigation.navigate('GuestResetPassword', { userId: emailUsername.toLowerCase() })
     }
   }

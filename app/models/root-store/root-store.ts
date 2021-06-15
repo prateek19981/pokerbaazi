@@ -56,12 +56,11 @@ import { WinnersModel } from '../winners'
 import { MyCareerModel, MyCareerData } from '../my-career'
 import { WinnersData } from '../winners/winners-data'
 import { TwoFactorStore } from '../two-factor'
-import { ForgotPasswordStore } from '../forgot-password'
-import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
 import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
+import { OtpModel } from '../otp'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -103,8 +102,8 @@ const rootStoreProps = {
   WinnersStore: types.optional(WinnersModel, WinnersData),
   MyCareerStore: types.optional(MyCareerModel, MyCareerData),
   TwoStepStatusStore: types.optional(TwoFactorStore, {}),
-  ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData),
-  PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {})
+  PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
+  OtpStore: types.optional(OtpModel, {})
 }
 
 const rootStoreVolatileProps = (self) => ({

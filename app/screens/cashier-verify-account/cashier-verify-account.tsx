@@ -43,15 +43,12 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     personalInformation,
     getProfileDetails,
     postKycVerifyEmailOtp,
-    otpError,
     getKycRemainingSteps,
     kycRemainingSteps,
     updateEmail,
   } = rootStore.UserStore
 
-  const {
-    requestOtp, toggleOTPDialog, isOTPDialogOpen
-  } = rootStore.WithDrawStore
+  const { requestOtp, toggleOTPDialog, isOTPDialogOpen, otpError } = rootStore.OtpStore
 
   const [email, setEmail] = useState(personalInformation.email || '')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')

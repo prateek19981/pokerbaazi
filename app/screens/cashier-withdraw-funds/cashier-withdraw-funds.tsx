@@ -51,22 +51,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const {
     postWithdrawAmount,
     updateAmountToWithDraw,
-    isOTPDialogOpen,
-    requestOtp,
     withdrawMoney,
-    sendingOTP,
-    toggleOTPDialog,
     showDialog,
     withdrawDone,
     toggleWithdrawDoneStatus,
     isPostWithdrawAmoutLoading,
     isWithdrawAmoutLoading,
-    otpError,
-    isOtpRequesting,
     isTDSDialogOpen,
     toggleTDSDialog,
     tdsStore
   } = rootStore.WithDrawStore
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = rootStore.OtpStore
   const {
     kycRemainingSteps,
     personalInformation,

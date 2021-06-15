@@ -28,9 +28,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isLoading, setIsLoading] = useState(true)
 
   const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const {
-    sendingOTP,
-  } = rootStore.WithDrawStore
 
   const {
     fetchTransactions,

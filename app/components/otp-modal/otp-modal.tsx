@@ -23,6 +23,7 @@ interface OtpProps {
 export const Otp: Component<OtpProps> = memo(props => {
   const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true, isOpen } = props
   const rootStore = useStores()
+  const { listenForOtp } = rootStore.OtpStore
   const autoFocus = React.useRef(null)
   const [hasFocus, setHasFocus] = useState(false)
   const setFocus = gotFocus => {
@@ -51,12 +52,12 @@ export const Otp: Component<OtpProps> = memo(props => {
   }
 
   useEffect(() => {
-    if (isOpen) {
+    if (listenForOtp) {
       listenOTP()
     } else {
       OTPReader.removeListener()
     }
-  }, [isOpen])
+  }, [listenForOtp])
 
   useEffect(() => {
     return () => {

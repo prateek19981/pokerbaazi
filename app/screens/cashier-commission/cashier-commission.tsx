@@ -45,16 +45,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const {
     postWithdrawAmount,
     updateAmountToWithDraw,
-    isOTPDialogOpen,
-    requestOtp,
     withdrawMoney,
-    sendingOTP,
-    toggleOTPDialog,
     withdrawDone,
     toggleWithdrawDoneStatus,
     isPostWithdrawAmoutLoading,
     isWithdrawAmoutLoading,
-    otpError,
     openTranferConfirmDialog,
     isTDSDialogOpen,
     toggleTDSDialog,
@@ -64,6 +59,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     showDialog,
     toggleTranferConfirmDialog
   } = store.WithDrawStore
+
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
+
   const {
     tdsRequired = false,
     amount = 0,

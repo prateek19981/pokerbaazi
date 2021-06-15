@@ -110,7 +110,6 @@ const UserStore = types
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
     isLoadingCoinsEnquiry: false,
-    otpError: false,
   }))
   .actions((self) => {
 
@@ -231,19 +230,12 @@ const UserStore = types
       }
     })
 
-    /**
-     *  Update otp error state
-     */
-    const setOtpError = (status = false): void => {
-      self.otpError = status
-    }
-
     /** account-api-invokes call for withdraw money */
     const postKycVerifyEmailOtp = flow(function* (screenId: string, otp: number, callback: Function) {
       const payload = {
         'otp': otp,
       }
-      setOtpError(false)
+      self.rootStore.OtpStore.setOtpError(false)
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.postKycVerifyEmailOtp(payload)
@@ -256,7 +248,7 @@ const UserStore = types
       } catch (err) {
         Sentry.log(`Post kyc verify email Otp: ${{ err, id: screenId }}`)
         if (err.code === 422006) {
-          setOtpError(true)
+          self.rootStore.OtpStore.setOtpError(true)
         } else {
           callback && callback()
           self.rootStore.ToasterStore.showSnackbar({
@@ -537,7 +529,6 @@ const UserStore = types
       postUserCoinSummary,
       processKycDetails,
       resetData,
-      setOtpError,
       resetUrl,
       updateEmail,
     }

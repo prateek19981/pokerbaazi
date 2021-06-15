@@ -81,7 +81,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const rootStore = useStores()
 
-  const { ForgotPasswordStore: { sendOtp } } = rootStore
+  const { requestOtp } = rootStore.OtpStore
   const { userId } = props.route.params
   const navigation = useNavigation()
   const [timerValue, setTimerValue] = useState(25)
@@ -174,7 +174,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const onResendOtpPress = async () => {
     setIsLoadingOtp(true)
     setTimerValue(25)
-    const otpSent = await sendOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
+    const otpSent = await requestOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
     setIsLoadingOtp(false)
   }
 

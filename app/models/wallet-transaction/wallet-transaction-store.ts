@@ -27,7 +27,6 @@ const WalletTransactionModel = types
     offset: {},
     limit: 10,
     totalPages: {},
-    otpError: false,
   }))
   .actions((self) => {
 
@@ -154,11 +153,6 @@ const WalletTransactionModel = types
       }
     })
 
-    // to set otp error state
-    const setOtpError = (status = false): void => {
-      self.otpError = status
-    }
-
     // revert transaction account-api-invokes call
     const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number, callback: Function) {
       toggleRevertStatus(true)
@@ -167,7 +161,7 @@ const WalletTransactionModel = types
         'otp': otp,
         'type': 'cash',
       }
-      setOtpError(false)
+      self.rootStore.OtpStore.setOtpError(false)
       self.isRevertWalletTransactionLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
@@ -185,7 +179,7 @@ const WalletTransactionModel = types
       } catch (error) {
         toggleRevertStatus(false)
         if (error.code === 422006) {
-          setOtpError(true)
+          self.rootStore.OtpStore.setOtpError(true)
         } else {
           self.isRevertWalletTransactionLoading = false
           self.rootStore.ToasterStore.showSnackbar({

@@ -19,7 +19,7 @@ export const useUpdatePassword = () => {
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
   const navigation = useNavigation()
-  const { toggleOTPDialog, setOtpError } = rootStore.WithDrawStore
+  const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
   useEffect(() => {
     let unmounted = false
     ;(async () => {
@@ -27,12 +27,12 @@ export const useUpdatePassword = () => {
         if (typeof apiStatus === 'boolean') {
           addSnackbar(translate('accountApi.changePasswordSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM)
           toggleOTPDialog(ScreenID, false)
-          rootStore.AuthDetails.logout()
+          setTimeout(() => rootStore.AuthDetails.logout(), 500)
           if (!unmounted) setIsloading(false)
         } else {
           toggleOTPDialog(ScreenID, false)
           setIsloading(false)
-          addSnackbar('Password update failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+          addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
       }
     })()
