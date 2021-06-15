@@ -22,7 +22,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   } = props
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
-  const tournamentBanners = store?.AppConfigStore?.banners?.tournamentList
+  const tournamentBanners = store?.AppConfigStore?.tournamentList
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
 
   const getTournamentTabLabel = (index) => {

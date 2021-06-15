@@ -31,7 +31,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
 }) => {
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
-  const freerollBanners = store?.AppConfigStore?.banners?.freerollList
+  const freerollBanners = store?.AppConfigStore?.freerollList
 
   return (
     <View>

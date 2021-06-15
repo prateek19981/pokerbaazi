@@ -31,7 +31,7 @@ const customProps = {
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const unsubscribe = useRef(null)
   const store = useStores()
-  const referFriendBanner = store?.AppConfigStore?.referFriendBanner?.mastHead
+  const referFriendBanner = store?.AppConfigStore?.referFriendBannermastHead
   const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 2.5))
   const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
