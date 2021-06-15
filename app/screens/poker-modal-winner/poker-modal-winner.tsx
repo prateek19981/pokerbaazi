@@ -109,8 +109,8 @@ export const PokerModalWinner = memo(
               SnackbarDuration.MEDIUM,
             )
           })
-          .catch(() => {
-            store.ToasterStore.addSnackbar('Download Failed', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+          .catch((e) => {
+            store.ToasterStore.addSnackbar(e.message || 'Download Failed', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
           })
       })
     }).current
