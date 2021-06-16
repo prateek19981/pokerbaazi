@@ -373,30 +373,23 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
           />
-
-          {show && Device.isIOS && (
-            <View style={styles.IosPickerContainer}>
-              <View style={styles.IosPickerHeaderContainer}>
-                <Text style={styles.PickerType}>
-                  {leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
-                </Text>
-                <Text style={styles.DoneButton} onPress={() => selectionDone(selectedIndexPicker)}>
-                  Done
-                </Text>
-              </View>
-              <CustomPicker
-                items={leaderBoardPickerItems || []}
-                prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
-                isVisible={show}
-                selectedValue={selectedTime}
-                onValueChange={(value, itemIndex) => {
-                  setSelectedTime(value)
-                  setSelectedIndexPicker(itemIndex)
-                }}
-                onBackdropPress={() => setShow(false)}
-              />
-            </View>
-          )}
+          {show && <>
+            <CustomPicker
+              items={leaderBoardPickerItems || []}
+              done={'Done'}
+              prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+              isVisible={show}
+              selectedValue={selectedTime}
+              onValueChange={(value, itemIndex) => {
+                setSelectedTime(value)
+                setSelectedIndexPicker(itemIndex)
+              }}
+              showPickerText={true}
+              onBackdropPress={() => setShow(false)}
+              onPress={() => {
+                selectionDone(selectedIndexPicker) }}
+            />
+          </>}
 
           {show && Device.isAndroid && (
             <CustomPicker

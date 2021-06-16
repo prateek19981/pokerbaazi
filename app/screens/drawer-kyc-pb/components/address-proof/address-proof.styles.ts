@@ -226,4 +226,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.greyB3,
   } as TextStyle,
+
+  PickerPlaceholderText: {
+    fontSize: 12,
+    textAlign: 'left',
+    lineHeight: 17
+  } as TextStyle,
+
+  PickerPlaceholderView: {
+    paddingBottom: 4
+  } as ViewStyle,
 })

@@ -11,7 +11,15 @@ import {
 } from 'react-native'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, CustomImagePicker, CustomPicker, CustomPickerSelect, LoadProgress, Button } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomImagePicker,
+  CustomPicker,
+  LoadProgress,
+  Button,
+  PickerText,
+} from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Device, validate } from '@utils'
 
@@ -94,6 +102,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [show, setShow] = useState(false)
+  const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
 
   const rootStore = useStores()
 
@@ -141,7 +150,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
 
   const textChangeHandler = (inputIdentifier, text) => {
     if (inputIdentifier === 'documentType') {
-      dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
+      const pickValue = pickerItems[text]
+      dispatch({ type: FORM_INPUT_UPDATE, value: pickValue.value, input: inputIdentifier, errorMsg: '' })
     } else {
       if (!/[^a-z0-9]/gi.test(text)) {
         dispatch({ type: FORM_INPUT_UPDATE, value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
@@ -238,141 +248,112 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   const pickerText = pickerItems.filter(({ label, value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
   let content = (
-    <CardView style={styles.CardViewContainer}>
-      <View style={styles.AddressProofContainer}>
-        <IdCard style={styles.AddressProofLogo} />
-        <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
-      </View>
-      <View style={styles.DocumentTypeContainer}>
-        <Text style={styles.DocumentTypeText}>Document Type</Text>
-        <View>
-          {Device.isIOS ? (
-            <CustomPickerSelect
-              disabled={isLoading}
-              style={{
-                viewContainer: styles.ViewContainer,
-                placeholder: styles.PlaceholderText,
-                inputAndroid: styles.InputAndroidPicker,
-                inputAndroidContainer: styles.InputAndroidContainer,
-              }}
-              fixAndroidTouchableBug={true}
-              value={formState.inputValues.documentType}
-              placeholder={DEFAULT_OPTION}
-              onValueChange={textChangeHandler.bind(null, 'documentType')}
-              items={pickerItems}
-              useNativeAndroidPickerStyle={false}
-              touchableWrapperProps={{
-                style: Device.isIOS ? {} : styles.BottomBorder,
-              }}
-            />
+    <>
+      <CardView style={styles.CardViewContainer}>
+        <View style={styles.AddressProofContainer}>
+          <IdCard style={styles.AddressProofLogo} />
+          <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+        </View>
+        <View style={styles.DocumentTypeContainer}>
+          <Text style={styles.DocumentTypeText}>Document Type</Text>
+          <View>
+            <PickerText
+              text={pickerText || DEFAULT_OPTION.label}
+              style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
+              onPress={() => setShow(true)}/>
+
+          </View>
+          {formState.inputValidities.documentType ? (
+            <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
           ) : (
-            <CustomPicker
-              items={pickerItems || []}
-              prompt={DEFAULT_OPTION.label}
-              isVisible={show}
-              selectedValue={formState.inputValues.documentType}
-              onValueChange={(value, itemIndex) => {
-                textChangeHandler('documentType', value)
-                setShow(false)
-              }}
-              onBackdropPress={() => setShow(false)}
-              showPickerText={true}
-              onPress={() => setShow(true)}
-              text={pickerText}
-              pickerStyles={{ pickerText: { fontSize: 12 }, pickerView: { paddingBottom: 4 } }}
-            />
+            <Text style={styles.DocumentTypeText}>Select a document type</Text>
           )}
         </View>
-        {formState.inputValidities.documentType ? (
-          <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
-        ) : (
-          <Text style={styles.DocumentTypeText}>Select a document type</Text>
-        )}
-      </View>
 
-      <BetterInput
-        placeholder={'Document Number'}
-        placeholderStyle={styles.Placeholder}
-        descriptiveText={'Unique Document Number'}
-        isError={formState.inputValidities.documentNumber}
-        errorText={formState.inputValidities.documentNumber}
-        maxLength={18}
-        returnKeyType={'done'}
-        value={formState.inputValues.documentNumber}
-        onChangeText={textChangeHandler.bind(null, 'documentNumber')}
-        editable={!isLoading}
-        onSubmitEditing={() => {
-          Keyboard.dismiss()
-        }}
-        keyboardType={Device.isIOS ? 'default' : 'visible-password'}
-      />
-      <View style={styles.UploadDocumentContainer}>
-        <View style={styles.UploadFrontDocument}>
-          <CustomImagePicker
-            style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
-            mediaType={'photo'}
-            quality={1}
-            pickedImage={frontImageHandler}
-            isEnabled={isLoading}
-          >
-            {frontImageSource ? (
-              <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
-            ) : (
-              <>
-                <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
-                <Text style={styles.UploadDocumentButtonTitle}>Front Side</Text>
-              </>
-            )}
-          </CustomImagePicker>
-          <Text style={styles.ErrorText}>{formState.inputValidities.frontImageName}</Text>
+        <BetterInput
+          placeholder={'Document Number'}
+          placeholderStyle={styles.Placeholder}
+          descriptiveText={'Unique Document Number'}
+          isError={formState.inputValidities.documentNumber}
+          errorText={formState.inputValidities.documentNumber}
+          maxLength={18}
+          returnKeyType={'done'}
+          value={formState.inputValues.documentNumber}
+          onChangeText={textChangeHandler.bind(null, 'documentNumber')}
+          editable={!isLoading}
+          onSubmitEditing={() => {
+            Keyboard.dismiss()
+          }}
+          keyboardType={Device.isIOS ? 'default' : 'visible-password'}
+        />
+        <View style={styles.UploadDocumentContainer}>
+          <View style={styles.UploadFrontDocument}>
+            <CustomImagePicker
+              style={[styles.UploadDocumentButton, !frontImageSource && styles.UploadDocumentButtonBorder]}
+              mediaType={'photo'}
+              quality={1}
+              pickedImage={frontImageHandler}
+              isEnabled={isLoading}
+            >
+              {frontImageSource ? (
+                <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
+              ) : (
+                <>
+                  <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
+                  <Text style={styles.UploadDocumentButtonTitle}>Front Side</Text>
+                </>
+              )}
+            </CustomImagePicker>
+            <Text style={styles.ErrorText}>{formState.inputValidities.frontImageName}</Text>
+          </View>
+          <View style={styles.UploadBackDocument}>
+            <CustomImagePicker
+              style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
+              mediaType={'photo'}
+              quality={1}
+              pickedImage={backImageHandler}
+              isEnabled={isLoading}
+            >
+              {backImageSource ? (
+                <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
+              ) : (
+                <>
+                  <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
+                  <Text style={styles.UploadDocumentButtonTitle}>Back Side</Text>
+                </>
+              )}
+            </CustomImagePicker>
+            <Text style={styles.ErrorText}>{formState.inputValidities.backImageName}</Text>
+          </View>
         </View>
-        <View style={styles.UploadBackDocument}>
-          <CustomImagePicker
-            style={[styles.UploadDocumentButton, !backImageSource && styles.UploadDocumentButtonBorder]}
-            mediaType={'photo'}
-            quality={1}
-            pickedImage={backImageHandler}
-            isEnabled={isLoading}
-          >
-            {backImageSource ? (
-              <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
-            ) : (
-              <>
-                <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
-                <Text style={styles.UploadDocumentButtonTitle}>Back Side</Text>
-              </>
-            )}
-          </CustomImagePicker>
-          <Text style={styles.ErrorText}>{formState.inputValidities.backImageName}</Text>
-        </View>
-      </View>
-      <View style={styles.ImageValidationNoteContainer}>
-        <Text style={styles.ImageValidationNoteNote}>
+        <View style={styles.ImageValidationNoteContainer}>
+          <Text style={styles.ImageValidationNoteNote}>
           Note:{' '}
-          <Text style={styles.ImageValidationNoteDescription}>
+            <Text style={styles.ImageValidationNoteDescription}>
             Image formats supported are JPG,PNG & JPEG. Maximum size supported is 5MB
+            </Text>
           </Text>
-        </Text>
-      </View>
-      <View style={styles.VerificationButtonContainer}>
-        <Button
-          title="SUBMIT"
-          type="solid"
-          raised={true}
-          disabled={
-            !formState.inputValues.documentType ||
+        </View>
+        <View style={styles.VerificationButtonContainer}>
+          <Button
+            title="SUBMIT"
+            type="solid"
+            raised={true}
+            disabled={
+              !formState.inputValues.documentType ||
             !formState.inputValues.documentNumber ||
             !formState.inputValues.frontImageName ||
             !formState.inputValues.backImageName ||
             isLoading
-          }
-          buttonStyle={styles.NextButtonContainer}
-          titleStyle={styles.VerificationButtonTitle}
-          onPress={onSubmit}
-          loading={isLoading}
-        />
-      </View>
-    </CardView>
+            }
+            buttonStyle={styles.NextButtonContainer}
+            titleStyle={styles.VerificationButtonTitle}
+            onPress={onSubmit}
+            loading={isLoading}
+          />
+        </View>
+      </CardView>
+    </>
   )
 
   if (kycRemainingSteps.docDetails.address.documentStatus === 'review') {
@@ -410,9 +391,33 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
-        : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
-    </KeyboardAvoidingView>
+    <>
+      <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
+        {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+          : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
+      </KeyboardAvoidingView>
+      <>
+        <CustomPicker
+          items={pickerItems || []}
+          done={'Done'}
+          prompt={DEFAULT_OPTION.label}
+          isVisible={show}
+          selectedValue={formState.inputValues.documentType}
+          onValueChange={(value, itemIndex) => {
+            textChangeHandler('documentType', itemIndex)
+            setSelectedIndexPicker(itemIndex)
+            Device.isAndroid && setShow(false)
+          }}
+          onBackdropPress={() => setShow(false)}
+          showPickerText={true}
+          onPress={() => {
+            textChangeHandler('documentType', selectedIndexPicker)
+            setShow(false)
+          }}
+          text={pickerText}
+        />
+      </>
+    </>
+
   )
 })
