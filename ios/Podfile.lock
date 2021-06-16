@@ -16,12 +16,12 @@ PODS:
     - React-Core
     - SSZipArchive (~> 2.2.2)
   - DoubleConversion (1.1.6)
-  - EXConstants (10.1.3):
+  - EXConstants (9.3.5):
     - UMConstantsInterface
     - UMCore
   - EXDevice (2.3.0):
     - UMCore
-  - EXFileSystem (11.0.2):
+  - EXFileSystem (9.3.0):
     - UMCore
     - UMFileSystemInterface
   - EXFont (9.1.0):
@@ -29,7 +29,7 @@ PODS:
     - UMFontInterface
   - EXHaptics (8.3.0):
     - UMCore
-  - EXImageLoader (2.1.1):
+  - EXImageLoader (1.3.0):
     - React-Core
     - UMCore
     - UMImageLoaderInterface
@@ -38,7 +38,7 @@ PODS:
   - EXLocalAuthentication (9.3.0):
     - UMConstantsInterface
     - UMCore
-  - EXPermissions (12.0.1):
+  - EXPermissions (10.0.0):
     - UMCore
     - UMPermissionsInterface
   - EXSecureStore (9.2.0):
@@ -607,28 +607,23 @@ PODS:
   - SmartechNudges (8.5.5):
     - Smartech-iOS-SDK (>= 3.1.0)
   - SSZipArchive (2.2.3)
-  - UMAppLoader (2.1.0)
-  - UMBarCodeScannerInterface (6.1.0):
+  - UMAppLoader (1.4.0)
+  - UMBarCodeScannerInterface (5.4.0)
+  - UMCameraInterface (5.4.0)
+  - UMConstantsInterface (5.4.0)
+  - UMCore (6.0.0)
+  - UMFaceDetectorInterface (5.4.0)
+  - UMFileSystemInterface (5.4.0)
+  - UMFontInterface (5.4.0)
+  - UMImageLoaderInterface (5.4.0)
+  - UMPermissionsInterface (5.4.0):
     - UMCore
-  - UMCameraInterface (6.1.0):
-    - UMCore
-  - UMConstantsInterface (6.1.0):
-    - UMCore
-  - UMCore (7.1.0)
-  - UMFaceDetectorInterface (6.1.0)
-  - UMFileSystemInterface (6.1.0)
-  - UMFontInterface (6.1.0)
-  - UMImageLoaderInterface (6.1.0)
-  - UMPermissionsInterface (6.1.0):
-    - UMCore
-  - UMReactNativeAdapter (6.2.2):
+  - UMReactNativeAdapter (5.7.0):
     - React-Core
     - UMCore
     - UMFontInterface
-  - UMSensorsInterface (6.1.0):
-    - UMCore
-  - UMTaskManagerInterface (6.1.0):
-    - UMCore
+  - UMSensorsInterface (5.4.0)
+  - UMTaskManagerInterface (5.4.0)
   - Yoga (1.14.0)
   - YogaKit (1.18.1):
     - Yoga (~> 1.14)
@@ -992,18 +987,18 @@ SPEC CHECKSUMS:
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CodePush: cc2e048ced009c11ca79983c4c38781bf7a2da2c
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
-  EXConstants: c00cd53a17a65b2e53ddb3890e4e74d3418e406e
+  EXConstants: 5874c3bf65601ce96049412e6e5f43d198c1cdaf
   EXDevice: d23d339d9e6df3740dc3354de6296992f2051215
-  EXFileSystem: 35769beb727d5341d1276fd222710f9704f7164e
+  EXFileSystem: 7c4397042d9a3ae47e6c53c0ce0229d4b4204851
   EXFont: f9ec1eff7d8d7874cdc5d87ce532b2d61b62a451
   EXHaptics: a33aa57c3d780b4d94187c4eb7093ff472294a03
-  EXImageLoader: 1ad8b491fd0f3200b57b37ecb1801abeb6549926
+  EXImageLoader: b9f8ac1b2d9bcf9d929a6daf487c70b8425ea7d4
   EXKeepAwake: 4502a0ed7b7c5135587004e6d118acf8cea055fc
   EXLocalAuthentication: 39e9c3d452b8b10f1926cbe4c7b0588351d1dc11
-  EXPermissions: ea8d63dd052737765bd350b2ca7cee9bcfd5e18e
+  EXPermissions: 55cadfd11547c07a5390ba7eea63bd998a71018d
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   FBLazyVector: e686045572151edef46010a6f819ade377dfeb4b
-  FBReactNativeSpec: 9c39055ab1d8087b6ee959721faec4b726b1b1d7
+  FBReactNativeSpec: b30928116374479d80d407d74915cc3d0ff13635
   FBSDKCoreKit: fada1a6a0076724678993ff05a633848765ff18c
   FBSDKLoginKit: d5ffe6d808897019ccf16feb6f0a7ab260bc5cd6
   FBSDKShareKit: 6a85acb92eaf43a0b6dfa2ba6106eb74c7f10d30
@@ -1102,22 +1097,22 @@ SPEC CHECKSUMS:
   Smartech-ReactNative-Nudges: 7dc63caf7bd7c96ff491aeeb7e0841b7f17979fe
   SmartechNudges: 3470a9cb642bf50e871fbec8812281c989f12578
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
-  UMAppLoader: aae896b81e3fcaa6528992e2e19ec8db38c2cedd
-  UMBarCodeScannerInterface: 96a01d81ff0c7febbfefc2d7396db9e7462d8c68
-  UMCameraInterface: 8ad433fdadca22703ebeb614d42b814092d38d69
-  UMConstantsInterface: 55c79ca258a3ede70480fed85e3843899cd47ea3
-  UMCore: 0da048c9753abcea0042258e6ad0fed77811f7e1
-  UMFaceDetectorInterface: 4db950a25e785796a237bcebb8fff05078c4fb61
-  UMFileSystemInterface: 4a92ee36e6c2757833031718f8496690fa931280
-  UMFontInterface: 81a951117d03f57aa636fba3992adefd0191f200
-  UMImageLoaderInterface: 5cd09b41630dc8aef7619fabc497c01c0f6b715c
-  UMPermissionsInterface: 4351145563e703c521fe2299e08227bc3584b94a
-  UMReactNativeAdapter: 7b458ca3d4497b5114e6bb766b223432bad22d8a
-  UMSensorsInterface: 50439b47826e716a514cbd7384aebe9ab4fde5f4
-  UMTaskManagerInterface: 482155764886069beb1bc7fcf6036f12e4ad0751
+  UMAppLoader: 515d02d30e29cf05bbe58f77c59f896840cc5895
+  UMBarCodeScannerInterface: 77a5bebdc21106979a363bb057c4fbb46aacc171
+  UMCameraInterface: 123f7ebc3f6d0915afd369f7133bf29231ed418b
+  UMConstantsInterface: e4358999ee6aeb248ba9584a6fbb409ae3ac36f8
+  UMCore: 171e3e5b94edec38519947a3831436b27bb4afdd
+  UMFaceDetectorInterface: f743f95c143144d69cb1efc8681d9b3515df2080
+  UMFileSystemInterface: c87240844f0337bff174cedc80282b62a5298095
+  UMFontInterface: 60ea8ac3aec17845ffeb4bd9ddd02f7f23049b7e
+  UMImageLoaderInterface: 8fdbaf4f610d6e0e1a9286db78e05294db950581
+  UMPermissionsInterface: ea27d84c8e1f70426ac04cdc93369b214b7fe1a1
+  UMReactNativeAdapter: c2a83677e340b1448d7dfa6412377dd8bbf62c2c
+  UMSensorsInterface: d7e32791c7d4e0fa9ae3e76698624f90494b7bd9
+  UMTaskManagerInterface: eee33176282a16e6348aabcbe89ebd363e69f9cb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 9715c693a3e2a1fba2dbd6d389847d1a2f9f959f
+PODFILE CHECKSUM: 913d0b4dbefcd893212b54221f5fd259203c6b15
 
 COCOAPODS: 1.10.1
