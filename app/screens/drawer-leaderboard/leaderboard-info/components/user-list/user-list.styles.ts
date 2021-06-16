@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -77,11 +77,41 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
   } as ViewStyle,
 
+  PrizeCardContainer: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  PrizeRankText: {
+    marginLeft: 8
+  } as TextStyle,
+
+  LeaderboardBadgeIcon: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
+  } as ImageStyle,
+
   PrizeIcon: {
     width: 16,
     height: 16,
     marginRight: 5,
   },
+
+  PrizeStructureView: {
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopWidth: 0.5,
+    borderColor: colors.palette.grey,
+    paddingVertical: 14,
+  } as ViewStyle,
+
+  PrizeStructureText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 
   // from leaderboard
   HeaderContentContainer: {
@@ -91,6 +121,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingVertical: 10,
     justifyContent: 'space-around',
+  } as ViewStyle,
+
+  PrizeListHeader: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 38,
+    paddingVertical: 5,
+  } as ViewStyle,
+
+  PrizeListTitle: {
+    fontFamily: fonts.light,
+    fontSize: 12,
+    color: colors.palette.grey9A,
   } as ViewStyle,
 
   RankContainer: {
@@ -190,7 +233,7 @@ export const styles = StyleSheet.create({
 
   ErrorMessageImageSize: {
     height: 72,
-    width: 72
+    width: 72,
   } as ViewStyle,
 
   PodiumBackground: {
@@ -219,7 +262,7 @@ export const styles = StyleSheet.create({
     height: 127,
     width: 77,
     alignSelf: 'center',
-    marginBottom: 3
+    marginBottom: 3,
   } as TextStyle,
 
   PodiumPrize: {
@@ -228,5 +271,5 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
-  } as TextStyle
+  } as TextStyle,
 })

@@ -144,9 +144,9 @@ const LeaderBoardHeader = types
     }
 
     const updateLeaderBoardUsers = (data) => {
-      self.leaderboarduserlist = data.filter(tournament =>
+      self.leaderboarduserlist = !self.isDummyList ? data.filter(tournament =>
         tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
-      )
+      ) : data
     }
 
     const updateLeaderBoardTopUsers = (data) => {
@@ -174,6 +174,7 @@ const LeaderBoardHeader = types
           pointCriteria,
           isActive,
           isPodium,
+          promotionLink
         } = cashGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -184,7 +185,8 @@ const LeaderBoardHeader = types
           intervals,
           pointCriteria,
           isActive,
-          isPodium
+          isPodium,
+          promotionLink
         }
       } else {
         const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
@@ -197,7 +199,8 @@ const LeaderBoardHeader = types
           intervals,
           pointCriteria,
           isActive,
-          isPodium
+          isPodium,
+          promotionLink
         } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -208,7 +211,8 @@ const LeaderBoardHeader = types
           intervals,
           pointCriteria,
           isActive,
-          isPodium
+          isPodium,
+          promotionLink
         }
       }
 
@@ -290,6 +294,7 @@ const LeaderBoardHeader = types
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList } = msg
+        self.isDummyList = isDummyList
         updateLeaderBoardupdateNote(updateNote)
         updateLeaderBoardupdateDate(updateDate)
         updateLeaderBoardinfo(info)
@@ -298,7 +303,6 @@ const LeaderBoardHeader = types
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         updatePodiumLeaderBoard(isPodium)
-        self.isDummyList = isDummyList
         self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false

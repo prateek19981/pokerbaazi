@@ -63,7 +63,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     lastFilter,
     isPodium,
   } = rootStore.LeaderBoardStore
-  const username = rootStore.AuthDetails?.userNickname
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
@@ -329,7 +328,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               leaderBoardFinished={leaderBoardFinished}
               startingIn={startingIn}
             />
-            {floatView && (currentUser.username || username) && (leaderboarduserlist?.length > 0 || gameType === 'tournament') ? (
+            {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
@@ -345,7 +344,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <UserRank
                   rank={currentUser.rank}
                   isPodium={false}
-                  username={currentUser.username || username}
+                  username={currentUser.username}
                   points={currentUser.points}
                   prize={currentUser.prize}
                 />
