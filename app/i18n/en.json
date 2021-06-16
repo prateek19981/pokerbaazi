@@ -207,7 +207,6 @@
     "transferAmountSuccessHeader": "Congratulations",
     "transferAmountSuccessMessage": "Amount has been transferred to your poker wallet",
     "dynamicError": "ERROR",
-    "socialLoginWorks": "Social login only works in bare build",
     "cameraPermissions": "we need camera roll permissions to make this work!",
     "commisionTransaferConfirmHeader": "Transfer",
     "commisionTransaferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?",

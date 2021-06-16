@@ -71,28 +71,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  SocialLoginButtonContainer: {
-    flex: 1,
-    marginHorizontal: 15,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  SocialLoginButton: {
-    height: 40,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  SocialLoginButtonText: {
-    fontSize: 12,
-    color: colors.palette.black,
-  } as TextStyle,
-
-  SocialLoginButtonIcon: {
-    width: 18,
-    height: 18,
-    marginEnd: 7,
-  } as TextStyle,
-
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
