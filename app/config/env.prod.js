@@ -141,7 +141,7 @@ module.exports = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
