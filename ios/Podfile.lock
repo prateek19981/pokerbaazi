@@ -35,9 +35,6 @@ PODS:
     - UMImageLoaderInterface
   - EXKeepAwake (8.4.0):
     - UMCore
-  - EXLocalAuthentication (9.3.0):
-    - UMConstantsInterface
-    - UMCore
   - EXPermissions (10.0.0):
     - UMCore
     - UMPermissionsInterface
@@ -640,7 +637,6 @@ DEPENDENCIES:
   - EXHaptics (from `../node_modules/expo-haptics/ios`)
   - EXImageLoader (from `../node_modules/expo-image-loader/ios`)
   - EXKeepAwake (from `../node_modules/expo-keep-awake/ios`)
-  - EXLocalAuthentication (from `../node_modules/expo-local-authentication/ios`)
   - EXPermissions (from `../node_modules/expo-permissions/ios`)
   - EXSecureStore (from `../node_modules/expo-secure-store/ios`)
   - FBLazyVector (from `../node_modules/react-native/Libraries/FBLazyVector`)
@@ -816,8 +812,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-image-loader/ios"
   EXKeepAwake:
     :path: "../node_modules/expo-keep-awake/ios"
-  EXLocalAuthentication:
-    :path: "../node_modules/expo-local-authentication/ios"
   EXPermissions:
     :path: "../node_modules/expo-permissions/ios"
   EXSecureStore:
@@ -994,7 +988,6 @@ SPEC CHECKSUMS:
   EXHaptics: 5351ce87b2284b312eff622337d737ce31d2e226
   EXImageLoader: b9f8ac1b2d9bcf9d929a6daf487c70b8425ea7d4
   EXKeepAwake: cb0641970ea9c9a35759a5e3be23eca7e0c83b70
-  EXLocalAuthentication: 39e9c3d452b8b10f1926cbe4c7b0588351d1dc11
   EXPermissions: 55cadfd11547c07a5390ba7eea63bd998a71018d
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   FBLazyVector: e686045572151edef46010a6f819ade377dfeb4b
