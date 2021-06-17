@@ -161,7 +161,7 @@
 				7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */,
 				4E6074C183DC504620A124B1 /* Pods-NewPokerBase.stagingprod.xcconfig */,
 			);
-			path = Pods;
+			name = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
