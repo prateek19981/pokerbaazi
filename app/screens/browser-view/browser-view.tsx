@@ -7,8 +7,9 @@ import { ScreenHeader, StatusBar } from '../../components'
 import { styles } from './browser-view.styles'
 import { colors } from '@theme'
 import tinycolor from 'tinycolor2'
-import { deeplinkNavigate } from '@utils'
+import { Device, deeplinkNavigate } from '@utils'
 import { Sentry } from '@services'
+import { useStores } from '@models'
 
 interface BrowserViewProps {
   route?: any
@@ -28,11 +29,21 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     avoidKeyboard = false,
     onBackButtonPress
   } = route.params || {}
+  const store = useStores()
+  const { setForcePause, isPlaying, forcePause } = store.AudioPlayerStore
 
   useEffect(() => {
     LogBox.ignoreLogs([
       'Non-serializable values were found in the navigation state'
     ])
+    if (uri.includes('youtube') && store.AudioPlayerStore.isPlaying) {
+      store.AudioPlayerStore.setForcePause(true)
+    }
+    return () => {
+      if (store.AudioPlayerStore.forcePause) {
+        store.AudioPlayerStore.setForcePause(false)
+      }
+    }
   }, [])
 
   const navigation = useNavigation()
@@ -74,6 +85,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           const { data } = event.nativeEvent
           handleBrowserMessage(data)
         }}
+        // For media autoplay
+        mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
+        userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
       />
     </ContainerCmp>
   ) : null
