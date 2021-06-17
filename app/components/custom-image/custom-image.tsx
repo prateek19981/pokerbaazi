@@ -8,7 +8,16 @@ export interface CustomImageRef {
 }
 
 export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: ForwardedRef<CustomImageRef>) => {
-
+  // To prevent crash on android if source is an invalid url
+  const normalisedSource = () => {
+    const normalisedSource =
+      source && typeof source.uri === "string" && !source.uri.split("http")[1]
+        ? null
+        : source
+    return source && source.uri
+      ? normalisedSource
+      : source
+  }
   const imageRef = useRef(null)
 
   const setNativeProps = (nativeProps: any) => {
@@ -17,7 +26,7 @@ export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: For
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
 
-  return <FastImage ref={imageRef} source={source} style={style} {...rest}/>
+  return <FastImage ref={imageRef} source={normalisedSource()} style={style} {...rest}/>
 
 })
 
