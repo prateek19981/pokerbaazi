@@ -33,17 +33,17 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = NewPokerBase/main.m; sourceTree = "<group>"; };
 		21EF353026727A6000E3193A /* DetectorModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DetectorModule.h; sourceTree = "<group>"; };
 		21EF353126727A8D00E3193A /* DetectorModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DetectorModule.m; sourceTree = "<group>"; };
-		221E2B867885A36DBF9B38FB /* Pods-NewPokerBase.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugprod.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugprod.xcconfig"; sourceTree = "<group>"; };
+		221E2B867885A36DBF9B38FB /* Pods-NewPokerBase.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugprod.xcconfig"; sourceTree = "<group>"; };
 		37E334852586364A00268BED /* NewPokerBase-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NewPokerBase-Bridging-Header.h"; sourceTree = "<group>"; };
 		37E334862586364A00268BED /* generate-bridging-header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "generate-bridging-header.swift"; sourceTree = "<group>"; };
-		4E6074C183DC504620A124B1 /* Pods-NewPokerBase.stagingprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingprod.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingprod.xcconfig"; sourceTree = "<group>"; };
+		4E6074C183DC504620A124B1 /* Pods-NewPokerBase.stagingprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingprod.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingprod.xcconfig"; sourceTree = "<group>"; };
 		5433C387262A757C001A2DC3 /* HanselModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HanselModule.h; sourceTree = "<group>"; };
 		5433C389262A75F6001A2DC3 /* HanselModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HanselModule.m; sourceTree = "<group>"; };
 		58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-NewPokerBase.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		61241D6CC4CEE50F1A75CE60 /* Pods-NewPokerBase.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugtest.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugtest.xcconfig"; sourceTree = "<group>"; };
+		61241D6CC4CEE50F1A75CE60 /* Pods-NewPokerBase.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugtest.xcconfig"; sourceTree = "<group>"; };
 		6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debug.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debug.xcconfig"; sourceTree = "<group>"; };
-		7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.release.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.release.xcconfig"; sourceTree = "<group>"; };
-		7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingtest.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingtest.xcconfig"; sourceTree = "<group>"; };
+		7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.release.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.release.xcconfig"; sourceTree = "<group>"; };
+		7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziDebugProd.entitlements; path = NewPokerBase/PokerBaaziDebugProd.entitlements; sourceTree = "<group>"; };
 		8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziStagingProd.entitlements; path = NewPokerBase/PokerBaaziStagingProd.entitlements; sourceTree = "<group>"; };
 		8474A30125C01FE600F49131 /* SplashNPSSketch.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashNPSSketch.storyboard; path = NewPokerBase/SplashNPSSketch.storyboard; sourceTree = "<group>"; };
@@ -359,22 +359,6 @@
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/Inbox/resources/Inbox.xcdatamodeld",
 				"${PODS_ROOT}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/JuspaySafeBrowser/JuspaySafeBrowser.bundle",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Entypo.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Feather.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Brands.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Regular.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Solid.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Fontisto.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Foundation.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Octicons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf",
-				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Zocial.ttf",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/SmartechNudges/iohanseliOS.bundle",
 			);
@@ -439,22 +423,6 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Inbox.momd",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/JuspaySafeBrowser.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AntDesign.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Entypo.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EvilIcons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Feather.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Brands.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Regular.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome5_Solid.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fontisto.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Foundation.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Ionicons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MaterialCommunityIcons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MaterialIcons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Octicons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SimpleLineIcons.ttf",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Zocial.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/iohanseliOS.bundle",
 			);
