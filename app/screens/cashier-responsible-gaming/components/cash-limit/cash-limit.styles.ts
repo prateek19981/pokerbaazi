@@ -10,6 +10,15 @@ export const styles = StyleSheet.create({
     marginTop: 11
   } as ViewStyle,
 
+  CView: {
+    // flex: 1,
+    // paddingHorizontal: 14,
+    // paddingTop: 10,
+    // paddingBottom: 20,
+    // marginHorizontal: 15,
+    // marginTop: 11
+  } as ViewStyle,
+
   PickerStyle: {
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB,
@@ -103,7 +112,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InputAndroidContainer: {
-    zIndex: 10,
-    marginRight: 40
+    borderWidth: 1,
+    borderColor: colors.palette.transparent
   } as ViewStyle,
 })

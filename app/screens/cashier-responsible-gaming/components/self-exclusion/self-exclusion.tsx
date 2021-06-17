@@ -1,11 +1,11 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity } from 'react-native'
-import { CardView, CustomPicker, CustomPickerSelect, DatePicker } from '@components'
+import { CardView, CustomPicker, DatePicker, PickerText } from '@components'
 import { styles } from './self-exclusion.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const CUSTOM = 'c'
@@ -48,7 +48,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
-    const i = Device.isIOS ? index - 1 : index
+    const i = index
     const { label, value } = items?.[i] || {}
     setIsDatePicked(label === CUSTOM)
     label && updateSelectedOption({ label, value })
@@ -92,60 +92,52 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
   return (
-    <CardView style={styles.CardView}>
-      {Device.isIOS ? <CustomPickerSelect
-        style={{
-          viewContainer: styles.ViewContainer,
-          placeholder: styles.PlaceholderText,
-          inputAndroid: styles.InputAndroidPicker,
-          inputAndroidContainer: styles.InputAndroidContainer,
-        }}
-        placeholder={DEFAULT_OPTION}
-        onValueChange={onValueChange}
-        items={items}
-        onDonePress={onCloseSelectPicker}
-        onClose={onCloseSelectPicker}
-        useNativeAndroidPickerStyle={false}
-        textInputProps={valueToBeShown}
-        // value={selectedOption.label}
-        touchableWrapperProps={{
-          style: Device.isIOS ? {} : styles.BottomBorder,
-        }}
-      />
-        : <>
-          <CustomPicker
-            items={items || []}
-            prompt={DEFAULT_OPTION.label}
-            isVisible={show}
-            selectedValue={selectedOption.label}
-            onValueChange={(value, itemIndex) => {
-              onValueChange(value, itemIndex)
-              setShow(false)
-            }}
-            onBackdropPress={() => setShow(false)}
-            showPickerText={true}
-            onPress={() => setShow(true)}
-            text={selectedOption.label}
-          />
-        </>}
-
-      <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
-      <DatePicker
-        date={date}
-        showPicker={showDatePicker}
-        onDateChange={setDate}
-        onDone={onDatePicked}
-        minDate={new Date()}
-        onBackDropOrCancel={onBackDropOrCancelDatePicker}
-      />
-      <TouchableOpacity onPress={onSunmit} style={styles.Button}>
-        <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
-      </TouchableOpacity>
-      <Text style={styles.FooterText}>
+    <>
+      <CardView style={styles.CardView}>
+        <PickerText
+          text={selectedOption.label || DEFAULT_OPTION.label}
+          style={{
+            pickerView: styles.InputAndroidContainer,
+            pickerText: styles.InputAndroidPicker
+          }}
+          onPress={() => setShow(true)}/>
+        <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
+        <DatePicker
+          date={date}
+          showPicker={showDatePicker}
+          onDateChange={setDate}
+          onDone={onDatePicked}
+          minDate={new Date()}
+          onBackDropOrCancel={onBackDropOrCancelDatePicker}
+        />
+        <TouchableOpacity onPress={onSunmit} style={styles.Button}>
+          <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
+        </TouchableOpacity>
+        <Text style={styles.FooterText}>
         By clicking self exclude, I confirm my self-exclusion and agree to
-        <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+          <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
         of Responsible Gaming
-      </Text>
-    </CardView>
+        </Text>
+      </CardView>
+      <>
+        <CustomPicker
+          items={items || []}
+          done={'Done'}
+          prompt={'Select'}
+          isVisible={show}
+          selectedValue={selectedOption.value}
+          onValueChange={(value, itemIndex) => {
+            onValueChange(value, itemIndex)
+            Device.isAndroid && setShow(false)
+          }}
+          onBackdropPress={() => setShow(false)}
+          showPickerText={true}
+          onPress={() => {
+            onCloseSelectPicker()
+            setShow(false) }}
+          text={selectedOption.label}
+        />
+      </>
+    </>
   )
 })

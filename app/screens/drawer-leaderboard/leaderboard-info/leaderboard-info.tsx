@@ -63,7 +63,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     lastFilter,
     isPodium,
   } = rootStore.LeaderBoardStore
-  const username = rootStore.AuthDetails?.userNickname
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
@@ -329,7 +328,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               leaderBoardFinished={leaderBoardFinished}
               startingIn={startingIn}
             />
-            {floatView && (currentUser.username || username) && (leaderboarduserlist?.length > 0 || gameType === 'tournament') ? (
+            {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
@@ -345,7 +344,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <UserRank
                   rank={currentUser.rank}
                   isPodium={false}
-                  username={currentUser.username || username}
+                  username={currentUser.username}
                   points={currentUser.points}
                   prize={currentUser.prize}
                 />
@@ -374,30 +373,23 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
           />
-
-          {show && Device.isIOS && (
-            <View style={styles.IosPickerContainer}>
-              <View style={styles.IosPickerHeaderContainer}>
-                <Text style={styles.PickerType}>
-                  {leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
-                </Text>
-                <Text style={styles.DoneButton} onPress={() => selectionDone(selectedIndexPicker)}>
-                  Done
-                </Text>
-              </View>
-              <CustomPicker
-                items={leaderBoardPickerItems || []}
-                prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
-                isVisible={show}
-                selectedValue={selectedTime}
-                onValueChange={(value, itemIndex) => {
-                  setSelectedTime(value)
-                  setSelectedIndexPicker(itemIndex)
-                }}
-                onBackdropPress={() => setShow(false)}
-              />
-            </View>
-          )}
+          {show && <>
+            <CustomPicker
+              items={leaderBoardPickerItems || []}
+              done={'Done'}
+              prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+              isVisible={show}
+              selectedValue={selectedTime}
+              onValueChange={(value, itemIndex) => {
+                setSelectedTime(value)
+                setSelectedIndexPicker(itemIndex)
+              }}
+              showPickerText={true}
+              onBackdropPress={() => setShow(false)}
+              onPress={() => {
+                selectionDone(selectedIndexPicker) }}
+            />
+          </>}
 
           {show && Device.isAndroid && (
             <CustomPicker

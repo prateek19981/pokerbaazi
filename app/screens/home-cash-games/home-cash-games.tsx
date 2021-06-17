@@ -59,7 +59,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const tooltipRef = useRef(null)
 
-  const cashGamesListBanners = store?.AppConfigStore?.banners?.cashGamesList
+  const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
   const fetchData = useRef(async () => {

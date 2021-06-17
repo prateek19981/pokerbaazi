@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, CustomPickerSelect, LoadProgress } from '@components'
+import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -30,7 +30,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
   const isButtonDiabled = defaultOption.value === selectedOption.value
 
   const onValueChange = useCallback((itemValue, index) => {
-    const i = Device.isIOS ? index - 1 : index
+    const i = index
     const { label, value } = items?.[i] || {}
     label && updateSelectedOption(ScreenID, { label, value })
   }, [])
@@ -45,41 +45,13 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
         </View>
       )}
       <CardView style={styles.CardView}>
-        {Device.isIOS ? (
-          <CustomPickerSelect
-            style={{
-              viewContainer: styles.ViewContainer,
-              placeholder: styles.PlaceholderText,
-              inputAndroid: styles.InputAndroidPicker,
-              inputAndroidContainer: styles.InputAndroidContainer,
-            }}
-            placeholder={DEFAULT_OPTION}
-            value={selectedOption.value}
-            onValueChange={onValueChange}
-            items={items}
-            useNativeAndroidPickerStyle={false}
-            touchableWrapperProps={{
-              style: Device.isIOS ? {} : styles.BottomBorder,
-            }}
-          />
-        ) : (
-          <>
-            <CustomPicker
-              items={items || []}
-              prompt={DEFAULT_OPTION.label}
-              isVisible={show}
-              selectedValue={selectedOption.value}
-              onValueChange={(value, itemIndex) => {
-                onValueChange(value, itemIndex)
-                setShow(false)
-              }}
-              onBackdropPress={() => setShow(false)}
-              showPickerText={true}
-              onPress={() => setShow(true)}
-              text={selectedOption.value}
-            />
-          </>
-        )}
+        <PickerText
+          text={selectedOption.label || DEFAULT_OPTION.label}
+          style={{
+            pickerView: styles.InputAndroidContainer,
+            pickerText: styles.InputAndroidPicker
+          }}
+          onPress={() => setShow(true)}/>
         <TouchableOpacity disabled={isButtonDiabled} onPress={onSetLimit} style={[styles.Button, isButtonDiabled && styles.DisableButton]}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>
         </TouchableOpacity>
@@ -89,6 +61,24 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
           of Responsible Gaming
         </Text>
       </CardView>
+      <>
+        <CustomPicker
+          items={items || []}
+          done={'Done'}
+          prompt={'Select'}
+          isVisible={show}
+          selectedValue={selectedOption.value}
+          onValueChange={(value, itemIndex) => {
+            onValueChange(value, itemIndex)
+            Device.isAndroid && setShow(false)
+          }}
+          onBackdropPress={() => setShow(false)}
+          showPickerText={true}
+          onPress={() => {
+            setShow(false) }}
+          text={selectedOption.label || DEFAULT_OPTION.label}
+        />
+      </>
     </>
   )
 })

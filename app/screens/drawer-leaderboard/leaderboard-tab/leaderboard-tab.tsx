@@ -30,8 +30,8 @@ export const LeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = obs
   const [leaderboardGroup, setLeaderboardGroup] = useState([])
   const [filter, setFilter] = useState('all')
   const [isLoading, setIsLoading] = useState(true)
-  const leaderboardCashListBanners = rootStore?.AppConfigStore?.banners?.leaderboardCashList
-  const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.banners?.leaderboardTournamentList
+  const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
+  const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.leaderboardTournamentList
   const { fetchHeader, cashData, tournamentData } = rootStore.LeaderBoardStore
   const screenName = props.route.name
   const banners = screenName === LeaderboardScreen.Cash ? leaderboardCashListBanners : leaderboardTournamentListBanners
