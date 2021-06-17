@@ -10,9 +10,12 @@ import { colors, Icon } from '@theme'
 
 const ScreenId = 'Cashier.UPIsList'
 const ITEM_HEIGHT = 56
-interface CashierUPIsListProps {}
+interface CashierUPIsListProps {
+  route?: any
+}
 
-export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = observer(() => {
+export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = observer((props) => {
+  const { onDeposit = () => {} } = props.route?.params || {}
   const navigation = useNavigation()
   const rootStore = useStores()
   const {
@@ -24,7 +27,7 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
 
   const onItemPress = (item, index) => {
     updateSelectedUpi(item.code)
-    navigation.navigate('CashierAddUpi')
+    navigation.navigate('CashierAddUpi', { onDeposit })
   }
 
   const renderItem = useCallback(({ item, index }) => {

@@ -48,12 +48,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NetBankingContainer: {
-    height: 125,
     backgroundColor: colors.palette.white,
     paddingTop: 12,
     paddingLeft: 20,
     paddingRight: 15,
-    marginBottom: 12
+    paddingBottom: 10
   } as ViewStyle,
 
   BanksWraper: {
@@ -147,6 +146,8 @@ export const styles = StyleSheet.create({
   BankLogo: {
     height: 36,
     width: 36,
+    borderRadius: 18,
+    backgroundColor: colors.palette.greyDB
   } as ImageStyle,
 
   AddAmountText: {
@@ -168,12 +169,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey67,
     marginLeft: 15,
-    marginBottom: 9
+    marginVertical: 12
   } as TextStyle,
 
   SaveCardSectionContainer: {
     backgroundColor: colors.palette.white,
-    marginBottom: 18
   } as ViewStyle,
 
   AddNewCardContainer: {
@@ -182,7 +182,8 @@ export const styles = StyleSheet.create({
     paddingVertical: 17,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   AddNewCardWrapper: {
@@ -348,7 +349,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingRight: 15,
     paddingLeft: 16,
-    marginBottom: 20
   } as ViewStyle,
 
   QuickPayButton: {
@@ -367,4 +367,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     lineHeight: 20,
   } as TextStyle,
+
+  BottomSpace: {
+    height: 40
+  } as ViewStyle
 })

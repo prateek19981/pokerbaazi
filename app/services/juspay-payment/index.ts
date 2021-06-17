@@ -25,7 +25,10 @@ export const useJuspaySdk = (screenId, store) => {
     setError,
     updateDepositingLoader,
     updateHyperSdkInitiatingLoader,
-    saveCard
+    saveCard,
+    updateAvailableApps,
+    availableApps,
+    selectedApp
   } = store
 
   const hyperEventListner = useRef(null)
@@ -58,14 +61,14 @@ export const useJuspaySdk = (screenId, store) => {
     }
   }, [])
 
-  const getPaymentPayLoad = useCallback(() => {
+  const processPayment = useCallback(() => {
     const payload = {
       "orderId": juspayOrderInfo.orderId,
       "clientAuthToken": juspayOrderInfo.clientAuthToken,
       "endUrls": [config.PAYMENT_RETURN_URL]
     }
 
-    switch (selectedPaymentMethod) {
+    switch (store.selectedPaymentMethod) {
       case 'card': {
         const [expiryMonth, expiryYear] = newCard.expiryDate.split('/')
         payload["action"] = "cardTxn"
@@ -88,10 +91,16 @@ export const useJuspaySdk = (screenId, store) => {
         break
       }
       case 'upi': {
+        if (store.selectedApp.packageName) {
+          payload["upiSdkPresent"] = true
+          payload["displayNote"] = "UPI Intent"
+          payload["payWithApp"] = store.selectedApp.packageName
+        } else {
+          payload["upiSdkPresent"] = false
+          payload["displayNote"] = "UPI Collect"
+          payload["custVpa"] = store.newUPI
+        }
         payload["action"] = "upiTxn"
-        payload["custVpa"] = newUPI
-        payload["upiSdkPresent"] = false
-        payload["displayNote"] = "UPI Collect"
         break
       }
       case 'wallet': {
@@ -100,12 +109,59 @@ export const useJuspaySdk = (screenId, store) => {
         break
       }
     }
-    return JSON.stringify({ "requestId": uuidv4(), "service": service, payload })
-  }, [juspayOrderInfo, saveCard, selectedWallet, newUPI, selectedNetBankingOption.value, selectedCardDetail.cardNo, newCard.cardNo, newCard.expiryDate, selectedCardCvv, selectedPaymentMethod])
+    HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
+  }, [juspayOrderInfo, saveCard, selectedWallet, newUPI, selectedNetBankingOption.value, selectedCardDetail.cardNo, newCard.cardNo, newCard.expiryDate, selectedCardCvv, selectedPaymentMethod, selectedApp])
+
+  const isAppReady = useCallback((sdkPresent = '') => {
+    const payload = {
+      "requestId": uuidv4(),
+      "service": service,
+      "payload": {
+        "action": "isDeviceReady",
+        sdkPresent
+      }
+    }
+    HyperSdkReact.process(JSON.stringify(payload))
+  }, [])
+
+  const getAvailableApps = useCallback(() => {
+    const payload = {
+      "requestId": uuidv4(),
+      "service": service,
+      "payload": {
+        "action": "upiTxn",
+        "orderId": "121105718572130043",
+        "getAvailableApps": true,
+        "showLoader": true
+      }
+    }
+    HyperSdkReact.process(JSON.stringify(payload))
+  }, [juspayOrderInfo])
+
+  const paytmAllInOne = useCallback(() => {
+    const isPaytmAppExist = availableApps && (availableApps.findIndex(app => (app?.appName || '').toLowerCase() === 'paytm')) > -1
+    const payload = {
+      "action": "walletTxn",
+      "paymentMethod": "PAYTM",
+      "endUrls": [config.PAYMENT_RETURN_URL],
+      "orderId": store.juspayOrderInfo.orderId,
+      "clientAuthToken": store.juspayOrderInfo.clientAuthToken,
+    }
+    if (isPaytmAppExist) {
+      payload["sdkPresent"] = "ANDROID_PAYTM"
+      isAppReady("ANDROID_PAYTM")
+    }
+    setTimeout(() => {
+      HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
+    }, 10000)
+  }, [juspayOrderInfo, availableApps])
 
   const juspaySdkLitner = useCallback((resp) => {
     const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload
-    const { orderId, action, status } = payload || {}
+    const { orderId, action, status, availableApps } = payload || {}
+    if (availableApps) {
+      updateAvailableApps(availableApps)
+    }
     switch (JSON.parse(resp).event) {
       case 'show_loader': {
         updateDepositingLoader(true)
@@ -174,11 +230,5 @@ export const useJuspaySdk = (screenId, store) => {
     initiateHyperSdk(juspayCustomerId)
   }, [juspayCustomerId])
 
-  useEffect(() => {
-    if (juspayOrderInfo.clientTokenExpiry > +new Date() && isInitiatedHyperSdk.current) {
-      HyperSdkReact.process(getPaymentPayLoad())
-    }
-  }, [juspayOrderInfo.clientTokenExpiry])
-
-  return { initiateHyperSdk }
+  return { initiateHyperSdk, paytmAllInOne, getAvailableApps, processPayment }
 }

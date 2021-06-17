@@ -7,11 +7,14 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
-export interface AddUpiProps {}
+export interface AddUpiProps {
+  route?: any
+}
 
 const ScreenId = 'Cashier.AddUpi'
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((props) => {
+  const { onDeposit = () => {} } = props.route?.params || {}
   const rootStore = useStores()
   const navigation = useNavigation()
   const [vpa, setVpa] = useState('')
@@ -22,13 +25,15 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
     updateNewUpiStatus,
     updateSelectedPaymentMethod,
     depositCash,
-    isDepositingCash
+    isDepositingCash,
+    setSelectedUpiApp
   } = rootStore.PaymentStore
 
   const paymentThroughUpi = () => {
     updateNewUpiStatus(true)
     updateSelectedPaymentMethod('upi')
-    depositCash(ScreenId)
+    setSelectedUpiApp({})
+    onDeposit()
   }
 
   const onSubmit = async () => {

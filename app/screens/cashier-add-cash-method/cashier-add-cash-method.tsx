@@ -21,12 +21,12 @@ const InternetBanking = [
   { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI' },
   { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK' },
   { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
-  { img: images['image_yes'], name: 'YES', code: 'NB_YESB' },
+  // { img: images['image_yes'], name: 'YES', code: 'NB_YESB' },
 ]
-const PayMethod = [
-  [images['image_visa'], images['image_mastercard'], images['image_rupay_logo'], images['image_amex']],
-  [images['image_paytm'], images['image_gpay'], images['image_logo_dark'], images['image_payu']],
-]
+// const PayMethod = [
+//   [images['image_visa'], images['image_mastercard'], images['image_rupay_logo'], images['image_amex']],
+//   [images['image_paytm'], images['image_gpay'], images['image_logo_dark'], images['image_payu']],
+// ]
 
 enum PaymentMethods {
   CARD = 'card',
@@ -96,14 +96,21 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     isHyperSdkInitiating,
     isHyperSdkInitiateFailed,
     juspayCustomerId,
-    updateSelectedWallet
+    updateSelectedWallet,
+    availableApps,
+    setSelectedUpiApp
   } = rootStore.PaymentStore
-  const { cardStore, upiStore, netBankingStore } = paymentMethods
+  const { cardStore, upiStore, netBankingStore, walletStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
 
-  const { initiateHyperSdk } = useJuspaySdk(ScreenId, rootStore.PaymentStore)
+  const juspaySdk = useJuspaySdk(ScreenId, rootStore.PaymentStore)
 
-  useEffect(() => { getPaymentStoreData(ScreenId) }, [])
+  useEffect(() => {
+    (async () => {
+      await getPaymentStoreData(ScreenId)
+      juspaySdk.getAvailableApps()
+    })()
+  }, [])
 
   useEffect(() => {
     netBankingStore.bankList.map((bank) => {
@@ -118,31 +125,49 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [netBankingStore.lastUpdatedTimeStamp])
 
   const retryPaymentInitiate = useCallback(() => {
-    initiateHyperSdk(juspayCustomerId)
+    juspaySdk.initiateHyperSdk(juspayCustomerId)
   }, [juspayCustomerId])
+
+  const onDeposit = useCallback(() => {
+    (async () => {
+      await depositCash(ScreenId)
+      juspaySdk.processPayment()
+    })()
+  }, [juspaySdk])
+
+  const onPaytmAllInOne = () => {
+    juspaySdk.paytmAllInOne()
+  }
+
+  const upiIntent = (app) => {
+    setSelectedUpiApp(app)
+    Keyboard.dismiss()
+    updateSelectedPaymentMethod(PaymentMethods.UPI)
+    onDeposit()
+  }
 
   const paymentThroughCard = () => {
     Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.CARD)
-    depositCash(ScreenId)
+    onDeposit()
   }
 
   const paymentThroughNetBanking = () => {
     Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
-    depositCash(ScreenId)
+    onDeposit()
   }
 
   const paymentThroughUpi = () => {
     Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.UPI)
-    depositCash(ScreenId)
+    onDeposit()
   }
 
   const paymentThroughWallet = () => {
     Keyboard.dismiss()
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
-    depositCash(ScreenId)
+    onDeposit()
   }
 
   useEffect(() => {
@@ -250,6 +275,23 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     )
   }
 
+  const cardPaymentMethod = (title = '') => {
+    return (
+      <>
+        <Text style={styles.SectionTitleText}>{title}</Text>
+        <View style={styles.SaveCardSectionContainer}>
+          <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
+          <AddNewButton
+            onPress={() => { navigation.navigate('CashierAddCard', { onDeposit }) }}
+            title={'ADD NEW CARD'}
+            subTitle={'Save and pay via cards'}
+            iconList={[VISA, MASTER, MAESTRO, AMEX, RUPAY]}
+          />
+        </View>
+      </>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
@@ -267,114 +309,102 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {/* <Text style={styles.SectionTitleText}>RECOMMENDED</Text> */}
-            {/* <View style={styles.RecommendedContainer}> */}
-            {/*  <View style={styles.MoreOptionWraper}> */}
-            {/*    <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}> */}
-            {/*      <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/> */}
-            {/*    </View> */}
-            {/*    <TouchableOpacity style={styles.QuickPayButton} onPress={() => { updateSelectedWallet('PAYTM') }}> */}
-            {/*      <Text style={styles.QuickPayButtonText}>Pay</Text> */}
-            {/*    </TouchableOpacity> */}
-            {/*  </View> */}
-            {/* </View> */}
-            <Text style={styles.SectionTitleText}>UPI & Wallets</Text>
-            <View style={styles.MoreOptionContainer}>
-              {selectedPaymentMode === 'juspay' ? (
-                <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
-                    <Text style={styles.MoreOptionText}>Pay via UPI</Text>
-                  </View>
-                  {arrow}
-                </TouchableOpacity>
-              ) : (
-                <TouchableOpacity onPress={() => { navigation.navigate('CashierUpiList') }} style={styles.MoreOptionWraper}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={images['image_upi_logo']} /></View>
-                    <Text style={styles.MoreOptionText}>UPI</Text>
-                  </View>
-                  {arrow}
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={onWalletPress} style={styles.MoreOptionWraper}>
+            <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
+            <View style={styles.RecommendedContainer}>
+              <View style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}><Wallet/></View>
-                  <Text style={styles.MoreOptionText}>Wallets</Text>
+                  <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
                 </View>
-                {arrow}
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
-            <View style={styles.SaveCardSectionContainer}>
-              <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
-              <TouchableOpacity
-                onPress={() => { navigation.navigate('CashierAddCard') }}
-                style={styles.AddNewCardContainer}
-              >
-                <View style={styles.AddNewCardWrapper}>
-                  <View style={styles.AddCradIconConatiner}>
-                    <AddCardIcon height={12} width={12} />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.AddNewCardTittleText}>ADD NEW CARD</Text>
-                    <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
-                    <View style={styles.AddCardMethodContainer}>
-                      {[VISA, MASTER, MAESTRO, AMEX, RUPAY].map((SVG, index) => {
-                        return (
-                          <View key={index} style={styles.CardSvgContainer}>
-                            <SVG style={styles.AddCardType}/>
-                          </View>
-                        )
-                      })}
-                    </View>
-                  </View>
-                </View>
-                {arrow}
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.SectionTitleText}>NET BANKING</Text>
-            <View style={styles.NetBankingContainer}>
-              <View style={styles.BanksWraper}>
-                {InternetBanking.map((bank, index) => {
-                  return (
-                    <TouchableOpacity onPress={() => { onQuickNetBankingIconPress(bank) }} key={`bank-${index}`} style={styles.BankImageConatiner}>
-                      <CustomImage source={bank.img} style={styles.BankLogo}/>
-                      <Text style={styles.BankNameText}>{bank.name}</Text>
-                    </TouchableOpacity>
-                  )
-                })}
+                <TouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
+                  <Text style={styles.QuickPayButtonText}>Pay</Text>
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                onPress={() => {
-                  navigation.navigate('CashierNetBanking')
-                }}
-                style={styles.MoreBankWrapper}
-              >
-                <Text style={styles.MoreBankText}>MORE BANKS</Text>
-                {arrow}
-              </TouchableOpacity>
             </View>
-            <View style={styles.PayMethod}>
-              {PayMethod.map((row, index) => {
-                return (
-                  <View key={`method-${index}`} style={styles.MethodRowWrapper}>
-                    {row.map((img, index) => {
-                      return (
-                        <View key={`method-img-${index}`} style={styles.MethodImageWrapper}>
-                          <CustomImage style={styles.CardLogo} source={img} resizeMode={'contain'}/>
-                        </View>
-                      ) })}
-                  </View>
-                )
-              })}
-            </View>
+            {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('ADD NEW CARD / VIEW SAVED CARDS')}
+            <Text style={styles.SectionTitleText}>UPI</Text>
+            {availableApps && availableApps.length > 0 ? (
+              <PayOption
+                onMorePress={() => { navigation.navigate('CashierAddUpi', { onDeposit }) }}
+                optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName }))}
+                onOptionPress={upiIntent}
+              />
+            ) : (
+              <AddNewButton
+                onPress={() => { navigation.navigate('CashierAddUpi', { onDeposit }) }}
+                title={'ADD A NEW UPI'}
+                subTitle={'You need to have a registered UPI ID'}
+                iconList={[VISA, MASTER, MAESTRO, AMEX, RUPAY]}
+              />
+            )}
+            <Text style={styles.SectionTitleText}>WALLETS</Text>
+            <PayOption
+              onMorePress={() => { navigation.navigate('CashierWalletList') }}
+              optionList={(walletStore.walletsList || []).slice(0, 4)}
+              onOptionPress={(wallet) => { updateSelectedWallet(wallet.code) }}
+            />
+            {cardStore.cardList && cardStore.cardList.length === 0 && cardPaymentMethod('ADD NEW CARD')}
+            <Text style={styles.SectionTitleText}>NET BANKING</Text>
+            <PayOption
+              onMorePress={() => { navigation.navigate('CashierNetBanking') }}
+              optionList={InternetBanking}
+              onOptionPress={onQuickNetBankingIconPress}
+            />
+            <View style={styles.BottomSpace}/>
           </ScrollView>
         </>
       )}
     </View>
   )
 })
+
+const PayOption = (props) => {
+  const { onMorePress = () => {}, optionList = null, onOptionPress = () => {} } = props
+  return (
+    <View style={styles.NetBankingContainer}>
+      <View style={styles.BanksWraper}>
+        {optionList && optionList.map((option, index) => {
+          return (
+            <TouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
+              <CustomImage source={option.img} style={styles.BankLogo} />
+              <Text style={styles.BankNameText}>{option.name}</Text>
+            </TouchableOpacity>
+          )
+        })}
+      </View>
+      <TouchableOpacity onPress={onMorePress} style={styles.MoreBankWrapper}>
+        <Text style={styles.MoreBankText}>MORE</Text>
+        {arrow}
+      </TouchableOpacity>
+    </View>
+  )
+}
+
+const AddNewButton = (props) => {
+  const { onPress = () => {}, title = '', subTitle = '', iconList = [] } = props
+  return (
+    <TouchableOpacity onPress={onPress} style={styles.AddNewCardContainer}>
+      <View style={styles.AddNewCardWrapper}>
+        <View style={styles.AddCradIconConatiner}>
+          <AddCardIcon height={12} width={12} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.AddNewCardTittleText}>{title}</Text>
+          <Text style={styles.AddNewCardDescriptionText}>{subTitle}</Text>
+          <View style={styles.AddCardMethodContainer}>
+            {iconList.map((SVG, index) => {
+              return (
+                <View key={index} style={styles.CardSvgContainer}>
+                  <SVG style={styles.AddCardType}/>
+                </View>
+              )
+            })}
+          </View>
+        </View>
+      </View>
+      {arrow}
+    </TouchableOpacity>
+  )
+}
 
 const AddedCard = ({ cards, onPayPress }) => {
   const [selectedCard, setSelectedCard] = useState('')
