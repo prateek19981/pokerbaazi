@@ -26,7 +26,7 @@ export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: For
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
 
-  return <FastImage ref={imageRef} source={normalisedSource()} style={style} {...rest}/>
+  return <FastImage ref={imageRef} source={source} style={style} {...rest}/>
 
 })
 
