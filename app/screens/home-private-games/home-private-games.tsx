@@ -59,7 +59,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-  const privateTablesListBanners = store?.AppConfigStore?.banners?.privateTablesList
+  const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
   const tooltipRef = useRef(null)
   const { isLoading, isFailed, isTimeout, list, maxTableCount } = store.HomePrivateGames
 

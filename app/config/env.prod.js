@@ -141,8 +141,8 @@ module.exports = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    configFileName: 'app-config.json',
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
+    configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
   APP_REMOTE_BANNERS: {

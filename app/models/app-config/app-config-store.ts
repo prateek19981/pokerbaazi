@@ -1,38 +1,49 @@
-import { types, flow } from 'mobx-state-tree'
-import { config } from '@config'
+import { flow, types } from 'mobx-state-tree'
 import { Sentry } from '@services'
 import { Api } from '../../services/account-api/network/api'
 
 const DefaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
-const DefaultBanners = {
+
+export const AppConfigData = {
   tournamentList: [],
   freerollList: [],
   privateTablesList: [],
-  cashGamesList: []
-}
-
-export const AppConfigData = {
-  banners: DefaultBanners,
+  cashGamesList: [],
+  leaderboardTournamentList: [],
+  leaderboardCashList: [],
   tinyCarousel: DefaultTinyCarouselData,
   tournamentTabs: {},
-  referFriendBanner: {}
+  referFriendBannermastHead: {},
+  referFriendBannerhowItWorks: {}
 }
 
 export const AppConfigModel = types
   .model('AppConfig', {
-    banners: types.maybe(types.frozen()),
+    tournamentList: types.maybe(types.frozen()),
+    freerollList: types.maybe(types.frozen()),
+    privateTablesList: types.maybe(types.frozen()),
+    cashGamesList: types.maybe(types.frozen()),
+    leaderboardTournamentList: types.maybe(types.frozen()),
+    leaderboardCashList: types.maybe(types.frozen()),
     tinyCarousel: types.maybe(types.frozen()),
     tournamentTabs: types.maybe(types.frozen()),
-    referFriendBanner: types.maybe(types.frozen())
+    referFriendBannermastHead: types.maybe(types.frozen()),
+    referFriendBannerhowItWorks: types.maybe(types.frozen())
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
       try {
         const response = yield Api.getAppConfig()
-        self.banners = response?.msg?.banners
+        self.tournamentList = response?.msg?.tournamentList
+        self.freerollList = response?.msg?.freerollList
+        self.privateTablesList = response?.msg?.privateTablesList
+        self.cashGamesList = response?.msg?.cashGamesList
+        self.leaderboardTournamentList = response?.msg?.leaderboardTournamentList
+        self.leaderboardCashList = response?.msg?.leaderboardCashList
         self.tinyCarousel = response?.msg?.tinyCarousel
         self.tournamentTabs = response?.msg?.tournamentTabs
-        self.referFriendBanner = response?.msg?.referFriendBanner
+        self.referFriendBannermastHead = response?.msg?.referFriendBannermastHead[0]
+        self.referFriendBannerhowItWorks = response?.msg?.referFriendBannerhowItWorks[0]
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
       }

@@ -159,8 +159,8 @@ module.exports = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-config.json?V=10',
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
+    configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
   APP_REMOTE_BANNERS: {
