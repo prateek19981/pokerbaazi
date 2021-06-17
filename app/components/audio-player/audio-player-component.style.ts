@@ -75,7 +75,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 25,
-    paddingVertical: 10
+    paddingVertical: 10,
+    backgroundColor: colors.palette.black1AD8
   },
 
   IconWrapper: {
