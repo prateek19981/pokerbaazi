@@ -12,6 +12,7 @@ export const ScreenshotDetector = {
 
   addScreenshotListener: async (listener) => {
     if (Device.isIOS || await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE)) {
+      if (Device.isAndroid) Detector.startScreenshotDetection()
       const eventEmitter = new NativeEventEmitter(Detector)
       eventEmitter.addListener(
         EventsName.UserDidTakeScreenshot,
