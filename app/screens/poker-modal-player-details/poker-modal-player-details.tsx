@@ -10,6 +10,7 @@ import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-
 import Preset from './poker-modal-player-details.presets'
 import { Sentry } from '@services'
 import { SnackbarStatusEnum } from '../../models/constants'
+import { convertNumberToCommasKLC } from '@utils'
 
 const colorLiterals = [
   colors.palette.white,
@@ -215,7 +216,10 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [store.PokerTables.activeTable])
 
   const setData = (userInfo, isOpponent, isAnonymous = false) => {
-    const { userId, username, level, avatarId, location, device } = userInfo || { }
+    const { userId, username, level, avatarId, location, device, stake } = userInfo || { }
+    const { isTourney, gameBigBlind } = currGameState.current.state
+    const _stake = convertNumberToCommasKLC(stake, true, false, true)
+    const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
     playerInfoModalRef.current.setPlayerInfoData({
       userId,
@@ -226,6 +230,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       avatarId,
       isOpponent,
       isAnonymous,
+      stake: _stake,
+      stakeInBB
     })
     currentUserId.current = userId
     notesInputModalRef.current.setUserName(username)
