@@ -170,7 +170,7 @@ export const styles = StyleSheet.create({
   UserGroupText: {
     color: colors.palette.yellow60,
     lineHeight: 12,
-    fontSize: 9,
+    fontSize: 10,
     fontFamily: fonts.regular,
     marginLeft: 5,
   } as TextStyle,

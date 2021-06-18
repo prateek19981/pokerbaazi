@@ -218,7 +218,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const setData = (userInfo, isOpponent, isAnonymous = false) => {
     const { userId, username, level, avatarId, location, device, stake } = userInfo || { }
     const { isTourney, gameBigBlind } = currGameState.current.state
-    const _stake = convertNumberToCommasKLC(stake, true, false, true)
+    const _stake = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
     playerInfoModalRef.current.setPlayerInfoData({
