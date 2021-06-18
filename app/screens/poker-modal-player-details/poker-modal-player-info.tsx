@@ -38,6 +38,8 @@ interface PlayerInfoData {
   isOpponent: boolean,
   isAnonymous: boolean,
   device: string
+  stake: string | number
+  stakeInBB: string
 }
 
 interface PlayerInfoRef {
@@ -117,6 +119,8 @@ export const PlayerInfo = memo(
     const userLocationRef = useRef(null)
     const userDeviceRef = useRef(null)
     const userLevelRef = useRef(null)
+    const stakeRef = useRef(null)
+    const stakeInBBRef = useRef(null)
     const wonShowDownStatRef = useRef(null)
     const wentToShowDownStatRef = useRef(null)
     const showDownProgressRef = useRef(null)
@@ -229,6 +233,10 @@ export const PlayerInfo = memo(
 
       // Setting user avatar id
       avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId))
+
+      // Setting user stake
+      stakeRef.current.setNativeProps({ text: `${infoData.stake}` })
+      stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
     }).current
 
@@ -371,8 +379,14 @@ export const PlayerInfo = memo(
             </View>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>
-                <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
+                <View style={styles.InnerContainer}>
+                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
+                </View>
+                <View style={styles.InnerContainer}>
+                  <TextInput ref={stakeRef} style={[styles.UserDetailText, styles.StakeText]} editable={false} underlineColorAndroid={null} />
+                  <TextInput ref={stakeInBBRef} style={[styles.UserGroupText, styles.StakeInBBText]} editable={false} underlineColorAndroid={null} />
+                </View>
               </View>
               <View style={styles.DeviceDetailContainer}>
                 <TextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>

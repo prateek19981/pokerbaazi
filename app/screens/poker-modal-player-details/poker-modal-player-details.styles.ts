@@ -157,13 +157,20 @@ export const styles = StyleSheet.create({
 
   UserNameLevelContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'baseline',
+  } as ViewStyle,
+
+  InnerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'baseline'
   } as ViewStyle,
 
   UserGroupText: {
     color: colors.palette.yellow60,
     lineHeight: 12,
-    fontSize: 9,
+    fontSize: 10,
     fontFamily: fonts.regular,
     marginLeft: 5,
   } as TextStyle,
@@ -174,6 +181,16 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontSize: 13,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  StakeText: {
+    color: colors.palette.yellow08,
+    fontSize: 14
+  } as TextStyle,
+
+  StakeInBBText: {
+    color: colors.palette.white,
+    paddingBottom: Device.isAndroid ? 2 : 1
   } as TextStyle,
 
   HorizontalLine: {
