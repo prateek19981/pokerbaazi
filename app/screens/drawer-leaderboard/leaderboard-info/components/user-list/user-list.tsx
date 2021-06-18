@@ -14,7 +14,12 @@ import LeaderBoardThree from '../../../assets/winner-three-icon.svg'
 import { UserRank } from '../user-rank/user-rank'
 
 const ITEM_HEIGHT = 50
-
+const badegesIndexImages = {
+  3: images['image_leaderboard_badge_one'],
+  4: images['image_leaderboard_badge_two'],
+  5: images['image_leaderboard_badge_three'],
+}
+const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
   const rootStore = useStores()
   const { currentUser, setSelectedLeaderboardListIndex, isPodium } = rootStore.LeaderBoardStore
@@ -27,7 +32,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
 
-  return (
+  const userData = () => (
     <>
       {username === (currentUser.username || currentUserName) ? (
         <CardView isTouchable={true} style={styles.CardContainer} onPress={onPressSelected}>
@@ -61,6 +66,33 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
       )}
     </>
   )
+
+  const prizeData = () => (
+    <CardView
+      style={[styles.CardContainer, styles.PrizeCardContainer]}
+    >
+      <View>
+        {badgesIndex.includes(index) ? (
+          <CustomImage style={styles.LeaderboardBadgeIcon} source={badegesIndexImages[index]} />
+        ) : (
+          <Text style={[styles.TextParagraph, styles.PrizeRankText]}>#{rank}</Text>
+        )}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+        <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
+        {prize === '' ? (
+          <Text style={styles.TextPrimaryLevel}>{'\u20B9'} 0</Text>
+        ) : (
+          <Text style={styles.TextPrimaryLevel}>
+            {'\u20B9'}
+            {isPodium ? Number(prize) : convertNumberToCommasKLC(Number(prize?.split(' ')[0]), true, false)}
+          </Text>
+        )}
+      </View>
+    </CardView>
+  )
+
+  return <>{showEmptyComponentInList ? prizeData() : userData()}</>
 })
 
 const UserListComponent = forwardRef(
@@ -77,13 +109,17 @@ const UserListComponent = forwardRef(
       topUsers,
       isPodium,
       isDummyList,
-      isErrorUserList
+      isErrorUserList,
     } = rootStore.LeaderBoardStore
     const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
+    const promotionUri =
+      leaderboardTypeDetails.promotionLink ||
+      (gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS)
 
     const data = [
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
-      { section: 'rank' },
+      ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
+      ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
       ...(leaderboarduserlist.length > 0 || gameType === 'cash' ? [{ section: 'header' }] : []),
       ...leaderboarduserlist,
     ]
@@ -91,7 +127,6 @@ const UserListComponent = forwardRef(
     const listEmptyComponent = () => (
       <View style={gameType === 'cash' ? styles.CashEmptyComponent : styles.TournamentEmptyComponent}>
         <GenericErrorLottie
-          // title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
           detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
           lottieSource={isActive ? images['image_is_live_in'] : images['image_leaderboard_not_started']}
           style={styles.ErrorMessageImageSize}
@@ -107,7 +142,7 @@ const UserListComponent = forwardRef(
           actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
           onPress={() => {
             navigation.navigate('BrowserView', {
-              uri: gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS,
+              uri: promotionUri,
               title: 'Promotions',
             })
           }}
@@ -328,6 +363,32 @@ const UserListComponent = forwardRef(
       </ImageBackground>
     )
 
+    const headerForUserList = () => (
+      <View style={styles.HeaderContentContainer}>
+        <View style={styles.RankContainer}>
+          <Text style={styles.TextCaption}>Rank</Text>
+        </View>
+        <View style={[styles.RankContainer, styles.PlayerHeader]}>
+          <Text style={styles.TextCaption}>Player</Text>
+        </View>
+        <View style={[styles.RankContainer, styles.ML20]}>
+          <Text style={styles.TextCaption}>
+            {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+          </Text>
+        </View>
+        <View style={styles.RankContainer}>
+          <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
+        </View>
+      </View>
+    )
+
+    const headerForPrizeList = () => (
+      <View style={[styles.HeaderContentContainer, styles.PrizeListHeader]}>
+        <Text style={styles.PrizeListTitle}>Rank</Text>
+        <Text style={styles.PrizeListTitle}>Prize</Text>
+      </View>
+    )
+
     const renderItem = useCallback(({ item, index }) => {
       if (item.section === 'emptyComponent') {
         return listEmptyComponent()
@@ -335,25 +396,14 @@ const UserListComponent = forwardRef(
         return winnersDefault()
       } else if (item.section === 'rank' && isPodium) {
         return winnersPodium()
-      } else if (item.section === 'header') {
+      } else if (item.section === 'prizeStructure') {
         return (
-          <View style={styles.HeaderContentContainer}>
-            <View style={styles.RankContainer}>
-              <Text style={styles.TextCaption}>Rank</Text>
-            </View>
-            <View style={[styles.RankContainer, styles.PlayerHeader]}>
-              <Text style={styles.TextCaption}>Player</Text>
-            </View>
-            <View style={[styles.RankContainer, styles.ML20]}>
-              <Text style={styles.TextCaption}>
-                {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
-              </Text>
-            </View>
-            <View style={styles.RankContainer}>
-              <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
-            </View>
+          <View style={styles.PrizeStructureView}>
+            <Text style={styles.PrizeStructureText}>PRIZE STRUCTURE</Text>
           </View>
         )
+      } else if (item.section === 'header') {
+        return showEmptyComponentInList ? headerForPrizeList() : headerForUserList()
       } else {
         return (
           <ListItem

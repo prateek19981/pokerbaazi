@@ -63,13 +63,12 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     lastFilter,
     isPodium,
   } = rootStore.LeaderBoardStore
-  const username = rootStore.AuthDetails?.userNickname
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
   const intialFilter = () => {
-    const { endDate, filterType, intervals } = leaderboardTypeDetails
-    const today = moment().format('YYYY-MM-DD')
+    const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
+    const today = gameType === 'tournament' && updatedLbDate ? moment(updatedLbDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD')
     let date = moment(today).isAfter(endDate) ? endDate : today
     const currentTime = moment().format('HH')
 
@@ -91,7 +90,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             time = startTime
           } else if (+hour > +endHour && isLeadrboardActive) {
             // In case of mid night leaderboard with 10pm to 4am
-            // sending date accoridng to 10pm
+            // sending date according to 10pm
             date = moment()
               .subtract(1, 'day')
               .format('YYYY-MM-DD')
@@ -329,7 +328,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               leaderBoardFinished={leaderBoardFinished}
               startingIn={startingIn}
             />
-            {floatView && (currentUser.username || username) && (leaderboarduserlist?.length > 0 || gameType === 'tournament') ? (
+            {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
@@ -345,7 +344,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <UserRank
                   rank={currentUser.rank}
                   isPodium={false}
-                  username={currentUser.username || username}
+                  username={currentUser.username}
                   points={currentUser.points}
                   prize={currentUser.prize}
                 />
