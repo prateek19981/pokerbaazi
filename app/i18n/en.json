@@ -221,8 +221,13 @@
     "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
     "bankDetailFound": "Bank account details not found",
     "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time.",
-    "getPromoCodesFailed": "Failed to refresh all offers."
+    "getPromoCodesFailed": "Failed to refresh all offers.",
+    "addCashSpecificOfferCode": "Code is valid for a specific partner only",
+    "addCashExpiryOfferCode": "Offer Code has been expired",
+    "addCashOfferCodeNotStarted": "Offer Code not started yet",
+    "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times"
   },
+
   "authApi": {
     "authTokenExpired": "Session expired. Please log in again",
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",

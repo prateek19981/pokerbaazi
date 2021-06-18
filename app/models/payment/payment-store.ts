@@ -247,6 +247,27 @@ const PaymentStore = types
       self.paymentParameters = { txnid, surl: '', furl: '' }
     }
 
+    const getOfferCardError = (errorMessage) => {
+      switch (errorMessage) {
+        case 'Code already redeemed':
+          return 'accountApi.addCashAlredayRedeemedCode'
+        case 'You already have ticket to the tournament(s) associated with this code':
+          return 'accountApi.touramentTicketAlredayRedeemedCode'
+        case 'Code is valid for a new registrations only':
+        case 'Code can be redeemed only on first transaction':
+          return 'accountApi.newUserCodeFailed'
+        case 'Code is valid for a specific partner only':
+          return 'accountApi.addCashSpecificOfferCode'
+        case 'Code Expired':
+          return 'accountApi.addCashExpiryOfferCode'
+        case 'Promo not yet started':
+          return 'accountApi.addCashOfferCodeNotStarted'
+        case 'Deposit code already used maximum allowed times':
+          return 'accountApi.addCashOfferCodeMaximumUsed'
+        default: return 'accountApi.addCashInvalidOfferCode'
+      }
+    }
+
     const getErrorMessage = (errorCode, errorMessage) => {
       switch (errorCode) {
         case 422007: return 'accountApi.addCashTransactionAmountLimitExceeded'
@@ -256,17 +277,7 @@ const PaymentStore = types
         case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
         case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
         case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422029: {
-          if (errorMessage === 'Code already redeemed') {
-            return 'accountApi.addCashAlredayRedeemedCode'
-          } else if (errorMessage === 'You already have ticket to the tournament(s) associated with this code') {
-            return 'accountApi.touramentTicketAlredayRedeemedCode'
-          } else if (errorMessage === 'Code can be redeemed only on first transaction') {
-            return 'accountApi.newUserCodeFailed'
-          } else {
-            return 'accountApi.addCashInvalidOfferCode'
-          }
-        }
+        case 422029: return getOfferCardError(errorMessage)
         default: return 'accountApi.validateDepositAmountFailed'
       }
     }
