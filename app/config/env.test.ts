@@ -1,0 +1,79 @@
+export const env = {
+
+  // Authentication environment
+  AUTH_ENV: 'qa',
+
+  API_BASE_URL: 'https://qamain.alphabetabox.com',
+
+  // Old connector
+  OLD_LOBBY: 'wss://qamain.alphabetabox.com',
+  OLD_TABLE: 'wss://qacash.alphabetabox.com',
+
+  // My career stastics api end point
+  CAREER_STATS_API: 'https://nxtgenapiqa.alphabetabox.com/ps/stats',
+
+  // New firebase authentication end point
+  AUTH_URL: 'https://nxtgenapiqa.alphabetabox.com',
+
+  // Account api end point
+  TRANSACTION_API: 'https://nxtgenapiqa.alphabetabox.com/txn',
+  ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
+  ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
+
+  // Add cash api
+  WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
+
+  // Sentry configuration
+  SENTRY_CONFIG: {
+    environment: 'test',
+    dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
+  },
+
+  // Juspay configuration
+  JUSPAY_CONFIG: {
+    service: 'in.juspay.ec',
+    apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
+    merchantId: 'pokerbaazi'
+  },
+
+  // Payment return url
+  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
+
+  APP_REMOTE_CONFIG: {
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
+    configFileName: 'miniBanner.json?V=10',
+    timeout: 5000,
+  },
+
+  APP_REMOTE_BANNERS: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    maxTimesBannerShouldShow: 3,
+  },
+
+  APP_SPECIAL_SERIES: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    seriesFileName: 'special-series/special-series-config-v3.json',
+    timeout: 5000,
+  },
+  APP_IMPS_SERIES: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    seriesFileName: 'special-series/special-series-2-config-v3.json',
+    timeout: 5000,
+  },
+  APP_REMOTE_MAINTENANCE: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    maintenanceFileName: 'app-maintenance.json',
+    timeout: 5000,
+  },
+
+  FIREBASE_CONFIG: {
+    defaultTopic: 'pokerbaazi-mobile-staging',
+    defaultiOSTopic: 'pokerbaazi-mobile-staging-ios',
+    defaultAndroidTopic: 'pokerbaazi-mobile-staging-android',
+    notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
+  },
+
+  NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_TEST',
+  NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
+  NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test'
+}
