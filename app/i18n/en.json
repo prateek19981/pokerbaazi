@@ -217,6 +217,8 @@
     "cashierOffersSubText": "View latest offers and promotions",
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
     "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
+    "cashierAccountSecurity": "Account Security",
+    "cashierAccountSecuritySubText" : "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
     "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
     "bankDetailFound": "Bank account details not found",

@@ -230,11 +230,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 20,
     marginHorizontal: 15,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   } as ViewStyle,
 
-  ButtonIconPosition: {
-    marginLeft: 6,
-  },
+  Row: { flexDirection: 'row' },
+
   ButtonTextContainer: {
     marginLeft: 10,
   },
