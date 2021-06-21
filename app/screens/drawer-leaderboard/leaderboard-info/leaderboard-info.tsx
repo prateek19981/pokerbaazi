@@ -219,11 +219,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   // Works for both custom and date_time
-  const selectionDone = itemIndex => {
+  // onChange of date time picker not working for android
+  // passing date and time directly to this function
+  const selectionDone = (itemIndex, selectedDate = null, _selectedTime = null) => {
     (async () => {
       setIsLoading(true)
-      let time = selectedTime ?? leaderboardTypeDetails?.intervals[0].startTime
-      let _date = date
+      let time = (_selectedTime || selectedTime) ?? leaderboardTypeDetails?.intervals[0]?.startTime
+      let _date = selectedDate || date
+
       if (!time) {
         time = leaderBoardPickerItems[0].value
         setSelectedTime(time)
@@ -257,7 +260,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const dateSliced = date.toISOString().slice(0, 10)
     setDate(dateSliced)
     if (datePickerType === 'date_time') {
-      leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0)
+      leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0, dateSliced)
     } else {
       selectionDoneDateOnly(dateSliced)
     }
@@ -407,7 +410,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               onValueChange={(value, itemIndex) => {
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
-                selectionDone(itemIndex)
+                selectionDone(itemIndex, null, value)
                 setShow(false)
               }}
               onBackdropPress={() => setShow(false)}
