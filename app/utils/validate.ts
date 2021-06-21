@@ -9,7 +9,7 @@ const Validate: any = ValidateJS.default ? ValidateJS.default : ValidateJS
  */
 Validate.validators.excludes = function custom(value, options, key, attributes) {
   const list = attributes[options.attribute] || []
-  if (value && _.includes(value, list)) {
+  if (value && _.includes(list, value)) {
     return options.message || `${value} is in the list`
   }
 }
