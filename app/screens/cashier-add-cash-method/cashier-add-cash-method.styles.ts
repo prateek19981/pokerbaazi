@@ -44,7 +44,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16
   } as ViewStyle,
 
   NetBankingContainer: {
@@ -169,7 +168,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey67,
     marginLeft: 15,
-    marginVertical: 12
+    marginVertical: 13
   } as TextStyle,
 
   SaveCardSectionContainer: {

@@ -3,7 +3,7 @@ import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpaci
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
 import { LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
@@ -107,8 +107,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => {
     (async () => {
-      await getPaymentStoreData(ScreenId)
-      juspaySdk.getAvailableApps()
+      const paymentMode = await getPaymentStoreData(ScreenId)
+      if (PaymentModes.JUSPAY === paymentMode) {
+        juspaySdk.getAvailableApps()
+      }
     })()
   }, [])
 
@@ -131,7 +133,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onDeposit = useCallback(() => {
     (async () => {
       await depositCash(ScreenId)
-      juspaySdk.processPayment()
+      if (PaymentModes.JUSPAY === selectedPaymentMode) {
+        juspaySdk.processPayment()
+      }
     })()
   }, [juspaySdk])
 
@@ -292,6 +296,24 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     )
   }
 
+  const recommendedSection = () => {
+    return (
+      <>
+        <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
+        <View style={styles.RecommendedContainer}>
+          <View style={styles.MoreOptionWraper}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+              <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
+            </View>
+            <TouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
+              <Text style={styles.QuickPayButtonText}>Pay</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
@@ -309,23 +331,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
-            <View style={styles.RecommendedContainer}>
-              <View style={styles.MoreOptionWraper}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
-                </View>
-                <TouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
-                  <Text style={styles.QuickPayButtonText}>Pay</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+            {Device.isIOS && (recommendedSection())}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('ADD NEW CARD / VIEW SAVED CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>
             {availableApps && availableApps.length > 0 ? (
               <PayOption
                 onMorePress={() => { navigation.navigate('CashierAddUpi', { onDeposit }) }}
-                optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName }))}
+                optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
                 onOptionPress={upiIntent}
               />
             ) : (

@@ -105,8 +105,13 @@ const PaymentStore = types
   }))
   .actions((self) => {
 
+    const setGatewayLoadingStatus = (status: boolean) => {
+      self.isPaymentGatewayLoading = status
+    }
+
     const updateAvailableApps = (apps = []) => {
       self.availableApps = apps
+      setGatewayLoadingStatus(false)
     }
 
     const setSelectedUpiApp = (app = {}) => {
@@ -381,7 +386,7 @@ const PaymentStore = types
     })
 
     const getPaymentStoreData = flow(function* (screenId: string) {
-      self.isPaymentGatewayLoading = true
+      setGatewayLoadingStatus(true)
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const response = yield Api.getPaymentGateway()
@@ -394,12 +399,16 @@ const PaymentStore = types
           updateSelectedPaymentMode(PaymentModes.PAYU)
         }
         updatepaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
-        self.isPaymentGatewayLoading = false
+        if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+          setGatewayLoadingStatus(false)
+        }
+        return self.selectedPaymentMode
       } catch (error) {
-        self.isPaymentGatewayLoading = false
+        setGatewayLoadingStatus(false)
         const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' }
         Sentry.log(`Get payment store data error: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        return ''
       }
     })
 

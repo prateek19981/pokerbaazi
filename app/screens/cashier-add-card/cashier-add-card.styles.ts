@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 export const styles = StyleSheet.create({
@@ -57,6 +57,11 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 14,
     paddingTop: 16
+  } as ViewStyle,
+
+  UpiList: {
+    marginTop: 24,
+    paddingHorizontal: 20
   } as ViewStyle,
 
   ExpiryInputContainer: {
@@ -124,5 +129,42 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     textAlign: 'left',
     color: colors.palette.grey7C,
+  } as ViewStyle,
+
+  RecommendedContainer: {
+    backgroundColor: colors.palette.white,
+    paddingRight: 15,
+    paddingLeft: 16,
+  } as ViewStyle,
+
+  QuickPayButton: {
+    height: 30,
+    marginLeft: 14,
+    backgroundColor: colors.palette.green22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: Device.horizontalScale(60),
+    borderRadius: 4
+  } as ViewStyle,
+
+  QuickPayButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    lineHeight: 20,
+  } as TextStyle,
+
+  PaytmLogo: {
+    height: 15,
+    width: 50
+  } as ImageStyle,
+
+  MoreOptionWraper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyEB,
+    height: 56
   } as ViewStyle,
 })

@@ -22,6 +22,14 @@
 	<string>1.0.0</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>LSApplicationQueriesSchemes</key>
+  <array>
+      <string>upi</string>
+      <string>devtools</string>
+      <string>phonepe</string>
+      <string>paytmmp</string>
+      <string>tez</string>
+  </array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
