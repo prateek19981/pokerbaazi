@@ -144,9 +144,7 @@ export const styles = StyleSheet.create({
 
   BankLogo: {
     height: 36,
-    width: 36,
-    borderRadius: 18,
-    backgroundColor: colors.palette.greyDB
+    width: 36
   } as ImageStyle,
 
   AddAmountText: {
@@ -209,12 +207,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardSvgContainer: {
-    flex: 1,
   } as ViewStyle,
 
   AddCardType: {
-    height: 36,
-    width: 36,
+    height: 12,
+    width: 37,
+    marginRight: 10
   } as ImageStyle,
 
   LeftMargin: {

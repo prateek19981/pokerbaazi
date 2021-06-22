@@ -23,10 +23,6 @@ const InternetBanking = [
   { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
   // { img: images['image_yes'], name: 'YES', code: 'NB_YESB' },
 ]
-// const PayMethod = [
-//   [images['image_visa'], images['image_mastercard'], images['image_rupay_logo'], images['image_amex']],
-//   [images['image_paytm'], images['image_gpay'], images['image_logo_dark'], images['image_payu']],
-// ]
 
 enum PaymentMethods {
   CARD = 'card',
@@ -61,6 +57,16 @@ const cardTypeImage = (type) => {
 const paymentResponseUrlPath = '/pay/response/pokerbaazi/'
 const ScreenId = 'Cashier.AddCashMethod'
 const PAYMENT_VIBRATION_PATTERN = [800, 800]
+
+const logoImageName = (name = '', method = '') => {
+  name = (name || '').toLowerCase()
+  if (name.includes('axis')) return 'image_axis'
+  else if (name.includes('icici')) return 'image_icici'
+  else if (name.includes('kotak')) return 'image_kotak'
+  else if (name.includes('sbi')) return 'image_sbi'
+  else if (name.includes('yes')) return 'image_yes'
+  else return 'image_yes'
+}
 
 export interface CashierAddCashMethodProps {}
 
@@ -289,7 +295,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             onPress={() => { navigation.navigate('CashierAddCard', { onDeposit }) }}
             title={'ADD NEW CARD'}
             subTitle={'Save and pay via cards'}
-            iconList={[VISA, MASTER, MAESTRO, AMEX, RUPAY]}
+            iconList={[
+              { name: 'image_visa', height: 12, width: 37 },
+              { name: 'image_master', height: 18, width: 30 },
+              { name: 'image_amax', height: 24, width: 24 }
+            ]}
           />
         </View>
       </>
@@ -331,8 +341,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {Device.isIOS && (recommendedSection())}
-            {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('ADD NEW CARD / VIEW SAVED CARDS')}
+            {Device.isAndroid && (recommendedSection())}
+            {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>
             {availableApps && availableApps.length > 0 ? (
               <PayOption
@@ -345,7 +355,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 onPress={() => { navigation.navigate('CashierAddUpi', { onDeposit }) }}
                 title={'ADD A NEW UPI'}
                 subTitle={'You need to have a registered UPI ID'}
-                iconList={[VISA, MASTER, MAESTRO, AMEX, RUPAY]}
+                iconList={[
+                  { name: 'image_gpay', height: 12, width: 31 },
+                  { name: 'image_upi', height: 9, width: 32 },
+                  { name: 'image_phonepe', height: 10, width: 31 }
+                ]}
               />
             )}
             <Text style={styles.SectionTitleText}>WALLETS</Text>
@@ -354,7 +368,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               optionList={(walletStore.walletsList || []).slice(0, 4)}
               onOptionPress={(wallet) => { updateSelectedWallet(wallet.code) }}
             />
-            {cardStore.cardList && cardStore.cardList.length === 0 && cardPaymentMethod('ADD NEW CARD')}
+            {cardStore.cardList && cardStore.cardList.length === 0 && cardPaymentMethod('CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>NET BANKING</Text>
             <PayOption
               onMorePress={() => { navigation.navigate('CashierNetBanking') }}
@@ -375,9 +389,10 @@ const PayOption = (props) => {
     <View style={styles.NetBankingContainer}>
       <View style={styles.BanksWraper}>
         {optionList && optionList.map((option, index) => {
+          const imgSource = logoImageName(option.name)
           return (
             <TouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
-              <CustomImage source={option.img} style={styles.BankLogo} />
+              <CustomImage source={images[imgSource]} style={styles.BankLogo} />
               <Text style={styles.BankNameText}>{option.name}</Text>
             </TouchableOpacity>
           )
@@ -403,10 +418,10 @@ const AddNewButton = (props) => {
           <Text style={styles.AddNewCardTittleText}>{title}</Text>
           <Text style={styles.AddNewCardDescriptionText}>{subTitle}</Text>
           <View style={styles.AddCardMethodContainer}>
-            {iconList.map((SVG, index) => {
+            {iconList.map((icon, index) => {
               return (
                 <View key={index} style={styles.CardSvgContainer}>
-                  <SVG style={styles.AddCardType}/>
+                  <CustomImage source={images[icon.name]} style={[styles.AddCardType, { ...icon }]} />
                 </View>
               )
             })}

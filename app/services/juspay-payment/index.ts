@@ -11,11 +11,6 @@ export const useJuspaySdk = (screenId, store) => {
   const {
     juspayCustomerId,
     juspayOrderInfo,
-    selectedCardCvv,
-    selectedPaymentMethodId,
-    selectedPaymentMethod,
-    isNewCardAdded,
-    newCard,
     selectedNetBankingOption,
     newUPI,
     selectedWallet,
@@ -28,7 +23,6 @@ export const useJuspaySdk = (screenId, store) => {
     saveCard,
     updateAvailableApps,
     availableApps,
-    selectedApp
   } = store
 
   const hyperEventListner = useRef(null)
@@ -70,24 +64,24 @@ export const useJuspaySdk = (screenId, store) => {
 
     switch (store.selectedPaymentMethod) {
       case 'card': {
-        const [expiryMonth, expiryYear] = newCard.expiryDate.split('/')
+        const [expiryMonth, expiryYear] = store.newCard.expiryDate.split('/')
         payload["action"] = "cardTxn"
-        payload["cardSecurityCode"] = selectedCardCvv
-        if (isNewCardAdded) {
-          payload["paymentMethod"] = CreditCard.getCardType(newCard.cardNo)
-          payload["cardNumber"] = newCard.cardNo
-          payload["cardExpMonth"] = expiryMonth
-          payload["cardExpYear"] = expiryYear
-          payload["saveToLocker"] = saveCard
+        payload["cardSecurityCode"] = store.selectedCardCvv
+        if (store.isNewCardAdded) {
+          payload["paymentMethod"] = CreditCard.getCardType(store.newCard.cardNo)
+          payload["cardNumber"] = store.newCard.cardNo
+          payload["cardExpMonth"] = store.expiryMonth
+          payload["cardExpYear"] = store.expiryYear
+          payload["saveToLocker"] = store.saveCard
         } else {
-          payload["paymentMethod"] = CreditCard.getCardType(selectedCardDetail.cardNo)
-          payload["cardToken"] = selectedPaymentMethodId
+          payload["paymentMethod"] = CreditCard.getCardType(store.selectedCardDetail.cardNo)
+          payload["cardToken"] = store.selectedPaymentMethodId
         }
         break
       }
       case 'netbanking': {
         payload["action"] = "nbTxn"
-        payload["paymentMethod"] = selectedNetBankingOption.value
+        payload["paymentMethod"] = store.selectedNetBankingOption.value
         break
       }
       case 'upi': {
@@ -105,12 +99,12 @@ export const useJuspaySdk = (screenId, store) => {
       }
       case 'wallet': {
         payload["action"] = "walletTxn"
-        payload["paymentMethod"] = selectedWallet
+        payload["paymentMethod"] = store.selectedWallet
         break
       }
     }
     HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
-  }, [juspayOrderInfo, saveCard, selectedWallet, newUPI, selectedNetBankingOption.value, selectedCardDetail.cardNo, newCard.cardNo, newCard.expiryDate, selectedCardCvv, selectedPaymentMethod, selectedApp])
+  }, [store])
 
   const isAppReady = useCallback((sdkPresent = '') => {
     const payload = {
@@ -154,7 +148,7 @@ export const useJuspaySdk = (screenId, store) => {
     setTimeout(() => {
       HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
     }, 10000)
-  }, [juspayOrderInfo, availableApps])
+  }, [juspayOrderInfo, availableApps, store])
 
   const juspaySdkLitner = useCallback((resp) => {
     const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload

@@ -99,7 +99,7 @@ const PaymentStore = types
     selectedUpi: '',
     paymentStatusRetryCount: 0,
     selectedCardDetail: {},
-    saveCard: false,
+    saveCard: true,
     availableApps: null,
     selectedApp: {}
   }))
