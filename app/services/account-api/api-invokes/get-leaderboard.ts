@@ -44,7 +44,8 @@ export class GetLeaderBoard implements BaseApiHandler {
         startTime: item.start_time,
         endTime: item.end_time,
         isPodium: item.is_podium,
-        promotionLink: item.promotion_link
+        promotionLink: item.promotion_link,
+        updatedLbDate: item.update_leaderboard_start_date
       }
       let leaderboards = []
       if (item.leaderboards) {

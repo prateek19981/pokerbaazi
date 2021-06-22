@@ -200,7 +200,8 @@ const LeaderBoardHeader = types
           pointCriteria,
           isActive,
           isPodium,
-          promotionLink
+          promotionLink,
+          updatedLbDate
         } = tournamentGame[0]
         self.leaderboardTypeDetails = {
           name,
@@ -212,7 +213,8 @@ const LeaderBoardHeader = types
           pointCriteria,
           isActive,
           isPodium,
-          promotionLink
+          promotionLink,
+          updatedLbDate
         }
       }
 

@@ -1,5 +1,4 @@
 import { types, flow } from 'mobx-state-tree'
-import { config } from '@config'
 import { Sentry } from '@services'
 import { Api } from '../../services/account-api/network/api'
 
@@ -43,8 +42,8 @@ export const AppConfigModel = types
         self.leaderboardCashList = response?.msg?.leaderboardCashList
         self.tinyCarousel = response?.msg?.tinyCarousel
         self.tournamentTabs = response?.msg?.tournamentTabs
-        self.referFriendBannermastHead = response?.msg?.referFriendBannermastHead
-        self.referFriendBannerhowItWorks = response?.msg?.referFriendBannerhowItWorks
+        self.referFriendBannermastHead = (response?.msg?.referFriendBannermastHead && response?.msg?.referFriendBannermastHead[0]) || {}
+        self.referFriendBannerhowItWorks = (response?.msg?.referFriendBannerhowItWorks && response?.msg?.referFriendBannerhowItWorks[0]) || {}
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
       }
