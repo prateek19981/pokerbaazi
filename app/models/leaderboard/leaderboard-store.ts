@@ -89,7 +89,8 @@ const LeaderBoardHeader = types
     startDate: types.optional(types.string, ''),
     updateNote: types.optional(types.string, ''),
     updateDate: types.optional(types.string, ''),
-    isDummyList: types.optional(types.boolean, false)
+    isDummyList: types.optional(types.boolean, false),
+    howItWorks: types.optional(types.string, '')
   }).extend(withRootStore)
   .views((self) => ({}))
   .volatile(() => ({
@@ -155,6 +156,10 @@ const LeaderBoardHeader = types
 
     const updateLeaderBoardCurrentUser = (data) => {
       self.currentUser = data
+    }
+
+    const updateLeaderBoardHowItWorks = (data) => {
+      self.howItWorks = data
     }
 
     const setSelectedLeaderboardListIndex = (index) => {
@@ -295,11 +300,12 @@ const LeaderBoardHeader = types
         self.isErrorUserList = false
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList } = msg
+        const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
         self.isDummyList = isDummyList
         updateLeaderBoardupdateNote(updateNote)
         updateLeaderBoardupdateDate(updateDate)
         updateLeaderBoardinfo(info)
+        updateLeaderBoardHowItWorks(howItWorks)
         updateLeaderBoardstartDate(startDate)
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)

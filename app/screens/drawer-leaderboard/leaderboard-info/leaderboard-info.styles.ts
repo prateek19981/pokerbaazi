@@ -25,11 +25,18 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey70
   } as TextStyle,
 
+  LeaderboardUpdateView: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
   LeaderboardUpdateText: {
     textAlign: 'center',
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black5F
+    color: colors.palette.black5F,
+    marginRight: 6,
   } as TextStyle,
 
   SelectLeaderboard: {

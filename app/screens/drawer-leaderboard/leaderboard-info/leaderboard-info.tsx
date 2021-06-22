@@ -62,6 +62,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     showDialog,
     lastFilter,
     isPodium,
+    howItWorks
   } = rootStore.LeaderBoardStore
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
@@ -189,11 +190,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const getRightComponent = () => (
     <TouchableOpacity
       onPress={() => {
-        openInfoModal()
+        navigation.navigate('SpecialSeriesLeaderboardDetails', {
+          name: leaderboardTypeDetails?.name,
+          description: howItWorks,
+          title: 'How it Works?'
+        })
       }}
       activeOpacity={0.6}
     >
-      <Icon name="info-icon-big" color={colors.palette.white} size={20} />
+      <Icon name="header-question" color={colors.palette.white} size={24} />
     </TouchableOpacity>
   )
 
@@ -309,11 +314,20 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               ]}
             >
               <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</Text>
-              <Text style={styles.LeaderboardUpdateText}>
-                {gameType !== 'cash'
-                  ? 'Rankings will be updated at 7 AM daily'
-                  : 'Rankings will be updated every 20 minutes'}
-              </Text>
+              <TouchableOpacity
+                style={styles.LeaderboardUpdateView}
+                onPress={() => {
+                  openInfoModal()
+                }}
+                activeOpacity={0.6}
+              >
+                <Text style={styles.LeaderboardUpdateText}>
+                  {gameType !== 'cash'
+                    ? 'Rankings will be updated at 7 AM daily'
+                    : 'Rankings will be updated every 20 minutes'}
+                </Text>
+                <Icon name="info-icon-big" color={colors.palette.black5F} size={10} />
+              </TouchableOpacity>
               {!!filterHeaderText && (
                 <TouchableOpacity onPress={filterTypeDate} activeOpacity={0.6}>
                   <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
@@ -376,7 +390,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
           />
-          {show && <>
+          {show && Device.isIOS && <>
             <CustomPicker
               items={leaderBoardPickerItems || []}
               done={'Done'}

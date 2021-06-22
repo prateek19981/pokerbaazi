@@ -10,16 +10,17 @@ export interface SpecialSeriesLeaderboardDetailsProps {
     params: {
       description: string;
       name: string;
+      title?: string
     }
   }
 }
 
 export const SpecialSeriesLeaderboardDetails: React.FunctionComponent<SpecialSeriesLeaderboardDetailsProps> = observer((props) => {
-  const { description, name } = props.route.params
+  const { description, name, title = 'Leaderboard Details' } = props.route.params
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Leaderboard Details'} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={title} />
       <ScrollView>
         <CardView style={styles.CardView} >
           <Text style={styles.Title}>{name}</Text>
