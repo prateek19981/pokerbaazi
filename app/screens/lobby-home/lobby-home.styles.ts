@@ -66,4 +66,31 @@ export const styles = StyleSheet.create({
     top: 2,
   } as ViewStyle,
 
+  AddCashButton: {
+    height: 25,
+    borderRadius: 15,
+    backgroundColor: colors.palette.blue99F,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    paddingRight: 5,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  AddIconWrapper: {
+    height: 16,
+    width: 16,
+    borderRadius: 8,
+    backgroundColor:
+    colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AmountText: {
+    color: colors.palette.white,
+    marginLeft: 5,
+    marginRight: 2,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+  } as TextStyle
 })

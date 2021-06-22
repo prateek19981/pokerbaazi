@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler } from 'react-native'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
-import { colors } from '@theme'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg } from '@utils'
+import { colors, Icon } from '@theme'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC } from '@utils'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
@@ -45,6 +45,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const authDetails = store.AuthDetails
   const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
+  const { getCashierData, totalBalance } = store.CashierStore
+
   const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
@@ -85,6 +87,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     if (isFocused) {
+      getCashierData('balance-home')
       getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
@@ -182,8 +185,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getRightComponent = () => (
     <>
-      <TouchableOpacity onPress={() => navigateToCashier()}>
-        <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
+      <TouchableOpacity style={styles.AddCashButton} onPress={() => navigateToCashier()}>
+        <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+        <View style={styles.AddIconWrapper}>
+          <Icon name={'addition'} color={colors.palette.white} size={12}/>
+        </View>
       </TouchableOpacity>
       <TouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
