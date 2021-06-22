@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-06-22T03:06:19.550Z",
+    "version": "2.0.383+release.soft.force",
+    "changes": [
+      "Click on your opponent’s or your own avatar to view current chip-stack along with how many big blinds they have at the same time",
+      "Bug fixes and performance improvements"
+    ]
+  },
+  {
     "time": "2021-06-21T06:57:39.990Z",
     "version": "2.0.382+staging-test.hard.force",
     "changes": [
