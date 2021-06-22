@@ -225,10 +225,11 @@ async function saveChanges() {
     process.stdout.write(chalk.bold('  Working, please wait '))
     await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`)
     await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
+    await execCommand(`git push --no-verify`)
     if (deployedVersion.includes('release')) {
       await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
+      await execCommand(`git push origin ${deployedVersion}`)
     }
-    await execCommand(`git push --no-verify`)
     process.stdout.write(' ' + chalk.bold.green('Done!'))
     process.stdout.write('\n\n')
 
