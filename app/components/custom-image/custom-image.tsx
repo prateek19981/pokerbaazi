@@ -11,7 +11,8 @@ export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: For
   // To prevent crash on android if source is an invalid url
   const normalisedSource = () => {
     const normalisedSource =
-      source && typeof source.uri === "string" && !source.uri.split("http")[1]
+      // Checking valid url and for local asset
+      source && typeof source.uri === "string" && ((source.uri.includes('/') && !source.uri.split("http")[1]) || !(source.uri.split("app_")[0] === ''))
         ? null
         : source
     return source && source.uri
