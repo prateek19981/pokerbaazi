@@ -70,8 +70,8 @@ export const useJuspaySdk = (screenId, store) => {
         if (store.isNewCardAdded) {
           payload["paymentMethod"] = CreditCard.getCardType(store.newCard.cardNo)
           payload["cardNumber"] = store.newCard.cardNo
-          payload["cardExpMonth"] = store.expiryMonth
-          payload["cardExpYear"] = store.expiryYear
+          payload["cardExpMonth"] = expiryMonth
+          payload["cardExpYear"] = expiryYear
           payload["saveToLocker"] = store.saveCard
         } else {
           payload["paymentMethod"] = CreditCard.getCardType(store.selectedCardDetail.cardNo)
