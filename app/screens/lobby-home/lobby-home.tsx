@@ -184,7 +184,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }
 
   const getRightComponent = () => (
-    <>
+    <View style={styles.HeaderRightComponentContainer}>
       <TouchableOpacity style={styles.AddCashButton} onPress={() => navigateToCashier()}>
         <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
         <View style={styles.AddIconWrapper}>
@@ -198,7 +198,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
         </CustomSvg.Svg>}
       </TouchableOpacity>
-    </>
+    </View>
   )
   const getCenterComponent = () => (
     <AudioPlayerComponent playerType={'mini'} onPress={navigateToSpecialSeries} />

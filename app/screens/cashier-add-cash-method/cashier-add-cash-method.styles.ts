@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    top: 0,
+    top: Device.tableTabsTop + 40,
     bottom: 0
   } as ViewStyle,
 
@@ -64,6 +64,8 @@ export const styles = StyleSheet.create({
 
   BankImageConatiner: {
     alignItems: 'center',
+    minWidth: 36,
+    height: 67
   } as ViewStyle,
 
   MoreBankWrapper: {
@@ -139,7 +141,11 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.grey8F
+    color: colors.palette.grey8F,
+    position: 'absolute',
+    bottom: 0,
+    textAlign: 'center',
+    width: Device.screenWidth / 4,
   } as TextStyle,
 
   BankLogo: {

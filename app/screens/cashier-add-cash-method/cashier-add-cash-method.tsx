@@ -385,19 +385,20 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
 const PayOption = (props) => {
   const { onMorePress = () => {}, optionList = null, onOptionPress = () => {} } = props
+  const options = [0, 1, 2, 3].map((index) => {
+    const option = optionList[index]
+    if (!option) return (<View key={`option-${index}`} style={styles.BankImageConatiner}/>)
+    const imgSource = logoImageName(option.name)
+    return (
+      <TouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
+        <CustomImage source={images[imgSource]} style={styles.BankLogo} />
+        <Text numberOfLines={1} style={styles.BankNameText}>{option.name}</Text>
+      </TouchableOpacity>
+    )
+  })
   return (
     <View style={styles.NetBankingContainer}>
-      <View style={styles.BanksWraper}>
-        {optionList && optionList.map((option, index) => {
-          const imgSource = logoImageName(option.name)
-          return (
-            <TouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
-              <CustomImage source={images[imgSource]} style={styles.BankLogo} />
-              <Text style={styles.BankNameText}>{option.name}</Text>
-            </TouchableOpacity>
-          )
-        })}
-      </View>
+      <View style={styles.BanksWraper}>{options}</View>
       <TouchableOpacity onPress={onMorePress} style={styles.MoreBankWrapper}>
         <Text style={styles.MoreBankText}>MORE</Text>
         {arrow}

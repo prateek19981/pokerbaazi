@@ -52,7 +52,6 @@ export const styles = StyleSheet.create({
   TableRoundButton: {
     height: 24,
     width: 24,
-    marginLeft: 24,
   } as ViewStyle,
 
   Container: {
@@ -66,6 +65,10 @@ export const styles = StyleSheet.create({
     top: 2,
   } as ViewStyle,
 
+  HeaderRightComponentContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
   AddCashButton: {
     height: 25,
     borderRadius: 15,
@@ -73,7 +76,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingRight: 5,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginRight: 10,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   AddIconWrapper: {
@@ -88,7 +93,6 @@ export const styles = StyleSheet.create({
 
   AmountText: {
     color: colors.palette.white,
-    marginLeft: 5,
     marginRight: 2,
     fontSize: 14,
     fontFamily: fonts.regular,

@@ -49,8 +49,8 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   }
 
   const onUPIIntent = (app) => {
-    Keyboard.dismiss()
     setSelectedUpiApp(app)
+    Keyboard.dismiss()
     updateSelectedPaymentMethod('upi')
     onDeposit()
   }
@@ -76,16 +76,16 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderUpiApps = useCallback((item) => {
     const { appName } = item
     return (
-      <View style={styles.RecommendedContainer}>
+      <View key={appName} style={styles.RecommendedContainer}>
         <View style={styles.MoreOptionWraper}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
             {/* <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/> */}
             <Text>{appName}</Text>
           </View>
-          <TouchableOpacity style={styles.QuickPayButton} onPress={onUPIIntent}>
+          <TouchableOpacity style={styles.QuickPayButton} onPress={() => onUPIIntent(item)}>
             <Text style={styles.QuickPayButtonText}>Pay</Text>
           </TouchableOpacity>
         </View>
@@ -122,13 +122,11 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
             <Text style={styles.ButtonText}>PROCEED</Text>
           </TouchableOpacity>
         </CardView>
-        <FlatList
-          style={styles.UpiList}
-          data={availableApps}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-          getItemLayout={getItemLayout}
-        />
+        <View style={styles.UpiList}>
+          {availableApps && availableApps.map((item, index) => {
+            return renderUpiApps(item)
+          })}
+        </View>
       </ScrollView>
     </CustomSafeAreaView>
   )
