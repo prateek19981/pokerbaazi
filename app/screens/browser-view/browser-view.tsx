@@ -30,19 +30,16 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onBackButtonPress
   } = route.params || {}
   const store = useStores()
-  const { setForcePause, isPlaying, forcePause } = store.AudioPlayerStore
 
   useEffect(() => {
     LogBox.ignoreLogs([
       'Non-serializable values were found in the navigation state'
     ])
-    if (uri.includes('youtube') && store.AudioPlayerStore.isPlaying) {
+    if (uri.includes('youtube')) {
       store.AudioPlayerStore.setForcePause(true)
     }
     return () => {
-      if (store.AudioPlayerStore.forcePause) {
-        store.AudioPlayerStore.setForcePause(false)
-      }
+      store.AudioPlayerStore.setForcePause(false)
     }
   }, [])
 

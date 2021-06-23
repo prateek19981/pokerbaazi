@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { AudioPlayerComponent, CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './schedule.style'
 import { useStores } from '@models'
 import { Animated, SectionList, Text, TouchableOpacity, View } from 'react-native'
@@ -92,7 +92,6 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (

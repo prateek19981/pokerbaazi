@@ -2,7 +2,7 @@ import React from 'react'
 import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
 import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader, AudioPlayerComponent } from '@components'
+import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { styles, SECONDARY_BANNER_WIDTH, SECONDARY_BANNER_HORIZONTAL_WIDTH } from './info.style'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -35,7 +35,6 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((p
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (

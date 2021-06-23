@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC } from '@utils'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
@@ -89,7 +89,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()
     return () => {
-      store.AudioPlayerStore.setStop(true)
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
   }, [])
@@ -215,9 +214,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       </TouchableOpacity>
     </View>
   )
-  const getCenterComponent = () => (
-    <AudioPlayerComponent playerType={'mini'} onPress={navigateToSpecialSeries} />
-  )
+  const getCenterComponent = () => null
 
   return (
     <View style={styles.Container}>

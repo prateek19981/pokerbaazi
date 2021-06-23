@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState, useEffect } from 'react'
 import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
 import { Animated, FlatList, Text, View, TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { AudioPlayerComponent, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './leaderboard.style'
 import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
@@ -114,7 +114,6 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (

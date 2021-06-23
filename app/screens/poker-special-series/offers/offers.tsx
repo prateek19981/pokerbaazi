@@ -2,7 +2,6 @@ import React, { useCallback } from 'react'
 import { Device, images, deeplinkNavigate } from '@utils'
 import { observer } from 'mobx-react-lite'
 import {
-  AudioPlayerComponent,
   CardView,
   CustomImage,
   CustomSafeAreaView,
@@ -165,7 +164,6 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={''} />
-      {isNPS ? <AudioPlayerComponent playerType={'large'}/> : null}
       {isLoading ? (
         <LoadProgress visible />
       ) : (

@@ -20,7 +20,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
+import { CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
 import { Sentry } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import './i18n'
@@ -281,7 +281,6 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <Toaster />
-            <AudioPlayerComponent playerType={'hidden'} audio={'npsMusic'}/>
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
           </CustomSafeAreaAssets.SafeAreaProvider>
