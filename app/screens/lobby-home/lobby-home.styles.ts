@@ -66,25 +66,25 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderRightComponentContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   AddCashButton: {
-    height: 25,
-    borderRadius: 15,
+    borderRadius: 20,
     backgroundColor: colors.palette.blue99F,
     justifyContent: 'flex-end',
     alignItems: 'center',
-    paddingRight: 5,
     flexDirection: 'row',
-    marginRight: 10,
-    paddingHorizontal: 10
+    marginRight: 5,
+    paddingHorizontal: 5,
+    minWidth: 60
   } as ViewStyle,
 
   AddIconWrapper: {
-    height: 16,
-    width: 16,
-    borderRadius: 8,
+    height: 14,
+    width: 14,
+    borderRadius: 7,
     backgroundColor:
     colors.palette.green22,
     justifyContent: 'center',
@@ -94,7 +94,13 @@ export const styles = StyleSheet.create({
   AmountText: {
     color: colors.palette.white,
     marginRight: 2,
-    fontSize: 14,
+    fontSize: 12,
     fontFamily: fonts.regular,
-  } as TextStyle
+  } as TextStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle
 })

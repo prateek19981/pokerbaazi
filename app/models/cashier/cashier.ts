@@ -22,7 +22,8 @@ const CashierStore = types
   }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
-    isClaimingPracticeChips: false
+    isClaimingPracticeChips: false,
+    isBalanceInitiallyFetched: false
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -49,12 +50,14 @@ const CashierStore = types
     const getCashierData = flow(function* (screenId: string, recalculateCoinCriteria = false) {
       try {
         self.isLoading = true
+        self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const payload = [
           { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
         ]
         const data = yield Api.getCashierBalances(payload)
         self.isLoading = false
+        self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           updateCashierBalance(data.msg.response.data)
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
@@ -63,6 +66,7 @@ const CashierStore = types
         }
       } catch (error) {
         self.isLoading = false
+        self.isBalanceInitiallyFetched = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         Sentry.log(`Get cashier balances failed: ${error}`)
       }

@@ -1,5 +1,14 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text } from 'react-native'
+import {
+  Alert,
+  Animated,
+  InteractionManager,
+  TouchableOpacity,
+  View,
+  BackHandler,
+  Text,
+  ActivityIndicator,
+} from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, AudioPlayerComponent } from '@components'
 import { colors, Icon } from '@theme'
@@ -45,7 +54,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const authDetails = store.AuthDetails
   const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
-  const { getCashierData, totalBalance } = store.CashierStore
+  const { getCashierData, totalBalance, isBalanceInitiallyFetched } = store.CashierStore
 
   const hasOpenTables = store.PokerTables.hasOpenTables
 
@@ -186,7 +195,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <TouchableOpacity style={styles.AddCashButton} onPress={() => navigateToCashier()}>
-        <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+        {isBalanceInitiallyFetched ? (
+          <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+        ) : (
+          <View style={styles.LoaderContainer}>
+            <ActivityIndicator size={'small'}/>
+          </View>
+        )}
         <View style={styles.AddIconWrapper}>
           <Icon name={'addition'} color={colors.palette.white} size={12}/>
         </View>
