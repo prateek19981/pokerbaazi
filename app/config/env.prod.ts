@@ -49,8 +49,8 @@ export const env = {
     maxTimesBannerShouldShow: 3,
   },
   APP_SPECIAL_SERIES: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
-    configFileName: 'miniBanner.json?V=10',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    seriesFileName: 'special-series/special-series-config-v3.json',
     timeout: 5000,
   },
   APP_IMPS_SERIES: {
