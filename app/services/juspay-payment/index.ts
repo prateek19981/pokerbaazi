@@ -178,7 +178,9 @@ export const useJuspaySdk = (screenId, store) => {
     if (errorCode && error) {
       clearPaymentState()
       let juspayError = ''
-      if (errorMessage === 'USER_ABORTED' || errorMessage.toLowerCase() === 'unexpected result (goback)') {
+      if (errorMessage && errorMessage.toLowerCase() === 'reason not available') {
+        juspayError = 'We couldn\'t complete your request. Please try again in some time'
+      } else if (errorMessage === 'USER_ABORTED' || errorMessage.toLowerCase() === 'unexpected result (goback)') {
         juspayError = 'You have aborted the transaction'
       } else if (errorMessage.includes('Transaction failed due to incorrectly calculated')) {
         juspayError = 'Transaction failed due to incorrect Hash'
