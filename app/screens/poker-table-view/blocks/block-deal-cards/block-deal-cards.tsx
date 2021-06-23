@@ -463,6 +463,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDecktype: string, isDealing: boolean, onDealAnimationFinished) => {
+      cleanCards()
+
       if (dealingStatus.current !== 0) {
         return null
       }
@@ -470,7 +472,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (animations.reset) {
         animations.reset.stop()
         animations.reset = null
-        cleanCards()
       }
 
       const seatIndices = userSeats
