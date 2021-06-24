@@ -80,9 +80,9 @@
 #npx sharp -i ./assets/splash-screen.png -o ./app/screens/app-starter/assets/splash-screen@2x.jpg -q 80 resize 1020
 #npx sharp -i ./assets/splash-screen.png -o ./app/screens/app-starter/assets/splash-screen@3x.jpg -q 80 resize 1530
 #
-#cp ./app/screens/app-starter/assets/splash-screen.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPS.imageset/splash_nps.png
-#cp ./app/screens/app-starter/assets/splash-screen@2x.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPS.imageset/splash_nps@2x.png
-#cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPS.imageset/splash_nps@3x.png
+#cp ./app/screens/app-starter/assets/splash-screen.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPSSketch.imageset/splash_nps_sketch.png
+#cp ./app/screens/app-starter/assets/splash-screen@2x.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPSSketch.imageset/splash_nps_sketch@2x.png
+#cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./ios/NewPokerBase/Images.xcassets/SplashNPSSketch.imageset/splash_nps_sketch@3x.png
 #
 #npx sharp -i ./assets/splash-screen.png -o ./android/app/src/main/res/mipmap-mdpi/bootsplash_logo.jpg -q 80 resize 510
 #npx sharp -i ./assets/splash-screen.png -o ./android/app/src/main/res/mipmap-hdpi/bootsplash_logo.jpg -q 80 resize 1020
