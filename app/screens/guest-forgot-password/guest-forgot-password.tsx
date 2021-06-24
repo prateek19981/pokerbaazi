@@ -48,7 +48,6 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
     } else {
       const otpSent = await requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
-      console.log("Status", otpSent)
       if (otpSent) navigation.navigate('GuestResetPassword', { userId: emailUsername.toLowerCase() })
     }
   }

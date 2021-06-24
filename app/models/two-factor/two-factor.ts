@@ -50,15 +50,23 @@ const TwoFactorStore = types.model('TwoFactorModel', {
         error: 'accountApi.updateTwoStepVerificationStatusSuccess',
       })
     } catch (error) {
+      const snackbarData = {
+        id: screenId,
+        status: SnackbarStatusEnum.ERROR,
+        error: 'accountApi.updateTwoStepVerificationStatusFailed',
+      }
       if (error.code === 422006) {
         setOtpError(true)
+      } else if (error.code === 422124) {
+        setOtpError(true)
+        snackbarData.error = 'accountApi.otpExpired'
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } else if (error.code === 422123) {
+        setOtpError(true)
+        snackbarData.error = 'accountApi.otpVerificationExceeded'
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       } else {
         callback && callback()
-        const snackbarData = {
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.updateTwoStepVerificationStatusFailed',
-        }
         Sentry.log(`Update two step verification status: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }

@@ -50,6 +50,16 @@ export const useUpdatePassword = () => {
         setIsloading(false)
         setOtpError(true)
         return
+      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        setIsloading(false)
+        setOtpError(true)
+        return
+      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        setIsloading(false)
+        setOtpError(true)
+        return
       } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
         addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         toggleOTPDialog(ScreenID, false)

@@ -22,6 +22,7 @@ import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes
 import { useNavigation } from '@react-navigation/native'
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
+import { translate } from '@translate'
 
 /**
  * This will return respective hook, on the basis of flow type
@@ -111,6 +112,12 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
       if (apiError?.errCode && apiError.errCode === MFA_FAILED.errCode) {
         // Invalid OTP entered
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else if (apiError?.errCode && apiError.errCode === 422124) {
+        // Otp expired
+        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else if (apiError?.errCode && apiError.errCode === 422123) {
+        // Otp verification exceeded
+        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
         // Show error message and redirect back user to parent screen
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)

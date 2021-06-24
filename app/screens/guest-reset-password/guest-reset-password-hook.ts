@@ -5,6 +5,7 @@ import { getMessage, getSignInParams } from '@utils'
 import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useForgetPassword } from '../../services/firebase-oauth/react-hooks/forget-password'
+import { translate } from '@translate'
 
 export const useResetPassword = () => {
   const [isLoading, setIsloading] = useState<boolean>(false)
@@ -33,6 +34,10 @@ export const useResetPassword = () => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === INVALID_CREDENTIALS.errCode) {
         addSnackbar('Invalid current password', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }

@@ -227,7 +227,9 @@
     "addCashSpecificOfferCode": "Code is valid for a specific partner only",
     "addCashExpiryOfferCode": "Offer Code has been expired",
     "addCashOfferCodeNotStarted": "Offer Code not started yet",
-    "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times"
+    "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times",
+    "otpExpired": "Your otp has been expired. Please try again after some time",
+    "otpVerificationExceeded": "Maximum limit of verification is exceeded. Please try again after some time"
   },
 
   "authApi": {

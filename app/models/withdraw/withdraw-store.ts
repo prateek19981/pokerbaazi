@@ -99,24 +99,32 @@ const WithDrawStore = types
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
         }
       } catch (err) {
-        Sentry.log(`Withdraw money error: ${err}`)
+        const snackbarData = {
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.withdrawMoneyFailed',
+        }
         // Show error dialog
         self.isWithdrawAmoutLoading = false
         if (err.code === 422006) {
           self.rootStore.OtpStore.setOtpError(true)
+        } else if (err.code === 422124) {
+          self.rootStore.OtpStore.setOtpError(true)
+          snackbarData.error = 'accountApi.otpExpired'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } else if (err.code === 422123) {
+          self.rootStore.OtpStore.setOtpError(true)
+          snackbarData.error = 'accountApi.otpVerificationExceeded'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         } else {
-          let error = 'accountApi.withdrawMoneyFailed'
           if (err.code === 422045) {
-            error = 'accountApi.bankDetailFound'
+            snackbarData.error = 'accountApi.bankDetailFound'
           } else if (err.code === 422053) {
-            error = 'accountApi.withdrawBalanceMismatch'
+            snackbarData.error = 'accountApi.withdrawBalanceMismatch'
           }
+          Sentry.log(`Withdraw money error: ${err}`)
           self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error
-          })
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
         showDialog(screenId, DialogStateEnum.FAILURE)
       }

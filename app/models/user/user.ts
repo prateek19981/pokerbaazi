@@ -246,16 +246,25 @@ const UserStore = types
         const { response } = msg
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
       } catch (err) {
-        Sentry.log(`Post kyc verify email Otp: ${{ err, id: screenId }}`)
+        const snackbarData = {
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.emailVerificationFailed',
+        }
         if (err.code === 422006) {
           self.rootStore.OtpStore.setOtpError(true)
+        } else if (err.code === 422124) {
+          self.rootStore.OtpStore.setOtpError(true)
+          snackbarData.error = 'accountApi.otpExpired'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } else if (err.code === 422123) {
+          self.rootStore.OtpStore.setOtpError(true)
+          snackbarData.error = 'accountApi.otpVerificationExceeded'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         } else {
+          Sentry.log(`Post kyc verify email Otp: ${{ err, id: screenId }}`)
           callback && callback()
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.emailVerificationFailed'
-          })
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     })

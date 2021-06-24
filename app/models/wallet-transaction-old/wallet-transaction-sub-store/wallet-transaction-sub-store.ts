@@ -136,20 +136,24 @@ const TransactionSubTypes = types
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
-        Sentry.log(`Revert transaction error occur: ${{ error, id: screenId }}`)
+        const snackbarData = {
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.revertWalletTransactionFailed',
+        }
         if (error.code === 422006) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.otpNotVerified',
-          })
+          snackbarData.error = 'accountApi.otpNotVerified'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } else if (error.code === 422124) {
+          snackbarData.error = 'accountApi.otpExpired'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } else if (error.code === 422123) {
+          snackbarData.error = 'accountApi.otpVerificationExceeded'
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         } else {
+          Sentry.log(`Revert transaction error occur: ${{ error, id: screenId }}`)
           self.isRevertWalletTransactionLoading = false
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.revertWalletTransactionFailed',
-          })
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
         // showDialog(screenId, DialogStateEnum.FAILURE)
       }
