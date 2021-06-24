@@ -266,6 +266,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const toggleStraddle = async () => {
+    if (gameState?.state?.isSitOut || !gameState?.state?.userInGame) return
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setState(table.activeTable.roomId, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
     await table.activeTable.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
@@ -314,7 +315,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
 
     if (gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed) {
-      straddleImageRef.current && straddleImageRef.current.setNativeProps({ style: gameState?.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+      straddleImageRef.current && straddleImageRef.current.setNativeProps({ style: gameState?.state?.gameOptionStraddleChecked && !gameState?.state?.isSitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+      if (gameState?.state?.gameOptionStraddleChecked && gameState?.state?.isSitOut) {
+        gameState.setState(table.activeTable.roomId, { gameOptionStraddleChecked: false })
+      }
     }
 
     if (!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed) {
