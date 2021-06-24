@@ -11,7 +11,6 @@ export const chipHeight = 18 * Device.tableScale
 export const imageSize = 12 * Device.tableScale
 export const chipWidth = 50 * Device.tableScale
 export const textWidth = chipWidth - imageSize
-const zIndex = 4.5
 
 export const styles = StyleSheet.create({
 
