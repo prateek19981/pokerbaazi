@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 12,
-    marginVertical: 8,
+    marginBottom: 6,
     marginLeft: 10,
   } as TextStyle,
 
@@ -72,7 +72,6 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'left',
     marginLeft: 0,
-    // marginVertical: 8,
   } as TextStyle,
 
   ListHeaderTextRight: {
@@ -97,21 +96,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
-    marginTop: 15,
-  } as TextStyle,
-
-  EmptyGameResultLabel: {
-    textAlign: 'center',
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    marginVertical: 20,
+    marginTop: 8,
   } as TextStyle,
 
   ContentListItem: {
     flexDirection: 'row',
     marginHorizontal: 10,
-    // justifyContent: 'flex-start',
     alignItems: 'center'
   } as ViewStyle,
 
@@ -162,17 +152,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
-    marginVertical: 20,
+    marginTop: 4,
     marginLeft: 40,
   } as TextStyle,
-
-  Gauge: {
-    position: 'absolute',
-    width: 68 * 2,
-    height: 68 * 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
 
   GaugeText: {
     textAlign: 'center',
@@ -196,7 +178,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginHorizontal: 10,
-    marginVertical: 15,
+    marginVertical: 10,
   } as ViewStyle,
 
   CheckBox: {
@@ -204,12 +186,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginHorizontal: 40,
     flexWrap: 'wrap',
-    // backgroundColor: 'red',
   } as ViewStyle,
 
   SB: {
     flexDirection: 'row',
-    marginVertical: 7,
+    marginVertical: 5,
     alignItems: 'center',
     width: 100,
   } as ViewStyle,
@@ -235,35 +216,6 @@ export const styles = StyleSheet.create({
     marginRight: 5,
   } as ViewStyle,
 
-  HandsWonInfoContainer: {
-    marginRight: -10,
-  } as ViewStyle,
-
-  LoaderContainer: {
-    position: 'absolute',
-    alignSelf: 'center',
-    top: 40,
-    bottom: 0,
-    left: 0,
-    right: 0,
-  } as ViewStyle,
-
-  NoDataText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    textAlign: 'center',
-  } as TextStyle,
-
-  NoDataTextContainer: {
-    flex: 1,
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  MR30: {
-    marginLeft: 30
-  } as ViewStyle,
-
   PV8: {
     paddingVertical: 8
   } as ViewStyle,
@@ -272,4 +224,7 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
   } as ViewStyle,
 
+  SessionStatsContainer: {
+    height: 290
+  }
 })

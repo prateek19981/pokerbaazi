@@ -163,7 +163,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           </View>
         </View>
 
-        <View style={{ height: 340 }}>
+        <View style={styles.SessionStatsContainer}>
           <Text style={[styles.HeaderText, styles.MV10]}>My Session Stats</Text>
           <View style={styles.ListHeaderContainer}>
             <Text style={styles.ListHeaderTextCenter}>Flops Seen</Text>
