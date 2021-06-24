@@ -5,7 +5,7 @@ import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, CustomImage, LoadProgress, Carousel, Pagination } from '../../components'
+import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel } from '../../components'
 import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { observer } from 'mobx-react-lite'
@@ -16,6 +16,7 @@ import Coin from './assets/coin.svg'
 import Ticket from './assets/ticket.svg'
 
 const ScreenId = 'Cashier.AddCash'
+const { Carousel, Pagination } = RNSnapCarousel
 
 export interface LobbyAddCashScreenProps {
   route
@@ -51,6 +52,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     minimumDeposit
   } = store.CashierStore
   const { getPromoCodes, isPromoCodesLoading, allPromoCards } = store.PromoCardStore
+  const featuredPromoCards = allPromoCards.filter(item => item.couponTag === 'FEATURED')
 
   useEffect(() => {
     (async () => {
@@ -285,7 +287,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               <LoadProgress visible={true} />
             </View>
           )}
-          <ScrollView style={styles.ContentContainer}>
+          <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
             <View style={styles.CashBalanceHeader}>
               <View style={styles.CashBalanceTitle}>
                 <Text style={styles.StaticText}>Cash Balance</Text>
@@ -297,6 +299,25 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               </View>
             </View>
             {addCashCardView()}
+            {featuredPromoCards && featuredPromoCards.length > 0 && (
+              <View style={styles.FeaturedOffersContainer}>
+                <Text style={styles.CouponSectionText}>Featured Coupons</Text>
+                <Carousel
+                  layout={'stack'}
+                  data={featuredPromoCards}
+                  sliderWidth={Device.screenWidth}
+                  itemWidth={Device.screenWidth}
+                  renderItem={renderWelcomeCarousel}
+                  vertical={false}
+                  autoplay={true}
+                  autoplayDelay={3000}
+                  autoplayInterval={3000}
+                  inactiveSlideOpacity={0.5}
+                  inactiveSlideScale={1}
+                  loop={true}
+                />
+              </View>
+            )}
             <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
@@ -314,21 +335,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 }]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
               </View>
             </CardView>
-            {allPromoCards && allPromoCards.length > 0 && (
-              <>
-                <Text style={styles.CouponSectionText}>Featured Coupons</Text>
-                <Carousel
-                  loop
-                  autoplay={true}
-                  interval={5000}
-                  width={Device.screenWidth}
-                  itemWidth={Device.screenWidth}
-                  data={allPromoCards.filter(item => item.couponTag === 'FEATURED')}
-                  renderItem={renderWelcomeCarousel}
-                  renderPagination={renderTinyPagination}
-                />
-              </>
-            )}
             {offersAndPromotionsCard()}
             {responsibleGamingCard()}
             <View style={styles.PaddingBottom} />

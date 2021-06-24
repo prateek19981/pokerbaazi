@@ -17,12 +17,15 @@ export const styles = StyleSheet.create({
     height: 20
   } as ViewStyle,
 
+  FeaturedOffersContainer: {
+    marginTop: 20,
+  } as ViewStyle,
+
   CouponSectionText: {
     color: colors.palette.black933,
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: fonts.regular,
     marginLeft: 16,
-    marginVertical: 2
   } as TextStyle,
 
   AbsoluteCenter: {
@@ -86,7 +89,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
-    marginTop: 16
+    marginTop: 8,
   } as ViewStyle,
 
   GameTypeBadge: {
@@ -158,9 +161,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green22,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
+    borderRadius: 5,
     width: 80,
-    height: 25
+    height: 30
   } as ViewStyle,
 
   ApplyButtonText: {
@@ -232,7 +235,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.red,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: fonts.bold,
   } as TextStyle,
 
   MainCardView: {
