@@ -59,7 +59,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isWithdrawAmoutLoading,
     isTDSDialogOpen,
     toggleTDSDialog,
-    tdsStore
+    tdsStore,
+    isFraud
   } = rootStore.WithDrawStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = rootStore.OtpStore
   const {
@@ -121,6 +122,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
+      if (isFraud) {
+        showDialog(
+          ScreenID,
+          DialogStateEnum.REQUESTED,
+          'accountApi.fraudWithdrawHeader',
+          'accountApi.fraudWithdrawMessage',
+          null,
+          null,
+          styles.SupportMailText
+        )
+      }
       setWithdrawalAmount('')
       navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
       toggleWithdrawDoneStatus(false)

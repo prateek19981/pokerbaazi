@@ -16,7 +16,8 @@ interface DialogProps {
   status: string
   note?: string
   buttons?: any
-  remove: Function
+  remove: Function,
+  style?: any
 }
 
 const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
@@ -31,7 +32,7 @@ const getInfoIcon = (status) => {
 }
 
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
-  const { header, message, status, note, remove } = props
+  const { header, message, status, note, remove, style } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
   const [isVisible, setIsvisible] = useState(true)
@@ -65,7 +66,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     const updatedText = []
     for (let i = 0; i < textArr.length; i++) {
       if (i % 2 !== 0) {
-        updatedText.push(<Text key={i} style={{ fontFamily: fonts.medium }}>{textArr[i]}</Text>)
+        updatedText.push(<Text key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</Text>)
       } else {
         updatedText.push(<Text key={i}>{textArr[i]}</Text>)
       }

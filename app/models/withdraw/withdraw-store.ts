@@ -21,7 +21,8 @@ const WithDrawStore = types
     isPostWithdrawAmoutLoading: false,
     intAmount: 0,
     withdrawDone: false,
-    isAmountTransfered: false
+    isAmountTransfered: false,
+    isFraud: false
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -42,8 +43,8 @@ const WithDrawStore = types
       self.withdrawDone = status
     }
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any, style?: any) => {
+      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons, style })
     }
 
     const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
@@ -89,13 +90,14 @@ const WithDrawStore = types
         } else if (response.data.status === 'pending') {
           showDialog(screenId, DialogStateEnum.REQUESTED)
         }
+        self.isFraud = !!(response.data && response.data.is_fraud)
         if (isCommision && isTransfer) {
           toggleTransferSuccessModal(true)
         } else {
           self.intAmount = 0
           toggleWithdrawDoneStatus(true)
         }
-        if (!isTransfer) {
+        if (!isTransfer && !self.isFraud) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
         }
       } catch (err) {

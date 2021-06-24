@@ -36,6 +36,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyB3,
   } as TextStyle,
 
+  SupportMailText: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
   RightText: {
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -64,9 +69,16 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 4,
-    flex: 1,
+    // flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginRight: 10,
+  } as ViewStyle,
+
+  StatusContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   LeftTextStatus: {
@@ -90,4 +102,10 @@ export const styles = StyleSheet.create({
   ActivityIndicator: {
     marginVertical: 20
   } as ViewStyle,
+
+  InfoIcon: {
+    marginTop: 8,
+    width: 14,
+    height: 14,
+  } as ViewStyle
 })

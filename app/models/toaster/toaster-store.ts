@@ -38,7 +38,8 @@ interface DialogData {
   header: string,
   message: string,
   note?: string,
-  buttons?: any
+  buttons?: any,
+  style?: any
 }
 
 const ToasterStore = types
@@ -62,11 +63,11 @@ const ToasterStore = types
       self.snackbars = self.snackbars.filter(s => s.id !== id)
     }
 
-    const addDialog = (header: string, message: string, status: string, note: string, buttons) => {
+    const addDialog = (header: string, message: string, status: string, note: string, buttons, style) => {
       const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
       if (alreadyExistIndex === -1) {
         const id = generateID()
-        self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons }]
+        self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style }]
         return id
       } else {
         return ''
@@ -87,12 +88,12 @@ const ToasterStore = types
     }
 
     const showDialog = (data: DialogData, dynamicValues = {}) => {
-      const { header, message, status, note, buttons } = data
+      const { header, message, status, note, buttons, style = {} } = data
       if (message) {
         const headerText = updateDynamicValues(getTranslation(header), dynamicValues['header'])
         const messageText = updateDynamicValues(getTranslation(message), dynamicValues['message'])
         const noteText = updateDynamicValues(getTranslation(note), dynamicValues['note'])
-        addDialog(headerText, messageText, status, noteText, buttons)
+        addDialog(headerText, messageText, status, noteText, buttons, style)
       }
     }
 

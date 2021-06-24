@@ -156,6 +156,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
+  SupportMailText: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.medium,
+  } as TextStyle,
   KYCTextGreenColor: {
     color: colors.palette.green22,
   } as TextStyle,
