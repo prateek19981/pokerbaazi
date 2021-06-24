@@ -14,7 +14,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import { useJuspaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
-
+import { payLogoImageName } from './constants'
 // const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS' },
@@ -57,16 +57,6 @@ const cardTypeImage = (type) => {
 const paymentResponseUrlPath = '/pay/response/pokerbaazi/'
 const ScreenId = 'Cashier.AddCashMethod'
 const PAYMENT_VIBRATION_PATTERN = [800, 800]
-
-const logoImageName = (name = '', method = '') => {
-  name = (name || '').toLowerCase()
-  if (name.includes('axis')) return 'image_axis'
-  else if (name.includes('icici')) return 'image_icici'
-  else if (name.includes('kotak')) return 'image_kotak'
-  else if (name.includes('sbi')) return 'image_sbi'
-  else if (name.includes('yes')) return 'image_yes'
-  else return 'image_yes'
-}
 
 export interface CashierAddCashMethodProps {}
 
@@ -367,6 +357,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               onMorePress={() => { navigation.navigate('CashierWalletList') }}
               optionList={(walletStore.walletsList || []).slice(0, 4)}
               onOptionPress={(wallet) => { updateSelectedWallet(wallet.code) }}
+              type={'wallet'}
             />
             {cardStore.cardList && cardStore.cardList.length === 0 && cardPaymentMethod('CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>NET BANKING</Text>
@@ -384,11 +375,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 })
 
 const PayOption = (props) => {
-  const { onMorePress = () => {}, optionList = null, onOptionPress = () => {} } = props
+  const { onMorePress = () => {}, optionList = null, onOptionPress = () => {}, type = '' } = props
   const options = [0, 1, 2, 3].map((index) => {
     const option = optionList[index]
     if (!option) return (<View key={`option-${index}`} style={styles.BankImageConatiner}/>)
-    const imgSource = logoImageName(option.name)
+    const imgSource = payLogoImageName(option.name, type)
     return (
       <TouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
         <CustomImage source={images[imgSource]} style={styles.BankLogo} />

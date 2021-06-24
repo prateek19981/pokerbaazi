@@ -1,0 +1,29 @@
+const payLogoImageName = (name = '', method = '') => {
+  name = (name || '').toLowerCase()
+  if (name.includes('axis')) return 'image_axis'
+  else if (name.includes('icici')) return 'image_icici'
+  else if (name.includes('kotak')) return 'image_kotak'
+  else if (name.includes('sbi')) return 'image_sbi'
+  else if (name.includes('yes')) return 'image_yes'
+  else if (name.includes('amazon')) return 'image_pay_amazon'
+  else if (name.includes('bhim')) return 'image_pay_bhim'
+  else if (name.includes('airtel')) return 'image_pay_airtel'
+  else if (name.includes('freecharge')) return 'image_pay_freecharge'
+  else if (name.includes('gpay')) return 'image_pay_gpay'
+  else if (name.includes('jio')) return 'image_pay_jio'
+  else if (name.includes('ola')) return 'image_pay_ola'
+  else if (name.includes('payzapp')) return 'image_pay_payzapp'
+  else if (name.includes('phonepe')) return 'image_pay_phonepe'
+  else if (name.includes('yespay')) return 'image_pay_yespay'
+  else if (name.includes('whatsapp')) return 'image_pay_whatsapp'
+  else if (name.includes('paytm')) return 'image_pay_paytm'
+  else {
+    if (method === 'wallet') {
+      return 'image_pay_generic_wallet'
+    } else {
+      return 'image_pay_generic_upi'
+    }
+  }
+}
+
+export { payLogoImageName }
