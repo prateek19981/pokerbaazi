@@ -7,14 +7,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
-import LockIcon from './assets/lock-icon.svg'
-import CoinSummary from './assets/coins-summary.svg'
-import AccountSecurity from './assets/account-security.svg'
 
 import { CardView, InfoButton, LoadProgress } from '../../components'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { DialogStateEnum } from '../../models/constants'
 import { translate } from '../../i18n'
 
@@ -30,10 +26,10 @@ interface SectionCard {
 const ScreenID = 'CahierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon: Icon, text, subText }) => (
+const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon, text, subText }) => (
   <CardView isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
     <View style={styles.Row}>
-      <Icon style={styles.CardIconOffset} />
+      <CustomImage source={images[icon]} style={styles.CardIconOffset} />
       <View style={styles.ButtonTextContainer}>
         <Text style={styles.OtherGreyStaticText}>{text}</Text>
         <Text style={styles.OtherGreySubText}>{subText}</Text>
@@ -348,9 +344,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     onFieldAction,
     isGreyedOutAction = false,
     IconSvg = undefined,
+    style = {}
   }) => {
     return (
-      <View style={styles.BalnceFieldWrapper}>
+      <View style={[styles.BalnceFieldWrapper, style]}>
         <View style={styles.FieldTextContainer}>
           <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
             {IconSvg ? (
@@ -420,6 +417,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               onFieldAction: () => {
                 navigation.navigate('LockedAmountDetail')
               },
+              style: { marginTop: 30 }
             })}
         </CardView>
       </>
@@ -440,34 +438,34 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     <>
       <SectionCard
         onPress={() => navigation.navigate('CashierTransactions')}
-        icon={SummaryIcon}
+        icon={'image_transactions'}
         text={translate('accountApi.cashierMyTransactionsTitle')}
         subText={translate('accountApi.cashierMyTransactionsSubText')}
       />
       <SectionCard
         onPress={goToOffers}
-        icon={OfferIcon}
+        icon={'image_offers'}
         text={translate('accountApi.cashierOffersTitle')}
         subText={translate('accountApi.cashierOffersSubText')}
       />
 
       <SectionCard
         onPress={() => navigation.navigate('CashierCoinEnquiry')}
-        icon={CoinSummary}
+        icon={'image_coins_summary'}
         text={translate('accountApi.cashierCoinsEnquiryTitle')}
         subText={translate('accountApi.cashierCoinsEnquirySubText')}
       />
       {!!passwordStatus && (
         <SectionCard
           onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}
-          icon={AccountSecurity}
+          icon={'image_account_security'}
           text={translate('accountApi.cashierAccountSecurity')}
           subText={translate('accountApi.cashierAccountSecuritySubText')}
         />
       )}
       <SectionCard
         onPress={() => navigation.navigate('ResponsibleGaming')}
-        icon={LockIcon}
+        icon={'image_lock'}
         text={translate('accountApi.cashierResponsibleGamingTitle')}
         subText={translate('accountApi.cashierResponsibleGamingSubText')}
       />

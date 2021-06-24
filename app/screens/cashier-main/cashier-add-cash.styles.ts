@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   BalnceFieldWrapper: {
-    marginBottom: 30,
+    marginTop: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
@@ -15,11 +15,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   OtherBalanceCardView: {
-    paddingTop: 20,
     paddingHorizontal: 10,
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
+    paddingBottom: 20
   } as ViewStyle,
 
   ContentText: {
@@ -484,6 +484,8 @@ export const styles = StyleSheet.create({
 
   CardIconOffset: {
     marginLeft: 6,
+    height: 24,
+    width: 24
   },
 
   Input: {

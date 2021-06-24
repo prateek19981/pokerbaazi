@@ -556,6 +556,11 @@ export const images = {
   'image_desk_tourney_8': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-8.png')),
   'image_up_green_icon': getSource(require('../screens/poker-modal-deal/assets/up-green-icon.png')),
   'image_down_red_icon': getSource(require('../screens/poker-modal-deal/assets/down-red-icon.png')),
+  'image_transactions': getSource(require('../screens/cashier-main/assets/transactions/transactions.png')),
+  'image_lock': getSource(require('../screens/cashier-main/assets/lock/lock.png')),
+  'image_offers': getSource(require('../screens/cashier-main/assets/offers/offers.png')),
+  'image_coins_summary': getSource(require('../screens/cashier-main/assets/coins-summary/coins-summary.png')),
+  'image_account_security': getSource(require('../screens/cashier-main/assets/account-security/account-security.png')),
 }
 
 export const initImages = () => {
