@@ -561,6 +561,20 @@ export const images = {
   'image_offers': getSource(require('../screens/cashier-main/assets/offers/offers.png')),
   'image_coins_summary': getSource(require('../screens/cashier-main/assets/coins-summary/coins-summary.png')),
   'image_account_security': getSource(require('../screens/cashier-main/assets/account-security/account-security.png')),
+  'image_pay_amazon': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/amazon-pay-round.png')),
+  'image_pay_bhim': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/bhim-round.png')),
+  'image_pay_generic_upi': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/generic-upi-round.png')),
+  'image_pay_generic_wallet': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/generic-wallet-round.png')),
+  'image_pay_airtel': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-airtel-round.png')),
+  'image_pay_freecharge': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-freecharge-round.png')),
+  'image_pay_gpay': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-gplay-round.png')),
+  'image_pay_jio': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-jio-round.png')),
+  'image_pay_ola': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-ola-round.png')),
+  'image_pay_payzapp': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-payzapp-round.png')),
+  'image_pay_phonepe': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-phonepe-round.png')),
+  'image_pay_yespay': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-yespay-round.png')),
+  'image_pay_whatsapp': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/whatsapp-round.png')),
+  'image_pay_paytm': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-paytm-round.png')),
 }
 
 export const initImages = () => {

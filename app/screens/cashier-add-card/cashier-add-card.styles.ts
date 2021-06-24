@@ -154,9 +154,16 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
   } as TextStyle,
 
+  UpiAppName: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.black,
+  } as TextStyle,
+
   PaytmLogo: {
-    height: 15,
-    width: 50
+    height: 36,
+    width: 36,
+    marginRight: 10
   } as ImageStyle,
 
   MoreOptionWraper: {
@@ -165,6 +172,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
     borderColor: colors.palette.greyEB,
-    height: 56
+    height: 60
   } as ViewStyle,
 })
