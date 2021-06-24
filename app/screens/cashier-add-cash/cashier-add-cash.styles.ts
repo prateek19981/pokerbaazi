@@ -232,7 +232,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PromoExpityText: {
-    color: colors.palette.red,
+    color: colors.palette.redD5,
     fontSize: 10,
     lineHeight: 12,
   } as TextStyle,

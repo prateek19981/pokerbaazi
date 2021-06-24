@@ -221,15 +221,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const renderTinyPagination = useCallback(
-    ({ data, animatedIndex }) => {
-      return (<View style={styles.PaginationContainer}>
-        <Pagination animatedIndex={animatedIndex} total={data.length} />
-      </View>)
-    },
-    [],
-  )
-
   const renderWelcomeCarousel = useCallback(({ item }) => {
     const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName } = item || {}
     return (
