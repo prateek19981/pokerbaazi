@@ -143,10 +143,9 @@ export const styles = StyleSheet.create({
 
   DeviceText: {
     color: colors.palette.white,
-    lineHeight: 17,
+    lineHeight: 12,
     fontSize: 10,
     fontFamily: fonts.regular,
-    marginRight: 5,
   } as TextStyle,
 
   UserDetailView: {
@@ -185,10 +184,13 @@ export const styles = StyleSheet.create({
 
   StakeText: {
     color: colors.palette.yellow08,
-    fontSize: 14
+    fontSize: 14,
+    lineHeight: 17,
   } as TextStyle,
 
   StakeInBBText: {
+    fontSize: 11,
+    lineHeight: 14,
     color: colors.palette.white,
     paddingBottom: Device.isAndroid ? 2 : 1
   } as TextStyle,

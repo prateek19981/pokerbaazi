@@ -235,7 +235,7 @@ export const PlayerInfo = memo(
       avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId))
 
       // Setting user stake
-      stakeRef.current.setNativeProps({ text: `${infoData.stake}` })
+      stakeRef.current.setNativeProps({ text: `₹${infoData.stake}` })
       stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
     }).current
@@ -383,13 +383,13 @@ export const PlayerInfo = memo(
                   <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
                   <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
                 </View>
+                <TextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+              </View>
+              <View style={styles.DeviceDetailContainer}>
                 <View style={styles.InnerContainer}>
                   <TextInput ref={stakeRef} style={[styles.UserDetailText, styles.StakeText]} editable={false} underlineColorAndroid={null} />
                   <TextInput ref={stakeInBBRef} style={[styles.UserGroupText, styles.StakeInBBText]} editable={false} underlineColorAndroid={null} />
                 </View>
-              </View>
-              <View style={styles.DeviceDetailContainer}>
-                <TextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
                 <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
