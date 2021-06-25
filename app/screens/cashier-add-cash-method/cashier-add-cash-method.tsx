@@ -136,7 +136,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [juspaySdk])
 
   const onPaytmAllInOne = () => {
-    juspaySdk.paytmAllInOne()
+
+    // juspaySdk.paytmAllInOne()
   }
 
   const upiIntent = (app) => {
@@ -318,7 +319,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
       {(isPaymentGatewayLoading || isHyperSdkInitiating) ? (
-        <LoadProgress visible={true}/>
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
       ) : (
         <>
           {isDepositingCash && (

@@ -463,7 +463,7 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase-frameworks.sh",
 				"${PODS_ROOT}/HyperSDK/HyperSDK.framework",
-				"${PODS_ROOT}/HyperSDK/SimplFingerPrint.framework",
+				"${PODS_ROOT}/Salvator/Salvator.framework",
 				"${PODS_ROOT}/Smartech-iOS-SDK/Frameworks/Smartech/Smartech.framework",
 				"${PODS_ROOT}/SmartechNudges/SmartechNudges/framework/SmartechNudges.framework",
 				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/iphoneos/hermes.framework",
@@ -472,7 +472,7 @@
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/HyperSDK.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SimplFingerPrint.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Salvator.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Smartech.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SmartechNudges.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",

@@ -27,6 +27,7 @@ export const useJuspaySdk = (screenId, store) => {
 
   const hyperEventListner = useRef(null)
   const isInitiatedHyperSdk = useRef(false)
+  const getAvailableAppRequestId = useRef('')
   const navigation = useNavigation()
   const { service, apiKey, merchantId } = config.JUSPAY_CONFIG
   const clientId = `${merchantId}_${Platform.OS}`
@@ -119,8 +120,9 @@ export const useJuspaySdk = (screenId, store) => {
   }, [])
 
   const getAvailableApps = useCallback(() => {
+    getAvailableAppRequestId.current = uuidv4()
     const payload = {
-      "requestId": uuidv4(),
+      "requestId": getAvailableAppRequestId.current,
       "service": service,
       "payload": {
         "action": "upiTxn",
@@ -151,9 +153,9 @@ export const useJuspaySdk = (screenId, store) => {
   }, [juspayOrderInfo, availableApps, store])
 
   const juspaySdkLitner = useCallback((resp) => {
-    const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload
+    const { errorCode, payload, error, errorMessage, requestId } = JSON.parse(resp).payload
     const { orderId, action, status, availableApps } = payload || {}
-    if (availableApps) {
+    if (requestId === getAvailableAppRequestId.current) {
       updateAvailableApps(availableApps)
     }
     switch (JSON.parse(resp).event) {

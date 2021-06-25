@@ -126,6 +126,7 @@
     "validate.js": "0.13.1",
     "zxcvbn": "^4.4.2"
   },
+  "hyperSdkIOSVersion": "2.0.43",
   "devDependencies": {
     "@babel/core": "^7.8.6",
     "@babel/plugin-proposal-decorators": "^7.0.0",
