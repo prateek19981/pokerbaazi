@@ -80,11 +80,11 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         <View style={styles.CardContent}>
           <View style={{ }}>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
-            <TouchableOpacity activeOpacity={0.6} disabled={!isPending} style={styles.StatusContainer} onPress={onPendingPress}>
+            <TouchableOpacity activeOpacity={0.6} disabled={!(isPending && item.isFraud)} style={styles.StatusContainer} onPress={onPendingPress}>
               <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
                 <Text style={styles.LeftTextStatus}>{item.status}</Text>
               </View>
-              {isPending && <CustomImage style={styles.InfoIcon} source={images['image_info']} />}
+              {(isPending && item.isFraud) && <CustomImage style={styles.InfoIcon} source={images['image_info']} />}
             </TouchableOpacity>
           </View>
           {isPending &&

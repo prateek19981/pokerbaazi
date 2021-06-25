@@ -49,6 +49,7 @@ const WalletTransactionModel = types
           sub_type: subType,
           txn_id: transId,
           deposit_code: depositCode,
+          is_fraud: isFraud
         } = item
         const formattedQuestion: TransactionDataType = {
           amount: JSON.parse(amount),
@@ -58,6 +59,7 @@ const WalletTransactionModel = types
           subType,
           transId,
           depositCode,
+          isFraud: isFraud === "true"
         }
         dataList.push(formattedQuestion)
       })
