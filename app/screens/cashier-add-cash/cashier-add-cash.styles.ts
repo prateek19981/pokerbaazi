@@ -481,6 +481,8 @@ export const styles = StyleSheet.create({
 
   CardIconOffset: {
     marginLeft: 6,
+    height: 24,
+    width: 24
   },
 
   Input: {
