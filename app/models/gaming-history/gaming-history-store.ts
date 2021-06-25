@@ -11,7 +11,8 @@ const HandSummaryListItem = types.model('HandSummaryListItem', {
   username: types.string,
   winLoss: types.string,
   winType: types.string,
-  isMuckEnabled: types.boolean
+  isMuckEnabled: types.boolean,
+  round: types.number
 })
 
 const usersActionItem = types.model('usersAction', {

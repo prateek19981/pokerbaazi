@@ -19,8 +19,8 @@ export class GetTableHistoryDetail implements BaseApiHandler {
     const { type, hand_detail: handDetail = {} } = response?.data || {}
     const { summary, details } = handDetail || {}
     const summaryList = summary.map((item, index) => {
-      const { position, username, player_cards: playerCards, win_type: winType, win_loss: winLoss, is_muck_enabled: isMuckEnabled } = item
-      return { position, username, winType, winLoss, playerCards: modifyCardsValue(playerCards || []), isMuckEnabled }
+      const { position, username, player_cards: playerCards, win_type: winType, win_loss: winLoss, is_muck_enabled: isMuckEnabled, round } = item
+      return { position, username, winType, winLoss, playerCards: modifyCardsValue(playerCards || []), isMuckEnabled, round }
     })
     const { pre_flop: preFlop, flop, turn, river } = details
     const detailList = {}
