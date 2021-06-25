@@ -55,6 +55,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const authDetails = store.AuthDetails
   const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
   const { getCashierData, totalBalance, isBalanceInitiallyFetched } = store.CashierStore
+  const { personalInformation, getProfileDetails } = store.UserStore
 
   const hasOpenTables = store.PokerTables.hasOpenTables
 
@@ -86,6 +87,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       await trackScreenView("Home")
+      await getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()
     return () => {
@@ -180,7 +182,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
   const navigateToCashier = () => {
-    navigation.navigate('Cashier')
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash')
+    } else {
+      navigation.navigate('CashierAddName')
+    }
   }
 
   const navigateToNotifications = () => {
@@ -193,7 +199,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <TouchableOpacity style={styles.AddCashButton} onPress={() => navigateToCashier()}>
+      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={styles.AddCashButton} onPress={() => navigateToCashier()}>
         {isBalanceInitiallyFetched ? (
           <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
         ) : (
