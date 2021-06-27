@@ -9,7 +9,7 @@ const payLogoImageName = (name = '', method = '') => {
   else if (name.includes('bhim')) return 'image_pay_bhim'
   else if (name.includes('airtel')) return 'image_pay_airtel'
   else if (name.includes('freecharge')) return 'image_pay_freecharge'
-  else if (name.includes('gpay')) return 'image_pay_gpay'
+  else if (name.includes('gpay') || name.includes('googlepay')) return 'image_pay_gpay'
   else if (name.includes('jio')) return 'image_pay_jio'
   else if (name.includes('ola')) return 'image_pay_ola'
   else if (name.includes('payzapp')) return 'image_pay_payzapp'

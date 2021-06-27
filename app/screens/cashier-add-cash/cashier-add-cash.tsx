@@ -188,7 +188,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
-            <OfferIcon style={styles.ButtonIconPosition} />
+            <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Offers</Text>
               <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
@@ -207,7 +207,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToDeopsitLimits}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
-            <LockIcon style={styles.CardIconOffset} />
+            <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
+            {/* <LockIcon style={styles.CardIconOffset} /> */}
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>
               <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>

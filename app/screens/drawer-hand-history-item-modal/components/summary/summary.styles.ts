@@ -3,19 +3,19 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   FullFlex: {
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   CardContainer: {
     marginHorizontal: 15,
-    marginVertical: 10
+    marginVertical: 10,
   } as ViewStyle,
 
   HeaderContainer: {
     padding: 8,
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB
+    borderBottomColor: colors.palette.greyEB,
   } as ViewStyle,
 
   BodyContainer: {
@@ -32,13 +32,18 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     borderRadius: 2,
     backgroundColor: colors.palette.blue67,
-    minWidth: 33
+    minWidth: 33,
+  } as ViewStyle,
+
+  RITTextContainer: {
+    backgroundColor: colors.palette.grey777,
+    paddingHorizontal: 4,
   } as ViewStyle,
 
   AmountTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   } as ViewStyle,
 
   HaederText: {
@@ -46,7 +51,7 @@ export const styles = StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.black00,
     fontFamily: fonts.regular,
-    marginLeft: 17
+    marginLeft: 17,
   } as TextStyle,
 
   ActionText: {
@@ -54,7 +59,7 @@ export const styles = StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   AmountText: {
@@ -62,7 +67,7 @@ export const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.palette.black933,
     fontFamily: fonts.medium,
-    marginRight: 4
+    marginRight: 4,
   } as TextStyle,
 
   PostionText: {
@@ -70,6 +75,22 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     color: colors.palette.green022,
     fontFamily: fonts.regular,
-  } as TextStyle
+  } as TextStyle,
 
+  Arrow: {
+    marginLeft: 20,
+  } as ViewStyle,
+
+  RITMainCard: {
+    marginBottom: 1,
+  } as ViewStyle,
+
+  RITCard: {
+    marginTop: 0,
+    marginBottom: 1,
+  } as ViewStyle,
+
+  RITLastCard: {
+    marginBottom: 15
+  }as ViewStyle,
 })

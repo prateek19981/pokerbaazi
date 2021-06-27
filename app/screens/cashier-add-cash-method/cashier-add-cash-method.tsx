@@ -136,7 +136,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [juspaySdk])
 
   const onPaytmAllInOne = () => {
-    juspaySdk.paytmAllInOne()
+    // juspaySdk.paytmAllInOne()
   }
 
   const upiIntent = (app) => {
@@ -318,7 +318,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
       {(isPaymentGatewayLoading || isHyperSdkInitiating) ? (
-        <LoadProgress visible={true}/>
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
       ) : (
         <>
           {isDepositingCash && (
@@ -331,7 +333,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {Device.isAndroid && (recommendedSection())}
+            {/* {Device.isAndroid && (recommendedSection())} */}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>
             {availableApps && availableApps.length > 0 ? (
