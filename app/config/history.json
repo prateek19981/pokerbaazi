@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-06-27T14:18:05.995Z",
+    "version": "2.0.398+release.hard.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.398.apk"
+  },
+  {
     "time": "2021-06-25T12:27:03.088Z",
     "version": "2.0.397+staging-prod.hard",
     "changes": [
