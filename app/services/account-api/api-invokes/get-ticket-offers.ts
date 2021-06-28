@@ -10,7 +10,7 @@ export class GetTicketOffers implements BaseApiHandler {
    */
   async invoke(payload): Promise<DefaultResult> {
     const queryString = getQueryString(payload)
-    const result = await ApiService.getInstance().get(`${API_PATH.TICKET_OFFERS_PATH}?${queryString}`)
+    const result = await ApiService.getInstance().get(`${API_PATH.TICKET_OFFERS_PATH}?financial_year=2021-22/2020-21`)
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

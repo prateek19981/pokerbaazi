@@ -104,7 +104,9 @@ export const useJuspaySdk = (screenId, store) => {
         break
       }
     }
-    HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
+    if (juspayOrderInfo.clientTokenExpiry > +new Date() && isInitiatedHyperSdk.current) {
+      HyperSdkReact.process(JSON.stringify({ "requestId": uuidv4(), "service": service, payload }))
+    }
   }, [store])
 
   const isAppReady = useCallback((sdkPresent = '') => {

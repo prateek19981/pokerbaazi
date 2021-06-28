@@ -148,6 +148,30 @@ const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ]
 
+const NUMBER_OF_SESSION = 4
+
+export const getLastFourSession = () => {
+  const date = String(new Date().getFullYear())
+  const x = date.split('')
+  const currentCentury = x.slice(0, 2).join('')
+  const currentYear = x.slice(2, x.length).join('')
+
+  const sessions = []
+  let y = 0
+  Array(NUMBER_OF_SESSION).fill(0).map((e, index) => {
+    sessions.push(`${Number(currentCentury)}${String((Number(currentYear) - y))}-${String((Number(currentYear) + 1) - y)}`)
+    y += 1
+  })
+  return sessions
+}
+
+export const yearlyQuaters = [
+  { from: 'April', to: 'June' },
+  { from: 'July', to: 'Sep' },
+  { from: 'Oct', to: 'Dec' },
+  { from: 'Jan', to: 'Mar' },
+]
+
 export const converToLocalTimestamp = (timestamp) => {
   const _timestamp = new Date(timestamp)
   return new Date(_timestamp.getTime() + _timestamp.getTimezoneOffset() * 60000) }
