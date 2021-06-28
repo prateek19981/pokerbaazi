@@ -27,23 +27,19 @@ const ScreenId = 'LobbyWinners'
 
 export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
   const store = useStores()
-  const scrollViewRef = React.useRef(null)
+  const flatlistRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const {
-    fetchHeader,
-    winnersList,
-    fetchUserDetails,
-    totalRecords,
-  } = store.WinnersStore
+  const { winnersList, totalRecords } = store.WinnersStore
+
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
   const refer = useRef(false)
 
   const fetch = async (ScreenID, offset = 0, limit = 10) => {
-    await fetchHeader(ScreenID, offset, limit)
+    await store.WinnersStore.fetchHeader(ScreenID, offset, limit)
   }
 
   useEffect(() => {
@@ -56,8 +52,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('tabPress', e => {
-      if (store.NavigationState.currentRouteName !== 'Winners') {
-        scrollViewRef?.current && scrollViewRef.current.scrollToIndex({ index: 0 })
+      if (winnersList?.length && store.NavigationState.currentRouteName !== 'Winners') {
+        flatlistRef?.current && flatlistRef.current.scrollToIndex({ index: 0 })
       }
     })
     return unsubscribe
@@ -188,7 +184,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
           : (
             <FlatList
               data={winnersList}
-              ref={scrollViewRef}
+              ref={flatlistRef}
               getItemLayout={getItemLayout}
               renderItem={tourneyWinners}
               keyExtractor={(item, index) => String(index)}

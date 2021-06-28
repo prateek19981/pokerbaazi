@@ -208,10 +208,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const scrollToIndex = (index: number) => {
-    const Remainder = index % MAX_SCROLL_ITEMS_OF_FLATLIST
-    const MaxRoundOfScroll = Math.floor(index / MAX_SCROLL_ITEMS_OF_FLATLIST) + 1
-    for (let i = 1; i <= MaxRoundOfScroll; i++) {
-      if (i === MaxRoundOfScroll) {
+    const maxScroll = Math.floor(index / MAX_SCROLL_ITEMS_OF_FLATLIST) + 1
+    for (let i = 1; i <= maxScroll; i++) {
+      if (i === maxScroll) {
         setTimeout(() => {
           flatListRef.current.scrollToIndex({ index })
         }, i * 200)
