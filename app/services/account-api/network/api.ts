@@ -72,6 +72,7 @@ import { GetAppConfig } from '../api-invokes/get-app-config'
 import { GetAppSpecialSeries } from '../api-invokes/get-app-special-series'
 import { GetAppMaintenanceStatus } from '../api-invokes/get-app-maintenance-status'
 import { GetAppInfo } from '../api-invokes/get-app-info'
+import { GetTdsCertificate } from '../api-invokes/tds-certificate'
 
 /**
  * Manages all requests to the API.
@@ -82,6 +83,13 @@ export class Api {
    */
   static async getUser(): Promise<Types.GetUserResult> {
     return new GetUser().invoke()
+  }
+
+  /**
+   * Get the tds certificate
+   */
+  static async getTdsCertificate(payload: any): Promise<Types.APIResult> {
+    return new GetTdsCertificate().invoke(payload)
   }
 
   /**

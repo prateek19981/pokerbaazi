@@ -575,6 +575,7 @@ export const images = {
   'image_pay_yespay': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-yespay-round.png')),
   'image_pay_whatsapp': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/whatsapp-round.png')),
   'image_pay_paytm': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-paytm-round.png')),
+  'image_tds_certificate': getSource(require('../screens/cashier-tds-certificate/assets/tds-certificate.png')),
 }
 
 export const initImages = () => {

@@ -20,6 +20,8 @@ export const env = {
   ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
+  TDS_CERTIFICATE: 'https://nxtgenapiqa.alphabetabox.com/msc',
+
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
 

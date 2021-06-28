@@ -469,6 +469,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         text={translate('accountApi.cashierResponsibleGamingTitle')}
         subText={translate('accountApi.cashierResponsibleGamingSubText')}
       />
+      <SectionCard
+        onPress={() => navigation.navigate('TdsCertificate')}
+        icon={'image_tds_certificate'}
+        text={translate('accountApi.cashierTdsCertificateDownload')}
+        subText={translate('accountApi.cashierTdsCertificateDownloadSubtext')}
+      />
     </>
   )
 

@@ -90,7 +90,9 @@ import {
   LeaderboardInfo,
   SpecialSeries,
   PokerSetTables,
-  SpecialSeriesLeaderboardDetails
+  SpecialSeriesLeaderboardDetails,
+  TdsCertificate,
+  CashierTdsCertificatePreviewModal
 } from '../../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -192,6 +194,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomePrivateGames" component={HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" component={CashierTdsCertificatePreviewModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={HomePrivateGamesShareTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
@@ -226,6 +229,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="TdsCertificate" component={TdsCertificate} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="UserNotifications" component={HomeNotifications}/>
         <LobbyStack.Screen name="CashierBalanceDetails" component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerHandHistory" component={DrawerHandHistory} options={styles.mainScreenConfig}/>
