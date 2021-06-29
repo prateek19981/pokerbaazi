@@ -354,20 +354,28 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 ]}
               />
             )}
-            <Text style={styles.SectionTitleText}>WALLETS</Text>
-            <PayOption
-              onMorePress={() => { navigation.navigate('CashierWalletList') }}
-              optionList={(walletStore.walletsList || []).slice(0, 4)}
-              onOptionPress={(wallet) => { updateSelectedWallet(wallet.code) }}
-              type={'wallet'}
-            />
+            {walletStore?.walletsList?.length > 0 && (
+              <>
+                <Text style={styles.SectionTitleText}>WALLETS</Text>
+                <PayOption
+                  onMorePress={() => { navigation.navigate('CashierWalletList') }}
+                  optionList={(walletStore.walletsList || []).slice(0, 4)}
+                  onOptionPress={(wallet) => { updateSelectedWallet(wallet.code) }}
+                  type={'wallet'}
+                />
+              </>
+            )}
             {cardStore.cardList && cardStore.cardList.length === 0 && cardPaymentMethod('CREDIT / DEBIT CARDS')}
-            <Text style={styles.SectionTitleText}>NET BANKING</Text>
-            <PayOption
-              onMorePress={() => { navigation.navigate('CashierNetBanking') }}
-              optionList={InternetBanking}
-              onOptionPress={onQuickNetBankingIconPress}
-            />
+            {InternetBanking?.length > 0 && (
+              <>
+                <Text style={styles.SectionTitleText}>NET BANKING</Text>
+                <PayOption
+                  onMorePress={() => { navigation.navigate('CashierNetBanking') }}
+                  optionList={InternetBanking}
+                  onOptionPress={onQuickNetBankingIconPress}
+                />
+              </>
+            )}
             <View style={styles.BottomSpace}/>
           </ScrollView>
         </>
