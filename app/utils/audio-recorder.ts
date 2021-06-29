@@ -2,7 +2,7 @@ import AudioRecorderPlayer from 'react-native-audio-recorder-player'
 
 const audioRecorderPlayer = new AudioRecorderPlayer()
 
-const onStartRecord = async (cb) => {
+const onStartRecord = async () => {
   const result = await audioRecorderPlayer.startRecorder()
   audioRecorderPlayer.addRecordBackListener(e => {
     const data = {
@@ -27,16 +27,24 @@ const onStopRecord = async () => {
   console.log(result)
 }
 
+const onStopPlay = async () => {
+  console.log('onStopPlay')
+  audioRecorderPlayer.stopPlayer()
+  audioRecorderPlayer.removePlayBackListener()
+}
+
 const onStartPlay = async () => {
   console.log('onStartPlay')
   const msg = await audioRecorderPlayer.startPlayer()
-  console.log(msg)
   audioRecorderPlayer.addPlayBackListener(e => {
     const data = {
       currentPositionSec: e.currentPosition,
       currentDurationSec: e.duration,
       playTime: audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)),
       duration: audioRecorderPlayer.mmssss(Math.floor(e.duration)),
+    }
+    if (e.currentPosition === e.duration) {
+      onStopPlay()
     }
   })
 }
@@ -47,12 +55,6 @@ const onPausePlay = async () => {
 
 const onResumePlay = async () => {
   await audioRecorderPlayer.resumePlayer()
-}
-
-const onStopPlay = async () => {
-  console.log('onStopPlay')
-  audioRecorderPlayer.stopPlayer()
-  audioRecorderPlayer.removePlayBackListener()
 }
 
 export {
