@@ -229,6 +229,7 @@ const LeaderBoardHeader = types
       updateLeaderBoardupdateNote('')
       updateLeaderBoardupdateDate('')
       updateLeaderBoardinfo('')
+      updateLeaderBoardHowItWorks('')
       updateLeaderBoardTopUsers({})
       updateLeaderBoardUsers([])
       self.isDummyList = false

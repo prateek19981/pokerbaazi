@@ -34,7 +34,7 @@ const ScreenID = 'leaderboards'
 
 export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer(props => {
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
   const [floatView, setFloatView] = useState(true)
   const flatListRef = useRef<FlatList>()
   const [date, setDate] = useState(new Date())
@@ -50,7 +50,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const {
     leaderboardTypeDetails,
     leaderboarduserlist,
-    fetchLeaderBoardUserLists,
     currentUser,
     updateDate,
     updateNote,
@@ -58,12 +57,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     startDate,
     setSelectedLeaderboardListIndex,
     topUsers,
-    resetLeaderboardUser,
-    showDialog,
     lastFilter,
     isPodium,
     howItWorks
-  } = rootStore.LeaderBoardStore
+  } = store.LeaderBoardStore
 
   const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
@@ -121,14 +118,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       (async () => {
         setIsLoading(true)
         const filter = intialFilter()
-        await fetchLeaderBoardUserLists(ScreenID, gameType, filter)
+        await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, filter)
         setIsLoading(false)
       })()
     })
 
     return () => {
       task.cancel()
-      resetLeaderboardUser()
+      store.LeaderBoardStore.resetLeaderboardUser()
     }
   }, [])
 
@@ -188,7 +185,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const getRightComponent = () => (
-    <TouchableOpacity
+    howItWorks ? <TouchableOpacity
       onPress={() => {
         navigation.navigate('SpecialSeriesLeaderboardDetails', {
           name: leaderboardTypeDetails?.name,
@@ -200,6 +197,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     >
       <Icon name="header-question" color={colors.palette.white} size={24} />
     </TouchableOpacity>
+      : null
   )
 
   const onPressSelected = index => {
@@ -239,7 +237,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
+      await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
     })()
     setShow(false)
@@ -253,7 +251,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await fetchLeaderBoardUserLists(ScreenID, gameType, { date: _date })
+      await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, { date: _date })
       setIsLoading(false)
     })()
     setShow(false)
