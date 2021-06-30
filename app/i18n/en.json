@@ -394,8 +394,15 @@
     "doesntWorkInDebugMode": "Does not work in Debug mode"
   },
   "tdsCertificate": {
+    "tdsTitle": "Showing TDS certificates for FY YEAR",
+    "selectDifferentYear": "SELECT DIFFERENT YEAR",
+    "download": "DOWNLOAD",
     "noCertificateFound": "No TDS Certificate Found",
-    "noCertificateFoundDescription": "There is no TDS Certificate available for this Financial year. Please change the filter and try again."
+    "noCertificateFoundDescription": "There is no TDS Certificate available for this Financial year. Please change the filter and try again.",
+    "downloadAll": "DOWNLOAD ALL",
+    "downloadSuccess": "TDS Certificate successfully downloaded",
+    "downloadFailed": "TDS Certificate download failed",
+    "loadFailed": "TDS Certificate loading failed"
   },
   "apiErrorCodes": {
     "422073": {

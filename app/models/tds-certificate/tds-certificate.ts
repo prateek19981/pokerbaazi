@@ -18,7 +18,7 @@ export const TdsCertificate = types
       self.isTdsCertificateLoading = refresh ? self.isTdsCertificateLoading : true
       try {
         const { msg } = yield Api.getTdsCertificate(params)
-        self.certificates = msg.list
+        self.certificates = msg.tdsList
         self.isTdsCertificateLoading = false
 
       } catch (error) {
