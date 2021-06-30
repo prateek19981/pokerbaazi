@@ -122,19 +122,6 @@ const PaymentStore = types
       self.saveCard = status
     }
 
-    const updateDepositingLoader = (status: boolean) => {
-      self.isDepositingCash = status
-    }
-
-    const updateHyperSdkInitiatingLoader = (status: boolean, hasFailed = false) => {
-      self.isHyperSdkInitiating = status
-      if (!status) {
-        self.isHyperSdkInitiateFailed = hasFailed
-      } else {
-        self.isHyperSdkInitiateFailed = false
-      }
-    }
-
     const updateIsDepositValid = (value) => {
       self.isDepositValid = value
     }
@@ -536,9 +523,7 @@ const PaymentStore = types
       preFetchPaymentStatus,
       updateSelectedCardDetail,
       updateTransactionId,
-      updateDepositingLoader,
       setSaveCard,
-      updateHyperSdkInitiatingLoader,
       updateAvailableApps,
       setSelectedUpiApp
     }
