@@ -17,7 +17,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const navigation = useNavigation()
   const rootStore = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod } = rootStore.PaymentStore
   const { walletStore } = paymentMethods
 
   const juspay = Juspay.getInstance()
@@ -32,6 +32,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   }
 
   const onWalletPress = async (wallet) => {
+    updateSelectedPaymentMethod('wallet')
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       const data = await juspay.wallet(orderId, clientAuthToken, wallet.code)

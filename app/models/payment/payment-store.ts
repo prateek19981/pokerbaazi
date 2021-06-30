@@ -101,7 +101,7 @@ const PaymentStore = types
     selectedCardDetail: {},
     saveCard: true,
     availableApps: null,
-    selectedApp: {}
+    lastTransactions: {}
   }))
   .actions((self) => {
 
@@ -112,10 +112,6 @@ const PaymentStore = types
     const updateAvailableApps = (apps = []) => {
       self.availableApps = apps
       setGatewayLoadingStatus(false)
-    }
-
-    const setSelectedUpiApp = (app = {}) => {
-      self.selectedApp = app
     }
 
     const setSaveCard = (status: boolean) => {
@@ -439,13 +435,21 @@ const PaymentStore = types
     })
 
     const clearPaymentState = (isDetailesSubmitted) => {
+      self.lastTransactions = {
+        ...self.lastTransactions,
+        [self.juspayOrderInfo.orderId]: {
+          timestamp: +new Date(),
+          appliedDepositCode: self.appliedDepositCode,
+          amount: self.amount,
+          selectedPaymentMethod: self.selectedPaymentMethod
+        }
+      }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
       self.isNewUpiAdded = false
       self.isNewCardAdded = false
       self.selectedWallet = ''
       self.juspayOrderInfo.clientTokenExpiry = 0
-      self.selectedApp = {}
       if (isDetailesSubmitted) {
         updateAppliedDepositCode('')
       }
@@ -459,6 +463,13 @@ const PaymentStore = types
         const result = yield Api.getPaymentStatus(payload)
         result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
+        self.lastTransactions = {
+          ...self.lastTransactions,
+          [self.paymentParameters.txnid]: {
+            ...self.lastTransactions[self.paymentParameters.txnid],
+            paymentStatusInfo: self.paymentStatusInfo
+          }
+        }
         self.isGettingPaymentStatus = false
       } catch (error) {
         Sentry.log(`Get payment status error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
@@ -525,7 +536,6 @@ const PaymentStore = types
       updateTransactionId,
       setSaveCard,
       updateAvailableApps,
-      setSelectedUpiApp
     }
   })
 

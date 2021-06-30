@@ -1,19 +1,28 @@
 import React, { useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { LoadProgress, LottieView, ScreenHeader } from '@components'
+import { LoadProgress, LottieView, ScreenHeader, CardView } from '@components'
 import { styles } from './cashier-payment-status.styles'
 import { useStores } from '@models'
 import paymentFailed from './assets/payment-failed.json'
 import paymentSucces from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
 import { useNavigation } from '@react-navigation/native'
-
+import PaymentReciet from './assets/payment-transfer-failed.svg'
+import { convertNumberToCommasKLC } from '@utils'
+import { URL } from '../static-screen-urls'
 const ScreenID = 'Cashier.PaymentStatus'
 
 enum PAYEMTN_STATUS {
   SUCESS = 'success',
   FAILED = 'failed'
+}
+
+const paymentMethods = {
+  card: 'Card',
+  upi: 'UPI',
+  netbanking: 'Net Banking',
+  wallet: 'Wallet'
 }
 
 const getLottieSource = (status) => {
@@ -27,7 +36,18 @@ const getLottieSource = (status) => {
 export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
+  const {
+    amount,
+    fetchPaymentStatus,
+    isGettingPaymentStatus,
+    paymentStatusInfo,
+    paymentStatusRetryCount,
+    preFetchPaymentStatus,
+    paymentParameters,
+    lastTransactions,
+    updateAppliedDepositCode
+  } = rootStore.PaymentStore
+  const { selectedPaymentMethod, appliedDepositCode } = lastTransactions[paymentParameters.txnid] || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
@@ -49,7 +69,20 @@ export const CahierPaymentStatus = observer(() => {
   }
 
   const onTryAgain = () => {
+    updateAppliedDepositCode(appliedDepositCode)
+    navigation.navigate('CashierAddCash')
+  }
+
+  const onToCashier = () => {
     navigation.navigate('Cashier')
+  }
+
+  const goToFaq = () => {
+    navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'FAQs' })
+  }
+
+  const goToSupport = () => {
+    navigation.navigate('BrowserView', { uri: URL.SUPPORT, title: 'Need Help' })
   }
 
   const onGotoLobby = () => {
@@ -67,9 +100,34 @@ export const CahierPaymentStatus = observer(() => {
         <LoadProgress visible={true}/>
       ) : (
         <View style={styles.FullFlex}>
-          <View style={styles.CenterFlex}>
-            <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
-          </View>
+          {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
+            <View style={styles.CenterFlex}>
+              <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
+            </View>
+          ) : (
+            <View style={styles.Container}>
+              <CardView style={styles.RefernceCard}>
+                <PaymentReciet/>
+                <Text style={styles.IdText}>{`Reference ID - ${paymentParameters.txnid}`}</Text>
+                {![PAYEMTN_STATUS.SUCESS, PAYEMTN_STATUS.FAILED].includes(paymentStatus) && (
+                  <Text style={styles.PendingText}>It might take 2-3 hours for the payment to be processed.</Text>
+                )}
+              </CardView>
+              <CardView style={styles.PaymentInfoContainer}>
+                {[
+                  { title: 'Net Amount', value: `₹${convertNumberToCommasKLC(amount, false, true)}` },
+                  { title: 'Deposit Method', value: paymentMethods[selectedPaymentMethod] }
+                ].map((item, index) => {
+                  return (
+                    <View key={`info-${index}`} style={[styles.InfoWrapper, index !== 0 && styles.Border]}>
+                      <Text style={styles.Title}>{item.title}</Text>
+                      <Text style={styles.Value}>{item.value}</Text>
+                    </View>
+                  )
+                })}
+              </CardView>
+            </View>
+          )}
           {(paymentStatus === PAYEMTN_STATUS.SUCESS && !!depositCode) && (
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
@@ -102,17 +160,22 @@ export const CahierPaymentStatus = observer(() => {
           )}
           <View style={styles.ButtonWrapper}>
             {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
-              <TouchableOpacity onPress={onStratPlaying} style={styles.StartPlayingButton}>
-                <Text style={styles.StartPlayingText}>START PLAYING</Text>
+              <TouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
+                <Text style={styles.LobbyButtonText}>CASHIER</Text>
               </TouchableOpacity>
             ) : (
               <>
-                <TouchableOpacity onPress={onTryAgain} style={styles.StartPlayingButton}>
-                  <Text style={styles.StartPlayingText}>TRY AGAIN</Text>
+                <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
+                  <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'NEED HELP ?'}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={onGotoLobby} style={styles.LobbyButton}>
-                  <Text style={styles.LobbyButtonText}>LOBBY</Text>
-                </TouchableOpacity>
+                <View style={{ flexDirection: 'row', marginTop: 15 }}>
+                  <TouchableOpacity onPress={goToFaq} style={[styles.LobbyButton, styles.FullFlex]}>
+                    <Text style={styles.LobbyButtonText}>View FAQs</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={[styles.LobbyButton, styles.LeftSpace, styles.FullFlex]}>
+                    <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Need Help ?' : 'Cashier'}</Text>
+                  </TouchableOpacity>
+                </View>
               </>
             )}
           </View>

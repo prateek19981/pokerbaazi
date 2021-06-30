@@ -92,7 +92,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     setError,
     juspayCustomerId,
     availableApps,
-    setSelectedUpiApp,
     updateAvailableApps,
     updateTransactionId
   } = rootStore.PaymentStore
@@ -156,6 +155,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onNetBankingPress = async (bank) => {
+    updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     await onDeposit(async (clientAuthToken, orderId) => {
       const data = await juspay.netBanking(orderId, clientAuthToken, bank.code)
       return data
@@ -163,6 +163,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onWalletPress = async (wallet) => {
+    updateSelectedPaymentMethod(PaymentMethods.WALLET)
     await onDeposit(async (clientAuthToken, orderId) => {
       const data = await juspay.wallet(orderId, clientAuthToken, wallet.code)
       return data
@@ -170,6 +171,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onSavedCardPay = async (card) => {
+    updateSelectedPaymentMethod(PaymentMethods.CARD)
     await onDeposit(async (clientAuthToken, orderId) => {
       const data = await juspay.savedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
       return data
@@ -177,6 +179,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onAvailableAppUpiPress = async (app) => {
+    updateSelectedPaymentMethod(PaymentMethods.UPI)
     await onDeposit(async (clientAuthToken, orderId) => {
       const data = await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
       return data

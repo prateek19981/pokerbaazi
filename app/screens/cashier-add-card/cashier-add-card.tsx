@@ -47,6 +47,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     showDialog,
     depositCash,
     selectedPaymentMode,
+    updateSelectedPaymentMethod
   } = rootStore.PaymentStore
 
   const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
@@ -93,6 +94,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       }
 
       await onDeposit(async (clientAuthToken, orderId) => {
+        updateSelectedPaymentMethod('card')
         const data = await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
         return data
       })
