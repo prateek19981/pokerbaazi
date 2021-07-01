@@ -34,7 +34,7 @@ export function useActivateLegacyUser() {
     })
   }
 
-  const update = (creds, userInfo, otp: string) => {
+  const update = (creds, userInfo, otp: string, extras?) => {
     const payload: ActivateUpdate = {
       'userKey': creds.userKey,
       'pass': creds.pass,
@@ -51,6 +51,7 @@ export function useActivateLegacyUser() {
         'email': userInfo.email,
       },
     }
+    if (extras) payload.extras = extras
     updateActivateLegacyUser(payload).subscribe({
       error(err) {
         // console.error(err.errCode, err.errMessage)

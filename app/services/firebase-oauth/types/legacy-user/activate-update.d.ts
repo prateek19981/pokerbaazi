@@ -17,6 +17,75 @@ export type ActivateUpdate = {
    * temp value to be used further transaction
    */
   'nonce': string;
+  'extras'?: {
+    /**
+     * Device ID's unique fingerprint, form which user is communicating through
+     */
+    'device_fingerprint'?: string;
+    /**
+     * 7 default value
+     */
+    'app_type': number;
+    /**
+     * Brower agent, from which the user is accessing the site
+     */
+    'browser_name'?: string;
+    /**
+     * Size of a device screen
+     */
+    'screen_size'?: string;
+    /**
+     * OS of the user's device
+     */
+    'operating_system'?: string;
+    /**
+     * The device user is using to access site, 1 default.
+     */
+    'device_type': string;
+    /**
+     * branch finger print id from branch.io
+     */
+    'branch_fingerprint_id'?: string;
+    /**
+     * promo code during sign up
+     */
+    'sign_up_code'?: string;
+    /**
+     * partner id from promo
+     */
+    'partner_id'?: number;
+    /**
+     * promo campaign id from promo code
+     */
+    'promocampId'?: number;
+    /**
+     * 0 for default
+     */
+    'reg_type_id'?: number;
+    /**
+     * User device model
+     */
+    'device_model'?: string;
+    /**
+     * Package version
+     */
+    'pack_version'?: string;
+    /**
+     * Build version
+     */
+    'build_version'?: string;
+    'utm_data'?: {
+      'AD_PARTNER'?: string;
+      'AD_SET'?: string;
+      'AD_NAME'?: string;
+      'CUSTOMER_PLACEMENT'?: string;
+      'SOURCE'?: string;
+      'CHANNEL'?: string;
+      'CAMPAIGN'?: string;
+      [k: string]: unknown;
+    };
+    [k: string]: unknown;
+  };
 } & (
   | {
       /**
