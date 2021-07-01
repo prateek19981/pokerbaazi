@@ -5,6 +5,7 @@ export interface PokerModalChatComponentProps {
   onSendPress: (msg: string) => Promise<void>
   chatHistory: any
   renderContent: boolean
+  users: any
 }
 
 export interface PokerModalChatProps {

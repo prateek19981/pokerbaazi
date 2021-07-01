@@ -192,4 +192,8 @@ export const styles = StyleSheet.create({
   InvertedEmptyListComponent: {
     transform: [{ scaleY: -1 }],
   } as ViewStyle,
+
+  TagText: {
+    color: colors.palette.white
+  }
 })

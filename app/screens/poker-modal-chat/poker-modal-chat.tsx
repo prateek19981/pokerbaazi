@@ -20,6 +20,7 @@ import { translate } from '../../i18n'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const chatOptions = ({ item, index }) => {
   return (
@@ -69,22 +70,22 @@ interface ChatItemProps {
   isSelf: boolean
 }
 
-const ChatItem = memo((props: ChatItemProps) => {
-  const { avatarId, username, message, isSelf } = props
-  const translateX = useRef(new Animated.Value(0)).current
-
-  const getAvatarIcon = avatarId => {
-    avatarId = parseInt(avatarId)
-    if (avatarId) {
-      if (avatarId > 0 && avatarId <= 25) {
-        return 'avatar-' + avatarId
-      } else {
-        return 'avatar-1'
-      }
+const getAvatarIcon = avatarId => {
+  avatarId = parseInt(avatarId)
+  if (avatarId) {
+    if (avatarId > 0 && avatarId <= 25) {
+      return 'avatar-' + avatarId
     } else {
       return 'avatar-1'
     }
+  } else {
+    return 'avatar-1'
   }
+}
+
+const ChatItem = memo((props: ChatItemProps) => {
+  const { avatarId, username, message, isSelf } = props
+  const translateX = useRef(new Animated.Value(0)).current
 
   const onGestureEvent = useRef(({ nativeEvent }) => {
     if (nativeEvent.translationX > 0) {
@@ -126,10 +127,11 @@ const ChatItem = memo((props: ChatItemProps) => {
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
-    const { onHide, onSendPress, chatHistory, renderContent } = props
+    const { onHide, onSendPress, chatHistory, users, renderContent } = props
 
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
+    const userSheetRef = useRef(null)
     const inputText = useRef('')
     const chatInputRef = useRef<TextInput>(null)
     const chatList = useRef<FlatList<any>>(null)
@@ -137,10 +139,11 @@ const PokerModalChatComponent = memo(
     const checkBoxRef = useRef([]).current
     const actionModalRef = useRef(false)
     const optionModalRef = useRef(false)
+    const usersModalRef = useRef(false)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
-
+    console.log(users, 'users')
     const closeActionSheet = () => {
       actionModalRef.current = false
       if (!actionSheetRef?.current) {
@@ -179,6 +182,23 @@ const PokerModalChatComponent = memo(
       }
       optionSheetRef.current && optionSheetRef.current.show()
       Keyboard.dismiss()
+    }
+
+    const openUserSheet = () => {
+      usersModalRef.current = true
+      if (!userSheetRef?.current) {
+        Sentry.log(`Screen: poker-modal-chat, method: openUserSheet, ref: userSheetRef, refValue: ${userSheetRef}`)
+      }
+      userSheetRef.current && userSheetRef.current.show()
+
+    }
+
+    const closeUserSheet = () => {
+      usersModalRef.current = false
+      if (!userSheetRef?.current) {
+        Sentry.log(`Screen: poker-modal-chat, method: closeUserSheet, ref: userSheetRef, refValue: ${userSheetRef}`)
+      }
+      userSheetRef.current && userSheetRef.current.hide()
     }
 
     const toggleOptionSheet = () => {
@@ -283,6 +303,26 @@ const PokerModalChatComponent = memo(
       )
     }
 
+    const renderUsers = ({ item, index }) => (
+      <TouchableOpacity
+        activeOpacity={1}
+        style={[styles.ChatPhrasesContainer, { justifyContent: 'flex-start' },
+          (users.length === index + 1) && styles.ChatOptionsBottomRadius,
+          (index === 0) && styles.ChatOptionsTopRadius]}
+        onPress={ () => {
+          if (chatInputRef.current) {
+            chatInputRef.current.setNativeProps({ text: `${inputText.current}@${item.username} ` })
+            chatInputRef.current.focus()
+          }
+          onChangeText(`${inputText.current}@${item.username} `)
+          closeUserSheet()
+        }}
+      >
+        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={[styles.AvatarStyle, { marginTop: 0 }]} />
+        <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.username} </Text>
+      </TouchableOpacity>
+    )
+
     const renderItem = useRef(({ item }) => {
       const { avatarId, username: name, message } = item
       const isSelf = name === username
@@ -324,6 +364,9 @@ const PokerModalChatComponent = memo(
         />
         <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
           <View style={styles.InputContainer}>
+            <TouchableOpacity activeOpacity={0.5} onPress={openUserSheet}>
+              <Text style={styles.TagText}>@</Text>
+            </TouchableOpacity>
             <TextInput
               ref={chatInputRef}
               onFocus={closeSheet}
@@ -394,6 +437,26 @@ const PokerModalChatComponent = memo(
             style={styles.ChatPhrasesFooter}
           />
         </SwipeModal>
+        <SwipeModal
+          ref={userSheetRef}
+          animationOffset={-500}
+          onBackdropPress={closeUserSheet}
+          backdropColor={colors.palette.transparent}
+          showHeader={false}
+          modalStyle={styles.ModalSheetStyle}
+          containerStyle={styles.CloseOptionModal}
+        >
+          <FlatList
+            data={users}
+            scrollEnabled={false}
+            keyExtractor={item => item.label}
+            renderItem={renderUsers}
+            getItemLayout={getChatOptionItemLayout}
+            ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
+            ListFooterComponent={() => <CancelButton onCancel={closeUserSheet} />}
+            style={styles.ChatPhrasesFooter}
+          />
+        </SwipeModal>
       </View>
     )
 
@@ -432,10 +495,10 @@ const PokerModalChatComponent = memo(
 export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const store = useStores()
   const chatModalRef = useRef(null)
-  const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[]}>({ loaded: false, chatMessages: [] })
+  const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[], users: []}>({ loaded: false, chatMessages: [], users: [] })
 
   const addMessage = useRef(gameState => {
-    setData({ loaded: true, chatMessages: gameState?.state?.chatMessages || [] })
+    setData({ loaded: true, chatMessages: gameState?.state?.chatMessages || [], users: gameState?.state?.userSeats || [] })
   }).current
 
   const show = (gameState) => {
@@ -462,7 +525,7 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }).current
 
   const onHide = () => {
-    setData({ loaded: false, chatMessages: [] })
+    setData({ loaded: false, chatMessages: [], users: [] })
   }
 
   useImperativeHandle(ref, () => ({ show, hide, addMessage }))
@@ -472,6 +535,7 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
       ref={chatModalRef}
       onHide={onHide}
       chatHistory={data.chatMessages}
+      users={data.users}
       onSendPress={onSendPress}
       renderContent={data.loaded}
     />
