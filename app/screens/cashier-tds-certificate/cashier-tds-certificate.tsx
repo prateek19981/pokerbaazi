@@ -17,7 +17,7 @@ import { CachesDirectoryPath } from 'react-native-fs'
 import { SnackbarStatusEnum } from '../../models/constants'
 import { Sentry } from '@services'
 
-const screenId = 'TdsCertificate'
+const screenId = 'CashierTdsCertificate'
 
 const sessions = getLastFourSession()
 
@@ -27,7 +27,7 @@ const customProps = {
   dropDownWidth: 120,
 }
 
-export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(props => {
+export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(props => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -39,11 +39,11 @@ export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = obse
   const [financialYear, setFinancialYear] = useState(sessions[0])
   const [isDownloading, setDownloading] = useState(false)
 
-  const { certificates, isTdsCertificateLoading } = store.TdsCertificate
+  const { certificates, isTdsCertificateLoading } = store.TdsCertificateStore
 
   const fetchCertificate = useRef(async(financialYear: string, isRefreshing: boolean) => {
     loaderOpacityList.forEach(loaderOpacity => loaderOpacity.setValue(1))
-    await store.TdsCertificate.fetch(financialYear, isRefreshing)
+    await store.TdsCertificateStore.fetchCertificates(financialYear, isRefreshing)
   }).current
 
   const onRefresh = async() => {

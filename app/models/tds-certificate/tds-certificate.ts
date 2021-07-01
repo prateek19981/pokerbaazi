@@ -1,15 +1,14 @@
 import { Api } from '../../services/account-api/network/api'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-export const TdsCertificate = types
-  .model({
-  }).volatile(self => ({
+export const TdsCertificateModel = types
+  .model('TdsCertificateModel').volatile(self => ({
     certificates: [],
     isTdsCertificateLoading: true,
     errorMessage: ''
   }))
   .actions(self => ({
-    fetch: flow(function*(financialYear, refresh) {
+    fetchCertificates: flow(function*(financialYear, refresh) {
 
       const params = [{
         key: 'financial_year', value: financialYear
