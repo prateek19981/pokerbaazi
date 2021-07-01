@@ -10,6 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
+import { Juspay } from '@services'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
 const MAX_CARD_NUMBER_LENGTH = 23
@@ -28,33 +29,35 @@ export interface AddCardProps {
 }
 
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((props) => {
-  const { onDeposit = () => {} } = props.route?.params || {}
   const rootStore = useStores()
   const navigation = useNavigation()
+  const juspay = Juspay.getInstance()
+
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
+  const [saveCard, setSaveCard] = useState(true)
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
+  const [depositInProcess, setDepositProcessStatus] = useState(false)
+
   const {
-    addNewCard,
-    updateNewCardStatus,
-    updateSelectedCardCVV,
     amount,
     showDialog,
-    updateSelectedPaymentMethod,
     depositCash,
-    isDepositingCash,
     selectedPaymentMode,
-    setSaveCard,
-    saveCard,
+    updateSelectedPaymentMethod
   } = rootStore.PaymentStore
 
-  const paymentThroughCard = () => {
-    updateNewCardStatus(true)
-    updateSelectedPaymentMethod('card')
-    onDeposit()
+  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+    Keyboard.dismiss()
+    setDepositProcessStatus(true)
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
+    if (clientTokenExpiry > +new Date() && orderId) {
+      const juspayResponse = await cb(clientAuthToken, orderId)
+    }
+    setDepositProcessStatus(false)
   }
 
   const onSubmit = async () => {
@@ -89,9 +92,12 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
         name: 'temp',
         cvv: String(cvv)
       }
-      addNewCard(card)
-      updateSelectedCardCVV(card.cvv)
-      paymentThroughCard()
+
+      await onDeposit(async (clientAuthToken, orderId) => {
+        updateSelectedPaymentMethod('card')
+        const data = await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
+        return data
+      })
     }
   }
 
@@ -159,7 +165,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
-      {isDepositingCash && (
+      {depositInProcess && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>

@@ -76,6 +76,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.greyFC,
+    textAlign: 'center'
   },
 
   CertificateInfo: {
@@ -177,5 +178,16 @@ export const styles = StyleSheet.create({
   PdfView: {
     height: '100%',
     width: '100%'
+  },
+
+  LoaderContainer: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white
   }
 })

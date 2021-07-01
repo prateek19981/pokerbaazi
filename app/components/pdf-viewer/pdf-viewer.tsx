@@ -8,8 +8,9 @@ export const PdfViewer = (props: PdfViewerProps) => {
   const {
     resource,
     style,
-    onLoad = () => null
+    onLoad,
+    onError,
   } = props
 
-  return <PDFView onLoad={onLoad} resource={resource} style={[styles.viewer, style]} />
+  return <PDFView onLoad={onLoad} resource={resource} style={[styles.viewer, style]} onError={onError}/>
 }

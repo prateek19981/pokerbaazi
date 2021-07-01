@@ -23,14 +23,18 @@ export class GetTdsCertificate implements BaseApiHandler {
 
   transformResponse = (res) => {
     const { response } = res
-    const translatedData = { list: [] }
+    const msg = { tdsList: [] }
 
-    if (!response) {
-      return translatedData
+    if (res?.response?.data?.list?.length) {
+      res.response.data.list.forEach(tdsItem => {
+        msg.tdsList.push({
+          financialYear: tdsItem.financial_year,
+          quarter: parseInt(tdsItem.quarter.replace('Q', '')),
+          tdsUri: tdsItem.doc_uri,
+        })
+      })
     }
-
-    translatedData.list = response.data.list || []
-
-    return translatedData
+    msg.tdsList.sort((item1, item2) => item1.quarter - item2.quarter)
+    return msg
   }
 }

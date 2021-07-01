@@ -17,6 +17,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 import { colors, Icon } from '@theme'
 import { payLogoImageName } from '../cashier-add-cash-method/constants'
+import { Juspay } from '@services'
 
 export interface AddUpiProps {
   route?: any
@@ -26,43 +27,42 @@ const ScreenId = 'Cashier.AddUpi'
 const ITEM_HEIGHT = 56
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((props) => {
-  const { onDeposit = () => {} } = props.route?.params || {}
   const rootStore = useStores()
   const navigation = useNavigation()
+  const juspay = Juspay.getInstance()
+
   const [vpa, setVpa] = useState('')
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
-  const {
-    amount,
-    addNewUpi,
-    updateNewUpiStatus,
-    updateSelectedPaymentMethod,
-    depositCash,
-    isDepositingCash,
-    setSelectedUpiApp,
-    availableApps
-  } = rootStore.PaymentStore
+  const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const paymentThroughUpi = () => {
-    updateNewUpiStatus(true)
-    updateSelectedPaymentMethod('upi')
-    setSelectedUpiApp({})
-    onDeposit()
+  const { amount, depositCash, availableApps, updateSelectedPaymentMethod } = rootStore.PaymentStore
+
+  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+    Keyboard.dismiss()
+    setDepositProcessStatus(true)
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
+    if (clientTokenExpiry > +new Date() && orderId) {
+      const juspayResponse = await cb(clientAuthToken, orderId)
+    }
+    setDepositProcessStatus(false)
   }
 
-  const onUPIIntent = (app) => {
-    setSelectedUpiApp(app)
-    Keyboard.dismiss()
+  const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
-    onDeposit()
+    await onDeposit(async (clientAuthToken, orderId) => {
+      const data = await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
+      return data
+    })
   }
 
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
-      addNewUpi(vpa)
-      // updateNewUpiStatus(true)
-      // navigation.goBack()
-      paymentThroughUpi()
+      updateSelectedPaymentMethod('upi')
+      await onDeposit(async (clientAuthToken, orderId) => {
+        const data = await juspay.upiCollect(orderId, clientAuthToken, vpa)
+        return data
+      })
     } else {
       setErrorMsgForVPA('Invalid UPI ID!')
     }
@@ -87,7 +87,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
             <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
             <Text style={styles.UpiAppName}>{appName}</Text>
           </View>
-          <TouchableOpacity style={styles.QuickPayButton} onPress={() => onUPIIntent(item)}>
+          <TouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
             <Text style={styles.QuickPayButtonText}>Pay</Text>
           </TouchableOpacity>
         </View>
@@ -98,7 +98,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add UPI'} />
-      {isDepositingCash && (
+      {depositInProcess && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>

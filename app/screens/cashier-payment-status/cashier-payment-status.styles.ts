@@ -7,11 +7,77 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  Container: {
+    flex: 1,
+    alignSelf: 'center',
+    marginTop: 12
+  } as ViewStyle,
+
   CenterFlex: {
     flex: 1,
     justifyContent: 'center',
     alignSelf: 'center'
   } as ViewStyle,
+
+  RefernceCard: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    // alignSelf: 'center',
+    paddingTop: 20,
+    paddingBottom: 15,
+    width: Device.screenWidth - 30,
+    marginBottom: 15
+  } as ViewStyle,
+
+  PaymentInfoContainer: {
+    width: Device.screenWidth - 30,
+    marginBottom: 15,
+    paddingHorizontal: 11,
+    paddingVertical: 7
+  } as ViewStyle,
+
+  InfoWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 8
+  } as ViewStyle,
+
+  Border: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.palette.greyA2
+  } as ViewStyle,
+
+  Title: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.greyFC,
+  } as TextStyle,
+
+  Value: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.black933,
+  } as TextStyle,
+
+  IdText: {
+    marginTop: 8,
+    fontFamily: fonts.bold,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.blue67,
+  } as TextStyle,
+
+  PendingText: {
+    marginTop: 3,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.whiteAD,
+    marginHorizontal: 50,
+    textAlign: 'center'
+  } as TextStyle,
 
   LottieView: {
     height: Device.horizontalScale(360),
@@ -21,7 +87,6 @@ export const styles = StyleSheet.create({
   ButtonWrapper: {
     marginBottom: Device.verticalScale(40),
     marginHorizontal: 30,
-    flexDirection: 'row'
   } as ViewStyle,
 
   SuccessInfoContainer: {
@@ -35,12 +100,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StartPlayingButton: {
-    height: 50,
+    height: 35,
     backgroundColor: colors.palette.blue67,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1
   } as ViewStyle,
 
   OfferText: {
@@ -81,25 +145,28 @@ export const styles = StyleSheet.create({
 
   StartPlayingText: {
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
 
   LobbyButton: {
-    height: 50,
+    height: 35,
     backgroundColor: colors.palette.transparent,
     borderWidth: 1,
     borderColor: colors.palette.blue67,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
+    // flex: 1,
+  } as ViewStyle,
+
+  LeftSpace: {
     marginLeft: 12
   } as ViewStyle,
 
   LobbyButtonText: {
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 12,
     color: colors.palette.blue67
   } as TextStyle,
 })

@@ -61,7 +61,7 @@ import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
 import { OtpModel } from '../otp'
-import { TdsCertificate } from '../tds-certificate/tds-certificate'
+import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -105,7 +105,7 @@ const rootStoreProps = {
   TwoStepStatusStore: types.optional(TwoFactorStore, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
   OtpStore: types.optional(OtpModel, {}),
-  TdsCertificate: types.optional(TdsCertificate, {}),
+  TdsCertificateStore: types.optional(TdsCertificateModel, {}),
 }
 
 const rootStoreVolatileProps = (self) => ({

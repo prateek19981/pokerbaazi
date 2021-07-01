@@ -91,7 +91,7 @@ import {
   SpecialSeries,
   PokerSetTables,
   SpecialSeriesLeaderboardDetails,
-  TdsCertificate,
+  CashierTdsCertificate,
   CashierTdsCertificatePreviewModal
 } from '../../screens'
 
@@ -229,7 +229,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="TdsCertificate" component={TdsCertificate} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierTdsCertificate" component={CashierTdsCertificate} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="UserNotifications" component={HomeNotifications}/>
         <LobbyStack.Screen name="CashierBalanceDetails" component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerHandHistory" component={DrawerHandHistory} options={styles.mainScreenConfig}/>

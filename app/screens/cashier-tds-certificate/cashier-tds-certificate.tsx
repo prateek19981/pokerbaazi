@@ -1,22 +1,23 @@
-import * as React from 'react'
-import { useEffect, useState, useRef } from 'react'
-import { TouchableOpacity, View, Text, RefreshControl } from 'react-native'
+import React, { useEffect, useState, useRef } from 'react'
+import { TouchableOpacity, View, Text, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CardView, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader } from '@components'
-import { styles } from './cashier-tds-cetificate.style'
-import { useStores } from '@models'
-import { FlatList, TextInput } from 'react-native-gesture-handler'
-import { colors } from '@theme'
-import { Tooltip } from '../../components/tooltip/tooltip'
-import { useNavigation } from '@react-navigation/core'
-import { images, getLastFourSession, yearlyQuaters } from '@utils'
-import { translate } from '@translate'
 import { zip } from 'react-native-zip-archive'
 import * as RNFS from 'react-native-fs'
+import { useNavigation } from '@react-navigation/core'
 
-const ScreenID = 'TdsCertificate'
+import { Button, CardView, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
+import { images, getLastFourSession, yearlyQuaters, RNShare, Device } from '@utils'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { colors } from '@theme'
 
-export interface TdsCertificateProps {}
+import { styles } from './cashier-tds-cetificate.style'
+import { TdsCertificateProps } from './cashier-tds-certificate.props'
+import { CachesDirectoryPath } from 'react-native-fs'
+import { SnackbarStatusEnum } from '../../models/constants'
+import { Sentry } from '@services'
+
+const screenId = 'CashierTdsCertificate'
 
 const sessions = getLastFourSession()
 
@@ -26,150 +27,183 @@ const customProps = {
   dropDownWidth: 120,
 }
 
-export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(props => {
-  const rootStore = useStores()
+export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(props => {
+  const store = useStores()
   const navigation = useNavigation()
-  const downloadButtonRef = useRef([]).current
-  const allDownloadButtonRef = useRef(null)
-  const [isRefreshing, setRefreshing] = useState(false)
-  const tooltipRef = useRef(null)
-  const downloadedSourcePathsRef = useRef([])
-  const financialYear = useRef(sessions[0])
-  const { certificates, isTdsCertificateLoading } = rootStore.TdsCertificate
 
-  const fetchCertificate = useRef(async(financialYear: string, isRefreshing: boolean) => {
-    await rootStore.TdsCertificate.fetch(financialYear, isRefreshing)
+  const loaderOpacityList = useRef(new Array(4).fill(0).map(_ => new Animated.Value(0))).current
+  const tooltipRef = useRef(null)
+  const loaderRef = useRef(null)
+
+  const [isRefreshing, setRefreshing] = useState(false)
+  const [financialYear, setFinancialYear] = useState(sessions[0])
+  const [isDownloading, setDownloading] = useState(false)
+
+  const { certificates, isTdsCertificateLoading } = store.TdsCertificateStore
+
+  const fetchCertificate = useRef(async(financialYear: string) => {
+    loaderOpacityList.forEach(loaderOpacity => loaderOpacity.setValue(1))
+    await store.TdsCertificateStore.fetchCertificates(financialYear)
   }).current
 
-  useEffect(() => {
-    fetchCertificate(financialYear.current, false)
-  }, [])
-
   const onRefresh = async() => {
+    setRefreshing(true)
+    await fetchCertificate(financialYear)
+    setRefreshing(false)
+  }
+
+  const showDownloadSuccess = () => {
+    const snackbarData = { id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'tdsCertificate.downloadSuccess' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const showDownloadFailed = () => {
+    const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'tdsCertificate.downloadFailed' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const getFilePath = (fileName: string, extension: 'pdf'|'zip', toCache?: boolean) => {
+    const basePath = toCache ? RNFS.CachesDirectoryPath : RNFS.DownloadDirectoryPath
+    return `${basePath}/PokerBaazi-${financialYear}_${fileName}.${extension}`
+  }
+
+  const downloadCertificate = async (fromUrl: string, toFile?: string) => {
     try {
-      setRefreshing(true)
-      await fetchCertificate(financialYear.current, true)
-    } finally {
-      setRefreshing(false)
+      const result = await RNFS.downloadFile({ fromUrl, toFile, background: true }).promise
+      return { ...result, toFile }
+    } catch (error) {
+      Sentry.log(`TDS certificate download - ${error}`)
+    }
+    return null
+  }
+
+  const saveFile = async (filePath: string) => {
+    const regex = /(?:\.([^.]+))?$/
+    const fileType = regex.exec(filePath)[1]
+    const options = {
+      message: 'Save',
+      title: 'TDS Certificate',
+      url: filePath,
+      type: fileType,
+      saveToFiles: true
+    }
+    const result = await RNShare.open(options)
+  }
+
+  const saveCertificate = async ({ tdsUri, quarter }) => {
+    const toFile = getFilePath(`Q${quarter}`, 'pdf', Device.isIOS)
+    const downloadedResponse = await downloadCertificate(tdsUri, toFile)
+
+    if (downloadedResponse?.statusCode === 200) {
+      if (Device.isAndroid) {
+        showDownloadSuccess()
+      } else {
+        try {
+          await saveFile(toFile)
+          await RNFS.unlink(toFile)
+          showDownloadSuccess()
+        } catch ({ error }) {
+          if (error?.domain === 'CANCELLED') {
+            showDownloadFailed()
+          }
+        }
+      }
+    } else {
+      showDownloadFailed()
     }
   }
 
-  const getPdfSourcePath = (fileName: string, fileExtention: string) => {
-    const DownloadDir = RNFS.DownloadDirectoryPath
-    const sourcePath = `${DownloadDir}/${financialYear.current}-${fileName}.${fileExtention}`
-    return sourcePath
+  const saveAllCertificates = () => {
+    setDownloading(true)
+    const promises = certificates.map((certificate: any) => {
+      const toFile = getFilePath(`Q${certificate.quarter}`, 'pdf', true)
+      return downloadCertificate(certificate.tdsUri, toFile)
+    })
+
+    // Wait for the completion of all files download
+    Promise.all(promises).then(async (result: any[]) => {
+      const targetPath = getFilePath('tds-certificates', 'zip', Device.isIOS)
+      const sourcePaths = result.map(item => item.toFile)
+      try {
+        // Wrap all the files in a zip file
+        const zipPath = await zip(sourcePaths, targetPath)
+        if (Device.isAndroid) {
+          showDownloadSuccess()
+        } else {
+          await saveFile(zipPath)
+          await RNFS.unlink(zipPath)
+          showDownloadSuccess()
+        }
+      } catch (error) {
+        Sentry.log(`TDS certificate zip - ${error}`)
+        showDownloadFailed()
+      }
+      sourcePaths.forEach(tdsCertificatePath => RNFS.unlink(tdsCertificatePath))
+      setDownloading(false)
+    }).catch(error => {
+      Sentry.log(`TDS certificate download - ${error}`)
+      showDownloadFailed()
+    })
+
+  }
+  const tooltipToggle = () => {
+    tooltipRef.current.toggleTooltip()
   }
 
-  const downloadCertificate = async(url: string, quarter: string) => {
-
-    const sourcePath = getPdfSourcePath(quarter, 'pdf')
-
-    downloadButtonRef[quarter].setNativeProps({ text: 'Downloading...' })
-
-    return new Promise((resolve, reject) => {
-
-      RNFS.downloadFile({
-        fromUrl: url,
-        toFile: sourcePath,
-        progress: () => null,
-        background: true,
-        progressDivider: 1,
-      }).promise.then(() => {
-        downloadedSourcePathsRef.current.push(sourcePath)
-        downloadButtonRef[quarter].setNativeProps({ text: 'Download' })
-        resolve(`Downloaded ${quarter}`)
-      }).catch(e => {
-        downloadButtonRef[quarter].setNativeProps({ text: 'Download' })
-        reject(e)
-      })
-    })
-  }
-
-  const deleteExistedFile = (path) => {
-    return new Promise((resolve, reject) => {
-      RNFS.unlink(path).then(() => {
-        resolve('file deleted')
-      })
-        .catch((err) => {
-          reject(err)
-        })
-    })
-  }
-
-  const deleteFileIfZipfileCreated = () => {
-    const promises = downloadedSourcePathsRef.current.map((filePath: string) => {
-      return deleteExistedFile(filePath).then()
-    })
-
-    Promise.all(promises).then(() => {
-      console.log('All files deleted successfully.')
-    })
-  }
-
-  const downloadAllCertificate = () => {
-    downloadedSourcePathsRef.current = []
-    allDownloadButtonRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
-
-    const promises = certificates.map((centificate: any, index: number) => {
-      return downloadCertificate(centificate.doc_uri, centificate.quarter).then()
-    })
-    // resolve all promise at once so that we can have all directory paths for downloaded file
-    Promise.all(promises).then(() => {
-
-      const targetPath = getPdfSourcePath('tds-certificate', 'zip')
-      const sourcePaths = downloadedSourcePathsRef.current.length > 1 ? downloadedSourcePathsRef.current : downloadedSourcePathsRef.current[0]
-
-      console.log(sourcePaths, 'sourcePathssourcePathssourcePaths')
-
-      // Wrap all the files in a zip file if user downloads all tds certificate at once.
-      zip(sourcePaths, targetPath)
-        .then((path) => {
-          console.log(`zip completed at ${path}`)
-
-          // delete the downloaded pdf file if we are wrapping all the pdf files into a zip file.
-          deleteFileIfZipfileCreated()
-        })
-        .catch((error) => {
-          console.error(error)
-        })
-      allDownloadButtonRef.current.setNativeProps({ opacity: 1, pointerEvents: 'auto' })
-    }).catch(e => {
-      allDownloadButtonRef.current.setNativeProps({ opacity: 1, pointerEvents: 'auto' })
-    })
-
+  const onFinancialYearChange = async (session) => {
+    tooltipToggle()
+    setFinancialYear(session)
   }
 
   const keyExtractor = (item: any, index: number) => String(index)
 
   const showPreview = (quarter: string, docLink: string) => {
-    navigation.navigate('CashierTdsCertificatePreviewModal', { quarter, docLink })
+    navigation.navigate({ name: 'CashierTdsCertificatePreviewModal', params: { financialYear, quarter, docLink } })
   }
+
+  const onPdfLoad = (index) => {
+    Animated.timing(loaderOpacityList[index], {
+      toValue: 0,
+      duration: 500,
+      useNativeDriver: true,
+      delay: 2000
+    }).start(() => {
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    })
+  }
+
+  const onPdfLoadError = () => {
+    const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'tdsCertificate.loadFailed' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  useEffect(() => {
+    (async() => {
+      await fetchCertificate(financialYear)
+    })()
+  }, [financialYear])
 
   const renderItem = ({ item, index }) => {
     return (
       <CardView style={styles.CertificateView}>
-        <TouchableOpacity style={styles.CertificateWrapper} onPress={() => showPreview(item.quarter, item.doc_uri)}>
+        <TouchableOpacity style={styles.CertificateWrapper} onPress={() => showPreview(item.quarter, item.tdsUri)}>
           <View style={styles.CertificateContentInfo} >
             <View style={styles.Certificate}>
-              <PdfViewer
-                resource={item.doc_uri}
-                style={styles.PdfView}
-              />
+              <PdfViewer resource={item.tdsUri} style={styles.PdfView} onLoad={() => onPdfLoad(index)} onError={onPdfLoadError}/>
+              <Animated.View style={[styles.LoaderContainer, { opacity: loaderOpacityList[index] }]} >
+                <ActivityIndicator ref={loaderRef} animating={true} color={colors.palette.blue}/>
+              </Animated.View>
             </View>
             <View style={styles.CertificateInfo}>
-              <Text style={styles.CertificateNoText} >{item.quarter} {'\n'}<Text style={styles.CertificateDate} >{yearlyQuaters[index].from}</Text></Text>
-              <Text style={styles.CertificateDate}>{yearlyQuaters[index].to}</Text>
+              <Text style={styles.CertificateNoText} >{`Q${item.quarter}`}</Text>
+              <Text style={styles.CertificateDate} >{yearlyQuaters[item.quarter - 1].from}</Text>
+              <Text style={styles.CertificateDate} >-</Text>
+              <Text style={styles.CertificateDate}>{yearlyQuaters[item.quarter - 1].to}</Text>
             </View>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} style={styles.DownloadButton} onPress={() => downloadCertificate(item.doc_uri, item.quarter)}>
-          <TextInput
-            ref={ref => { downloadButtonRef[item.quarter] = ref }}
-            editable={false}
-            value='Download'
-            underlineColorAndroid={colors.transparent}
-            style={styles.DownloadText}
-          />
+        <TouchableOpacity activeOpacity={0.6} style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
+          <Text style={styles.DownloadText} >{translate(`tdsCertificate.download`)}</Text>
         </TouchableOpacity>
       </CardView>
     )
@@ -189,7 +223,7 @@ export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = obse
     )
   }
 
-  const renderCertificate = () => {
+  const renderCertificates = () => {
     return (
       <View style={styles.ListContainer}>
         <FlatList
@@ -206,31 +240,23 @@ export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = obse
     )
   }
 
-  const tooltipToggle = () => {
-    tooltipRef.current.toggleTooltip()
-  }
-
-  const onFinancialYearChange = (session) => {
-    financialYear.current = session
-    tooltipToggle()
-    fetchCertificate(financialYear.current, false)
-  }
-
   const renderPopover = () => {
-    return sessions.map((session) => (
-      <TouchableOpacity key={session} style={styles.ChangeSessionButton} onPress={() => onFinancialYearChange(session)} >
-        <Text>{session}</Text>
-      </TouchableOpacity>
-    ))
+    return <>
+      {sessions.map((session) => (
+        <TouchableOpacity key={session}
+          style={styles.ChangeSessionButton}
+          onPress={() => onFinancialYearChange(session)}>
+          <Text>{session}</Text>
+        </TouchableOpacity>))
+      }
+    </>
   }
 
   return (
     <View style={{ flex: 1 }}>
-      <ScreenHeader
-        title={customProps.title}
-      />
+      <ScreenHeader title={customProps.title} />
       <View style={styles.LeaderboardInfoSection}>
-        <Text style={styles.LeaderboardInfoText}>View and Download TDS certificates sorted by financial year</Text>
+        <Text style={styles.LeaderboardInfoText}>{translate(`tdsCertificate.tdsTitle`).replace('YEAR', financialYear)}</Text>
         <Tooltip
           skipAndroidStatusBar={true}
           ref={tooltipRef}
@@ -242,18 +268,25 @@ export const TdsCertificate: React.FunctionComponent<TdsCertificateProps> = obse
           width={customProps.dropDownWidth}
         >
           <TouchableOpacity onPress={tooltipToggle} activeOpacity={0.6}>
-            <Text style={styles.SelectLeaderboard}>SELECT DIFFERENT YEAR</Text>
+            <Text style={styles.SelectLeaderboard}>{translate(`tdsCertificate.selectDifferentYear`)}</Text>
           </TouchableOpacity>
 
         </Tooltip>
       </View>
-      { isTdsCertificateLoading ? <LoadProgress visible={true}/> : renderCertificate()}
+      { (isTdsCertificateLoading && !isRefreshing) ? <LoadProgress visible={true}/> : renderCertificates()}
       {certificates.length > 0 &&
        <View style={styles.BottomButtonWrapper}>
-         <TouchableOpacity ref={allDownloadButtonRef} activeOpacity={0.6} style={styles.BottomDownloadButton} onPress={downloadAllCertificate}>
-           <Text style={styles.DownloadButtonText}>DOWNLOAD ALL</Text>
-         </TouchableOpacity>
-       </View>}
+         <Button
+           title={translate(`tdsCertificate.downloadAll`)}
+           raised={true}
+           buttonStyle={styles.BottomDownloadButton}
+           titleStyle={styles.DownloadButtonText}
+           onPress={saveAllCertificates}
+           disabled={isDownloading}
+           loading={isDownloading}
+         />
+       </View>
+      }
     </View>
   )
 })

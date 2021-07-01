@@ -5,7 +5,7 @@ import { Device } from '../../utils/device'
 import { styles } from './tooltip.style'
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
 import { colors } from '@theme'
-import { CustomSafeAreaAssets } from '@components'
+import { CustomSafeAreaAssets } from '../custom-safe-area-view/custom-safe-area-view'
 
 const Triangle = ({ style, isDown }) => (
   <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />

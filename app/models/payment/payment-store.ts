@@ -101,7 +101,7 @@ const PaymentStore = types
     selectedCardDetail: {},
     saveCard: true,
     availableApps: null,
-    selectedApp: {}
+    lastTransactions: {}
   }))
   .actions((self) => {
 
@@ -114,25 +114,8 @@ const PaymentStore = types
       setGatewayLoadingStatus(false)
     }
 
-    const setSelectedUpiApp = (app = {}) => {
-      self.selectedApp = app
-    }
-
     const setSaveCard = (status: boolean) => {
       self.saveCard = status
-    }
-
-    const updateDepositingLoader = (status: boolean) => {
-      self.isDepositingCash = status
-    }
-
-    const updateHyperSdkInitiatingLoader = (status: boolean, hasFailed = false) => {
-      self.isHyperSdkInitiating = status
-      if (!status) {
-        self.isHyperSdkInitiateFailed = hasFailed
-      } else {
-        self.isHyperSdkInitiateFailed = false
-      }
     }
 
     const updateIsDepositValid = (value) => {
@@ -452,13 +435,21 @@ const PaymentStore = types
     })
 
     const clearPaymentState = (isDetailesSubmitted) => {
+      self.lastTransactions = {
+        ...self.lastTransactions,
+        [self.juspayOrderInfo.orderId]: {
+          timestamp: +new Date(),
+          appliedDepositCode: self.appliedDepositCode,
+          amount: self.amount,
+          selectedPaymentMethod: self.selectedPaymentMethod
+        }
+      }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
       self.isNewUpiAdded = false
       self.isNewCardAdded = false
       self.selectedWallet = ''
       self.juspayOrderInfo.clientTokenExpiry = 0
-      self.selectedApp = {}
       if (isDetailesSubmitted) {
         updateAppliedDepositCode('')
       }
@@ -472,6 +463,13 @@ const PaymentStore = types
         const result = yield Api.getPaymentStatus(payload)
         result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
+        self.lastTransactions = {
+          ...self.lastTransactions,
+          [self.paymentParameters.txnid]: {
+            ...self.lastTransactions[self.paymentParameters.txnid],
+            paymentStatusInfo: self.paymentStatusInfo
+          }
+        }
         self.isGettingPaymentStatus = false
       } catch (error) {
         Sentry.log(`Get payment status error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
@@ -536,11 +534,8 @@ const PaymentStore = types
       preFetchPaymentStatus,
       updateSelectedCardDetail,
       updateTransactionId,
-      updateDepositingLoader,
       setSaveCard,
-      updateHyperSdkInitiatingLoader,
       updateAvailableApps,
-      setSelectedUpiApp
     }
   })
 
