@@ -1,5 +1,15 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  Alert,
+  Animated,
+  Keyboard,
+  KeyboardAvoidingView,
+  StatusBar,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { useStores } from '@models'
 import { styles } from './poker-modal-chat-style'
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
@@ -9,6 +19,7 @@ import { Device, FlatList, images } from '@utils'
 import { translate } from '../../i18n'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
+import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 
 const chatOptions = ({ item, index }) => {
   return (
@@ -50,6 +61,68 @@ const chatPhrases = [
   { id: 5, label: 'Lucky you' },
   { id: 6, label: 'Impossible Call !' }
 ]
+
+interface ChatItemProps {
+  avatarId: number,
+  username: string,
+  message: string,
+  isSelf: boolean
+}
+
+const ChatItem = memo((props: ChatItemProps) => {
+  const { avatarId, username, message, isSelf } = props
+  const translateX = useRef(new Animated.Value(0)).current
+
+  const getAvatarIcon = avatarId => {
+    avatarId = parseInt(avatarId)
+    if (avatarId) {
+      if (avatarId > 0 && avatarId <= 25) {
+        return 'avatar-' + avatarId
+      } else {
+        return 'avatar-1'
+      }
+    } else {
+      return 'avatar-1'
+    }
+  }
+
+  const onGestureEvent = useRef(({ nativeEvent }) => {
+    if (nativeEvent.translationX > 0) {
+      Animated.spring(translateX, {
+        toValue: 30,
+        useNativeDriver: false,
+      }).start()
+    }
+  }).current
+
+  const onHandlerStateChange = useRef(({ nativeEvent }) => {
+    if (nativeEvent.state === State.END) {
+      Animated.spring(translateX, {
+        toValue: 0,
+        useNativeDriver: false
+      }).start()
+    }
+  }).current
+  return (
+    <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={onHandlerStateChange}>
+      <LongPressGestureHandler onHandlerStateChange={({ nativeEvent }) => {
+        if (nativeEvent.state === State.ACTIVE) {
+          Alert.alert("I'm being pressed for so long")
+        }
+      }}
+      minDurationMs={800}>
+        <Animated.View style={[styles.FlatListItemContainer, isSelf && { flexDirection: 'row-reverse' }, { transform: [{ translateX }] }]}>
+          <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.AvatarStyle} />
+          <View style={[styles.BalloonOpponent, isSelf && { backgroundColor: colors.palette.blue, borderBottomLeftRadius: 20, borderBottomRightRadius: 0 }]}>
+            <Text style={{ color: colors.palette.greyCC }}>{username}</Text>
+            <Text style={styles.ChatText}>{message}</Text>
+          </View>
+        </Animated.View>
+      </LongPressGestureHandler>
+    </PanGestureHandler>
+
+  )
+})
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
@@ -132,19 +205,6 @@ const PokerModalChatComponent = memo(
       }
     }
 
-    const getAvatarIcon = avatarId => {
-      avatarId = parseInt(avatarId)
-      if (avatarId) {
-        if (avatarId > 0 && avatarId <= 25) {
-          return 'avatar-' + avatarId
-        } else {
-          return 'avatar-1'
-        }
-      } else {
-        return 'avatar-1'
-      }
-    }
-
     const submitText = async () => {
       await onSendPress(inputText.current)
       Keyboard.dismiss()
@@ -224,17 +284,9 @@ const PokerModalChatComponent = memo(
     }
 
     const renderItem = useRef(({ item }) => {
-      const isSelf = item.username === username
-
-      return (
-        <View style={[styles.FlatListItemContainer, isSelf && { flexDirection: 'row-reverse' }]}>
-          <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
-          <View style={[styles.BalloonOpponent, isSelf && { backgroundColor: colors.palette.blue, borderBottomLeftRadius: 20, borderBottomRightRadius: 0 }]}>
-            <Text style={{ color: colors.palette.greyCC }}>{item.username}</Text>
-            <Text style={styles.ChatText}>{item.message}</Text>
-          </View>
-        </View>
-      )
+      const { avatarId, username: name, message } = item
+      const isSelf = name === username
+      return <ChatItem avatarId={avatarId} username={name} message={message} isSelf={isSelf}/>
     }).current
 
     const listEmptyComponent = useRef(() => (
