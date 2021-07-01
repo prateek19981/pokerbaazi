@@ -434,13 +434,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const chatModalRef = useRef(null)
   const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[]}>({ loaded: false, chatMessages: [] })
 
-  const onSendPress = useRef(async (msg) => {
-    if (msg !== '') {
-      const table = store.PokerTables.activeTable
-      await table.c.sendChatMessage(msg)
-    }
-  }).current
-
   const addMessage = useRef(gameState => {
     setData({ loaded: true, chatMessages: gameState?.state?.chatMessages || [] })
   }).current
@@ -459,6 +452,14 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
     }
     chatModalRef.current && chatModalRef.current.hide()
   }
+
+  const onSendPress = useRef(async (msg) => {
+    if (msg !== '') {
+      const table = store.PokerTables.activeTable
+      await table.c.sendChatMessage(msg)
+      hide()
+    }
+  }).current
 
   const onHide = () => {
     setData({ loaded: false, chatMessages: [] })
