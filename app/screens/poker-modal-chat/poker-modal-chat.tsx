@@ -367,7 +367,7 @@ const PokerModalChatComponent = memo(
         contentContainerStyle={styles.MainContainer}
       >
         <View style={{ flex: 1 }}>
-          <KeyboardAvoidingView style={{ flex: 1 }} enabled={Device.isIOS} behavior={'height'} keyboardVerticalOffset={15}>
+          <KeyboardAvoidingView style={{ flex: 1 }} enabled={true} behavior={'height'} keyboardVerticalOffset={15}>
             {chatContent()}
           </KeyboardAvoidingView>
 
