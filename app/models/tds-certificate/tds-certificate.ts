@@ -8,13 +8,12 @@ export const TdsCertificateModel = types
     errorMessage: ''
   }))
   .actions(self => ({
-    fetchCertificates: flow(function*(financialYear, refresh) {
+    fetchCertificates: flow(function*(financialYear: string) {
 
-      const params = [{
-        key: 'financial_year', value: financialYear
-      }]
+      const params = [{ key: 'financial_year', value: financialYear }]
 
-      self.isTdsCertificateLoading = refresh ? self.isTdsCertificateLoading : true
+      self.isTdsCertificateLoading = true
+
       try {
         const { msg } = yield Api.getTdsCertificate(params)
         self.certificates = msg.tdsList

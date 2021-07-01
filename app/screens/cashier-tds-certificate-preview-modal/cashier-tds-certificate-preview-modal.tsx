@@ -7,6 +7,7 @@ import { LoadProgress, PdfViewer, ScreenHeader } from '@components'
 export interface CashierTdsCertificatePreviewModalProps {
   route: {
     params: {
+      financialYear: string;
       quarter: string;
       docLink: string;
     }
@@ -14,20 +15,14 @@ export interface CashierTdsCertificatePreviewModalProps {
 }
 
 export const CashierTdsCertificatePreviewModal: React.FunctionComponent<CashierTdsCertificatePreviewModalProps> = observer((props) => {
-  const { quarter, docLink } = props.route.params
+  const { financialYear, quarter, docLink } = props.route.params
   const [loading, setLoading] = useState(true)
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={`${quarter} TDS Certificate`} />
-
+      <ScreenHeader title={`${financialYear} - Q${quarter} TDS Certificate`} />
       {loading && <LoadProgress visible={true}/> }
-      <PdfViewer
-        resource={docLink}
-        style={[styles.PdfView, loading && { display: 'none' }]}
-        onLoad={() => setLoading(false)}
-      />
-
+      <PdfViewer resource={docLink} style={styles.PdfView} onLoad={() => setLoading(false)} />
     </View>
   )
 })

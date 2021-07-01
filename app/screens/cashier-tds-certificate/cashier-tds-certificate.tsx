@@ -41,14 +41,14 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
 
   const { certificates, isTdsCertificateLoading } = store.TdsCertificateStore
 
-  const fetchCertificate = useRef(async(financialYear: string, isRefreshing: boolean) => {
+  const fetchCertificate = useRef(async(financialYear: string) => {
     loaderOpacityList.forEach(loaderOpacity => loaderOpacity.setValue(1))
-    await store.TdsCertificateStore.fetchCertificates(financialYear, isRefreshing)
+    await store.TdsCertificateStore.fetchCertificates(financialYear)
   }).current
 
   const onRefresh = async() => {
     setRefreshing(true)
-    await fetchCertificate(financialYear, true)
+    await fetchCertificate(financialYear)
     setRefreshing(false)
   }
 
@@ -158,7 +158,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   const keyExtractor = (item: any, index: number) => String(index)
 
   const showPreview = (quarter: string, docLink: string) => {
-    navigation.navigate('CashierTdsCertificatePreviewModal', { quarter, docLink })
+    navigation.navigate({ name: 'CashierTdsCertificatePreviewModal', params: { financialYear, quarter, docLink } })
   }
 
   const onPdfLoad = (index) => {
@@ -168,7 +168,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       useNativeDriver: true,
       delay: 2000
     }).start(() => {
-      loaderRef.current.setNativeProps({ animating: false })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     })
   }
 
@@ -179,7 +179,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
 
   useEffect(() => {
     (async() => {
-      await fetchCertificate(financialYear, false)
+      await fetchCertificate(financialYear)
     })()
   }, [financialYear])
 
@@ -273,7 +273,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
 
         </Tooltip>
       </View>
-      { isTdsCertificateLoading ? <LoadProgress visible={true}/> : renderCertificates()}
+      { (isTdsCertificateLoading && !isRefreshing) ? <LoadProgress visible={true}/> : renderCertificates()}
       {certificates.length > 0 &&
        <View style={styles.BottomButtonWrapper}>
          <Button
