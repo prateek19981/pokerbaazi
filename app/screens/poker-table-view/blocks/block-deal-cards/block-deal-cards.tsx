@@ -65,7 +65,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     const to = from + speed + impositionOfCard
 
     const move = dealing.interpolate({
-      inputRange: [from, to],
+      inputRange: [from, to > 1 ? 1 : to],
       outputRange: [start, 1],
       extrapolate: 'clamp',
     })
