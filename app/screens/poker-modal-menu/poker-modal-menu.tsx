@@ -10,6 +10,7 @@ import { GameListType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { translate } from '../../i18n'
 import { Sentry } from '@services'
+import debounce from 'lodash/debounce'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -199,7 +200,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
-  const exitTableHandler = () => {
+  const exitTableHandler = debounce(() => {
     const userSeated = gameState?.state?.userSeated
     if (!commonModalRef?.current) {
       Sentry.log(`Screen: poker-modal-menu, method: exitTableHandler, ref: commonModalRef, refValue: ${commonModalRef}`)
@@ -215,7 +216,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     if (store.PokerTables.openTables.length === 1) {
       goBack()
     }
-  }
+  }, 200)
 
   const onExitTablePress = async () => {
     const userSeated = gameState?.state?.userSeated
