@@ -13,7 +13,7 @@ import {
 import { useStores } from '@models'
 import { styles } from './poker-modal-chat-style'
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
-import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
+import { AnimatedFastImage, CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { Device, FlatList, images } from '@utils'
 import { translate } from '../../i18n'
@@ -21,6 +21,7 @@ import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-
 import { Sentry } from '@services'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import Clipboard from '@react-native-community/clipboard'
 
 const chatOptions = ({ item, index }) => {
   return (
@@ -67,7 +68,11 @@ interface ChatItemProps {
   avatarId: number,
   username: string,
   message: string,
-  isSelf: boolean
+  isSelf: boolean,
+  onReplyToMessage: (username, message) => void
+  onLongPress: (username, message) => void
+  replyMessage: string
+  replyUsername: string
 }
 
 const getAvatarIcon = avatarId => {
@@ -84,44 +89,98 @@ const getAvatarIcon = avatarId => {
 }
 
 const ChatItem = memo((props: ChatItemProps) => {
-  const { avatarId, username, message, isSelf } = props
+  const { avatarId, username, message, isSelf, onReplyToMessage, replyMessage, replyUsername, onLongPress } = props
   const translateX = useRef(new Animated.Value(0)).current
+  const opacity = useRef(new Animated.Value(0)).current
 
   const onGestureEvent = useRef(({ nativeEvent }) => {
     if (nativeEvent.translationX > 0) {
-      Animated.spring(translateX, {
-        toValue: 30,
-        useNativeDriver: false,
-      }).start()
+      Animated.parallel([
+        Animated.spring(translateX, {
+          toValue: nativeEvent.translationX,
+          useNativeDriver: false,
+        }),
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 100,
+          useNativeDriver: false,
+        }),
+      ]).start()
     }
+
   }).current
 
   const onHandlerStateChange = useRef(({ nativeEvent }) => {
     if (nativeEvent.state === State.END) {
-      Animated.spring(translateX, {
-        toValue: 0,
-        useNativeDriver: false
-      }).start()
+      Animated.parallel([
+        Animated.spring(translateX, {
+          toValue: 0,
+          useNativeDriver: false,
+        }),
+        Animated.timing(opacity, {
+          toValue: 0,
+          useNativeDriver: false,
+        }),
+      ]).start()
+      onReplyToMessage(username, message)
     }
   }).current
   return (
     <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={onHandlerStateChange}>
-      <LongPressGestureHandler onHandlerStateChange={({ nativeEvent }) => {
-        if (nativeEvent.state === State.ACTIVE) {
-          Alert.alert("I'm being pressed for so long")
-        }
-      }}
-      minDurationMs={800}>
-        <Animated.View style={[styles.FlatListItemContainer, isSelf && { flexDirection: 'row-reverse' }, { transform: [{ translateX }] }]}>
-          <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.AvatarStyle} />
-          <View style={[styles.BalloonOpponent, isSelf && { backgroundColor: colors.palette.blue, borderBottomLeftRadius: 20, borderBottomRightRadius: 0 }]}>
-            <Text style={{ color: colors.palette.greyCC }}>{username}</Text>
-            <Text style={styles.ChatText}>{message}</Text>
-          </View>
-        </Animated.View>
+      <LongPressGestureHandler
+        onHandlerStateChange={({ nativeEvent }) => {
+          if (nativeEvent.state === State.ACTIVE) {
+            onLongPress(username, message)
+          }
+        }}
+        minDurationMs={800}
+      >
+        <View style={{ flexDirection: 'row', marginVertical: 20 }}>
+          <AnimatedFastImage
+            source={images['image_reply_chat']}
+            style={{ height: 20, width: 20, position: 'absolute', opacity: opacity, transform: [{ translateX: Animated.subtract(translateX, 30) }] }}
+          />
+          <Animated.View
+            style={[
+              styles.FlatListItemContainer,
+              isSelf && { flexDirection: 'row-reverse' },
+              { transform: [{ translateX }] },
+            ]}
+          >
+            <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.AvatarStyle} />
+            <View
+              style={[
+                styles.BalloonOpponent,
+                isSelf && styles.SelfBalloon,
+              ]}
+            >
+              {!isSelf && (
+                <View style={styles.RowCentred}>
+                  <Text style={styles.GreyText}>{username}</Text>
+                  <CustomImage source={images['image_report-abuse']} style={{ height: 32, width: 32 }} />
+                </View>
+              )}
+
+              {!!replyUsername && (
+                <View
+                  style={[
+                    styles.ReplyContainer,
+                    styles.RepliedContainer,
+                    { backgroundColor: isSelf ? colors.palette.blueBA : colors.palette.blue2B },
+                  ]}
+                >
+                  <View style={[styles.ReplyInnerContainer, { borderLeftColor: isSelf ? colors.palette.blue9D : colors.palette.blue82 }]}>
+                    <Text style={[styles.ReplyUserNameText, styles.GreyText]}>{replyUsername}</Text>
+                    <Text style={styles.ReplyMessageText}>{replyMessage}</Text>
+                  </View>
+                </View>
+              )}
+              <Text style={[styles.ChatText, isSelf && { paddingTop: 0 }]}>{message}</Text>
+            </View>
+          </Animated.View>
+        </View>
       </LongPressGestureHandler>
     </PanGestureHandler>
-
   )
 })
 
@@ -140,10 +199,16 @@ const PokerModalChatComponent = memo(
     const actionModalRef = useRef(false)
     const optionModalRef = useRef(false)
     const usersModalRef = useRef(false)
+    const replyNameRef = useRef(null)
+    const replyBoxRef = useRef(null)
+    const messageRef = useRef(null)
+    const replyInfo = useRef(null)
+    const msgOptionRef = useRef(null)
+    const inputContainerRef = useRef(null)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
-    console.log(users, 'users')
+
     const closeActionSheet = () => {
       actionModalRef.current = false
       if (!actionSheetRef?.current) {
@@ -201,9 +266,15 @@ const PokerModalChatComponent = memo(
       userSheetRef.current && userSheetRef.current.hide()
     }
 
+    // TODO : Refactor function related to action, options and users list
+
     const toggleOptionSheet = () => {
       if (actionModalRef.current) {
         closeActionSheet()
+      }
+
+      if (usersModalRef.current) {
+        closeUserSheet()
       }
 
       if (optionModalRef.current) {
@@ -218,6 +289,10 @@ const PokerModalChatComponent = memo(
         closeOptionSheet()
       }
 
+      if (usersModalRef.current) {
+        closeUserSheet()
+      }
+
       if (actionModalRef.current) {
         closeActionSheet()
       } else {
@@ -225,11 +300,33 @@ const PokerModalChatComponent = memo(
       }
     }
 
+    const toggleUserSheet = () => {
+      if (optionModalRef.current) {
+        closeOptionSheet()
+      }
+
+      if (actionModalRef.current) {
+        closeActionSheet()
+      }
+
+      if (usersModalRef.current) {
+        closeUserSheet()
+      } else {
+        openUserSheet()
+      }
+    }
+
     const submitText = async () => {
-      await onSendPress(inputText.current)
+      let message = inputText.current
+      if (replyInfo.current) {
+        message = `::replyUsername:${replyInfo.current.replyUsername}::replyMessage:${replyInfo.current.replyMessage}::message:${message}`
+      }
+
+      await onSendPress(message)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
       inputText.current = ''
+      replyInfo.current = null
     }
 
     const hide = useRef(() => {
@@ -293,7 +390,7 @@ const PokerModalChatComponent = memo(
             (index === 0) && styles.ChatOptionsTopRadius]}
           onPress={() => onPressChatOption(item.key, index)}
         >
-          <Text style={[styles.ChatPhrasesText, { marginLeft: 0 }]}> {item.label} </Text>
+          <Text style={[styles.ChatPhrasesText, styles.ChatOptionText]}> {item.label} </Text>
           <CustomImage
             ref={ref => { checkBoxRef[index] = ref }}
             style={store.PokerTables.pokerTableSettings.chatSettings[item.key] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
@@ -303,13 +400,16 @@ const PokerModalChatComponent = memo(
       )
     }
 
-    const renderUsers = ({ item, index }) => (
+    const renderUsers = useRef(({ item, index }) => (
       <TouchableOpacity
         activeOpacity={1}
-        style={[styles.ChatPhrasesContainer, { justifyContent: 'flex-start' },
-          (users.length === index + 1) && styles.ChatOptionsBottomRadius,
-          (index === 0) && styles.ChatOptionsTopRadius]}
-        onPress={ () => {
+        style={[
+          styles.ChatPhrasesContainer,
+          styles.UserListContainer,
+          users.length === index + 1 && styles.ChatOptionsBottomRadius,
+          index === 0 && styles.ChatOptionsTopRadius,
+        ]}
+        onPress={() => {
           if (chatInputRef.current) {
             chatInputRef.current.setNativeProps({ text: `${inputText.current}@${item.username} ` })
             chatInputRef.current.focus()
@@ -318,15 +418,73 @@ const PokerModalChatComponent = memo(
           closeUserSheet()
         }}
       >
-        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={[styles.AvatarStyle, { marginTop: 0 }]} />
-        <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.username} </Text>
+        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.UserListAvatarStyle} />
+        <Text style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</Text>
       </TouchableOpacity>
-    )
+    )).current
+
+    const onReplyToMessage = (username, message, fromOption = false) => {
+      if (fromOption) {
+        msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
+        inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
+      }
+      replyNameRef.current.setNativeProps({ text: username })
+      messageRef.current.setNativeProps({ text: message })
+      replyBoxRef.current.setNativeProps({ display: 'flex' })
+      chatInputRef.current.focus()
+      replyInfo.current = {
+        replyUsername: username,
+        replyMessage: message
+      }
+    }
+    const closeReplyBox = () => {
+      replyBoxRef.current.setNativeProps({ display: 'none' })
+      replyNameRef.current.setNativeProps({ text: '' })
+      messageRef.current.setNativeProps({ text: '' })
+      replyInfo.current = null
+    }
+
+    const onLongPress = useRef((username, message) => {
+      replyInfo.current = {
+        replyUsername: username,
+        replyMessage: message
+      }
+      inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'none' })
+      msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'flex' })
+    }).current
+
+    const onClickReplyOption = () => {
+      onReplyToMessage(replyInfo.current.replyUsername, replyInfo.current.replyMessage, true)
+    }
+
+    const onClickCopyOption = () => {
+      Clipboard.setString(replyInfo.current.replyMessage)
+      msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
+      inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
+      replyInfo.current = null
+    }
+
+    const onClickReportAbuse = () => {
+      msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
+      inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
+      replyInfo.current = null
+    }
 
     const renderItem = useRef(({ item }) => {
-      const { avatarId, username: name, message } = item
+      const { avatarId, username: name, message, replyMessage, replyUsername } = item
       const isSelf = name === username
-      return <ChatItem avatarId={avatarId} username={name} message={message} isSelf={isSelf}/>
+      return (
+        <ChatItem
+          avatarId={avatarId}
+          username={name}
+          message={message}
+          isSelf={isSelf}
+          replyMessage={replyMessage}
+          replyUsername={replyUsername}
+          onReplyToMessage={onReplyToMessage}
+          onLongPress={onLongPress}
+        />
+      )
     }).current
 
     const listEmptyComponent = useRef(() => (
@@ -342,14 +500,22 @@ const PokerModalChatComponent = memo(
     const closeSheet = () => {
       closeActionSheet()
       closeOptionSheet()
+      closeUserSheet()
     }
 
     const onModalHide = useRef(() => {
       hide()
       closeActionSheet()
       closeOptionSheet()
+      closeUserSheet()
       onHide()
     }).current
+
+    const openUserList = () => {
+      if (users.length > 0) {
+        toggleUserSheet()
+      }
+    }
 
     const chatContent = () => (
       <View style={{ flex: 1 }}>
@@ -362,9 +528,42 @@ const PokerModalChatComponent = memo(
           ListEmptyComponent={listEmptyComponent}
           contentContainerStyle={!chatHistory?.length && { flex: 1 }}
         />
+        <View
+          ref={replyBoxRef}
+          style={styles.ReplyContainer}
+        >
+          <View style={styles.ReplyInnerContainer}>
+            <View style={styles.Row}>
+              <TextInput ref={replyNameRef} style={styles.ReplyUserNameText} underlineColorAndroid={null}/>
+              <TouchableOpacity onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
+                <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
+              </TouchableOpacity>
+
+            </View>
+            <TextInput
+              ref={messageRef}
+              style={styles.ReplyMessageText}
+              underlineColorAndroid={null}
+            />
+          </View>
+        </View>
         <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
-          <View style={styles.InputContainer}>
-            <TouchableOpacity activeOpacity={0.5} onPress={openUserSheet}>
+          <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.5} onPress={onClickReplyOption}>
+              <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon}/>
+              <Text style={styles.MessageOptionText}>Reply</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.5} onPress={onClickCopyOption}>
+              <CustomImage source={images['image_clipbaord']} style={styles.MessageOptionIcon}/>
+              <Text style={styles.MessageOptionText}>Copy</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.5} onPress={onClickReportAbuse}>
+              <CustomImage source={images['image_report-abuse']} style={styles.MessageOptionIcon}/>
+              <Text style={styles.MessageOptionText}>Report</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.InputContainer} ref={inputContainerRef}>
+            <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={openUserList}>
               <Text style={styles.TagText}>@</Text>
             </TouchableOpacity>
             <TextInput
@@ -376,26 +575,30 @@ const PokerModalChatComponent = memo(
               autoCorrect={false}
               onChangeText={onChangeText}
               underlineColorAndroid={null}
+              multiline={true}
             />
-            <TouchableOpacity activeOpacity={0.5} onPress={submitText}>
-              <CustomImage source={images['image_send_button']} style={styles.SendButton} resizeMode='contain'/>
+            <TouchableOpacity activeOpacity={0.5} onPress={submitText} >
+              <CustomImage source={images['image_audio_note']} style={styles.SendButton} resizeMode="contain"/>
+              {/* <CustomImage source={images['image_send_button']} style={styles.SendButton} resizeMode="contain" /> */}
             </TouchableOpacity>
           </View>
-          <Icon
-            onPress={toggleActionSheet}
-            style={styles.ChatActionIcon}
-            name={'table-chat'}
-            key={'table-chat'}
-            size={Device.horizontalScale(24)}
-            color={colors.palette.grey}
-          />
-          <Icon
-            name={'table-chat-more'}
-            onPress={toggleOptionSheet}
-            style={styles.ChatActionIcon}
-            size={Device.horizontalScale(24)}
-            color={colors.palette.grey}
-          />
+          <View style={{ flexDirection: 'row' }}>
+            <Icon
+              onPress={toggleActionSheet}
+              style={styles.ChatActionIcon}
+              name={'table-chat'}
+              key={'table-chat'}
+              size={Device.horizontalScale(24)}
+              color={colors.palette.grey}
+            />
+            <Icon
+              name={'table-chat-more'}
+              onPress={toggleOptionSheet}
+              style={styles.ChatActionIcon}
+              size={Device.horizontalScale(24)}
+              color={colors.palette.grey}
+            />
+          </View>
         </View>
         <SwipeModal
           ref={actionSheetRef}
@@ -449,7 +652,7 @@ const PokerModalChatComponent = memo(
           <FlatList
             data={users}
             scrollEnabled={false}
-            keyExtractor={item => item.label}
+            keyExtractor={item => item.username}
             renderItem={renderUsers}
             getItemLayout={getChatOptionItemLayout}
             ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
@@ -498,7 +701,11 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[], users: []}>({ loaded: false, chatMessages: [], users: [] })
 
   const addMessage = useRef(gameState => {
-    setData({ loaded: true, chatMessages: gameState?.state?.chatMessages || [], users: gameState?.state?.userSeats || [] })
+    setData({
+      loaded: true,
+      chatMessages: gameState?.state?.chatMessages || [],
+      users: gameState?.state?.userSeats.filter(seat => seat.seatId !== gameState?.state?.userSeatId) || [],
+    })
   }).current
 
   const show = (gameState) => {

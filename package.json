@@ -36,6 +36,7 @@
     "@react-native-community/cameraroll": "^4.0.4",
     "@react-native-community/cli-platform-android": "^5.0.1",
     "@react-native-community/cli-platform-ios": "^5.0.1",
+    "@react-native-community/clipboard": "^1.5.1",
     "@react-native-community/datetimepicker": "^3.0.9",
     "@react-native-firebase/analytics": "^10.8.0",
     "@react-native-firebase/app": "v10.5.0",

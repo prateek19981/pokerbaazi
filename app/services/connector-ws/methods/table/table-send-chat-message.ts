@@ -1,11 +1,34 @@
 import { TableConnector } from '../../connector'
 
+function getMessage(msg) {
+  const messageData = msg.split('::')
+  if (messageData.length === 1 || !(messageData[1].includes('replyUsername') && messageData[2].includes('replyMessage') && messageData[3].includes('message'))) {
+    return {
+      message: msg,
+      replyUsername: '',
+      replyMessage: ''
+    }
+  }
+  const replyUsername = messageData[1]?.split(':')?.[1] ?? ''
+  const replyMessage = messageData[2]?.split(':')?.[1] ?? ''
+  const message = messageData[3]?.split(':')?.[1] ?? ''
+
+  return {
+    message,
+    replyUsername,
+    replyMessage
+  }
+
+}
+
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { username: null, message: null, avatarId: null, seatId: null, userId: null }
-
+  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null }
+  const { message = '', replyUsername = '', replyMessage = '' } = getMessage(source.message)
   result.username = this.parseString(source.userName)
-  result.message = this.parseString(source.message)
+  result.message = this.parseString(message)
+  result.replyUsername = this.parseString(replyUsername)
+  result.replyMessage = this.parseString(replyMessage)
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
   result.userId = this.parseInt(source.userId)
