@@ -143,7 +143,7 @@ const PokerModalChatComponent = memo(
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
-    console.log(users, 'users')
+
     const closeActionSheet = () => {
       actionModalRef.current = false
       if (!actionSheetRef?.current) {
@@ -201,9 +201,15 @@ const PokerModalChatComponent = memo(
       userSheetRef.current && userSheetRef.current.hide()
     }
 
+    // TODO : Refactor function related to action, options and users list
+
     const toggleOptionSheet = () => {
       if (actionModalRef.current) {
         closeActionSheet()
+      }
+
+      if (usersModalRef.current) {
+        closeUserSheet()
       }
 
       if (optionModalRef.current) {
@@ -218,10 +224,30 @@ const PokerModalChatComponent = memo(
         closeOptionSheet()
       }
 
+      if (usersModalRef.current) {
+        closeUserSheet()
+      }
+
       if (actionModalRef.current) {
         closeActionSheet()
       } else {
         openedActionSheet()
+      }
+    }
+
+    const toggleUserSheet = () => {
+      if (optionModalRef.current) {
+        closeOptionSheet()
+      }
+
+      if (actionModalRef.current) {
+        closeActionSheet()
+      }
+
+      if (usersModalRef.current) {
+        closeUserSheet()
+      } else {
+        openUserSheet()
       }
     }
 
@@ -293,7 +319,7 @@ const PokerModalChatComponent = memo(
             (index === 0) && styles.ChatOptionsTopRadius]}
           onPress={() => onPressChatOption(item.key, index)}
         >
-          <Text style={[styles.ChatPhrasesText, { marginLeft: 0 }]}> {item.label} </Text>
+          <Text style={[styles.ChatPhrasesText, styles.ChatOptionText]}> {item.label} </Text>
           <CustomImage
             ref={ref => { checkBoxRef[index] = ref }}
             style={store.PokerTables.pokerTableSettings.chatSettings[item.key] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
@@ -306,10 +332,13 @@ const PokerModalChatComponent = memo(
     const renderUsers = ({ item, index }) => (
       <TouchableOpacity
         activeOpacity={1}
-        style={[styles.ChatPhrasesContainer, { justifyContent: 'flex-start' },
-          (users.length === index + 1) && styles.ChatOptionsBottomRadius,
-          (index === 0) && styles.ChatOptionsTopRadius]}
-        onPress={ () => {
+        style={[
+          styles.ChatPhrasesContainer,
+          styles.UserListContainer,
+          users.length === index + 1 && styles.ChatOptionsBottomRadius,
+          index === 0 && styles.ChatOptionsTopRadius,
+        ]}
+        onPress={() => {
           if (chatInputRef.current) {
             chatInputRef.current.setNativeProps({ text: `${inputText.current}@${item.username} ` })
             chatInputRef.current.focus()
@@ -318,8 +347,8 @@ const PokerModalChatComponent = memo(
           closeUserSheet()
         }}
       >
-        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={[styles.AvatarStyle, { marginTop: 0 }]} />
-        <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.username} </Text>
+        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.UserListAvatarStyle} />
+        <Text style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</Text>
       </TouchableOpacity>
     )
 
@@ -348,6 +377,7 @@ const PokerModalChatComponent = memo(
       hide()
       closeActionSheet()
       closeOptionSheet()
+      closeUserSheet()
       onHide()
     }).current
 
@@ -364,7 +394,7 @@ const PokerModalChatComponent = memo(
         />
         <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
           <View style={styles.InputContainer}>
-            <TouchableOpacity activeOpacity={0.5} onPress={openUserSheet}>
+            <TouchableOpacity activeOpacity={0.5} onPress={toggleUserSheet}>
               <Text style={styles.TagText}>@</Text>
             </TouchableOpacity>
             <TextInput

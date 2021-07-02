@@ -117,7 +117,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 50,
     alignItems: 'center',
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.blue012,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatPhrasesFooterContainer: {
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.blue012,
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -194,6 +194,29 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TagText: {
-    color: colors.palette.white
+    color: colors.palette.greyCC,
+    marginLeft: 10,
+    fontSize: 16,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  UserListAvatarStyle: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 32,
+    height: 32,
+    borderRadius: 32,
+  },
+
+  UserNameText: {
+    marginLeft: 16
+  },
+
+  UserListContainer: {
+    justifyContent: 'flex-start',
+  },
+
+  ChatOptionText: {
+    marginLeft: 0
   }
 })
