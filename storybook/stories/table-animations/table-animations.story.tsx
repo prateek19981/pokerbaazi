@@ -211,6 +211,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     })),)
   }
 
+  const onPlayerPress = (user) => {
+    console.log(JSON.stringify(user))
+  }
+
   const bountyChips = () => {
     bountyChipsRef.current && bountyChipsRef.current.show([
       { showBounty: true, bountyAmount: '88.88K', seatId: 0 },
@@ -257,56 +261,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return (
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
         <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
-        <BlockDealCards
-          points={points}
-          ref={dealCardsRef}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockMoveChips
-          ref={chipRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockOpenCards
-          ref={cardsBetRef}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockWinner
-          ref={winnerRefs}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockPlayer
-          ref={playerRef}
-          points={points}
-          onPress={(user) => console.log(user)}
-          duration={DURATION_BLOCKS}
-          blocksCommonValues={blocksCommonValues}
-        />
-        <BlockTiming
-          ref={spinnerRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockDealer
-          ref={dealerRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockChatBubble
-          ref={chatBubbleRef}
-          points={points}
-        />
-        <BlockBountyChips
-          ref={bountyChipsRef}
-          duration={DURATION_BLOCKS}
-          points={points}
-        />
-        <BlockHandStrengthMeter
-          ref={handStrengthMeter}
-          duration={DURATION_BLOCKS}
-          points={points}
-        />
+        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
+        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
+        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
+        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
+        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockChatBubble ref={chatBubbleRef} points={points} />
+        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
+        <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} />
         {/* {points && points.renderTestPoints()} */}
       </CustomImageBackground>
     )
@@ -1320,13 +1284,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <TableBlocks/>
       <View style={styles.Buttons}>
         <ScrollView>
-          <BetChipsUseCase/>
           <DealCardsUseCase/>
+          <SeatsSpinUseCase/>
+          <BetChipsUseCase/>
           <WinningPercentageUseCase/>
           <HandStrengthUseCase/>
           <TableCardsUseCase/>
           <PlayerUseCase/>
-          <SeatsSpinUseCase/>
           <WinnerAnimationUseCase/>
           <SpinnerUseCase/>
           <DealerUseCase/>
