@@ -67,3 +67,9 @@ export const PromoCardStoreData = {
   numberOfPages: 0,
   promoCards: [],
 }
+
+export const KycStep = {
+  address: 0,
+  pan: 1,
+  bank: 2
+}

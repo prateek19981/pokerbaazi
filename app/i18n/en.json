@@ -29,6 +29,7 @@
     "getKycUrlFailed": "Failed to initiate your KYC request. Please try again or contact support",
     "getKycUrlMaximumLimitExceeded": "You have exceeded your limit of attempting KYC verification. Please try again after sometime",
     "kycAlreadyCompleted": "You have already completed your kyc",
+    "kycFallback": "In case of instant KYC doesn’t go through our team will manually verify",
     "successEmailVerified": "Your email address was successfully verified",
     "emailVerificationFailed":"We could not verify your email address. Please try again or contact support",
     "getDespositLimitDataFailed": "We could not fetch your deposit limits. Please try again or contact support",

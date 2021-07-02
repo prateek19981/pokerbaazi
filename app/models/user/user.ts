@@ -10,6 +10,8 @@ import {
   SupportedDocuments,
 } from './user-detail'
 import { UserStoreData } from './index'
+import { KycStep } from './user-data'
+import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { SnackbarStatusEnum } from '../constants'
 import { RootStore } from '../root-store/root-store'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
@@ -110,8 +112,62 @@ const UserStore = types
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
     isLoadingCoinsEnquiry: false,
+    kycSteps: [
+      { title: 'Address', status: 'pending' },
+      { title: 'PAN Card', status: 'pending-next' },
+      { title: 'Bank Account', status: 'pending-next' },
+    ],
+    kycButton: KYC_BUTTON.START,
   }))
   .actions((self) => {
+    const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
+    const updateKycSteps = (docDetails, kycRemainingStep, message) => {
+      const steps = [...self.kycSteps]
+      const { address, pan, bank } = KycStep
+      let button = KYC_BUTTON.START
+      let showMessage = false
+      if (kycRemainingStep === 4) {
+        button = KYC_BUTTON.EMAIL_PENDING
+      } else if (kycRemainingStep === 3) {
+        steps[address].status = docDetails.address.documentStatus
+        if (retryStates.includes(docDetails.address.documentStatus)) {
+          button = KYC_BUTTON.ADDRESS_RETRY
+          showMessage = true
+        } else if (docDetails.address.documentStatus === KYC_STEP_STATUS.PENDING) {
+          button = KYC_BUTTON.START
+          showMessage = true
+        }
+      } else if (kycRemainingStep === 2) {
+        steps[address].status = docDetails.address.documentStatus
+        steps[pan].status = docDetails.pan.documentStatus
+        button = KYC_BUTTON.PAN_PENDING
+        if (retryStates.includes(docDetails.pan.documentStatus)) {
+          button = KYC_BUTTON.PAN_RETRY
+          showMessage = true
+        } else if (docDetails.pan.documentStatus === KYC_STEP_STATUS.FAILED) {
+          showMessage = true
+        }
+      } else if (kycRemainingStep === 1) {
+        steps[address].status = docDetails.address.documentStatus
+        steps[pan].status = docDetails.pan.documentStatus
+        steps[bank].status = docDetails.bankDetails.documentStatus
+        button = KYC_BUTTON.ACCOUNT_PENDING
+        if (retryStates.includes(docDetails.bankDetails.documentStatus)) {
+          button = KYC_BUTTON.ACCOUNT_RETRY
+          showMessage = true
+        } else if (docDetails.bankDetails.documentStatus === KYC_STEP_STATUS.PENDING) {
+          showMessage = true
+        }
+      } else if (kycRemainingStep === 0) {
+        steps[address].status = docDetails.address.documentStatus
+        steps[pan].status = docDetails.pan.documentStatus
+        steps[bank].status = docDetails.bankDetails.documentStatus
+        button = KYC_BUTTON.COMPLETE
+      }
+      self.kycSteps = steps
+      self.kycButton = button
+      self.kycRemainingSteps.message = showMessage ? message : ''
+    }
 
     /**
      *
@@ -174,8 +230,21 @@ const UserStore = types
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
-        self.kycRemainingSteps = data.msg
-        return data.msg
+        const {
+          kycRemainingStep,
+          activeMethod,
+          addressDocuments,
+          kycStepStatus,
+          docDetails,
+          message,
+        } = data.msg
+        self.kycRemainingSteps.kycRemainingStep = kycRemainingStep
+        self.kycRemainingSteps.activeMethod = activeMethod
+        self.kycRemainingSteps.addressDocuments = addressDocuments
+        self.kycRemainingSteps.kycStepStatus = kycStepStatus
+        self.kycRemainingSteps.docDetails = docDetails
+        updateKycSteps(docDetails, kycRemainingStep, message)
+        return kycRemainingStep
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
