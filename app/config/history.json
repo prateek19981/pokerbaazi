@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-07-03T10:37:55.328Z",
+    "version": "2.0.400+release.soft.force",
+    "changes": [
+      "Fixed an issue where sometimes hole cards were a little distorted on 4-Max tables"
+    ]
+  },
+  {
     "time": "2021-06-27T14:18:05.995Z",
     "version": "2.0.398+release.hard.force",
     "changes": [
