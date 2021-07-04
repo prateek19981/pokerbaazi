@@ -1,5 +1,5 @@
-import { Instance, types } from 'mobx-state-tree'
-import { TourneyStatus, TourneyType } from '../constants'
+import { types } from 'mobx-state-tree'
+import { TourneyStatus } from '../constants'
 import { checkUpcomingTourney } from '../../utils/date'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
@@ -51,11 +51,11 @@ export const defaultFilterValues = {
   formatWinTheButtons: false,
   formatLiveTournaments: false,
 
-  categoryLateRegistration: false,
+  categoryFeatured: false,
   categoryUpcoming: false,
+  categoryHideSatellites: false,
   categoryStarted: false,
   categoryFinished: false,
-  categoryHideSatellites: false,
 
   totalFilterCount: 0,
 }
@@ -82,11 +82,11 @@ export const HomeTourneyFilterModel = types
     formatWinTheButtons: false,
     formatLiveTournaments: false,
 
-    categoryLateRegistration: false,
+    categoryFeatured: false,
     categoryUpcoming: false,
+    categoryHideSatellites: false,
     categoryStarted: false,
     categoryFinished: false,
-    categoryHideSatellites: false,
 
     totalFilterCount: 0,
   })
@@ -108,7 +108,7 @@ export const HomeTourneyFilterModel = types
     },
     get isCategoryFilterEnabled() {
       return (
-        self.categoryLateRegistration ||
+        self.categoryFeatured ||
         self.categoryUpcoming ||
         self.categoryStarted ||
         self.categoryFinished ||
@@ -131,12 +131,12 @@ export const HomeTourneyFilterModel = types
     },
 
     getCategoryFilteredResult(item) {
-      const isCategorySelected = self.categoryLateRegistration || self.categoryUpcoming || self.categoryStarted || self.categoryFinished
+      const isCategorySelected = self.categoryFeatured || self.categoryUpcoming || self.categoryStarted || self.categoryFinished
       return (
         (
           !isCategorySelected ||
           (
-            (self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
+            (self.categoryFeatured && item.featured) ||
             (self.categoryUpcoming && checkUpcomingTourney(item)) ||
             (self.categoryStarted && item.status === TourneyStatus.started) ||
             (self.categoryFinished && item.status === TourneyStatus.finished)
@@ -176,7 +176,7 @@ export const HomeTourneyFilterModel = types
     },
     get categoryCounter () {
       let counter = 0
-      self.categoryLateRegistration && counter++
+      self.categoryFeatured && counter++
       self.categoryUpcoming && counter++
       self.categoryStarted && counter++
       self.categoryFinished && counter++
@@ -229,5 +229,3 @@ export const HomeTourneyFilterModel = types
       Object.assign(self, filter)
     },
   }))
-
-type TourneyFilterModelType = Instance<typeof HomeTourneyFilterModel>
