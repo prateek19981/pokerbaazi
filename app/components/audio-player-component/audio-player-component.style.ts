@@ -2,7 +2,7 @@ import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { Device } from '../../utils/device'
 
-export const SPECIAL_SERIES_TABBAR_HEIGHT = Device.isAndroid ? 59 : 79
+export const SPECIAL_SERIES_TAB_BAR_HEIGHT = Device.isAndroid ? 59 : 79
 
 export const styles = StyleSheet.create({
   ContainerMini: {

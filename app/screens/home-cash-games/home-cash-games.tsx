@@ -1,22 +1,18 @@
-import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { Tooltip } from '../../components/tooltip/tooltip'
-import { translate } from '../../i18n/translate'
+import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { CustomImageBackground, GenericErrorLottie, IconHeader } from '@components'
-import { GameList } from './components/game-list/game-list'
+
+import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCarousel, ScreenHeader } from '@components'
+import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
-
-import { FilterButtons } from './components'
-import { styles } from './home-cash-games.styles'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { GameListType } from '../../models/constants'
-import { URL } from '../static-screen-urls'
 import { images } from '@utils'
-import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
+import { config } from '@config'
+
+import { GameListType } from '../../models/constants'
+import { GameList, FilterButtons } from './components'
+import { styles } from './home-cash-games.styles'
 
 const buttonActiveOpacity = 0.6
 
@@ -42,7 +38,7 @@ const dropDownData = [
     title: 'How to play poker',
     IconName: 'leader-boards',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: URL.HOW_TO_PLAY_POKER }
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
   }
 ]
 

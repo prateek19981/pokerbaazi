@@ -24,8 +24,8 @@ import { GetTwoStepVerificationStatus } from '../api-invokes/get-two-step-verifi
 import { GetUser } from '../api-invokes/get-user'
 import { GetUserCredentials } from '../api-invokes/get-user-credentials'
 import { GetWalletTransaction } from '../api-invokes/get-wallet-transaction'
-import { GetLeaderBoard } from '../api-invokes/get-leaderboard'
-import { GetLeaderBoardUsers } from '../api-invokes/get-leaderboard-users'
+import { GetLeaderboard } from '../api-invokes/get-leaderboard'
+import { GetLeaderboardUsers } from '../api-invokes/get-leaderboard-users'
 import { GetReferralCode } from '../api-invokes/get-referralcode'
 import { GetReferralTransactions } from '../api-invokes/get-referraltransactions'
 import { GetReferralList } from '../api-invokes/get-referrallist'
@@ -308,16 +308,16 @@ export class Api {
    * Get Leader board data using axios
    */
 
-  static async getLeaderBoard(params): Promise<Types.APIResult> {
-    return new GetLeaderBoard().invoke(params)
+  static async getLeaderboard(params): Promise<Types.APIResult> {
+    return new GetLeaderboard().invoke(params)
   }
 
   /**
    * Get Leader board data using axios
    */
 
-  static async getLeaderBoardUsers(params): Promise<Types.APIResult> {
-    return new GetLeaderBoardUsers().invoke(params)
+  static async getLeaderboardUsers(params): Promise<Types.APIResult> {
+    return new GetLeaderboardUsers().invoke(params)
   }
 
   /**

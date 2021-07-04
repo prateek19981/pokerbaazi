@@ -18,7 +18,7 @@ const tabs = [
 export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
     params: {
-      item: {
+      tourney: {
         status: number
         tourneyId: number
         serverId: string
@@ -31,7 +31,7 @@ export interface HomeTourneyDetailsTopNavigatorProps {
 }
 
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
-  const { item } = props.route?.params || {}
+  const { tourney } = props.route?.params || {}
 
   const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
 
@@ -52,7 +52,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
     >
       {tabs.map(({ icon, name, component: Screen }) => (
         <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-          {props => <Screen {...props} tourneyInfo={item} />}
+          {props => <Screen {...props} tourneyInfo={tourney} />}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

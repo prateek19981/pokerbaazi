@@ -1,28 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Animated, { Clock, stopClock } from 'react-native-reanimated'
-// import get from 'lodash/get'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import Animated, { Clock } from 'react-native-reanimated'
 import union from 'lodash/union'
 import isNumber from 'lodash/isNumber'
 import { Device, RNRedash } from '@utils'
 
-const {
-  useConst,
-  timing
-} = RNRedash
+const { useConst, timing } = RNRedash
 
-const {
-  interpolate,
-  add,
-  Value,
-  Extrapolate,
-  cond,
-  eq,
-  call,
-  block,
-  set,
-  onChange,
-  debug,
-} = Animated
+const { interpolate, add, Value, Extrapolate, cond, eq, call, block, set, onChange } = Animated
 
 const width = Device.screenWidth
 
@@ -76,7 +60,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   const clock = useConst(new Clock())
 
   const self = useConst({
-    indexes: {},
+    indexes: { new: {}, old: {} },
     isAnimating: false,
     transYForScroll: new Value(0),
     updateNewList: null
@@ -138,11 +122,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   const getItemAnimatedStyle = useCallback((item, index) => {
     const { id } = item
 
-    const {
-      indexes: any = {},
-      isAnimating,
-      transYForScroll,
-    } = self
+    const { indexes, isAnimating, transYForScroll } = self
 
     const newIndex = indexes.new[id]
     const oldIndex = indexes.old[id]

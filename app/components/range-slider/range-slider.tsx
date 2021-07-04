@@ -24,7 +24,7 @@ export const RangeSlider = React.memo(
       valueMin = sliderMin,
       valueMax = sliderMax,
       containerStyle,
-      handleImage = images['image_thumb_slilder_gameplay'],
+      handleImage = images['image_thumb_slider_gameplay'],
       handleImageRangeMin,
       handleImageRangeMax,
       snapping = true,

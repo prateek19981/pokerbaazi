@@ -56,13 +56,13 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
 
   const renderItem = useCallback(({ item, index }) => {
     const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
-    const [remainsDays, remainsHours, remainsMins] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
+    const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     const finalDate =
       remainsDays > 0
         ? (`${remainsDays} days ago`)
         : (remainsHours > 0
           ? (`${remainsHours} hours ago`)
-          : (`${remainsMins} mins ago`)
+          : (`${remainsMinutes} mins ago`)
         )
     return (
       <CardView style={styles.NotificationContainer}>

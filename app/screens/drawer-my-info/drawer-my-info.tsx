@@ -3,11 +3,12 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, fonts, Icon } from '@theme'
-import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
+import { config } from '@config'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -15,9 +16,9 @@ import ActiveFemaleIcon from './assets/active-female-icon.svg'
 import InactiveMaleIcon from './assets/inactive-male-icon.svg'
 import InactiveFemaleIcon from './assets/inactive-female-icon.svg'
 import InactiveLgbtIcon from './assets/lgbt.svg'
-import EditAvataorIcon from './assets/edit-avatar-icon.svg'
+import EditAvatarIcon from './assets/edit-avatar-icon.svg'
+
 import { styles } from './drawer-my-info.styles'
-import { URL } from '../static-screen-urls'
 
 const GENDERS = [
   {
@@ -71,8 +72,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     updateProfileDetails,
     getKycRemainingSteps,
     kycRemainingSteps,
-    isLoadingKYCDetails,
-    kycStatus
   } = rootStore.UserStore
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
@@ -132,7 +131,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             <View style={styles.AvatarWrapper}>
               <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
                 <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
-                <EditAvataorIcon style={styles.AvatarIcon}/>
+                <EditAvatarIcon style={styles.AvatarIcon}/>
               </TouchableOpacity>
               <Field label={'Name'}
                 value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
@@ -157,7 +156,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               value={personalInformation.dateOfBirth ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '') : ''} />
             <Text style={styles.Label}>Gender</Text>
             <View style={styles.GenderButtonContainer}>
-              {GENDERS.map(({ name, value, SVG, color }, index) => {
+              {GENDERS.map(({ name, value, SVG, color }) => {
                 const theme = personalInformation.gender === value ? color : colors.palette.grey5C5
                 const SVGIcon = personalInformation.gender === value ? SVG.Active : SVG.Inactive
                 return (
@@ -209,7 +208,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
           </Text>
           <TouchableOpacity style={styles.Link}
-            onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
+            onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'Helpdesk' }) }}>
             <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
           </TouchableOpacity>
         </ScrollView>}
@@ -242,7 +241,7 @@ const Field = memo((props: FieldProps) => {
         <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
         {onPress && (
           <TouchableOpacity onPress={onPress}>
-            <Text style={[styles.VarifyText, actionCompleted && { color: colors.palette.green22 }]}>{actionText}</Text>
+            <Text style={[styles.VerifyText, actionCompleted && { color: colors.palette.green22 }]}>{actionText}</Text>
           </TouchableOpacity>
         )}
       </View>

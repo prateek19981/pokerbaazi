@@ -61,7 +61,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.regButtonType = this.parseInt(mainTourneyDetails.tournmentRegButtonType)
     data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
     data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
-    data.tournmentEndTime = this.parseString(mainTourneyDetails.tournmentEndTime)
+    data.tourneyEndTime = this.parseString(mainTourneyDetails.tournmentEndTime)
     data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
     data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
     data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
@@ -70,7 +70,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
     data.isBounty = isBounty
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
-    data.tournmentCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
+    data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(
@@ -104,13 +104,13 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   if (source.childTournamentDetails) {
     data.satelliteTourneyList = source.childTournamentDetails.map(childTourney => ({
-      tourneyPlayerCount: this.parseInt(childTourney.tournamentPlayerCount),
-      tourneyWinAmount: this.parseFloat(childTourney.tournamentWinAmount),
-      tourneyStatus: this.parseInt(childTourney.tournamentStatus),
+      playerCount: this.parseInt(childTourney.tournamentPlayerCount),
+      winAmount: this.parseFloat(childTourney.tournamentWinAmount),
+      status: this.parseInt(childTourney.tournamentStatus),
       buyIn: this.parseInt(childTourney.buyIn),
       entryFee: this.parseFloat(childTourney.entryFee),
       tourneyName: this.parseString(childTourney.tournamentName),
-      tourneyStartTime: this.parseInt(childTourney.tournamentStartTime),
+      startTime: this.parseInt(childTourney.tournamentStartTime),
       serverUrl: this.parseString(childTourney.serverURL),
       serverId: this.parseInt(childTourney.serverId),
       tourneyId: this.parseInt(childTourney.id)
@@ -126,13 +126,13 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   if (source.parentTournamentDetails) {
     data.parentTourneyDetails.push({
-      tourneyPlayerCount: this.parseInt(source.parentTournamentDetails.tournamentPlayerCount),
-      tourneyWinAmount: this.parseFloat(source.parentTournamentDetails.tournamentWinAmount),
-      tourneyStatus: this.parseInt(source.parentTournamentDetails.tournamentStatus),
+      playerCount: this.parseInt(source.parentTournamentDetails.tournamentPlayerCount),
+      winAmount: this.parseFloat(source.parentTournamentDetails.tournamentWinAmount),
+      status: this.parseInt(source.parentTournamentDetails.tournamentStatus),
       buyIn: this.parseInt(source.parentTournamentDetails.buyIn),
       entryFee: this.parseFloat(source.parentTournamentDetails.entryFee),
       tourneyName: this.parseString(source.parentTournamentDetails.tournamentName),
-      tourneyStartTime: this.parseInt(source.parentTournamentDetails.tournamentStartTime),
+      startTime: this.parseInt(source.parentTournamentDetails.tournamentStartTime),
       serverUrl: this.parseString(source.parentTournamentDetails.serverURL),
       serverId: this.parseInt(source.parentTournamentDetails.serverId),
       tourneyId: this.parseInt(source.parentTournamentDetails.id)

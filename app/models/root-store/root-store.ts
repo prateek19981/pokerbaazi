@@ -38,10 +38,10 @@ import { StaticStoreData } from '../static/static-store-data'
 import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
 import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
-import { LeaderBoardModel } from '../leaderboard'
+import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel } from '../referral'
 import { WalletTransactionStoreData } from '../wallet-transaction/wallet-transaction-data'
-import { LeaderBoardStoreData } from '../leaderboard/leaderboard-data'
+import { LeaderboardStoreData } from '../leaderboard/leaderboard-data'
 import { WithdrawModel } from '../withdraw'
 import { WithdrawData } from '../withdraw/withdraw-data'
 import { ToasterStore } from '../toaster'
@@ -86,7 +86,7 @@ const rootStoreProps = {
   UserStore: types.optional(UserModel, UserStoreData),
   WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
   // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
-  LeaderBoardStore: types.optional(LeaderBoardModel, LeaderBoardStoreData),
+  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   AuthDetails: types.optional(AuthStoreModel, {}),
@@ -108,7 +108,7 @@ const rootStoreProps = {
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),
 }
 
-const rootStoreVolatileProps = (self) => ({
+const rootStoreVolatileProps = () => ({
   isAppMinimized: false,
   lobbyConnector: null,
   isLobbyConnected: false,
@@ -139,16 +139,16 @@ const rootAppStateActions = (self) => {
 }
 
 const rootNavStateActions = (self) => {
-  let routeName = null
+  const routeName = { current: null }
   return {
     onNavStateChange: (navState) => {
-      const previousRouteName = routeName
+      const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
         trackScreenView(currentRouteName).then(() => {})
         Device.isDebug && console.tron.log(currentRouteName)
       }
-      routeName = currentRouteName
+      routeName.current = currentRouteName
       self.NavigationState = {
         state: navState,
         currentRouteName,

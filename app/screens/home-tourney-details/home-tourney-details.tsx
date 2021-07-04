@@ -21,8 +21,6 @@ import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 import { translate } from '../../i18n'
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator/home-tourney-details-navigator'
 
-const Tab = createMaterialTopTabNavigator()
-
 const customProps = {
   dropDownHeight: 112,
   dropDownWidth: 226,
@@ -33,21 +31,20 @@ const buttonActiveOpacity = 0.6
 export interface CashGamesModalProps {
   route: {
     params: {
-      item: {
-        status: number
+      tourney: {
         tourneyId: number
+        tourneyName: string
         serverId: string
         gameType: number
         serverUrl: string
-        name: string
+        status: number
       }
     }
   }
 }
 
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
-  const { item } = props.route.params
-
+  const { tourney } = props.route.params
   const navigation = useNavigation()
   const store = useStores()
   const unsubscribe = useRef(null)
@@ -61,8 +58,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     isLoading,
     isUserRegistered,
     setTourneyRegistration,
-    tourneyStartTime,
-    setLoading,
     description,
     joinMyTable,
     observeTable,
@@ -70,7 +65,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     clearData,
     satelliteTourneyCount,
     ticketAvailable,
-    tournmentCoinType,
+    tourneyCoinType,
     success
   } = store.HomeTourneysDetails
 
@@ -119,20 +114,20 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [store.HomeTourneysDetails.regMessage])
 
-  const navigateToTableNavigator = (item?) => {
+  const navigateToTableNavigator = (table?) => {
     navigation.navigate('SwitchTabs', {
       screen: 'PokerTableMain',
       params: {
-        openTableIds: [item && {
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameId,
-          lobbyId: item.lobbyId,
-          serverUrl: item.serverUrl,
-          gameId: item.gameId,
-          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+        openTableIds: [table && {
+          id: table.id,
+          roomId: table.roomId,
+          serverId: table.serverId,
+          tourneyId: table.tourneyId,
+          gameType: table.gameId,
+          lobbyId: table.lobbyId,
+          serverUrl: table.serverUrl,
+          gameId: table.gameId,
+          gameTitle: table.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : ''
         }]
       }
     })
@@ -147,7 +142,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case 3: {
-        const tableInfo = await joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
+        const tableInfo = await joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthDetails.userNickname)
         if (tableInfo) navigateToTableNavigator(tableInfo)
         break
       }
@@ -177,10 +172,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const getData = async () => {
     unsubscribe.current = await getTourneyDetails(
-      item.tourneyId,
-      item.serverId,
-      item.gameType,
-      item.serverUrl,
+      tourney.tourneyId,
+      tourney.serverId,
+      tourney.gameType,
+      tourney.serverUrl,
     )
   }
 
@@ -194,7 +189,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-  }, [item])
+  }, [tourney])
 
   useEffect(() => {
     return () => {
@@ -272,9 +267,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     <View style={{ width: 270 }}>
       <Text
         numberOfLines={1}
-        style={[styles.HeaderTitleText, item.name.length > 34 && styles.HeaderTitleTextSmall]}
+        style={[styles.HeaderTitleText, tourney.tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}
       >
-        {item.name}
+        {tourney.tourneyName}
       </Text>
     </View>
   )
@@ -283,15 +278,15 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     <>
       <HomeTourneyDetailsModal
         ref={tourneyDetailsModalRef}
-        item={item}
+        item={tourney}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
         setTourneyRegistration={setTourneyRegistration}
         ticketAvailable={ticketAvailable}
-        tournmentCoinType={tournmentCoinType}
+        tourneyCoinType={tourneyCoinType}
       />
       <View style={styles.Container}>
-        <ScreenHeader title={item.name} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
+        <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
         {success ? (
           !isLoading ? (
             <>

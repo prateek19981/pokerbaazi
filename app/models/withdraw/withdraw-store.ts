@@ -1,4 +1,4 @@
-import { types, getRoot, flow } from 'mobx-state-tree'
+import { types, flow } from 'mobx-state-tree'
 
 import { TdsStore } from './tds-store'
 import { formatNumber } from '../../services/account-api/utils'
@@ -16,12 +16,12 @@ const WithDrawStore = types
   .volatile(() => ({
     isKYCDialogOpen: false,
     isTDSDialogOpen: false,
-    openTranferConfirmDialog: false,
-    isWithdrawAmoutLoading: false,
-    isPostWithdrawAmoutLoading: false,
+    isTransferConfirmDialogOpen: false,
+    isWithdrawAmountLoading: false,
+    isPostWithdrawAmountLoading: false,
     intAmount: 0,
     withdrawDone: false,
-    isAmountTransfered: false,
+    isAmountTransferred: false,
     isFraud: false
   }))
   .actions((self) => {
@@ -35,8 +35,8 @@ const WithDrawStore = types
       self.isTDSDialogOpen = status
     }
 
-    const toggleTranferConfirmDialog = (status = false): void => {
-      self.openTranferConfirmDialog = status
+    const toggleTransferConfirmDialog = (status = false): void => {
+      self.isTransferConfirmDialogOpen = status
     }
 
     const toggleWithdrawDoneStatus = (status = false): void => {
@@ -48,31 +48,30 @@ const WithDrawStore = types
     }
 
     const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
-      self.isAmountTransfered = status
+      self.isAmountTransferred = status
       if (clearAmount) {
         self.intAmount = 0
       }
     }
 
     /** account-api-invokes call for withdraw money */
-    const withdrawMoney = flow(function* (screenId: string, otp, isCommision = false, isTransfer = false) {
+    const withdrawMoney = flow(function* (screenId: string, otp, isCommission = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
-        'type': isCommision ? 'commission' : 'cash',
+        'type': isCommission ? 'commission' : 'cash',
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
       if (!isTransfer) {
         payload['otp'] = otp
       }
       // to hold the error message which is to be used in catch block
-      let err = ''
       toggleWithdrawDoneStatus(false)
       self.rootStore.OtpStore.setOtpError(false)
       try {
-        self.isWithdrawAmoutLoading = true
+        self.isWithdrawAmountLoading = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.withdrawAmount(payload)
-        self.isWithdrawAmoutLoading = false
+        self.isWithdrawAmountLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
@@ -80,9 +79,6 @@ const WithDrawStore = types
          * to save the error message to be used in catch block in case
          * of withdraw amount validation error
          */
-        if (msg.error && msg.error[0].code === 422046) {
-          err = msg.error[0].message
-        }
         const { response } = msg
         // to open appropriate dialog on success
         if (response.data.status === 'approved') {
@@ -91,7 +87,7 @@ const WithDrawStore = types
           showDialog(screenId, DialogStateEnum.REQUESTED)
         }
         self.isFraud = !!(response.data && response.data.is_fraud)
-        if (isCommision && isTransfer) {
+        if (isCommission && isTransfer) {
           toggleTransferSuccessModal(true)
         } else {
           self.intAmount = 0
@@ -107,7 +103,7 @@ const WithDrawStore = types
           error: 'accountApi.withdrawMoneyFailed',
         }
         // Show error dialog
-        self.isWithdrawAmoutLoading = false
+        self.isWithdrawAmountLoading = false
         if (err.code === 422006) {
           self.rootStore.OtpStore.setOtpError(true)
         } else if (err.code === 422124) {
@@ -150,18 +146,17 @@ const WithDrawStore = types
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
       if (isTransfer && self.intAmount < 1) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postTransferAmountAtleastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postTransferAmountAtLeastFailed' })
       } else if (!isTransfer && self.intAmount < 100) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtLeastFailed' })
       } else {
         try {
-          self.isPostWithdrawAmoutLoading = true
+          self.isPostWithdrawAmountLoading = true
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
-          const { tdsRequired = false } = msg
           if (isCommission && isTransfer) {
-            toggleTranferConfirmDialog(true)
+            toggleTransferConfirmDialog(true)
           } else {
             toggleTDSDialog(true)
           }
@@ -175,12 +170,12 @@ const WithDrawStore = types
           self.tdsStore.updateTdsDetails(msg)
           self.amount = ''
           // remove loader
-          self.isPostWithdrawAmoutLoading = false
+          self.isPostWithdrawAmountLoading = false
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         } catch (error) {
           Sentry.log(`Post withdraw amount error:${error}`)
           // remove loader
-          self.isPostWithdrawAmoutLoading = false
+          self.isPostWithdrawAmountLoading = false
           // Show error dialog
           // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
           if (error.code === 422046) {
@@ -194,7 +189,7 @@ const WithDrawStore = types
               self.rootStore.ToasterStore.showSnackbar({
                 id: screenId,
                 status: SnackbarStatusEnum.ERROR,
-                error: 'accountApi.postWithdrawAmountAtleastFailed'
+                error: 'accountApi.postWithdrawAmountAtLeastFailed'
               })
             }
           } else if (error.code === 422050) {
@@ -235,7 +230,7 @@ const WithDrawStore = types
       showDialog,
       toggleWithdrawDoneStatus,
       toggleTransferSuccessModal,
-      toggleTranferConfirmDialog
+      toggleTransferConfirmDialog
     }
   })
 

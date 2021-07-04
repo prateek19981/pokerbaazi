@@ -1,21 +1,6 @@
 import Animated, { Easing } from 'react-native-reanimated'
 
-const {
-  set,
-  cond,
-  multiply,
-  startClock,
-  stopClock,
-  clockRunning,
-  Value,
-  proc,
-  block,
-  Clock,
-  debug,
-  or,
-  eq,
-  timing: reTiming,
-} = Animated
+const { set, cond, startClock, stopClock, clockRunning, Value, Clock, timing: reTiming, } = Animated
 
 export interface TimingParams {
   clock?: Animated.Clock;

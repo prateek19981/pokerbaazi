@@ -104,7 +104,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  VarifyText: {
+  VerifyText: {
     fontSize: 12,
     textAlign: 'right',
     lineHeight: 17,

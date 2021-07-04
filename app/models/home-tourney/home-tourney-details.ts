@@ -23,7 +23,7 @@ const initialState = {
   satelliteTourneyCount: 0,
   isRegistered: false,
   tourneyStartTime: null,
-  tournmentEndTime: null,
+  tourneyEndTime: null,
   isUserRegistered: false,
   lateRegEndLevel: 0,
   rebuyInCount: 0,
@@ -49,7 +49,7 @@ const initialState = {
   parentTourneyDetails: [],
   buyInDetails: [],
   ticketAvailable: false,
-  tournmentCoinType: 1,
+  tourneyCoinType: 1,
   success: true,
   dealMakingEnabled: false,
   dealMakingContinue: false

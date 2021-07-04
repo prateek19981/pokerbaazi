@@ -1,4 +1,4 @@
-import { IconChipMap, IconChipTypes } from './icon-chip.props'
+import { IconChipMap } from './icon-chip.props'
 
 const images: IconChipMap = {
   'default': require('./assets/chip.svg').default,

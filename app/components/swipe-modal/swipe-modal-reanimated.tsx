@@ -1,11 +1,12 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useRef } from 'react'
 import { Text, TouchableWithoutFeedback, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { styles } from './swipe-modal.styles'
-import { Device, PanGestureHandler, State } from '@utils'
 import Animated, { block, cond, Easing, eq, event, Extrapolate, set, timing } from 'react-native-reanimated'
-import { SwipeModalProps } from './swipe-modal.props'
+
+import { Device, PanGestureHandler, State } from '@utils'
 import { colors } from '@theme'
+
+import { styles } from './swipe-modal.styles'
+import { SwipeModalProps } from './swipe-modal.props'
 
 export const SwipeModalReanimated: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
@@ -19,9 +20,9 @@ export const SwipeModalReanimated: FunctionComponent<SwipeModalProps> = memo(pro
     animationDuration = 500,
     showHeader = true,
     backdropColor = colors.palette.black10,
-    modalCloseGestureThreshhold = 150,
+    modalCloseGestureThreshold = 150,
   } = props
-  const navigation = useNavigation()
+
   const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) - animationOffset
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
@@ -75,8 +76,8 @@ export const SwipeModalReanimated: FunctionComponent<SwipeModalProps> = memo(pro
   const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
     if (oldState === State.ACTIVE) {
       if (
-        (horizontal && translationX > modalCloseGestureThreshhold) ||
-        (!horizontal && translationY > modalCloseGestureThreshhold)
+        (horizontal && translationX > modalCloseGestureThreshold) ||
+        (!horizontal && translationY > modalCloseGestureThreshold)
       ) {
         close()
       } else {

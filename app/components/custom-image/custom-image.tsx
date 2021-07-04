@@ -1,7 +1,6 @@
-import * as React from 'react'
-import { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
-import FastImage from 'react-native-fast-image'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated } from 'react-native'
+import FastImage from 'react-native-fast-image'
 
 export interface CustomImageRef {
   setNativeProps?: (nativeProps: object) => void

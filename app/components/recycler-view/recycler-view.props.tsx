@@ -1,4 +1,3 @@
-import { DataProvider, RecyclerListViewProps } from 'recyclerlistview'
 import { BaseLayoutProvider } from 'recyclerlistview/src/core/dependencies/LayoutProvider'
 
 export interface RecyclerViewProps {

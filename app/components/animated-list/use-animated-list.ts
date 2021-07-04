@@ -52,7 +52,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   const animation = useRef(null)
 
   const info = useRef({
-    indexes: {},
+    indexes: { old: {}, new: {} },
     isAnimating: false,
     transYForScroll: new Animated.Value(0),
   })
@@ -91,7 +91,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
     (item, index) => {
       const { id } = item
 
-      const { indexes: any, isAnimating, transYForScroll } = info.current
+      const { indexes, isAnimating, transYForScroll } = info.current
 
       const newIndex = indexes.new[id]
       const oldIndex = indexes.old[id]

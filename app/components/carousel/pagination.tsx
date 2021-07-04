@@ -12,7 +12,7 @@ export const Pagination = memo((props: PaginationProps) => {
   } = props
 
   const dots = useMemo(() => {
-    const Dots = []
+    const dotsList = []
     for (let i = 0; i < total; i += 1) {
       const opacity = animatedIndex.interpolate({
         inputRange: [i - 1, i, i + 1],
@@ -26,7 +26,7 @@ export const Pagination = memo((props: PaginationProps) => {
         backgroundColor: theme === 'dark' ? '#000' : '#fff',
       }
 
-      Dots.push((
+      dotsList.push((
         <Animated.View
           key={`pagination-dot-${i}`}
           style={[
@@ -36,7 +36,7 @@ export const Pagination = memo((props: PaginationProps) => {
         />
       ))
     }
-    return Dots
+    return dotsList
   }, [animatedIndex, theme, total])
 
   return (

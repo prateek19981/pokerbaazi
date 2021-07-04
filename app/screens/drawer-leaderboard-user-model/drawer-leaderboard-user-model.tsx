@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, IconAvatar, LoadProgress, Header } from '../../components'
+import { CardView, Header, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -29,20 +29,11 @@ export interface DrawerLeaderboardUserProps {
 
 export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUserProps> = observer((props) => {
   const store = useStores()
-  const {
-    leaderboarduserlist,
-    fetchLeaderBoardUserLists,
-    selectedLeaderboardListIndex,
-    topUsers,
-    isLoading,
-    leaderboardTypeDetails,
-    currentUser,
-    isPodium,
-  } = store.LeaderBoardStore
+  const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium } = store.LeaderboardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
 
-  dataName = leaderboarduserlist[selectedLeaderboardListIndex]
+  dataName = leaderboardUserList[selectedLeaderboardListIndex]
   if (props.route.params?.rankName) dataName = topUsers[props.route.params?.rankName]
   if (props.route.params?.currentUser) dataName = currentUser
 
@@ -95,7 +86,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     ),
   ]
 
-  const renderItem = useCallback(item => {
+  const UserInfo = useCallback(() => {
     return (
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
@@ -105,7 +96,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               {dataName.username === null ? <Text style={styles.UserName}>- -</Text>
                 : <Text style={styles.UserName}>{dataName.username}</Text>}
               <Text style={styles.UserPhone}>Phone
-                  Number: {dataName.mobile || 'N/A'}</Text>
+                Number: {dataName.mobile || 'N/A'}</Text>
             </View>
 
           </View>
@@ -118,7 +109,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             <View style={{ flexDirection: 'row' }}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
-                  Since </Text>
+                Since </Text>
               <Text style={styles.UserHistoryInfo}>{dataName.regDate ? moment(dataName.regDate).format('MMM, yyyy') : 'N/A'}</Text>
             </View>
           </View>
@@ -129,13 +120,13 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             {dataName.gameName}
           </Text>
           <Text style={styles.UserRank}>
-              Rank: {dataName.rank ?? 'N/R'}
+            Rank: {dataName.rank ?? 'N/R'}
           </Text>
         </View>
 
         <ScrollView showsVerticalScrollIndicator={false} scrollEnabled={gameType !== 'cash'}>
           <CardView style={styles.InfoDataContainer}>
-            {statInfo.map((row, rowIndex) => {
+            {statInfo.map((row: any[], rowIndex: number) => {
               if (!row) return null
               return (
                 <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
@@ -145,7 +136,8 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                         {item.svg ? <Path height={30} width={30} />
                           : <CustomImage style={styles.StatusIcon} source={Path} />}
-                        <Text numberOfLines={1} style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
+                        <Text numberOfLines={1}
+                          style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>
                     )
@@ -160,8 +152,6 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
     )
   }, [])
-
-  const UserInfo = renderItem
 
   return (
     <View style={styles.Container}>

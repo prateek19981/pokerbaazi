@@ -1,16 +1,20 @@
 import React, { useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { LoadProgress, LottieView, ScreenHeader, CardView } from '@components'
-import { styles } from './cashier-payment-status.styles'
-import { useStores } from '@models'
-import paymentFailed from './assets/payment-failed.json'
-import paymentSucces from './assets/payment-success.json'
-import paymentPending from './assets/payment-pending.json'
 import { useNavigation } from '@react-navigation/native'
-import PaymentReciet from './assets/payment-transfer-failed.svg'
+
+import { LoadProgress, LottieView, ScreenHeader, CardView } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
-import { URL } from '../static-screen-urls'
+import { useStores } from '@models'
+import { config } from '@config'
+
+import paymentFailed from './assets/payment-failed.json'
+import paymentSuccess from './assets/payment-success.json'
+import paymentPending from './assets/payment-pending.json'
+import PaymentReceipt from './assets/payment-transfer-failed.svg'
+
+import { styles } from './cashier-payment-status.styles'
+
 const ScreenID = 'Cashier.PaymentStatus'
 
 enum PAYEMTN_STATUS {
@@ -27,13 +31,13 @@ const paymentMethods = {
 
 const getLottieSource = (status) => {
   switch (status) {
-    case PAYEMTN_STATUS.SUCESS: return paymentSucces
+    case PAYEMTN_STATUS.SUCESS: return paymentSuccess
     case PAYEMTN_STATUS.FAILED: return paymentFailed
     default: return paymentPending
   }
 }
 
-export const CahierPaymentStatus = observer(() => {
+export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const {
@@ -41,7 +45,6 @@ export const CahierPaymentStatus = observer(() => {
     fetchPaymentStatus,
     isGettingPaymentStatus,
     paymentStatusInfo,
-    paymentStatusRetryCount,
     preFetchPaymentStatus,
     paymentParameters,
     lastTransactions,
@@ -64,10 +67,6 @@ export const CahierPaymentStatus = observer(() => {
     }
   }, [])
 
-  const onStratPlaying = () => {
-    navigation.navigate('Home')
-  }
-
   const onTryAgain = () => {
     updateAppliedDepositCode(appliedDepositCode)
     navigation.navigate('CashierAddCash')
@@ -78,15 +77,11 @@ export const CahierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'FAQs' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'FAQs' })
   }
 
   const goToSupport = () => {
-    navigation.navigate('BrowserView', { uri: URL.SUPPORT, title: 'Need Help' })
-  }
-
-  const onGotoLobby = () => {
-    navigation.navigate('Home')
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.SUPPORT, title: 'Need Help' })
   }
 
   const isRcbExist = !!(rcb + '').trim()
@@ -107,7 +102,7 @@ export const CahierPaymentStatus = observer(() => {
           ) : (
             <View style={styles.Container}>
               <CardView style={styles.RefernceCard}>
-                <PaymentReciet/>
+                <PaymentReceipt/>
                 <Text style={styles.IdText}>{`Reference ID - ${paymentParameters.txnid}`}</Text>
                 {![PAYEMTN_STATUS.SUCESS, PAYEMTN_STATUS.FAILED].includes(paymentStatus) && (
                   <Text style={styles.PendingText}>It might take 2-3 hours for the payment to be processed.</Text>

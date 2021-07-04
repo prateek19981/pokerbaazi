@@ -1,26 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { Icon } from '@theme'
+import { useStores } from '@models'
+import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, OverlapCardHolder } from '@components'
+
 import { styles } from './summary.styles'
+
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { convertNumberToCommasKLC } from '@utils'
-import { Icon } from '@theme'
-
-interface SummaryProps {}
 
 const ITEM_HEIGHT = 115
 
-export const Summary = observer((props: SummaryProps) => {
+export const Summary = observer(() => {
   const rootStore = useStores()
-  const {
-    handHistorySummaryList,
-    isHandHistoryDetailLoading,
-    handsHistory,
-    selectedHandIndex,
-  } = rootStore.GamingHistoryStore
+  const { handHistorySummaryList, isHandHistoryDetailLoading, handsHistory, selectedHandIndex } = rootStore.GamingHistoryStore
   const { userNickname } = rootStore.AuthDetails
   const tableRit = handsHistory.hands[selectedHandIndex].tableRit
   const userRitData = handHistorySummaryList.filter(({ username }) => username === userNickname)
@@ -37,7 +33,7 @@ export const Summary = observer((props: SummaryProps) => {
     }
   }
   const renderItem = useCallback(
-    ({ item, index }) => {
+    ({ item }) => {
       return tableRit ? (
         <HandRitRecord
           {...item}
@@ -81,8 +77,6 @@ export const Summary = observer((props: SummaryProps) => {
 const HandRitRecord = props => {
   const {
     playerCards,
-    position,
-    username,
     winLoss,
     winType,
     isMuckEnabled,
@@ -183,7 +177,7 @@ const HandRecord = props => {
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <Text style={styles.HaederText}>{username}</Text>
+        <Text style={styles.HeaderText}>{username}</Text>
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />

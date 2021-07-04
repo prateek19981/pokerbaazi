@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
-import { CheckboxButtonGlow, CustomAnimatedCircularProgress, CustomImage, SwipeModal } from '@components'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, SwipeModal } from '@components'
 import { View, Text, TextInput, Easing, Animated, TouchableOpacity } from 'react-native'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -257,7 +257,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
         <View style={styles.Header}>
           <View style={[styles.HeaderSpace, styles.TimerContainer]}>
             <View ref={countDownContainerRef} style={{ height: 30 }}>
-              <CustomAnimatedCircularProgress
+              <CircularProgress
                 ref={circularProgressRef}
                 rotation={0}
                 size={30}

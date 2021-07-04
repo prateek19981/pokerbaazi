@@ -1,17 +1,20 @@
 import React from 'react'
 import { TouchableOpacity, View } from 'react-native'
-import { StubTemplateProps } from './stub-template.props'
-import { styles } from './stub-template.styles'
-import { Button } from '../rn-elements/rn-elements'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
 import { useStores } from '@models'
-import { IconHeader } from '../icon-header/icon-header'
 import { Device } from '@utils'
-import { ScreenHeader } from '../screen-header/screen-header'
 import { colors } from '@theme'
-import { StatusBar } from './../status-bar/status-bar'
-import { CustomSafeAreaView } from '../custom-safe-area-view/custom-safe-area-view'
+
+import { Button } from '../rn-elements'
+import { IconHeader } from '../icon-header'
+import { ScreenHeader } from '../screen-header'
+import { StatusBar } from '../status-bar'
+import { CustomSafeAreaView } from '../custom-safe-area-view'
+
+import { StubTemplateProps } from './stub-template.props'
+import { styles } from './stub-template.styles'
 
 // FIXME: Known problems:
 //
@@ -20,28 +23,12 @@ import { CustomSafeAreaView } from '../custom-safe-area-view/custom-safe-area-vi
 // 3. Can't apply fontFamily for headerTitleStyle (iOS, cannot find fontFamily 'FiraSans-Regular')
 
 export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer(props => {
-  const {
-    barStyle = null,
-    modal = false,
-    headerShown = true,
-    headerTitle = '',
-    headerLinks = null,
-    screenTitle = 'Stub Page',
-    screenLinks = null,
-    children = [],
-  } = props
+  const { headerTitle = '', headerLinks = null, screenLinks = null } = props
 
   const store = useStores()
   const authDetails = store.AuthDetails
 
   const navigation = useNavigation()
-
-  const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us',
-    })
-  }
 
   const getRightComponent = () => (
     <>

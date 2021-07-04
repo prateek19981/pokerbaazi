@@ -29,7 +29,7 @@ export const Carousel = memo((props: CarouselProps) => {
     autoplay = false,
   } = props
 
-  const _data = useMemo(() => {
+  const carouselData = useMemo(() => {
     let newData = data
 
     if (loop) {
@@ -81,7 +81,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }
 
   const { animatedIndex, translateX } = useMemo(() => {
-    const max = _data.length > 0 ? (_data.length - 1) * -itemWidth : 0
+    const max = carouselData.length > 0 ? (carouselData.length - 1) * -itemWidth : 0
     const min = 0
 
     const value = add(
@@ -102,11 +102,11 @@ export const Carousel = memo((props: CarouselProps) => {
         outputRange: [1, 0],
       }),
     }
-  }, [_data.length, itemWidth, self.x.index, self.x.offset])
+  }, [carouselData.length, itemWidth, self.x.index, self.x.offset])
 
   const runLoop = useCallback(() => {
     if (loop) {
-      const lastIndex = _data.length - 1
+      const lastIndex = carouselData.length - 1
       const diff = lastIndex - self.index
 
       if (self.index <= 1 || diff <= 1) {
@@ -124,7 +124,7 @@ export const Carousel = memo((props: CarouselProps) => {
         }
       }
     }
-  }, [loop, _data.length, self.index])
+  }, [loop, carouselData.length, self.index])
 
   const runAnimation = useCallback(({
     index, duration = 150, looped = true, shouldResetAutoplay = true,
@@ -211,7 +211,7 @@ export const Carousel = memo((props: CarouselProps) => {
 
       const nextIndex = translationX > 0 ? self.index - 1 : self.index + 1
 
-      const canChangeIndex = nextIndex >= 0 && nextIndex <= _data.length - 1
+      const canChangeIndex = nextIndex >= 0 && nextIndex <= carouselData.length - 1
       const isXValueEnough = translationX > itemWidth / 2.5 || translationX < -itemWidth / 2.5
       const isFastGesture = Math.abs(velocityX) > 300
 
@@ -222,7 +222,7 @@ export const Carousel = memo((props: CarouselProps) => {
         runAnimation({ index: self.index })
       }
     }
-  }, [self, _data.length, itemWidth, resetAutoPlay, setIndex, runAnimation])
+  }, [self, carouselData.length, itemWidth, resetAutoPlay, setIndex, runAnimation])
 
   return (
     <View style={[{ width, overflow: 'hidden' }, style]}>
@@ -235,7 +235,7 @@ export const Carousel = memo((props: CarouselProps) => {
       >
         <Animated.View style={[
           {
-            width: _data.length * itemWidth,
+            width: carouselData.length * itemWidth,
             flexDirection: 'row',
           },
           contentContainerStyle,
@@ -244,7 +244,7 @@ export const Carousel = memo((props: CarouselProps) => {
               { translateX },
             ],
           }]}>
-          {_data.map((item, index) => (
+          {carouselData.map((item, index) => (
             <View
               ref={(ref) => setRef(ref, index)}
               key={index}
@@ -263,8 +263,8 @@ export const Carousel = memo((props: CarouselProps) => {
         data: data,
         animatedIndex: loop
           ? animatedIndex.interpolate({
-            inputRange: [2, _data.length + 2],
-            outputRange: [0, _data.length],
+            inputRange: [2, carouselData.length + 2],
+            outputRange: [0, carouselData.length],
             extrapolate: 'clamp',
           })
           : animatedIndex,

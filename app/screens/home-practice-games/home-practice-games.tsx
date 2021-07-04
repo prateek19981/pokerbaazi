@@ -1,16 +1,14 @@
-import * as React from 'react'
-import { FunctionComponent, useRef } from 'react'
+import React, { FunctionComponent, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { Tooltip } from '../../components/tooltip/tooltip'
-import { IconHeader } from '../../components'
-import { colors, Icon } from '@theme'
 import { CommonActions, useNavigation } from '@react-navigation/native'
-import { styles } from './home-practice-games.styles'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { LobbyType } from '../../models/constants'
-import { useStores } from '@models'
-import { URL } from '../static-screen-urls'
+
+import { Tooltip, IconHeader, ScreenHeader } from '@components'
+import { colors, Icon } from '@theme'
+import { config } from '@config'
+
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
+import { LobbyType } from '../../models/constants'
+import { styles } from './home-practice-games.styles'
 
 const buttonActiveOpacity = 0.6
 
@@ -52,15 +50,13 @@ const dropDownData = [
     title: 'How to play poker',
     IconName: 'leader-boards',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: URL.HOW_TO_PLAY_POKER }
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
   },
 ]
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
-  const store = useStores()
-  const { tab } = props.route?.params || { tab: 'FreerollsTourney' }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

@@ -6,9 +6,10 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
 
+import { CircularProgress } from '../animated-circular-progress'
+
 import { CustomImage } from '../custom-image/custom-image'
 import { styles } from './audio-player-component.style'
-import { CustomAnimatedCircularProgress } from '../animated-cicular-progress/animated-cicular-progress'
 
 interface NpsMusicPlaceholderProps {
   playerType?: "mini" | 'large' | 'hidden'
@@ -26,8 +27,8 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   const store = useStores()
 
-  const { playerType = 'mini', audio, loops = -1, tag, onPress } = props
-  const { title, isPlaying, forcePause, stop, totalDuration, currentTime, currentAudioPlaying } = store.AudioPlayerStore
+  const { playerType = 'mini', audio, onPress } = props
+  const { title, isPlaying, forcePause, stop, totalDuration, currentTime } = store.AudioPlayerStore
   const isAppMinimized = store.isAppMinimized
 
   const isHidden = playerType === 'hidden'
@@ -153,7 +154,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
           <View style={styles.MusicControlButton}>
             <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
           </View>
-          <CustomAnimatedCircularProgress
+          <CircularProgress
             size={28}
             width={2}
             fill={0}
@@ -189,6 +190,4 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     )
   }
 
-}, {
-  forwardRef: true
-})
+}, { forwardRef: true })

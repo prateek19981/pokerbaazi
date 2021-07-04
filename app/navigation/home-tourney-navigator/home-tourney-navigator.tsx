@@ -29,7 +29,8 @@ export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorP
           <Tab.Screen name={tab.name} key={tab.name}>
             {(props) => renderScreen(props, tab)}
           </Tab.Screen>
-        ))}
+        ))
+      }
     </Tab.Navigator>
   )
 }

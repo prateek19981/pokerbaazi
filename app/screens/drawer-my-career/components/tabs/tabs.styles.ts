@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  HaederText: {
+  HeaderText: {
     fontSize: 16,
     lineHeight: 23,
     fontFamily: fonts.regular,
@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     marginRight: 8,
   } as TextStyle,
 
-  BazeCareText: {
+  BaaziCareText: {
     color: colors.palette.blue67,
     marginLeft: 9
   } as TextStyle

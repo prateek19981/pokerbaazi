@@ -36,7 +36,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
     valueMax = 4,
     barWidth = 5,
     containerStyle,
-    handleImage = images['image_thumb_slilder_gameplay'],
+    handleImage = images['image_thumb_slider_gameplay'],
     handleImageRangeMin,
     handleImageRangeMax,
     snapping = true,
@@ -235,9 +235,6 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
         } else {
           currentOffsetMax.current = snapCoordinateValue(y - maxAnimationValue.current + handleSize * 2)
           animatedMaxOffset.setValue(currentOffsetMax.current as any)
-          const animationRangeMaxValue =
-            snapStep * Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
-            minimumDifference.current
           newMaxValue = sliderMax - getValueFromCoordinate(currentOffsetMax.current)
           setMinSliderMaxOffset(newMaxValue)
         }

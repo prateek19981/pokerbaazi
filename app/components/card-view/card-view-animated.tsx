@@ -1,11 +1,11 @@
 import React, { useRef, memo } from 'react'
 import { Animated, View } from 'react-native'
-import { CardViewProps } from './card-view.props'
-import { styles, shadow } from './card-view.styles'
+
 import { TouchableOpacity } from '@utils'
 
-const MIN_ELEVATION = 1
-const MAX_ELEVATION = 20
+import { CardViewProps } from './card-view.props'
+import { styles, shadow } from './card-view.styles'
+
 const DEFAULT_SPEED = 75
 
 export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {

@@ -1,8 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
-import { Animated, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
+import { Animated, LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native'
 import RealLottieView from 'lottie-react-native'
-import { Device, images } from '@utils'
-import { CustomImage } from '../custom-image/custom-image'
 
 export interface AnimationObject {
   v: string
@@ -47,7 +45,6 @@ export interface LottieProps {
 
 export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((props, ref) => {
   const lottieRef = useRef(null)
-  const { stubImage } = props
 
   const getAction = useCallback(
     actionName => () => {

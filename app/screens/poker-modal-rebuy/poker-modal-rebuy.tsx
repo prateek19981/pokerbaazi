@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { CustomAnimatedCircularProgress, SwipeModal } from '@components'
+import { CircularProgress, SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
@@ -166,7 +166,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
           </View>
 
           <View ref={timerContainerRef} style={{ display: 'none' }}>
-            <CustomAnimatedCircularProgress
+            <CircularProgress
               ref={circularProgressRef}
               rotation={0}
               size={40}

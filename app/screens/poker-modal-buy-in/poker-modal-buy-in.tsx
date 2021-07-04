@@ -4,7 +4,7 @@ import { AppHaptics, convertNumberToCommasKLC, images } from '@utils'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { CustomAnimatedCircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
+import { CircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
@@ -268,7 +268,7 @@ const PokerModalBuyInComponent = memo(
                   </TouchableOpacity>
                 </View>
                 <View style={{ height: 40 }}>
-                  <CustomAnimatedCircularProgress
+                  <CircularProgress
                     ref={circularProgressRef}
                     rotation={0}
                     size={40}

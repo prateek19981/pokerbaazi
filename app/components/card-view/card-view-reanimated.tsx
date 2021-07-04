@@ -1,30 +1,15 @@
 import React, { useRef, memo, useEffect } from 'react'
 import { View } from 'react-native'
-import { CardViewProps } from './card-view.props'
-import { styles, shadow } from './card-view.styles'
-import { isEventEnd, TapGestureHandler, State, TouchableOpacity, RNRedash } from '@utils'
 import Animated from 'react-native-reanimated'
 
-const {
-  useGestureHandler,
-  useValue,
-  withTimingTransition,
-  useConst
-} = RNRedash
+import { isEventEnd, TapGestureHandler, State, TouchableOpacity, RNRedash } from '@utils'
 
-const {
-  interpolate,
-  multiply,
-  cond,
-  onChange,
-  block,
-  call,
-  eq,
-  and,
-} = Animated
+import { CardViewProps } from './card-view.props'
+import { styles, shadow } from './card-view.styles'
 
-const MIN_ELEVATION = 1
-const MAX_ELEVATION = 20
+const { useGestureHandler, useValue, withTimingTransition, useConst } = RNRedash
+const { interpolate, multiply, cond, onChange, block, call, eq, and } = Animated
+
 const DEFAULT_SPEED = 75
 
 export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {
@@ -33,17 +18,17 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
   const state = useValue(State.FAILED)
   const gestureHandler = useGestureHandler({ state })
 
-  const _onPress = useRef(onPress)
+  const onCardPress = useRef(onPress)
   useEffect(() => {
-    _onPress.current = onPress
+    onCardPress.current = onPress
   }, [onPress])
 
   const animated = useConst(withTimingTransition(block([
     onChange(
       state,
       cond(
-        and(eq(state, State.END), _onPress.current ? 1 : 0),
-        call([state], () => !!_onPress.current && _onPress.current()),
+        and(eq(state, State.END), onCardPress.current ? 1 : 0),
+        call([state], () => !!onCardPress.current && onCardPress.current()),
       ),
     ),
     isEventEnd(state)

@@ -1,22 +1,18 @@
-import * as React from 'react'
-import { useCallback } from 'react'
+import React, { useCallback } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
+import { Divider, IconAvatar, CustomImage } from '@components'
 import { useStores } from '@models'
 import { Device, getDisplayVersion, images, isHermes } from '@utils'
-import { Divider } from '@components'
+import { colors, Icon } from '@theme'
+import { config } from '@config'
+
+import HandHistoryIcon from './assets/hand-history.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { styles } from './lobby-drawer.styles'
-
-// FIXME: Render all these icons using custom font
-import HandHistoryIcon from './assets/hand-history.svg'
-
-import { IconAvatar } from '../../components'
-import { colors, Icon } from '@theme'
-import { URL } from '../static-screen-urls'
-import { CustomImage } from '../../components/custom-image/custom-image'
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -80,7 +76,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={0.6}
-        onPress={() => { navigation.navigate('BrowserView', { uri: URL.HELP_DESK, title: 'Helpdesk' }) }}
+        onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
       >
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20}/>

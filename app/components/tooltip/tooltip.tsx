@@ -32,7 +32,6 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       backgroundColor = '#617080',
       onClose = () => {},
       onOpen = () => {},
-      skipAndroidStatusBar = false,
       ModalComponent = Modal,
       closeOnlyOnBackdropPress = false,
       pointerColor,
@@ -43,13 +42,13 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     const getElementPosition = (e, check = false) => {
       renderedElement.current &&
         renderedElement.current.measure(
-          (frameOffsetX, frameOffsetY, elewidth = 0, eleheight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
+          (frameOffsetX, frameOffsetY, elementWidth = 0, elementHeight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
             setXOffset(pageOffsetX)
             setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - insets.top)
-            setElementWidth(elewidth)
-            setElementHeight(eleheight)
+            setElementWidth(elementWidth)
+            setElementHeight(elementHeight)
             // To prevent flickering of tooltip
-            if ((elewidth > 0 || eleheight > 0) && check) {
+            if ((elementWidth > 0 || elementHeight > 0) && check) {
               if (isVisible) {
                 onClose && onClose()
               }
@@ -154,13 +153,11 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     }
 
     const renderTouchableHighlightedButton = () => {
-      const TooltipHighlightedButtonStyle = getTooltipHighlightedButtonStyle()
-
       return (
         <TouchableOpacity
           testID="tooltipTouchableHighlightedButton"
           onPress={toggleTooltip}
-          style={TooltipHighlightedButtonStyle}
+          style={getTooltipHighlightedButtonStyle()}
         >
           {props.children}
         </TouchableOpacity>
@@ -168,9 +165,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     }
 
     const renderStaticHighlightedButton = () => {
-      const TooltipHighlightedButtonStyle = getTooltipHighlightedButtonStyle()
-
-      return <View style={TooltipHighlightedButtonStyle}>{props.children}</View>
+      return <View style={getTooltipHighlightedButtonStyle()}>{props.children}</View>
     }
 
     const renderHighlightedButton = () => {

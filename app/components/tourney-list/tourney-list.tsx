@@ -1,22 +1,16 @@
-import React, { FunctionComponent as Component, memo, useCallback, useEffect, useMemo, useRef } from 'react'
-import { FlatList, RefreshControl, Text, View } from 'react-native'
+import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { GenericErrorLottie, LoadProgress, RecyclerView, LayoutProvider } from '@components'
 import { colors, Icon } from '@theme'
+import { Device } from '@utils'
+import { translate } from '@translate'
 
-import { Device, images } from '@utils'
-import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
-import { translate } from '../../i18n'
+import { TourneyListItem } from '../tourney-list-item'
+import { RecyclerView, LayoutProvider } from '../recycler-view'
+
 import { styles } from './tourney-list.styles'
-
-export interface TourneysListProps {
-  tourneyList?: any
-  onRefresh: () => void
-  isRefreshing: boolean
-  isPlaceholderVisible: boolean,
-  tabFocused: boolean
-}
+import { TourneysListProps } from './tourney-list.props'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -39,12 +33,12 @@ const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
 const TITLE_HEIGHT = 25 + 8 // height + marginVertical
 const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
-const TourneyListComponent: Component<TourneysListProps> = props => {
+const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
 
   const tabFocusedRef = useRef(tabFocused)
 
-  // Note: Keep the value of tabFocused in a reference because renderItem is not being rerendered again and it keeps the old value of tabFocused.
+  // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again and it keeps the old value of tabFocused.
   if (tabFocusedRef.current !== tabFocused) {
     tabFocusedRef.current = tabFocused
   }
@@ -59,7 +53,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     const startingLater = []
     const finished = []
 
-    tourneyList.forEach((item, index) => {
+    tourneyList.forEach((item) => {
       if (item.status === 8) {
         lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
       }
@@ -117,46 +111,26 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
       : null
   )
 
-  const renderItem = ({ type, item, index }) => {
-    let tournamentType = 1
-    if (item.multiDay !== 0)
-      tournamentType = 4
-    else if (item.bountyTournament)
-      tournamentType = 3
-    else if (item.timerTournament)
-      tournamentType = 5
-    else if (item.parentTournamentId !== 0)
-      tournamentType = 2
+  const onTourneyPress = useRef((tourney) => {
+    if (tabFocusedRef.current) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          status: tourney.status,
+          tourneyId: tourney.tourneyId,
+          serverId: tourney.serverId,
+          gameType: tourney.gameType,
+          serverUrl: tourney.serverUrl,
+          tourneyName: tourney.tourneyName,
+        },
+      })
+    }
+  }).current
+
+  const renderItem = ({ item }) => {
     return (
       <>
         { item.itemType === -1
-          ? <TourneyListItem
-            gameCardTitle={item.name}
-            gameCardIcon={tournamentType}
-            featured={item.featured}
-            totalValue={item.winAmount}
-            totalPlayersCount={item.playerCount}
-            minBuyInValue={item.buyIn}
-            currentDate={item.startTime}
-            preset={item.status}
-            onPress={() => {
-              if (!tabFocusedRef.current) {
-                return
-              }
-              navigation.navigate('HomeTourneyDetails', {
-                item: {
-                  status: item.status,
-                  tourneyId: item.tourneyId,
-                  serverId: item.serverId,
-                  gameType: item.gameType,
-                  serverUrl: item.serverUrl,
-                  name: item.name,
-                },
-              })
-            }}
-            showTicket={true}
-            showNps={item.name && item.name.includes('NPS')}
-          />
+          ? <TourneyListItem tourney={item} onPress={onTourneyPress} />
           : getSectionTitle(item.itemType)
         }
       </>

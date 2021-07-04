@@ -21,12 +21,12 @@ export interface ModalScreenProps {
   isUserRegistered: boolean
   setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5, arg6) => Promise<void>
   ticketAvailable: boolean
-  tournmentCoinType: number
+  tourneyCoinType: number
 }
 
 export const HomeTourneyDetailsModal = memo(
   forwardRef((props: ModalScreenProps, ref) => {
-    const { item, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tournmentCoinType } = props
+    const { item, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType } = props
     const store = useStores()
     const navigation = useNavigation()
     const modalRef = useRef(null)
@@ -50,7 +50,7 @@ export const HomeTourneyDetailsModal = memo(
       buttonText = 'REGISTER'
       canRegisterOrUnregister = true
     } else {
-      if (tournmentCoinType === 1) {
+      if (tourneyCoinType === 1) {
         if (balance >= buyIn) {
           messageToBeDisplayed = 'Are you sure you want to register?'
           buttonText = 'REGISTER'
@@ -112,7 +112,7 @@ export const HomeTourneyDetailsModal = memo(
             <View style={styles.ContentContainer}>
               <View style={styles.BalanceView}>
                 <View style={styles.BuyInContainer}>
-                  {tournmentCoinType === 1 && !ticketAvailable ? (
+                  {tourneyCoinType === 1 && !ticketAvailable ? (
                     <View style={styles.BuyInRow}>
                       <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                       <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>

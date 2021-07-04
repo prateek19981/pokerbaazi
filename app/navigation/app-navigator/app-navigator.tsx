@@ -1,16 +1,18 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, BackHandler, Alert, View, StatusBar } from 'react-native'
+import { Text, StatusBar } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { IconFooter, ScreenBlocker } from '@components'
+import { IconFooter, ScreenBlocker, ActiveTableBadge } from '@components'
 
 import { Storybook } from '../../../storybook'
-import * as styles from './app-navigator.styles'
 
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { BannerModal } from '../../screens/lobby-home/components/banner-modal/banner-modal'
 import {
   AppDebug,
   BrowserView,
@@ -29,7 +31,7 @@ import {
   DrawerMyInfoModal,
   CashierWithdrawFunds,
   CashierBalanceDetails,
-  CahierPaymentStatus,
+  CashierPaymentStatus,
   CashierNetBanking,
   CashierAddUpi,
   CashierWalletList,
@@ -68,7 +70,6 @@ import {
   LobbyDrawer,
   LobbyWinners,
   LobbyMore,
-  LobbyMoreStub,
   LockedAmountDetail,
   ResponsibleGaming,
   DrawerChangePassword,
@@ -93,15 +94,9 @@ import {
   SpecialSeriesLeaderboardDetails,
   CashierTdsCertificate,
   CashierTdsCertificatePreviewModal
-} from '../../screens'
+} from '@screens'
 
-import { observer } from 'mobx-react-lite'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { colors } from '@theme'
-import { BannerModal } from '../../screens/lobby-home/components/banner-modal/banner-modal'
-import { translate } from '@translate'
+import * as styles from './app-navigator.styles'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -141,7 +136,7 @@ const LobbyTabsNavigator = observer((props) => {
 
 const LobbyDrawerNavigator = observer((props) => {
 
-  const drawerContent = useCallback((props) => <LobbyDrawer />, [])
+  const drawerContent = useCallback(() => <LobbyDrawer />, [])
 
   return (
     <LobbyMenu.Navigator
@@ -237,7 +232,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="DrawerMyCareer" component={DrawerMyCareer} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerAddEmail" component={DrawerAddEmail} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="CahierPaymentStatus" component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierPaymentStatus" component={CashierPaymentStatus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierNetBanking" component={CashierNetBanking} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddUpi" component={CashierAddUpi} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierWalletList" component={CashierWalletList} options={styles.mainScreenConfig}/>

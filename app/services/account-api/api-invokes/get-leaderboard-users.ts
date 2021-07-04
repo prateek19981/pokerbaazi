@@ -3,9 +3,8 @@ import ApiService from '../network/api-service'
 import { getAvatarIcon, getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { types } from 'mobx-state-tree'
 
-export class GetLeaderBoardUsers implements BaseApiHandler {
+export class GetLeaderboardUsers implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch step progress
    * @param params

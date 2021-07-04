@@ -1,7 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
-const hairlineWidth = StyleSheet.hairlineWidth
-
 export const styles = StyleSheet.create({
   Container: {
     alignItems: 'flex-start',

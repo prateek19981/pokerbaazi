@@ -3,10 +3,9 @@ import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpaci
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
 import { LoadProgress, ScreenHeader } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
-import Wallet from './assets/wallet.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -54,9 +53,7 @@ const cardTypeImage = (type) => {
   }
 }
 
-const paymentResponseUrlPath = '/pay/response/pokerbaazi/'
 const ScreenId = 'Cashier.AddCashMethod'
-const PAYMENT_VIBRATION_PATTERN = [800, 800]
 
 export interface CashierAddCashMethodProps {}
 
@@ -75,28 +72,21 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     amount,
     depositCash,
     paymentMethods,
-    isNewCardAdded,
     getPaymentStoreData,
     updateSelectedPaymentMethod,
-    updateNewCardStatus,
-    updateSelectedPaymentMethodId,
     paymentUrl,
     paymentParameters,
     clearPaymentState,
-    updateSelectedCardCVV,
-    isNewUpiAdded,
     selectedPaymentMode,
     updateAppliedDepositCode,
-    updateSelectedCardDetail,
-    cardIcons,
     setError,
     juspayCustomerId,
     availableApps,
     updateAvailableApps,
     updateTransactionId
   } = rootStore.PaymentStore
-  const { cardStore, upiStore, netBankingStore, walletStore } = paymentMethods
-  const { personalInformation } = rootStore.UserStore
+
+  const { cardStore, netBankingStore, walletStore } = paymentMethods
 
   const initiateHyperSdk = async (withLoader = false) => {
     if (withLoader) setLoader(true)
@@ -114,7 +104,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const juspaySuccessListner = useCallback((payload) => {
     clearPaymentState(true)
     updateTransactionId(payload.orderId)
-    navigation.navigate('CahierPaymentStatus')
+    navigation.navigate('CashierPaymentStatus')
   }, [])
 
   useEffect(() => {
@@ -144,12 +134,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [netBankingStore.lastUpdatedTimeStamp])
 
-  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => {}) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId) {
-      const juspayResponse = await cb(clientAuthToken, orderId)
+      cb && await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -157,32 +147,28 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onNetBankingPress = async (bank) => {
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     await onDeposit(async (clientAuthToken, orderId) => {
-      const data = await juspay.netBanking(orderId, clientAuthToken, bank.code)
-      return data
+      return await juspay.netBanking(orderId, clientAuthToken, bank.code)
     })
   }
 
   const onWalletPress = async (wallet) => {
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
     await onDeposit(async (clientAuthToken, orderId) => {
-      const data = await juspay.wallet(orderId, clientAuthToken, wallet.code)
-      return data
+      return await juspay.wallet(orderId, clientAuthToken, wallet.code)
     })
   }
 
   const onSavedCardPay = async (card) => {
     updateSelectedPaymentMethod(PaymentMethods.CARD)
     await onDeposit(async (clientAuthToken, orderId) => {
-      const data = await juspay.savedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
-      return data
+      return await juspay.savedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
     })
   }
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod(PaymentMethods.UPI)
     await onDeposit(async (clientAuthToken, orderId) => {
-      const data = await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
-      return data
+      return juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
@@ -213,7 +199,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
-      navigation.navigate('CahierPaymentStatus')
+      navigation.navigate('CashierPaymentStatus')
       rootStore.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       updateAppliedDepositCode('')
     }

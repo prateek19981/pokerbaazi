@@ -1,20 +1,18 @@
-import React from 'react'
-import { GestureResponderEvent } from 'react-native'
-
-export interface TourneyListItemProps {
-  children?: React.ReactNode
-  preset?: string
+interface TourneyType{
+  tourneyName?: string
+  status?: string
   featured?: boolean
-  gameCardIcon?: number
-  gameCardTitle?: string
-  totalValue?: number
-  totalPlayersCount?: number
-  minBuyInValue?: number
-  currentDate?: string
-  currentTime?: string
-  registrationAvailability?: string
-  onViewTapped?: (e: GestureResponderEvent) => boolean
-  onPress?: () => void
-  showTicket?: boolean
+  winAmount?: number
+  playerCount?: number
+  buyIn?: number
+  startTime?: string
   showNps?: boolean
+  multiDay: number
+  bountyTournament: boolean
+  timerTournament: boolean
+  parentTournamentId: number
+}
+export interface TourneyListItemProps {
+  tourney: TourneyType
+  onPress?: (tourney: TourneyType) => void
 }

@@ -1,39 +1,33 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './cashier-commission.styles'
+import { observer } from 'mobx-react-lite'
+
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
-
-import TDSIcon from './assets/tds-icon.svg'
-
-import { useStores } from '@models'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
+import { useStores } from '@models'
+import { config } from '@config'
 
-import { URL } from '../static-screen-urls'
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog/tds-dialog'
+import { styles } from './cashier-commission.styles'
 import { DialogStateEnum } from '../../models/constants'
+import TDSIcon from './assets/tds-icon.svg'
 
 export interface CashierCommissionProps {}
 
 const ScreenID = 'Cashier.Commission'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer((props) => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
+export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer(() => {
   const store = useStores()
   const isTransferring = useRef(null)
 
-  // Pull in navigation via hook
   const navigation = useNavigation()
 
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading] = useState(false)
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
 
   const {
-    getKycRemainingSteps,
     kycRemainingSteps,
     personalInformation
   } = store.UserStore
@@ -48,23 +42,20 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     withdrawMoney,
     withdrawDone,
     toggleWithdrawDoneStatus,
-    isPostWithdrawAmoutLoading,
-    isWithdrawAmoutLoading,
-    openTranferConfirmDialog,
+    isPostWithdrawAmountLoading,
+    isWithdrawAmountLoading,
     isTDSDialogOpen,
     toggleTDSDialog,
     tdsStore,
     toggleTransferSuccessModal,
-    isAmountTransfered,
+    isAmountTransferred,
     showDialog,
-    toggleTranferConfirmDialog
+    toggleTransferConfirmDialog
   } = store.WithDrawStore
 
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
   const {
-    tdsRequired = false,
-    amount = 0,
     taxableAmount = 0,
     nonTaxableAmount = 0,
     tds = 0,
@@ -76,7 +67,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const openTransferConfirmDialog = () => {
-    toggleTranferConfirmDialog(false)
+    toggleTransferConfirmDialog(false)
     showDialog(
       ScreenID, DialogStateEnum.FAILURE,
       'accountApi.commisionTransaferConfirmHeader',
@@ -114,10 +105,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   useEffect(() => {
-    if (openTranferConfirmDialog) {
+    if (openTransferConfirmDialog) {
       openTransferConfirmDialog()
     }
-  }, [openTranferConfirmDialog])
+  }, [openTransferConfirmDialog])
 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -130,14 +121,14 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   useEffect(() => {
-    if (isAmountTransfered) {
+    if (isAmountTransferred) {
       // on success of transfer
       updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
       showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
     }
-  }, [isAmountTransfered])
+  }, [isAmountTransferred])
 
   useEffect(() => {
     if (withdrawDone) {
@@ -151,13 +142,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const goToTdsPolicy = () => {
-    navigation.navigate('BrowserView', { uri: URL.TDS_POLICY, title: 'TDS policy' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.TDS_POLICY, title: 'TDS policy' })
   }
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Commission'} />
-      {(isPostWithdrawAmoutLoading || sendingOTP || isWithdrawAmoutLoading) && (
+      {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
