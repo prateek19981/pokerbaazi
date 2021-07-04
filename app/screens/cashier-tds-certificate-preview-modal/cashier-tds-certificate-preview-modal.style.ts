@@ -1,9 +1,13 @@
 import { colors } from '@theme'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
 
   Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  PdfViewContainer: {
     flex: 1,
     backgroundColor: colors.palette.greyF2
   } as ViewStyle,
@@ -14,6 +18,6 @@ export const styles = StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0
-  }as ViewStyle
+  } as ViewStyle
 
 })

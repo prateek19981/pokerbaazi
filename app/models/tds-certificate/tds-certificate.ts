@@ -1,8 +1,9 @@
 import { Api } from '../../services/account-api/network/api'
-import { flow, Instance, types } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
 export const TdsCertificateModel = types
-  .model('TdsCertificateModel').volatile(self => ({
+  .model('TdsCertificateModel')
+  .volatile(() => ({
     certificates: [],
     isTdsCertificateLoading: true,
     errorMessage: ''

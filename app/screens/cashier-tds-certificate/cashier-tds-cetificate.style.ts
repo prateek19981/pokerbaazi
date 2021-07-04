@@ -135,7 +135,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
-  ItemSeperator: {
+  ItemSeparator: {
     height: ITEM_MARGIN
   } as ViewStyle,
 
