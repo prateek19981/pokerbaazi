@@ -42,7 +42,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   }
 
   const hideMovementIcon = useRef(() => {
-    rowsData.map((row, index) => {
+    rowsData.map((row) => {
       row.bgRef.current.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
       row.info && row.info.map((cell) => {
         cell.iconRef && cell.iconRef.current && cell.iconRef.current.setNativeProps({ display: 'none' })
@@ -225,7 +225,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
 
   const onInfoPress = () => {
     modals.commonMessage.current && modals.commonMessage.current.show({
-      message: translate('tableTourneyMessages.touneyDealInfo'),
+      message: translate('tableTourneyMessages.tourneyDealInfo'),
       header: 'Tournament Deal'
     })
   }

@@ -15,7 +15,6 @@ const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
-    const store = useStores()
     const navigation = useNavigation()
 
     const buyInData = useRef({
@@ -95,15 +94,15 @@ const PokerModalBuyInComponent = memo(
           if (messageCode.current === 101) {
             addCashButtonRef.current.setNativeProps({ display: 'flex' })
             closeButtonRef.current.setNativeProps({ display: 'none' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyinInsufficient') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInInsufficient') })
           } else if (messageCode.current === 102) {
             addCashButtonRef.current.setNativeProps({ display: 'none' })
             closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyinSeatReserved') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInSeatReserved') })
           } else if (messageCode.current === 103) {
             addCashButtonRef.current.setNativeProps({ display: 'none' })
             closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyinTableLimitExceeded') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInTableLimitExceeded') })
           }
         }
       }
@@ -429,7 +428,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const updateModalUI = useRef(data => {
-    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId, messageCode } = data
+    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, messageCode } = data
 
     const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
@@ -460,7 +459,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const setBuyInData = (data) => {
-    const { reserveSeatTimer, reserveSeatMessage, reservedSeatId, messageCode } = data
+    const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
     if ((reserveSeatTimer || reserveSeatMessage) && reservedSeatId >= 0) {
       vibrate()
       joinGameInPressed.current = false

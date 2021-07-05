@@ -24,7 +24,7 @@ export interface HomeTourneyDetailsTopNavigatorProps {
         serverId: string
         gameType: number
         serverUrl: string
-        name: string
+        tourneyName: string
       }
     }
   }

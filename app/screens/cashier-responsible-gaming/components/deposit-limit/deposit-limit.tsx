@@ -1,23 +1,17 @@
-import * as React from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, ScrollView } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
-import { styles } from './deposit-limit.styles'
-import { colors, fonts, Icon } from '@theme'
-import { memo, useCallback, useEffect, useMemo, useState } from 'react'
-import { Modal } from '../modal/modal'
-import { DialogStateEnum } from '../../../../models/constants'
+import React, { memo, useCallback, useEffect, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, ScrollView } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
+import { DialogStateEnum } from '../../../../models/constants'
+
+import { styles } from './deposit-limit.styles'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -46,20 +40,8 @@ const ScreenID = 'ResponsibleGaming.DepositLimit'
 
 export interface DepositLimitProps {}
 
-interface Limits {
-  numberOfTransactions: string,
-  depositLimitAmount: string,
-}
-
-interface DepositLimit {
-  limitPerTransaction: Limits,
-  limitPerDay: Limits,
-  limitPerWeek: Limits,
-  limitPerMonth: Limits,
-}
-
 const DEFAULT_EDIT_STATE = {
-  countLimts: false,
+  countLimits: false,
   transactionsLimits: false
 }
 
@@ -102,7 +84,7 @@ const fieldErrors = {
   }
 }
 
-export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(props => {
+export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const {
@@ -127,7 +109,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
 
-  const [fomData, setFormData] = useState<DepositLimit>(editStore)
+  const fomData = editStore
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 
   useEffect(() => {
@@ -167,9 +149,9 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     showDialog(
       ScreenID,
       DialogStateEnum.REQUESTED,
-      'accountApi.increaseDepositeLimitHeader',
-      'accountApi.increaseDepositeLimitMessage',
-      'accountApi.increaseDepositeLimitNote',
+      'accountApi.increaseDepositLimitHeader',
+      'accountApi.increaseDepositLimitMessage',
+      'accountApi.increaseDepositLimitNote',
       [{
         actionText: 'SUBMIT REQUEST',
         action: () => {
@@ -193,7 +175,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     } else {
       if (isWinningPlayer) {
         updateDecreaseLimitMode(false)
-        setEditableBoolean({ countLimts: false, transactionsLimits: true })
+        setEditableBoolean({ countLimits: false, transactionsLimits: true })
       } else {
         openTwoTimesIncreaseRequestModal()
       }
@@ -235,7 +217,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const onDecreaseLimit = () => {
     resetEditStore()
-    setEditableBoolean({ countLimts: true, transactionsLimits: true })
+    setEditableBoolean({ countLimits: true, transactionsLimits: true })
     updateDecreaseLimitMode(true)
   }
 
@@ -285,7 +267,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           desciption: 'Cannot be greater than limit per week',
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
-          editable: isEditable.countLimts,
+          editable: isEditable.countLimits,
           errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.DAY_LOWER_THAN_PER_TRANSACTION)
         },
         {
@@ -307,7 +289,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           desciption: 'Cannot be greater than limit per month',
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
-          editable: isEditable.countLimts,
+          editable: isEditable.countLimits,
           errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.WEEK_LOWER_THAN_PER_DAY)
         },
         {
@@ -329,7 +311,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           desciption: 'Cannot be less than limit per week/day/transaction',
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
-          editable: isEditable.countLimts,
+          editable: isEditable.countLimits,
           errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.MONTH_LOWER_THAN_WEEK)
         },
         {
@@ -368,7 +350,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   return <ListItem key={`${index}`} {...item} />
                 })}
               </ScrollView>
-              {(isEditable.countLimts || isEditable.transactionsLimits) && (
+              {(isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
                   <TouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
                     <Text style={styles.ButtonText}>SAVE</Text>

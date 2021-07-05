@@ -1,25 +1,20 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { Tooltip } from '../../components/tooltip/tooltip'
 import { observer } from 'mobx-react-lite'
 
+import { Tooltip, CardView, GenericErrorLottie, IconHeader, ScreenHeader, LoadProgress, CustomImage } from '@components'
 import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { images } from '@utils'
+import { translate } from '@translate'
+
+import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator/home-tourney-details-navigator'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { styles } from './home-tourney-details.styles'
 import Presets from './home-tourney-details.presets'
-
-import { colors, Icon } from '@theme'
-import { CardView, GenericErrorLottie, IconHeader, ScreenHeader } from '../../components'
-import { LoadProgress } from '../../components/load-progress/load-progress'
-
-import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { CustomImage } from '../../components/custom-image/custom-image'
-import { images } from '@utils'
-import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
-import { translate } from '../../i18n'
-import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator/home-tourney-details-navigator'
 
 const customProps = {
   dropDownHeight: 112,
@@ -278,7 +273,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     <>
       <HomeTourneyDetailsModal
         ref={tourneyDetailsModalRef}
-        item={tourney}
+        tourney={tourney}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
         setTourneyRegistration={setTourneyRegistration}

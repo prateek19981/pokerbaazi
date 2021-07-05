@@ -1,9 +1,9 @@
 import { Sentry } from '@services'
-import { types, getRoot, clone, flow } from 'mobx-state-tree'
+import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { cooldownDaysCalculator } from '../../../services/account-api/utils'
-import { SnackbarStatusEnum, DialogStateEnum, typeOfDialogStatus } from '../../constants'
+import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../../constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-store-data'
 import { withRootStore } from '../../extensions/with-root-store'
 
@@ -58,7 +58,7 @@ const DepositLimitStore = types
     },
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any, dynamicValues = {}) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -127,8 +127,7 @@ const DepositLimitStore = types
       self.isDecreaseLimitMode = false
       self.isIncreaseLimitMode = false
       self.activeField = { numberOfTransactions: '', depositLimitAmount: '' }
-      const originalStore = clone(self.originalStore)
-      self.editStore = originalStore
+      self.editStore = clone(self.originalStore)
     }
 
     const getDespositLimitData = flow(function*(screenId: string) {
@@ -169,22 +168,22 @@ const DepositLimitStore = types
       self.isPostDepositLimitDataLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        const { msg } = yield Api.putDepositLimitData(payload)
+        yield Api.putDepositLimitData(payload)
         self.isPostDepositLimitDataLoading = false
         if (self.isDecreaseLimitMode) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.decreaseDepositeLimitSuccess' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.decreaseDepositLimitSuccess' })
         } else {
           if (self.isWinningPlayer) {
             self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.SUCCESS,
-              error: 'accountApi.increaseDepositeLimitSuccess'
+              error: 'accountApi.increaseDepositLimitSuccess'
             })
           } else {
             self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.SUCCESS,
-              error: 'accountApi.increaseDepositeLimitRequestedSuccess'
+              error: 'accountApi.increaseDepositLimitRequestedSuccess'
             })
           }
         }
@@ -193,7 +192,7 @@ const DepositLimitStore = types
         self.isPostDepositLimitDataLoading = false
         Sentry.log(`Post deposit limit data error: ${{ id: screenId, status: SnackbarStatusEnum.ERROR, error }}`)
         if (error.code === 422026) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlreadyMaximumLimit' })
         } else if (error.code === 422025) {
           showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
         } else {
@@ -221,7 +220,6 @@ const DepositLimitStore = types
       const LIMIT_PER_DAY = 'limitPerDay'
       const LIMIT_PER_WEEK = 'limitPerWeek'
       const LIMIT_PER_MONTH = 'limitPerMonth'
-      const DEPOSIT_LIMIT_AMOUNT = 'depositLimitAmount'
       const DAY_LOWER_THAN_PER_TRANSACTION = 'dayLowerthanPerTransaction'
       const WEEK_LOWER_THAN_PER_DAY = 'weekLowerthanPerDay'
       const MONTH_LOWER_THAN_WEEK = 'monthLowerthanWeek'

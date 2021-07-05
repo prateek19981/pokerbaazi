@@ -1,52 +1,43 @@
-import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Clipboard, Linking, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { CardView, CustomImageBackground, LoadProgress, Button } from '@components'
-import { styles } from './refer-&-earn.styles'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+
+import { CardView, CustomImageBackground, LoadProgress, Button, CustomImage } from '@components'
 import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images, RNFbsdk } from '@utils'
+import { Sentry } from '@services'
 import { useStores } from '@models'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
+import { translate } from '@translate'
+
 import Facebook from './assets/facebook-icon.svg'
 import Whatsapp from './assets/whatsapp-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
-import { CustomImage } from '../../../components/custom-image/custom-image'
-import { translate } from '../../../i18n'
-import { Sentry } from '@services'
+
+import { styles } from './refer-&-earn.styles'
 
 const IMAGE_MAX_WIDTH = 500
-const Tab = createMaterialTopTabNavigator()
 
 export interface ReferAndEarnProps {
   navigation: any
 }
 
-const customProps = {
-  title: 'Referrals',
-}
-
-export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
-  const unsubscribe = useRef(null)
+export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(() => {
   const store = useStores()
   const referFriendBanner = store?.AppConfigStore?.referFriendBannermastHead
   const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 2.5))
   const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
-  const [pullToRefresh, setPullToRefresh] = useState(false)
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
 
   const { fetchReferralCode, referralCode } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
   const [isCopy, setIsCopy] = useState(false)
-  const width = Device.screenWidth
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referalCode)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referalCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
@@ -56,8 +47,8 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
   const onShare = async () => {
     try {
-      const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
-      const result = await Share.share({
+      const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+      await Share.share({
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle
       })
@@ -66,7 +57,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     }
   }
   const onFacebookShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const shareLinkContent = {
       contentType: 'link',
       contentUrl: branchObjectLink.url,
@@ -79,7 +70,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     })
   }
   const onWhatsAppShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
     Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
       if (supported) {
@@ -88,7 +79,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     })
   }
   const onTwitterShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const twitterParameters = []
     twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
     const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')

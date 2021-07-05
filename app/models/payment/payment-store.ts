@@ -2,10 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
-import { SnackbarStatusEnum, DialogStateEnum } from '../constants'
-import { juspayOrderInfo as defaultJuspayOrderInfo, paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
-import { boolean } from 'mobx-state-tree/dist/types/primitives'
-import { debounce } from 'rxjs/operators'
+import { SnackbarStatusEnum } from '../constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -238,9 +235,9 @@ const PaymentStore = types
     const getOfferCardError = (errorMessage) => {
       switch (errorMessage) {
         case 'Code already redeemed':
-          return 'accountApi.addCashAlredayRedeemedCode'
+          return 'accountApi.addCashAlreadyRedeemedCode'
         case 'You already have ticket to the tournament(s) associated with this code':
-          return 'accountApi.touramentTicketAlredayRedeemedCode'
+          return 'accountApi.tournamentTicketAlreadyRedeemedCode'
         case 'Code is valid for a new registrations only':
         case 'Code can be redeemed only on first transaction':
           return 'accountApi.newUserCodeFailed'
@@ -314,7 +311,7 @@ const PaymentStore = types
 
     const depositCash = flow(function* (screenId: string) {
       try {
-        let payload = {}
+        let payload: {}
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           payload = getAddCashPayloads()
         } else {
@@ -358,7 +355,7 @@ const PaymentStore = types
         } else if (error.code === 422062) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.failedToSavePaymentDetails' })
         } else if (error.code === 422044) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidExpityYear' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidExpiryYear' })
         } else if (error.code === 422060) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.failedToCreateOrder' })
         } else {
@@ -455,7 +452,7 @@ const PaymentStore = types
       }
     }
 
-    const getPaymentStatus = flow(function* (screenId: string, retryCount = 1) {
+    const getPaymentStatus = flow(function* (screenId: string) {
       try {
         self.paymentStatusRetryCount += 1
         self.isGettingPaymentStatus = true

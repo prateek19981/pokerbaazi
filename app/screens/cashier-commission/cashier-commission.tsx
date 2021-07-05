@@ -70,8 +70,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     toggleTransferConfirmDialog(false)
     showDialog(
       ScreenID, DialogStateEnum.FAILURE,
-      'accountApi.commisionTransaferConfirmHeader',
-      'accountApi.commisionTransaferConfirmMessage',
+      'accountApi.commissionTransferConfirmHeader',
+      'accountApi.commissionTransferConfirmMessage',
       null,
       [
         {

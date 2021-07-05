@@ -6,7 +6,6 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
-import OfferIcon from './assets/offer-icon.svg'
 
 import { CardView, InfoButton, LoadProgress } from '../../components'
 import { CustomImage } from '../../components/custom-image/custom-image'
@@ -43,21 +42,13 @@ const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon, text
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
   const [loader, setLoader] = useState(true)
-  const [value, onChangeText] = useState('')
   const [isPullToRefresh, setPullToRefreshBool] = useState(false)
   const isMounted = useRef(false)
   const navigation = useNavigation()
   const store = useStores()
   const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
-  const {
-    getCashierData,
-    showDialog,
-    isClaimingPracticeChips,
-    claimPracticeChips,
-    isPracticeChipsClaimed,
-    updateLoadingStatus,
-  } = store.CashierStore
-  const { isLoggedIn, avatarImage, sessionId } = store.AuthDetails
+  const { getCashierData, showDialog, claimPracticeChips, isPracticeChipsClaimed } = store.CashierStore
+  const { isLoggedIn, avatarImage } = store.AuthDetails
   const { getPasswordStatus, passwordStatus } = store.ChangePasswordStore
   const { personalInformation, getProfileDetails } = store.UserStore
 
@@ -92,17 +83,17 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openPracticeChipsModal = () => {
-    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.praticeChipInfoHeader', 'accountApi.praticeChipInfoMessage')
+    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
   }
-
-  const openRewardPointsModal = () => {
-    showDialog(
-      ScreenID,
-      DialogStateEnum.NONE,
-      'accountApi.rewardsPointsInfoHaeder',
-      'accountApi.rewardsPointsInfoMessage',
-    )
-  }
+  //
+  // const openRewardPointsModal = () => {
+  //   showDialog(
+  //     ScreenID,
+  //     DialogStateEnum.NONE,
+  //     'accountApi.rewardsPointsInfoHeader',
+  //     'accountApi.rewardsPointsInfoMessage',
+  //   )
+  // }
 
   const openLockedAmountModal = () => {
     showDialog(

@@ -1,25 +1,21 @@
 import { useEffect, useState } from 'react'
+
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { getMessage, getSignInParams } from '@utils'
-import {
-  INVALID_TOKEN,
-  OTP_VALIDATION,
-  PASSWORD_VALIDATION,
-} from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { getSignInParams } from '@utils'
+import { translate } from '@translate'
+
+import { INVALID_TOKEN, OTP_VALIDATION, PASSWORD_VALIDATION } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useChangePassword } from '../../services/firebase-oauth/react-hooks/change-password'
-import { SnackbarStatusEnum } from '../../models/constants'
-import { translate } from '@translate'
 
 const ScreenID = 'ChangePassword'
 export const useUpdatePassword = () => {
-  const [isLoading, setIsloading] = useState<boolean>(false)
-  const { apiError, apiStatus, creds, setCreds } = useChangePassword()
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const { apiError, apiStatus, setCreds } = useChangePassword()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
-  const navigation = useNavigation()
   const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
+
   useEffect(() => {
     let unmounted = false
     ;(async () => {
@@ -28,10 +24,10 @@ export const useUpdatePassword = () => {
           addSnackbar(translate('accountApi.changePasswordSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM)
           toggleOTPDialog(ScreenID, false)
           setTimeout(() => rootStore.AuthDetails.logout(), 500)
-          if (!unmounted) setIsloading(false)
+          if (!unmounted) setLoading(false)
         } else {
           toggleOTPDialog(ScreenID, false)
-          setIsloading(false)
+          setLoading(false)
           addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
       }
@@ -46,18 +42,18 @@ export const useUpdatePassword = () => {
       } else if ('errCode' in apiError && apiError.errCode === 422037) {
         addSnackbar(translate('accountApi.samePassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else if ('errCode' in apiError && apiError.errCode === OTP_VALIDATION.errCode) {
-        addSnackbar(translate('accountApi.forgotPaswordWrongOtp'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        setIsloading(false)
+        addSnackbar(translate('accountApi.forgotPasswordWrongOtp'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
         addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        setIsloading(false)
+        setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
         addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        setIsloading(false)
+        setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
@@ -72,11 +68,11 @@ export const useUpdatePassword = () => {
       }
     }
     toggleOTPDialog(ScreenID, false)
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const submitDetails = async (uuid, currentPassword, newPassword, otp) => {
-    setIsloading(true)
+    setLoading(true)
     const signInParams = await getSignInParams()
     const firebaseIdToken = await rootStore.AuthDetails.getFirebaseIdToken()
     setCreds({

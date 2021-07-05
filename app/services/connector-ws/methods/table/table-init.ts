@@ -85,7 +85,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
       cards.push(...nonRitCards)
       const cardsString = cards.join(',')
       if (nonRitCards.length === 5) {
-        ritCards.forEach((ritCard, index) => {
+        ritCards.forEach((ritCard) => {
           if (cardsString.includes(ritCard)) {
             cards.push(null)
           } else {
@@ -333,22 +333,6 @@ function getWaitingListInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getSitOutInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  if (source.sitOutCheckBox) {
-    return {
-      sitOutAll: this.parseBool(source.sitOutCheckBox.sitOutAll),
-      sitOutTourney: this.parseBool(source.sitOutCheckBox.sitOutTourney),
-      sitOutNextHand: this.parseBool(source.sitOutCheckBox.sitOutNextHand),
-      sitOutNextBB: this.parseBool(source.sitOutCheckBox.sitOutNextBB),
-      sitOutCash: this.parseBool(source.sitOutCheckBox.sitOutCash)
-    }
-  }
-
-  return { }
-}
-
 function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
@@ -491,7 +475,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
       } else if (messageId === 317) {
         gameTableMessagesDetails.hideMessage = false
-        gameTableMessagesDetails.message = translate(`tableTourneyMessages.multidayLastLevel`)
+        gameTableMessagesDetails.message = translate(`tableTourneyMessages.multiDayLastLevel`)
       }
 
       showTableMessages = true
@@ -615,13 +599,11 @@ function getFinalTableDetails(this: TableConnector, response: any) {
 function getReservedSeats(this: TableConnector, response: any) {
   const source = response.classObj
 
-  const result = source.spectators.reservedUserIndexList.map(seatId => ({
+  return source.spectators.reservedUserIndexList.map(seatId => ({
     seatId: this.parseInt(seatId),
     status: 'reserved',
     timestamp: source.timestamp
   }))
-
-  return result
 }
 
 function getShowCardsInfo(this: TableConnector, response: any) {
@@ -645,11 +627,10 @@ function getShowCardsInfo(this: TableConnector, response: any) {
 
 function getDealMakingInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
+  return {
     timestamp: null,
     isDealMaking: this.parseBool(source.isDealMaking)
   }
-  return result
 }
 
 function getTimerTournamentDetails(this: TableConnector, response: any) {
@@ -752,17 +733,11 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     gameOptionAutoDoubleReBuyChecked,
     gameOptionAutoAddOnChecked,
     gameAddOn,
-    showTableMessages,
-    showTourneyBreak,
-    gameTableMessagesDetails,
     gameAutoReBuyAllowed,
     gameAutoDoubleReBuyAllowed,
     gameAutoAddOnAllowed,
     gameReBuyAllowed,
-    tourneyBreakTimer,
     gameLevel,
-    showTourneyWinner,
-    gameTourneyWinnerDetails,
     showHandStrength,
     sitOutNextHand,
     gameId,

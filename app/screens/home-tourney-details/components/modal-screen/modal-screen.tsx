@@ -1,21 +1,20 @@
-import * as React from 'react'
-import { FunctionComponent, memo, useEffect, useState, forwardRef, useRef, useImperativeHandle } from 'react'
-import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
-import { styles } from './modal-screen.styles'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { useNavigation } from '@react-navigation/native'
+import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+
 import { CustomImage, SwipeModal } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
 import { Icon } from '@theme'
 
+import { styles } from './modal-screen.styles'
+
 export interface ModalScreenProps {
-  item: {
+  tourney: {
     status: number
     tourneyId: number
     serverId: string
     gameType: number
     serverUrl: string
-    name: string
   }
   buyIn: number
   isUserRegistered: boolean
@@ -26,20 +25,18 @@ export interface ModalScreenProps {
 
 export const HomeTourneyDetailsModal = memo(
   forwardRef((props: ModalScreenProps, ref) => {
-    const { item, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType } = props
+    const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType } = props
     const store = useStores()
-    const navigation = useNavigation()
     const modalRef = useRef(null)
 
     const authDetails = store.AuthDetails
     const balance = authDetails.userBalance
 
-    const [isModalVisible, setModalVisible] = useState<boolean>(true)
     const [isLoading, setLoading] = useState<boolean>(false)
 
-    let messageToBeDisplayed = ''
-    let buttonText = ''
-    let canRegisterOrUnregister = false
+    let messageToBeDisplayed: string
+    let buttonText: string
+    let canRegisterOrUnregister: boolean
 
     if (isUserRegistered) {
       messageToBeDisplayed = 'Are you sure you want to un-register?'
@@ -70,17 +67,10 @@ export const HomeTourneyDetailsModal = memo(
     const hide = () => {
       modalRef.current && modalRef.current.hide()
     }
-
-    const getServerId = serverId => {
-      const [first] = serverId.split('.')
-
-      return +first[first.length - 1]
-    }
-
     const register = async () => {
       const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
       setLoading(true)
-      await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl, authDetails.userNickname)
+      await setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
       setLoading(false)
       modalRef.current && modalRef.current.hide()
     }

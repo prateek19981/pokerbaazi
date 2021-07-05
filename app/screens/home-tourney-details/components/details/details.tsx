@@ -1,27 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  InteractionManager,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity, TouchableWithoutFeedback,
-  View,
-  ViewStyle,
-} from 'react-native'
-import { observer } from 'mobx-react-lite'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, LoadProgress } from '../../../../components'
+import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomImage, Tooltip } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '@utils'
+import { translate } from '@translate'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, images } from '@utils'
-import { getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '../../../../utils/date'
+import { colors, Icon } from '@theme'
 
 import { styles } from './details.styles'
-import { colors, Icon } from '@theme'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { Tooltip } from '../../../../components/tooltip/tooltip'
-import { translate } from '@translate'
 
 export interface DetailsScreenProps {}
 
@@ -232,7 +220,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   return (
     <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
-      {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>
