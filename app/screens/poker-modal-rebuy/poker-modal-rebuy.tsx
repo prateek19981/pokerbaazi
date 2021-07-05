@@ -8,6 +8,7 @@ import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/const
 import { useStores } from '@models'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
+import debounce from 'lodash/debounce'
 
 interface PokerModalRebuyProps {
   table: PokerTableView
@@ -112,7 +113,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     }
   }
 
-  const reBuy = async (isDoubleReBuy: boolean) => {
+  const reBuy = debounce(async (isDoubleReBuy: boolean) => {
     if (isAutoRebuy.current) {
 
       if (isDoubleReBuy) {
@@ -127,7 +128,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
     isAutoRebuy.current = false
     hide()
-  }
+  }, 500)
 
   useEffect(() => {
     return () => {
@@ -212,7 +213,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.TopUpButton}
-              onPress={async () => { await reBuy(false) }}>
+              onPress={() => reBuy(false) }>
               <Text style={styles.TopUpButtonText}>Rebuy</Text>
             </TouchableOpacity>
           </View>
@@ -220,7 +221,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.TopUpButton}
-              onPress={async () => { await reBuy(true) }}>
+              onPress={() => reBuy(true) }>
               <Text style={styles.TopUpButtonText}>Double Rebuy</Text>
             </TouchableOpacity>
           </View>
