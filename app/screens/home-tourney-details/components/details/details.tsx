@@ -13,11 +13,24 @@ import { styles } from './details.styles'
 
 export interface DetailsScreenProps {}
 
-const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
-
 const customProps = {
   dropDownHeight: 79,
   dropDownWidth: 205,
+}
+
+const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
+
+const getTimeHeading = (status) => {
+  if ([0, 1].includes(status)) {
+    return 'Starting in'
+  } else if ([2, 3, 4, 7, 8].includes(status)) {
+    return 'Running since'
+  } else if ([5].includes(status)) {
+    return 'Finished since'
+  } else if ([6].includes(status)) {
+    return 'Cancelled'
+  }
+  return ''
 }
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() => {
@@ -75,17 +88,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const blindsUp = nextLevelIn > 0 ? nextLevelIn : '-'
   const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
-
-  let timeHeading = ''
-  if ([0, 1].includes(status)) {
-    timeHeading = 'Starting in'
-  } else if ([2, 3, 4, 7, 8].includes(status)) {
-    timeHeading = 'Running since'
-  } else if ([5].includes(status)) {
-    timeHeading = 'Finished since'
-  } else if ([6].includes(status)) {
-    timeHeading = 'Cancelled'
-  }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -173,13 +175,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           width={customProps.dropDownWidth}>
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
-            <Text style={styles.DealBadgeText}>DEAL</Text>
+            <Text style={styles.DealBadgeText}>
+              {translate(isTourneyFinished ? 'tourneyDetailMessage.dealDone' : 'tourneyDetailMessage.dealApplicable')}
+            </Text>
           </View>
         </Tooltip>
       </View>}
 
       <View style={styles.TimeContentContainer}>
-        <Text style={styles.TimeTitle}>{timeHeading}</Text>
+        <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
         <View style={styles.RowContainer}>
           <View style={styles.TimeItem}>
             <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>

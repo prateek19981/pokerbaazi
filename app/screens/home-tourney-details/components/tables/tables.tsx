@@ -1,10 +1,10 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback } from 'react'
 import { FlatList, Text, View, Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './tables.styles'
 
-import TableNumbericon from '../../assets/icon/table-number-icon.svg'
+import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
 import { useStores } from '@models'
 import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -17,11 +17,6 @@ const ITEM_HEIGHT = 59
 export interface TablesScreenProps {
   tourneyInfo: any,
   navigation: any
-}
-
-const getServerId = serverId => {
-  const [first] = serverId.split('.')
-  return +first[first.length - 1]
 }
 
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
@@ -69,7 +64,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   }, [tourneyInfo.tourneyId])
 
   const renderItem = useCallback(item => {
-    const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
+    const tableNumber = item.tableName?.split('#')[1] || 0
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
@@ -82,7 +77,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
-            <TableNumbericon style={styles.FirstItemOfRowIcon} />
+            <TableNumberIcon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
           </View>
           <View style={styles.SecondItemOfRow}>

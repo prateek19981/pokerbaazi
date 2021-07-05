@@ -1,7 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { Sentry, TourneyConnector } from '@services'
-import { Alert } from 'react-native'
+import { Sentry } from '@services'
 
 const initialState = {
   isLoading: true,
@@ -58,7 +57,7 @@ const initialState = {
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
-  .volatile(self => initialState)
+  .volatile(() => initialState)
   .views(self => ({
     get isVisible() {
       return !!self.regMessage
