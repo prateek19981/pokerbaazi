@@ -2,9 +2,7 @@ import { NativeModules } from 'react-native'
 import analytics from '@react-native-firebase/analytics'
 import messaging from '@react-native-firebase/messaging'
 import { config } from '@config'
-import { translate } from '../i18n'
 import { deeplinkNavigate } from './deeplink-navigate'
-import { getVersion } from './version'
 import { Device } from './device'
 import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
@@ -137,11 +135,39 @@ const trackEventCleverTapOnBoard = async (userId: string|number, username: strin
     Email: user?.email || '',
     Phone: user?.phoneNumber || '',
     medium: 'App',
+    signUpCode: signUpCode || ''
   }
 
-  if (signUpCode) onBoardData.signUpCode = signUpCode
+  CleverTap.onUserLogin(onBoardData)
+}
+
+const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+  const onBoardData: any = {
+    Identity: userId,
+    Name: username,
+    Email: user?.email || '',
+    Phone: user?.phoneNumber || '',
+    signUpCode: signUpCode || '',
+    medium: 'App'
+  }
 
   CleverTap.onUserLogin(onBoardData)
+
+  const eventProps: any = {
+    USER_ID: onBoardData.Identity,
+    USERNAME: onBoardData.Name,
+    EMAIL: onBoardData.Email,
+    PHONE: onBoardData.Phone,
+    SIGN_UP_CODE: onBoardData.signUpCode,
+    ON_BOARDING_MEDIUM: onBoardData.medium,
+    MODE: '',
+    CHANNEL: '',
+    SOURCE: '',
+    LANDING_PAGE_URL: '',
+  }
+
+  CleverTap.recordEvent('SIGNUP_SUCCESS', eventProps)
+
 }
 
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
@@ -149,7 +175,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventHanselRegistration(userId, username, method, deviceParams)
-  await trackEventCleverTapOnBoard(userId, username, user, signUpCode)
+  await trackEventCleverTapRegistration(userId, username, user, signUpCode)
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
@@ -163,11 +189,9 @@ export const trackEventLogin = async (userId, username, user, method) => {
 export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
   const shareOptions = { messageHeader: messageHeader, messageBody: messageBody }
   // const linkProperties = { feature: 'share', channel: 'RNApp' }
-  // // eslint-disable-next-line @typescript-eslint/camelcase
   // const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
   // const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
-  const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions)
-  return { channel, completed, error }
+  await branchUniversalObject.showShareSheet(shareOptions)
 }
 
 export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
@@ -188,12 +212,12 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     // eslint-disable-next-line @typescript-eslint/camelcase
     $desktop_url: desktopUrl
   }
-  const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
-  return { branchUniversalObject, url }
+  branchUniversalObject.generateShortUrl(linkProperties, controlParams)
+  return { branchUniversalObject }
 }
 
 export const initBranch = async (navigation, isLoggedIn) => {
-  const branchUnsubscribe = await RNBranch.default.subscribe(({ error, params, uri }) => {
+  return RNBranch.default.subscribe(({ error, params, /* uri */ }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
       return
@@ -223,7 +247,6 @@ export const initBranch = async (navigation, isLoggedIn) => {
     // Now push the view for this URL
     handleBranchDeeplink(navigation, params, isLoggedIn)
   })
-  return branchUnsubscribe
 }
 
 const onFirebaseNotificationOpenedApp = async () => {
@@ -265,11 +288,7 @@ const getFirebaseNotificationToken = async () => {
 
 const requestUserPermission = async () => {
   const authStatus = await messaging().requestPermission()
-  const enabled =
-    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-    authStatus === messaging.AuthorizationStatus.PROVISIONAL
-
-  return enabled
+  return authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
 }
 
@@ -311,20 +330,14 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
 
 const trackScreenViewFirebase = async (screenView: string) => {
   await analytics().logScreenView({
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    screen_name: screenView,
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    screen_class: screenView,
+    'screen_name': screenView,
+    'screen_class': screenView,
   })
 }
 const trackScreenViewHansel = async (screenView: string) => {
   NativeModules.HanselRn.onUnsetScreen()
   NativeModules.HanselRn.onSetScreen(screenView)
   Hansel.trackEvent('page_load', { pageName: screenView })
-}
-
-const trackCustomEventCleverTap = async (authDetails: any, eventName: string, eventData: any) => {
-  CleverTap.recordEvent(eventName, { eventData })
 }
 
 export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {
