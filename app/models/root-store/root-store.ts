@@ -1,4 +1,4 @@
-import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
@@ -70,6 +70,15 @@ const rootStoreProps = {
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
 
+  AuthDetails: types.optional(AuthStoreModel, {}),
+  UserStore: types.optional(UserModel, UserStoreData),
+
+  HomeTourneysListStore: types.optional(HomeTourneyListModel, {}),
+  HomePrivateGamesStore: types.optional(HomePrivateGamesModel, {}),
+  HomeCashGamesGroupsStore: types.optional(HomeCashGamesGroupsListModel, {}),
+  HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
+  HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
+
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
   BalanceStore: types.optional(BalanceModel, BalanceStoreData),
   CashierStore: types.optional(CashierModel, CashierData),
@@ -83,20 +92,13 @@ const rootStoreProps = {
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingStoreData),
   StaticStore: types.optional(StaticModel, StaticStoreData),
   TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
-  UserStore: types.optional(UserModel, UserStoreData),
   WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
   // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
   LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
-  AuthDetails: types.optional(AuthStoreModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
-  HomePrivateGames: types.optional(HomePrivateGamesModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
-  HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
-  HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
-  HomeTourneysList: types.optional(HomeTourneyListModel, {}),
-  HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
@@ -201,5 +203,3 @@ export const RootStoreModel = types
   .actions(rootNavStateActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}
-
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}

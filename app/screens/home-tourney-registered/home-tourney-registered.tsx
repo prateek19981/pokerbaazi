@@ -28,14 +28,14 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const navigation = useNavigation()
 
   const store = useStores()
-  const { isRegisteredTourneyLoading, registeredTourneyList, showTourneyLoader } = store.HomeTourneysList
+  const { isRegisteredTourneyLoading, registeredTourneyList, showTourneyLoader } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
   const timer = useRef(null)
 
   const fetchRegisteredTourneyList = async () => {
-    await store.HomeTourneysList.fetchRegisteredTourney(props.route.params.lobbyType)
+    await store.HomeTourneysListStore.fetchRegisteredTourney(props.route.params.lobbyType)
 
   }
 
@@ -48,7 +48,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back
     if (!showTourneyLoader && isMount) {
-      store.HomeTourneysList.setShowTourneyLoader(true)
+      store.HomeTourneysListStore.setShowTourneyLoader(true)
     }
   }, [isMount])
 
@@ -63,7 +63,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
 
     return () => {
       task.cancel()
-      store.HomeTourneysList.clearRegisteredTourneyList()
+      store.HomeTourneysListStore.clearRegisteredTourneyList()
       clearTimeout(timer.current)
       removeListener()
     }

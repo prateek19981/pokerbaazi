@@ -154,7 +154,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           )
         })}
       </CardView>
-      <FilterButtons filterOfTourney={store.HomeTourneysList.filterDetails} />
+      <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
       {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
     </View>
   )

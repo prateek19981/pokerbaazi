@@ -77,14 +77,14 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList, showTourneyLoader } = store.HomeTourneysList
+  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList, showTourneyLoader } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
 
   const unsubscribeVibration = useRef(null)
 
   const fetchTourneyList = useRef(async() => {
-    await store.HomeTourneysList.fetchTourneys(LobbyType.tourney)
+    await store.HomeTourneysListStore.fetchTourneys(LobbyType.tourney)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -117,8 +117,8 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysList.fetchTourneys(LobbyType.tourney)
-        store.HomeTourneysList.setShowTourneyLoader(false)
+        await store.HomeTourneysListStore.fetchTourneys(LobbyType.tourney)
+        store.HomeTourneysListStore.setShowTourneyLoader(false)
         unsubscribeVibration.current = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
         })
@@ -132,7 +132,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
 
   useEffect(() => {
     return () => {
-      store.HomeTourneysList.clearList()
+      store.HomeTourneysListStore.clearList()
       unsubscribeVibration.current && unsubscribeVibration.current()
     }
   }, [])

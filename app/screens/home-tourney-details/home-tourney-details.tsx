@@ -68,7 +68,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const tournamentStatus = status
   let shouldShowTicketAvailability = false
   if ([1, 4].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
-  const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
+  const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysListStore
   const buttonDisabled = [0, 6, 7, 8, 10, 11, 12].includes(status)
   const buttonDetails = Presets[status]
 

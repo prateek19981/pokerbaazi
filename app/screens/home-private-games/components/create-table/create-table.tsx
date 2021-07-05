@@ -1,14 +1,15 @@
-import * as React from 'react'
-import { useRef } from 'react'
-import { View, TouchableOpacity, Text, ActivityIndicator, Pressable, Alert } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { CardView, CustomImage, RangeSlider, SwipeModal, Header } from '@components'
-import { styles } from './create-table.style'
-import { useStores } from '@models'
+import React, { useRef } from 'react'
+import { View, TouchableOpacity, Text, ActivityIndicator } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomImage, RangeSlider, Header } from '@components'
 import { Device, images, ScrollView, TextInput } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
 import { translate } from '@translate'
+
+import { styles } from './create-table.style'
 
 export interface CreateTableProps {
   navigation: any
@@ -88,7 +89,7 @@ const sections: any = [
 
 const stakeKeys = ['slider', 'picker']
 
-export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(props => {
+export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const rangeSliderRef = useRef(null)
@@ -98,7 +99,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
   const imagesRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
   const btnTextRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
 
-  const { createPrivateTable, isCreateTableLoading } = store.HomePrivateGames
+  const { createPrivateTable, isCreateTableLoading } = store.HomePrivateGamesStore
   const self = useRef({
     bigBlind: 2,
     smallBlind: 1,

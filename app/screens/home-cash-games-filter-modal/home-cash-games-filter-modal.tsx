@@ -45,9 +45,9 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   const navigation = useNavigation()
   const store = useStores()
 
-  const filter = store.HomeCashGamesGroups.filterDetails
-  const applyFilter = store.HomeCashGamesGroups.filterDetails.applyFilter
-  const resetFilter = store.HomeCashGamesGroups.filterDetails.resetFilter
+  const filter = store.HomeCashGamesGroupsStore.filterDetails
+  const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
+  const resetFilter = store.HomeCashGamesGroupsStore.filterDetails.resetFilter
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))
@@ -72,7 +72,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
 
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
-      let newForm = {}
+      let newForm: {}
 
       switch (filterName) {
         case 'sortBy':
@@ -91,14 +91,12 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
       return newForm
     })
   }, [])
-
-  const onSelectedRangeChange = useCallback(
+  useCallback(
     value => {
       updateValue('buyInRange', value)
     },
     [updateValue],
   )
-
   const renderFirstFilterSection = () => {
     return (
       <View style={styles.RadioGroupContainer}>
@@ -126,7 +124,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   const renderSecondFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {blindsFilterValues.map(({ title, key }, index) => {
+        {blindsFilterValues.map(({ title, key }) => {
           const isSelected = form[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (

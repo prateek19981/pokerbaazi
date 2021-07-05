@@ -45,7 +45,7 @@ const dropDownData = [
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GameListType.cashGame
@@ -59,7 +59,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
   const fetchData = useRef(async () => {
-    await store.HomeCashGamesGroups.fetch(gameListType)
+    await store.HomeCashGamesGroupsStore.fetch(gameListType)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -86,7 +86,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        await store.HomeCashGamesGroups.fetch(gameListType)
+        await store.HomeCashGamesGroupsStore.fetch(gameListType)
         setFetchingData(false)
       }
     })
@@ -94,7 +94,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     return () => {
-      store.HomeCashGamesGroups.clearList()
+      store.HomeCashGamesGroupsStore.clearList()
     }
   }, [])
 
@@ -136,10 +136,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      <CustomImageBackground
-        source={images['cash_background']}
-        style={styles.ImageContainer}
-      >
+      <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {isCashGames
           ? <>
             <ScreenHeader

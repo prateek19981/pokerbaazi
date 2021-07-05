@@ -5,18 +5,16 @@ import { styles } from './game-list-item.styles'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
   const {
-    id = 0,
     gameId = 0,
-    coinType = 0,
     bigBlind = 1,
     smallBlind = 1,
     playersCount = 0,
     minBuyIn = 0,
-    gameTitle
   } = item
 
   const getContentValue = (item) => {
@@ -71,7 +69,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{gameTitle}</Text>
+          <Text style={styles.GameTypeBadgeText}>{translate(`gameVariants.variant-${gameId}`).toUpperCase()}</Text>
         </View>
       )}
     </View>

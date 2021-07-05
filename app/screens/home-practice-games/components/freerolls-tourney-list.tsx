@@ -16,12 +16,12 @@ interface FreerollsTourneyListProps {
 export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { isLoading, list, isFailed } = store.HomeTourneysList
+  const { isLoading, list, isFailed } = store.HomeTourneysListStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
   const fetchData = useRef(async() => {
-    await store.HomeTourneysList.fetchTourneys(LobbyType.practiceGame)
+    await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -36,12 +36,12 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   useEffect(() => {
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysList.fetchTourneys(LobbyType.practiceGame)
+        await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
         setFetchingData(false)
       })
     }
     return () => {
-      store.HomeTourneysList.clearList()
+      store.HomeTourneysListStore.clearList()
     }
   }, [store.isLobbyConnected])
 

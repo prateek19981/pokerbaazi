@@ -1,5 +1,4 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { HomeCashGamesListItemModel } from './home-cash-games-list-item'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { LobbyType } from '../constants'
@@ -8,10 +7,10 @@ export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
   .extend(withEnvironment)
   .props({
-    list: types.array(HomeCashGamesListItemModel),
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
+    list: [],
     isLoading: true,
     isFailed: false,
   }))
@@ -28,7 +27,7 @@ export const HomeCashGamesGroupsListModel = types
       self.filterDetails.setBuyInRange(list)
     },
     clearList: () => {
-      self.list.clear()
+      self.list = []
     }
   }))
   .actions(self => ({

@@ -13,7 +13,7 @@ const ROOT_STATE_STORAGE_KEY = 'root'
  * Setup the environment that all the models will be sharing.
  *
  * The environment includes other functions that will be picked from some
- * of the models that get created later. This is how we loosly couple things
+ * of the models that get created later. This is how we loosely couple things
  * like events between models.
  */
 export async function createEnvironment() {
@@ -43,7 +43,9 @@ export async function initStore() {
           emojiUsed: snapshot.PokerTables.emojiUsed
         },
         AppBannersStore: snapshot.AppBannersStore,
-        AppConfigStore: snapshot.AppConfigStore
+        AppConfigStore: snapshot.AppConfigStore,
+        HomeTourneysListStore: snapshot.HomeTourneysListStore,
+        HomeCashGamesGroupsStore: snapshot.HomeCashGamesGroupsStore
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })

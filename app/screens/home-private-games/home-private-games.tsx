@@ -53,7 +53,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, list, maxTableCount } = store.HomePrivateGames
+  const { isLoading, isFailed, list, maxTableCount } = store.HomePrivateGamesStore
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -67,7 +67,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async () => {
-    await store.HomePrivateGames.fetch(GameListType.cashGame)
+    await store.HomePrivateGamesStore.fetch(GameListType.cashGame)
   }).current
 
   const getTableList = async() => {
@@ -91,7 +91,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     })()
 
     return () => {
-      store.HomePrivateGames.clearList()
+      store.HomePrivateGamesStore.clearList()
     }
   }, [])
 
@@ -103,7 +103,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleDeletePrivateTable = useRef(async() => {
     try {
-      await store.HomePrivateGames.deletePrivateTable(self.id)
+      await store.HomePrivateGamesStore.deletePrivateTable(self.id)
     } catch (error) {
       Sentry.log(`Handle to delete private table: ${JSON.stringify({ error })}`)
     }
@@ -151,7 +151,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleJoinPrivateTable = async (inviteCode: string) => {
 
-    const data = await store.HomePrivateGames.joinPrivateTable(inviteCode, true)
+    const data = await store.HomePrivateGamesStore.joinPrivateTable(inviteCode, true)
     if (data.table) {
       const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
       if (store.PokerTables.canJoinTables || isOpenTable) {

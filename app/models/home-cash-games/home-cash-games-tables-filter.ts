@@ -30,10 +30,6 @@ export const HomeCashGamesTablesFilterModel = types
       self.runItTwice = value
     },
 
-    setHideFullTables: (value) => {
-      self.hideFullTables = value
-    },
-
     getHeadsUpFilteredResult: (item) => {
       return item.maxPlayersCount === 2
     },
