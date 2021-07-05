@@ -23,6 +23,10 @@ import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import Clipboard from '@react-native-community/clipboard'
 
+// const path = '${RNFS.DocumentDirectoryPath}/${attachment}.m4a';
+// RNFS.writeFile(path, yourBase64String, 'base64')
+// const data = await RNFS.readFile( "file://path-to-file", 'base64').then(res => { return res });
+
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -205,6 +209,7 @@ const PokerModalChatComponent = memo(
     const replyInfo = useRef(null)
     const msgOptionRef = useRef(null)
     const inputContainerRef = useRef(null)
+    const iconTranslateX = useRef(new Animated.Value(0)).current
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
@@ -365,6 +370,20 @@ const PokerModalChatComponent = memo(
 
     const onChangeText = (text: string) => {
       inputText.current = text
+      if (text.length > 0) {
+        Animated.timing(iconTranslateX, {
+          toValue: 100,
+          duration: 500,
+          useNativeDriver: true
+        }).start()
+
+      } else {
+        Animated.timing(iconTranslateX, {
+          toValue: 0,
+          duration: 500,
+          useNativeDriver: true
+        }).start()
+      }
     }
 
     const getChatOptionItemLayout = (data, index) => {
@@ -582,7 +601,7 @@ const PokerModalChatComponent = memo(
               {/* <CustomImage source={images['image_send_button']} style={styles.SendButton} resizeMode="contain" /> */}
             </TouchableOpacity>
           </View>
-          <View style={{ flexDirection: 'row' }}>
+          <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: iconTranslateX }] }}>
             <Icon
               onPress={toggleActionSheet}
               style={styles.ChatActionIcon}
@@ -598,7 +617,7 @@ const PokerModalChatComponent = memo(
               size={Device.horizontalScale(24)}
               color={colors.palette.grey}
             />
-          </View>
+          </Animated.View>
         </View>
         <SwipeModal
           ref={actionSheetRef}
