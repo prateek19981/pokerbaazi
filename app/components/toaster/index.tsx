@@ -1,3 +1,1 @@
-import { Toaster } from './use-toaster'
-
-export { Toaster }
+export * from './use-toaster'

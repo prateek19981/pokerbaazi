@@ -71,14 +71,14 @@ export const styles = StyleSheet.create({
     width: 24,
   } as ImageStyle,
 
-  HaederText: {
+  HeaderText: {
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.black933,
     marginRight: 8,
   } as TextStyle,
 
-  BazeCareText: {
+  BaaziCareText: {
     color: colors.palette.blue67,
     marginLeft: 9
   } as TextStyle,

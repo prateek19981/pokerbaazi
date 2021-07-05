@@ -1,5 +1,5 @@
 {
   "*.{js,jsx,ts,tsx}": [
-    "eslint app storybook test --fix --ext .js,.ts,.tsx", "git add"
+    "eslint app storybook --fix --ext .js,.ts,.tsx", "git add"
   ]
 }

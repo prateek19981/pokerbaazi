@@ -1,30 +1,30 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { observer } from 'mobx-react-lite'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
-import { colors, Icon } from '@theme'
-import { styles } from '../lobby-more/lobby-more.styles'
 import { CardView, ScreenHeader } from '@components'
-import { FlatList } from '@utils'
-import { URL } from '../static-screen-urls'
-
-import { useStores } from '@models'
+import { colors, Icon } from '@theme'
 import { Hansel } from '@services'
+import { useStores } from '@models'
+import { FlatList } from '@utils'
+import { config } from '@config'
+
+import { styles } from '../lobby-more/lobby-more.styles'
 
 export interface LobbyMore {}
 const options = [
   { title: "Invite Friends, Earn Money", iconName: "more-invite", navigateTo: "Referral", navigationParams: {} },
-  { title: "How To Play Poker", iconName: "table-hands", navigateTo: "BrowserView", navigationParams: { uri: URL.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
+  { title: "How To Play Poker", iconName: "table-hands", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
   { title: "Responsible Gaming", iconName: "more-responsible", navigateTo: "ResponsibleGaming", navigationParams: {} },
-  { title: "Helpdesk", iconName: "lobby-drawer-help-desk", navigateTo: "BrowserView", navigationParams: { uri: URL.HELP_DESK, title: 'Helpdesk' } },
-  { title: "PokerBaazi School", iconName: "more-school", navigateTo: "BrowserView", navigationParams: { uri: URL.POKERBAAZI_SCHOOL, title: 'PokerBaazi School' } },
-  { title: "Security & Privacy Policy", iconName: "more-security", navigateTo: "BrowserView", navigationParams: { uri: URL.SECURITY_PP, title: 'Security & Privacy Policy' } },
-  { title: "RNG Certification", iconName: "more-certification", navigateTo: "BrowserView", navigationParams: { uri: URL.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
-  { title: "Careers", iconName: "more-jobs", navigateTo: "BrowserView", navigationParams: { uri: URL.JOBS, title: 'Jobs' } },
-  { title: "About Us (Baazi Games)", iconName: "more-about", navigateTo: "BrowserView", navigationParams: { uri: URL.ABOUT_US, title: 'About Us (Baazi Games)' } },
-  { title: "Terms of Use", iconName: "more-terms", navigateTo: "BrowserView", navigationParams: { uri: URL.TERMS_OF_USE, title: 'Terms of Use' } },
-  { title: "Legality", iconName: "more-legal", navigateTo: "BrowserView", navigationParams: { uri: URL.LEGALITY, title: 'Legality' } },
+  { title: "Helpdesk", iconName: "lobby-drawer-help-desk", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' } },
+  { title: "PokerBaazi School", iconName: "more-school", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.POKERBAAZI_SCHOOL, title: 'PokerBaazi School' } },
+  { title: "Security & Privacy Policy", iconName: "more-security", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.SECURITY_PP, title: 'Security & Privacy Policy' } },
+  { title: "RNG Certification", iconName: "more-certification", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
+  { title: "Careers", iconName: "more-jobs", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.JOBS, title: 'Jobs' } },
+  { title: "About Us (Baazi Games)", iconName: "more-about", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.ABOUT_US, title: 'About Us (Baazi Games)' } },
+  { title: "Terms of Use", iconName: "more-terms", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.TERMS_OF_USE, title: 'Terms of Use' } },
+  { title: "Legality", iconName: "more-legal", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.LEGALITY, title: 'Legality' } },
 ]
 
 const ITEM_HEIGHT = 57
@@ -43,7 +43,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
     navigation.navigate(item.navigateTo, item.navigationParams)
   }).current
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({ item }) => {
     return (
       <TouchableOpacity activeOpacity={0.6}
         style={styles.Content}
@@ -62,12 +62,14 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   }, [ITEM_HEIGHT])
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', e => {
+    return navigation.addListener('tabPress', () => {
       if (store.NavigationState.currentRouteName !== 'More') {
-        Hansel.trackEvent('more_tab_press', { userId: store.AuthDetails.userId, username: store.AuthDetails.userNickname })
+        Hansel.trackEvent('more_tab_press', {
+          userId: store.AuthDetails.userId,
+          username: store.AuthDetails.userNickname
+        })
       }
     })
-    return unsubscribe
   }, [navigation])
 
   return (
@@ -89,7 +91,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
           style={styles.NeedHelp}
           onPress={() => {
             navigation.navigate('BrowserView', {
-              uri: URL.NEED_HELP,
+              uri: config.STATIC_SCREENS.NEED_HELP,
               title: 'Need Help?',
             })
           }}>

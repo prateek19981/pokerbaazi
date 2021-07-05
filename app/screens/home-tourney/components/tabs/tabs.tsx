@@ -1,27 +1,21 @@
 import React from 'react'
-import { Animated, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
-import { CardView, CustomImage } from '@components'
-import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
+import { CardView, CustomImage, TinyCarousel } from '@components'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
-  const {
-    state,
-    descriptors,
-    navigation,
-    position,
-    tables,
-    setTables,
-  } = props
-  const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
+
+  const { state, descriptors, navigation, position } = props
+
+  const TAB_WITH = windowWidth / state.routes.length
   const tournamentBanners = store?.AppConfigStore?.tournamentList
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
 
@@ -108,12 +102,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
       <CardView style={styles.Container}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
-          const label =
-            options.tabBarLabel !== undefined
-              ? options.tabBarLabel
-              : options.title !== undefined
-                ? options.title
-                : route.name
 
           const isFocused = state.index === index
           const onPress = () => {
@@ -152,8 +140,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
             <TouchableOpacity
               key={`tab-${index}`}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
-              // Commented out since TypeScript was complaining.
-              // accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}
@@ -168,10 +154,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           )
         })}
       </CardView>
-      <FilterButtons
-        filterOfTourney={store.HomeTourneysList.filterDetails}
-        filterDetails={store.HomeCashGamesGroups.filterDetails}
-      />
+      <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
       {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
     </View>
   )

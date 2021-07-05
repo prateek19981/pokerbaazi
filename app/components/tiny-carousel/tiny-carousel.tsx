@@ -1,11 +1,14 @@
-import { Carousel, CustomGradient, Pagination } from '@components'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { colors } from '@theme'
-import { deeplinkNavigate, images } from '@utils'
-import * as React from 'react'
-import { memo, useCallback } from 'react'
+import React, { memo, useCallback } from 'react'
 import { Dimensions, TouchableOpacity, View, ViewStyle } from 'react-native'
-import { CustomImage } from '../custom-image/custom-image'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
+
+import { colors } from '@theme'
+import { deeplinkNavigate } from '@utils'
+
+import { Carousel, Pagination } from '../carousel'
+import { CustomGradient } from '../custom-gradient'
+import { CustomImage } from '../custom-image'
+
 import { styles } from './tiny-carousel.styles'
 
 export interface TinyCarouselProps {

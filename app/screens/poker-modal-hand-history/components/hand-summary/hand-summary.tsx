@@ -1,13 +1,13 @@
-import * as React from 'react'
-import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './hand-summary.style'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { Text, View } from 'react-native'
+
 import { GenericErrorLottie, IconCard } from '@components'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { URL } from '../../../static-screen-urls'
+
+import { styles } from './hand-summary.style'
 
 export interface HandSummaryProps {
   handHistoryRef?: any
@@ -78,7 +78,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
         </View>
       )}
 
-      {playerDetails.map((item, index) => {
+      {playerDetails.map((item) => {
         const isSelf = item.username === store.AuthDetails.userNickname
         return (
           <View key={item.username} style={styles.ItemContainer}>

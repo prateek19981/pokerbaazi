@@ -1,8 +1,7 @@
-import React, { FunctionComponent, memo, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { RefreshControl, View } from 'react-native'
 import { DataProvider, LayoutProvider, RecyclerListView } from 'recyclerlistview'
 
-import { translate } from '@translate'
 import { Device, images } from '@utils'
 
 import { GenericErrorLottie } from '../generic-error-lottie/generic-error-lottie'
@@ -25,13 +24,10 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     isLoading = false,
     emptyListTitle,
     emptyListMessage,
-    LoaderComponent,
     ListEmptyComponent,
-    ListHeaderComponent,
     ListFooterComponent,
   } = props
 
-  const [listLoaded, setListLoaded] = useState(false)
   const dataProvider = useRef(new DataProvider(rowComparator || ((r1, r2) => r1 !== r2))).current
   const rowRenderer = useRef((type, item, index) => renderItem({ type, item, index })).current
 
@@ -46,7 +42,6 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
 
   if (onRefresh) {
     scrollViewProps.refreshControl = (<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />)
-    scrollViewProps.onLayout = () => setListLoaded(true)
   }
 
   const renderEmptyComponent = () => {

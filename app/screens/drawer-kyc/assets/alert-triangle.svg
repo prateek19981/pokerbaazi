@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg"  width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_18505"  width="40" height="40" transform="translate(40 416)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="failed-step-kyc" transform="translate(-40 -416)" clip-path="url(#clip-path)">
+    <g id="Icon_feather-alert-triangle"  transform="translate(42 418.077)">
+      <path id="Path_8632" d="M15.435,5.79,2.73,27A3,3,0,0,0,5.3,31.5H30.7A3,3,0,0,0,33.27,27L20.565,5.79a3,3,0,0,0-5.13,0Z" fill="none" stroke="#f27618" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <path id="Path_8633" d="M18,13.5v6" fill="none" stroke="#f27618" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <path id="Path_8634" d="M18,25.5h0" fill="none" stroke="#f27618" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

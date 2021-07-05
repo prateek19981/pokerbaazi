@@ -24,10 +24,10 @@ const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
 const getInfoIcon = (status) => {
   switch (status) {
-    case 'requested': return OrangeInfoIcon
-    case 'failure': return OrangeInfoIcon
-    case 'success': return SuccessInfoIcon
-    default: return BlueInfoIcon
+    case 'requested': return <OrangeInfoIcon height={76} width={76}/>
+    case 'failure': return <OrangeInfoIcon height={76} width={76}/>
+    case 'success': return <SuccessInfoIcon height={76} width={76}/>
+    default: return <BlueInfoIcon height={76} width={76}/>
   }
 }
 
@@ -35,9 +35,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const { header, message, status, note, remove, style } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
-  const [isVisible, setIsvisible] = useState(true)
-  const InfoIcon = getInfoIcon(status)
-
+  const [isVisible, setVisible] = useState(true)
   const description = message.split('\n')
 
   useEffect(() => {
@@ -52,12 +50,12 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   }
 
   const onConfirm = (action = () => {}) => {
-    setIsvisible(false)
+    setVisible(false)
     action()
     removeDialogFromStore()
   }
   const onModalHide = () => {
-    setIsvisible(false)
+    setVisible(false)
     removeDialogFromStore()
   }
 
@@ -86,7 +84,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     >
       <View style={styles.Container} >
         <View style={styles.AlertIconContainer}>
-          <InfoIcon height={76} width={76} />
+          {getInfoIcon(status)}
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
@@ -95,7 +93,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
               return <Text key={index} style={styles.InfoText}>{styledText(text)}</Text>
             })}
             {!!note && <Text style={styles.NoteText}>{note}</Text>}
-            <View style={styles.ButtonWrraper}>
+            <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (

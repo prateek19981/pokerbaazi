@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  ButtonWrraper: {
+  ButtonWrapper: {
     flexDirection: 'row'
   } as ViewStyle,
 

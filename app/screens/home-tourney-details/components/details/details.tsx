@@ -1,40 +1,39 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  InteractionManager,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity, TouchableWithoutFeedback,
-  View,
-  ViewStyle,
-} from 'react-native'
-import { observer } from 'mobx-react-lite'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, LoadProgress } from '../../../../components'
+import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomImage, Tooltip } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '@utils'
+import { translate } from '@translate'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, images } from '@utils'
-import { getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '../../../../utils/date'
+import { colors, Icon } from '@theme'
 
 import { styles } from './details.styles'
-import { colors, Icon } from '@theme'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { Tooltip } from '../../../../components/tooltip/tooltip'
-import { translate } from '@translate'
 
-export interface DetailsScreenProps {
-  tourneyInfo: any
-}
-
-const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
+export interface DetailsScreenProps {}
 
 const customProps = {
   dropDownHeight: 79,
   dropDownWidth: 205,
 }
 
-export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
+const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
+
+const getTimeHeading = (status) => {
+  if ([0, 1].includes(status)) {
+    return 'Starting in'
+  } else if ([2, 3, 4, 7, 8].includes(status)) {
+    return 'Running since'
+  } else if ([5].includes(status)) {
+    return 'Finished since'
+  } else if ([6].includes(status)) {
+    return 'Cancelled'
+  }
+  return ''
+}
+
+export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const [isMount, setMount] = useState(false)
@@ -62,22 +61,20 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     parentTourneyDetails = [],
     buyInDetails = [],
     status,
-    ticketAvailable,
-    tournmentCoinType,
-    tournmentEndTime,
+    tourneyEndTime,
     dealMakingEnabled,
     dealMakingContinue
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
   const upArrowRef = useRef(null)
-  let isToolTipOpen = useRef(false).current
+  const isToolTipOpen = useRef(false)
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   if (isTourneyFinished) {
-    timeDifference = getDateDiffInMiliseconds(getMillis(tournmentEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
+    timeDifference = getDateDiffInMiliseconds(getMillis(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
   }
-  const [remainsDays, remainsHours, remainsMins] = (tourneyStartTime || tournmentEndTime)
+  const [remainsDays, remainsHours, remainsMinutes] = (tourneyStartTime || tourneyEndTime)
     ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []
 
@@ -92,17 +89,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
 
-  let timeHeading = ''
-  if ([0, 1].includes(status)) {
-    timeHeading = 'Starting in'
-  } else if ([2, 3, 4, 7, 8].includes(status)) {
-    timeHeading = 'Running since'
-  } else if ([5].includes(status)) {
-    timeHeading = 'Finished since'
-  } else if ([6].includes(status)) {
-    timeHeading = 'Cancelled'
-  }
-
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       setMount(true)
@@ -110,17 +96,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
     return () => task.cancel()
   }, [])
+
   const closeTooltip = () => {
-    if (isToolTipOpen) {
-      isToolTipOpen = false
+    if (isToolTipOpen.current) {
+      isToolTipOpen.current = false
       upArrowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       tooltipRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
   }
 
   const onPressBreakUpInfo = () => {
-    if (!isToolTipOpen) {
-      isToolTipOpen = true
+    if (!isToolTipOpen.current) {
+      isToolTipOpen.current = true
       upArrowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       tooltipRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
     } else {
@@ -128,16 +115,29 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     }
   }
 
+  const onTourneyPress = useRef(tourney => {
+    navigation.navigate('HomeTourneyDetails', {
+      tourney: {
+        status: tourney.status,
+        tourneyId: tourney.tourneyId,
+        serverId: tourney.serverId,
+        gameType: tourney.gameType,
+        serverUrl: tourney.serverUrl,
+        tourneyName: tourney.tourneyName,
+      }
+    })
+  }).current
+
   const renderBreakIn = () => (
     <>
       <View ref={tooltipRef} style={styles.ToolTipContainer}>
         <View style={styles.ToolTipContent}>
           {buyInDetails.map(({ value, type }, index) => {
-            const _value = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
+            const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
             return (
               <View style={styles.RowContainerSpaced} key={type}>
                 <Text style={styles.ToolTipTextType}>{type}</Text>
-                <Text style={styles.ToolTipTextValue}>{_value}</Text>
+                <Text style={styles.ToolTipTextValue}>{valueKLC}</Text>
               </View>
             ) })}
         </View>
@@ -152,7 +152,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
       ? `Late registration available for ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
       : `Late reg ending in ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
   } else if (status === 5) {
-    timeTitle = `Finished at ${getTimeInHMS(tournmentEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)}`
+    timeTitle = `Finished at ${getTimeInHMS(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)}`
   } else {
     timeTitle = 'Late registration closed'
   }
@@ -175,13 +175,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           width={customProps.dropDownWidth}>
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
-            <Text style={styles.DealBadgeText}>DEAL</Text>
+            <Text style={styles.DealBadgeText}>
+              {translate(isTourneyFinished ? 'tourneyDetailMessage.dealDone' : 'tourneyDetailMessage.dealApplicable')}
+            </Text>
           </View>
         </Tooltip>
       </View>}
 
       <View style={styles.TimeContentContainer}>
-        <Text style={styles.TimeTitle}>{timeHeading}</Text>
+        <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
         <View style={styles.RowContainer}>
           <View style={styles.TimeItem}>
             <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
@@ -192,7 +194,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             <Text style={styles.TimeName}>HOURS</Text>
           </View>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeMinutesText}>{getInFormat(remainsMins)}</Text>
+            <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
             <Text style={styles.TimeName}>MINUTES</Text>
           </View>
         </View>
@@ -222,7 +224,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
   return (
     <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
-      {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>
@@ -317,17 +318,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             {parentTourneyDetails.map(tourney => (
               <TouchableOpacity
                 key={tourney.tourneyId}
-                onPress={() => {
-                  navigation.navigate('HomeTourneyDetails', {
-                    item: {
-                      status: tourney.tourneyStatus,
-                      tourneyId: tourney.tourneyId,
-                      serverId: tourney.serverId,
-                      serverUrl: tourney.serverUrl,
-                      name: tourney.tourneyName,
-                    },
-                  })
-                }}
+                onPress={() => onTourneyPress(tourney)}
                 activeOpacity={0.6}
                 style={styles.FirstBottomButton}
               >

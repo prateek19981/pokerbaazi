@@ -16,8 +16,7 @@ const getIcon = (deck: string, type: string, card: string) => {
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const { animated, supportHighlight, supportDim, deck = 'line', deckType = 'classic', card, style } = props
 
-  const Icon = getIcon(deck, deckType, card)
-  const Tag = animated ? Animated.View : View
+  const iconSource = getIcon(deck, deckType, card)
 
   const imageRef = useRef(null)
   const imageContainerRef = useRef(null)
@@ -108,9 +107,15 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
 
   return (
     <>
-      <Tag {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-        {Icon ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={Icon} /> : null}
-      </Tag>
+      {animated
+        ? <Animated.View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
+          {iconSource ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+        </Animated.View>
+        : <View {...props} ref={imageContainerRef} style={[styles.Container, style]}>
+          {iconSource ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={iconSource} /> : null}
+        </View>
+      }
+
       {supportHighlight ? (<Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />) : null}
       {supportDim ? <Animated.View style={[styles.Container, style, styles.Dim, metadata.dim]} /> : null}
     </>

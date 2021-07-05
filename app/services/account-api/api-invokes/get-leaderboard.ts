@@ -4,7 +4,7 @@ import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
-export class GetLeaderBoard implements BaseApiHandler {
+export class GetLeaderboard implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch step progress
    * @param params

@@ -12,31 +12,33 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
       data[id].filter(tourney => this.parseInt(tourney.privateTournament) === 0)
         .forEach(tourney => {
           result.list.push({
-            id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
-            playerCount: this.parseInt(tourney.tournamentPlayerCount),
-            type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
-            gameType: this.parseInt(tourney.gameType),
+            bountyTournament: this.parseBool(tourney.bountyTournament),
+            bpt: this.parseBool(tourney.bpt),
             buyIn: this.parseInt(tourney.buyIn) + this.parseInt(tourney.entryFee) + this.parseInt(tourney.bountyAmount) + this.parseInt(tourney.bountyEntryFee),
-            serverId: this.parseInt(tourney.serverId),
-            lobbyId: this.parseInt(tourney.lobbyId),
             coinType: this.parseInt(tourney.coinType),
-            status: this.parseInt(tourney.tournamentStatus),
+            featured: this.parseBool(tourney.featured),
+            gameId: this.parseInt(tourney.gameId),
+            gameType: this.parseInt(tourney.gameType),
+            id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
+            isAddon: this.parseBool(tourney.isAddon),
+            isRebuy: this.parseBool(tourney.isRebuy),
+            isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
+            lobbyId: this.parseInt(tourney.lobbyId),
             multiDay: this.parseInt(tourney.multiDay),
             parentTournamentId: this.parseInt(tourney.parentTournamentId),
-            tourneyId: this.parseInt(tourney.id),
-            name: this.parseString(tourney.tournamentName),
-            startTime: this.parseInt(tourney.tournamentStartTime),
-            regStartTime: this.parseInt(tourney.regStartTime),
+            playerCount: this.parseInt(tourney.tournamentPlayerCount),
             regEndTime: this.parseInt(tourney.regEndTime),
+            regStartTime: this.parseInt(tourney.regStartTime),
+            serverId: this.parseInt(tourney.serverId),
             serverUrl: this.parseString(tourney.serverURL),
-            featured: this.parseBool(tourney.featured),
-            isRebuy: this.parseBool(tourney.isRebuy),
-            isAddon: this.parseBool(tourney.isAddon),
-            bpt: this.parseBool(tourney.bpt),
-            winTheButtons: this.parseBool(tourney.winTheButton),
+            startTime: this.parseInt(tourney.tournamentStartTime),
+            status: this.parseInt(tourney.tournamentStatus),
             timerTournament: this.parseBool(tourney.timerTournament),
-            bountyTournament: this.parseBool(tourney.bountyTournament),
-            winAmount: this.parseFloat(tourney.tournamentWinAmount)
+            tourneyId: this.parseInt(tourney.id),
+            tourneyName: this.parseString(tourney.tournamentName),
+            type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
+            winAmount: this.parseFloat(tourney.tournamentWinAmount),
+            winTheButtons: this.parseBool(tourney.winTheButton),
           })
         })
     }

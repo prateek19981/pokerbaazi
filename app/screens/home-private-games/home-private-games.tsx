@@ -1,27 +1,19 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, TouchableOpacity, Text, Alert, InteractionManager } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import {
-  CustomImage,
-  GenericErrorLottie,
-  IconHeader,
-  LoadProgress,
-  ScreenHeader,
-  SwipeModal,
-} from '@components'
-import { styles } from './home-private-games.style'
-import { useStores } from '@models'
-import { GameListType, LobbyType } from '../../models/constants'
 import { CommonActions, useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
-import { Tooltip } from '../../components/tooltip/tooltip'
-import { URL } from '../static-screen-urls'
-import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
-import { images } from '@utils'
-import { ListItem } from './components/list-item/list-item'
-import { translate } from '../../i18n'
+import { observer } from 'mobx-react-lite'
+
+import { CustomImage, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import { useStores } from '@models'
 import { Sentry } from '@services'
+import { images } from '@utils'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
+import { config } from '@config'
+
+import { GameListType } from '../../models/constants'
+import { ListItem } from './components/list-item/list-item'
+import { styles } from './home-private-games.style'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -51,17 +43,17 @@ const dropDownData = [
     title: 'How to play poker',
     IconName: 'leader-boards',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: URL.HOW_TO_PLAY_POKER }
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
   }
 ]
 
-export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = observer(props => {
+export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, isTimeout, list, maxTableCount } = store.HomePrivateGames
+  const { isLoading, isFailed, list, maxTableCount } = store.HomePrivateGamesStore
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -75,7 +67,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async () => {
-    await store.HomePrivateGames.fetch(GameListType.cashGame)
+    await store.HomePrivateGamesStore.fetch(GameListType.cashGame)
   }).current
 
   const getTableList = async() => {
@@ -99,7 +91,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     })()
 
     return () => {
-      store.HomePrivateGames.clearList()
+      store.HomePrivateGamesStore.clearList()
     }
   }, [])
 
@@ -111,7 +103,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleDeletePrivateTable = useRef(async() => {
     try {
-      await store.HomePrivateGames.deletePrivateTable(self.id)
+      await store.HomePrivateGamesStore.deletePrivateTable(self.id)
     } catch (error) {
       Sentry.log(`Handle to delete private table: ${JSON.stringify({ error })}`)
     }
@@ -159,7 +151,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleJoinPrivateTable = async (inviteCode: string) => {
 
-    const data = await store.HomePrivateGames.joinPrivateTable(inviteCode, true)
+    const data = await store.HomePrivateGamesStore.joinPrivateTable(inviteCode, true)
     if (data.table) {
       const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
       if (store.PokerTables.canJoinTables || isOpenTable) {
@@ -187,7 +179,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         // Disable stack navigation animations.
         navigation.setOptions({ stackAnimation: 'none' })
 
-        // Wait till animations actualy disable.
+        // Wait till animations actually disable.
         requestAnimationFrame(() => {
 
           // Go back to lobby home, so that when we

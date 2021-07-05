@@ -4,7 +4,6 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { statsPercentage as defaultStatsPercentage } from './static-store-data'
 
 const myCareerStore = types
   .model('myCareerStore', {
@@ -32,7 +31,7 @@ const myCareerStore = types
       const payload = { gameType, userId: userId.join(), miniGameType: miniGameType.join() }
       try {
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
-        const { kind, msg } = yield Api.getMyCareerStats(payload)
+        const { msg } = yield Api.getMyCareerStats(payload)
         const { userData } = msg
         self.data[gameType] = userData || {}
         self.noStatisticFound = false
@@ -49,7 +48,7 @@ const myCareerStore = types
             self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SnackbarStatusEnum.ERROR,
-              error: 'accountApi.getMyCarrerStatsFailed'
+              error: 'accountApi.getMyCareerStatsFailed'
             })
           }
         }

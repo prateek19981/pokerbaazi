@@ -1,4 +1,4 @@
-import { types, getRoot, getParent, flow } from 'mobx-state-tree'
+import { types, getParent, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
@@ -83,10 +83,7 @@ const OFCLimitStore = types
       self.isLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
-        const { response } = msg
-        const { data } = response
-        const { update_status: status } = data
+        yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreaesedLimit) {
@@ -100,7 +97,7 @@ const OFCLimitStore = types
         } else {
           let errorMsg = 'accountApi.postOfcLimitUpdateFailed'
           if (error.code === 422026) {
-            errorMsg = 'accountApi.putDepositLimitDataAlredayMaximumLimit'
+            errorMsg = 'accountApi.putDepositLimitDataAlreadyMaximumLimit'
           }
           const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
           Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)

@@ -1,25 +1,23 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import toLower from 'lodash/toLower'
 import { observer } from 'mobx-react-lite'
-
-import { styles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 import { LobbyType } from '../../../../models/constants'
 
+import { styles } from './filter-buttons.styles'
+
 const filters = [
-  { title: 'myTourneys', name: 'My Tourneys', key: 'categoryMyTourneys' },
-  { title: 'lateRegistration', name: 'Late Registration', key: 'categoryLateRegistration' },
-  { title: 'upcoming', name: 'Upcoming', key: 'categoryUpcoming' },
-  { title: 'started', name: 'Started', key: 'categoryStarted' },
-  { title: 'finished', name: 'Finished', key: 'categoryFinished' },
-  { title: 'hideSatellites', name: 'Hide Satellites', key: 'categoryHideSatellites' },
+  { title: 'My Tourneys', key: 'categoryMyTourneys' },
+  { title: 'Featured', key: 'categoryFeatured' },
+  { title: 'Upcoming', key: 'categoryUpcoming' },
+  { title: 'Hide Satellites', key: 'categoryHideSatellites' },
+  { title: 'Started', key: 'categoryStarted' },
+  { title: 'Finished', key: 'categoryFinished' },
 ]
 
 export interface FilterButtonsProps {
-  filterDetails: any
   filterOfTourney: any
 }
 const ANIMATION_DURATION = 150
@@ -32,7 +30,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const navigation = useNavigation()
 
   const activeButton = useRef(new Animated.Value(0)).current
-  const buttons = useRef(filters.map(el => new Animated.Value(0))).current
+  const buttons = useRef(filters.map(() => new Animated.Value(0))).current
 
   const getFilterPrams = (filter) => ({ key: filter.key, value: filterOfTourney[filter.key] })
   const filterValues = filters.map(getFilterPrams)
@@ -96,7 +94,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
           <AnimatedButton
             key={'button-Filter'}
             animatedValue={activeButton}
-            title="Filter"
             displayTitle="Filter"
             iconPosition="left"
             index={-1}
@@ -108,15 +105,14 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             overScrollMode={'always'}
             showsHorizontalScrollIndicator={false}
           >
-            {filters.map(({ title, name }, index) => {
+            {filters.map(({ title }, index) => {
               const animatedValue = buttons[index]
 
               return (
                 <AnimatedButton
                   key={'button-' + index}
                   animatedValue={animatedValue}
-                  title={title}
-                  displayTitle={name}
+                  displayTitle={title}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}

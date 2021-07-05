@@ -1,49 +1,14 @@
-import { applySnapshot, flow, types } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
-import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { Api } from '../../services/account-api/network/api'
-import { get } from 'lodash'
-import { LeaderBoardGameType } from './constant'
-import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
-const LeaderBoardsType = types.model(
-  'LeaderBoardsType', {
-    id: types.optional(types.number, 0),
-    name: types.optional(types.string, ''),
-    startDate: types.optional(types.string, ''),
-    endDate: types.optional(types.string, '')
-  },
-)
-const LeaderboardIntervalTypes = types.model(
-  'LeaderboardIntervalTypes', {
-    startTime: types.string,
-    endTime: types.string
-  },
-)
+import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { Api } from '../../services/account-api/network/api'
+import { LeaderboardGameType } from './constant'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
-const LeaderBoardHeaderTypes = types
-  .model('LeaderBoardHeaderTypes', {
-    id: types.number,
-    name: types.string,
-    description: types.string,
-    startDate: types.string,
-    endDate: types.string,
-    filterType: types.string,
-    paidPlaces: types.number,
-    prizePool: types.number,
-    pointCriteria: types.string,
-    leaderboards: types.array(LeaderBoardsType),
-    intervals: types.array(LeaderboardIntervalTypes),
-    isActive: types.boolean,
-    startTime: types.string,
-    endTime: types.string,
-    isPodium: types.boolean,
-  })
-
-const LeaderBoardUserListTypes = types
-  .model('LeaderBoardHeaderTypes', {
+const LeaderboardUserListTypes = types
+  .model('LeaderboardHeaderTypes', {
     rank: types.maybeNull(types.number),
     fullName: types.maybeNull(types.string),
     img: types.optional(types.number, 1),
@@ -62,29 +27,19 @@ const LeaderBoardUserListTypes = types
     npsBronze: types.optional(types.number, 0)
   })
 
-const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
-  rank1: types.optional(LeaderBoardUserListTypes, {}),
-  rank2: types.optional(LeaderBoardUserListTypes, {}),
-  rank3: types.optional(LeaderBoardUserListTypes, {}),
+const LeaderboardTopsUserTypes = types.model('LeaderboardTopsUserTypes', {
+  rank1: types.optional(LeaderboardUserListTypes, {}),
+  rank2: types.optional(LeaderboardUserListTypes, {}),
+  rank3: types.optional(LeaderboardUserListTypes, {}),
 })
 
-const LeaderboardTypeDetails = types.model('LeaderboardTypeDetails', {
-  name: types.optional(types.string, ''),
-  startDate: types.optional(types.string, ''),
-  endDate: types.optional(types.string, ''),
-  filterType: types.optional(types.string, ''),
-  pointCriteria: types.optional(types.string, ''),
-  leaderboards: types.optional(types.array(LeaderBoardsType), []),
-  intervals: types.optional(types.array(LeaderboardIntervalTypes), [])
-})
-
-const LeaderBoardHeader = types
-  .model('LeaderBoard', {
+const LeaderboardHeader = types
+  .model('Leaderboard', {
     selectedIndex: types.number,
-    leaderboarduserlist: types.array(LeaderBoardUserListTypes),
-    currentUser: types.optional(LeaderBoardUserListTypes, {}),
+    leaderboardUserList: types.array(LeaderboardUserListTypes),
+    currentUser: types.optional(LeaderboardUserListTypes, {}),
     selectedLeaderboardListIndex: types.number,
-    topUsers: types.optional(LeaderBoardTopsUserTypes, {}),
+    topUsers: types.optional(LeaderboardTopsUserTypes, {}),
     info: types.optional(types.string, ''),
     startDate: types.optional(types.string, ''),
     updateNote: types.optional(types.string, ''),
@@ -92,7 +47,6 @@ const LeaderBoardHeader = types
     isDummyList: types.optional(types.boolean, false),
     howItWorks: types.optional(types.string, '')
   }).extend(withRootStore)
-  .views((self) => ({}))
   .volatile(() => ({
     isLoading: false,
     isLoadingUserList: false,
@@ -107,7 +61,7 @@ const LeaderBoardHeader = types
   }))
   .actions((self) => {
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note })
     }
 
@@ -123,42 +77,41 @@ const LeaderBoardHeader = types
       self.selectedIndex = currentIndex
 
     }
-
-    const updateLeaderBoardupdateNote = (data) => {
+    const updateLeaderboardUpdateNote = (data) => {
       self.updateNote = data
     }
 
-    const updatePodiumLeaderBoard = (boolean) => {
+    const updatePodiumLeaderboard = (boolean) => {
       self.isPodium = boolean
     }
 
-    const updateLeaderBoardupdateDate = (date) => {
+    const updateLeaderboardUpdateDate = (date) => {
       self.updateDate = date
     }
 
-    const updateLeaderBoardinfo = (data) => {
+    const updateLeaderboardInfo = (data) => {
       self.info = data
     }
 
-    const updateLeaderBoardstartDate = (data) => {
+    const updateLeaderboardStartDate = (data) => {
       self.startDate = data
     }
 
-    const updateLeaderBoardUsers = (data) => {
-      self.leaderboarduserlist = !self.isDummyList ? data.filter(tournament =>
+    const updateLeaderboardUsers = (data) => {
+      self.leaderboardUserList = !self.isDummyList ? data.filter(tournament =>
         tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
       ) : data
     }
 
-    const updateLeaderBoardTopUsers = (data) => {
+    const updateLeaderboardTopUsers = (data) => {
       self.topUsers = data
     }
 
-    const updateLeaderBoardCurrentUser = (data) => {
+    const updateLeaderboardCurrentUser = (data) => {
       self.currentUser = data
     }
 
-    const updateLeaderBoardHowItWorks = (data) => {
+    const updateLeaderboardHowItWorks = (data) => {
       self.howItWorks = data
     }
 
@@ -166,7 +119,7 @@ const LeaderBoardHeader = types
       self.selectedLeaderboardListIndex = index
     }
 
-    const updateleaderboardTypeDetails = (gameType) => {
+    const updateLeaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
         const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
         const {
@@ -226,28 +179,27 @@ const LeaderBoardHeader = types
     }
 
     const resetLeaderboardUser = () => {
-      updateLeaderBoardupdateNote('')
-      updateLeaderBoardupdateDate('')
-      updateLeaderBoardinfo('')
-      updateLeaderBoardHowItWorks('')
-      updateLeaderBoardTopUsers({})
-      updateLeaderBoardUsers([])
+      updateLeaderboardUpdateNote('')
+      updateLeaderboardUpdateDate('')
+      updateLeaderboardInfo('')
+      updateLeaderboardHowItWorks('')
+      updateLeaderboardTopUsers({})
+      updateLeaderboardUsers([])
       self.isDummyList = false
     }
 
-    const fetchHeader = flow(function* (screenId: string, gameType: LeaderBoardGameType) {
+    const fetchHeader = flow(function* (screenId: string, gameType: LeaderboardGameType) {
       const params = [
         { key: 'leaderboard_type', value: gameType },
       ]
       try {
         self.isLoading = true
-        const { msg } = yield Api.getLeaderBoard(params)
+        const { msg } = yield Api.getLeaderboard(params)
         if (gameType === "cash") {
           self.cashData = msg.leaderboardList
         } else {
           self.tournamentData = msg.leaderboardList
         }
-        const { leaderboardList } = msg
         self.isLoading = false
       } catch (e) {
         Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
@@ -257,7 +209,7 @@ const LeaderBoardHeader = types
     })
 
     const getFilterUserParams = (selectedHeader, filter) => {
-      const { filterType, leaderboards, startDate, intervals, id } = selectedHeader
+      const { filterType, leaderboards, id } = selectedHeader
       const { index, date, time } = filter
       if (Object.keys(filter).length) {
         switch (filterType) {
@@ -285,9 +237,9 @@ const LeaderBoardHeader = types
       return []
     }
 
-    const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
+    const fetchLeaderboardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
       try {
-        let params = []
+        let params: any[]
 
         if (gameType === "cash") {
           const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
@@ -300,24 +252,24 @@ const LeaderBoardHeader = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         self.isErrorUserList = false
         self.lastFilter = filter
-        const { msg } = yield Api.getLeaderBoardUsers(params)
+        const { msg } = yield Api.getLeaderboardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
         self.isDummyList = isDummyList
-        updateLeaderBoardupdateNote(updateNote)
-        updateLeaderBoardupdateDate(updateDate)
-        updateLeaderBoardinfo(info)
-        updateLeaderBoardHowItWorks(howItWorks)
-        updateLeaderBoardstartDate(startDate)
-        updateLeaderBoardUsers(userList)
-        updateLeaderBoardCurrentUser(currentUserData)
-        updateLeaderBoardTopUsers(topUsers)
-        updatePodiumLeaderBoard(isPodium)
+        updateLeaderboardUpdateNote(updateNote)
+        updateLeaderboardUpdateDate(updateDate)
+        updateLeaderboardInfo(info)
+        updateLeaderboardHowItWorks(howItWorks)
+        updateLeaderboardStartDate(startDate)
+        updateLeaderboardUsers(userList)
+        updateLeaderboardCurrentUser(currentUserData)
+        updateLeaderboardTopUsers(topUsers)
+        updatePodiumLeaderboard(isPodium)
         self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false
         self.isErrorUserList = true
         Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
-        updateLeaderBoardUsers([])
+        updateLeaderboardUsers([])
         // switch (e.code) {
         //   case 422080 :
         //     self.rootStore.ToasterStore.showSnackbar({
@@ -345,16 +297,16 @@ const LeaderBoardHeader = types
 
     return {
       fetchHeader,
-      fetchLeaderBoardUserLists,
+      fetchLeaderboardUserLists,
       updateHeaderOnClick,
       setSelectedLeaderboardListIndex,
       updateLoaderStatus,
       updateLoaderUserStatus,
       showDialog,
       resetLeaderboardUser,
-      updateleaderboardTypeDetails,
+      updateLeaderboardTypeDetails,
     }
 
   })
 
-export default LeaderBoardHeader
+export default LeaderboardHeader

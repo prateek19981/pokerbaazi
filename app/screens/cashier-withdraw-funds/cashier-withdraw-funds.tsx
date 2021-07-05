@@ -1,86 +1,37 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './cashier-withdraw-funds.styles'
+import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
+import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+import { config } from '@config'
+
+import { DialogStateEnum } from '../../models/constants'
+import { TdsDialog } from './components/tds-dialog/tds-dialog'
+
 import SummaryIcon from './assets/summary-icon.svg'
-import AccountIcon from './assets/account-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
-import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal } from '../../components'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
-import { useStores } from '@models'
-import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
-import { URL } from '../static-screen-urls'
-import { DialogStateEnum } from '../../models/constants'
-import { TdsDialog } from './components/tds-dialog/tds-dialog'
+import { styles } from './cashier-withdraw-funds.styles'
 
-const withDrawableConstraints = {
-  withdrawalAmount: {
-    presence: true,
-    length: {
-      minimum: 1,
-      message: '^Invalid amount',
-    },
-  },
-}
 const ScreenID = "Withdraw.main"
 
-export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(props => {
-  const rootStore = useStores()
-  const {
-    getLockedAmountDetails,
-    getWithDrawableBalance,
-    deposit,
-    totalCashBal,
-    realCashBonus,
-    withdrawableBalance,
-    depositAmount,
-    winnings,
-    lockedAmount,
-    isLockedAmountDetailsLoading,
-    isWithdrawableBalanceLoading
-  } = rootStore.LockedAmountStore
-  const {
-    postWithdrawAmount,
-    updateAmountToWithDraw,
-    withdrawMoney,
-    showDialog,
-    withdrawDone,
-    toggleWithdrawDoneStatus,
-    isPostWithdrawAmoutLoading,
-    isWithdrawAmoutLoading,
-    isTDSDialogOpen,
-    toggleTDSDialog,
-    tdsStore,
-    isFraud
-  } = rootStore.WithDrawStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = rootStore.OtpStore
-  const {
-    kycRemainingSteps,
-    personalInformation,
-    getProfileDetails,
-    account,
-    isLoadingProfileDetails
-  } = rootStore.UserStore
-  const {
-    tdsRequired = false,
-    amount = 0,
-    taxableAmount = 0,
-    nonTaxableAmount = 0,
-    tds = 0,
-    fee = 0,
-  } = tdsStore
-  const [withdrawalAmount, setWithdrawalAmount] = useState('')
-  const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
+export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(() => {
+  const store = useStores()
   const navigation = useNavigation()
+  const { totalCashBal, withdrawableBalance, lockedAmount, isLockedAmountDetailsLoading, isWithdrawableBalanceLoading } = store.LockedAmountStore
+  const { withdrawDone, isPostWithdrawAmountLoading, isWithdrawAmountLoading, isTDSDialogOpen, tdsStore, isFraud } = store.WithDrawStore
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
+  const { kycRemainingSteps, personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
+
+  const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
   const timer = useRef(null)
   const nextApiWait = useRef(null)
@@ -96,16 +47,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [])
 
   useFocusEffect(useCallback(() => {
-    getLockedAmountDetails(ScreenID)
-    getWithDrawableBalance(ScreenID)
+    store.LockedAmountStore.getLockedAmountDetails(ScreenID)
+    store.LockedAmountStore.getWithDrawableBalance(ScreenID)
     getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
     return onBlur
   }, []))
 
   const onWithdraw = async () => {
     Keyboard.dismiss()
-    await updateAmountToWithDraw(withdrawalAmount)
-    await postWithdrawAmount(ScreenID)
+    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
+    await store.WithDrawStore.postWithdrawAmount(ScreenID)
   }
 
   const otpRequest = () => {
@@ -123,7 +74,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (isFraud) {
-        showDialog(
+        store.WithDrawStore.showDialog(
           ScreenID,
           DialogStateEnum.REQUESTED,
           'accountApi.fraudWithdrawHeader',
@@ -135,7 +86,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       }
       setWithdrawalAmount('')
       navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
-      toggleWithdrawDoneStatus(false)
+      store.WithDrawStore.toggleWithdrawDoneStatus(false)
     })
     return () => { task.cancel() }
   }
@@ -157,16 +108,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [isLockedAmountDetailsLoading, isWithdrawableBalanceLoading, isLoadingProfileDetails])
 
   const onOTPSubmit = (otp) => {
-    otp && withdrawMoney(ScreenID, otp)
+    otp && store.WithDrawStore.withdrawMoney(ScreenID, otp)
   }
 
   const onTdsProceed = () => {
-    toggleTDSDialog(false)
+    store.WithDrawStore.toggleTDSDialog(false)
     otpRequest()
   }
 
   const goToTdsPolicy = () => {
-    navigation.navigate('BrowserView', { uri: URL.TDS_POLICY, title: 'TDS policy' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.TDS_POLICY, title: 'TDS policy' })
   }
 
   const onCommissionWithdraw = () => {
@@ -174,17 +125,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const goToBalanceMechanics = () => {
-    navigation.navigate('BrowserView', { uri: URL.BALANCE_MECHANICS, title: 'Balance Mechanics' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BALANCE_MECHANICS, title: 'Balance Mechanics' })
   }
 
   const openLockedAmountModal = () => {
-    showDialog(
-      ScreenID,
-      DialogStateEnum.NONE,
-      'accountApi.lockedAmountInfoHeader',
-      'accountApi.lockedAmountInfoMessage',
-      // 'accountApi.lockedAmountInfoNote'
-    )
+    store.WithDrawStore.showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
   }
 
   const withdrawalCardView = () => {
@@ -200,44 +145,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <View style={styles.ArrowContainer}>
             <View style={styles.Arrow}/>
-          </View>
-        </View>
-      </CardView>
-    )
-  }
-
-  const accountCardView = () => {
-    return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => { navigation.navigate('CashierVerifyAccount') }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-          <View style={styles.CenteredRow}>
-            <AccountIcon style={styles.ButtonIconPosition} />
-            <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>{`${account.bankName} - ${account.accountNumber}`}</Text>
-              <Text style={styles.OtherGreySubText}>Change Bank Account</Text>
-            </View>
-          </View>
-          <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
-          </View>
-        </View>
-      </CardView>
-    )
-  }
-
-  const tdsCardView = () => {
-    return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToTdsPolicy}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-          <View style={styles.CenteredRow}>
-            <TDSIcon style={styles.ButtonIconPosition} />
-            <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
-              <Text style={styles.OtherGreySubText}>View our TDS policy</Text>
-            </View>
-          </View>
-          <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -311,7 +218,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         <LoadProgress visible={true}/>
       ) : (
         <>
-          {(isPostWithdrawAmoutLoading || sendingOTP || isWithdrawAmoutLoading) && (
+          {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true}/>
             </View>
@@ -394,7 +301,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       )}
       <TdsDialog
         show={isTDSDialogOpen}
-        onClose={() => { toggleTDSDialog(false) }}
+        onClose={() => { store.WithDrawStore.toggleTDSDialog(false) }}
         header={'TDS Alert!'}
         data={[
           { info: 'Total Withdrawal', value: addCommasToNumber(+withdrawalAmount) },

@@ -1,187 +1,174 @@
-import React, {
-  forwardRef,
-  Fragment,
-  memo,
-  Ref,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-} from 'react'
-import { Animated, Easing, TextInput } from 'react-native'
+import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { images, isNumber } from '@utils'
-import { CustomImage, CustomImageBackground } from '@components'
+import { CustomImageBackground, CustomImage } from '@components'
+
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
-    const { points, duration, onShowAnimationStart, onShowAnimationEnd } = props
-
-    const toggleRef = useRef<number>(0)
-    const positionId = useRef<number>(0)
+    const { points, duration, onShowAnimationStart, onShowAnimationEnd, onTimerPress, sharedComponents, tableIndex } = props
 
     const extraTimerRef = useRef(null)
-    const extratimerTextRef = useRef<TextInput>(null)
-    const extraTimerValueRef = useRef<number>(0)
+    const extratimerTextRef = useRef(null)
+    const soundPlayed = useRef(false)
+    const timerRef = useRef(null)
+    const containerRef = useRef(null)
+    const spinnerRef = useRef(null)
+    const glowRef = useRef(null)
 
-    const metadata = useMemo(() => {
-      return points.timing.map(point => {
-        const ms = new Animated.Value(0)
-        const abort = new Animated.Value(0)
-        const progress = new Animated.Value(0)
+    const progress = useRef(new Animated.Value(0)).current
+    const opacity = useRef(new Animated.Value(0)).current
+    const final = useRef(new Animated.Value(0)).current
 
-        const timeline = Animated.multiply(ms, progress)
-        const seconds = Animated.subtract(Animated.divide(ms, 1000), Animated.divide(timeline, 1000))
+    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['-360deg', '360deg'], })).current
+    const scale = useRef(Animated.add(1, Animated.multiply(final, Animated.subtract(1, opacity)))).current
 
-        const rotate = Animated.modulo(timeline, 1000).interpolate({
-          inputRange: [0, 1000],
-          outputRange: ['0deg', '360deg'],
-        })
-        const start = timeline.interpolate({
-          inputRange: [0, 100],
-          outputRange: [0, 1],
-          extrapolate: 'clamp',
-        })
+    const point = useRef(points.timing[0]).current
+    const translateX = useRef(Animated.multiply(point.x, points.seatOpacity)).current
+    const translateY = useRef(Animated.multiply(point.y, points.seatOpacity)).current
 
-        const invert = Animated.subtract(ms, timeline)
-        const end = invert.interpolate({
-          inputRange: [0, 500],
-          outputRange: [0, 1],
-          extrapolate: 'clamp',
-        })
+    const metadata = useRef({
+      seatId: -1,
+      isExtraTimer: false,
+      timerType: '',
+      isHide: false,
+      durationShow: 0,
+      timerValue: 0,
+      listenerId: ''
+    }).current
 
-        const opacity = Animated.multiply(Animated.diffClamp(Animated.multiply(Animated.multiply(start, end), Animated.subtract(1, abort)), 0, 1), points.seatOpacity)
-
-        const scale = end.interpolate({
-          inputRange: [0, 1],
-          outputRange: [3, 1],
-          extrapolate: 'clamp',
-        })
-
-        const glow = Animated.multiply(Animated.multiply(Animated.multiply(end, timeline.interpolate({
-          inputRange: [0, 500],
-          outputRange: [0, 1],
-          extrapolate: 'clamp',
-        })), Animated.subtract(1, abort)), points.seatOpacity)
-
-        const translateX = Animated.multiply(point.x, points.seatOpacity)
-        const translateY = Animated.multiply(point.y, points.seatOpacity)
-
-        const meta = {
-          timerRef: { current: null },
-          containerRef: { current: null },
-          spinnerRef: { current: null },
-          glowRef: { current: null },
-          isExtraTimer: false,
-          timerValue: 0,
-          durationShow: 0,
-          timerType: '',
-          ms,
-          abort,
-          point,
-          isHide: false,
-          progress,
-          container: {
-            opacity,
-            transform: [{ translateX }, { translateY }, { scale }],
-          },
-          progressContainer: {
-            opacity,
-            transform: [{ translateX }, { translateY }, { rotate }, { scale }],
-          },
-          glow: {
-            opacity: glow,
-            transform: [{ translateX }, { translateY }],
-          },
-        }
-
-        meta.progress.addListener(({ value }) => {
-          const timerValue = Math.floor((meta.durationShow * (1 - value)) / 1000)
-          if (timerValue < meta.timerValue) {
-            meta.timerValue = timerValue
-            const timerText = `0${timerValue}`.slice(-2)
-            meta.timerRef.current.setNativeProps({ text: timerText })
-            meta.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
-          }
-        })
-        return meta
-      })
-    }, [points])
-
-    const shiftPoint = userPositionId => {
-      positionId.current = userPositionId
-      const meta = metadata[toggleRef.current]
-      if (meta) {
-        points.shiftPoint(userPositionId, meta.point)
+    const anim = useRef({
+      container: {
+        opacity,
+        transform: [{ translateX }, { translateY }, { scale }],
+      },
+      progressContainer: {
+        opacity,
+        transform: [{ translateX }, { translateY }, { rotate }, { scale }],
+      },
+      glow: {
+        opacity,
+        transform: [{ translateX }, { translateY }],
       }
+    }).current
+
+    const updateTimer = useRef((value, selfTimer = false, play) => {
+      if (!metadata.isHide && value !== metadata.timerValue && value >= 0) {
+        metadata.timerValue = value
+        if (selfTimer && value <= 6 && !soundPlayed.current) {
+          soundPlayed.current = true
+          play('timeEnding')
+        }
+        const timerText = `0${value}`.slice(-2)
+        timerRef.current.setNativeProps({ text: timerText })
+        metadata.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
+        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
+      }
+    }).current
+
+    const onPress = useRef(() => { onTimerPress && onTimerPress(metadata.seatId) }).current
+
+    const resetBlock = () => {
+      soundPlayed.current = false
+      progress.setValue(0)
+      final.setValue(0)
+      opacity.setValue(0)
+      containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      glowRef.current && glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
-    const hide = (key?: number) => {
-      const meta = metadata[key || toggleRef.current]
-      if (meta && !meta.isHide) {
-        meta.isHide = true
-        Animated.timing(meta.abort, {
-          toValue: 1,
+    const shiftPoint = userPositionId => {
+      points.shiftPoint(userPositionId, point)
+    }
+
+    const hide = () => {
+      if (metadata && !metadata.isHide) {
+        metadata.isHide = true
+        Animated.timing(opacity, {
+          toValue: 0,
           duration: duration.TIMING_HIDE,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
-          meta.progress.setValue(0)
-          meta.ms.setValue(0)
-          meta.abort.setValue(0)
-
-          meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-          meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-          meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+          resetBlock()
         })
       }
     }
 
-    const show = (time = 0, userPositionId = 0, seconds = 0, isExtraTimer = false) => {
+    const stop = (seatId) => {
+      if (seatId === metadata.seatId) {
+        hide()
+      }
+    }
+
+    const spin = useRef((startTime, totalTime, init = false, selfTimer = false, play) => {
+      updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1, selfTimer, play)
+      if (totalTime <= 1000) {
+        final.setValue(1)
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: totalTime / 2,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start()
+      } else if (init) {
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: duration.TIMING_HIDE,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start()
+      }
+
+      if (totalTime) {
+        const startSpinTime = startTime % 1000
+        progress.setValue(startSpinTime / 1000)
+
+        Animated.timing(progress, {
+          toValue: 1,
+          duration: 1000 - startTime,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(({ finished }) => {
+          if (finished) {
+            const timeRemaining = totalTime - 1000 * (1 + Math.floor(startTime / 1000))
+            spin(0, timeRemaining, false, selfTimer, play)
+          }
+        })
+      }
+    }).current
+
+    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false, play) => {
       onShowAnimationStart && onShowAnimationStart()
+      resetBlock()
 
-      hide(toggleRef.current)
-      toggleRef.current = 1 - toggleRef.current
+      if (isNumber(time) && time < seconds * 1000) {
+        metadata.isHide = false
+        shiftPoint(seatId)
+        metadata.seatId = seatId
+        metadata.timerValue = seconds
+        metadata.durationShow = seconds * 1000
+        metadata.isExtraTimer = isExtraTimer
 
-      shiftPoint(userPositionId)
-      const meta = metadata[toggleRef.current]
+        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
 
-      if (meta) {
-        meta.timerValue = seconds
-        meta.durationShow = seconds * 1000
-        meta.isExtraTimer = isExtraTimer
+        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
 
-        meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.timerRef.current && meta.timerRef.current.setNativeProps({ text: `0${meta.timerValue}`.slice(-2) })
-
-        meta.isHide = false
-        meta.ms.setValue(meta.durationShow)
-        if (isNumber(time) && time < meta.durationShow) {
-          time > 0 && meta.progress.setValue(time / meta.durationShow)
-
-          Animated.timing(meta.progress, {
-            toValue: 1,
-            duration: meta.durationShow - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(({ finished }) => {
-            onShowAnimationEnd && onShowAnimationEnd()
-            if (finished) { hide() }
-          })
-        } else {
-          meta.progress.setValue(0)
-        }
+        time > 0 && progress.setValue(time / metadata.durationShow)
+        spin(time, metadata.durationShow, true, selfTimer, play)
       }
     }
 
     const showExtraTimer = (time: number) => {
-      extraTimerValueRef.current = time
       const timerText = `0${time}`.slice(-2)
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
@@ -192,29 +179,20 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
-    useEffect(() => () => metadata.forEach(meta => meta.progress.removeAllListeners()), [])
+    useImperativeHandle(ref, () => ({ hide, show, stop, showExtraTimer, hideExtraTimer }))
 
-    useImperativeHandle(ref, () => ({ hide, show, showExtraTimer, hideExtraTimer }))
-
-    const components = metadata.map((meta, key) => {
-      return (
-        <Fragment key={key}>
-          <Animated.View ref={meta.containerRef} style={[styles.SpinnerContainer, meta.container]}>
-            <TextInput ref={meta.timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
-          </Animated.View>
-          <Animated.View ref={meta.spinnerRef} style={[styles.Progress, meta.progressContainer]}>
-            <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
-          </Animated.View>
-          <Animated.View ref={meta.glowRef} style={[styles.GlowImageContainer, meta.glow]}>
-            <CustomImage source={winnerAssets.winnerTopGlow} style={styles.GlowImage} resizeMode={'contain'} />
-          </Animated.View>
-          {/* <Animated.View style={[styles.Edging, meta.glow]}/> */}
-        </Fragment>
-      )
-    })
     return (
       <>
-        {components}
+        <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
+          <TextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
+        </Animated.View>
+        <AnimatedTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
+          <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
+        </AnimatedTouchableOpacity>
+        <Animated.View ref={glowRef} style={[styles.GlowImageContainer, anim.glow]}>
+          <CustomImage source={winnerAssets.winnerTopGlow} style={styles.GlowImage} resizeMode={'contain'} />
+        </Animated.View>
+
         <CustomImageBackground viewRef={extraTimerRef} style={styles.ExtraTimerIcon} source={images['image_extra_time']}>
           <TextInput ref={extratimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
         </CustomImageBackground>

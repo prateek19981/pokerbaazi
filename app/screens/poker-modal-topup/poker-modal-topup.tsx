@@ -60,7 +60,6 @@ const PokerModalTopupComponent = memo(
     const emoticonRef = useRef<View>(null)
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
-    const maxBuyInRef = useRef(null)
 
     const balanceTextRef = useRef<TextInput>(null)
 
@@ -138,13 +137,13 @@ const PokerModalTopupComponent = memo(
               addCashButtonRef.current.setNativeProps({ display: 'flex' })
               emoticonRef.current.setNativeProps({ display: 'none' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpInsufficentFunds') })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpInsufficientFunds') })
             }
             else if (topUpData.errorCode === 102) {
               addCashButtonRef.current.setNativeProps({ display: 'none' })
               emoticonRef.current.setNativeProps({ display: 'flex' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMaxBuyin') })
+              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMaxBuyIn') })
             }
             else if (topUpData.override) {
               addCashButtonRef.current.setNativeProps({ display: 'none' })
@@ -380,7 +379,6 @@ const PokerModalTopupComponent = memo(
 )
 
 export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => {
-  const navigation = useNavigation()
   const store = useStores()
 
   const [data, setData] = useState({
@@ -391,7 +389,6 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const topUpModalRef = useRef(null)
   const sliderContent = useRef<string>('0')
-  const sliderRef = useRef(null)
   const currGameState = useRef(null)
 
   const updateModalUI = useCallback((data) => {

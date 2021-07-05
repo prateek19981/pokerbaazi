@@ -38,7 +38,7 @@ const constraintX = (newX, qIndex, x, ScreenWidth, tooltipWidth) => {
 }
 
 /*
-type Coord = {
+type Coordinate = {
   x: number,
   y: number,
 };
@@ -49,7 +49,7 @@ type Coord = {
   to place the tooltip. To find the best position we look for the side with the
   most space. In order to find the side with the most space we divide the the
   surroundings in four quadrants and check for the one with biggest area.
-  Once we know the quandrant with the biggest area it place the tooltip in that
+  Once we know the quadrant with the biggest area it place the tooltip in that
   direction.
 
   To find the areas we first get 5 coordinate points. The center and the other 4 extreme points
@@ -101,18 +101,18 @@ const getTooltipCoordinate = (
 
   const sortedArea = areas.sort((a, b) => b.area - a.area)
 
-  // deslocated points
+  // dislocated points
   const dX = 0.001
   const dY = height / 2
 
-  // Deslocate the coordinates in the direction of the quadrant.
+  // Dislocate the coordinates in the direction of the quadrant.
   const directionCorrection = [
     [-1, -1],
     [1, -1],
     [1, 1],
     [-1, 1],
   ]
-  const deslocateReferencePoint = [
+  const dislocateReferencePoint = [
     [-tooltipWidth, -tooltipHeight],
     [0, -tooltipHeight],
     [0, 0],
@@ -129,14 +129,14 @@ const getTooltipCoordinate = (
 
   const newX =
     getWithPointerOffsetX() +
-    (dX * directionCorrection[qIndex][0] + deslocateReferencePoint[qIndex][0])
+    (dX * directionCorrection[qIndex][0] + dislocateReferencePoint[qIndex][0])
 
   return {
     x: constraintX(newX, qIndex, center[0], ScreenWidth, tooltipWidth),
     y:
       center[1] +
       (dY * directionCorrection[qIndex][1] +
-        deslocateReferencePoint[qIndex][1]) +
+        dislocateReferencePoint[qIndex][1]) +
       getWithPointerOffsetY(),
   }
 }

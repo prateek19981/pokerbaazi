@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.redD5
   } as ViewStyle,
 
-  HaederText: {
+  HeaderText: {
     fontSize: 16,
     lineHeight: 23,
     fontFamily: fonts.regular,
@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.redD5
   } as TextStyle,
 
-  BazeCareText: {
+  BaaziCareText: {
     color: colors.palette.blue67,
     marginLeft: 9
   } as TextStyle,

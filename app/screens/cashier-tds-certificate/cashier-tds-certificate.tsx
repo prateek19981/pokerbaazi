@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import { TouchableOpacity, View, Text, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { zip } from 'react-native-zip-archive'
-import * as RNFS from 'react-native-fs'
+import * as RNFileSystem from 'react-native-fs'
 import { useNavigation } from '@react-navigation/core'
 
 import { Button, CardView, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
@@ -10,12 +10,11 @@ import { images, getLastFourSession, yearlyQuaters, RNShare, Device } from '@uti
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
+import { Sentry } from '@services'
 
+import { SnackbarStatusEnum } from '../../models/constants'
 import { styles } from './cashier-tds-cetificate.style'
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
-import { CachesDirectoryPath } from 'react-native-fs'
-import { SnackbarStatusEnum } from '../../models/constants'
-import { Sentry } from '@services'
 
 const screenId = 'CashierTdsCertificate'
 
@@ -27,7 +26,7 @@ const customProps = {
   dropDownWidth: 120,
 }
 
-export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(props => {
+export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -63,13 +62,13 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   }
 
   const getFilePath = (fileName: string, extension: 'pdf'|'zip', toCache?: boolean) => {
-    const basePath = toCache ? RNFS.CachesDirectoryPath : RNFS.DownloadDirectoryPath
+    const basePath = toCache ? RNFileSystem.CachesDirectoryPath : RNFileSystem.DownloadDirectoryPath
     return `${basePath}/PokerBaazi-${financialYear}_${fileName}.${extension}`
   }
 
   const downloadCertificate = async (fromUrl: string, toFile?: string) => {
     try {
-      const result = await RNFS.downloadFile({ fromUrl, toFile, background: true }).promise
+      const result = await RNFileSystem.downloadFile({ fromUrl, toFile, background: true }).promise
       return { ...result, toFile }
     } catch (error) {
       Sentry.log(`TDS certificate download - ${error}`)
@@ -87,7 +86,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       type: fileType,
       saveToFiles: true
     }
-    const result = await RNShare.open(options)
+    await RNShare.open(options)
   }
 
   const saveCertificate = async ({ tdsUri, quarter }) => {
@@ -100,7 +99,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       } else {
         try {
           await saveFile(toFile)
-          await RNFS.unlink(toFile)
+          await RNFileSystem.unlink(toFile)
           showDownloadSuccess()
         } catch ({ error }) {
           if (error?.domain === 'CANCELLED') {
@@ -131,14 +130,14 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           showDownloadSuccess()
         } else {
           await saveFile(zipPath)
-          await RNFS.unlink(zipPath)
+          await RNFileSystem.unlink(zipPath)
           showDownloadSuccess()
         }
       } catch (error) {
         Sentry.log(`TDS certificate zip - ${error}`)
         showDownloadFailed()
       }
-      sourcePaths.forEach(tdsCertificatePath => RNFS.unlink(tdsCertificatePath))
+      sourcePaths.forEach(tdsCertificatePath => RNFileSystem.unlink(tdsCertificatePath))
       setDownloading(false)
     }).catch(error => {
       Sentry.log(`TDS certificate download - ${error}`)
@@ -233,7 +232,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh}/>}
           contentContainerStyle={styles.ContentStyle}
           keyExtractor={keyExtractor}
-          ItemSeparatorComponent={() => <View style={styles.ItemSeperator} />}
+          ItemSeparatorComponent={() => <View style={styles.ItemSeparator} />}
           ListEmptyComponent={ListEmptyComponent}
         />
       </View>

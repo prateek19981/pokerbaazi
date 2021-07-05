@@ -10,7 +10,7 @@ export const SnackbarDuration = {
 }
 
 /**
- * Diffferent toaster variants
+ * Different toaster variants
  * */
 export enum SnackbarStatus {
   PENDING = 'pending',
@@ -22,7 +22,7 @@ export enum SnackbarStatus {
 }
 
 /**
- * Diffferent dialog variants
+ * Different dialog variants
  * */
 export enum DialogStatus {
   NONE = 'none',

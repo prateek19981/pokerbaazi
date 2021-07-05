@@ -1,16 +1,19 @@
 import React, { useCallback } from 'react'
 import { FlatList, Text, View } from 'react-native'
-import { styles } from './leaderboard-list.styles'
-import { CardView, GenericErrorLottie } from '@components'
-import { translate } from '@translate'
-import { convertNumberToCommasKLC, images, isSameDate } from '@utils'
-import { URL } from '../../../../static-screen-urls'
-import moment from 'moment'
-import { colors, Icon } from '@theme'
-import SmallCupIcon from '../../../assets/small-cup-icon.svg'
 import { useNavigation } from '@react-navigation/native'
-import { LeaderBoardGameType } from '../../../../../models/leaderboard/constant'
+import moment from 'moment'
+
+import { CardView, GenericErrorLottie } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
 import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { config } from '@config'
+
+import SmallCupIcon from '../../../assets/small-cup-icon.svg'
+import { LeaderboardGameType } from '../../../../../models/leaderboard/constant'
+import { styles } from './leaderboard-list.styles'
+
 const ITEM_HEIGHT = 274
 
 const gameTypeBadge = {
@@ -38,7 +41,7 @@ enum GAME_VARIANT {
 const getItemLayout = (data, index) => {
   return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
 }
-const _keyExtractor = item => item.id
+const keyExtractor = item => item.id
 
 const renderButtonText = item => {
   const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
@@ -113,10 +116,9 @@ const renderButtonText = item => {
 }
 
 export const LeaderboardListItem = ({ item, listType }) => {
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
 
-  const { updateHeaderOnClick, updateleaderboardTypeDetails } = rootStore.LeaderBoardStore
   const {
     buttonStyle = {},
     textStyle = {},
@@ -128,8 +130,8 @@ export const LeaderboardListItem = ({ item, listType }) => {
   } = renderButtonText(item)
 
   const onPress = () => {
-    updateHeaderOnClick(item.id)
-    updateleaderboardTypeDetails(listType)
+    store.LeaderboardStore.updateHeaderOnClick(item.id)
+    store.LeaderboardStore.updateLeaderboardTypeDetails(listType)
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
       startingIn: text,
@@ -140,7 +142,7 @@ export const LeaderboardListItem = ({ item, listType }) => {
   }
   return (
     <CardView
-      style={[styles.CardContainer, listType === LeaderBoardGameType.Tournament && styles.TournamentCardContainer]}
+      style={[styles.CardContainer, listType === LeaderboardGameType.Tournament && styles.TournamentCardContainer]}
       isTouchable={true}
       onPress={onPress}
     >
@@ -169,7 +171,7 @@ export const LeaderboardListItem = ({ item, listType }) => {
           </View>
         </View>
       </View>
-      {listType === LeaderBoardGameType.Cash && (
+      {listType === LeaderboardGameType.Cash && (
         <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
           <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
         </View>
@@ -183,15 +185,15 @@ export const LeaderboardList = ({ listData, listType }) => {
   const listEmptyComponent = useCallback(
     () => (
       <GenericErrorLottie
-        title={translate(`emptyStateMessages.noLeaderBoardAvailableHeading`)}
-        detail={translate(`emptyStateMessages.noLeaderBoardAvailable`)}
+        title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
+        detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
         lottieSource={images['image_no_leaderboard']}
         isLottie={false}
         isImage={true}
-        actionText={translate(`emptyStateMessages.noCashLeaderBoardAvailableActiontext`)}
+        actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
         onPress={() => {
           navigation.navigate('BrowserView', {
-            uri: listType === LeaderBoardGameType.Cash ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS,
+            uri: listType === LeaderboardGameType.Cash ? config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS,
             title: 'Promotions',
           })
         }}
@@ -200,16 +202,17 @@ export const LeaderboardList = ({ listData, listType }) => {
     [],
   )
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     return <LeaderboardListItem item={item} listType={listType} />
   }, [])
+
   return (
     <FlatList
       contentContainerStyle={styles.PB}
       data={listData}
       getItemLayout={getItemLayout}
       renderItem={renderItem}
-      keyExtractor={_keyExtractor}
+      keyExtractor={keyExtractor}
       onEndReachedThreshold={0.7}
       ListEmptyComponent={listEmptyComponent}
     />

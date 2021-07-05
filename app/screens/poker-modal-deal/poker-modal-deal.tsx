@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
-import { CheckboxButtonGlow, CustomAnimatedCircularProgress, CustomImage, SwipeModal } from '@components'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, SwipeModal } from '@components'
 import { View, Text, TextInput, Easing, Animated, TouchableOpacity } from 'react-native'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -42,7 +42,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   }
 
   const hideMovementIcon = useRef(() => {
-    rowsData.map((row, index) => {
+    rowsData.map((row) => {
       row.bgRef.current.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
       row.info && row.info.map((cell) => {
         cell.iconRef && cell.iconRef.current && cell.iconRef.current.setNativeProps({ display: 'none' })
@@ -225,7 +225,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
 
   const onInfoPress = () => {
     modals.commonMessage.current && modals.commonMessage.current.show({
-      message: translate('tableTourneyMessages.touneyDealInfo'),
+      message: translate('tableTourneyMessages.tourneyDealInfo'),
       header: 'Tournament Deal'
     })
   }
@@ -257,7 +257,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
         <View style={styles.Header}>
           <View style={[styles.HeaderSpace, styles.TimerContainer]}>
             <View ref={countDownContainerRef} style={{ height: 30 }}>
-              <CustomAnimatedCircularProgress
+              <CircularProgress
                 ref={circularProgressRef}
                 rotation={0}
                 size={30}

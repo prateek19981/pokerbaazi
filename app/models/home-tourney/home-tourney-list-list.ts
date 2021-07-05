@@ -1,5 +1,4 @@
 import { flow, types } from 'mobx-state-tree'
-import { HomeTourneyListItemInstance, HomeTourneyListItemModel } from './home-tourney-list-item'
 import { TourneyType } from '../constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
@@ -11,11 +10,11 @@ export const HomeTourneyListModel = types
   .model('TourneyList')
   .extend(withEnvironment)
   .props({
-    list: types.optional(types.array(HomeTourneyListItemModel), []),
-    registeredTourneyList: types.optional(types.array(HomeTourneyListItemModel), []),
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
+    list: [],
+    registeredTourneyList: [],
     isLoading: false,
     isFailed: false,
     isRegisteredTourneyLoading: false,
@@ -62,15 +61,15 @@ export const HomeTourneyListModel = types
         }
       }
 
-      self.list = [...self.list] as HomeTourneyListItemInstance
+      self.list = [...self.list]
     },
 
     clearList: () => {
-      self.list.clear()
+      self.list = []
     },
 
     clearRegisteredTourneyList: () => {
-      self.registeredTourneyList.clear()
+      self.registeredTourneyList = []
     },
 
     setShowTourneyLoader: (value: boolean) => {
@@ -79,7 +78,7 @@ export const HomeTourneyListModel = types
 
   }))
   .actions(self => ({
-    fetch: flow(function*(lobbyType: number) {
+    fetchTourneys: flow(function*(lobbyType: number) {
       self.isLoading = true
       self.isFailed = false
       const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)

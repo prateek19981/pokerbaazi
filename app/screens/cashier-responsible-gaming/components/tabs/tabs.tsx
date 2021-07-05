@@ -1,15 +1,16 @@
 import React, { useState, useRef } from 'react'
 import { Animated, TouchableOpacity, View, Text, TextInput } from 'react-native'
-import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
+
+import { CardView, CustomImage } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
-import { CardView } from '../../../../components'
 import { colors, Icon } from '@theme'
-import { useNavigation } from '@react-navigation/native'
-import { URL } from '../../../static-screen-urls'
+import { config } from '@config'
+
 import { DialogStateEnum } from '../../../../models/constants'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+
+import { TabsProps } from './tabs.props'
+import { styles } from './tabs.styles'
 
 const ScreenID = 'ResponsibleGamingTabs'
 
@@ -23,14 +24,9 @@ const getTabContentTitle = (tabName) => {
   }
 }
 
-export const Tabs: React.FunctionComponent<TabsProps> = ({
-  state,
-  descriptors,
-  navigation,
-  position,
-  tables,
-  setTables,
-}) => {
+export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
+  const { state, descriptors, navigation, position } = props
+
   const [route, setRoute] = useState(state.routes?.[0]?.name || '')
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
@@ -38,7 +34,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const titleRef = useRef(null)
   const activeTab = useRef(null)
   const goToBaaziCare = () => {
-    navigation.navigate('BrowserView', { uri: URL.BAAZI_CARE, title: 'Baazi Care' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BAAZI_CARE, title: 'Baazi Care' })
   }
 
   const getModalInfo = () => {
@@ -136,14 +132,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             ref={titleRef}
             editable={false}
             underlineColorAndroid={colors.palette.transparent}
-            style={styles.HaederText}
+            style={styles.HeaderText}
             value={getTabContentTitle(route)}
           />
           <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
         </TouchableOpacity>
         <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
           <CustomImage style={styles.CareImage} source={images['image_care']} />
-          <Text style={[styles.HaederText, styles.BazeCareText]}>Baazi Care</Text>
+          <Text style={[styles.HeaderText, styles.BaaziCareText]}>Baazi Care</Text>
           <Icon name={'ios-arrow-forward'} size={10} color={colors.palette.blue67} />
         </TouchableOpacity>
       </View>

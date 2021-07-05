@@ -27,7 +27,7 @@ export default {
   },
   8: {
     registrationAvailability: 'Late Reg',
-    backgroundColor: colors.palette.orange,
+    backgroundColor: colors.palette.green0F,
   },
   9: {
     registrationAvailability: 'Registered',

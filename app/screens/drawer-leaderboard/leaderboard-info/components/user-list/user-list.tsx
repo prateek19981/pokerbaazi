@@ -1,20 +1,22 @@
 import React, { forwardRef, memo, Ref, useCallback } from 'react'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { CardView, CustomImage, GenericErrorLottie } from '@components'
-import { styles } from './user-list.styles'
 import { FlatList, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
 import { colors } from '@theme'
-import { URL } from '../../../../static-screen-urls'
-import { ListItemProps, UserListProps } from './user-list.props'
-import LeaderBoardTwo from '../../../assets/winner-two-icon.svg'
-import LeaderBoardOne from '../../../assets/winner-one-icon.svg'
-import LeaderBoardThree from '../../../assets/winner-three-icon.svg'
+import { config } from '@config'
+
+import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
+import LeaderboardOne from '../../../assets/winner-one-icon.svg'
+import LeaderboardThree from '../../../assets/winner-three-icon.svg'
 import { UserRank } from '../user-rank/user-rank'
 
-const ITEM_HEIGHT = 50
-const badegesIndexImages = {
+import { ListItemProps, UserListProps } from './user-list.props'
+import { styles } from './user-list.styles'
+
+const badgesIndexImages = {
   3: images['image_leaderboard_badge_one'],
   4: images['image_leaderboard_badge_two'],
   5: images['image_leaderboard_badge_three'],
@@ -22,11 +24,11 @@ const badegesIndexImages = {
 const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
   const rootStore = useStores()
-  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = rootStore.LeaderBoardStore
+  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = rootStore.LeaderboardStore
   const currentUserName = rootStore.AuthDetails?.userNickname
   const navigation = useNavigation()
   const onPressSelected = () => {
-    // To correctly map the data from leaderboarduserlist as Rank section and header are added in the FlatList
+    // To correctly map the data from leaderboardUserList as Rank section and header are added in the FlatList
     const _index = showEmptyComponentInList ? index - 3 : index - 2
     setSelectedLeaderboardListIndex(_index)
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
@@ -73,7 +75,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
     >
       <View>
         {badgesIndex.includes(index) ? (
-          <CustomImage style={styles.LeaderboardBadgeIcon} source={badegesIndexImages[index]} />
+          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
         ) : (
           <Text style={[styles.TextParagraph, styles.PrizeRankText]}>#{rank}</Text>
         )}
@@ -104,24 +106,24 @@ const UserListComponent = forwardRef(
     const rootStore = useStores()
     const {
       currentUser,
-      leaderboarduserlist,
+      leaderboardUserList,
       leaderboardTypeDetails,
       topUsers,
       isPodium,
       isDummyList,
       isErrorUserList,
-    } = rootStore.LeaderBoardStore
+    } = rootStore.LeaderboardStore
     const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
     const promotionUri =
       leaderboardTypeDetails.promotionLink ||
-      (gameType === 'cash' ? URL.CASH_PROMOTIONS_OFFERS : URL.TOURNAMENT_PROMOTIONS_OFFERS)
+      (gameType === 'cash' ? config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS)
 
     const data = [
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
-      ...(leaderboarduserlist.length > 0 || gameType === 'cash' ? [{ section: 'header' }] : []),
-      ...leaderboarduserlist,
+      ...(leaderboardUserList.length > 0 || gameType === 'cash' ? [{ section: 'header' }] : []),
+      ...leaderboardUserList,
     ]
 
     const listEmptyComponent = () => (
@@ -140,11 +142,7 @@ const UserListComponent = forwardRef(
               : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
           }
           actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
-          onPress={() => {
-            navigation.navigate('BrowserView', {
-              uri: promotionUri,
-              title: 'Promotions',
-            })
+          onPress={() => { navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
           }}
         />
       </View>
@@ -173,11 +171,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
             >
-              <LeaderBoardTwo style={styles.Badge} />
+              <LeaderboardTwo style={styles.Badge} />
               {topUsers['rank2'].prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
@@ -207,11 +203,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType }) }}
             >
-              <LeaderBoardOne style={styles.Badge} />
+              <LeaderboardOne style={styles.Badge} />
               {topUsers['rank1'].prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
@@ -241,11 +235,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType }) }}
             >
-              <LeaderBoardThree style={styles.Badge} />
+              <LeaderboardThree style={styles.Badge} />
               {topUsers['rank3'].prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
@@ -282,9 +274,7 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_silver_icon']} />
               {topUsers['rank2'].prize === '' ? (
@@ -310,9 +300,7 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType }) }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_gold_icon']} />
               {topUsers['rank1'].prize === '' ? (
@@ -338,9 +326,7 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType }) }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_bronze_icon']} />
               {topUsers['rank3'].prize === '' ? (
@@ -419,9 +405,6 @@ const UserListComponent = forwardRef(
       }
     }, [])
 
-    const getItemLayout = (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    }
     return (
       <>
         {data.length === 2 && gameType === 'cash' && <>{listEmptyComponent()}</>}
@@ -432,8 +415,6 @@ const UserListComponent = forwardRef(
             ref={ref}
             data={data}
             renderItem={renderItem}
-            // getItemLayout prop in this particular case causing this issue - https://github.com/facebook/react-native/issues/27576 in Android only
-            // getItemLayout={getItemLayout}
             keyExtractor={item => `${item.section || item.rank}`}
             contentContainerStyle={styles.FlatListContentContainer}
             stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}

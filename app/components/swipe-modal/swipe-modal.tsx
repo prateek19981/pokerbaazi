@@ -1,26 +1,11 @@
-import React, {
-  forwardRef,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react'
-import {
-  Animated,
-  Easing,
-  Text,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
-  View,
-  ActivityIndicator,
-} from 'react-native'
-import { styles } from './swipe-modal.styles'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { Animated, Easing, Text, KeyboardAvoidingView, TouchableWithoutFeedback, View, ActivityIndicator } from 'react-native'
+
 import { Device, PanGestureHandler, State } from '@utils'
 import { colors } from '@theme'
-import { SwipeModalProps } from './swipe-modal.props'
 
-const SWIPE_DISTANCE_MINIMUM = 5
+import { SwipeModalProps } from './swipe-modal.props'
+import { styles } from './swipe-modal.styles'
 
 export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
@@ -36,7 +21,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     animationDuration = 250,
     showHeader = true,
     backdropColor = colors.palette.black90,
-    modalCloseGestureThreshhold = 0,
+    modalCloseGestureThreshold = 0,
     modalStyle,
     containerStyle,
     animatedContainerStyle,
@@ -49,7 +34,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onModalHide,
     onBackdropPress,
     avoidKeyboard,
-    tag,
     visibleInitially = false,
     lazy = false,
     renderContent = true,
@@ -252,8 +236,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     if (oldState === State.ACTIVE) {
       if (isReversed) {
         if (
-          (horizontal && translationX < modalCloseGestureThreshhold) ||
-          (!horizontal && translationY < modalCloseGestureThreshhold)
+          (horizontal && translationX < modalCloseGestureThreshold) ||
+          (!horizontal && translationY < modalCloseGestureThreshold)
         ) {
           hide()
         } else {
@@ -261,8 +245,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         }
       } else {
         if (
-          (horizontal && translationX > modalCloseGestureThreshhold) ||
-          (!horizontal && translationY > modalCloseGestureThreshhold)
+          (horizontal && translationX > modalCloseGestureThreshold) ||
+          (!horizontal && translationY > modalCloseGestureThreshold)
         ) {
           hide()
         } else {

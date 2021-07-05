@@ -2,7 +2,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { OTPReader, secureMail, secureMobileNo } from '@utils'
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { Button } from '../rn-elements/rn-elements'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import Lock from './assets/lock.svg'
@@ -21,7 +21,7 @@ interface OtpProps {
 }
 
 export const Otp: Component<OtpProps> = memo(props => {
-  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true, isOpen } = props
+  const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const rootStore = useStores()
   const { listenForOtp } = rootStore.OtpStore
   const autoFocus = React.useRef(null)
@@ -80,19 +80,6 @@ export const Otp: Component<OtpProps> = memo(props => {
       : { borderBottomWidth: 1, borderColor: colors.palette.greyBF }
   }
 
-  const copyClipboard = async () => {
-    const clipboardContent = await Clipboard.getString()
-    let trimmedClipboardContent = clipboardContent.trim()
-
-    for (let i = 0; i < 6; i++) {
-      if (trimmedClipboardContent[i] === 'e') {
-        trimmedClipboardContent = ''
-        break
-      }
-    }
-    trimmedClipboardContent.length !== 0 && changeText(trimmedClipboardContent.substring(0, 6))
-  }
-
   useEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -109,9 +96,9 @@ export const Otp: Component<OtpProps> = memo(props => {
     }, [isFocused]),
   )
 
-  const _onFocus = () => setFocus(true)
+  const onFocus = () => setFocus(true)
 
-  const _onBlur = () => setFocus(false)
+  const onBlur = () => setFocus(false)
 
   const handleTouchStart = () => {}
 
@@ -123,8 +110,8 @@ export const Otp: Component<OtpProps> = memo(props => {
           maxLength={6}
           keyboardType="number-pad"
           onChangeText={changeText}
-          onFocus={_onFocus}
-          onBlur={_onBlur}
+          onFocus={onFocus}
+          onBlur={onBlur}
           textContentType="oneTimeCode"
           caretHidden={true}
           value={value}

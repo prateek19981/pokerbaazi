@@ -1,5 +1,5 @@
 import React from 'react'
-import { Animated, StyleProp, ViewStyle } from 'react-native'
+import { ViewStyle } from 'react-native'
 import { CustomSvg } from '@utils'
 
 export enum IconChipTypes {
@@ -18,6 +18,5 @@ export type IconChipMap = {
 export interface IconChipProps {
     type?: IconChipTypes
     animated?: boolean
-    style?: StyleProp<ViewStyle> | Animated.AnimatedProps<StyleProp<ViewStyle>> |
-      Array<StyleProp<ViewStyle>> | Array<Animated.AnimatedProps<StyleProp<ViewStyle>>>
+    style?: ViewStyle
 }

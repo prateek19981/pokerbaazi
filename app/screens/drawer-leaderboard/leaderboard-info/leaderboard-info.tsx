@@ -1,22 +1,21 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { get } from 'lodash'
-import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
-import DateTimePickerModal from 'react-native-modal-datetime-picker'
+
+import { CustomPicker, LoadProgress, ScreenHeader, SwipeModal, RNDateTimePickerModal } from '@components'
 import { colors, Icon } from '@theme'
-import { styles } from './leaderboard-info.styles'
-import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
-import { CustomPicker, GenericErrorLottie, LoadProgress, ScreenHeader, SwipeModal, RNDateTimePickerModal } from '@components'
+import { Device } from '@utils'
 import { useStores } from '@models'
-import { CustomImage } from '../../../components/custom-image/custom-image'
+
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
-import { URL } from '../../static-screen-urls'
 import { UserRank } from './components/user-rank/user-rank'
+import { styles } from './leaderboard-info.styles'
 
-const MAX_SCROLL_ITEMS_OF_FLATLIST = 20
+const MAX_SCROLL_ITEMS = 20
 
 export interface LeaderboardInfoProps {
   route?: {
@@ -49,22 +48,19 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const {
     leaderboardTypeDetails,
-    leaderboarduserlist,
+    leaderboardUserList,
     currentUser,
     updateDate,
     updateNote,
     info,
-    startDate,
-    setSelectedLeaderboardListIndex,
-    topUsers,
     lastFilter,
     isPodium,
     howItWorks
-  } = store.LeaderBoardStore
+  } = store.LeaderboardStore
 
-  const isLeadrboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+  const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
-  const intialFilter = () => {
+  const initialFilter = () => {
     const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
     const today = gameType === 'tournament' && updatedLbDate ? moment(updatedLbDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD')
     let date = moment(today).isAfter(endDate) ? endDate : today
@@ -86,7 +82,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           const endHour = endTime.slice(0, 2)
           if (+currentTime >= +hour) {
             time = startTime
-          } else if (+hour > +endHour && isLeadrboardActive) {
+          } else if (+hour > +endHour && isLeaderboardActive) {
             // In case of mid night leaderboard with 10pm to 4am
             // sending date according to 10pm
             date = moment()
@@ -117,15 +113,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        const filter = intialFilter()
-        await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, filter)
+        const filter = initialFilter()
+        await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, filter)
         setIsLoading(false)
       })()
     })
 
     return () => {
       task.cancel()
-      store.LeaderBoardStore.resetLeaderboardUser()
+      store.LeaderboardStore.resetLeaderboardUser()
     }
   }, [])
 
@@ -200,13 +196,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       : null
   )
 
-  const onPressSelected = index => {
-    setSelectedLeaderboardListIndex(index)
-    navigation.navigate('LeaderboardUserModal', { gameType: gameType })
-  }
-
   const scrollToIndex = (index: number) => {
-    const maxScroll = Math.floor(index / MAX_SCROLL_ITEMS_OF_FLATLIST) + 1
+    const maxScroll = Math.floor(index / MAX_SCROLL_ITEMS) + 1
     for (let i = 1; i <= maxScroll; i++) {
       if (i === maxScroll) {
         setTimeout(() => {
@@ -214,7 +205,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         }, i * 200)
       } else {
         setTimeout(() => {
-          flatListRef.current.scrollToIndex({ index: i * MAX_SCROLL_ITEMS_OF_FLATLIST })
+          flatListRef.current.scrollToIndex({ index: i * MAX_SCROLL_ITEMS })
         }, i * 200)
       }
     }
@@ -237,7 +228,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
+      await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
     })()
     setShow(false)
@@ -251,7 +242,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderBoardStore.fetchLeaderBoardUserLists(ScreenID, gameType, { date: _date })
+      await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, { date: _date })
       setIsLoading(false)
     })()
     setShow(false)
@@ -338,11 +329,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               setFloatView={setFloatView}
               gameType={gameType}
               ref={flatListRef}
-              isActive={isLeadrboardActive}
+              isActive={isLeaderboardActive}
               leaderBoardFinished={leaderBoardFinished}
               startingIn={startingIn}
             />
-            {floatView && currentUser.username && leaderboarduserlist?.length > 0 ? (
+            {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
@@ -368,15 +359,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
           <RNDateTimePickerModal
             onChange={event => onChange(event)}
-            customCancelButtonIOS={props1 => null}
-            customHeaderIOS={props1 => null}
+            customCancelButtonIOS={() => null}
+            customHeaderIOS={() => null}
             pickerContainerStyleIOS={styles.DatePickerContainer}
             modalStyleIOS={styles.DatePickerModalStyle}
             isVisible={isDatePickerVisible}
             date={new Date(date)}
             mode="date" // always date because using custom time picker
             type={datePickerType} // custom property to check picker type date| datetime|time
-            headerTextIOS={'Select a date for LeaderBoard'}
+            headerTextIOS={'Select a date for Leaderboard'}
             display={Device.isIOS ? 'inline' : 'default'}
             minimumDate={new Date(`${leaderboardTypeDetails?.startDate}`)}
             maximumDate={

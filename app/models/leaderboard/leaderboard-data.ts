@@ -1,9 +1,7 @@
-import { types } from 'mobx-state-tree'
-
-export const LeaderBoardStoreData = {
+export const LeaderboardStoreData = {
   selectedIndex: 0,
   leaderboardHeader: [],
-  leaderboarduserlist: [],
+  leaderboardUserList: [],
   currentUser: {},
   topUsers: {},
   selectedLeaderboardListIndex: -1,

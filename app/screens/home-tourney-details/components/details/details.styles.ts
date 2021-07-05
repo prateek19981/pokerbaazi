@@ -296,10 +296,8 @@ export const styles = StyleSheet.create({
 
   DealBadgeContainer: {
     height: 20,
-    width: 66,
     alignItems: 'flex-start',
-    marginTop: -20,
-    marginLeft: -20
+    position: 'absolute',
   } as ViewStyle,
 
   DealBadgeText: {
@@ -332,12 +330,11 @@ export const styles = StyleSheet.create({
 
   DealBadgeIconContainer: {
     height: 20,
-    width: 66,
     flexDirection: 'row',
     backgroundColor: colors.palette.redEB,
     alignItems: 'center',
-    justifyContent: 'center',
     borderBottomRightRadius: 6,
     borderTopLeftRadius: 6,
+    paddingHorizontal: 5
   } as ViewStyle
 })

@@ -11,12 +11,11 @@ export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, onOpen, onClose, message, timeout, onTimeout, buttonText = 'Close', onButtonPress } = props
+  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress } = props
 
   const blockerContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
-  const backToLobbyRef = useRef<View>(null)
   const buttonRef = useRef<TouchableOpacity>(null)
 
   const visibilityState = useRef<boolean>(defaultVisible)
@@ -38,7 +37,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -77,7 +76,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   const hide = useRef((duration = FADE_DURATION) => {
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       !!onClose && onClose()
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null

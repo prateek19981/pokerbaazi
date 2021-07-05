@@ -1,15 +1,17 @@
-import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { HomeCashGamesTablesItemModel } from './home-cash-games-tables-item'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
+
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
   .extend(withEnvironment)
   .props({
-    list: types.array(HomeCashGamesTablesItemModel),
     filterDetails: types.optional(HomeCashGamesTablesFilterModel, defaultFilterValues),
-    isLoading: true,
   })
+  .volatile(() => ({
+    list: [],
+    isLoading: true,
+  }))
   .views(self => ({
     get filteredList() {
 
@@ -35,7 +37,7 @@ export const HomeCashGamesTablesListModel = types
         filteredListData = self.filterDetails.sortList(filteredListData)
         return filteredListData
       }
-      return self.filterDetails.sortList(self.list.toJSON())
+      return self.filterDetails.sortList(self.list)
     },
 
   }))
@@ -46,7 +48,7 @@ export const HomeCashGamesTablesListModel = types
     },
 
     clearList: () => {
-      self.list.clear()
+      self.list = []
     }
 
   }))
@@ -69,5 +71,3 @@ export const HomeCashGamesTablesListModel = types
 type CashGamesTableListType = Instance<typeof HomeCashGamesTablesListModel>
 
 export interface CashGamesTableList extends CashGamesTableListType {}
-
-type CashGamesTableListSnapshotType = SnapshotOut<typeof HomeCashGamesTablesListModel>

@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useRef, useState } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Input } from '../rn-elements/rn-elements'
 import trim from 'lodash/trim'
@@ -55,6 +55,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       setFocused(value)
     }
   }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
@@ -63,6 +64,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     })
     return () => task.cancel()
   }, [autoFocus])
+
   useEffect(() => {
     if (isValue) {
       Animated.timing(animatedValue, {
@@ -71,12 +73,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       }).start()
     }
   }, [animatedConfig, animatedValue, isValue, value])
+
   useEffect(() => {
-    // if (isValue) {
-    //   animatedValue.setValue(1)
-    // } else {
-    //   animatedValue.setValue(0)
-    // }
     if (defaultValue) {
       setValue(defaultValue)
     }
@@ -126,6 +124,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
     return rightIcon
   }
+
   const renderLeftIcon = () => {
     return (
       !!leftIcon && (
@@ -156,6 +155,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       {placeholder}
     </Animated.Text></>
   }
+
+  useImperativeHandle(ref, () => null)
+
   return (
     <View style={[styles.Container, containerStyle]}>
       <Animated.View style={[styles.PlaceholderContainer, isAnimationRequired && { transform: transformPlaceholderContainer }]}>

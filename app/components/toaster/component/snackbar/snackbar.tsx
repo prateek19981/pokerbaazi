@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react'
-import { colors } from '@theme'
 import { Text, View } from 'react-native'
-import { SwipeModal } from '../../../swipe-modal/swipe-modal'
-import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
-import { styles } from './snackbar.style'
+
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+import { SwipeModal } from '../../../swipe-modal'
+
+import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
+import { styles } from './snackbar.style'
 
 interface ToastProps {
   remove: Function,
@@ -15,7 +17,7 @@ interface ToastProps {
   status: SnackbarStatus
 }
 
-export function Snackbar(props: ToastProps) {
+export const Snackbar = (props: ToastProps) => {
   const store = useStores()
   const removeRef = useRef(null)
   removeRef.current = props.remove

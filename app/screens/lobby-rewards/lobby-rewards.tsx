@@ -1,18 +1,20 @@
 import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './lobby-rewards.styles'
+import { useNavigation } from '@react-navigation/native'
+
 import { ScreenHeader } from '@components'
 import { Icon } from '@theme'
-import RewardsStar from './assets/rewards-star.svg'
-import { URL } from '../static-screen-urls'
-import { useNavigation } from '@react-navigation/native'
+import { config } from '@config'
+
 import FocusAwareStatusBar from './components/focus-aware-status-bar/focus-aware-status.bar'
 import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
+import RewardsStar from './assets/rewards-star.svg'
 
-interface LobbyRewardsProps {
-}
+import { styles } from './lobby-rewards.styles'
 
-export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) => {
+interface LobbyRewardsProps {}
+
+export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = () => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -38,7 +40,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
           style={ styles.FaqTabContainer }
           onPress={() => {
             navigation.navigate('BrowserView', {
-              uri: URL.HELP_DESK,
+              uri: config.STATIC_SCREENS.HELP_DESK,
               title: 'How To Play Poker',
             })
           }}>

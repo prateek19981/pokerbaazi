@@ -12,7 +12,7 @@ const ScreenID = 'TabCurrentTickets'
 
 export interface TabCurrentTicketsProps {}
 
-export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> = observer(props => {
+export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -20,7 +20,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   const { tournaments, totalCurrentRecords, getUserTickets, resetData, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
-  const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
+  const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysListStore
 
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back

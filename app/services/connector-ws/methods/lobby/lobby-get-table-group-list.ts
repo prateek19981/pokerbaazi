@@ -1,5 +1,4 @@
 import { LobbyConnector } from '../../connector'
-import { hash } from '@utils'
 
 function parseCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
@@ -38,25 +37,18 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = { success: true, list: [] }
-
   if (source.tournamentGroupingDetails) {
     const data = source.tournamentGroupingDetails
 
-    for (const tourneyList of Object.values(data)) {
-      tourneyList['filter'](tourney => this.parseInt(tourney.privateTournament) === 0)
-        ['forEach'](tourney => {
+    Object.values(data).forEach((tourneyList: any[]) => {
+      tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0)
+        .forEach(tourney => {
           result.list.push({
             id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
-            // maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
             playerCount: this.parseInt(tourney.tournamentPlayerCount),
-            // roomId: this.parseInt(tourney.id),
             type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
             gameType: this.parseInt(tourney.gameType),
-            buyIn:
-            this.parseInt(tourney.buyIn) +
-            this.parseInt(tourney.entryFee) +
-            this.parseInt(tourney.bountyAmount) +
-            this.parseInt(tourney.bountyEntryFee),
+            buyIn: this.parseInt(tourney.buyIn) + this.parseInt(tourney.entryFee) + this.parseInt(tourney.bountyAmount) + this.parseInt(tourney.bountyEntryFee),
             serverId: this.parseInt(tourney.serverId),
             lobbyId: this.parseInt(tourney.lobbyId),
             gameId: this.parseInt(tourney.gameId),
@@ -65,7 +57,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             multiDay: this.parseInt(tourney.multiDay),
             parentTournamentId: this.parseInt(tourney.parentTournamentId),
             tourneyId: this.parseInt(tourney.id),
-            name: this.parseString(tourney.tournamentName),
+            tourneyName: this.parseString(tourney.tournamentName),
             startTime: this.parseInt(tourney.tournamentStartTime),
             regStartTime: this.parseInt(tourney.regStartTime),
             regEndTime: this.parseInt(tourney.regEndTime),
@@ -81,7 +73,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
           })
         })
-    }
+    })
   }
 
   return result
@@ -112,7 +104,7 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           multiDay: this.parseInt(tourney.multiDay),
           parentTournamentId: this.parseInt(tourney.parentTournamentId),
           tourneyId: this.parseInt(tourney.id),
-          name: this.parseString(tourney.tournamentName),
+          tourneyName: this.parseString(tourney.tournamentName),
           startTime: this.parseInt(tourney.tournamentStartTime),
           regStartTime: this.parseInt(tourney.regStartTime),
           regEndTime: this.parseInt(tourney.regEndTime),

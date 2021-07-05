@@ -14,8 +14,6 @@ export interface AnimatedButtonProps {
 
   index: any
 
-  title: any
-
   displayTitle: any
 
   iconPosition: any
@@ -23,9 +21,8 @@ export interface AnimatedButtonProps {
   numberOfFilters?: number
 }
 
-// noinspection DuplicatedCode
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
-  const { animatedValue, onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
+  const { animatedValue, onPress, index, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
 
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
@@ -42,13 +39,10 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
     outputRange: [0, 16],
   })
 
-  const iconOpacity = animatedValue
-  const iconScale = animatedValue
-
   const iconContainerStyle = {
     width: iconWidth,
-    opacity: iconOpacity,
-    transform: [{ scale: iconScale }],
+    opacity: animatedValue,
+    transform: [{ scale: animatedValue }],
   }
 
   return (

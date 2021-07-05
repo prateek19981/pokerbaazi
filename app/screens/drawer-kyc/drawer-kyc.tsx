@@ -6,49 +6,61 @@ import { useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, ScreenHeader, Button } from '@components'
 import { styles } from './drawer-kyc.styles'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 import PendingNextStep from './assets/pending-next-step.svg'
 import Pending from './assets/pending.svg'
 import DoneWhiteCheck from './assets/done-white-check.svg'
+import Failed from './assets/alert-triangle.svg'
 
 import { useStores } from '@models'
+import { Device } from '../../utils/device'
+import { translate } from '../../i18n'
+import { STEPS } from './kyc-status'
+import { types } from 'mobx-state-tree'
+import { string } from 'react-native-redash'
 
 const ScreenID = 'KYC'
 
 const StatusIcon = [
-  <PendingNextStep key={'PendingNextStep'}/>,
-  <Pending key={'Pending'}/>,
-  <DoneWhiteCheck key={'DoneWhiteCheck'}/>
+  <PendingNextStep key={'PendingNextStep'} />,
+  <Pending key={'Pending'} />,
+  <DoneWhiteCheck key={'DoneWhiteCheck'} />,
+  <Failed key={'Failed'} />,
 ]
 
 const StatusIconColor = [
   colors.palette.white,
-  colors.palette.green65
+  colors.palette.green65,
 ]
 
 const StatusIconSubText = [
   '(pending)',
-  '(verified)'
+  '(failed)',
+  '(verified)',
 ]
 
 const InitialKycStatusList = [{
+
   StatusIcon: StatusIcon[0],
   StatusIconColor: false,
   StatusText: 'Address',
-  StatusSubText: false
+  StatusStep: 'Step 1',
+  StatusSubText: false,
 },
 {
   StatusIcon: StatusIcon[1],
   StatusIconColor: false,
   StatusText: 'PAN Card',
-  StatusSubText: false
+  StatusStep: 'Step 2',
+  StatusSubText: false,
 },
 {
   StatusIcon: StatusIcon[1],
   StatusIconColor: false,
   StatusText: 'Bank Account',
-  StatusSubText: false
+  StatusStep: 'Step 3',
+  StatusSubText: false,
 }]
 
 export interface DrawerKycProps {
@@ -58,15 +70,18 @@ export interface DrawerKycProps {
  * Describe your component here
  */
 export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((props) => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
   const rootStore = useStores()
-  // Pull in navigation via hook
   const navigation = useNavigation()
-
-  const { getKycUrl, getKycRemainingSteps, kycRemainingSteps, kycStatus, kycUrl, resetUrl } = rootStore.UserStore
-
+  const {
+    getKycUrl,
+    getKycRemainingSteps,
+    kycRemainingSteps,
+    kycStatus,
+    kycUrl,
+    resetUrl,
+    kycButton,
+    documentComment,
+  } = rootStore.UserStore
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
@@ -108,7 +123,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
-        avoidKeyboard: true
+        avoidKeyboard: true,
         // injectedJavaScript: runFirst
       })
     }
@@ -117,7 +132,15 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }, [kycUrl.url])
 
-  const iconStatusHandler = ({ copyList, icon1, icon2, icon3, subTextColorIcon1, subTextColorIcon2, subTextColorIcon3 }) => {
+  const iconStatusHandler = ({
+    copyList,
+    icon1,
+    icon2,
+    icon3,
+    subTextColorIcon1,
+    subTextColorIcon2,
+    subTextColorIcon3,
+  }) => {
     for (let item = 0; item < copyList.length; item++) {
       if (item === 0) {
         copyList[item].StatusIcon = StatusIcon[icon1]
@@ -136,22 +159,58 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     return copyList
   }
 
+  const addressDoc = kycRemainingSteps.docDetails.address.documentStatus
+  const panDoc = kycRemainingSteps.docDetails.pan.documentStatus
+  const bankDoc = kycRemainingSteps.docDetails.bankDetails.documentStatus
+
   useEffect(() => {
     if (kycStatus) {
       const copyList = [...kycStatusList]
       let updatedList
       switch (kycRemainingSteps.kycRemainingStep) {
         case 2:
-          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 0, icon3: 1, subTextColorIcon1: true, subTextColorIcon2: false, subTextColorIcon3: false })
+          updatedList = iconStatusHandler({
+            copyList,
+            icon1: 2,
+            icon2: panDoc.toLowerCase() === 'failed' ? 3 : 0,
+            icon3: 1,
+            subTextColorIcon1: true,
+            subTextColorIcon2: false,
+            subTextColorIcon3: false,
+          })
           break
         case 1:
-          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 2, icon3: 0, subTextColorIcon1: true, subTextColorIcon2: true, subTextColorIcon3: false })
+          updatedList = iconStatusHandler({
+            copyList,
+            icon1: 2,
+            icon2: 2,
+            icon3: addressDoc.toLowerCase() === 'failed' ? 3 : 0,
+            subTextColorIcon1: true,
+            subTextColorIcon2: true,
+            subTextColorIcon3: false,
+          })
           break
         case 0:
-          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 2, icon3: 2, subTextColorIcon1: true, subTextColorIcon2: true, subTextColorIcon3: true })
+          updatedList = iconStatusHandler({
+            copyList,
+            icon1: 2,
+            icon2: 2,
+            icon3: 2,
+            subTextColorIcon1: true,
+            subTextColorIcon2: true,
+            subTextColorIcon3: true,
+          })
           break
         default:
-          updatedList = iconStatusHandler({ copyList, icon1: 0, icon2: 1, icon3: 1, subTextColorIcon1: false, subTextColorIcon2: false, subTextColorIcon3: false })
+          updatedList = iconStatusHandler({
+            copyList,
+            icon1: addressDoc.toLowerCase() === 'failed' ? 3 : 0,
+            icon2: 1,
+            icon3: 1,
+            subTextColorIcon1: false,
+            subTextColorIcon2: false,
+            subTextColorIcon3: false,
+          })
       }
       setKycStatusList(updatedList)
     }
@@ -167,46 +226,93 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }
 
+  const goToContactUs = () => {
+    navigation.navigate('BrowserView', {
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us',
+    })
+  }
+
+  const goToFaqs = () => {
+    navigation.navigate('BrowserView', {
+      uri: 'https://www.pokerbaazi.com/faq',
+      title: 'FAQ',
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'KYC Details'} />
       {isLoadingKycDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
-        : <ScrollView><View style={styles.imageContainer}>
-          <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode="cover"/>
-        </View>
-        <Text style={styles.KycStatusText}>YOUR CURRENT KYC STATUS !</Text>
-        {kycRemainingSteps.kycStepStatus.toLowerCase() === 'failed' ? <Text style={styles.KycStatusErrorMessage}>{kycRemainingSteps.message}</Text> : null}
-        <View style={styles.TopIconContainer}>
-          {
-            kycStatusList.map((item, index) => <React.Fragment key={item.StatusText}><View style={styles.IconContainer}>
-              <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
-              <Text style={styles.IconText}>{item.StatusText}</Text>
-              <Text style={styles.IconSubText}>{item.StatusSubText ? '(verified)' : '(pending)'}</Text>
-            </View>
-            {index < 2 &&
-              <>
-                { item.StatusSubText ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]}/>
-                  : <View style={styles.Dashed}>
-                    <Text ellipsizeMode="clip" numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - - - - - - - - - - -</Text>
-                  </View>
-                }
-              </>
-            }</React.Fragment>)
-          }
-        </View>
-        <View style={styles.ChangeButtonContainer}>
-          <Button
-            title= {kycRemainingSteps.kycRemainingStep === 3 ? "START YOUR KYC NOW" : kycRemainingSteps.kycRemainingStep > 0 ? 'COMPLETE YOUR KYC NOW' : 'VIEW YOUR KYC DETAILS'}
-            type="solid"
-            raised={true}
-            disabled={isInitiatingKyc}
-            buttonStyle={[styles.ChangeButton, { backgroundColor: kycRemainingSteps.kycRemainingStep ? colors.palette.green22 : colors.palette.blue04 }]}
-            titleStyle={styles.ChangeButtonText}
-            onPress={onNavigationHandler}
-            containerStyle={styles.ButtonRadius}
-            loading={isInitiatingKyc}
-          />
-        </View></ScrollView>}
+        : <ScrollView>
+          <View style={styles.imageContainer}>
+            <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode='cover' />
+          </View>
+          <Text style={styles.KycStatusText}>KYC STATUS - {
+            <Text style={[styles.KycStatusText, { color: colors.palette.yellow03 }]}>{(kycRemainingSteps.kycStepStatus).toUpperCase()}</Text>}</Text>
+          <View style={styles.TopIconContainer}>
+            {
+              kycStatusList.map((item, index) => <React.Fragment key={item.StatusText}>
+                <View style={styles.IconContainer}>
+                  <Text style={styles.KycSteps}>{item.StatusStep}</Text>
+                  <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
+                  <Text style={styles.IconText}>{item.StatusText}</Text>
+                  <Text style={styles.IconSubText}>{
+                    (item.StatusText === 'Address' && `(${addressDoc[0].toUpperCase() + addressDoc.slice(1)})`) ||
+                    (item.StatusText === 'PAN Card' && `(${panDoc[0].toUpperCase() + panDoc.slice(1)})`) ||
+                    (item.StatusText === 'Bank Account' && `(${bankDoc[0].toUpperCase() + bankDoc.slice(1)})`)
+                  }</Text>
+                </View>
+                {index < 2 &&
+                <>
+                  {item.StatusSubText
+                    ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]} />
+                    : <View style={styles.Dashed}>
+                      <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - -
+                        - - - - - - - - - - - - - -</Text>
+                    </View>
+                  }
+                </>
+                }</React.Fragment>)
+            }
+          </View>
+          <View style={styles.ChangeButtonContainer}>
+            <Text style={styles.KycStatusErrorMessage}>{kycRemainingSteps.kycRemainingStep !== 0 && kycRemainingSteps.message}</Text>
+            <Button
+              title={kycButton.text}
+              type='solid'
+              raised={true}
+              disabled={isInitiatingKyc}
+              buttonStyle={[styles.ChangeButton, { backgroundColor: kycButton.color }]}
+              titleStyle={styles.ChangeButtonText}
+              onPress={onNavigationHandler}
+              containerStyle={styles.ButtonRadius}
+              loading={isInitiatingKyc}
+            />
+          </View>
+          <View style={styles.KycFallBack}>
+            <Text style={styles.KycFallBackText}>
+              {(addressDoc === 'failed' || panDoc === 'failed' || bankDoc === 'failed') && `${translate('accountApi.kycFallback')}`}
+            </Text>
+          </View>
+
+          <View style={styles.ContactInfoButtonContainer}>
+            <Button
+              onPress={goToFaqs}
+              type={'outline'}
+              title={'View FAQs'}
+              buttonStyle={styles.ContactInfoButton}
+              titleStyle={styles.ContactInfoButtonTitle}
+            />
+            <Button
+              onPress={goToContactUs}
+              type={'outline'}
+              title={'Need Help?'}
+              buttonStyle={styles.ContactInfoButton}
+              titleStyle={styles.ContactInfoButtonTitle}
+            />
+          </View>
+        </ScrollView>}
     </View>
   )
 })

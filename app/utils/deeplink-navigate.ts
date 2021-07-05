@@ -69,11 +69,11 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   } else if (item.redirectionType === "TOURNAMENT") {
     if (item.redirectionParams.tournamentId && item.redirectionParams.tournamentServerId && item.redirectionParams.tournamentServerUrl) {
       navigation.navigate('HomeTourneyDetails', {
-        item: {
+        tourney: {
           tourneyId: item.redirectionParams.tournamentId,
           serverId: item.redirectionParams.tournamentServerId,
           serverUrl: item.redirectionParams.tournamentServerUrl,
-          name: item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
+          tourneyName: item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
         },
       })
     }

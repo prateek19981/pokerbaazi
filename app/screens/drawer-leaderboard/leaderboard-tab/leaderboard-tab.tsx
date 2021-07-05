@@ -4,7 +4,7 @@ import { InteractionManager, View } from 'react-native'
 import { LoadProgress } from '@components'
 import { styles } from './leaderboard-tab.styles'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
-import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
+import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { useStores } from '@models'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from './components/leaderboard-list/leaderboard-list'
@@ -32,13 +32,13 @@ export const LeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = obs
   const [isLoading, setIsLoading] = useState(true)
   const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
   const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.leaderboardTournamentList
-  const { fetchHeader, cashData, tournamentData } = rootStore.LeaderBoardStore
+  const { fetchHeader, cashData, tournamentData } = rootStore.LeaderboardStore
   const screenName = props.route.name
   const banners = screenName === LeaderboardScreen.Cash ? leaderboardCashListBanners : leaderboardTournamentListBanners
   const listData = screenName === LeaderboardScreen.Cash ? leaderboardGroup : tournamentData
 
   const fetch = async () => {
-    await fetchHeader(ScreenID[screenName], LeaderBoardGameType[screenName])
+    await fetchHeader(ScreenID[screenName], LeaderboardGameType[screenName])
   }
 
   useEffect(() => {
@@ -93,7 +93,7 @@ export const LeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = obs
         ) : (
           <LeaderboardList
             listData={listData}
-            listType={LeaderBoardGameType[screenName]}
+            listType={LeaderboardGameType[screenName]}
           />
         )}
       </View>

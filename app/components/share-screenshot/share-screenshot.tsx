@@ -45,9 +45,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     !options.social && delete options.social
     const shareType = options.social ? 'shareSingle' : 'open'
     RNShare[shareType](options)
-      .then(res => {
-        hide()
-      })
+      .then(hide)
       .catch(err => { Sentry.log(`Share failed : ${err}`) })
   }).current
 
@@ -55,9 +53,9 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     RNFbsdk.ShareDialog.canShow({
       contentType: 'photo',
       photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
-    }).then((canShow) => {
+    }).then(async (canShow) => {
       if (canShow) {
-        RNFbsdk.ShareDialog.show({
+        await RNFbsdk.ShareDialog.show({
           contentType: 'photo',
           photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
         })

@@ -21,8 +21,10 @@ export const CashierTdsCertificatePreviewModal: React.FunctionComponent<CashierT
   return (
     <View style={styles.Container}>
       <ScreenHeader title={`${financialYear} - Q${quarter} TDS Certificate`} />
-      {loading && <LoadProgress visible={true}/> }
-      <PdfViewer resource={docLink} style={styles.PdfView} onLoad={() => setLoading(false)} />
+      <View style={styles.PdfViewContainer}>
+        {loading && <LoadProgress visible={true}/> }
+        <PdfViewer resource={docLink} style={styles.PdfView} onLoad={() => setLoading(false)} />
+      </View>
     </View>
   )
 })

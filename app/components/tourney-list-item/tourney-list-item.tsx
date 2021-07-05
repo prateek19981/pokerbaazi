@@ -1,63 +1,69 @@
-import React, { FunctionComponent as Component, memo, useState } from 'react'
+import React, { FunctionComponent, memo } from 'react'
 import { Text, View } from 'react-native'
-import { styles } from './tourney-list-item.styles'
-import { TourneyListItemProps } from './tourney-list-item.props'
-import Presets from './tourney-list-item.presets'
-import { CardView } from '@components'
+
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
-import { CustomImage } from '../custom-image/custom-image'
 
-const torunamentCardIconUris = {
+import { CustomImage } from '../custom-image/custom-image'
+import { CardView } from '../card-view/card-view'
+
+import Presets from './tourney-list-item.presets'
+import { styles } from './tourney-list-item.styles'
+import { TourneyListItemProps } from './tourney-list-item.props'
+
+const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
-  2: images['image_sattelite_icon'],
+  2: images['image_satellite_icon'],
   3: images['image_bounty_icon'],
-  4: images['image_multiday_icon'],
+  4: images['image_multi_day_icon'],
   5: images['image_timer_icon'],
 }
 
-const TourneyListItemComponent: Component<TourneyListItemProps> = (
-  props,
-) => {
-  const {
-    featured = true,
-    gameCardIcon = 1,
-    gameCardTitle = 'The Summit: 15 Lac GTD',
-    totalValue = 15,
-    totalPlayersCount = 564,
-    minBuyInValue = 5.5,
-    currentDate,
-    preset = 0,
-    onViewTapped,
-    onPress,
-    showTicket = true,
-    showNps = false,
-  } = props
+const getTourneyIcon = (tourney) => {
+  if (tourney.multiDay !== 0) return 4
+  else if (tourney.bountyTournament) return 3
+  else if (tourney.timerTournament) return 5
+  else if (tourney.parentTournamentId !== 0) return 2
+  return 1
+}
 
-  const date = getDate(currentDate)
-  const time = getTime(currentDate)
+const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
+  const { tourney, onPress } = props
+  const {
+    tourneyName = '',
+    featured,
+    winAmount = 0,
+    playerCount = 0,
+    buyIn = 0,
+    startTime,
+    status = 0,
+    showNps,
+  } = tourney
+
+  const date = getDate(startTime)
+  const time = getTime(startTime)
 
   return (
-    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={onPress} shadowRatio={0}>
+    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       <View style={styles.UserInfoContainer}>
-        <CustomImage source={torunamentCardIconUris[gameCardIcon]} style={styles.RibbonIcon}/>
+        <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
         <View style={[styles.ContentContainer, styles.Flex]}>
           <View style={styles.MainContent}>
             <View style={styles.TournamentName}>
               {showNps && <CustomImage source={images['image_nps_mini_logo']} style={styles.NPSIcon}/>}
-              <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+              <Text numberOfLines={1} style={styles.ContentHeader}>{tourneyName}</Text>
             </View>
             <View style={styles.ContentContainer}>
               <View>
                 <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
-                <Text style={styles.ContentValue}>{convertNumberToCommasKLC(totalValue, true, false, true)}</Text>
+                <Text style={styles.ContentValue}>{convertNumberToCommasKLC(winAmount, true, false, true)}</Text>
               </View>
               <View>
                 <CustomImage
                   style={styles.ContentIcon}
                   source={images['image_cash_games_players_icon']}
                 />
-                <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
+                <Text style={styles.ContentValue}>{playerCount}</Text>
               </View>
             </View>
 
@@ -69,7 +75,7 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
                   source={images['image_cash_games_buyIn_icon']}
                 />
                 <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                  {convertNumberToCommasKLC(minBuyInValue, true, false, true)}
+                  {convertNumberToCommasKLC(buyIn, true, false, true)}
                 </Text>
               </View>
             </View>
@@ -93,16 +99,12 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
         <View
           style={[
             styles.RegistrationTextContainer,
-            { backgroundColor: Presets[preset]?.backgroundColor || Presets[0].backgroundColor },
+            { backgroundColor: Presets[status]?.backgroundColor || Presets[0].backgroundColor },
           ]}
         >
-          <Text style={styles.RegistrationText}>{Presets[preset]?.registrationAvailability || Presets[0].registrationAvailability}</Text>
+          <Text style={styles.RegistrationText}>{Presets[status]?.registrationAvailability || Presets[0].registrationAvailability}</Text>
           <View style={styles.ArrowWrapper}>
-            <View
-              style={styles.Arrow}
-              hitSlop={styles.ArrowPosition}
-              onStartShouldSetResponder={onViewTapped}
-            />
+            <View style={styles.Arrow} hitSlop={styles.ArrowPosition} />
           </View>
         </View>
       </View>

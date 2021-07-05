@@ -37,7 +37,7 @@ export const AnimatedList = ({
     offsetY: y.current,
   })
 
-  const _renderListItem = useCallback(({ item, index, ...rest }) => {
+  const renderListItem = useCallback(({ item, index, ...rest }) => {
     const element = renderItem({ item, index, ...rest })
     const { translateY, translateX, opacity } = getItemAnimatedStyle(item, index)
 
@@ -55,7 +55,7 @@ export const AnimatedList = ({
     onScroll && onScroll(e)
   }
 
-  const _onScroll = scrollPosition
+  const onListScroll = scrollPosition
     ? Animated.event([
       { nativeEvent: { contentOffset: { y: scrollPosition } } },
     ], {
@@ -75,13 +75,12 @@ export const AnimatedList = ({
   return (
     <View style={styles.Container} onLayout={onLayout}>
       <FlatListRN
-        // ref={ref}
         data={animatedData}
         bounces={true}
         overScrollMode={'always'}
         getItemLayout={getItemLayout}
-        onScroll={_onScroll}
-        renderItem={_renderListItem}
+        onScroll={onListScroll}
+        renderItem={renderListItem}
         initialNumToRender={14}
         maxToRenderPerBatch={10}
         updateCellsBatchingPeriod={20}

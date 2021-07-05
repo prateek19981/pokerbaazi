@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
-  HaederText: {
+  HeaderText: {
     fontSize: 10,
     lineHeight: 15,
     color: colors.palette.black00,

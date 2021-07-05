@@ -1,38 +1,27 @@
-import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
-import { InteractionManager, StyleSheet, Vibration, View, ViewStyle } from 'react-native'
-import { LoadProgress } from '../../../components/load-progress/load-progress'
+import React, { useEffect, useRef, useState } from 'react'
+import { InteractionManager } from 'react-native'
 import { observer } from 'mobx-react-lite'
+
+import { TourneyList, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
-import { TourneyList } from '../../../components/tourney-list/tourney-list'
-import { LobbyType } from '../../../models/constants'
-import { translate } from '../../../i18n'
-import { GenericErrorLottie } from '@components'
+import { translate } from '@translate'
 import { images } from '@utils'
 
-interface FreerollTourneyListProps {
+import { LobbyType } from '../../../models/constants'
+
+interface FreerollsTourneyListProps {
   navigation: any
 }
 
-const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-})
-
-export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListProps> = observer((props) => {
+export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { isLoading, list, isFailed } = store.HomeTourneysList
+  const { isLoading, list, isFailed } = store.HomeTourneysListStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const unsubscribe = useRef(null)
-
   const fetchData = useRef(async() => {
-    await store.HomeTourneysList.fetch(LobbyType.practiceGame)
+    await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -47,12 +36,12 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
   useEffect(() => {
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysList.fetch(LobbyType.practiceGame)
+        await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
         setFetchingData(false)
       })
     }
     return () => {
-      store.HomeTourneysList.clearList()
+      store.HomeTourneysListStore.clearList()
     }
   }, [store.isLobbyConnected])
 
@@ -69,7 +58,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
         />
         : <TourneyList
           tabFocused={props.navigation.isFocused()}
-          tourneyList={list.slice()}
+          tourneyList={list}
           onRefresh={onRefresh}
           isRefreshing={isRefreshing}
           isPlaceholderVisible={isFetchingData || isLoading}

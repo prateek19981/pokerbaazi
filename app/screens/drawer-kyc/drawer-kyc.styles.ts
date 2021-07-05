@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle, Dimensions } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -12,7 +13,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   imageContainer: {
-    marginVertical: 15,
     marginHorizontal: 15,
     height: 232
   } as ViewStyle,
@@ -31,16 +31,29 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   KycStatusErrorMessage: {
-    fontFamily: fonts.regular,
-    textAlign: 'center',
+    alignSelf: 'center',
+    fontSize: 10,
     lineHeight: 15,
     color: colors.palette.redD5,
-    marginHorizontal: 47
+    padding: 4,
+  } as TextStyle,
+
+  KycFallBack: {
+    height: 119,
+    justifyContent: 'center',
+    paddingHorizontal: 54
+  } as ViewStyle,
+
+  KycFallBackText: {
+    lineHeight: 21,
+    fontSize: 15,
+    textAlign: 'center',
+    color: colors.palette.greyFC,
   } as TextStyle,
 
   TopIconContainer: {
     marginHorizontal: 24,
-    marginTop: 41,
+    marginTop: 19,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around'
@@ -53,10 +66,10 @@ export const styles = StyleSheet.create({
   Icon: {
     width: 72,
     height: 72,
-    borderColor: colors.palette.white,
+    backgroundColor: colors.palette.white,
     borderWidth: 16,
     borderRadius: 36,
-    marginBottom: 11
+    marginBottom: 11,
   } as ViewStyle,
 
   IconText: {
@@ -74,7 +87,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   IconDivider: {
-    bottom: 20,
+    bottom: 10,
     borderColor: colors.palette.grey,
     borderWidth: 1,
     flex: 1,
@@ -83,7 +96,7 @@ export const styles = StyleSheet.create({
 
   Dashed: {
     flex: 1,
-    bottom: 20
+    bottom: 10
   } as TextStyle,
 
   DashedText: {
@@ -116,4 +129,35 @@ export const styles = StyleSheet.create({
     borderRadius: 5
   } as ViewStyle,
 
+  KycSteps: {
+    fontSize: 12,
+    textAlign: 'center',
+    lineHeight: 17,
+    color: colors.palette.greyFC,
+    marginBottom: 5,
+  } as TextStyle,
+
+  ContactInfoButtonContainer: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: 30
+  } as ViewStyle,
+
+  ContactInfoButton: {
+    borderRadius: 5,
+    alignItems: 'center',
+    borderWidth: 1,
+    height: 35,
+    width: Device.horizontalScale(150),
+    borderColor: colors.palette.blue04
+  } as ViewStyle,
+
+  ContactInfoButtonTitle: {
+    fontSize: 12,
+    lineHeight: 14,
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    marginRight: 3,
+    color: colors.palette.blue04
+  } as ViewStyle
 })

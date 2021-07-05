@@ -3,9 +3,6 @@ import { translate } from '../../../../i18n'
 import { convertNumberToCommasKLC } from '../../../../utils'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
-const AUTO_HIDE_WINNER_MESSAGE_TIME = 8000
-
-// FIXME: Discuss if we need to create translate like api at connector level also, to decouple connector from outside.
 
 function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
@@ -76,7 +73,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       const isMultiday = this.parseBool(source.isMultiday)
       const multidayType = this.parseInt(source.multidayType)
       const multidayFinalLevel = this.parseBool(source.multidayFinalLevel)
-      const multidayPlayersRemaining = this.parseInt(source.multidayPlayersRemaining)
+      const multiDayPlayersRemaining = this.parseInt(source.multiDayPlayersRemaining)
       const multidayPlayerThreshold = this.parseInt(source.multidayPlayerThreshold)
 
       let headerLabel = translate(`tableTourneyMessages.normalBlindsUp`)
@@ -94,9 +91,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       let subMessage = ''
       if (isMultiday && multidayType === 1 && multidayFinalLevel) {
-        subMessage = translate(`tableTourneyMessages.multidayLastLevel`)
+        subMessage = translate(`tableTourneyMessages.multiDayLastLevel`)
       } else if (isMultiday && multidayType === 2) {
-        subMessage = (translate(`tableTourneyMessages.multidayPlayersRemaining`).replace('__PLAYERS_LEFT__', multidayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multidayPlayerThreshold)
+        subMessage = (translate(`tableTourneyMessages.multiDayPlayersRemaining`).replace('__PLAYERS_LEFT__', multiDayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multidayPlayerThreshold)
       }
 
       gameState.gameTableMessagesDetails.hideMessage = true
@@ -191,7 +188,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       })
     } else if (messageId === 317) {
       gameState.gameTableMessagesDetails.hideMessage = false
-      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.multidayLastLevel`)
+      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.multiDayLastLevel`)
     }
 
     gameState.showTableMessages = true

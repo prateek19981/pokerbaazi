@@ -34,7 +34,7 @@ export default {
   },
   4: {
     title: 'Late Reg',
-    backgroundColor: colors.palette.orange,
+    backgroundColor: colors.palette.green0F,
   },
   5: {
     title: 'Observe Table',

@@ -1,6 +1,5 @@
-import { ActivityIndicator, Animated, View, ViewStyle } from 'react-native'
+import { ActivityIndicator, View, ViewStyle } from 'react-native'
 import { MutableRefObject, ReactNode, ReactNodeArray } from 'react'
-import { colors } from '@theme'
 
 export interface SwipeModalProps {
   /**
@@ -61,7 +60,7 @@ export interface SwipeModalProps {
   /**
    * Set gesture threshold for closing modal.
    */
-  modalCloseGestureThreshhold?: number
+  modalCloseGestureThreshold?: number
 
   /**
    * Set backdrop color.
@@ -119,7 +118,7 @@ export interface SwipeModalProps {
   onModalClosing?: () => void
 
   /**
-   * Callback on modal opening and animaiton finished.
+   * Callback on modal opening and animation finished.
    */
   onModalShow?: () => void
 

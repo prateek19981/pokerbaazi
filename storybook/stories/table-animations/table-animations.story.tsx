@@ -176,31 +176,31 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     playerRef.current && playerRef.current.clean(time)
   }
 
-  const chipsBet = (time) => {
+  const chipsBet = (time, multiplier = 1) => {
     chipRef.current && chipRef.current.betChips(time, [{
       seatId: 0,
-      amount: 100,
+      amount: 5 * multiplier,
     }, {
       seatId: 1,
-      amount: 1000,
+      amount: 50 * multiplier,
     }, {
       seatId: 2,
-      amount: 1000,
+      amount: 100 * multiplier,
     }, {
       seatId: 3,
-      amount: 1000,
+      amount: 1000 * multiplier,
     }, {
       seatId: 4,
-      amount: 100,
+      amount: 10000 * multiplier,
     }, {
       seatId: 5,
-      amount: 1000,
+      amount: 100000 * multiplier,
     }, {
       seatId: 6,
-      amount: 1000,
+      amount: 100000 * multiplier,
     }, {
       seatId: 7,
-      amount: 1000,
+      amount: 100000 * multiplier,
     }])
   }
 
@@ -209,6 +209,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       seatId,
       amount: 100
     })),)
+  }
+
+  const onPlayerPress = (user) => {
+    console.log(JSON.stringify(user))
   }
 
   const bountyChips = () => {
@@ -257,56 +261,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return (
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
         <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
-        <BlockDealCards
-          points={points}
-          ref={dealCardsRef}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockMoveChips
-          ref={chipRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockOpenCards
-          ref={cardsBetRef}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockWinner
-          ref={winnerRefs}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockPlayer
-          ref={playerRef}
-          points={points}
-          onPress={(user) => console.log(user)}
-          duration={DURATION_BLOCKS}
-          blocksCommonValues={blocksCommonValues}
-        />
-        <BlockTiming
-          ref={spinnerRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockDealer
-          ref={dealerRef}
-          points={points}
-          duration={DURATION_BLOCKS}
-        />
-        <BlockChatBubble
-          ref={chatBubbleRef}
-          points={points}
-        />
-        <BlockBountyChips
-          ref={bountyChipsRef}
-          duration={DURATION_BLOCKS}
-          points={points}
-        />
-        <BlockHandStrengthMeter
-          ref={handStrengthMeter}
-          duration={DURATION_BLOCKS}
-          points={points}
-        />
+        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
+        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
+        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
+        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
+        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockChatBubble ref={chatBubbleRef} points={points} />
+        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
+        <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} />
         {/* {points && points.renderTestPoints()} */}
       </CustomImageBackground>
     )
@@ -1069,6 +1033,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <View style={styles.Column}>
           <Button
+            title="Update Bet"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipsBet(0, 2)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="50%"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipsBet(75, 2)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="null"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipsBet(null, 2)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
             title="Chips Collect"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -1102,24 +1089,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           )}
           containerStyle={styles.ButtonContainer}
         />
-        {/* <View style={{ flexDirection: 'row' }}> */}
-        {/*  { */}
-        {/*    new Array(7).fill(0).map((_, i) => */}
-        {/*      <Button */}
-        {/*        key={`${i + 1}`} */}
-        {/*        title={`${i + 1}`} */}
-        {/*        titleStyle={styles.TableButtonTitle} */}
-        {/*        buttonStyle={styles.Button} */}
-        {/*        onPress={() => chipRef.current.updatePotsAmounts(0, */}
-        {/*          { */}
-        {/*            pots: new Array(i + 1).fill(0).map((_, i) => Math.round((i + 1) * 1000)), */}
-        {/*            potsRit: new Array(i + 1).fill(0).map((_, i) => Math.round((i + 1) * 1000)) */}
-        {/*          } */}
-        {/*        )} */}
-        {/*        containerStyle={styles.ButtonContainer} */}
-        {/*      />) */}
-        {/*  } */}
-        {/* </View> */}
         <Button
           title="bank"
           titleStyle={styles.TableButtonTitle}
@@ -1316,13 +1285,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <View style={styles.Buttons}>
         <ScrollView>
           <DealCardsUseCase/>
+          <SeatsSpinUseCase/>
+          <BetChipsUseCase/>
           <WinningPercentageUseCase/>
           <HandStrengthUseCase/>
           <TableCardsUseCase/>
           <PlayerUseCase/>
-          <SeatsSpinUseCase/>
           <WinnerAnimationUseCase/>
-          <BetChipsUseCase/>
           <SpinnerUseCase/>
           <DealerUseCase/>
           <ChatBubbleUseCase/>

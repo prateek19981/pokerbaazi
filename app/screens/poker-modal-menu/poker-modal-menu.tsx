@@ -10,6 +10,7 @@ import { GameListType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { translate } from '../../i18n'
 import { Sentry } from '@services'
+import debounce from 'lodash/debounce'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -36,9 +37,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
-  const isCommonModalOpened = useRef(false)
 
-  const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: CustomImageRef}>>([1, 2, 3].map(ele => ({
+  const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: CustomImageRef}>>([1, 2, 3].map(() => ({
     view: null,
     image: null,
   }))).current
@@ -90,7 +90,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     setActiveItems(copyList)
   }
 
-  const onPressUserInfo = (screen = null, params = {}) => {
+  const onPressUserInfo = () => {
     hide()
     requestAnimationFrame(() => {
       navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfo', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
@@ -199,7 +199,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
-  const exitTableHandler = () => {
+  const exitTableHandler = debounce(() => {
     const userSeated = gameState?.state?.userSeated
     if (!commonModalRef?.current) {
       Sentry.log(`Screen: poker-modal-menu, method: exitTableHandler, ref: commonModalRef, refValue: ${commonModalRef}`)
@@ -215,7 +215,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     if (store.PokerTables.openTables.length === 1) {
       goBack()
     }
-  }
+  }, 200)
 
   const onExitTablePress = async () => {
     const userSeated = gameState?.state?.userSeated
@@ -239,7 +239,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     navigation.navigate('Cashier')
   }
 
-  const onLeaderBoardPress = () => {
+  const onLeaderboardPress = () => {
     hide()
     navigation.navigate('Leaderboards', {
       screen: 'Cash',
@@ -366,7 +366,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         ) : null}
 
         {!gameState?.state?.isTourney ? (
-          <TouchableOpacity onPress={onLeaderBoardPress} style={styles.Button} activeOpacity={0.6}>
+          <TouchableOpacity onPress={onLeaderboardPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
           </TouchableOpacity>

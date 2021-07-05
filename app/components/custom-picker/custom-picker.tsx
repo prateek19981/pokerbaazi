@@ -1,5 +1,5 @@
 import React from 'react'
-import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View, Modal, StyleSheet } from 'react-native'
+import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
 import { Device } from '@utils'
 import { styles } from './custom-picker.styles'
@@ -22,7 +22,7 @@ export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText
   </TouchableWithoutFeedback>
 )
 const AndroidPicker = (props: CustomPickerProps) => {
-  const { items, selectedValue, prompt, onValueChange, onBackdropPress, isVisible, showPickerText, text, onPress, pickerStyles } = props
+  const { items, selectedValue, prompt, onValueChange, onBackdropPress, isVisible } = props
   const renderPickerItem = ({ item, index }) => {
     const isSelected = selectedValue === item.value
     return (
@@ -49,7 +49,7 @@ const AndroidPicker = (props: CustomPickerProps) => {
   )
 }
 const IOSPicker = (props: CustomPickerProps) => {
-  const { items, done, selectedValue, prompt, onValueChange, onBackdropPress, isVisible, showPickerText, text, onPress, pickerStyles } = props
+  const { items, done, prompt, onBackdropPress, isVisible, onPress, } = props
   const keyExtractor = (item, index) => `PickerItem-${index}`
   return (
     <>

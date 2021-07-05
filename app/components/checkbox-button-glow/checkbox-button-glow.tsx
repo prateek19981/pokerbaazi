@@ -1,5 +1,4 @@
 import { colors, Icon } from '@theme'
-import { images } from '@utils'
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'

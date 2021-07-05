@@ -17,12 +17,10 @@ interface DialogProps {
   note?: string
 }
 
-const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
-
 export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
   const { header, note, show = false, onClose = () => {}, data = [], buttons = [] } = props
   const store = useStores()
-  const [isVisible, setIsvisible] = useState(show)
+  const [isVisible, setVisible] = useState(show)
 
   useEffect(() => {
     (async () => {
@@ -33,12 +31,12 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
   }, [])
 
   useEffect(() => {
-    setIsvisible(show)
+    setVisible(show)
   }, [show])
 
   const close = () => {
     onClose()
-    setIsvisible(false)
+    setVisible(false)
   }
 
   const onConfirm = (action = () => {}) => {
@@ -76,7 +74,7 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
               </View>
               {note && <Text style={styles.NoteText}>{note}</Text>}
             </View>
-            <View style={styles.ButtonWrraper}>
+            <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (

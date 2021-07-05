@@ -18,7 +18,6 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
-import Presets from './home-cash-games-item-modal.presets'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { colors, Icon } from '@theme'
@@ -61,11 +60,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const badgeColors = gameId && Presets[gameId]
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
-  const handleOnScroll = (event) => {}
 
   const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
 
@@ -74,7 +71,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
     if (item?.isPrivate) {
-      Alert.alert('Private Table', translate(`homeCashGame.thisIsAprivateTable`))
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
       navigation.goBack()
 
@@ -225,7 +222,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ref={scrollViewRef}
               contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
-              onScroll={handleOnScroll}
               data={itemTables}
               bounces={true}
               scrollEnabled={!loading}
@@ -274,13 +270,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               outputRange: [0, 16],
             })
 
-            const iconOpacity = animatedValue
-            const iconScale = animatedValue
-
             const iconContainerStyle = {
               width: iconWidth,
-              opacity: iconOpacity,
-              transform: [{ scale: iconScale }],
+              opacity: animatedValue,
+              transform: [{ scale: animatedValue }],
             }
 
             const handleFilterButtonPress = () => {

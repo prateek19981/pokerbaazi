@@ -8,8 +8,6 @@ import { Sentry } from '@services'
 import moment from 'moment'
 import { withRootStore } from '../../../extensions/with-root-store'
 
-const transKey = 'message.responsibleGaming.cashLimit'
-
 const options = types.model('options', {
   label: types.string,
   value: types.string,
@@ -87,10 +85,7 @@ const CashLimitStore = types
       self.isLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
-        const { response } = msg
-        const { data } = response
-        const { update_status: status } = data
+        yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreaesedLimit) {
@@ -104,7 +99,7 @@ const CashLimitStore = types
         } else {
           let errorMsg = 'accountApi.postCashLimitUpdateFailed'
           if (error.code === 422026) {
-            errorMsg = 'accountApi.putDepositLimitDataAlredayMaximumLimit'
+            errorMsg = 'accountApi.putDepositLimitDataAlreadyMaximumLimit'
           }
           const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
           Sentry.log(`Post cash limit data: ${{ error: snackbarData }}`)

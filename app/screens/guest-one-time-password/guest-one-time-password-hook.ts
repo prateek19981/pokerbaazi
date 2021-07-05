@@ -159,7 +159,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           setCreds({ ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
           break
         case FlowType.ActivateLegacyUser:
-          update(creds, userInfo, otp)
+          update(creds, userInfo, otp, await getSignInParams())
           break
       }
     } else {

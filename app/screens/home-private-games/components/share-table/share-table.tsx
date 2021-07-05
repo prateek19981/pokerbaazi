@@ -1,17 +1,17 @@
-import * as React from 'react'
-import { useRef, useState } from 'react'
-import { View, TouchableOpacity, Text, Share, Pressable, Clipboard, TextInput, Alert } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { styles } from './share-table.style'
-import { useStores } from '@models'
+import React, { useRef } from 'react'
+import { View, TouchableOpacity, Text, Share, Pressable, Clipboard, TextInput } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
-import { Device, generateBranchObjectLink, ScrollView } from '@utils'
-import { ListItem } from '../list-item/list-item'
+import { observer } from 'mobx-react-lite'
+
 import { LottieView, Header } from '@components'
-import InviteFriend from '../../assets/invite-friend.json'
-import { translate } from '../../../../i18n'
+import { Device, generateBranchObjectLink, ScrollView } from '@utils'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
 import { Sentry } from '@services'
+
+import { ListItem } from '../list-item/list-item'
+import InviteFriend from '../../assets/invite-friend.json'
+import { styles } from './share-table.style'
 
 export interface SharePrivateTableProps {
   navigation: any
@@ -29,14 +29,13 @@ const customProps = {
 
 export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePrivateTableProps> = observer(props => {
   const navigation = useNavigation()
-  const store = useStores()
   const inviteCodeRef = useRef(null)
   const { params = {} } = props?.route
   const { item = {}, created = false } = params
   const privateTableShareTitle = translate(`accountApi.privateTableShareTitle`)
-  const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATETABLECODE__', item.inviteCode)
+  const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATE_TABLE_CODE__', item.inviteCode)
   const privateTableLinkTitle = translate(`accountApi.privateTableLinkTitle`)
-  const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATETABLECODE__', item.inviteCode)
+  const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATE_TABLE_CODE__', item.inviteCode)
   const privateTableShareCustomMetadata = {
     "redirection_type": 'SCREEN',
     "redirection_url": 'HomePrivateGamesJoinTableModal',
@@ -66,8 +65,8 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
 
   const onShare = async () => {
     try {
-      const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate(`accountApi.branchSharePrivateTableFeature`), translate(`accountApi.branchSharePrivateTableGenericChannel`), translate(`accountApi.branchSharePrivateTableCampaign`), translate(`accountApi.branchSharePrivateTableDeskptopUrl`))
-      const result = await Share.share({
+      const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate(`accountApi.branchSharePrivateTableFeature`), translate(`accountApi.branchSharePrivateTableGenericChannel`), translate(`accountApi.branchSharePrivateTableCampaign`), translate(`accountApi.branchSharePrivateTableDesktopUrl`))
+      await Share.share({
         message: privateTableShareMessage.replace('__LINK__', branchObjectLink.url),
         title: privateTableShareTitle
       })

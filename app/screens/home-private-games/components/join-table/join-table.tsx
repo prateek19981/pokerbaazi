@@ -31,7 +31,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-  const { joinPrivateTable, isLoading } = store.HomePrivateGames
+  const { joinPrivateTable, isLoading } = store.HomePrivateGamesStore
   const [inviteCode, setInviteCode] = useState(props?.route?.params?.inviteCode || '')
   const [errorMsg, setErrorMsg] = useState('')
 

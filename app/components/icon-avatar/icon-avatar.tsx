@@ -38,9 +38,8 @@ export const icons = {
 export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   const { icon, style, animated } = props
   const imageRef = useRef(null)
-  const Icon = icons[icon.toLowerCase()]
+  const iconSource = icons[icon.toLowerCase()]
 
-  const Tag = animated ? Animated.View : View
   const setIcon = useCallback(icon => {
     if (imageRef.current) {
       const source = icons[icon]
@@ -49,9 +48,17 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   }, [imageRef.current])
 
   useImperativeHandle(ref, () => ({ setIcon }))
-  return (
-    <Tag {...props} style={[styles.Container, style]}>
-      {Icon ? <CustomImage ref={imageRef} style={styles.Avatar} source={Icon}/> : null}
-    </Tag>
-  )
+  if (animated) {
+    return (
+      <Animated.View {...props} style={[styles.Container, style]}>
+        {iconSource ? <CustomImage ref={imageRef} style={styles.Avatar} source={iconSource}/> : null}
+      </Animated.View>
+    )
+  } else {
+    return (
+      <View {...props} style={[styles.Container, style]}>
+        {iconSource ? <CustomImage ref={imageRef} style={styles.Avatar} source={iconSource}/> : null}
+      </View>
+    )
+  }
 })
