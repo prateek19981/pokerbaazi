@@ -18,7 +18,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black1C,
     paddingLeft: Device.horizontalScale(10),
-    height: Device.isIOS ? 85 : 65,
+    minHeight: Device.isIOS ? 85 : 65,
+    maxHeight: Device.isIOS ? 135 : 115,
+    paddingVertical: 10,
   } as ViewStyle,
 
   Modal: {
@@ -82,6 +84,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.white,
+    maxWidth: Device.horizontalScale(230),
+    marginRight: 30,
   } as TextStyle,
 
   BalloonOpponent: {
@@ -294,4 +298,45 @@ export const styles = StyleSheet.create({
   },
 
   GreyText: { color: colors.palette.greyCC },
+
+  CircularWrapper: {
+    position: 'relative',
+    overflow: 'hidden',
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MusicControlIcon: {
+    height: 10,
+    width: 10,
+    resizeMode: 'contain',
+  } as ImageStyle,
+
+  MusicControlButton: {
+    position: 'absolute',
+    zIndex: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 40,
+    height: 40,
+  } as ViewStyle,
+
+  AnimatedProgress: {
+    backgroundColor: colors.palette.white,
+    borderRadius: 20,
+  },
+
+  TimerText: { padding: 0, color: colors.palette.blue82, fontSize: 12 },
+
+  DurationText: {
+    height: 16,
+    width: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.white,
+    borderRadius: 16,
+    marginLeft: 10,
+  },
 })

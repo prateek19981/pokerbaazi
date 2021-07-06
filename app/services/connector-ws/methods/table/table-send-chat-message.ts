@@ -1,12 +1,25 @@
 import { TableConnector } from '../../connector'
+import * as RNFS from 'react-native-fs'
 
-function getMessage(msg) {
+function getMessage(msg, username) {
   const messageData = msg.split('::')
-  if (messageData.length === 1 || !(messageData[1].includes('replyUsername') && messageData[2].includes('replyMessage') && messageData[3].includes('message'))) {
+
+  if (messageData.length === 1) {
+
     return {
       message: msg,
       replyUsername: '',
-      replyMessage: ''
+      replyMessage: '',
+      path: ''
+    }
+  } else if (messageData[1]?.includes('voice')) {
+    const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.mp4`
+    RNFS.writeFile(path, messageData[1]?.split(':')?.[1], 'base64').then((res) => { console.log('Done') })
+    return {
+      message: '',
+      replyUsername: '',
+      replyMessage: '',
+      path: path
     }
   }
   const replyUsername = messageData[1]?.split(':')?.[1] ?? ''
@@ -16,15 +29,17 @@ function getMessage(msg) {
   return {
     message,
     replyUsername,
-    replyMessage
+    replyMessage,
+    path: ''
   }
 
 }
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null }
-  const { message = '', replyUsername = '', replyMessage = '' } = getMessage(source.message)
+  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null }
+  const { message = '', replyUsername = '', replyMessage = '', path = '' } = getMessage(source.message, source.userName)
+  console.log(path, 'as')
   result.username = this.parseString(source.userName)
   result.message = this.parseString(message)
   result.replyUsername = this.parseString(replyUsername)
@@ -32,6 +47,7 @@ function chatMessageInfo(this: TableConnector, response: any) {
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
   result.userId = this.parseInt(source.userId)
+  result.path = path
 
   return result
 }
@@ -74,7 +90,8 @@ async function sendChatMessage(this: TableConnector, message: string) {
       }],
     )
     return response.ChatMessageResponse
-  } catch {
+  } catch (e) {
+    console.log(e)
     // Handle err
   }
 }
