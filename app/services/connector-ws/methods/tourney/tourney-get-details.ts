@@ -72,6 +72,11 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
     data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
 
+    // TODO : Need to map keys from BE after deployment
+    data.isEntryTicket = this.parseBool(false)
+    data.isPrizeTicket = this.parseBool(false)
+    data.prizeTicketsCount = this.parseBool(false)
+
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(
       this,

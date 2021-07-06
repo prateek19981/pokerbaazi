@@ -351,6 +351,7 @@
     "tourneyDealInfo": "Deal option is only available on the final table. You may opt in for a deal by clicking the 'Agree ICM Chop Deal'.\n\nICM (Independent Chip Model) is a mathematical model used to approximately calculate a player's overall equity in a tournament. This model uses stack sizes to determine how often a player will finish in each position.\n\nOnce all the players agree for ICM Chop Deal, tournament will go on a break for 30s where you will have an option to give a final confirmation for the deal"
   },
   "tourney": {
+    "ticket": "Ticket",
     "announced": "Announced",
     "register":"Register",
     "registering":"Registering",

@@ -55,3 +55,21 @@ export const TourneyDetailsPresets = {
   11: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F },
   12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 },
 }
+
+export interface TourneyType {
+  tourneyName?: string
+  status?: string
+  featured?: boolean
+  winAmount?: number
+  playerCount?: number
+  buyIn?: number
+  startTime?: string
+  showNps?: boolean
+  multiDay: number
+  bountyTournament: boolean
+  timerTournament: boolean
+  parentTournamentId: number
+  isEntryTicket: boolean
+  isPrizeTicket: boolean
+  prizeTicketsCount: boolean
+}

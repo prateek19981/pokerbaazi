@@ -198,7 +198,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
             disabled={!satelliteTourneyCount}
-            onPress={() => { navigation.navigate('TourneySatelliteListing') }}
+            onPress={() => navigation.navigate('TourneySatelliteListing') }
           >
             {satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>

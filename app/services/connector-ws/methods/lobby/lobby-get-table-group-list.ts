@@ -71,6 +71,10 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             bountyTournament: this.parseBool(tourney.bountyTournament),
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
+            // TODO : Need to map keys from BE after deployment
+            isEntryTicket: this.parseBool(false),
+            isPrizeTicket: this.parseBool(false),
+            prizeTicketsCount: this.parseInt(0),
           })
         })
     })
@@ -123,6 +127,10 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             bountyTournament: this.parseBool(tourney.bountyTournament),
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
+            // TODO : Need to map keys from BE after deployment
+            isEntryTicket: this.parseBool(false),
+            isPrizeTicket: this.parseBool(false),
+            prizeTicketsCount: this.parseInt(0),
           })
         })
     }
@@ -169,6 +177,10 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           bountyTournament: this.parseBool(tourney.bountyTournament),
           winAmount: this.parseFloat(tourney.tournamentWinAmount),
           isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
+          // TODO : Need to map keys from BE after deployment
+          isEntryTicket: this.parseBool(false),
+          isPrizeTicket: this.parseBool(false),
+          prizeTicketsCount: this.parseInt(0),
         })
       })
     })
