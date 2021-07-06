@@ -42,10 +42,13 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const { tourney } = props.route.params
   const navigation = useNavigation()
   const store = useStores()
-  const unsubscribe = useRef(null)
+
   const commonModal = useRef(null)
   const tourneyDetailsModalRef = useRef(null)
+
+  const unsubscribeTourney = useRef(null)
   const unsubscribeBalance = useRef(null)
+  const taskRef = useRef(null)
 
   const {
     tourneyStatus,
@@ -166,8 +169,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [tourneyStatus])
 
-  const getData = async () => {
-    unsubscribe.current = await store.HomeTourneysDetails.getTourneyDetails(
+  const getTourneyDetails = async () => {
+    unsubscribeTourney.current = await store.HomeTourneysDetails.getTourneyDetails(
       tourney.tourneyId,
       tourney.serverId,
       tourney.gameType,
@@ -176,20 +179,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      await getData()
-    })
-    return () => {
-      task.cancel()
-      if (unsubscribe.current) {
-        unsubscribe.current()
-      }
-    }
+    taskRef.current = InteractionManager.runAfterInteractions(getTourneyDetails)
   }, [tourney])
 
   useEffect(() => {
     return () => {
       store.HomeTourneysDetails.clearData()
+      unsubscribeTourney.current && unsubscribeTourney.current()
+      taskRef.current && taskRef.current.cancel()
     }
   }, [])
 
@@ -298,7 +295,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             title={translate(`tableErrorMessages.miniTourneyFailed`)}
             lottieSource={images['image_no_results']}
             actionText={'Retry'}
-            onPress={getData}
+            onPress={getTourneyDetails}
             isLottie={false}
             isImage={true}
           />}

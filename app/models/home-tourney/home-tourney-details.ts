@@ -1,6 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { Sentry } from '@services'
+import { translate } from '@translate'
 
 const initialState = {
   isLoading: true,
@@ -144,28 +145,18 @@ export const HomeTourneyDetailsModel = types
           const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2, userName)
           if (tableInfo.success) {
-            const {
-              id,
-              roomId,
-              serverId,
-              tourneyId,
-              gameType,
-              lobbyId,
-              serverUrl,
-              gameId,
-              maxPlayers,
-            } = tableInfo?.data || {}
+            const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
 
             if (!maxPlayers) {
-              console.warn('Can not open empty table!')
+              console.warn(translate('tourney.canNotOpenEmptyTable'))
             } else if (maxPlayers <= 8) {
               return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
             } else {
-              console.warn('Current app does not support 9-player tables!')
+              console.warn(translate('tourney.doesNotSupportNinePlayer'))
             }
           }
         } else {
-          console.warn('Could not pick a non-empty random table!')
+          console.warn('tourney.nonEmptyTableNotFound')
         }
 
         return null

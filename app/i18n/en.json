@@ -371,7 +371,10 @@
     "dealApplicable": "Deal Applicable",
     "dealDone": "Deal Done",
     "dealHigherRank": "This tournament supports deal on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",
-    "dealAwardedRank": "This tournament supports deal on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal"
+    "dealAwardedRank": "This tournament supports deal on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal",
+    "canNotOpenEmptyTable": "Can not open empty table!",
+    "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
+    "nonEmptyTableNotFound": "Could not pick a non-empty random table!"
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",

@@ -689,7 +689,7 @@ export class TableConnector extends BaseConnector {
 
 }
 
-// This is an additional connector used in tournament tabels only.
+// This is an additional connector used in tournament details only.
 export class TourneyConnector extends BaseConnector {
 
   getDetails = tourneyGetDetails.requestMethod
