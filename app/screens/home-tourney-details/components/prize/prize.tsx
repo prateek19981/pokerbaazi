@@ -1,21 +1,20 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
-import last from 'lodash/last'
 
-import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
+import { CardView, CustomImage, Tooltip } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images, fixedToDecimal, CustomSvg } from '@utils'
+import { TourneyType } from '@constants'
 
-import { CardView, CustomImage } from '@components'
-import { useNavigation } from '@react-navigation/core'
-import { Tooltip } from '../../../../components/tooltip/tooltip'
+import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 
 const ITEMS_HEIGHT = 59
 
 export interface PrizeScreenProps {
-  tourneyInfo: any
+  tourney: TourneyType
 }
 
 export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {

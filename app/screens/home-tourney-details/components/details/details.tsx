@@ -8,10 +8,13 @@ import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffIn
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { TourneyType } from '@constants'
 
 import { styles } from './details.styles'
 
-export interface DetailsScreenProps {}
+export interface DetailsScreenProps {
+  tourney: TourneyType
+}
 
 const customProps = {
   dropDownHeight: 79,
@@ -63,7 +66,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     status,
     tourneyEndTime,
     dealMakingEnabled,
-    dealMakingContinue
+    dealMakingContinue,
+    isEntryTicket,
+    isPrizeTicket,
+    prizeTicketsCount,
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -231,11 +237,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             <CardView style={styles.FirstCardContainer}>
               <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6}>
                 <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images['image_money']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                  <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                  <Text style={styles.TextHeadline}>
+                    {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(buyIn), true, false, true)}
+                  </Text>
                 </View>
                 <View style={styles.RowContainerCentered}>
-                  <Text style={styles.TextMinion}>Buy-in</Text>
+                  <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
                   <View>
                     {renderBreakIn()}
                     <CustomImage style={styles.InfoIcon} source={images['image_info']} />
@@ -245,9 +253,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
+                  <Text style={styles.TextHeadline}>{prizeTicketsCount || convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
+                  {isPrizeTicket && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
                 </View>
-                <Text style={styles.TextMinion}>Prize</Text>
+                <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>

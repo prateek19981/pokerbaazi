@@ -57,14 +57,15 @@ export const TourneyDetailsPresets = {
 }
 
 export interface TourneyType {
-  tourneyName?: string
-  status?: string
-  featured?: boolean
-  winAmount?: number
-  playerCount?: number
-  buyIn?: number
-  startTime?: string
-  showNps?: boolean
+  tourneyId: string
+  tourneyName: string
+  status: string
+  featured: boolean
+  winAmount: number
+  playerCount: number
+  buyIn: number
+  startTime: string
+  showNps: boolean
   multiDay: number
   bountyTournament: boolean
   timerTournament: boolean
