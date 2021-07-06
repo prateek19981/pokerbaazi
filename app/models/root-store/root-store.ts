@@ -4,6 +4,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
 import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games-tables-list'
 import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
+import { HomeSitAndGoListModel } from '../home-sit-and-go/home-sit-and-go-list'
 import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
 
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
@@ -99,6 +100,9 @@ const rootStoreProps = {
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
+  HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
+  HomeTourneysList: types.optional(HomeTourneyListModel, {}),
+  HomeSitAndGoList: types.optional(HomeSitAndGoListModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),

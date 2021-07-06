@@ -55,7 +55,7 @@ export * from './home-open-face/home-open-face'
 export * from './home-tourney-sattelites/home-tourney-sattelites'
 export * from './home-notifications/home-notifications'
 export * from './home-tourney-registered/home-tourney-registered'
-
+export * from './home-sit-and-go/home-sit-and-go'
 export * from './home-practice-games/home-practice-games'
 
 export * from './cashier-main/cashier-main'

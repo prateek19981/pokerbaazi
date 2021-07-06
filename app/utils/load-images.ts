@@ -576,6 +576,9 @@ export const images = {
   'image_pay_whatsapp': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/whatsapp-round.png')),
   'image_pay_paytm': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/pay-paytm-round.png')),
   'image_tds_certificate': getSource(require('../screens/cashier-tds-certificate/assets/tds-certificate.png')),
+  'image_time_bomb': getSource(require('../screens/home-sit-and-go/assets/time-bomb/time-bomb.png')),
+  'image_first_position_win': getSource(require('../screens/home-sit-and-go/assets/1st/1st.png')),
+  'image_player': getSource(require('../screens/home-sit-and-go/assets/player/player.png')),
 }
 
 export const initImages = () => {
