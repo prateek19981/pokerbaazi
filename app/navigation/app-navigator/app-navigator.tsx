@@ -93,9 +93,9 @@ import {
   PokerSetTables,
   SpecialSeriesLeaderboardDetails,
   CashierTdsCertificate,
-  CashierTdsCertificatePreviewModal
+  CashierTdsCertificatePreviewModal,
+  HomeSitAndGo
 } from '@screens'
-
 import * as styles from './app-navigator.styles'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
@@ -195,6 +195,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="HomeSitAndGo" component={HomeSitAndGo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>

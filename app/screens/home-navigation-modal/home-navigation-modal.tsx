@@ -15,6 +15,7 @@ const routes = [
   { routeName: 'Home', navigateTo: 'LobbyNavigator', params: { } },
   { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GameListType.cashGame } },
   { routeName: 'Tournaments', navigateTo: 'HomeTourney', params: { } },
+  { routeName: 'Sit & Go', navigateTo: 'HomeSitAndGo', params: { } },
   { routeName: 'Freerolls & Practice', navigateTo: 'HomePracticeGames', params: { } },
   { routeName: 'Private Tables', navigateTo: 'HomePrivateGames', params: { } },
 ]

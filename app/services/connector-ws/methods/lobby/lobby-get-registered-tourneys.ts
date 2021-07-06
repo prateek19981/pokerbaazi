@@ -39,6 +39,10 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
             type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             winTheButtons: this.parseBool(tourney.winTheButton),
+            isSng: this.parseBool(tourney.sitAndGo),
+            maxPlayers: this.parseInt(tourney.maxPlayers),
+            tournamentMaxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
+            remainingPlayersCount: this.parseInt(tourney.sitAndGoRemainingPlayersCount)
           })
         })
     }

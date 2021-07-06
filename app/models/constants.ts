@@ -24,6 +24,7 @@ export enum LobbyType {
   tourney = 2,
   practiceGame = 9,
   ofc = 10,
+  sng = 3
 }
 
 export enum TourneyType {

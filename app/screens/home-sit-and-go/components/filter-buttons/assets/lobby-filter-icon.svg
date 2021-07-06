@@ -1,0 +1,23 @@
+<svg id="Group_3532" xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 8 10">
+  <line id="Line_11" x2="8" transform="translate(0 1)" fill="none" stroke="rgba(26,26,26,0.51)"
+        stroke-width="1"/>
+  <line id="Line_12" x2="8" transform="translate(0 9)" fill="none" stroke="rgba(26,26,26,0.51)"
+        stroke-width="1"/>
+  <line id="Line_13" x2="8" transform="translate(0 5)" fill="none" stroke="rgba(26,26,26,0.51)"
+        stroke-width="1"/>
+  <g id="Rectangle_357" transform="translate(1)" fill="rgba(26,26,26,0.51)"
+     stroke="rgba(26,26,26,0.51)" stroke-width="1">
+    <rect width="2" height="2" stroke="none"/>
+    <rect x="0.5" y="0.5" width="1" height="1" fill="none"/>
+  </g>
+  <g id="Rectangle_358" transform="translate(5 4)" fill="rgba(26,26,26,0.51)"
+     stroke="rgba(26,26,26,0.51)" stroke-width="1">
+    <rect width="2" height="2" stroke="none"/>
+    <rect x="0.5" y="0.5" width="1" height="1" fill="none"/>
+  </g>
+  <g id="Rectangle_359" transform="translate(1 8)" fill="rgba(26,26,26,0.51)"
+     stroke="rgba(26,26,26,0.51)" stroke-width="1">
+    <rect width="2" height="2" stroke="none"/>
+    <rect x="0.5" y="0.5" width="1" height="1" fill="none"/>
+  </g>
+</svg>
