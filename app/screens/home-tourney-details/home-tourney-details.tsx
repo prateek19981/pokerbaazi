@@ -8,13 +8,13 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
+import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS } from '@constants'
 
-import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator/home-tourney-details-navigator'
+import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { styles } from './home-tourney-details.styles'
-import Presets from './home-tourney-details.presets'
 
 const customProps = {
   dropDownHeight: 112,
@@ -52,25 +52,26 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     buyIn,
     isLoading,
     isUserRegistered,
-    setTourneyRegistration,
     description,
-    joinMyTable,
-    observeTable,
-    getTourneyDetails,
-    clearData,
     satelliteTourneyCount,
     ticketAvailable,
     tourneyCoinType,
     success
   } = store.HomeTourneysDetails
 
-  const status = tourneyStatus
-  const tournamentStatus = status
-  let shouldShowTicketAvailability = false
-  if ([1, 4].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
-  const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysListStore
-  const buttonDisabled = [0, 6, 7, 8, 10, 11, 12].includes(status)
-  const buttonDetails = Presets[status]
+  const shouldShowTicketAvailability = ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
+
+  const buttonDisabled = [
+    TOURNEY_DETAILS_STATUS.ANNOUNCED,
+    TOURNEY_DETAILS_STATUS.FINISHED,
+    TOURNEY_DETAILS_STATUS.ALLOTING_SEAT,
+    TOURNEY_DETAILS_STATUS.SEATING,
+    TOURNEY_DETAILS_STATUS.CANCELLED,
+    TOURNEY_DETAILS_STATUS.REGISTERED,
+    TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
+  ].includes(tourneyStatus)
+
+  const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
   useFocusEffect(useCallback(() => {
     const userBalanceHandler = async() => {
@@ -86,10 +87,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     // For immediately showing loader on tourney listing page when going back
-    if (!showTourneyLoader && status !== null) {
-      setShowTourneyLoader(true)
+    if (!store.HomeTourneysListStore.showTourneyLoader && tourneyStatus !== null) {
+      store.HomeTourneysListStore.setShowTourneyLoader(true)
     }
-  }, [status])
+  }, [tourneyStatus])
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
@@ -129,21 +130,21 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }
 
   const onButtonPress = useCallback(async () => {
-    switch (status) {
-      case 1:
-      case 2:
-      case 4: {
+    switch (tourneyStatus) {
+      case TOURNEY_DETAILS_STATUS.REGISTER:
+      case TOURNEY_DETAILS_STATUS.UNREGISTER:
+      case TOURNEY_DETAILS_STATUS.LATE_REG: {
         tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
         break
       }
-      case 3: {
-        const tableInfo = await joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthDetails.userNickname)
+      case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
+        const tableInfo = await store.HomeTourneysDetails.joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthDetails.userNickname)
         if (tableInfo) navigateToTableNavigator(tableInfo)
         break
       }
-      case 5: {
+      case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
         if (store.PokerTables.canJoinTables) {
-          const tableInfo = await observeTable()
+          const tableInfo = await store.HomeTourneysDetails.observeTable()
           if (tableInfo) navigateToTableNavigator(tableInfo)
         } else {
           Alert.alert(
@@ -158,15 +159,15 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
         break
       }
-      case 9: {
+      case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
         navigation.navigate('Cashier', { goBackRoute: 'HomeTourneyDetails' })
         break
       }
     }
-  }, [status])
+  }, [tourneyStatus])
 
   const getData = async () => {
-    unsubscribe.current = await getTourneyDetails(
+    unsubscribe.current = await store.HomeTourneysDetails.getTourneyDetails(
       tourney.tourneyId,
       tourney.serverId,
       tourney.gameType,
@@ -188,7 +189,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     return () => {
-      clearData()
+      store.HomeTourneysDetails.clearData()
     }
   }, [])
 
@@ -223,7 +224,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                     <Text style={styles.TicketAvailable}>Ticket{"\n"}Available</Text>
                   </View>
                 )}
-                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
+                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
                 {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>
@@ -276,7 +277,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         tourney={tourney}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
-        setTourneyRegistration={setTourneyRegistration}
+        setTourneyRegistration={store.HomeTourneysDetails.setTourneyRegistration}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
       />

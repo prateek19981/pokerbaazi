@@ -158,7 +158,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   const renderPopover = () => (
-    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourneyDetailMessage.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
+    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
   )
 
   const renderTime = () => (
@@ -176,7 +176,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
             <Text style={styles.DealBadgeText}>
-              {translate(isTourneyFinished ? 'tourneyDetailMessage.dealDone' : 'tourneyDetailMessage.dealApplicable')}
+              {translate(isTourneyFinished ? 'tourney.dealDone' : 'tourney.dealApplicable')}
             </Text>
           </View>
         </Tooltip>

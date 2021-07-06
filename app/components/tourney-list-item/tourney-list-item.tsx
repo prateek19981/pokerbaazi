@@ -1,13 +1,14 @@
 import React, { FunctionComponent, memo } from 'react'
 import { Text, View } from 'react-native'
 
-import { colors } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
+import { colors } from '@theme'
+import { translate } from '@translate'
+import { TourneyListPresets, TOURNEY_LIST_STATUS } from '@constants'
 
 import { CustomImage } from '../custom-image/custom-image'
 import { CardView } from '../card-view/card-view'
 
-import Presets from './tourney-list-item.presets'
 import { styles } from './tourney-list-item.styles'
 import { TourneyListItemProps } from './tourney-list-item.props'
 
@@ -68,12 +69,9 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             </View>
 
             <View style={styles.BuyInContainer}>
-              <Text style={[styles.ContentText, styles.ContentLineHeight, styles.BuyIn]}>Buy-in:</Text>
+              <Text style={[styles.ContentText, styles.ContentLineHeight, styles.BuyIn]}>{translate('tourney.buyIn')}</Text>
               <View style={styles.BuyInWrapper}>
-                <CustomImage
-                  style={[styles.ContentIcon, styles.ContentIconPosition]}
-                  source={images['image_cash_games_buyIn_icon']}
-                />
+                <CustomImage style={[styles.ContentIcon, styles.ContentIconPosition]} source={images['image_cash_games_buyIn_icon']} />
                 <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
                   {convertNumberToCommasKLC(buyIn, true, false, true)}
                 </Text>
@@ -99,20 +97,21 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         <View
           style={[
             styles.RegistrationTextContainer,
-            { backgroundColor: Presets[status]?.backgroundColor || Presets[0].backgroundColor },
+            { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
           ]}
         >
-          <Text style={styles.RegistrationText}>{Presets[status]?.registrationAvailability || Presets[0].registrationAvailability}</Text>
+          <Text style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</Text>
           <View style={styles.ArrowWrapper}>
             <View style={styles.Arrow} hitSlop={styles.ArrowPosition} />
           </View>
         </View>
       </View>
-      {featured && <View style={styles.GameTypeBadge}>
-        <View style={styles.RibbonLower} />
-        <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
-        <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
-      </View>
+      {
+        featured && <View style={styles.GameTypeBadge}>
+          <View style={styles.RibbonLower} />
+          <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
+          <Text style={[styles.Ribbon, styles.FeaturedText]}>{translate('tourney.featured')}</Text>
+        </View>
       }
     </CardView>
   )

@@ -1,15 +1,10 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { GestureResponderEvent, Text, View } from 'react-native'
 import { styles } from './sng-list-item.styles'
-import Presets from '../../../../components/tourney-list-item/tourney-list-item.presets'
+
 import { CardView, CustomImage, LinearGradientProgress } from '@components'
-import {
-  Device,
-  convertNumberToCommasKLC,
-  images,
-  getSplitDateTime,
-  getDateDiffInMiliseconds, getMillis, DATE_FORMAT,
-} from '@utils'
+import { TourneyListPresets, TOURNEY_LIST_STATUS } from '@constants'
+import { Device, convertNumberToCommasKLC, images, getSplitDateTime, getDateDiffInMiliseconds, getMillis, DATE_FORMAT } from '@utils'
 import { colors } from '@theme'
 
 export interface SngListItemProps {
@@ -119,10 +114,10 @@ const SngListItemComponent: Component<SngListItemProps> = (
         <View
           style={[
             styles.RegistrationTextContainer,
-            { backgroundColor: Presets[preset]?.backgroundColor || Presets[0].backgroundColor },
+            { backgroundColor: TourneyListPresets[preset]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
           ]}
         >
-          <Text style={styles.RegistrationText}>{Presets[preset]?.registrationAvailability || Presets[0].registrationAvailability}</Text>
+          <Text style={styles.RegistrationText}>{TourneyListPresets[preset]?.registrationAvailability || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</Text>
           <View style={styles.ArrowWrapper}>
             <View
               style={styles.Arrow}
