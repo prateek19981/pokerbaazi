@@ -57,8 +57,8 @@ export const useGameSharedComponents = function() {
     tabs: useRef<Tabs>(null),
     commonModal: useRef<Modal>(null),
     buyIn: useRef<Modal>(null),
-    desk: useRef(new Array(3).map((_, i) => null)),
-    background: useRef(new Array(3).map((_, i) => null))
+    desk: useRef(new Array(3).fill(null)),
+    background: useRef(new Array(3).fill(null))
   }
 
   const modals = useMemo(() => (
@@ -71,7 +71,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
     </>
   ), [])
