@@ -213,7 +213,7 @@ PODS:
     - GoogleUtilities/Logger
   - GTMSessionFetcher/Core (1.6.1)
   - hermes-engine (0.7.2)
-  - hyper-sdk-react (2.0.15):
+  - hyper-sdk-react (2.0.19):
     - HyperSDK (= 2.0.43)
     - React
   - HyperSDK (2.0.43):
@@ -1057,7 +1057,7 @@ SPEC CHECKSUMS:
   GoogleUtilities: 45dbb24a7f351d69d0a601482b39ad6c32e30dab
   GTMSessionFetcher: 36689134877faeb055b27dfa4ccc9ceaa42e029e
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
-  hyper-sdk-react: 7a2056390f88fb03e24570f8843fa811fdb1c727
+  hyper-sdk-react: 6622ea0df37cf89fed2f5c60efb7f75eece031ce
   HyperSDK: fa9dfc70b3c139d9e92ec948d82e43b771ae739b
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
