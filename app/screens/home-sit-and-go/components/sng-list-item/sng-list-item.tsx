@@ -62,7 +62,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
 
   const progress = (totalPlayersCount / tournamentMaxPlayers) * 100
 
-  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(startTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
+  const timeDifference = +startTime - +new Date()
   const [remainsDays, remainsHours, remainsMins] = (startTime)
     ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []

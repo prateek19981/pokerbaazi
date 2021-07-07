@@ -79,6 +79,7 @@ const rootStoreProps = {
   HomeCashGamesGroupsStore: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
+  HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
 
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
   BalanceStore: types.optional(BalanceModel, BalanceStoreData),
@@ -102,7 +103,6 @@ const rootStoreProps = {
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeTourneysList: types.optional(HomeTourneyListModel, {}),
-  HomeSitAndGoList: types.optional(HomeSitAndGoListModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
