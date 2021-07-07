@@ -96,6 +96,7 @@ const ChatItem = memo((props: ChatItemProps) => {
   const opacity = useRef(new Animated.Value(0)).current
   let isSwiped = useRef(false).current
   const animatedCircularRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
 
   const onGestureEvent = useRef(({ nativeEvent }) => {
     if (nativeEvent.translationX > 0) {
@@ -186,19 +187,37 @@ const ChatItem = memo((props: ChatItemProps) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity
                     activeOpacity={0.6}
-                    onPress={() =>
-                      AudioRecorder.onStartPlay(path, (duration, position, msg) => {
-                        console.log(msg, 'msg')
-                        if (path === msg) {
-                          animatedCircularRef.current &&
-                            animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
+                    onPress={() => {
+                      if (AudioRecorder.path === path) {
+                        if (playing) {
+                          AudioRecorder.onPausePlay()
+                          setPlaying(false)
+                        } else {
+                          AudioRecorder.onResumePlay()
+                          setPlaying(true)
                         }
-                      })
-                    }
+                      } else {
+                        setPlaying(true)
+                        AudioRecorder.onStartPlay(path, (duration, position, msg) => {
+                          if (path === msg) {
+                            animatedCircularRef.current &&
+                            animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
+                            if (duration === position) {
+                              setPlaying(false)
+                            }
+                          }
+                        })
+                      }
+
+                    }}
                     style={styles.CircularWrapper}
                   >
                     <View style={styles.MusicControlButton}>
-                      <CustomImage source={images['image_play_icon']} style={styles.MusicControlIcon} />
+                      <CustomImage
+                        source={playing ? images['image_pause_icon'] : images['image_play_icon']}
+                        style={styles.MusicControlIcon}
+                        resizeMode={'contain'}
+                      />
                     </View>
                     <CircularProgress
                       size={28}
@@ -213,9 +232,7 @@ const ChatItem = memo((props: ChatItemProps) => {
                       backgroundColor={colors.palette.whiteO1}
                     />
                   </TouchableOpacity>
-                  <View
-                    style={styles.DurationText}
-                  >
+                  <View style={styles.DurationText}>
                     <Text style={{ fontSize: 10 }}>5s</Text>
                   </View>
                 </View>

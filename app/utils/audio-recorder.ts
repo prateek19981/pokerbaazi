@@ -6,9 +6,11 @@ const MAX_RECORD_TIME = 10500
 class Recorder {
   audioRecorderPlayer: AudioRecorderPlayer
   playing: boolean
+  path: string | null
   constructor() {
     this.audioRecorderPlayer = new AudioRecorderPlayer()
     this.playing = false
+    this.path = null
   }
 
   onStopRecord = async () => {
@@ -43,6 +45,7 @@ class Recorder {
   onStopPlay = async () => {
     console.log('onStopPlay')
     this.playing = false
+    this.path = null
     this.audioRecorderPlayer.stopPlayer()
     this.audioRecorderPlayer.removePlayBackListener()
   }
@@ -53,6 +56,7 @@ class Recorder {
     }
     const msg = await this.audioRecorderPlayer.startPlayer(path)
     this.playing = true
+    this.path = path
     this.audioRecorderPlayer.addPlayBackListener(e => {
       const data = {
         currentPositionSec: e.currentPosition,
