@@ -1,5 +1,6 @@
 import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
+import { Device } from '@utils'
 
 function getMessage(msg, username) {
   const messageData = msg.split('::')
@@ -13,8 +14,10 @@ function getMessage(msg, username) {
       path: ''
     }
   } else if (messageData[1]?.includes('voice')) {
-    const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.mp4`
-    RNFS.writeFile(path, messageData[1]?.split(':')?.[1], 'base64').then((res) => { console.log('Done') })
+    // Extension need to come from socket
+    const extension = Device.isIOS ? 'm4a' : 'mp4'
+    const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.${extension}`
+    RNFS.writeFile(path, messageData[1]?.split(':')?.[1], 'base64').then(() => { console.log('Done') }).catch((err) => { console.log(err) })
     return {
       message: '',
       replyUsername: '',
@@ -39,7 +42,6 @@ function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null }
   const { message = '', replyUsername = '', replyMessage = '', path = '' } = getMessage(source.message, source.userName)
-  console.log(path, 'as')
   result.username = this.parseString(source.userName)
   result.message = this.parseString(message)
   result.replyUsername = this.parseString(replyUsername)
@@ -56,9 +58,7 @@ function processChatMessages(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { chatMessage: { }, gameHandId: null, timestamp: 0 }
 
-  const chatMessage = chatMessageInfo.call(this, response)
-
-  result.chatMessage = chatMessage
+  result.chatMessage = chatMessageInfo.call(this, response)
   result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = null
 
@@ -88,6 +88,7 @@ async function sendChatMessage(this: TableConnector, message: string) {
         triggerAction: 'ChatMessageResponse',
         processMethod: processChatMessages,
       }],
+      10000
     )
     return response.ChatMessageResponse
   } catch (e) {

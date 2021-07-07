@@ -1,6 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import {
-  Alert,
   Animated,
   Easing,
   Keyboard,
@@ -131,6 +130,30 @@ const ChatItem = memo((props: ChatItemProps) => {
       isSwiped = false
     }
   }).current
+
+  const onAudioClick = async () => {
+    if (AudioRecorder.path === path) {
+      if (playing) {
+        AudioRecorder.onPausePlay()
+        setPlaying(false)
+      } else {
+        AudioRecorder.onResumePlay()
+        setPlaying(true)
+      }
+    } else {
+      setPlaying(true)
+      const filePath = Device.isIOS ? `file://${path}` : path
+      AudioRecorder.onStartPlay(filePath, (duration, position, msg) => {
+        if (filePath === msg) {
+          animatedCircularRef.current &&
+          animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
+          if (duration === position) {
+            setPlaying(false)
+          }
+        }
+      })
+    }
+  }
   return (
     <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={onHandlerStateChange}>
       <LongPressGestureHandler
@@ -187,29 +210,7 @@ const ChatItem = memo((props: ChatItemProps) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity
                     activeOpacity={0.6}
-                    onPress={() => {
-                      if (AudioRecorder.path === path) {
-                        if (playing) {
-                          AudioRecorder.onPausePlay()
-                          setPlaying(false)
-                        } else {
-                          AudioRecorder.onResumePlay()
-                          setPlaying(true)
-                        }
-                      } else {
-                        setPlaying(true)
-                        AudioRecorder.onStartPlay(path, (duration, position, msg) => {
-                          if (path === msg) {
-                            animatedCircularRef.current &&
-                            animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
-                            if (duration === position) {
-                              setPlaying(false)
-                            }
-                          }
-                        })
-                      }
-
-                    }}
+                    onPress={onAudioClick}
                     style={styles.CircularWrapper}
                   >
                     <View style={styles.MusicControlButton}>
@@ -272,7 +273,6 @@ const PokerModalChatComponent = memo(
     const audioTimerRef = useRef(null)
     const audioContainerRef = useRef(null)
     const textContainerRef = useRef(null)
-    const recordTimer = useRef(null)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
@@ -396,7 +396,6 @@ const PokerModalChatComponent = memo(
       if (replyInfo.current) {
         message = `::replyUsername:${replyInfo.current.replyUsername}::replyMessage:${replyInfo.current.replyMessage}::message:${message}`
       }
-      console.log(message)
       await onSendPress(message)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
@@ -585,12 +584,6 @@ const PokerModalChatComponent = memo(
       inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
       replyInfo.current = null
     }
-    //
-    // const onClickReportAbuse = () => {
-    //   msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
-    //   inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
-    //   replyInfo.current = null
-    // }
 
     const renderItem = useRef(({ item }) => {
       const { avatarId, username: name, message, replyMessage, replyUsername, path } = item
@@ -608,6 +601,67 @@ const PokerModalChatComponent = memo(
           path={path}
         />
       )
+    }).current
+
+    const onDeleteAudio = useRef(() => {
+      AudioRecorder.onStopRecord()
+      audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: '00:00' })
+      audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'none' })
+
+      textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'flex' })
+      Animated.parallel([
+        Animated.timing(iconTranslateX, {
+          toValue: 0,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(iconOpacity, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(width, {
+          toValue: Device.horizontalScale(200),
+          duration: 500,
+          useNativeDriver: false,
+        }),
+      ]).start()
+    }).current
+
+    const onSendAudio = useRef(async () => {
+      AudioRecorder.onStopRecord()
+      const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
+      const fileSuffix = Device.isIOS ? '//' : '///'
+      const path = `file:${fileSuffix}${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
+      const data = await RNFS.readFile(path, 'base64')
+      onSendPress(`::voice:${data}`)
+    }).current
+
+    const onLongPressAudioRecord = useRef(() => {
+      textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'none' })
+      audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'flex' })
+      AudioRecorder.onStartRecord(time => {
+        const _time = parseInt(`${time / 1000}`)
+        const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
+        audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })
+      })
+      Animated.parallel([
+        Animated.timing(iconTranslateX, {
+          toValue: 100,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(iconOpacity, {
+          toValue: 0,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(width, {
+          toValue: Device.horizontalScale(280),
+          duration: 500,
+          useNativeDriver: false,
+        }),
+      ]).start()
     }).current
 
     const listEmptyComponent = useRef(() => (
@@ -683,40 +737,17 @@ const PokerModalChatComponent = memo(
           </View>
           <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
             <View
-              style={{ display: 'none', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+              style={styles.AudioContainer}
               ref={audioContainerRef}
             >
               <TouchableOpacity
                 style={{ marginLeft: 10 }}
                 activeOpacity={0.5}
-                onPress={() => {
-                  AudioRecorder.onStopRecord()
-                  audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: '00:00' })
-                  audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'none' })
-
-                  textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'flex' })
-                  Animated.parallel([
-                    Animated.timing(iconTranslateX, {
-                      toValue: 0,
-                      duration: 500,
-                      useNativeDriver: true,
-                    }),
-                    Animated.timing(iconOpacity, {
-                      toValue: 1,
-                      duration: 500,
-                      useNativeDriver: true,
-                    }),
-                    Animated.timing(width, {
-                      toValue: Device.horizontalScale(200),
-                      duration: 500,
-                      useNativeDriver: false,
-                    }),
-                  ]).start()
-                }}
+                onPress={onDeleteAudio}
               >
                 <CustomImage source={images['image_bin']} style={{ width: 40, height: 40 }} />
               </TouchableOpacity>
-              <Text style={{ width: '60%' }}>-----------------</Text>
+              <Text style={{ width: '55%', color: colors.palette.blue82 }}>---------------------</Text>
               <TextInput
                 ref={audioTimerRef}
                 editable={false}
@@ -726,13 +757,7 @@ const PokerModalChatComponent = memo(
               />
               <TouchableOpacity
                 style={{ marginLeft: 10 }}
-                onPress={async () => {
-                  AudioRecorder.onStopRecord()
-                  const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
-                  const path = `file:///${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
-                  const data = await RNFS.readFile(path, 'base64')
-                  onSendPress(`::voice:${data}`)
-                }}
+                onPress={onSendAudio}
               >
                 <AnimatedFastImage
                   source={images['image_send_button']}
@@ -756,37 +781,10 @@ const PokerModalChatComponent = memo(
                 underlineColorAndroid={null}
                 multiline={true}
               />
-              <View style={{ flexDirection: 'row', alignItems: 'center', position: 'absolute', right: 0 }}>
+              <View style={styles.SendMsgIconContainer}>
                 <TouchableOpacity
-                  style={{ position: 'absolute', right: 0, zIndex: iconOpacity }}
-                  onLongPress={() => {
-                    textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'none' })
-                    audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'flex' })
-                    AudioRecorder.onStartRecord(time => {
-                      console.log(time, 'time')
-                      const _time = parseInt(`${time / 1000}`)
-                      const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
-                      console.log(_time, '_time')
-                      audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })
-                    })
-                    Animated.parallel([
-                      Animated.timing(iconTranslateX, {
-                        toValue: 100,
-                        duration: 500,
-                        useNativeDriver: true,
-                      }),
-                      Animated.timing(iconOpacity, {
-                        toValue: 0,
-                        duration: 500,
-                        useNativeDriver: true,
-                      }),
-                      Animated.timing(width, {
-                        toValue: Device.horizontalScale(280),
-                        duration: 500,
-                        useNativeDriver: false,
-                      }),
-                    ]).start()
-                  }}
+                  style={{ position: 'absolute', right: 0, zIndex: parseInt(JSON.stringify(iconOpacity)) }}
+                  onLongPress={onLongPressAudioRecord}
                 >
                   <AnimatedFastImage
                     source={images['image_audio_note']}
@@ -799,8 +797,7 @@ const PokerModalChatComponent = memo(
                   style={{
                     position: 'absolute',
                     right: 4,
-
-                    zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
+                    zIndex: parseInt(JSON.stringify(Animated.subtract(1, Animated.multiply(iconOpacity, 1)))),
                   }}
                 >
                   <AnimatedFastImage
@@ -962,7 +959,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }
 
   const onSendPress = useRef(async msg => {
-    // console.log(msg)
     if (msg !== '') {
       const table = store.PokerTables.activeTable
       await table.c.sendChatMessage(msg)

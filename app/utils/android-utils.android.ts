@@ -3,6 +3,7 @@ import { NativeModules, PermissionsAndroid } from 'react-native'
 export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
   READ_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+  RECORD_AUDIO: PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
 
   checkPermission: async (permission) => {
     if (await PermissionsAndroid.check(permission)) {

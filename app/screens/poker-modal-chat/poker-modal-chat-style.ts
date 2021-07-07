@@ -151,7 +151,7 @@ export const styles = StyleSheet.create({
   SendButton: {
     height: 28,
     width: 28,
-  } as ViewStyle,
+  },
 
   ChatPhrasesFooterContainer: {
     backgroundColor: colors.palette.blue012,
@@ -338,5 +338,19 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 16,
     marginLeft: 10,
+  },
+
+  AudioContainer: {
+    display: 'none',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  SendMsgIconContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
   },
 })
