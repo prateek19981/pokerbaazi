@@ -238,7 +238,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WinnerTicketImage: {
-    height: 111,
+    height: 112.5,
     width: 250,
     paddingTop: 5,
     paddingStart: 18.5,
