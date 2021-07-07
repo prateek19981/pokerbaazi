@@ -229,6 +229,8 @@
     "addCashExpiryOfferCode": "Offer Code has been expired",
     "addCashOfferCodeNotStarted": "Offer Code not started yet",
     "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times",
+    "getStoreDetailsFailed":  "Unable to fetch details. Please try again or contact support",
+    "getHistoryDetailsFailed":  "Unable to fetch details. Please try again or contact support",
     "cashierTdsCertificateDownload": "TDS Certificate Download",
     "cashierTdsCertificateDownloadSubtext": "You can download your TDS certificate here",
     "otpExpired": "Your otp has been expired. Please try again after some time",

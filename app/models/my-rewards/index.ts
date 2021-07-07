@@ -1,4 +1,4 @@
-import MyRewardsModel from './my-rewards-store'
+import { MyRewardsModel } from './my-rewards-store'
 
 export { MyRewardsModel }
 

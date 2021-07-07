@@ -1,161 +1,169 @@
-import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
+import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   BaseContainer: {
-    flex: 1,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
-  Container: {
-    justifyContent: 'center',
-    paddingTop: 10,
-    flex: 1,
+    flexGrow: 1,
+    backgroundColor: colors.palette.grayF9,
   } as ViewStyle,
 
-  MainContainer: {
-    flex: 1,
+  FilterButtons: {
+    paddingHorizontal: 20,
+    marginTop: 10,
+    marginBottom: 11
+  } as ViewStyle,
+
+  ListContentContainer: {
+    flexGrow: 1,
+    marginTop: 10,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   HistoryContainer: {
-    marginVertical: 8,
-    marginHorizontal: 20,
-  } as ViewStyle,
-
-  TopContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingVertical: 8,
-    borderBottomEndRadius: 8,
-    borderBottomStartRadius: 8,
-    borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
+    marginTop: 12,
+    height: 94,
   } as ViewStyle,
 
   HistoryHeader: {
     flex: 1,
     flexDirection: 'row',
-    paddingHorizontal: 8,
-    marginHorizontal: 8,
+    paddingHorizontal: 9,
+    alignItems: 'center',
     justifyContent: 'space-between',
-  } as ViewStyle,
-
-  ReferenceText: {
-    color: colors.palette.greyFC,
-    textAlign: 'left',
-    fontSize: 12,
-    lineHeight: 17,
-  } as TextStyle,
-
-  DateTimeHeader: {
-    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyEB,
   } as ViewStyle,
 
   DateText: {
-    color: colors.palette.greyB3,
+    color: colors.palette.greyFC,
     fontSize: 10,
-    lineHeight: 15,
-    textAlign: 'right',
-    marginRight: 6,
+    lineHeight: 12,
   } as TextStyle,
 
-  TimeHeaderText: {
+  StatusHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 2
+  } as ViewStyle,
+
+  StatusToText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 12,
+    marginRight: 3,
+  } as TextStyle,
+
+  StatusTextContainer: {
+    width: 55,
+    height: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 2,
+    borderWidth: 1,
+  } as ViewStyle,
+
+  MemberShipStatusGradient: {
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  StatusText: {
+    fontFamily: fonts.medium,
     color: colors.palette.greyB3,
     fontSize: 10,
-    lineHeight: 15,
+    lineHeight: 13,
     paddingLeft: 2,
   } as TextStyle,
 
-  HistoryDetailText: {
-    color: colors.palette.grey9B,
-    fontSize: 10,
-    lineHeight: 15,
-    textAlign: 'left',
-  } as TextStyle,
-
   HistoryBody: {
+    flex: 1.5,
     flexDirection: 'column',
-    marginHorizontal: 16,
     backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    paddingVertical: 8,
+    overflow: 'hidden',
+    borderRadius: 8
   } as ViewStyle,
 
   HistoryBodyContainer: {
+    flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-  } as ViewStyle,
-
-  DescriptionText: {
-    color: colors.palette.black00,
-    textAlign: 'left',
-    fontSize: 14,
-    lineHeight: 17,
-  } as TextStyle,
-
-  NoHistoryContainer: {
     alignItems: 'center',
+    paddingHorizontal: 9
   } as ViewStyle,
 
-  FooterLoader: {
-    marginTop: 20,
-    alignItems: 'center',
-  } as ViewStyle,
-
-  Header: {
-    marginBottom: 4,
-  },
-
-  Row: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  ButtonContainer: {
-    marginLeft: 10,
-    marginTop: 7,
-  } as ViewStyle,
-
-  ButtonBackground: {
-    borderRadius: 6,
-    overflow: 'hidden',
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  ButtonBackgroundChecked: {
-    borderColor: colors.palette.blue04,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  ButtonBorder: {
-    borderWidth: 1,
-    borderRadius: 6.35,
-    borderColor: colors.palette.grey9E,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 7,
-  } as ViewStyle,
-
-  ButtonBorderChecked: {
-    borderColor: colors.palette.blue04,
-  } as ViewStyle,
-
-  TableButtonTitle: {
+  DescriptionText1: {
     fontFamily: fonts.regular,
-    color: colors.palette.grey9E,
-    lineHeight: 17,
+    color: colors.palette.blackFF,
     fontSize: 12,
-    marginVertical: 5,
+    lineHeight: 14,
   } as TextStyle,
 
-  ButtonTitleChecked: {
-    color: colors.palette.blue04,
-  } as TextStyle,
-
-  IconContainer: {
-    width: 16,
+  RightComponent: {
+    alignItems: 'flex-end'
   } as ViewStyle,
 
-  TableRoundButton: {
-    marginLeft: 0,
-  },
+  RewardsPointsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 21,
+    width: 64,
+    height: 25,
+    backgroundColor: colors.palette.blueEB,
+  } as ViewStyle,
+
+  DiamondIcon: {
+    width: 14,
+    height: 11,
+  } as ImageStyle,
+
+  ClaimBenefitsIcon: {
+    width: 17,
+    height: 17
+  } as ImageStyle,
+
+  DescriptionText2: {
+    marginLeft: 4,
+    fontFamily: fonts.bold,
+    color: colors.palette.blackFF,
+    fontSize: 12,
+    lineHeight: 14,
+  } as TextStyle,
+
+  ConsumedRewardPointsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ConsumedRewardPoints: {
+    marginRight: 4,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.blackFF
+  } as TextStyle,
+
+  ProductConsumed: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.blue04
+  } as TextStyle,
+
+  BalanceType: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 12,
+    color: colors.palette.grey9E
+  } as TextStyle,
+
+  ReferenceId: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey9E
+  } as TextStyle,
+
+  ActivityIndicator: {
+    marginVertical: 20,
+  } as ViewStyle,
 
 })

@@ -23,8 +23,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
     <View style={{ flex: 1 }}>
       <ScreenHeader
         title={'Invite & Earn'}
-        showUserAvatar={authDetails.isLoggedIn}
-        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
       />
       <View style={{ flex: 1, height: 43 }}>
         <ReferralTopNavigator {...props}/>

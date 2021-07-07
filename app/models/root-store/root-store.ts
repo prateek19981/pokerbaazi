@@ -86,7 +86,7 @@ const rootStoreProps = {
   DashboardStore: types.optional(DashboardModel, DashboardStoreData),
   GamingHistoryStore: types.optional(GamingHistoryModel, GamingHistoryData),
   LockedAmountStore: types.optional(LockedAmountModel, LockedAmountStoreData),
-  MyRewardStore: types.optional(MyRewardsModel, MyRewardsData),
+  MyRewardStore: types.optional(MyRewardsModel, {}),
   PaymentStore: types.optional(PaymentModel, PaymentStoreData),
   PokerInsuranceStore: types.optional(PokerInsuranceModel, PokerInsuranceData),
   PromoCardStore: types.optional(PromoCardModel, PromoCardStoreData),

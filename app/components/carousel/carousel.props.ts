@@ -91,4 +91,10 @@ export interface CarouselProps {
    * Shows does carousel should be looped
    */
   loop?: boolean
+
+  /**
+   * Make inactive card clickable
+   */
+  inactiveClickable?: boolean
+
 }

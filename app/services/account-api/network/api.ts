@@ -72,7 +72,14 @@ import { GetAppConfig } from '../api-invokes/get-app-config'
 import { GetAppSpecialSeries } from '../api-invokes/get-app-special-series'
 import { GetAppMaintenanceStatus } from '../api-invokes/get-app-maintenance-status'
 import { GetAppInfo } from '../api-invokes/get-app-info'
+import { GetMyRewardsStoreCategories } from '../api-invokes/get-my-rewards-store-categories'
+import { GetMyRewardsStoreProducts } from '../api-invokes/get-my-rewards-store-products'
+import { GetMyRewardsHistoryCategories } from '../api-invokes/get-my-rewards-history-categories'
+import { GetMyRewardsHistoryTransacations } from '../api-invokes/get-my-rewards-history-transactions'
+import { PostRewardClaimDetails } from '../api-invokes/post-reward-claim-details'
 import { GetTdsCertificate } from '../api-invokes/tds-certificate'
+import { GetMyRewardStatusBenifitData } from '../api-invokes/get-my-reward-status-benifit-data'
+import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
 
 /**
  * Manages all requests to the API.
@@ -226,6 +233,55 @@ export class Api {
    */
   static async getMyRewards() {
     return new GetMyRewards().invoke()
+  }
+
+  /**
+   * Post rewards user claimed using axios
+   */
+  static async postRewardClaimDetails(payload) {
+    return new PostRewardClaimDetails().invoke(payload)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsStoreProducts(params) {
+    return new GetMyRewardsStoreProducts().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsStoreCategories() {
+    return new GetMyRewardsStoreCategories().invoke()
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsStoreAddressModalStates(params) {
+    return new GetMyRewardsStoreAddressModalStates().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardStatusBenifitData(params) {
+    return new GetMyRewardStatusBenifitData().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsHistoryTransacations(params) {
+    return new GetMyRewardsHistoryTransacations().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsHistoryCategories() {
+    return new GetMyRewardsHistoryCategories().invoke()
   }
 
   /**
