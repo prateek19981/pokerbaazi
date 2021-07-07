@@ -11,8 +11,8 @@ import { LobbyType } from '../../../../models/constants'
 
 const filters = [
   { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
-  { title: 'lowBuyIn', name: 'Low (< ₹100)', key: 'lowBuyIn' },
-  { title: 'midBuyIn', name: 'Mid (₹100-500)', key: 'midBuyIn' },
+  { title: 'lowBuyIn', name: 'Low (<= ₹100)', key: 'lowBuyIn' },
+  { title: 'midBuyIn', name: 'Mid (₹101-500)', key: 'midBuyIn' },
   { title: 'highBuyIn', name: 'High (> ₹500)', key: 'highBuyIn' },
 ]
 

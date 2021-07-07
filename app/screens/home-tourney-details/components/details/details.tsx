@@ -3,8 +3,17 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Tooltip } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '@utils'
+import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getMillis,
+  images,
+  getDateDiffInMiliseconds,
+  getSplitDateTime,
+  getTimeInHMS,
+  Device,
+} from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -67,6 +76,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     tourneyEndTime,
     dealMakingEnabled,
     dealMakingContinue,
+    isSng,
+    remainingPlayersCount = 0,
+    tournmentMaxEntries,
     isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
@@ -167,6 +179,19 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
   )
 
+  const getSpotText = () => {
+    if (+status === 8) {
+      return `${remainingPlayersCount} spots left`
+    } else if (+status === 1) {
+      return `Starts when ${remainingPlayersCount} players join`
+    } else if (+status === 3) {
+      const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
+      const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
+      return `Running since ${hrs}${mins}`
+    }
+    return ''
+  }
+
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       {dealMakingEnabled && <View style={styles.DealBadgeContainer}>
@@ -187,30 +212,44 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           </View>
         </Tooltip>
       </View>}
-
-      <View style={styles.TimeContentContainer}>
-        <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
-        <View style={styles.RowContainer}>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
-            <Text style={styles.TimeName}>DAYS</Text>
-          </View>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeHourText}>{getInFormat(remainsHours)}</Text>
-            <Text style={styles.TimeName}>HOURS</Text>
-          </View>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
-            <Text style={styles.TimeName}>MINUTES</Text>
+      {isSng ? (
+        <View style={styles.ProgressContainer}>
+          <LinearGradientProgress
+            width={Device.screenWidth - 80}
+            progress={((tournmentMaxEntries - remainingPlayersCount) / tournmentMaxEntries) * 100}
+            startColor={colors.palette.orangeE62}
+            endColor={colors.palette.red103}
+          />
+          <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+            <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
+            <Text style={styles.EntryTitle}>{`${(tournmentMaxEntries - remainingPlayersCount)}/${tournmentMaxEntries}`}</Text>
           </View>
         </View>
-        <View style={styles.TimeBottomContainer}>
-          <View style={styles.TimeCircleRed} />
-          <Text style={styles.TimeTitle}>
-            {timeTitle}
-          </Text>
+      ) : (
+        <View style={styles.TimeContentContainer}>
+          <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
+          <View style={styles.RowContainer}>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
+              <Text style={styles.TimeName}>DAYS</Text>
+            </View>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeHourText}>{getInFormat(remainsHours)}</Text>
+              <Text style={styles.TimeName}>HOURS</Text>
+            </View>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
+              <Text style={styles.TimeName}>MINUTES</Text>
+            </View>
+          </View>
+          <View style={styles.TimeBottomContainer}>
+            <View style={styles.TimeCircleRed} />
+            <Text style={styles.TimeTitle}>
+              {timeTitle}
+            </Text>
+          </View>
         </View>
-      </View>
+      )}
       <View style={styles.RowContainer}>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>{currentLevelLabel}</Text>

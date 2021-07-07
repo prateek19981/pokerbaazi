@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { Animated, View } from 'react-native'
 import { styles } from './linear-gradint-progress.styles'
 import Svg, { LinearGradient, Rect, Stop } from 'react-native-svg'
@@ -10,7 +10,7 @@ interface LinearGradientProgressProps {
   endColor: string
 }
 
-export const LinearGradientProgress: LinearGradientProgressProps = (props) => {
+export const LinearGradientProgress: React.FunctionComponent<LinearGradientProgressProps> = (props) => {
   const { progress, width, startColor, endColor } = props
 
   // const animatedWidth = useRef(new Animated.Value(0)).current

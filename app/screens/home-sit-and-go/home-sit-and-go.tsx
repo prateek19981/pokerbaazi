@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
-import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-sit-and-go.styles'
 import { AppHaptics, Device, images } from '@utils'
 import { useStores } from '@models'
@@ -69,7 +68,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   const store = useStores()
   const tooltipRef = useRef(null)
   const { isLoading, isFailed, filteredList, setShowSngLoader, showSngLoader, filterDetails } = store.HomeSitAndGoList
-  const tournamentBanners = store?.AppConfigStore?.tournamentList
+  const tournamentBanners = store?.AppConfigStore?.sitAndGoList
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -198,7 +197,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
-      <TinyCarousel tournamentBanners={tournamentBanners} />
+      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
       <>
         {isFailed
           ? <GenericErrorLottie

@@ -74,7 +74,13 @@ const SngListComponent: Component<SngListProps> = props => {
                 },
               })
             }}
-            showTicket={true}
+            timerTournament={item.timerTournament}
+            speed={item.speed}
+            firstRankPrize={item.firstRankPrize}
+            gameId={item.gameId}
+            isEntryTicket={item.isEntryTicket}
+            isPrizeTicket={item.isPrizeTicket}
+            prizeTicketsCount={item.prizeTicketsCount}
           />
           : getSectionTitle(item.itemType)
         }

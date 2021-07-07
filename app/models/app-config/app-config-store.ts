@@ -6,6 +6,7 @@ const DefaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
 export const AppConfigData = {
   tournamentList: [],
+  sitAndGoList: [],
   freerollList: [],
   privateTablesList: [],
   cashGamesList: [],
@@ -20,6 +21,7 @@ export const AppConfigData = {
 export const AppConfigModel = types
   .model('AppConfig', {
     tournamentList: types.maybe(types.frozen()),
+    sitAndGoList: types.maybe(types.frozen()),
     freerollList: types.maybe(types.frozen()),
     privateTablesList: types.maybe(types.frozen()),
     cashGamesList: types.maybe(types.frozen()),
@@ -35,6 +37,7 @@ export const AppConfigModel = types
       try {
         const response = yield Api.getAppConfig()
         self.tournamentList = response?.msg?.tournamentList
+        self.sitAndGoList = response?.msg?.cashGamesList
         self.freerollList = response?.msg?.freerollList
         self.privateTablesList = response?.msg?.privateTablesList
         self.cashGamesList = response?.msg?.cashGamesList

@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
   ShadowWrapper: {
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 127
+    height: 127,
   } as ViewStyle,
 
   ContentPadding: {
@@ -111,10 +111,21 @@ export const styles = StyleSheet.create({
   GameTypeBadge: {
     position: 'absolute',
     top: 0,
-    left: -15,
+    left: 30,
     zIndex: 2,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.redCDD,
+    height: 17,
+    width: 64,
+    justifyContent: 'center',
+    borderRadius: 2
   } as ViewStyle,
+
+  GameTypeBadgeText: {
+    textAlign: 'center',
+    color: colors.palette.greyD4D,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 
   FeaturedText: {
     lineHeight: 8,
@@ -185,6 +196,12 @@ export const styles = StyleSheet.create({
     height: 20,
   } as ViewStyle,
 
+  TicketAlignment: {
+    marginTop: -3,
+    marginLeft: 5,
+    marginRight: 5
+  } as ViewStyle,
+
   PlayerIcon: {
     width: 14,
     height: 14,
@@ -208,6 +225,12 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     color: colors.palette.greyD4D,
+  } as TextStyle,
+
+  ToolTipText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
   } as TextStyle,
 
   ContentText: {
@@ -276,4 +299,61 @@ export const styles = StyleSheet.create({
     padding: 3,
     transform: [{ rotate: '-45deg' }],
   } as TextStyle,
+
+  ToolTipContainer: {
+    display: 'none',
+    position: 'absolute',
+    top: 17,
+    left: -5,
+    width: 130,
+    borderRadius: 5,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.palette.black,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 2.84,
+    elevation: 4.5,
+    padding: 6,
+    paddingBottom: 0,
+    zIndex: 999,
+  },
+
+  ToolTipContent: {
+    width: '100%',
+    alignSelf: 'flex-start',
+  },
+
+  ToolTipArrow: {
+    display: 'none',
+    position: 'relative',
+    top: 10,
+    left: 9,
+    borderLeftWidth: 7,
+    borderRightWidth: 7,
+    borderBottomWidth: 7,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.black,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: -2,
+    },
+    shadowOpacity: 0.10,
+    shadowRadius: 1.84,
+    // elevation: 4.5,
+  },
+
+  Row: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  CenterRow: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle
 })

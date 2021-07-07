@@ -128,6 +128,8 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
             // TODO : Need to map keys from BE after deployment
+            speed: this.parseInt(0),
+            firstRankPrize: this.parseInt(1),
             isEntryTicket: this.parseBool(false),
             isPrizeTicket: this.parseBool(false),
             prizeTicketsCount: this.parseInt(0),

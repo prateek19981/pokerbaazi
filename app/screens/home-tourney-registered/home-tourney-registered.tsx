@@ -110,7 +110,13 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
               },
             })
           }}
-          showTicket={true}
+          timerTournament={item.timerTournament}
+          speed={item.speed}
+          firstRankPrize={item.firstRankPrize}
+          gameId={item.gameId}
+          isEntryTicket={item.isEntryTicket}
+          isPrizeTicket={item.isPrizeTicket}
+          prizeTicketsCount={item.prizeTicketsCount}
         />
       )
     } else {

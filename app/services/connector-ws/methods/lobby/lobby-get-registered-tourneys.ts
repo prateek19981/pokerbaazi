@@ -42,8 +42,10 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
             isSng: this.parseBool(tourney.sitAndGo),
             maxPlayers: this.parseInt(tourney.maxPlayers),
             tournamentMaxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
-            remainingPlayersCount: this.parseInt(tourney.sitAndGoRemainingPlayersCount),
             // TODO : Need to map keys from BE after deployment
+            remainingPlayersCount: this.parseInt(tourney.sitAndGoRemainingPlayersCount),
+            speed: this.parseInt(0),
+            firstRankPrize: this.parseInt(1),
             isEntryTicket: this.parseBool(false),
             isPrizeTicket: this.parseBool(false),
             prizeTicketsCount: this.parseInt(0),

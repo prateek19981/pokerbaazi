@@ -81,6 +81,7 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
             scrollViewProps={scrollViewProps}
             rowRenderer={rowRenderer}
             renderFooter={renderFooterComponent}
+            // styleOverrides={{ borderWidth: 1 }}
           />
           : isLoading
             ? <LoadProgress visible={true}/>

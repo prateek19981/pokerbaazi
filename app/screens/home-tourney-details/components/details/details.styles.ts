@@ -315,5 +315,32 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 6,
     borderTopLeftRadius: 6,
     paddingHorizontal: 5
-  } as ViewStyle
+  } as ViewStyle,
+
+  ProgressContainer: {
+    marginBottom: 25,
+    marginTop: 8,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  CenterSpacedRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  EntryTitle: {
+    color: colors.palette.grey79,
+    fontSize: 11,
+    lineHeight: 16,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TopMargin: {
+    marginTop: 5
+  } as ViewStyle,
+
+  RedText: {
+    color: colors.palette.red104
+  } as TextStyle,
 })
