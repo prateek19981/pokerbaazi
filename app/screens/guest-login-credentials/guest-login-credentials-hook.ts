@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { addLoginEvent, FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
 import { PASSWORD_EXPIRED, PHONE_NOT_VERIFIED } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {

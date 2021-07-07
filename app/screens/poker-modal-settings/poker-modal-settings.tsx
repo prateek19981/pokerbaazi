@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
 import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../models/poker-tables/poker-table-main'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -7,14 +7,9 @@ import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
 import { CashGameLobbyType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { translate } from '../../i18n'
 import { Sentry } from '@services'
-
-interface PokerModalSettingsRef {
-  show: () => void
-  hide: () => void
-}
 
 const ITEM_HEIGHT = 44
 
@@ -78,7 +73,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       preFlopSliderRef.current.setValue(copyItems[index].value)
       preFlopList.current = copyItems
     } else {
-      const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
+      const betOptionIndex = betOptionsConfig.findIndex(function(items) {
         return Number(items.value) === Number(copyItems[index].value)
       })
       betOptionsSliderRef.current.setValue(betOptionIndex + 1)
@@ -103,11 +98,6 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         return { ...item, value, label }
       } else return item
     })
-  }
-
-  const getSliderValue = (items) => {
-    const selectedItem = items.find(item => item.isSelected === true)
-    return selectedItem.value
   }
 
   const handleTableSetting = useRef(() => {
@@ -163,7 +153,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         const isLastItemIndex = (betOptionsList.current.length - 1 === index)
         const lastItemIndex = betOptionsList.current.length - 1
         if (item.isSelected) {
-          const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
+          const betOptionIndex = betOptionsConfig.findIndex(function(items) {
             return Number(items.value) === Number(item.value)
           })
           betOptionsSliderRef.current.setValue(betOptionIndex + 1)

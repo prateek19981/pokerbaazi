@@ -36,12 +36,12 @@ function processTourneyMessage(this: TableConnector, response: any) {
   } else if (messageId === 308) {
 
     // FIXME: Type cast below params - BS
-    const rank = source.rank
+    const rank = this.parseInt(source.rank)
     const prize = source.prize
     const prizeCoinTypeId = source.prizeCoinTypeId
     const winnerDetails = {
       rank,
-      amount: prize,
+      prize: prize,
       isBounty: false,
       childTournament: prizeCoinTypeId === 8
     }
@@ -70,11 +70,11 @@ function processTourneyMessage(this: TableConnector, response: any) {
       const smallBlind = convertNumberToCommasKLC(this.parseInt(source.smallBlind), true, false, true)
       const ante = convertNumberToCommasKLC(this.parseInt(source.ante), true, false, true)
       const isFinalLevelForRebuys = this.parseBool(source.isFinalLevelForRebuys)
-      const isMultiday = this.parseBool(source.isMultiday)
-      const multidayType = this.parseInt(source.multidayType)
-      const multidayFinalLevel = this.parseBool(source.multidayFinalLevel)
+      const isMultiDay = this.parseBool(source.isMultiday)
+      const multiDayType = this.parseInt(source.multidayType)
+      const multiDayFinalLevel = this.parseBool(source.multidayFinalLevel)
       const multiDayPlayersRemaining = this.parseInt(source.multiDayPlayersRemaining)
-      const multidayPlayerThreshold = this.parseInt(source.multidayPlayerThreshold)
+      const multiDayPlayerThreshold = this.parseInt(source.multidayPlayerThreshold)
 
       let headerLabel = translate(`tableTourneyMessages.normalBlindsUp`)
       if (isFinalLevelForRebuys) {
@@ -86,14 +86,14 @@ function processTourneyMessage(this: TableConnector, response: any) {
       // Multi day type 1 means it’s a level based multi day (this tournament ends at a predefined level and surviving players qualify for next tournament)
       // Multi day type 2 means it’s a percentage based multi day (in this, the tournament ends when certain number of players remain in the tournament,
       // for e.g. if it’s is configured as 10% and 1000 players play the tournaments, then tournament will end when 100 players remain)
-      // So by this definition multidayFinal will only come as true when multidayType comes as 1
-      // Because in multiday type 2 there is no level. We never know at what level the tournament will end
+      // So by this definition multiDayFinal will only come as true when multiDayType comes as 1
+      // Because in multiDay type 2 there is no level. We never know at what level the tournament will end
 
       let subMessage = ''
-      if (isMultiday && multidayType === 1 && multidayFinalLevel) {
+      if (isMultiDay && multiDayType === 1 && multiDayFinalLevel) {
         subMessage = translate(`tableTourneyMessages.multiDayLastLevel`)
-      } else if (isMultiday && multidayType === 2) {
-        subMessage = (translate(`tableTourneyMessages.multiDayPlayersRemaining`).replace('__PLAYERS_LEFT__', multiDayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multidayPlayerThreshold)
+      } else if (isMultiDay && multiDayType === 2) {
+        subMessage = (translate(`tableTourneyMessages.multiDayPlayersRemaining`).replace('__PLAYERS_LEFT__', multiDayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multiDayPlayerThreshold)
       }
 
       gameState.gameTableMessagesDetails.hideMessage = true

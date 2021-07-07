@@ -1,11 +1,11 @@
-import { useCallback, useRef, useState, useEffect } from 'react'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, SoundType } from '@utils'
+import { useCallback, useRef, useEffect } from 'react'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
-import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
@@ -100,7 +100,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   }, [tableIndex])
 
   const handleMain = useCallback((event: string, params: any) => {
-    const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
     let syncTable = false
     const prvHandId = gameState.state?.gameHandId

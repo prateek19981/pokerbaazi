@@ -16,7 +16,7 @@ import {
   MfaType,
 } from '@utils'
 import { useEffect, useState } from 'react'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'

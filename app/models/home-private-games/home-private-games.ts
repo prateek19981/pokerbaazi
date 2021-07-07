@@ -1,15 +1,13 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { HomePrivateGamesListItemModel } from './home-private-games-list-item'
 import { withEnvironment } from '../extensions/with-environment'
-import { LobbyType } from '../constants'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const HomePrivateGamesModel = types
   .model('HomePrivateGames')
   .extend(withEnvironment)
   .extend(withRootStore)
-  .volatile(self => ({
+  .volatile(() => ({
     list: [],
     maxTableCount: null,
     isLoading: true,
@@ -17,7 +15,7 @@ export const HomePrivateGamesModel = types
     isCreateTableLoading: false,
   }))
   .actions(self => ({
-    fetch: flow(function*(listType: string) {
+    fetch: flow(function*() {
       self.isLoading = true
       self.isFailed = false
       const response = yield self.env.lobbyConnector.getPrivateTableList(1)
@@ -55,7 +53,7 @@ export const HomePrivateGamesModel = types
 
     createPrivateTable: flow(function*(tableDetails) {
       if (self.list.length < self.maxTableCount) {
-        const { gameType, bigBlind, gameId, maxBuyIn, minBuyIn, players, smallBlind } = tableDetails
+        const { gameType, bigBlind, maxBuyIn, minBuyIn, players, smallBlind } = tableDetails
         self.isCreateTableLoading = true
         const response = yield self.env.lobbyConnector.createPrivateTable(gameType, bigBlind, gameType, maxBuyIn, minBuyIn, players, smallBlind)
         self.isCreateTableLoading = false

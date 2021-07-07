@@ -1,7 +1,6 @@
 import { types } from 'mobx-state-tree'
-import { SnackbarStatusType } from '../constants'
 import { translate } from '@translate'
-import { SnackbarDuration } from '../../components/toaster/constants'
+import { SnackbarDuration } from '@constants'
 
 function generateID() {
   let first: any = (Math.random() * 46656) | 0

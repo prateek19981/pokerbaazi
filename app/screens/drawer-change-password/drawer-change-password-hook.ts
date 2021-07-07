@@ -5,7 +5,7 @@ import { getSignInParams } from '@utils'
 import { translate } from '@translate'
 
 import { INVALID_TOKEN, OTP_VALIDATION, PASSWORD_VALIDATION } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useChangePassword } from '../../services/firebase-oauth/react-hooks/change-password'
 
 const ScreenID = 'ChangePassword'

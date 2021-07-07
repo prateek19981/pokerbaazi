@@ -80,8 +80,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     remainingPlayersCount = 0,
     tournmentMaxEntries,
     isEntryTicket,
-    isPrizeTicket,
-    prizeTicketsCount,
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -292,8 +290,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{prizeTicketsCount || convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
-                  {isPrizeTicket && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
               </View>

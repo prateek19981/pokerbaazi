@@ -271,6 +271,7 @@ export const palette = {
   redCDD: '#FEDCDD',
   red104: '#E10104',
   red103: '#E10103',
+  red222: '#802222',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',

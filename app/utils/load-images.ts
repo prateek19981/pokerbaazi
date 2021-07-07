@@ -36,9 +36,6 @@ export const images = {
   'image_avatar_23': getSource(require('../components/icon-avatar/assets/avatar-23.png')),
   'image_avatar_24': getSource(require('../components/icon-avatar/assets/avatar-24.png')),
   'image_avatar_25': getSource(require('../components/icon-avatar/assets/avatar-25.png')),
-  // image_thumb-slilder-gameplay': getSource(require('../components/range-slider/assets/thumb-slilder-gameplay'.png )),
-  // image_pokerbaazi-logo': getSource(require('../components/screen-blocker/assets/pokerbaazi-logo'.png )),
-  // image_bug': getSource(require('../screens/app-debug/assets/bug'.png )),
   'image_door': getSource(require('../screens/app-debug/assets/door.png')),
   'image_mode_prod': getSource(require('../screens/app-debug/assets/mode-prod.png')),
   'image_mode_stage': getSource(require('../screens/app-debug/assets/mode-stage.png')),
@@ -68,10 +65,10 @@ export const images = {
   'image_tables': getSource(require('../screens/home-tourney-details/assets/tables.png')),
   'image_user': getSource(require('../screens/home-tourney-details/assets/user.png')),
   'image_bug': getSource(require('../screens/lobby-drawer/assets/bug.png')),
-  // image_user-level': getSource(require('../screens/lobby-drawer/assets/user-level'.png )),
   'image_bounty_won': getSource(require('../screens/poker-modal-winner/assets/bounty-won-image.png')),
   'image_bounty_ko': getSource(require('../screens/poker-modal-winner/assets/bounty-knocked-out-image.png')),
   'image_tournament_rank': getSource(require('../screens/poker-modal-winner/assets/tournament-rank-image.png')),
+  'image_winner_ticket': getSource(require('../screens/poker-modal-winner/assets/winner-ticket.png')),
   'image_checkbox_icon': getSource(require('../screens/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-modal-buy-in/assets/chips.png')),
   'image_stats': getSource(require('../screens/poker-modal-stats/assets/stats.png')),
@@ -589,7 +586,7 @@ export const initImages = () => {
   if (Device.isAndroid)
     return Promise.resolve(true)
 
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     FastImage.preload(Object.values(images),
       (urls, loaded, total) => { }, // onProgress
       (urls, loaded, skipped) => { // onComplete

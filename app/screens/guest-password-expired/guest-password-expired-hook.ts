@@ -3,7 +3,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { getMessage, getSignInParams } from '@utils'
 import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useUpdatePassword } from '../../services/firebase-oauth/react-hooks/update-password'
 
 export const useUpdateExpiredPassword = () => {

@@ -22,7 +22,7 @@
     "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
-    "getProfileDetailsFailed":  "Unable to fetch details. Please try again or contact support",
+    "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "getTwoStepStatusFailed": "Unable to fetch details. Please try again or contact support",
     "updateTwoStepVerificationStatusSuccess": "Your 2FA status was updated successfully",
     "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
@@ -31,7 +31,7 @@
     "kycAlreadyCompleted": "You have already completed your kyc",
     "kycFallback": "In case of instant KYC doesn’t go through our team will manually verify",
     "successEmailVerified": "Your email address was successfully verified",
-    "emailVerificationFailed":"We could not verify your email address. Please try again or contact support",
+    "emailVerificationFailed": "We could not verify your email address. Please try again or contact support",
     "getDepositLimitDataFailed": "We could not fetch your deposit limits. Please try again or contact support",
     "increaseDepositLimitHeader": "Increase Deposit Limits",
     "increaseDepositLimitMessage": "Your current deposit limits will be increased by 2X",
@@ -219,7 +219,7 @@
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
     "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
     "cashierAccountSecurity": "Account Security",
-    "cashierAccountSecuritySubText" : "Toggle 2 step verification",
+    "cashierAccountSecuritySubText": "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
     "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
     "bankDetailFound": "Bank account details not found",
@@ -353,19 +353,19 @@
   "tourney": {
     "ticket": "Ticket",
     "announced": "Announced",
-    "register":"Register",
-    "registering":"Registering",
+    "register": "Register",
+    "registering": "Registering",
     "unregister": "Unregister",
     "started": "started",
-    "joinMyTable":"Join My Table",
+    "joinMyTable": "Join My Table",
     "lateReg": "Late Reg",
-    "observeTable":"Observe Table",
+    "observeTable": "Observe Table",
     "finished": "Finished",
-    "allotingSeat":"Alloting Seat",
+    "allotingSeat": "Alloting Seat",
     "seating": "Seating",
-    "buyChips":"Buy Chips",
+    "buyChips": "Buy Chips",
     "cancelled": "Cancelled",
-    "registered":"Registered",
+    "registered": "Registered",
     "ticketUnavailable": "Ticket unavailable",
     "featured": "FEATURED",
     "buyIn": "Buy-in",
@@ -380,7 +380,12 @@
   },
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",
-    "retry": "TRY AGAIN"
+    "retry": "TRY AGAIN",
+    "bountyWon": "BOUNTY WON",
+    "tournamentName": "TOURNAMENT NAME",
+    "time": "TIME",
+    "thanksForPlaying": "THANKS FOR PLAYING",
+    "youWon": "YOU WON"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
@@ -431,19 +436,16 @@
   },
   "apiErrorCodes": {
     "422073": {
-      "message":
-      "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
+      "message": "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
     },
     "422074": {
       "message": "oh-oh. Looks like there's no user by that name."
     },
     "422076": {
-      "message":
-      "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
     },
     "422079": {
-      "message":
-      "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
+      "message": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
     },
     "422087": {
       "message": "oh-oh. Looks like we are unable to find your domicile state."
@@ -452,8 +454,7 @@
       "message": "Relax, You've already completed your KYC."
     },
     "422101": {
-      "message":
-      "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
+      "message": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
     },
     "422117": {
       "message": "Relax, You've already submitted your address proof for KYC approval."
@@ -462,8 +463,7 @@
       "message": "Relax, You've already submitted your PAN for KYC approval."
     },
     "422119": {
-      "message":
-      "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
+      "message": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
     },
     "422120": {
       "message": "Relax, You've already submitted your bank account details for KYC approval."
@@ -480,12 +480,10 @@
       "message": "Please wait for our team to get back to you!"
     },
     "The doc type field is required": {
-      "message":
-      "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
+      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
     "The selected doc type is invalid": {
-      "message":
-      "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
+      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
     "Unprocessable: document found": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
@@ -532,5 +530,10 @@
     "The selected bank_name is invalid": {
       "message": "oh-oh. The selected bank name is invalid. Try again."
     }
+  },
+  "commonMessages": {
+    "storagePermissionDenied": "Storage permission denied. Please try again",
+    "downloadSuccess": "Downloaded Successfully",
+    "downloadFailed": "Downloaded Failed"
   }
 }

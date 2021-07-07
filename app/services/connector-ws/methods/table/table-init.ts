@@ -414,7 +414,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
       if ((this.parseFloat(prize) > 0 && prizeCoinTypeId === 1) || (this.parseString(prize) && prizeCoinTypeId === 8)) {
         showTourneyWinner = true
         gameTourneyWinnerDetails.rank = rank
-        gameTourneyWinnerDetails.amount = prize
+        gameTourneyWinnerDetails.prize = prize
         gameTourneyWinnerDetails.isBounty = false
         gameTourneyWinnerDetails.childTournament = prizeCoinTypeId === 8
 

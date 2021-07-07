@@ -1,10 +1,7 @@
 import React, { useCallback } from 'react'
-import { InteractionManager, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
+import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { palette } from '../../../theme/palette'
 import { Device } from '@utils'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 
@@ -22,7 +19,7 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 
   TestRoomId: {
-    color: palette.whiteFF,
+    color: colors.palette.whiteFF,
     marginRight: 8 * Device.tableScale,
     fontSize: 12 * Device.tableScale,
   } as TextStyle,
@@ -45,12 +42,34 @@ const styles = StyleSheet.create({
 
 export const useGameTests = function(table: PokerTableView, points, modals) {
 
-  const navigation = useNavigation()
-  const store = useStores()
+  // const navigation = useNavigation()
+  // const store = useStores()
+
+  const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal') => {
+    const gameTourneyWinnerDetails = {
+      rank: 1,
+      isBounty: false,
+      prize: '10000',
+      childTournament: false,
+      earnedBountyAmount: 10000,
+      eliminatedUsersCount: 100
+    }
+
+    if (type === 'bounty') {
+      gameTourneyWinnerDetails.isBounty = true
+
+    } else if (type === 'ticket') {
+      gameTourneyWinnerDetails.prize = 'Ticket to Test Ticket Winner - Parent on 07-07 09:00'
+      gameTourneyWinnerDetails.childTournament = true
+    }
+
+    table.c.fireAnimationEvent('table-tourney-winner-show', { gameTourneyWinnerDetails })
+  }
 
   const handleTest = useCallback(async () => {
-    points.shiftSeats(0, 0, 0)
+    // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
+    testTourneyWinner('normal')
   }, [])
 
   const renderButtons = useCallback(() => {
