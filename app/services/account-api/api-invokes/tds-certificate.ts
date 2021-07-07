@@ -22,7 +22,6 @@ export class GetTdsCertificate implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    const { response } = res
     const msg = { tdsList: [] }
 
     if (res?.response?.data?.list?.length) {
@@ -34,7 +33,7 @@ export class GetTdsCertificate implements BaseApiHandler {
         })
       })
     }
-    msg.tdsList.sort((item1, item2) => item1.quarter - item2.quarter)
+    msg.tdsList.sort((item1, item2) => item2.quarter - item1.quarter)
     return msg
   }
 }
