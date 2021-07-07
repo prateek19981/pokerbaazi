@@ -52,7 +52,8 @@ const initialState = {
   tourneyCoinType: 1,
   success: true,
   dealMakingEnabled: false,
-  dealMakingContinue: false
+  dealMakingContinue: false,
+  dealDone: false
 }
 
 export const HomeTourneyDetailsModel = types

@@ -80,6 +80,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     remainingPlayersCount = 0,
     tournmentMaxEntries,
     isEntryTicket,
+    dealDone,
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -104,6 +105,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const blindsUp = nextLevelIn > 0 ? nextLevelIn : '-'
   const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
+
+  const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -192,7 +195,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
-      {dealMakingEnabled && <View style={styles.DealBadgeContainer}>
+      {dealMakingBadgeVisible && <View style={styles.DealBadgeContainer}>
         <Tooltip
           closeOnlyOnBackdropPress={true}
           skipAndroidStatusBar={true}
@@ -205,7 +208,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
             <Text style={styles.DealBadgeText}>
-              {translate(isTourneyFinished ? 'tourney.dealDone' : 'tourney.dealApplicable')}
+              {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
             </Text>
           </View>
         </Tooltip>
