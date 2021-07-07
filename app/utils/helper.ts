@@ -1,0 +1,17 @@
+export const camelize = (str) => {
+  return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+}
+export const getDeepClone = (collectionObj) => {
+  const keys = Object.keys(collectionObj)
+  const filterObject = {}
+  if (keys.length) {
+    for (let i = 0; i < keys.length; i++) {
+      filterObject[camelize(keys[i])] = typeof (collectionObj[keys[i]]) === "object" && !Array.isArray(collectionObj[keys[i]])
+        ? getDeepClone(collectionObj[keys[i]])
+        : Array.isArray(collectionObj[keys[i]]) && collectionObj[keys[i]].length
+          ? collectionObj[keys[i]].map(item => getDeepClone(item))
+          : collectionObj[keys[i]]
+    }
+  }
+  return filterObject
+}

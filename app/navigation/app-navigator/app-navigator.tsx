@@ -9,6 +9,8 @@ import { useStores } from '@models'
 import { Device } from '@utils'
 import { IconFooter, ScreenBlocker, ActiveTableBadge } from '@components'
 
+import { config } from '@config'
+
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -68,6 +70,7 @@ import {
   LobbyWinnersModal,
   LobbyHome,
   LobbyDrawer,
+  LobbyRewards,
   LobbyWinners,
   LobbyMore,
   LockedAmountDetail,
@@ -126,7 +129,11 @@ const LobbyTabsNavigator = observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+      { config.LOBBYREWARDS_CONFIG.rewardsEnabled ? (
+        <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
+      ) : (
+        <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+      )}
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
@@ -200,6 +207,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyRegistered" component={HomeTourneyRegistered} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierOffers" component={CashierOffers} options={styles.mainScreenConfig}/>

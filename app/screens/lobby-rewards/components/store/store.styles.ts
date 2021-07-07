@@ -2,86 +2,182 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  BaseContainer: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  Container: {
+  RewardsHeadingContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 11,
+    marginTop: 14,
+    paddingHorizontal: 17,
+  } as ViewStyle,
+
+  RewardsText1: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    lineHeight: 17,
+    color: colors.palette.blackFF,
+  } as TextStyle,
+
+  RewardsText2: {
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    color: colors.palette.black5F,
+    lineHeight: 15,
+  } as TextStyle,
+
+  RewardsPointsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 10,
-    flex: 1,
+    borderRadius: 21,
+    width: 80,
+    height: 34,
+    backgroundColor: colors.palette.blueEB,
   } as ViewStyle,
 
-  NoStoreDataContainer: {
-    alignItems: 'center',
+  DiamondIcon: {
+    width: 22,
+    height: 16,
+  } as ImageStyle,
+
+  RewardsPointsText: {
+    marginLeft: 4,
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    lineHeight: 19,
+    color: colors.palette.blue04,
+  } as TextStyle,
+
+  FilterButtons: {
+    paddingHorizontal: 17,
+    marginBottom: 7,
   } as ViewStyle,
 
-  FooterLoader: {
-    marginTop: 20,
-    alignItems: 'center',
+  ListContentContainer: {
+    flexGrow: 1,
+    marginTop: 7,
+    paddingHorizontal: 17,
   } as ViewStyle,
 
-  StoreContainer: {
-    marginVertical: 8,
-    marginHorizontal: 20,
+  CardViewContainer: {
+    height: 406,
+    width: '100%',
+    borderRadius: 25,
   } as ViewStyle,
 
-  TopContainer: {
-    // flexDirection: 'row',
-    // justifyContent: 'center',
-    // paddingVertical: 8,
-    borderBottomEndRadius: 8,
-    borderBottomStartRadius: 8,
-    borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
-  } as ViewStyle,
-
-  ImageView: {
-    flex: 1,
+  BackgroundImage: {
+    height: '100%',
     width: '100%',
   } as ImageStyle,
 
-  StoreBody: {
+  TopArrow: {
+    position: 'absolute',
+    top: 9,
+    right: 9,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.palette.white03,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  } as ViewStyle,
+
+  CardViewGradient: {
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  RewardsDetailsContainer: {
+    flex: 1,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ProductImageContainer: {
+    marginTop: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '70%',
+    height: 184,
+  } as ViewStyle,
+
+  ProductImage: {
+    width: '100%',
+    height: '100%',
+  } as ImageStyle,
+
+  ProductText1: {
+    fontFamily: fonts.medium,
+    fontSize: 22,
+    marginTop: 13,
+  } as TextStyle,
+
+  ProductText2: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    marginTop: 4,
+  } as TextStyle,
+
+  ButtonContainer: {
     flexDirection: 'row',
-    marginHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginHorizontal: 35,
+    paddingBottom: 30,
+  } as ViewStyle,
+
+  RewardsPointsButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 21,
+    width: 114,
+    height: 44,
+    backgroundColor: colors.palette.blue47,
+  } as ViewStyle,
+
+  RewardDiamondIcon: {
+    width: 31,
+    height: 22,
+  } as ImageStyle,
+
+  ProductPointsText: {
+    fontFamily: fonts.bold,
+    fontSize: 19,
+    marginLeft: 11,
+    lineHeight: 23
+  } as TextStyle,
+
+  ClaimButton: {
+    marginLeft: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    paddingVertical: 8,
-    justifyContent: 'space-between',
+    borderRadius: 32,
+    width: 126,
+    height: 51,
   } as ViewStyle,
 
-  StoreBodyContainer: {
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  TitleText: {
-    color: colors.palette.black00,
-    textAlign: 'left',
-    fontSize: 14,
-    lineHeight: 17,
+  ClaimButtonText: {
+    fontFamily: fonts.medium,
+    fontSize: 21,
+    color: colors.palette.black5F,
+    lineHeight: 26
   } as TextStyle,
 
-  DescriptionText: {
-    color: colors.palette.greyB3,
-    fontSize: 10,
-    lineHeight: 15,
-    textAlign: 'right',
-    marginRight: 6,
-  } as TextStyle,
-
-  PriceContainer: {
-    backgroundColor: colors.palette.green59,
-    width: 50,
-    borderRadius: 14,
+  ActivityIndicator: {
+    marginVertical: 20,
   } as ViewStyle,
 
-  PriceText: {
-    color: colors.palette.white,
-    textAlign: 'center',
-    fontSize: 14,
-    lineHeight: 28,
-  },
+  Button: {
+    backgroundColor: colors.palette.greyF5
+  } as ViewStyle,
 
+  ButtonText: {
+    color: colors.palette.grey9E
+  } as TextStyle,
 })

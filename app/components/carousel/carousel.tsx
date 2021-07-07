@@ -27,6 +27,7 @@ export const Carousel = memo((props: CarouselProps) => {
     renderPagination,
     interval = 4000,
     autoplay = false,
+    inactiveClickable = false
   } = props
 
   const carouselData = useMemo(() => {
@@ -70,7 +71,9 @@ export const Carousel = memo((props: CarouselProps) => {
   })()).current
 
   const setPointerEvents = (index, isEnabled) => {
-    self.refs[index] && self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
+    if (!inactiveClickable) {
+      self.refs[index] && self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
+    }
   }
 
   const setRef = (ref, index) => {

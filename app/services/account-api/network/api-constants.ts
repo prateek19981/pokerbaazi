@@ -24,8 +24,15 @@ export const API_PATH = {
   GET_USER_CREDENTIALS: '/forgot-password-success.json',
   GET_USER_PATH: '/user-details.json',
   MY_REWARDS_PATH: 'myRewards.json',
+  MY_REWARDS_STORE_PRODUCTS: '/store/products',
+  MY_REWARDS_STORE_CATEGORIES: '/store/categories',
+  MY_REWARDS_STORE_STATES: '/state',
+  MY_REWARDS_STORE_CLAIM: '/store/claim',
+  MY_REWARDS_HISTORY_TRANSACTIONS: '/store/transactions',
+  MY_REWARDS_HISTORY_CATEGORIES: '/store/transaction-types',
   USER_BALANCES: '/user-balances.json',
   POST_PAYMENT_DEPOSIT: '/payment-deposit.json',
+  MY_REWARDS_STATUS_BENIFITS: '/status/benefits',
 
   /* Uses msc api endpoint */
   CASHIER_BALANCES: '/user/cashier/balances',

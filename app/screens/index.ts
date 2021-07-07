@@ -38,6 +38,7 @@ export * from './drawer-add-email/drawer-add-email'
 
 export * from './lobby-drawer/lobby-drawer'
 export * from './lobby-home/lobby-home'
+export * from './lobby-rewards/lobby-rewards'
 export * from './lobby-winners/lobby-winners'
 export * from './lobby-winners/lobby-winners-model'
 export * from './lobby-more-refer-a-friend/lobby-more-refer-a-friend'

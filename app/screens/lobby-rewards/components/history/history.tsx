@@ -1,187 +1,302 @@
 import * as React from 'react'
-import { View, Text, FlatList, ActivityIndicator, Animated, TouchableOpacity } from 'react-native'
-import { observer, useObserver } from 'mobx-react-lite'
-import { useCallback, useState, useRef } from 'react'
-import { CardView } from '@components'
+import { useState, useRef, useEffect } from 'react'
+import { View, Text, FlatList, ActivityIndicator } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+
+import { CardView, CustomGradient, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
+import { images } from '@utils'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { colors } from '@theme'
+
 import { styles } from '../history/history.styles'
-import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
-import { colors, Icon } from '@theme'
-import FocusAwareStatusBar from '../focus-aware-status-bar/focus-aware-status.bar'
+import { FilterButtons } from '../filter-buttons/filter-buttons'
 
 const ScreenID = 'RewardsHistory'
-const ANIMATION_DURATION = 250
 
 export interface HistoryProps {
 }
 
-// FIXME: Refactor this component
-//  Do not supress errors instead of solving them.
-//  Do not push unnecessary comments.
+const transactionsData = [
+  {
+    id: 1,
+    date: 'June, 2021',
+    statusTo: 'Upgraded to',
+    memberShipStatus: 'Gold',
+    transactionType: 'Total Diamonds',
+    rewardPoints: 250,
+  },
+  {
+    id: 2,
+    date: 'May 08 , 2021 - May 15, 2021',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Total Commission Balance',
+    rewardPoints: 250,
+  },
+  {
+    id: 3,
+    date: 'June 5, 2021 02:00PM',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Total Diamonds',
+    rewardPoints: 250,
+  },
+  {
+    id: 4,
+    date: 'June, 2021',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Net Commission Balance',
+    rewardPoints: 250,
+    balanceType: 'Commission Balance',
+  },
+  {
+    id: 5,
+    date: 'June 5, 2021 02:00PM',
+    refId: 'Ref no. 2345687900122',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Consumed',
+    rewardPoints: 900,
+    balanceType: 'Prize Claimed',
+    productType: 'Apple Airpods Pro',
+  },
+  {
+    id: 6,
+    date: 'May, 2021',
+    statusTo: 'Degraded to',
+    memberShipStatus: 'Gold',
+    transactionType: 'Total Diamonds',
+    rewardPoints: 250,
+  },
+  {
+    id: 7,
+    date: 'June 5, 2021 02:00PM',
+    refId: 'Ref no. 2345687900122',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Consumed',
+    rewardPoints: 650,
+    balanceType: 'Ticket 1109875643',
+    productType: 'The Submit 50 Lac GTD ( RE )',
+  },
+  {
+    id: 8,
+    date: 'June 5, 2021 02:00PM',
+    refId: 'Ref no. 2345687900122',
+    statusTo: '',
+    memberShipStatus: 'Platinum',
+    transactionType: 'Consumed',
+    rewardPoints: 250,
+    balanceType: 'Commission Balance',
+    productType: '',
+  },
+]
 
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props => {
-  const { filters = [], transactionTypeData } = props
-  // selectedIndex
-  const buttons = filters.map(() => ({
-    // eslint-disable-next-line
-    check: useState(false),
-    // eslint-disable-next-line
-    value: useState(new Animated.Value(0)),
-  }))
-  // eslint-disable-next-line
-  const _filterButton = filters.map(() => useRef(null))
-  return (
-    <View style={styles.Row}>
-      {filters.map((title, index) => {
-        const titleColor = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [colors.palette.blue04, colors.palette.white],
-        })
-        const backgroundColor = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [colors.palette.white, colors.palette.blue04],
-        })
-        const borderColor = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [
-            colors.palette.blue04,
-            buttons[index].check[1] && colors.palette.blue04,
-          ],
-        })
-        const iconWidth = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 12 + 4],
-        })
-        const iconOpacity = buttons[index].value[0]
-        const iconScale = buttons[index].value[0]
-        const iconContainerStyle = {
-          width: iconWidth,
-          opacity: iconOpacity,
-          transform: [{ scale: iconScale }],
-        }
-        const handleFilterButtonPress = () => {
-          /* if (!buttons[index].check[0]) {
-            transactionTypeData.setSelectedIndex(ScreenID, index + 1)
-          } else {
-            transactionTypeData.setSelectedIndex(ScreenID, 0)
-          } */
-          buttons.map((item, i) => {
-            if (i === index) {
-              Animated.timing(buttons[index].value[0], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: buttons[index].check[0] ? 0 : 1,
-              }).start()
-              buttons[index].check[1](v => !v)
-            } else {
-              Animated.timing(buttons[i].value[0], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: 0,
-              }).start()
-              buttons[i].check[1](v => false)
-            }
-          })
-        }
-        return (
-          <TouchableOpacity
-            key={'button-' + index}
-            style={styles.ButtonContainer}
-            activeOpacity={0.75}
-            ref={_filterButton[index]}
-            onPress={() => {
-              setTimeout(() => {
-                handleFilterButtonPress()
-              }, 0)
-            }}
-          >
-            <Animated.View style={[styles.ButtonBackground, { backgroundColor }]}>
-              <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
-              </Animated.View>
-            </Animated.View>
-          </TouchableOpacity>
-        )
-      })}
-    </View>
-  )
-}
+const ITEM_HEIGHT = 406
 
 /**
  * Describe your component here
  */
-export const History: React.FunctionComponent<HistoryProps> = (props) => {
+export const History: React.FunctionComponent<HistoryProps> = observer((props) => {
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const filterRef = useRef({ selectedFilter: 'all' }).current
+  const rootStore = useStores()
+
+  const { fetchRewardsHistoryCategories, rewardsHistoryCategories, fetchRewardsHistoryTransactions, rewardsHistoryTransactions, totalRecords } = rootStore.MyRewardStore
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
+      await fetchRewardsHistoryCategories(ScreenID)
+      setIsLoading(false)
+    })()
+  }, [])
+
+  const onRefresh = async () => {
+    if (isScrollLoading || isRefreshing || isLoading) return
+    setIsRefreshing(true)
+    await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
+    setIsRefreshing(false)
+  }
+
+  const onEndReached = async () => {
+    if (isScrollLoading || isRefreshing || isLoading) return
+    if (totalRecords['totalHistoryTransactions'] > rewardsHistoryTransactions.length) {
+      setIsScrollLoading(true)
+      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
+      setIsScrollLoading(false)
+    }
+  }
+
+  const getDataFilter = async (selectedFilter) => {
+    setIsLoading(true)
+    await fetchRewardsHistoryTransactions(ScreenID, selectedFilter, 0)
+    filterRef.selectedFilter = selectedFilter
+    setIsLoading(false)
+  }
+
+  const getIcon = (title: string) => {
+    if (title.toLowerCase().includes('diamond')) {
+      return {
+        iconName: 'image_diamond_reward_icon',
+        iconStyle: styles.DiamondIcon,
+        backgroundColor: colors.palette.blueEB,
+      }
+    } else {
+      return {
+        iconName: 'image_commission_balance_reward_icon',
+        iconStyle: styles.ClaimBenefitsIcon,
+        backgroundColor: colors.palette.yellowBE,
+      }
+    }
+  }
+
+  const getStatusToColor = (statusToType: string) => {
+    if (statusToType.toLowerCase().includes('upgraded')) {
+      return { color: colors.palette.green22 }
+    } else if (statusToType.toLowerCase().includes('degraded')) {
+      return { color: colors.palette.redE8 }
+    }
+    return {}
+  }
+
+  const upperRightComponent = (item) => {
+    return (
+      <>
+        {item.txnType === 'reward_store_claim_transaction' ? (
+          <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
+        ) : (
+          <View style={[styles.StatusTextContainer, {
+            backgroundColor: item.memberShipStatus.toLowerCase() === 'gold' ? colors.palette.gold01 : colors.palette.white,
+            borderColor: item.memberShipStatus.toLowerCase() === 'gold' ? colors.palette.goldFF : colors.palette.grayB9,
+          }]}>
+            {item.memberShipStatus.toLowerCase() !== 'gold' && <CustomGradient
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              locations={[0, 0.3, 0.9]}
+              colors={[colors.palette.grayB9, colors.palette.grayD4, colors.palette.grayB9]}
+              style={styles.MemberShipStatusGradient}
+            />}
+            <Text style={[styles.StatusText, { color: colors.palette.gold76 }]}>{item.memberShipStatus}</Text>
+          </View>
+        )
+        }
+      </>
+    )
+  }
+
+  const getLeftComponent = (item) => {
+    return (
+      <>
+        {item.txnType === 'reward_store_claim_transaction' ? (
+          <View>
+            <View style={styles.ConsumedRewardPointsContainer}>
+              <Text style={styles.ConsumedRewardPoints}>{item.diamondConsumed}</Text>
+              <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
+            </View>
+            <Text style={styles.BalanceType}>Consumed</Text>
+          </View>
+        ) : (
+          <View>
+            <Text style={styles.DescriptionText1}>{item.title}</Text>
+          </View>
+        )}
+      </>
+    )
+  }
+
+  const getRightComponent = (item) => {
+    return (
+      <>
+        {item.txnType === 'reward_store_claim_transaction' && !item.redemptionType.toLowerCase().includes('commission') ? (
+          <View style={styles.RightComponent}>
+            <Text style={styles.ProductConsumed}>{item.title}</Text>
+            <Text style={styles.BalanceType}>{item.redemptionType}</Text>
+          </View>
+        ) : (
+          <View style={styles.RightComponent}>
+            <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
+              <CustomImage source={images[getIcon(item.title).iconName]}
+                style={getIcon(item.title).iconStyle} />
+              <Text style={styles.DescriptionText2}>{item.rewardPoints}</Text>
+            </View>
+            {item.txnType ? <Text style={styles.BalanceType}>{item.txnType}</Text> : null}
+          </View>
+        )}
+      </>
+    )
+  }
 
   const renderItem = ({ item, index }) => {
     return (
-      <CardView style={styles.HistoryContainer}>
-        <View style={styles.TopContainer}>
-          <View style={styles.HistoryHeader}>
-            <Text style={styles.ReferenceText}>Ref No: 12113696100620111259</Text>
-            <View style={styles.DateTimeHeader}>
-              <Text style={styles.DateText}>13th May, 2020</Text>
-              <Text style={styles.TimeHeaderText}>14:58:08</Text>
-            </View>
+      <CardView style={[styles.HistoryContainer, { marginTop: index === 0 ? 0 : 12 }]}>
+        <View style={styles.HistoryHeader}>
+          <Text style={styles.DateText}>{moment(item.date).format('MMM D, yyyy hh:mmA')}</Text>
+          <View style={styles.StatusHeader}>
+            {item.statusTo && <Text style={[styles.StatusToText, getStatusToColor(item.statusTo)]}>{item.statusTo}</Text>}
+            {upperRightComponent(item)}
           </View>
         </View>
         <View style={styles.HistoryBody}>
           <View style={styles.HistoryBodyContainer}>
-            <Text style={styles.DescriptionText}>2,500</Text>
-            <Text style={styles.DescriptionText}>AirPods Pro</Text>
-          </View>
-          <View style={styles.HistoryBodyContainer}>
-            <Text style={styles.DateText}>The Summit 50 LAC GTD (RE)</Text>
+            {getLeftComponent(item)}
+            {getRightComponent(item)}
           </View>
         </View>
       </CardView>
     )
   }
 
-  const onRefresh = async () => {
-    setIsRefreshing(true)
-    setIsRefreshing(false)
-  }
-  const renderFooterListComponent = () => {
-    return (
-      isScrollLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size='large' />
-      </View> : null
-    )
-  }
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
-  const onEndReached = async () => {
-    /*
-        if (totalRecords > notifications.length) {
-          ref.offset = ref.offset + 1
-    */
-    setIsScrollLoading(true)
-    // await fetchNotifications(ScreenID, ref.offset)
-    setIsScrollLoading(false)
-    // }
+  const listFooterComponent = () => (
+    isScrollLoading
+      ? (
+        <ActivityIndicator
+          style={styles.ActivityIndicator}
+          hidesWhenStopped={true}
+          color={colors.palette.blue04}
+          size='large'
+        />)
+      : null
+  )
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
   return (
     <View style={styles.BaseContainer}>
-      <FocusAwareStatusBar barStyle="dark-content" />
-      <View style={{ paddingHorizontal: 10, marginTop: 10 }}>
-        <FilterButtons filters={['All', 'Store', 'Weekly Cashback', 'Tournaments']} />
-      </View>
-      <View style={styles.Container}>
-        <FlatList
-          keyExtractor={(item) => (String(item))}
-          data={[1, 2, 3]}
-          renderItem={renderItem}
-          onRefresh={onRefresh}
-          refreshing={isRefreshing}
-          // getItemLayout={getItemLayout}
-          ListEmptyComponent={<View style={styles.NoHistoryContainer}><Text>No notifications available</Text></View>}
-          ListFooterComponent={renderFooterListComponent}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.7}
-        />
-      </View>
+      {rewardsHistoryTransactions.length > 0 ? <View style={styles.FilterButtons}>
+        <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
+      </View> : null}
+      {isLoading ? <LoadProgress visible={true}/> : <FlatList
+        keyExtractor={(item) => item.txnId }
+        contentContainerStyle={styles.ListContentContainer}
+        data={rewardsHistoryTransactions}
+        renderItem={renderItem}
+        onRefresh={onRefresh}
+        refreshing={isRefreshing}
+        getItemLayout={getItemLayout}
+        ListEmptyComponent={listEmptyComponent}
+        ListFooterComponent={listFooterComponent}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.7}
+      />}
     </View>
   )
-}
+})

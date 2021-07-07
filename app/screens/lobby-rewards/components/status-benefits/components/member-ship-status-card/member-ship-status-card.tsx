@@ -1,0 +1,116 @@
+import * as React from 'react'
+import { ImageBackground, Linking, Text, TouchableOpacity, View } from 'react-native'
+
+import ShadowDiamond from '../../assets/shadow-diamond.svg'
+import Facebook from '../../assets/facebook.svg'
+import Twitter from '../../assets/twitter.svg'
+import Whatsapp from '../../assets/whatsapp.svg'
+
+import { styles } from './member-ship-status-card.styles'
+
+import { generateBranchObjectLink, images } from '@utils'
+import { translate } from '@translate'
+import { ShareDialog } from 'react-native-fbsdk-next'
+import { useStores } from '@models'
+import { CustomImage } from '@components'
+import moment from 'moment'
+
+export interface MemberShipStatusCardProps {
+  membershipInfo: object
+}
+
+export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardProps> = (props: any) => {
+
+  const { membershipInfo } = props
+
+  const store = useStores()
+  const { fetchReferralCode, referralCode } = store.ReferralStore
+
+  const referShareTitle = translate(`accountApi.referShareTitle`)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referLinkTitle = translate(`accountApi.referLinkTitle`)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referShareCustomMetadata = {
+    'redirection_type': 'SCREEN',
+    'redirection_url': 'GuestRegisterInvite',
+    'sign_up_code': referralCode.referalCode,
+  }
+  const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
+  const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
+
+  const onFacebookShare = async () => {
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const shareLinkContent: any = {
+      contentType: 'link',
+      contentUrl: branchObjectLink.url,
+      quote: referShareMessage.replace('__LINK__', branchObjectLink.url),
+    }
+    ShareDialog.canShow(shareLinkContent).then((canShow) => {
+      if (canShow) {
+        ShareDialog.show(shareLinkContent)
+      }
+    })
+  }
+
+  const onWhatsAppShare = async () => {
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
+    Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
+      if (supported) {
+        Linking.openURL(finalWhatsAppUrl)
+      }
+    })
+  }
+
+  const onTwitterShare = async () => {
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const twitterParameters = []
+    twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
+    const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')
+    Linking.canOpenURL(finalTwitterUrl).then((supported) => {
+      if (supported) {
+        Linking.openURL(finalTwitterUrl)
+      }
+    })
+  }
+
+  return (<View style={styles.Container}>
+    <Text style={styles.MemberShipStatus}>MEMBERSHIP STATUS</Text>
+    <Text style={styles.MemberShipStatusInfo}>You earn benefits as per current status.</Text>
+    <View style={styles.MemberShipStatusCardContainer}>
+      <ImageBackground source={require('../../assets/base-card.png')} style={styles.MemberShipStatusBGImage}>
+        <View style={styles.MemberShipStatusCard}>
+          <View>
+            <View style={styles.MemberShipStatusValidity}>
+              <Text style={styles.UserMemberShipStatusText}>{membershipInfo?. currentLevel?. levelName}</Text>
+              <Text style={styles.MemberShipValidity}>{`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? moment(membershipInfo.currentLevel.levelExpiry).format('MMM DD, YYYY') : moment().format('MMM DD, YYYY')}`}</Text>
+            </View>
+            <View style={styles.MemberShipSeparator} />
+            <Text style={styles.MemberName}>{membershipInfo?. name}</Text>
+          </View>
+          <View style={styles.MemberShipShareContainer}>
+            <View style={styles.ShareTextContainer}>
+              <Text style={styles.ShareText1}>Share w</Text>
+              <Text style={styles.ShareText2}>ith Your Friends</Text>
+            </View>
+            <View style={styles.SocialIconContainer}>
+              <View style={styles.SocialIcons}>
+                <TouchableOpacity onPress={onFacebookShare}>
+                  <Facebook/>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.MH5} onPress={onWhatsAppShare}>
+                  <Whatsapp/>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={onTwitterShare}>
+                  <Twitter/>
+                </TouchableOpacity>
+              </View>
+              <View style={styles.InvertedDiamondIconRotate}><CustomImage source={images['image_inverted_diamond_reward_icon']} style={styles.InvertedDiamondIcon} /></View>
+            </View>
+          </View>
+        </View>
+      </ImageBackground>
+    </View>
+  </View>
+  )
+}

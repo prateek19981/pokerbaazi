@@ -1,57 +1,88 @@
-import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { useRef, useState } from 'react'
+import { Text, TouchableOpacity, View, Animated, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ScreenHeader } from '@components'
-import { Icon } from '@theme'
-import { config } from '@config'
-
-import FocusAwareStatusBar from './components/focus-aware-status-bar/focus-aware-status.bar'
-import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
-import RewardsStar from './assets/rewards-star.svg'
 
 import { styles } from './lobby-rewards.styles'
+import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
 
-interface LobbyRewardsProps {}
+import { useStores } from '@models'
+import { HowItWorksModal, LobbyRewardsHeader, RewardsCommonModal } from './components'
 
-export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = () => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  // const rootStore = useStores()
+interface LobbyRewardsProps {
+  route: {
+    params: {
+      tab?: string
+    }
+  }
+  containerStyle: {}
+}
+
+export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) => {
+  const store = useStores()
+  const authDetails = store.AuthDetails
 
   // Pull in navigation via hook
   const navigation = useNavigation()
+  const scrollY = useRef(new Animated.Value(0)).current
+  const [worksModal, setWorksModal] = useState(false)
+  const [commonModal, setCommonModal] = useState(false)
+  const [data, setData] = useState(null)
+  const [modalType, setModalType] = useState('')
+  const [daimondBalance, setDaimondBalance] = useState(0)
+
+  const showModal = (modalData, modalType) => {
+    setCommonModal(true)
+    setData(modalData)
+    setModalType(modalType)
+  }
+
+  const hideModal = () => {
+    setCommonModal(false)
+  }
+
+  const modalChange = (modalData, modalType) => {
+    setData(modalData)
+    setModalType(modalType)
+  }
+
+  const howItWorksModalHandler = (value) => {
+    setWorksModal(value)
+  }
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        containerStyle={ styles.ScreenHeaderContainer }
-        centerComponent={<View style={ styles.ScreenHeaderCenter }>
-          <RewardsStar/>
-          <Text style={styles.RegularStyle}>Baazi Rewards</Text>
-          <Text style={styles.SuperStyle}>TM</Text>
-        </View>}
+        title={'My Rewards'}
+        showUserAvatar={authDetails.isLoggedIn}
+        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
+        rightComponent={
+          <TouchableOpacity activeOpacity={0.6} onPress={() => howItWorksModalHandler(true)}>
+            <Text style={styles.RightComponentText}>How it works?</Text>
+          </TouchableOpacity>
+        }
       />
-      <FocusAwareStatusBar barStyle="dark-content" />
-      <View style={ styles.TabBarContainer }>
-        <LobbyRewardsTopNavigator/>
-        <TouchableOpacity activeOpacity={0.6}
-          style={ styles.FaqTabContainer }
-          onPress={() => {
-            navigation.navigate('BrowserView', {
-              uri: config.STATIC_SCREENS.HELP_DESK,
-              title: 'How To Play Poker',
-            })
-          }}>
-          <View style={ styles.FaqTab }>
-            <View style={ styles.FaqTabTextContainer }>
-              <Text style={ styles.FaqText }>FAQ’s</Text>
-            </View>
-            <Icon name={'arrow-right'} size={18} />
-          </View>
-        </TouchableOpacity>
+      <LobbyRewardsHeader balance={daimondBalance || 0 }/>
+      <View style={styles.NavigationContainer}>
+        <LobbyRewardsTopNavigator {...props}
+          onClaim={showModal}
+          setDaimondBalance={(balance) => setDaimondBalance(balance)}
+          scrollY={scrollY}
+        />
       </View>
+      <HowItWorksModal
+        visible={worksModal}
+        onBackDropPress={howItWorksModalHandler}
+      />
+      <RewardsCommonModal
+        visible={commonModal}
+        onShowModal={showModal}
+        onHideModal={hideModal}
+        onModalChange={modalChange}
+        type={modalType}
+        claimData={data}
+      />
     </View>
   )
 }

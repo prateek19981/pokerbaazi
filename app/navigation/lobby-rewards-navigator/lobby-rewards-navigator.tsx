@@ -1,8 +1,17 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import {
+  AllTiers,
+  CongratulationsScreen,
+  Faqs,
+  History,
+  StatusBenefits,
+  Store,
+  TermsConditions,
+} from '../../screens/lobby-rewards/components'
+import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
+import { colors } from '@theme'
+import { LogBox, Animated } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Tabs } from '../../screens/lobby-rewards/components/tabs/tabs'
-import { History, StatusBenefits, Store } from '../../screens/lobby-rewards/components'
-import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -10,19 +19,64 @@ const tabs: any[] = [
   { name: 'Status & Benefits', component: StatusBenefits },
   { name: 'Store', component: Store },
   { name: 'History', component: History },
+  { name: 'All Tiers', component: AllTiers },
+  { name: 'Terms & Conditions', component: TermsConditions },
+  { name: 'FAQ\'s', component: Faqs },
+  { name: 'Congratulations', component: CongratulationsScreen },
 ]
 
 interface LobbyRewardsTopNavigatorProps {
+  setDaimondBalance: (balance) => void,
+  onClaim: (modalData, modalType) => void,
+  scrollY: Animated.Value,
+  route: {
+    params: {
+      tab?: string
+    }
+  }
 }
 
 export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNavigatorProps> = (props) => {
+  const { route, onClaim, setDaimondBalance, scrollY } = props
+  const { tab } = route?.params || {}
 
-  const width = Device.screenWidth * 0.75
+  useEffect(() => {
+    LogBox.ignoreLogs([
+      'Sending `onAnimatedValueUpdate` with no listeners registered.'
+    ])
+  }, [])
+
+  const getComponent = (tab) => {
+    switch (tab.name) {
+      case 'Status & Benefits':
+        return () => <tab.component setBalance={(balance) => setDaimondBalance(balance)} />
+      case 'Store':
+        return () => <tab.component onClaim={onClaim} />
+      default:
+        return () => <tab.component/>
+    }
+  }
 
   return (
-    <Tab.Navigator lazy={true} initialLayout={{ width: width, height: 42 }} tabBar={props => <Tabs {...props} />}>
+    <Tab.Navigator
+      swipeEnabled={false}
+      initialRouteName={tab}
+      screenOptions={{
+        lazy: true,
+        tabBarIndicatorStyle: styles.IndicatorStyle,
+        tabBarActiveTintColor: colors.palette.blue04,
+        tabBarInactiveTintColor: colors.palette.grey9E,
+        tabBarLabelStyle: styles.LabelStyle,
+        tabBarPressColor: colors.palette.transparent,
+        tabBarBounces: true,
+        tabBarScrollEnabled: true,
+        tabBarItemStyle: styles.TabBarContentContainerStyle,
+      }}
+    >
       {tabs.map((tab) => (
-        <Tab.Screen key={tab.name} {...tab} />
+        <Tab.Screen key={tab.name} name={tab.name}>
+          {getComponent(tab)}
+        </Tab.Screen>
       ))}
     </Tab.Navigator>
   )

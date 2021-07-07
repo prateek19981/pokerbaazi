@@ -108,6 +108,11 @@ export default {
     pokerModalBuyIn: enableMainModals || false,
     pokerModalTopup: enableMainModals || false,
   },
+
+  LOBBYREWARDS_CONFIG: {
+    rewardsEnabled: false
+  },
+
   STATIC_SCREENS: {
     BAAZI_CARE: "https://www.pokerbaazi.com/responsible-gaming",
     TDS_POLICY: "https://www.pokerbaazi.com/tds-policy",
@@ -130,4 +135,5 @@ export default {
     SUPPORT: "https://www.pokerbaazi.com/support",
     COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission"
   }
+
 }
