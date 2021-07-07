@@ -68,7 +68,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   const store = useStores()
   const tooltipRef = useRef(null)
   const { isLoading, isFailed, filteredList, setShowSngLoader, showSngLoader, filterDetails } = store.HomeSitAndGoList
-  const tournamentBanners = store?.AppConfigStore?.sitAndGoList
+  const sngBanners = store?.AppConfigStore?.sitAndGoList
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -197,7 +197,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
-      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
+      {sngBanners && <TinyCarousel tournamentBanners={sngBanners} />}
       <>
         {isFailed
           ? <GenericErrorLottie

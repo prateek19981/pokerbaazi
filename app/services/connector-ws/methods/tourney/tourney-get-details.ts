@@ -18,9 +18,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealMakingContinue = this.parseBool(source.dealMakingContinue)
   data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
   data.dealDone = this.parseBool(source.dealMakingProcessed)
-  data.isSng = this.parseBool(source?.details?.sitAndGo)
-  data.tournmentMaxEntries = this.parseInt(source?.details?.tournmentMaxEntries)
-  data.remainingPlayersCount = this.parseInt(source?.details?.sitAndGoRemainingPlayersCount)
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => ({
@@ -76,6 +73,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
     data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
     data.isEntryTicket = this.parseBool(this.parseInt(mainTourneyDetails.tournmentCoinType) === 8)
+    data.tournmentMaxEntries = this.parseInt(mainTourneyDetails.tournmentMaxEntries)
 
     // TODO : Need to map keys from BE after deployment
     data.isPrizeTicket = this.parseBool(false)

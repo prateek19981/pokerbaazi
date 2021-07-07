@@ -60,7 +60,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
     prizeTicketsCount = 0
   } = props
 
-  const progress = ((tournamentMaxPlayers - remainingPlayersCount) / tournamentMaxPlayers) * 100
+  const progress = (totalPlayersCount / tournamentMaxPlayers) * 100
 
   const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(startTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   const [remainsDays, remainsHours, remainsMins] = (startTime)
@@ -69,9 +69,12 @@ const SngListItemComponent: Component<SngListItemProps> = (
 
   const getSpotText = () => {
     if (+preset === 8) {
-      return `${remainingPlayersCount} spots left`
+      const remainingPlayersCount = tournamentMaxPlayers - totalPlayersCount
+      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
+      return `${remainingPlayersCount} spot${singularCheck} left`
     } else if (+preset === 1) {
-      return `Starts when ${remainingPlayersCount} players join`
+      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
+      return `Starts when ${remainingPlayersCount} player${singularCheck} join`
     } else if (+preset === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
       const mins = remainsMins > 0 ? `${remainsMins}m ` : '0m'
@@ -145,7 +148,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
             />
             <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
               <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-              <Text style={styles.EntryTitle}>{`${(tournamentMaxPlayers - remainingPlayersCount)}/${tournamentMaxPlayers}`}</Text>
+              <Text style={styles.EntryTitle}>{`${totalPlayersCount}/${tournamentMaxPlayers}`}</Text>
             </View>
           </View>
         </View>
