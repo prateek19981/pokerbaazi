@@ -1,35 +1,18 @@
-import * as React from 'react'
-import { useEffect, useReducer, useState } from 'react'
-import {
-  Image,
-  InteractionManager,
-  Keyboard,
-  KeyboardAvoidingView,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native'
+import React, { useEffect, useReducer, useState } from 'react'
+import { Image, InteractionManager, Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { styles } from './address-proof.styles'
-import {
-  BetterInput,
-  CardView,
-  CustomImagePicker,
-  CustomPicker,
-  LoadProgress,
-  Button,
-  PickerText,
-} from '@components'
-import { colors, fonts, Icon } from '@theme'
+import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress, Button, PickerText } from '@components'
+import { colors, Icon } from '@theme'
 import { Device, validate } from '@utils'
-
 import { useStores } from '@models'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { translate } from '@translate'
 
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
-import { observer } from 'mobx-react-lite'
-import { translate } from '@translate'
-import { SnackbarDuration, SnackbarStatus } from '../../../../components/toaster/constants'
+
+import { styles } from './address-proof.styles'
 
 export interface AddressProofScreenProps {
   isUnderline?: boolean
@@ -39,7 +22,6 @@ const DEFAULT_OPTION = { label: 'Select', value: '' }
 
 const ScreenID = 'KycPB'
 
-const REQUIRED_MESSAGE = 'Field is required'
 const CODE_LENGTH = { min: 10, max: 15 }
 
 const accountConstraints = {
@@ -90,11 +72,7 @@ const formReducer = (state, action) => {
   }
 }
 
-export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = observer(props => {
-  const {
-    isUnderline = true,
-  } = props
-  const [documentNumber, setDocumentNumber] = useState('')
+export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = observer(() => {
   const [frontImageSource, setFrontImageSource] = useState(null)
   const [frontFileSize, setFrontFileSize] = useState(null)
   const [backFileSize, setbackFileSize] = useState(null)
@@ -125,7 +103,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   })
 
   const {
-    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, processKycDetails
+    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, addressProof, processKycDetails
   } = rootStore.UserStore
 
   const pickerItems = kycRemainingSteps.addressDocuments

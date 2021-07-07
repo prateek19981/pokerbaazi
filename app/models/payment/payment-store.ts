@@ -412,26 +412,26 @@ const PaymentStore = types
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.addCashMinimumDepositValidation'
-          }).setDynamicValues({ 'AMOUNT': amount || 25 })
+          }, { 'AMOUNT': amount || 25 })
         } else if (error.code === 422104) {
           const state = error.message
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.FAILURE,
             error: 'accountApi.belongToBannedState'
-          }).setDynamicValues({ 'STATE_NAME': state })
+          }, { 'STATE_NAME': state })
         } else {
-          const errorMeesage = getErrorMessage(error.code, error.message)
+          const errorMessage = getErrorMessage(error.code, error.message)
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: errorMeesage
+            error: errorMessage
           })
         }
       }
     })
 
-    const clearPaymentState = (isDetailesSubmitted) => {
+    const clearPaymentState = (isDetailsSubmitted) => {
       self.lastTransactions = {
         ...self.lastTransactions,
         [self.juspayOrderInfo.orderId]: {
@@ -447,7 +447,7 @@ const PaymentStore = types
       self.isNewCardAdded = false
       self.selectedWallet = ''
       self.juspayOrderInfo.clientTokenExpiry = 0
-      if (isDetailesSubmitted) {
+      if (isDetailsSubmitted) {
         updateAppliedDepositCode('')
       }
     }

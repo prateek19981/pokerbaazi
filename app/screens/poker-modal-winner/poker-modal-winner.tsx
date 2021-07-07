@@ -1,32 +1,57 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { IconWidth, styles } from './poker-modal-winner.styles'
-import { colors, Icon } from '@theme'
+
 import { CustomImageBackground, SwipeModal } from '@components'
-import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
+import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
+import { translate } from '@translate'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
+
+import { IconWidth, styles } from './poker-modal-winner.styles'
 
 interface PokerModalWinnerProps { }
 
-const screenShotConfig = { format: 'jpg', quality: 0.9 }
+const getTicketDetails = (prize) => {
+  const dateRegex = /[0-9][0-9]-[0-9][0-9]/
+  const timeRegex = /[0-9][0-9]:[0-9][0-9]/
+  const tourneyDate = dateRegex.exec(prize)[0]
+  const tourneyTime = timeRegex.exec(prize)[0]
+  const tourneyName = prize
+    .replace(tourneyDate, '')
+    .replace(tourneyTime, '')
+    .replace('Ticket to ', '')
+    .replace(' on  ', '')
 
+  return {
+    tourneyName: tourneyName,
+    tourneyDate: transformDateTime(tourneyDate, DATE_FORMAT.dd_mm, DATE_FORMAT.Do_MMMM),
+    tourneyTime: tourneyTime
+  }
+
+}
 export const PokerModalWinner = memo(
   forwardRef((props: PokerModalWinnerProps, ref) => {
     const store = useStores()
     const bountyModalRef = useRef(null)
+
     const bountyContainerRef = useRef<View>(null)
     const winnerContainerRef = useRef<View>(null)
+    const ticketDetailsContainerRef = useRef<View>(null)
+    const footerRef = useRef<View>(null)
+
+    const shareButtonRef = useRef<TouchableOpacity>(null)
+    const downloadRef = useRef<TouchableOpacity>(null)
+
     const winningAmountRef = useRef<TextInput>(null)
     const bountyAmountRef = useRef<TextInput>(null)
     const eliminatedPlayersRef = useRef<TextInput>(null)
     const rankRef = useRef<TextInput>(null)
     const tournamentNameRef = useRef<TextInput>(null)
-    const footerRef = useRef<View>(null)
     const winningTextRef = useRef<TextInput>(null)
-    const shareButtonRef = useRef<TouchableOpacity>(null)
-    const downloadRef = useRef<TouchableOpacity>(null)
+    const ticketNameTextRef = useRef<TextInput>(null)
+    const ticketTimeTextRef = useRef<TextInput>(null)
 
     const setData = data => {
       if (data.isBounty) {
@@ -35,17 +60,28 @@ export const PokerModalWinner = memo(
 
         bountyContainerRef.current.setNativeProps({ display: 'flex' })
         winnerContainerRef.current.setNativeProps({ display: 'none' })
+        ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
+
       } else {
-        if (data.childTournament || data.amount > 0) {
-          const amount = parseInt(data.amount) ? `\u20B9 ${convertNumberToCommasKLC(data.amount)}` : data.amount
+        if (data.childTournament || data.prize) {
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
-          winningTextRef.current.setNativeProps({ text: 'YOU WON' })
-          winningAmountRef.current.setNativeProps({ text: `${amount}`, style: { fontSize: parseInt(data.amount) ? 46 : 24 } })
+          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
+
+          if (parseInt(data.prize)) {
+            const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
+            winningAmountRef.current.setNativeProps({ text: `${amount}` })
+          } else {
+            const { tourneyName, tourneyDate, tourneyTime } = getTicketDetails(data.prize)
+            winningAmountRef.current.setNativeProps({ text: '' })
+            ticketNameTextRef.current.setNativeProps({ text: tourneyName })
+            ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDate}, ${tourneyTime}` })
+            ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
+          }
         } else {
           shareButtonRef.current.setNativeProps({ display: 'none' })
           downloadRef.current.setNativeProps({ display: 'none' })
-          winningTextRef.current.setNativeProps({ text: 'THANKS FOR PLAYING' })
+          winningTextRef.current.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
         }
 
         rankRef.current.setNativeProps({ text: `${data.rank}` })
@@ -76,24 +112,21 @@ export const PokerModalWinner = memo(
 
     useImperativeHandle(ref, () => ({ show, hide, setTournamentName }))
 
-    const captureAndShareScreenshot = useRef(() => {
+    const captureAndShareScreenshot = useRef(async () => {
       footerRef.current.setNativeProps({ opacity: 0 })
-      CaptureShot.captureScreen().then(uri => {
-        footerRef.current.setNativeProps({ opacity: 1 })
-        const options = {
-          title: 'PokerBaazi.com',
-          url: Device.isAndroid ? 'file://' + uri : uri,
-          type: 'image/jpeg',
-        }
-        RNShare.open(options)
-          .then(res => {})
-          .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
-      })
+      const imageUri = await CaptureShot.captureScreen()
+      footerRef.current.setNativeProps({ opacity: 1 })
+      const options: any = {
+        title: 'PokerBaazi.com',
+        url: Device.isAndroid ? 'file://' + imageUri : imageUri,
+        type: 'image/jpeg',
+      }
+      await RNShare.open(options)
     }).current
 
     const downloadPrizeImg = useRef(async () => {
       if (Device.isAndroid && !(await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE))) {
-        store.ToasterStore.addSnackbar('Storage permission denied. Please try again', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+        store.ToasterStore.addSnackbar(translate('commonMessages.storagePermissionDenied'), SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
         return
       }
       footerRef.current.setNativeProps({ opacity: 0 })
@@ -101,16 +134,11 @@ export const PokerModalWinner = memo(
         footerRef.current.setNativeProps({ opacity: 1 })
         const tag = Device.isAndroid ? 'file://' + uri : uri
         Camera.save(tag)
-          .then(resp => {
-            store.ToasterStore.addSnackbar(
-              'Downloaded Successfully',
-              SnackbarStatus.SUCCESS,
-              true,
-              SnackbarDuration.MEDIUM,
-            )
+          .then(() => {
+            store.ToasterStore.addSnackbar(translate('commonMessages.downloadSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM,)
           })
           .catch((e) => {
-            store.ToasterStore.addSnackbar(e.message || 'Download Failed', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+            store.ToasterStore.addSnackbar(e.message || translate('commonMessages.downloadFailed'), SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
           })
       })
     }).current
@@ -129,34 +157,15 @@ export const PokerModalWinner = memo(
         {/* Bounty */}
         <View ref={bountyContainerRef} style={styles.InnerContainer}>
           <View style={styles.BountyContainer}>
-            <CustomImageBackground
-              resizeMode={'contain'}
-              style={styles.CardBountyWon}
-              source={images['image_bounty_won']}
-            >
+            <CustomImageBackground resizeMode={'contain'} style={styles.CardBountyWon} source={images['image_bounty_won']}>
               <View style={styles.BountyTextContainer}>
-                <Text style={styles.WonText}>BOUNTY WON</Text>
-                <TextInput
-                  ref={bountyAmountRef}
-                  style={styles.BountyAmount}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  textAlignVertical={'top'}
-                />
+                <Text style={styles.WonText}>{translate('pokerTable.bountyWon')}</Text>
+                <TextInput ref={bountyAmountRef} style={styles.BountyAmount} editable={false} underlineColorAndroid={null} textAlignVertical={'top'} />
               </View>
             </CustomImageBackground>
           </View>
-          <CustomImageBackground
-            resizeMode={'contain'}
-            style={styles.CardBountyKO}
-            source={images['image_bounty_ko']}>
-            <TextInput
-              ref={eliminatedPlayersRef}
-              style={styles.KOPlayersText}
-              editable={false}
-              underlineColorAndroid={null}
-              textAlignVertical={'bottom'}
-            />
+          <CustomImageBackground resizeMode={'contain'} style={styles.CardBountyKO} source={images['image_bounty_ko']}>
+            <TextInput ref={eliminatedPlayersRef} style={styles.KOPlayersText} editable={false} underlineColorAndroid={null} textAlignVertical={'bottom'} />
           </CustomImageBackground>
         </View>
 
@@ -164,19 +173,10 @@ export const PokerModalWinner = memo(
 
         <View ref={winnerContainerRef} style={styles.WinnerContainer}>
 
-          <View style={styles.SheildImageContainer}>
-            <CustomImageBackground
-              resizeMode={'contain'}
-              source={images['image_tournament_rank']}
-              style={styles.ShieldImage}
-            >
+          <View style={styles.ShieldImageContainer}>
+            <CustomImageBackground resizeMode={'contain'} source={images['image_tournament_rank']} style={styles.ShieldImage}>
               <View style={styles.RankContainer}>
-                <TextInput
-                  ref={rankRef}
-                  style={styles.RankAmount}
-                  editable={false}
-                  underlineColorAndroid={null}
-                />
+                <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
               </View>
               <View style={styles.TournamentNameContainer}>
                 <TextInput
@@ -192,12 +192,7 @@ export const PokerModalWinner = memo(
           </View>
 
           <View style={styles.WinningTextContainer}>
-            <TextInput
-              ref={winningTextRef}
-              style={styles.WinningText}
-              editable={false}
-              underlineColorAndroid={null}
-            />
+            <TextInput ref={winningTextRef} style={styles.WinningText} editable={false} underlineColorAndroid={null} />
             <TextInput
               ref={winningAmountRef}
               style={styles.WinnerAmount}
@@ -207,6 +202,27 @@ export const PokerModalWinner = memo(
               numberOfLines={3}
               textAlignVertical={'top'}
             />
+            <View ref = {ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
+              <CustomImageBackground style={styles.WinnerTicketImage} source={images['image_winner_ticket']}>
+                <Text style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</Text>
+                <TextInput
+                  ref={ticketNameTextRef}
+                  style={styles.TicketTourneyName}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  numberOfLines={2}
+                  multiline={true}
+                  textAlignVertical={'top'}
+                />
+                <Text style={styles.TicketDetailsLabel}>{translate('pokerTable.time')}</Text>
+                <TextInput
+                  ref={ticketTimeTextRef}
+                  style={styles.TicketTourneyTime}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
+              </CustomImageBackground>
+            </View>
           </View>
 
         </View>

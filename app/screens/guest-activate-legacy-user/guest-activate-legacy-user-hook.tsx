@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { countryCode, FlowType, getMessage, MfaType } from '@utils'
 import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
 import { ActivateSendOtp } from '../../services/firebase-oauth/types/legacy-user/activate-send-otp'

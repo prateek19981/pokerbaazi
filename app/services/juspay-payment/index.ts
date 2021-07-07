@@ -1,4 +1,3 @@
-import { useNavigation } from '@react-navigation/native'
 import { NativeEventEmitter, NativeModules, Platform, BackHandler } from 'react-native'
 import HyperSdkReact from 'hyper-sdk-react'
 import { capitalize } from 'lodash'

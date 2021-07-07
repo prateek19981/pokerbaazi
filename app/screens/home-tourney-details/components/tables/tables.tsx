@@ -2,26 +2,26 @@ import React, { useCallback } from 'react'
 import { FlatList, Text, View, Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './tables.styles'
+import { CardView, CustomImage, IconHighlightActiveTable } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { TourneyType } from '@constants'
 
 import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
-import { useStores } from '@models'
-import { CardView } from '../../../../components'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
-import { translate } from '@translate'
+
+import { styles } from './tables.styles'
 
 const ITEM_HEIGHT = 59
 
 export interface TablesScreenProps {
-  tourneyInfo: any,
+  tourney: TourneyType,
   navigation: any
 }
 
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
   const store = useStores()
-  const { tourneyInfo, navigation } = props
+  const { tourney, navigation } = props
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -61,7 +61,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         ],
       )
     }
-  }, [tourneyInfo.tourneyId])
+  }, [tourney.tourneyId])
 
   const renderItem = useCallback(item => {
     const tableNumber = item.tableName?.split('#')[1] || 0

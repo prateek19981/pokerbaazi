@@ -1,6 +1,5 @@
 import RNSound from 'react-native-sound'
 import { config } from '@config'
-import Device from './device'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../services/sentry'
@@ -114,7 +113,7 @@ class Sound {
       if (adapter) {
         return new Promise(resolve => adapter.stop(resolve))
       } else {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
           let stoppedCount = 0
           this.adapters.forEach((adapter, index) => adapter.stop(() => {
             this.playing[index] = false

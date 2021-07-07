@@ -17,6 +17,10 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
   data.dealMakingContinue = this.parseBool(source.dealMakingContinue)
   data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
+  data.dealDone = this.parseBool(source.dealMakingProcessed)
+  data.isSng = this.parseBool(source?.details?.sitAndGo)
+  data.tournmentMaxEntries = this.parseInt(source?.details?.tournmentMaxEntries)
+  data.remainingPlayersCount = this.parseInt(source?.details?.sitAndGoRemainingPlayersCount)
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => ({
@@ -71,6 +75,11 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.isBounty = isBounty
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
     data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
+    data.isEntryTicket = this.parseBool(this.parseInt(mainTourneyDetails.tournmentCoinType) === 8)
+
+    // TODO : Need to map keys from BE after deployment
+    data.isPrizeTicket = this.parseBool(false)
+    data.prizeTicketsCount = this.parseBool(false)
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(

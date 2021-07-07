@@ -12,6 +12,7 @@ module.exports = api => {
     '@theme': './app/theme',
     '@utils': './app/utils',
     '@translate': './app/i18n',
+    '@constants': './app/constants',
   }
 
   const plugins = [

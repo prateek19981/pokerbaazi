@@ -19,36 +19,17 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@app": [
-        "./app"
-      ],
-      "@components": [
-        "./app/components"
-      ],
-      "@config": [
-        "./app/config"
-      ],
-      "@models": [
-        "./app/models"
-      ],
-      "@navigation": [
-        "./app/navigation"
-      ],
-      "@services": [
-        "./app/services"
-      ],
-      "@screens": [
-        "./app/screens"
-      ],
-      "@theme": [
-        "./app/theme"
-      ],
-      "@utils": [
-        "./app/utils"
-      ],
-      "@translate": [
-        "./app/i18n"
-      ],
+      "@app": ["./app"],
+      "@components": ["./app/components"],
+      "@config": ["./app/config"],
+      "@models": ["./app/models"],
+      "@navigation": ["./app/navigation"],
+      "@services": ["./app/services"],
+      "@screens": ["./app/screens"],
+      "@theme": ["./app/theme"],
+      "@utils": ["./app/utils"],
+      "@translate": ["./app/i18n"],
+      "@constants": ["./app/constants"],
     }
   },
   "exclude": [

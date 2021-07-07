@@ -189,9 +189,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   StakeInBBText: {
-    fontSize: 11,
-    lineHeight: 14,
-    color: colors.palette.white,
+    fontSize: 13,
+    lineHeight: 17,
+    color: colors.palette.blueE3,
     paddingBottom: Device.isAndroid ? 2 : 1
   } as TextStyle,
 

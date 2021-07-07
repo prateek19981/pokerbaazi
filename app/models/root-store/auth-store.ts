@@ -20,7 +20,7 @@ import {
   signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import includes from 'lodash/includes'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { translate } from '../../i18n'
 import { Api } from '../../services/account-api/network/api'
 import { config } from '@config'

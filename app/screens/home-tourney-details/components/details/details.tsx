@@ -3,15 +3,27 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Tooltip } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '@utils'
+import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getMillis,
+  images,
+  getDateDiffInMiliseconds,
+  getSplitDateTime,
+  getTimeInHMS,
+  Device,
+} from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { TourneyType } from '@constants'
 
 import { styles } from './details.styles'
 
-export interface DetailsScreenProps {}
+export interface DetailsScreenProps {
+  tourney: TourneyType
+}
 
 const customProps = {
   dropDownHeight: 79,
@@ -63,7 +75,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     status,
     tourneyEndTime,
     dealMakingEnabled,
-    dealMakingContinue
+    dealMakingContinue,
+    isSng,
+    remainingPlayersCount = 0,
+    tournmentMaxEntries,
+    isEntryTicket,
+    dealDone,
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -88,6 +105,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const blindsUp = nextLevelIn > 0 ? nextLevelIn : '-'
   const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
+
+  const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -158,12 +177,25 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   const renderPopover = () => (
-    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourneyDetailMessage.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
+    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
   )
+
+  const getSpotText = () => {
+    if (+status === 8) {
+      return `${remainingPlayersCount} spots left`
+    } else if (+status === 1) {
+      return `Starts when ${remainingPlayersCount} players join`
+    } else if (+status === 3) {
+      const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
+      const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
+      return `Running since ${hrs}${mins}`
+    }
+    return ''
+  }
 
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
-      {dealMakingEnabled && <View style={styles.DealBadgeContainer}>
+      {dealMakingBadgeVisible && <View style={styles.DealBadgeContainer}>
         <Tooltip
           closeOnlyOnBackdropPress={true}
           skipAndroidStatusBar={true}
@@ -176,35 +208,49 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
             <Text style={styles.DealBadgeText}>
-              {translate(isTourneyFinished ? 'tourneyDetailMessage.dealDone' : 'tourneyDetailMessage.dealApplicable')}
+              {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
             </Text>
           </View>
         </Tooltip>
       </View>}
-
-      <View style={styles.TimeContentContainer}>
-        <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
-        <View style={styles.RowContainer}>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
-            <Text style={styles.TimeName}>DAYS</Text>
-          </View>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeHourText}>{getInFormat(remainsHours)}</Text>
-            <Text style={styles.TimeName}>HOURS</Text>
-          </View>
-          <View style={styles.TimeItem}>
-            <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
-            <Text style={styles.TimeName}>MINUTES</Text>
+      {isSng ? (
+        <View style={styles.ProgressContainer}>
+          <LinearGradientProgress
+            width={Device.screenWidth - 80}
+            progress={((tournmentMaxEntries - remainingPlayersCount) / tournmentMaxEntries) * 100}
+            startColor={colors.palette.orangeE62}
+            endColor={colors.palette.red103}
+          />
+          <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+            <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
+            <Text style={styles.EntryTitle}>{`${(tournmentMaxEntries - remainingPlayersCount)}/${tournmentMaxEntries}`}</Text>
           </View>
         </View>
-        <View style={styles.TimeBottomContainer}>
-          <View style={styles.TimeCircleRed} />
-          <Text style={styles.TimeTitle}>
-            {timeTitle}
-          </Text>
+      ) : (
+        <View style={styles.TimeContentContainer}>
+          <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
+          <View style={styles.RowContainer}>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
+              <Text style={styles.TimeName}>DAYS</Text>
+            </View>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeHourText}>{getInFormat(remainsHours)}</Text>
+              <Text style={styles.TimeName}>HOURS</Text>
+            </View>
+            <View style={styles.TimeItem}>
+              <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
+              <Text style={styles.TimeName}>MINUTES</Text>
+            </View>
+          </View>
+          <View style={styles.TimeBottomContainer}>
+            <View style={styles.TimeCircleRed} />
+            <Text style={styles.TimeTitle}>
+              {timeTitle}
+            </Text>
+          </View>
         </View>
-      </View>
+      )}
       <View style={styles.RowContainer}>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>{currentLevelLabel}</Text>
@@ -231,11 +277,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             <CardView style={styles.FirstCardContainer}>
               <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6}>
                 <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images['image_money']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                  <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                  <Text style={styles.TextHeadline}>
+                    {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(buyIn), true, false, true)}
+                  </Text>
                 </View>
                 <View style={styles.RowContainerCentered}>
-                  <Text style={styles.TextMinion}>Buy-in</Text>
+                  <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
                   <View>
                     {renderBreakIn()}
                     <CustomImage style={styles.InfoIcon} source={images['image_info']} />
@@ -247,7 +295,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 </View>
-                <Text style={styles.TextMinion}>Prize</Text>
+                <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>

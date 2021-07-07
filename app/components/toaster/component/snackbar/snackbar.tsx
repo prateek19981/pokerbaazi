@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 import { SwipeModal } from '../../../swipe-modal'
 
-import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
+import { SnackbarStatus, SnackbarStatusColor } from '@constants'
 import { styles } from './snackbar.style'
 
 interface ToastProps {

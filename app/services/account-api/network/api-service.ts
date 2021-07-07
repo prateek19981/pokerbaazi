@@ -5,7 +5,7 @@ import * as ApiConstants from './api-constants'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
 import { translate } from '@translate'
-import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {

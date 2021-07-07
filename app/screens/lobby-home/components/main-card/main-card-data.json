@@ -94,5 +94,21 @@
     "tooolTipText": "Indian poker's search for its first gold-medallist, an opportunity to represent the country internationally in Las Vegas, and win from a guranteed prize pool of Rs. 15,00,00,000.",
     "helperText": "India's biggest",
     "helperText2": "tournament series"
+  },
+  "sit-and-go": {
+    "titleOne": "Sit and Go",
+    "titleTwo": "",
+    "imageSrc": "nps",
+    "imageType": "image",
+    "contentTextColor": "#FFFFFF",
+    "backgroundColor": "#191111",
+    "buttonText": "VIEW ALL",
+    "buttonBackgroundColor": "#191111",
+    "buttonBorderColor": "#FFFFFF",
+    "buttonTextColor": "#FFFFFF",
+    "showEyeButton": false,
+    "tooolTipText": "Indian poker's search for its first gold-medallist, an opportunity to represent the country internationally in Las Vegas, and win from a guranteed prize pool of Rs. 15,00,00,000.",
+    "helperText": "India's biggest",
+    "helperText2": "tournament series"
   }
 }

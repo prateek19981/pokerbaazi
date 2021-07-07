@@ -5,6 +5,7 @@ import { styles } from './home-tourney-details-navigator.styles'
 import { colors } from '@theme'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
+import { TourneyType } from '@constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -18,14 +19,7 @@ const tabs = [
 export interface HomeTourneyDetailsTopNavigatorProps {
   route: {
     params: {
-      tourney: {
-        status: number
-        tourneyId: number
-        serverId: string
-        gameType: number
-        serverUrl: string
-        tourneyName: string
-      }
+      tourney: TourneyType
     }
   }
 }
@@ -52,7 +46,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
     >
       {tabs.map(({ icon, name, component: Screen }) => (
         <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-          {props => <Screen {...props} tourneyInfo={tourney} />}
+          {props => <Screen {...props} tourney={tourney} />}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

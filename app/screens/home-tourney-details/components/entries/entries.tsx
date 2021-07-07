@@ -1,19 +1,21 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './entries.styles'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
 import { CustomImage, CardView } from '@components'
-import { useNavigation } from '@react-navigation/core'
-import { ITEM_WIDTH } from '../prize/prize.styles'
+import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
+import { useStores } from '@models'
+import { TourneyType } from '@constants'
 import { colors } from '@theme'
+
+import { ITEM_WIDTH } from '../prize/prize.styles'
+import { styles } from './entries.styles'
 
 const ITEM_HEIGHT = 59
 
 export interface EntriesScreenProps {
-  tourneyInfo: any
+  tourney: TourneyType
 }
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {

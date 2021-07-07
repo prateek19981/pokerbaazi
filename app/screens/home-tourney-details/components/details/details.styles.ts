@@ -7,15 +7,6 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     padding: 20,
     backgroundColor: colors.palette.white,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
   } as ViewStyle,
 
   TimeContentContainer: {
@@ -132,6 +123,12 @@ export const styles = StyleSheet.create({
     marginRight: 5,
   } as ImageStyle,
 
+  PrizeTicketIcon: {
+    width: 16,
+    height: 16,
+    marginLeft: 5,
+  } as ImageStyle,
+
   FirstCardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
@@ -139,15 +136,6 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     padding: 20,
     zIndex: 100,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
   } as ViewStyle,
 
   SecondCardContainer: {
@@ -155,15 +143,6 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
   } as ViewStyle,
 
   TextHeadline: {
@@ -336,5 +315,32 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 6,
     borderTopLeftRadius: 6,
     paddingHorizontal: 5
-  } as ViewStyle
+  } as ViewStyle,
+
+  ProgressContainer: {
+    marginBottom: 25,
+    marginTop: 8,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  CenterSpacedRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  EntryTitle: {
+    color: colors.palette.grey79,
+    fontSize: 11,
+    lineHeight: 16,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TopMargin: {
+    marginTop: 5
+  } as ViewStyle,
+
+  RedText: {
+    color: colors.palette.red104
+  } as TextStyle,
 })

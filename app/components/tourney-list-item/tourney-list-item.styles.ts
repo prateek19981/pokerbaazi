@@ -2,19 +2,14 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  IconPosition: {
-    paddingBottom: 22,
-  } as ViewStyle,
-
-  ContentIconPosition: {
-    top: 0
-  } as ViewStyle,
 
   Container: {
-    flex: 1,
+    marginHorizontal: 16,
+    marginVertical: 8,
+    height: 86.7
   } as ViewStyle,
 
-  UserInfoContainer: {
+  SubContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -25,47 +20,167 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
   } as ViewStyle,
 
-  Flex: {
-    flex: 1,
+  MainContent: {
+    width: '60%'
   } as ViewStyle,
 
-  ShadowWrapper: {
-    marginHorizontal: 16,
-    marginVertical: 8,
-    height: 86.7
+  TourneyName: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.black27,
+    width: '130%'
   } as ViewStyle,
 
-  ContentPadding: {
-    paddingHorizontal: 16,
-  } as ViewStyle,
-
-  ContentPosition: {
+  ContentContainer: {
+    flexDirection: 'row',
     justifyContent: 'space-between',
   } as ViewStyle,
 
-  ContentLineHeight: {
+  NPSIcon: {
+    width: 12,
+    height: 12,
+    marginRight: 3,
+    alignSelf: 'center'
+  } as ImageStyle,
+
+  TournamentName: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  BuyInContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
+  BuyInLabel: {
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey50,
     lineHeight: 16,
+    marginRight: 8
+  } as ViewStyle,
+  BuyInIcon: {
+    width: 16,
+    height: 16,
   } as ViewStyle,
 
-  BuyInWrapper: {
-    marginRight: 30,
+  BuyInValue: {
+    fontSize: 13,
+    fontFamily: fonts.medium,
+    color: colors.palette.black24,
+    lineHeight: 16,
+    marginLeft: 5
+  } as TextStyle,
+
+  DetailsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
-  TicketIconPaddings: {
-    top: -1,
-    left: -4,
+  PlayersContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
 
-  ArrowWrapper: {
-    justifyContent: 'center',
+  PlayersIcon: {
+    width: 16,
+    height: 16,
   } as ViewStyle,
 
-  ArrowPosition: {
-    top: 2,
-    bottom: 5,
-    left: 5,
-    right: 5,
+  PlayersCount: {
+    fontSize: 14,
+    lineHeight: 32,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey50,
+  } as ViewStyle,
+
+  DateTimeContainer: {
+    justifyContent: 'space-between',
+    paddingBottom: 22,
   },
+
+  DateText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.grey70,
+    fontSize: 10,
+    paddingLeft: 30,
+  } as TextStyle,
+
+  TimeGradient: {
+    marginLeft: 25,
+  } as ViewStyle,
+
+  TimeText: {
+    color: colors.palette.black24,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    lineHeight: 20,
+    textAlign: 'center',
+  } as TextStyle,
+
+  PrizeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PrizeCupIcon: {
+    width: 16,
+    height: 16,
+  } as ViewStyle,
+
+  PrizeText: {
+    marginLeft: 4,
+    fontSize: 14,
+    lineHeight: 32,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey50,
+  } as ViewStyle,
+
+  PrizeTicketIcon: {
+    marginLeft: 5,
+    width: 16,
+    height: 16,
+  } as ViewStyle,
+
+  RegistrationTextContainer: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    borderTopLeftRadius: 8,
+    borderBottomRightRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    width: 111,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RegistrationText: {
+    fontSize: 14,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  Arrow: {
+    borderColor: colors.palette.white,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderTopWidth: 0,
+    borderLeftWidth: 0,
+    transform: [{ rotate: '-45deg' }],
+    height: 8,
+    width: 8
+  } as TextStyle,
+
+  FeaturedContainer: {
+    position: 'absolute',
+    top: 0,
+    left: -15,
+    zIndex: 2,
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
 
   RibbonLower: {
     height: 5,
@@ -82,145 +197,20 @@ export const styles = StyleSheet.create({
     width: 84
   } as ViewStyle,
 
-  GameTypeBadge: {
-    position: 'absolute',
-    top: 0,
-    left: -15,
-    zIndex: 2,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  FeaturedText: {
-    lineHeight: 8,
-    marginLeft: 25,
-    color: colors.palette.greyF2,
-    fontSize: 8,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
-  Ribbon: {
-    position: 'absolute',
-    top: 11,
-    left: -8,
-  } as ViewStyle,
-
-  MainContent: {
-    width: '60%'
-  } as ViewStyle,
-
-  ContentHeader: {
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    color: colors.palette.black27,
-    width: '130%'
-  } as ViewStyle,
-
-  ContentContainer: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  BuyInContainer: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'flex-start'
-  } as ViewStyle,
-
-  BuyIn: {
-    marginRight: 8
-  } as ViewStyle,
-
   RibbonIcon: {
     width: 34,
     height: 34,
     marginHorizontal: 16,
   } as ImageStyle,
 
-  NPSIcon: {
-    width: 12,
-    height: 12,
-    marginRight: 3,
-    alignSelf: 'center'
-  } as ImageStyle,
-
-  TournamentName: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  ContentIcon: {
+  FeaturedText: {
     position: 'absolute',
-    top: 8,
-    left: 0,
-    opacity: 0.9,
-    width: 16,
-    height: 16,
-  } as ViewStyle,
-
-  ContentValue: {
-    paddingLeft: 20,
-    fontSize: 14,
-    lineHeight: 32,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey50,
-  } as TextStyle,
-
-  ContentText: {
-    fontSize: 13,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey50,
-  } as TextStyle,
-
-  BuyInValue: {
-    color: colors.palette.black24,
-    fontSize: 13,
+    top: 11,
+    left: 18,
+    lineHeight: 8,
     fontFamily: fonts.medium,
-  } as TextStyle,
-
-  CurrentDate: {
-    color: colors.palette.grey70,
-    fontSize: 10,
-    paddingLeft: 30,
-  } as ViewStyle,
-
-  CurrentTimeGradient: {
-    marginLeft: 25,
-  } as ViewStyle,
-
-  CurrentTime: {
-    color: colors.palette.black24,
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    lineHeight: 20,
-    textAlign: 'center',
-  } as TextStyle,
-
-  RegistrationTextContainer: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    borderTopLeftRadius: 8,
-    borderBottomRightRadius: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    width: 111,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  } as ViewStyle,
-
-  RegistrationText: {
-    fontSize: 14,
-    color: colors.palette.white,
-  } as TextStyle,
-
-  Arrow: {
-    borderColor: colors.palette.white,
-    borderTopWidth: 0,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
-    borderLeftWidth: 0,
-    padding: 3,
-    transform: [{ rotate: '-45deg' }],
+    fontSize: 8,
+    color: colors.palette.greyF2,
   } as TextStyle,
 
 })

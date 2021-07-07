@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
     textShadowRadius: 1,
     includeFontPadding: false,
     textAlign: 'center',
-    flex: 0.2,
+    flex: 0.3,
   } as TextStyle,
 
   WinnerAmount: {
@@ -125,10 +125,10 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
     includeFontPadding: false,
     textAlign: 'center',
-    flex: 0.8,
+    flex: 0.7,
   } as TextStyle,
 
-  SheildImageContainer: {
+  ShieldImageContainer: {
     height: 310,
     width: '100%',
     overflow: 'hidden',
@@ -229,5 +229,44 @@ export const styles = StyleSheet.create({
     width: '100%',
     overflow: 'hidden',
   } as ViewStyle,
+
+  // ------------------ Ticket Details ------------------- //
+
+  WinnerTicketContainer: {
+    display: 'none',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  WinnerTicketImage: {
+    height: 111,
+    width: 250,
+    paddingTop: 5,
+    paddingStart: 18.5,
+    paddingEnd: 50,
+  } as ViewStyle,
+
+  TicketDetailsLabel: {
+    fontFamily: fonts.medium,
+    color: colors.palette.red222,
+    fontSize: 12,
+    marginTop: 5,
+  } as TextStyle,
+
+  TicketTourneyName: {
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+    fontSize: 14,
+    lineHeight: 18,
+    height: 36,
+    paddingTop: 0
+  } as TextStyle,
+
+  TicketTourneyTime: {
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+    fontSize: 14,
+    lineHeight: 18,
+    paddingTop: 0
+  } as TextStyle,
 
 })

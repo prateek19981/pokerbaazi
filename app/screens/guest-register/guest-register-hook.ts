@@ -4,7 +4,7 @@ import { useStores } from '@models'
 import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType } from '@utils'
 import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()

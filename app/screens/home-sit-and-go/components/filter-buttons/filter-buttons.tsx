@@ -1,0 +1,109 @@
+import React, { FunctionComponent, useEffect, useRef } from 'react'
+import { Animated, InteractionManager, ScrollView, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+// import toLower from 'lodash/toLower'
+import { observer } from 'mobx-react-lite'
+
+import { styles } from './filter-buttons.styles'
+
+import { AnimatedButton } from './animated-button'
+import { LobbyType } from '../../../../models/constants'
+
+const filters = [
+  { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
+  { title: 'lowBuyIn', name: 'Low (<= ₹100)', key: 'lowBuyIn' },
+  { title: 'midBuyIn', name: 'Mid (₹101-500)', key: 'midBuyIn' },
+  { title: 'highBuyIn', name: 'High (> ₹500)', key: 'highBuyIn' },
+]
+
+export interface FilterButtonsProps {
+  filterDetails: any
+}
+const ANIMATION_DURATION = 150
+
+export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
+  const { filterDetails } = props
+  const navigation = useNavigation()
+  const activeButton = useRef(new Animated.Value(0)).current
+  const buttons = useRef(filters.map(el => new Animated.Value(0))).current
+  const getFilterPrams = (filter) => ({ key: filter.key, value: filterDetails[filter.key] })
+  const filterValues = filters.map(getFilterPrams)
+
+  useEffect(() => {
+    filterValues.forEach((el, index) => {
+      buttons[index].setValue(el.value ? 1 : 0)
+    })
+  }, [buttons, filterValues])
+
+  const onPressButtonFilter = (index) => {
+    const animatedButton = buttons[index]
+    const { key, value } = filterValues[index]
+    if (key === 'mySng') {
+      navigation.navigate('HomeTourneyRegistered', { lobbyType: LobbyType.sng, uri: '' })
+      return
+    }
+
+    const newValue = !value
+
+    const animations = [
+      Animated.timing(animatedButton, {
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+        toValue: newValue ? 1 : 0,
+      })
+    ]
+
+    if (newValue) {
+      animations.push(Animated.timing(activeButton, {
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+        toValue: 1,
+      }))
+    } else {
+      animations.push(Animated.timing(activeButton, {
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+        toValue: 0,
+      }))
+    }
+
+    Animated.parallel(animations).start(() => {
+      InteractionManager.runAfterInteractions(() => {
+        filterDetails.applyFilter({ [key]: newValue })
+      })
+    })
+  }
+
+  return (
+    <View style={styles.Container}>
+      <View style={styles.ContentContainer}>
+        <View
+          style={styles.ScrollViewContainer}
+        >
+          <ScrollView
+            horizontal={true}
+            overScrollMode={'always'}
+            showsHorizontalScrollIndicator={false}
+          >
+            <View style={{ width: 16 }}/>
+            {filters.map(({ title, name }, index) => {
+              const animatedValue = buttons[index]
+
+              return (
+                <AnimatedButton
+                  key={'button-' + index}
+                  animatedValue={animatedValue}
+                  title={title}
+                  displayTitle={name}
+                  iconPosition="right"
+                  index={index}
+                  onPress={onPressButtonFilter}
+                />
+              )
+            })}
+          </ScrollView>
+        </View>
+      </View>
+    </View>
+  )
+})

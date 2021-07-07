@@ -8,7 +8,7 @@ import { styles } from './poker-modal-topup.styles'
 import { translate } from '../../i18n'
 import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
 
 interface PokerModalTopUpProps {

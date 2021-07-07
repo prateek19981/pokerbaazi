@@ -4,7 +4,7 @@ import { styles } from './poker-modal-addon.styles'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
-import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
 

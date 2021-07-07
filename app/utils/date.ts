@@ -13,7 +13,9 @@ const formats = {
 export const DATE_FORMAT = {
   'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm',
   'YYYY_MM_DD_HH_mm_ss': 'YYYY-MM-DD HH:mm:ss',
-  'DD_MM_YYYY': 'DD/MM/YYYY'
+  'DD_MM_YYYY': 'DD/MM/YYYY',
+  'dd_mm': 'dd/mm',
+  'Do_MMMM': 'Do MMMM'
 }
 
 const getInFormat = (value, format) => {
@@ -56,4 +58,9 @@ export const getDurationFromNow = (date) => {
   } else {
     return `${durationInDays}${durationInHours}`
   }
+}
+
+export const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
+  const dateTime = moment(inputDateTime, inputFormat)
+  return dateTime.format(outputFormat)
 }
