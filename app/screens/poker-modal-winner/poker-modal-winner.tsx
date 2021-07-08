@@ -13,24 +13,6 @@ import { IconWidth, styles } from './poker-modal-winner.styles'
 
 interface PokerModalWinnerProps { }
 
-const getTicketDetails = (prize) => {
-  const dateRegex = /[0-9][0-9]-[0-9][0-9]/
-  const timeRegex = /[0-9][0-9]:[0-9][0-9]/
-  const tourneyDate = dateRegex.exec(prize)[0]
-  const tourneyTime = timeRegex.exec(prize)[0]
-  const tourneyName = prize
-    .replace(tourneyDate, '')
-    .replace(tourneyTime, '')
-    .replace('Ticket to ', '')
-    .replace(' on  ', '')
-
-  return {
-    tourneyName: tourneyName,
-    tourneyDate: transformDateTime(tourneyDate, DATE_FORMAT.dd_mm, DATE_FORMAT.Do_MMMM),
-    tourneyTime: tourneyTime
-  }
-
-}
 export const PokerModalWinner = memo(
   forwardRef((props: PokerModalWinnerProps, ref) => {
     const store = useStores()
@@ -63,20 +45,21 @@ export const PokerModalWinner = memo(
         ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
 
       } else {
-        if (data.childTournament || data.prize) {
+        if (data.isChildTournament || data.prize) {
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
 
-          if (parseInt(data.prize)) {
+          if (data.isChildTournament) {
+            const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
+
+            winningAmountRef.current.setNativeProps({ text: '' })
+            ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
+            ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
+            ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
+          } else {
             const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
             winningAmountRef.current.setNativeProps({ text: `${amount}` })
-          } else {
-            const { tourneyName, tourneyDate, tourneyTime } = getTicketDetails(data.prize)
-            winningAmountRef.current.setNativeProps({ text: '' })
-            ticketNameTextRef.current.setNativeProps({ text: tourneyName })
-            ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDate}, ${tourneyTime}` })
-            ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
           }
         } else {
           shareButtonRef.current.setNativeProps({ display: 'none' })
