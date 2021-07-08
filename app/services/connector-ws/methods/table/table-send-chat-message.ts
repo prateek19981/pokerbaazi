@@ -7,7 +7,7 @@ function getMessagePath(voiceMessage, username) {
   if (voiceMessage) {
     const extension = Device.isIOS ? 'm4a' : 'mp4'
     const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.${extension}`
-    RNFS.writeFile(path, voiceMessage, 'base64').then(() => { console.log('Done') }).catch((err) => { console.log(err) })
+    RNFS.writeFile(path, voiceMessage, 'base64').then()
     return path
   }
   return null
@@ -15,7 +15,6 @@ function getMessagePath(voiceMessage, username) {
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  console.log(source, 'source')
   const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null, replyMessageType: null, voiceDuration: null }
   result.username = this.parseString(source.userName)
   result.message = this.parseString(source.message)

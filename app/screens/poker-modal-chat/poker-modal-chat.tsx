@@ -81,6 +81,74 @@ const getAvatarIcon = avatarId => {
   }
 }
 
+const RecordingAnimation = forwardRef((props, ref) => {
+  const scaleY = useRef(new Animated.Value(0)).current
+  const scaleY2 = useRef(new Animated.Value(0)).current
+  const scaleY3 = useRef(new Animated.Value(0)).current
+  const scaleY4 = useRef(new Animated.Value(0)).current
+
+  const animation = useRef(
+    Animated.loop(
+      Animated.parallel([
+        Animated.sequence([
+          Animated.timing(scaleY, { toValue: 8, duration: 100, useNativeDriver: true }),
+          Animated.timing(scaleY, { toValue: 12, duration: 100, useNativeDriver: true }),
+        ]),
+        Animated.sequence([
+          Animated.timing(scaleY2, { toValue: 24, duration: 175, useNativeDriver: true }),
+          Animated.timing(scaleY2, { toValue: 12, duration: 175, useNativeDriver: true }),
+        ]),
+        Animated.sequence([
+          Animated.timing(scaleY3, { toValue: 11, duration: 80, useNativeDriver: true }),
+          Animated.timing(scaleY3, { toValue: 21, duration: 80, useNativeDriver: true }),
+        ]),
+        Animated.sequence([
+          Animated.timing(scaleY4, { toValue: 32, duration: 150, useNativeDriver: true }),
+          Animated.timing(scaleY4, { toValue: 26, duration: 150, useNativeDriver: true }),
+        ]),
+      ]),
+    ),
+  ).current
+
+  const start = () => {
+    animation.start()
+  }
+
+  const stop = () => {
+    animation.stop()
+    scaleY.setValue(1)
+    scaleY2.setValue(1)
+    scaleY3.setValue(1)
+    scaleY4.setValue(1)
+  }
+
+  useImperativeHandle(ref, () => ({ start, stop }))
+
+  return (
+    <View style={[styles.RowCentred, styles.Wave]}>
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY4 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY4 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY4 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
+      <Animated.View style={[styles.WaveBar, { transform: [{ scaleY }] }]} />
+    </View>
+  )
+})
+
 const ChatItem = memo((props: ChatItemProps) => {
   const {
     avatarId,
@@ -209,7 +277,9 @@ const ChatItem = memo((props: ChatItemProps) => {
                   >
                     <Text style={[styles.ReplyUserNameText, styles.GreyText]}>{replyUsername}</Text>
                     <View style={[styles.RowCentred, replyMessageType === 'AUDIO' && { left: -8 }]}>
-                      {replyMessageType === 'AUDIO' && <CustomImage source={images['image_audio_note_small']} style={styles.AudioNoteSmallImg} />}
+                      {replyMessageType === 'AUDIO' && (
+                        <CustomImage source={images['image_audio_note_small']} style={styles.AudioNoteSmallImg} />
+                      )}
                       <Text style={styles.ReplyMessageText}>{replyMessage}</Text>
                     </View>
                   </View>
@@ -280,6 +350,7 @@ const PokerModalChatComponent = memo(
     const audioContainerRef = useRef(null)
     const textContainerRef = useRef(null)
     const audioDuration = useRef(0)
+    const recordingAnimationRef = useRef(null)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
@@ -635,6 +706,7 @@ const PokerModalChatComponent = memo(
 
     const onDeleteAudio = useRef(() => {
       AudioRecorder.onStopRecord()
+      recordingAnimationRef.current && recordingAnimationRef.current.stop()
       audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: '00:00' })
       audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'none' })
 
@@ -660,6 +732,7 @@ const PokerModalChatComponent = memo(
 
     const onSendAudio = useRef(async () => {
       AudioRecorder.onStopRecord()
+      recordingAnimationRef.current && recordingAnimationRef.current.stop()
       const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
       const fileSuffix = Device.isIOS ? '//' : '///'
       const path = `file:${fileSuffix}${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
@@ -681,11 +754,15 @@ const PokerModalChatComponent = memo(
     const onLongPressAudioRecord = useRef(() => {
       textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'none' })
       audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'flex' })
+      recordingAnimationRef.current && recordingAnimationRef.current.start()
       AudioRecorder.onStartRecord(time => {
         const _time = parseInt(`${time / 1000}`)
         const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
         audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })
         audioDuration.current = _time
+        if (_time > 9) {
+          recordingAnimationRef.current && recordingAnimationRef.current.stop()
+        }
       })
       Animated.parallel([
         Animated.timing(iconTranslateX, {
@@ -782,7 +859,7 @@ const PokerModalChatComponent = memo(
               <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={onDeleteAudio}>
                 <CustomImage source={images['image_bin']} style={{ width: 40, height: 40 }} />
               </TouchableOpacity>
-              <Text style={{ width: '55%', color: colors.palette.blue82 }}>---------------------</Text>
+              <RecordingAnimation ref={recordingAnimationRef} />
               <TextInput
                 ref={audioTimerRef}
                 editable={false}

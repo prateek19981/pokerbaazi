@@ -352,5 +352,17 @@ export const styles = StyleSheet.create({
     right: 0,
   },
 
-  AudioNoteSmallImg: { width: 20, height: 20, }
+  AudioNoteSmallImg: {
+    width: 20,
+    height: 20,
+  },
+
+  Wave: { marginRight: 10 },
+
+  WaveBar: {
+    height: 1,
+    width: 4,
+    backgroundColor: colors.palette.blue82,
+    marginHorizontal: 2
+  }
 })
