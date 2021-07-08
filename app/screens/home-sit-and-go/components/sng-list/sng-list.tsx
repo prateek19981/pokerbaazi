@@ -38,6 +38,18 @@ const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const SngListComponent: Component<SngListProps> = props => {
   const { isPlaceholderVisible, list, isRefreshing, onRefresh } = props
+  list.sort((a, b) => {
+    if (a.status === b.status) {
+      if ([0, 1].includes(+a.status)) {
+        const remainingPlayersCountOfA = a.tournamentMaxPlayers - a.playerCount
+        const remainingPlayersCountOfB = b.tournamentMaxPlayers - b.playerCount
+        return remainingPlayersCountOfA > remainingPlayersCountOfB ? 0 : -1
+      }
+      return a.startTime - b.startTime ? -1 : 0
+    } else {
+      return 0
+    }
+  })
   const navigation = useNavigation()
 
   const getSectionTitle = (title) => (

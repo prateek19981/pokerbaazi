@@ -53,7 +53,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
-        {config.LOBBYREWARDS_CONFIG.rewardsEnabled ? (
+        {config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
           <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/>
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>

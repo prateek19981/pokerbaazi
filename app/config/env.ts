@@ -106,10 +106,10 @@ export default {
     pokerModalHandHistory: enableMainModals || false,
     pokerModalChat: enableMainModals || false,
     pokerModalBuyIn: enableMainModals || false,
-    pokerModalTopup: enableMainModals || false,
+    pokerModalTopUp: enableMainModals || false,
   },
 
-  LOBBYREWARDS_CONFIG: {
+  LOBBY_REWARDS_CONFIG: {
     rewardsEnabled: false
   },
 

@@ -77,9 +77,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     dealMakingEnabled,
     dealMakingContinue,
     isSng,
-    remainingPlayersCount = 0,
     tournmentMaxEntries,
     isEntryTicket,
+    isPrizeTicket,
+    prizeTicketsCount,
+    minPlayers,
     dealDone,
   } = store.HomeTourneysDetails
 
@@ -182,9 +184,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const getSpotText = () => {
     if (+status === 8) {
-      return `${remainingPlayersCount} spots left`
+      const remainingPlayersCount = tournmentMaxEntries - entrants
+      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
+      return `${remainingPlayersCount} spot${singularCheck} left`
     } else if (+status === 1) {
-      return `Starts when ${remainingPlayersCount} players join`
+      const singularCheck = minPlayers > 1 ? 's' : ''
+      return `Starts when ${minPlayers} player${singularCheck} join`
     } else if (+status === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
       const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
@@ -217,13 +222,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
         <View style={styles.ProgressContainer}>
           <LinearGradientProgress
             width={Device.screenWidth - 80}
-            progress={((tournmentMaxEntries - remainingPlayersCount) / tournmentMaxEntries) * 100}
+            progress={(entrants / tournmentMaxEntries) * 100}
             startColor={colors.palette.orangeE62}
             endColor={colors.palette.red103}
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
             <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${(tournmentMaxEntries - remainingPlayersCount)}/${tournmentMaxEntries}`}</Text>
+            <Text style={styles.EntryTitle}>{`${entrants}/${tournmentMaxEntries}`}</Text>
           </View>
         </View>
       ) : (

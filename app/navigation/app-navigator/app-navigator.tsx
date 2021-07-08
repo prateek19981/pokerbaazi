@@ -129,7 +129,7 @@ const LobbyTabsNavigator = observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      { config.LOBBYREWARDS_CONFIG.rewardsEnabled ? (
+      { config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (
         <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
