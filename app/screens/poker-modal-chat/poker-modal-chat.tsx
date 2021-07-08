@@ -165,7 +165,8 @@ const ChatItem = memo((props: ChatItemProps) => {
       <LongPressGestureHandler
         onHandlerStateChange={({ nativeEvent }) => {
           if (nativeEvent.state === State.ACTIVE) {
-            onLongPress(username, message, replyingToMessageType)
+            const msg = path ? `Voice Message ${voiceDuration}s` : message
+            onLongPress(username, msg, replyingToMessageType)
           }
         }}
         minDurationMs={800}
