@@ -59,11 +59,13 @@ interface ChatItemProps {
   username: string
   message: string
   isSelf: boolean
-  onReplyToMessage: (username, message) => void
-  onLongPress: (username, message) => void
+  onReplyToMessage: (username, message, msgType) => void
+  onLongPress: (username, message, msgType) => void
   replyMessage: string
   replyUsername: string
   path: string
+  replyMessageType: string
+  voiceDuration: number
 }
 
 const getAvatarIcon = avatarId => {
@@ -88,18 +90,21 @@ const ChatItem = memo((props: ChatItemProps) => {
     onReplyToMessage,
     replyMessage,
     replyUsername,
+    replyMessageType,
     onLongPress,
     path,
+    voiceDuration,
   } = props
   const translateX = useRef(new Animated.Value(0)).current
   const opacity = useRef(new Animated.Value(0)).current
-  let isSwiped = useRef(false).current
+  const isSwiped = useRef(false)
   const animatedCircularRef = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const replyingToMessageType = path ? 'AUDIO' : 'TEXT'
 
   const onGestureEvent = useRef(({ nativeEvent }) => {
     if (nativeEvent.translationX > 0) {
-      if (!isSwiped) isSwiped = true
+      if (!isSwiped.current) isSwiped.current = true
       Animated.parallel([
         Animated.spring(translateX, {
           toValue: nativeEvent.translationX,
@@ -126,8 +131,9 @@ const ChatItem = memo((props: ChatItemProps) => {
           useNativeDriver: false,
         }),
       ]).start()
-      onReplyToMessage(username, message)
-      isSwiped = false
+      const msg = path ? `Voice Message ${voiceDuration}s` : message
+      onReplyToMessage(username, msg, replyingToMessageType)
+      isSwiped.current = false
     }
   }).current
 
@@ -146,7 +152,7 @@ const ChatItem = memo((props: ChatItemProps) => {
       AudioRecorder.onStartPlay(filePath, (duration, position, msg) => {
         if (filePath === msg) {
           animatedCircularRef.current &&
-          animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
+            animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
           if (duration === position) {
             setPlaying(false)
           }
@@ -159,7 +165,7 @@ const ChatItem = memo((props: ChatItemProps) => {
       <LongPressGestureHandler
         onHandlerStateChange={({ nativeEvent }) => {
           if (nativeEvent.state === State.ACTIVE) {
-            onLongPress(username, message)
+            onLongPress(username, message, replyingToMessageType)
           }
         }}
         minDurationMs={800}
@@ -201,18 +207,17 @@ const ChatItem = memo((props: ChatItemProps) => {
                     ]}
                   >
                     <Text style={[styles.ReplyUserNameText, styles.GreyText]}>{replyUsername}</Text>
-                    <Text style={styles.ReplyMessageText}>{replyMessage}</Text>
+                    <View style={[styles.RowCentred, replyMessageType === 'AUDIO' && { left: -8 }]}>
+                      {replyMessageType === 'AUDIO' && <CustomImage source={images['image_audio_note_small']} style={styles.AudioNoteSmallImg} />}
+                      <Text style={styles.ReplyMessageText}>{replyMessage}</Text>
+                    </View>
                   </View>
                 </View>
               )}
               {!path && <Text style={[styles.ChatText, isSelf && { paddingTop: 0 }]}>{message}</Text>}
               {!!path && (
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity
-                    activeOpacity={0.6}
-                    onPress={onAudioClick}
-                    style={styles.CircularWrapper}
-                  >
+                  <TouchableOpacity activeOpacity={0.6} onPress={onAudioClick} style={styles.CircularWrapper}>
                     <View style={styles.MusicControlButton}>
                       <CustomImage
                         source={playing ? images['image_pause_icon'] : images['image_play_icon']}
@@ -234,7 +239,7 @@ const ChatItem = memo((props: ChatItemProps) => {
                     />
                   </TouchableOpacity>
                   <View style={styles.DurationText}>
-                    <Text style={{ fontSize: 10 }}>5s</Text>
+                    <Text style={{ fontSize: 10 }}>{voiceDuration}s</Text>
                   </View>
                 </View>
               )}
@@ -273,6 +278,7 @@ const PokerModalChatComponent = memo(
     const audioTimerRef = useRef(null)
     const audioContainerRef = useRef(null)
     const textContainerRef = useRef(null)
+    const audioDuration = useRef(0)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
@@ -392,11 +398,16 @@ const PokerModalChatComponent = memo(
     }
 
     const submitText = async () => {
-      let message = inputText.current
-      if (replyInfo.current) {
-        message = `::replyUsername:${replyInfo.current.replyUsername}::replyMessage:${replyInfo.current.replyMessage}::message:${message}`
+      const data = {
+        message: inputText.current,
+        ...(replyInfo.current && {
+          replyToMessageType: replyInfo.current.replyMessageType,
+          replyToUsername: replyInfo.current.replyUsername,
+          replyToMessage: replyInfo.current.replyMessage,
+        }),
       }
-      await onSendPress(message)
+
+      await onSendPress(data)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
       inputText.current = ''
@@ -429,7 +440,7 @@ const PokerModalChatComponent = memo(
             index === 0 && styles.ChatOptionsTopRadius,
           ]}
           onPress={() => {
-            onSendPress(item.label).then()
+            onSendPress({ message: item.label }).then()
             closeActionSheet()
           }}
         >
@@ -544,7 +555,7 @@ const PokerModalChatComponent = memo(
       </TouchableOpacity>
     )).current
 
-    const onReplyToMessage = (username, message, fromOption = false) => {
+    const onReplyToMessage = (username, message, msgType, fromOption = false) => {
       if (fromOption) {
         msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
         inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
@@ -556,6 +567,7 @@ const PokerModalChatComponent = memo(
       replyInfo.current = {
         replyUsername: username,
         replyMessage: message,
+        replyMessageType: msgType,
       }
     }
     const closeReplyBox = () => {
@@ -565,17 +577,23 @@ const PokerModalChatComponent = memo(
       replyInfo.current = null
     }
 
-    const onLongPress = useRef((username, message) => {
+    const onLongPress = useRef((username, message, msgType) => {
       replyInfo.current = {
         replyUsername: username,
         replyMessage: message,
+        replyMessageType: msgType,
       }
       inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'none' })
       msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'flex' })
     }).current
 
     const onClickReplyOption = () => {
-      onReplyToMessage(replyInfo.current.replyUsername, replyInfo.current.replyMessage, true)
+      onReplyToMessage(
+        replyInfo.current.replyUsername,
+        replyInfo.current.replyMessage,
+        replyInfo.current.replyMessageType,
+        true,
+      )
     }
 
     const onClickCopyOption = () => {
@@ -586,7 +604,16 @@ const PokerModalChatComponent = memo(
     }
 
     const renderItem = useRef(({ item }) => {
-      const { avatarId, username: name, message, replyMessage, replyUsername, path } = item
+      const {
+        avatarId,
+        username: name,
+        message,
+        replyMessage,
+        replyUsername,
+        path,
+        replyMessageType,
+        voiceDuration,
+      } = item
       const isSelf = name === username
       return (
         <ChatItem
@@ -599,6 +626,8 @@ const PokerModalChatComponent = memo(
           onReplyToMessage={onReplyToMessage}
           onLongPress={onLongPress}
           path={path}
+          replyMessageType={replyMessageType}
+          voiceDuration={voiceDuration}
         />
       )
     }).current
@@ -633,8 +662,19 @@ const PokerModalChatComponent = memo(
       const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
       const fileSuffix = Device.isIOS ? '//' : '///'
       const path = `file:${fileSuffix}${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
-      const data = await RNFS.readFile(path, 'base64')
-      onSendPress(`::voice:${data}`)
+      const base64String = await RNFS.readFile(path, 'base64')
+      const data = {
+        voiceMessage: base64String,
+        voiceDuration: audioDuration.current,
+        type: 'AUDIO',
+        ...(replyInfo.current && {
+          replyToMessageType: replyInfo.current.replyMessageType,
+          replyToUsername: replyInfo.current.replyUsername,
+          replyToMessage: replyInfo.current.replyMessage,
+        }),
+      }
+      onSendPress(data)
+      replyInfo.current = null
     }).current
 
     const onLongPressAudioRecord = useRef(() => {
@@ -644,6 +684,7 @@ const PokerModalChatComponent = memo(
         const _time = parseInt(`${time / 1000}`)
         const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
         audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })
+        audioDuration.current = _time
       })
       Animated.parallel([
         Animated.timing(iconTranslateX, {
@@ -710,7 +751,7 @@ const PokerModalChatComponent = memo(
         />
         <View ref={replyBoxRef} style={styles.ReplyContainer}>
           <View style={styles.ReplyInnerContainer}>
-            <View style={styles.Row}>
+            <View style={[styles.RowCentred, styles.RowSB]}>
               <TextInput
                 ref={replyNameRef}
                 style={styles.ReplyUserNameText}
@@ -736,15 +777,8 @@ const PokerModalChatComponent = memo(
             </TouchableOpacity>
           </View>
           <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
-            <View
-              style={styles.AudioContainer}
-              ref={audioContainerRef}
-            >
-              <TouchableOpacity
-                style={{ marginLeft: 10 }}
-                activeOpacity={0.5}
-                onPress={onDeleteAudio}
-              >
+            <View style={styles.AudioContainer} ref={audioContainerRef}>
+              <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={onDeleteAudio}>
                 <CustomImage source={images['image_bin']} style={{ width: 40, height: 40 }} />
               </TouchableOpacity>
               <Text style={{ width: '55%', color: colors.palette.blue82 }}>---------------------</Text>
@@ -755,10 +789,7 @@ const PokerModalChatComponent = memo(
                 style={styles.TimerText}
                 defaultValue={'00:00'}
               />
-              <TouchableOpacity
-                style={{ marginLeft: 10 }}
-                onPress={onSendAudio}
-              >
+              <TouchableOpacity style={{ marginLeft: 10 }} onPress={onSendAudio}>
                 <AnimatedFastImage
                   source={images['image_send_button']}
                   style={styles.SendButton}
@@ -783,7 +814,7 @@ const PokerModalChatComponent = memo(
               />
               <View style={styles.SendMsgIconContainer}>
                 <TouchableOpacity
-                  style={{ position: 'absolute', right: 0, zIndex: parseInt(JSON.stringify(iconOpacity)) }}
+                  style={{ position: 'absolute', right: 0, zIndex: iconOpacity }}
                   onLongPress={onLongPressAudioRecord}
                 >
                   <AnimatedFastImage
@@ -797,7 +828,7 @@ const PokerModalChatComponent = memo(
                   style={{
                     position: 'absolute',
                     right: 4,
-                    zIndex: parseInt(JSON.stringify(Animated.subtract(1, Animated.multiply(iconOpacity, 1)))),
+                    zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
                   }}
                 >
                   <AnimatedFastImage

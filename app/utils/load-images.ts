@@ -448,6 +448,7 @@ export const images = {
   'image_paper_plane': getSource(require('../screens/poker-modal-chat/assets/paper-plane.png')),
   'image_report-abuse': getSource(require('../screens/poker-modal-chat/assets/report-abuse.png')),
   'image_audio_note': getSource(require('../screens/poker-modal-chat/assets/audio-note.png')),
+  'image_audio_note_small': getSource(require('../screens/poker-modal-chat/assets/audio-note-small.png')),
   'image_send_button': getSource(require('../screens/poker-modal-chat/assets/send-button.png')),
   'image_reply_chat': getSource(require('../screens/poker-modal-chat/assets/reply.png')),
   'image_clipboard': getSource(require('../screens/poker-modal-chat/assets/copy.png')),
