@@ -240,7 +240,6 @@ export const styles = StyleSheet.create({
   WinnerTicketImage: {
     height: 112.5,
     width: 250,
-    paddingTop: 5,
     paddingStart: 18.5,
     paddingEnd: 50,
   } as ViewStyle,
@@ -258,7 +257,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 18,
     height: 36,
-    paddingTop: 0
+    paddingTop: 0,
+    marginBottom: 5
   } as TextStyle,
 
   TicketTourneyTime: {

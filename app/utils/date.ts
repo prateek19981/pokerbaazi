@@ -14,8 +14,7 @@ export const DATE_FORMAT = {
   'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm',
   'YYYY_MM_DD_HH_mm_ss': 'YYYY-MM-DD HH:mm:ss',
   'DD_MM_YYYY': 'DD/MM/YYYY',
-  'dd_mm': 'dd/mm',
-  'Do_MMMM': 'Do MMMM'
+  'Do_MMMM_HH_mm': 'Do MMMM, HH:mm'
 }
 
 const getInFormat = (value, format) => {

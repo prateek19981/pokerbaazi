@@ -50,17 +50,20 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
       rank: 1,
       isBounty: false,
       prize: '10000',
-      childTournament: false,
+      isChildTournament: false,
       earnedBountyAmount: 10000,
-      eliminatedUsersCount: 100
+      eliminatedUsersCount: 100,
+      ticketTournamentName: '',
+      ticketTournamentStartTime: ''
     }
 
     if (type === 'bounty') {
       gameTourneyWinnerDetails.isBounty = true
 
     } else if (type === 'ticket') {
-      gameTourneyWinnerDetails.prize = 'Ticket to Test Ticket Winner - Parent on 07-07 09:00'
-      gameTourneyWinnerDetails.childTournament = true
+      gameTourneyWinnerDetails.isChildTournament = true
+      gameTourneyWinnerDetails.ticketTournamentName = 'React Native Test Ticket - Parent'
+      gameTourneyWinnerDetails.ticketTournamentStartTime = '2021-07-17 19:00:00'
     }
 
     table.c.fireAnimationEvent('table-tourney-winner-show', { gameTourneyWinnerDetails })
