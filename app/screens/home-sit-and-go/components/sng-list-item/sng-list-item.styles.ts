@@ -110,9 +110,9 @@ export const styles = StyleSheet.create({
 
   GameTypeBadge: {
     position: 'absolute',
-    top: 0,
+    top: -8,
     left: 30,
-    zIndex: 2,
+    zIndex: 9,
     backgroundColor: colors.palette.redCDD,
     height: 17,
     width: 64,
