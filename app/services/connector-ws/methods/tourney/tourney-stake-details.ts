@@ -10,6 +10,8 @@ function processTourneyStakeDetails(this: TourneyConnector, response: any) {
   result.lateRegAvailable = this.parseBool(source.lateRegAvailable)
   result.paidPlayers = this.parseInt(source.playersPerTable)
   result.isAddOnAvailable = this.parseBool(source.addonAvailable)
+  result.minPlayers = this.parseInt(source.minPlayers)
+  result.isSng = this.parseBool(source.sitAndGoTournament)
 
   if (source.tournamentStakeLevel) {
     const tourneyStakeLevel: any = Object.values(source.tournamentStakeLevel)

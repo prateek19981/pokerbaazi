@@ -1,22 +1,6 @@
 import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-
-const defaultFilterValues = {
-  lowBuyIn: false,
-  minBuyIn: false,
-  highBuyIn: false,
-}
-
-const FilterDetail = types.model('FilterDetail')
-  .props({
-    lowBuyIn: false,
-    midBuyIn: false,
-    highBuyIn: false,
-  }).actions(self => ({
-    applyFilter: (filter) => {
-      Object.assign(self, filter)
-    }
-  }))
+import { defaultFilterValues, FilterDetail } from './home-sit-and-go-list-filter'
 
 export const HomeSitAndGoListModel = types
   .model('HomeSitAndGoTablesListModel')
@@ -32,30 +16,7 @@ export const HomeSitAndGoListModel = types
   }))
   .views(self => ({
     get filteredList() {
-      const { lowBuyIn, midBuyIn, highBuyIn } = self.filterDetails
-      if (!lowBuyIn && !midBuyIn && !highBuyIn) {
-        return self.list
-      } else {
-        const filteredListData = self.list.filter(item => {
-          let isAllowed = false
-
-          if (lowBuyIn) {
-            isAllowed = isAllowed || item.buyIn <= 100
-          }
-
-          if (midBuyIn) {
-            isAllowed = isAllowed || (item.buyIn > 100 && item.buyIn < 500)
-          }
-
-          if (highBuyIn) {
-            isAllowed = isAllowed || item.buyIn > 500
-          }
-
-          return isAllowed
-        })
-
-        return filteredListData
-      }
+      return self.filterDetails.filter(self.list)
     },
   }))
   .actions(self => ({
@@ -92,7 +53,3 @@ export const HomeSitAndGoListModel = types
   }))
 
 type SitAndGosTableListType = Instance<typeof HomeSitAndGoListModel>
-
-export interface SitAndGoTableList extends SitAndGosTableListType {}
-
-type SitAndGosTableListSnapshotType = SnapshotOut<typeof HomeSitAndGoListModel>

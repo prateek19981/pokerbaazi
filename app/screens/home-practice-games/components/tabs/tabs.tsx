@@ -1,11 +1,12 @@
 import React from 'react'
 import { Animated, TouchableOpacity, View } from 'react-native'
-import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
+
+import { CardView, TinyCarousel } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { CardView } from '@components'
-import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
+
+import { TabsProps } from './tabs.props'
+import { styles } from './tabs.styles'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -21,30 +22,22 @@ const getPracticeTabLabel = (index) => {
   }
 }
 
-export const Tabs: React.FunctionComponent<TabsProps> = ({
-  state,
-  descriptors,
-  navigation,
-  position,
-  tables,
-  setTables,
-}) => {
+export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
+  const {
+    state,
+    descriptors,
+    navigation,
+    position,
+  } = props
+
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
-  const freerollBanners = store?.AppConfigStore?.freerollList
 
   return (
     <View>
       <CardView style={styles.Container}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
-          const label =
-            options.tabBarLabel !== undefined
-              ? options.tabBarLabel
-              : options.title !== undefined
-                ? options.title
-                : route.name
-
           const isFocused = state.index === index
 
           const onPress = () => {
@@ -103,7 +96,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
       </CardView>
 
       <View style={styles.CarouselContainer}>
-        <TinyCarousel tournamentBanners={freerollBanners} />
+        <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} />
       </View>
 
     </View>

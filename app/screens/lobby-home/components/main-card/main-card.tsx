@@ -81,7 +81,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         case 'Open-face':
           imageSrc = assets.openFace
           break
-        case 'Sit-Go':
+        case 'sit-and-go':
           imageSrc = assets.sitAndGo
           break
         case 'PrivateTables':

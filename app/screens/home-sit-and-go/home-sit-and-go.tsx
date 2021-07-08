@@ -67,8 +67,8 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, filteredList, setShowSngLoader, showSngLoader, filterDetails } = store.HomeSitAndGoList
-  const tournamentBanners = store?.AppConfigStore?.sitAndGoList
+  const { isLoading, isFailed, filteredList, setShowSngLoader, showSngLoader, filterDetails } = store.HomeSitAndGoListStore
+  const sngBanners = store?.AppConfigStore?.sitAndGoList
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -82,7 +82,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async() => {
-    await store.HomeSitAndGoList.fetch(LobbyType.sng)
+    await store.HomeSitAndGoListStore.fetch(LobbyType.sng)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -115,7 +115,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeSitAndGoList.fetch(LobbyType.sng)
+        await store.HomeSitAndGoListStore.fetch(LobbyType.sng)
         setShowSngLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
@@ -130,7 +130,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
 
   useEffect(() => {
     return () => {
-      store.HomeSitAndGoList.clearList()
+      store.HomeSitAndGoListStore.clearList()
       self.unsubscribeVibration && self.unsubscribeVibration()
     }
   }, [])
@@ -197,7 +197,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
-      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
+      {sngBanners && <TinyCarousel tournamentBanners={sngBanners} />}
       <>
         {isFailed
           ? <GenericErrorLottie

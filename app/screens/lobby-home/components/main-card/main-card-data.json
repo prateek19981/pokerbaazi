@@ -96,19 +96,19 @@
     "helperText2": "tournament series"
   },
   "sit-and-go": {
-    "titleOne": "Sit and Go",
-    "titleTwo": "",
-    "imageSrc": "nps",
+    "titleOne": "Sit & ",
+    "titleTwo": "Go",
+    "imageSrc": "sit-and-go",
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
-    "backgroundColor": "#191111",
+    "backgroundColor": "#0E4335",
     "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#191111",
+    "buttonBackgroundColor": "#0E4335",
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Indian poker's search for its first gold-medallist, an opportunity to represent the country internationally in Las Vegas, and win from a guranteed prize pool of Rs. 15,00,00,000.",
-    "helperText": "India's biggest",
-    "helperText2": "tournament series"
+    "tooolTipText": "Poker games that run constantly in a tournament format with limited players. A Sit & Go does not have a scheduled starting time and starts as soon as minimum no. of spots required are filled.",
+    "helperText": "Fast pace action, anytime.",
+    "helperText2": ""
   }
 }

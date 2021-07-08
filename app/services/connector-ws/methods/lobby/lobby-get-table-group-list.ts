@@ -72,9 +72,9 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
             isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
-            // TODO : Need to map keys from BE after deployment
-            isPrizeTicket: this.parseBool(false),
-            prizeTicketsCount: this.parseInt(0),
+            firstRankPrize: this.parseInt(this.parseInt(tourney.firstPrizeAmount)),
+            isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
+            prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
           })
         })
     })
@@ -128,11 +128,11 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
             isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
-            // TODO : Need to map keys from BE after deployment
+            firstRankPrize: this.parseInt(this.parseInt(tourney.firstPrizeAmount)),
+            isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
+            prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
+
             speed: this.parseInt(0),
-            firstRankPrize: this.parseInt(1),
-            isPrizeTicket: this.parseBool(false),
-            prizeTicketsCount: this.parseInt(0),
           })
         })
     }
@@ -180,9 +180,9 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           winAmount: this.parseFloat(tourney.tournamentWinAmount),
           isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
           isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
-          // TODO : Need to map keys from BE after deployment
-          isPrizeTicket: this.parseBool(false),
-          prizeTicketsCount: this.parseInt(0),
+          firstRankPrize: this.parseInt(this.parseInt(tourney.firstPrizeAmount)),
+          isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
+          prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
         })
       })
     })
