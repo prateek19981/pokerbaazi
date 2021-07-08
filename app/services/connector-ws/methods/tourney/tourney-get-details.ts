@@ -47,9 +47,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   if (mainTourneyDetails) {
 
-    const isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
-    const isProgressiveBounty = this.parseInt(mainTourneyDetails.bountyTournament) === 2
-
     data.description = this.parseString(mainTourneyDetails.tournmentDesc)
     data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
     data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)
@@ -69,15 +66,14 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
     data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
     data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
-    data.isBounty = isBounty
+    data.isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
     data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
     data.isEntryTicket = this.parseBool(this.parseInt(mainTourneyDetails.tournmentCoinType) === 8)
     data.tournmentMaxEntries = this.parseInt(mainTourneyDetails.tournmentMaxEntries)
-
-    // TODO : Need to map keys from BE after deployment
-    data.isPrizeTicket = this.parseBool(false)
-    data.prizeTicketsCount = this.parseBool(false)
+    data.firstRankPrize = this.parseInt(mainTourneyDetails.firstPrizeAmount)
+    data.isPrizeTicket = this.parseBool(this.parseInt(mainTourneyDetails.prizeCoinType) === 8)
+    data.prizeTicketsCount = this.parseBool(this.parseInt(mainTourneyDetails.gtdTickets))
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(
@@ -87,8 +83,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       this.parseInt(mainTourneyDetails.tournmentBountyAmount),
       this.parseInt(mainTourneyDetails.tournmentBountyEntryFee),
       this.parseFloat(mainTourneyDetails.tournamentProgressivePercentage),
-      isBounty,
-      isProgressiveBounty
+      this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament)),
+      this.parseInt(mainTourneyDetails.bountyTournament) === 2
     )
 
     mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
