@@ -2,54 +2,31 @@ import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
 import { Device } from '@utils'
 
-function getMessage(msg, username) {
-  const messageData = msg.split('::')
-
-  if (messageData.length === 1) {
-
-    return {
-      message: msg,
-      replyUsername: '',
-      replyMessage: '',
-      path: ''
-    }
-  } else if (messageData[1]?.includes('voice')) {
-    // Extension need to come from socket
+function getMessagePath(voiceMessage, username) {
+  // Extension need to come from socket
+  if (voiceMessage) {
     const extension = Device.isIOS ? 'm4a' : 'mp4'
     const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.${extension}`
-    RNFS.writeFile(path, messageData[1]?.split(':')?.[1], 'base64').then(() => { console.log('Done') }).catch((err) => { console.log(err) })
-    return {
-      message: '',
-      replyUsername: '',
-      replyMessage: '',
-      path: path
-    }
+    RNFS.writeFile(path, voiceMessage, 'base64').then(() => { console.log('Done') }).catch((err) => { console.log(err) })
+    return path
   }
-  const replyUsername = messageData[1]?.split(':')?.[1] ?? ''
-  const replyMessage = messageData[2]?.split(':')?.[1] ?? ''
-  const message = messageData[3]?.split(':')?.[1] ?? ''
-
-  return {
-    message,
-    replyUsername,
-    replyMessage,
-    path: ''
-  }
-
+  return null
 }
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null }
-  const { message = '', replyUsername = '', replyMessage = '', path = '' } = getMessage(source.message, source.userName)
+  console.log(source, 'source')
+  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null, replyMessageType: null, voiceDuration: null }
   result.username = this.parseString(source.userName)
-  result.message = this.parseString(message)
-  result.replyUsername = this.parseString(replyUsername)
-  result.replyMessage = this.parseString(replyMessage)
+  result.message = this.parseString(source.message)
+  result.replyUsername = this.parseString(source.replyToUsername)
+  result.replyMessage = this.parseString(source.replyToMessage)
+  result.replyMessageType = this.parseString(source.replyToMessageType)
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
   result.userId = this.parseInt(source.userId)
-  result.path = path
+  result.path = getMessagePath(source.voiceMessage, source.userName)
+  result.voiceDuration = this.parseInt(source.voiceDuration)
 
   return result
 }
@@ -73,10 +50,10 @@ function processChatMessages(this: TableConnector, response: any) {
   return result
 }
 
-async function sendChatMessage(this: TableConnector, message: string) {
+async function sendChatMessage(this: TableConnector, chatData) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
-
+  const { message = '', type = 'TEXT', replyToMessageType = '', replyToUsername = '', replyToMessage = '', voiceMessage = '', voiceDuration = 0 } = chatData
   try {
     const response: any = await this.emitAsync(
       'ChatMessageRequest', {
@@ -84,6 +61,12 @@ async function sendChatMessage(this: TableConnector, message: string) {
         gameType: this.gameType,
         message: message,
         sessionId: session.SESSION_ID,
+        type: type,
+        replyToMessageType: replyToMessageType,
+        replyToUsername: replyToUsername,
+        replyToMessage: replyToMessage,
+        voiceMessage: voiceMessage,
+        voiceDuration: voiceDuration,
       }, [{
         triggerAction: 'ChatMessageResponse',
         processMethod: processChatMessages,

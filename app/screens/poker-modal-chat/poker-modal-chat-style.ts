@@ -261,14 +261,12 @@ export const styles = StyleSheet.create({
     width: '80%',
   },
 
-  Row: {
-    flexDirection: 'row',
+  RowSB: {
     justifyContent: 'space-between',
   },
 
   RowCentred: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
   },
 
@@ -353,4 +351,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
   },
+
+  AudioNoteSmallImg: { width: 20, height: 20, }
 })
