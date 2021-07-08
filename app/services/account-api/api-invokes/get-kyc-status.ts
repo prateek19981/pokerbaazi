@@ -20,13 +20,14 @@ export class GetKycStatus implements BaseApiHandler {
     if (result?.status === 'fail') return result
     const {
       remaining_steps: kycRemainingStep,
-      status: kycStepStatus,
+      status,
       doc_details: docDetails,
       message,
+      invoid_fail: invoidFail,
       active_method: activeMethod,
       address_documents: addressDocuments
     } = result.response?.data[0]
-
+    const kycStepStatus = status.replace('_', ' ')
     let transformDetails = {}
     if (docDetails) {
       transformDetails = {
@@ -59,7 +60,7 @@ export class GetKycStatus implements BaseApiHandler {
     }
 
     const resultantObject = {
-      kycRemainingStep, kycStepStatus, docDetails: transformDetails, message, activeMethod, addressDocuments: transformedDocuments
+      kycRemainingStep, kycStepStatus, docDetails: transformDetails, message, activeMethod, addressDocuments: transformedDocuments, invoidFail
     }
     return { ...resultantObject }
   }
