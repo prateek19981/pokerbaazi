@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, ScreenHeader, Button } from '@components'
 import { styles } from './drawer-kyc.styles'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 
 import PendingNextStep from './assets/pending-next-step.svg'
 import Pending from './assets/pending.svg'
@@ -14,11 +14,7 @@ import DoneWhiteCheck from './assets/done-white-check.svg'
 import Failed from './assets/alert-triangle.svg'
 
 import { useStores } from '@models'
-import { Device } from '../../utils/device'
 import { translate } from '../../i18n'
-import { STEPS } from './kyc-status'
-import { types } from 'mobx-state-tree'
-import { string } from 'react-native-redash'
 
 const ScreenID = 'KYC'
 
@@ -31,7 +27,7 @@ const StatusIcon = [
 
 const StatusIconColor = [
   colors.palette.white,
-  colors.palette.green65,
+  colors.palette.green65
 ]
 
 const StatusIconSubText = [
@@ -41,26 +37,28 @@ const StatusIconSubText = [
 ]
 
 const InitialKycStatusList = [{
-
+  StatusKey: 'address',
   StatusIcon: StatusIcon[0],
   StatusIconColor: false,
   StatusText: 'Address',
   StatusStep: 'Step 1',
-  StatusSubText: false,
+  StatusSubText: false
 },
 {
+  StatusKey: 'pan',
   StatusIcon: StatusIcon[1],
   StatusIconColor: false,
   StatusText: 'PAN Card',
   StatusStep: 'Step 2',
-  StatusSubText: false,
+  StatusSubText: false
 },
 {
+  StatusKey: 'bank',
   StatusIcon: StatusIcon[1],
   StatusIconColor: false,
   StatusText: 'Bank Account',
   StatusStep: 'Step 3',
-  StatusSubText: false,
+  StatusSubText: false
 }]
 
 export interface DrawerKycProps {
@@ -77,6 +75,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     getKycRemainingSteps,
     kycRemainingSteps,
     kycStatus,
+    kycStepStatus,
     kycUrl,
     resetUrl,
     kycButton,
@@ -85,7 +84,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
-
+  const Steps = kycRemainingSteps.kycRemainingStep
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
@@ -123,7 +122,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
-        avoidKeyboard: true,
+        avoidKeyboard: true
         // injectedJavaScript: runFirst
       })
     }
@@ -132,15 +131,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }, [kycUrl.url])
 
-  const iconStatusHandler = ({
-    copyList,
-    icon1,
-    icon2,
-    icon3,
-    subTextColorIcon1,
-    subTextColorIcon2,
-    subTextColorIcon3,
-  }) => {
+  const iconStatusHandler = ({ copyList, icon1, icon2, icon3, subTextColorIcon1, subTextColorIcon2, subTextColorIcon3 }) => {
     for (let item = 0; item < copyList.length; item++) {
       if (item === 0) {
         copyList[item].StatusIcon = StatusIcon[icon1]
@@ -159,20 +150,20 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     return copyList
   }
 
-  const addressDoc = kycRemainingSteps.docDetails.address.documentStatus
-  const panDoc = kycRemainingSteps.docDetails.pan.documentStatus
-  const bankDoc = kycRemainingSteps.docDetails.bankDetails.documentStatus
+  const addressStatus = kycRemainingSteps.docDetails.address.documentStatus
+  const panStatus = kycRemainingSteps.docDetails.pan.documentStatus
+  const bankStatus = kycRemainingSteps.docDetails.bankDetails.documentStatus
 
   useEffect(() => {
     if (kycStatus) {
       const copyList = [...kycStatusList]
       let updatedList
-      switch (kycRemainingSteps.kycRemainingStep) {
+      switch (Steps) {
         case 2:
           updatedList = iconStatusHandler({
             copyList,
             icon1: 2,
-            icon2: panDoc.toLowerCase() === 'failed' ? 3 : 0,
+            icon2: panStatus.toLowerCase() === 'failed' ? 3 : 0,
             icon3: 1,
             subTextColorIcon1: true,
             subTextColorIcon2: false,
@@ -184,7 +175,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             copyList,
             icon1: 2,
             icon2: 2,
-            icon3: addressDoc.toLowerCase() === 'failed' ? 3 : 0,
+            icon3: bankStatus.toLowerCase() === 'failed' ? 3 : 0,
             subTextColorIcon1: true,
             subTextColorIcon2: true,
             subTextColorIcon3: false,
@@ -204,7 +195,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         default:
           updatedList = iconStatusHandler({
             copyList,
-            icon1: addressDoc.toLowerCase() === 'failed' ? 3 : 0,
+            icon1: addressStatus.toLowerCase() === 'failed' ? 3 : 0,
             icon2: 1,
             icon3: 1,
             subTextColorIcon1: false,
@@ -214,10 +205,10 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
       }
       setKycStatusList(updatedList)
     }
-  }, [kycRemainingSteps.kycRemainingStep])
+  }, [Steps])
 
   const onNavigationHandler = async () => {
-    if (kycRemainingSteps.kycRemainingStep) {
+    if (Steps) {
       SetIsInitiatingKyc(true)
       await getKycUrl(ScreenID)
       SetIsInitiatingKyc(false)
@@ -240,6 +231,19 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     })
   }
 
+  const getStatus = (index: number) => {
+    switch (index) {
+      case 0:
+        return addressStatus === 'not_started' ? '' : addressStatus === 'rejected' || addressStatus === 'failed' ? '(Failed)' : addressStatus === 'review' || addressStatus === 'pending' ? '(Pending)' : '(Verified)'
+      case 1:
+        return panStatus === 'not_started' ? '' : panStatus === 'rejected' || panStatus === 'failed' ? '(Failed)' : panStatus === 'review' || panStatus === 'pending' ? '(Pending)' : '(Verified)'
+      case 2:
+        return bankStatus === 'not_started' ? '' : bankStatus === 'rejected' || bankStatus === 'failed' ? '(Failed)' : bankStatus === 'review' || bankStatus === 'pending' ? '(Pending)' : '(Verified)'
+      default:
+        return null
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'KYC Details'} />
@@ -249,19 +253,15 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode='cover' />
           </View>
           <Text style={styles.KycStatusText}>KYC STATUS - {
-            <Text style={[styles.KycStatusText, { color: colors.palette.yellow03 }]}>{(kycRemainingSteps.kycStepStatus).toUpperCase()}</Text>}</Text>
+            <Text style={[styles.KycStatusText, { color: kycRemainingSteps.kycStepStatus === 'success' ? colors.palette.green65 : colors.palette.yellow03 }]}>{kycRemainingSteps.kycStepStatus.toUpperCase()}</Text>}</Text>
           <View style={styles.TopIconContainer}>
             {
-              kycStatusList.map((item, index) => <React.Fragment key={item.StatusText}>
+              kycStatusList.map((item, index) => <React.Fragment key={item.StatusKey}>
                 <View style={styles.IconContainer}>
                   <Text style={styles.KycSteps}>{item.StatusStep}</Text>
                   <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
                   <Text style={styles.IconText}>{item.StatusText}</Text>
-                  <Text style={styles.IconSubText}>{
-                    (item.StatusText === 'Address' && `(${addressDoc[0].toUpperCase() + addressDoc.slice(1)})`) ||
-                    (item.StatusText === 'PAN Card' && `(${panDoc[0].toUpperCase() + panDoc.slice(1)})`) ||
-                    (item.StatusText === 'Bank Account' && `(${bankDoc[0].toUpperCase() + bankDoc.slice(1)})`)
-                  }</Text>
+                  <Text style={styles.IconSubText}>{getStatus(index)}</Text>
                 </View>
                 {index < 2 &&
                 <>
@@ -277,7 +277,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             }
           </View>
           <View style={styles.ChangeButtonContainer}>
-            <Text style={styles.KycStatusErrorMessage}>{kycRemainingSteps.kycRemainingStep !== 0 && kycRemainingSteps.message}</Text>
+            <Text style={styles.KycStatusErrorMessage}>{Steps !== 0 && kycRemainingSteps.message}</Text>
             <Button
               title={kycButton.text}
               type='solid'
@@ -292,7 +292,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
           </View>
           <View style={styles.KycFallBack}>
             <Text style={styles.KycFallBackText}>
-              {(addressDoc === 'failed' || panDoc === 'failed' || bankDoc === 'failed') && `${translate('accountApi.kycFallback')}`}
+              {kycRemainingSteps.invoidFail && `${translate('accountApi.kycFallback')}`}
             </Text>
           </View>
 

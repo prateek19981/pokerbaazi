@@ -35,15 +35,15 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   } else if (messageId === 308) {
 
-    // FIXME: Type cast below params - BS
-    const rank = this.parseInt(source.rank)
-    const prize = source.prize
-    const prizeCoinTypeId = source.prizeCoinTypeId
-    const winnerDetails = {
-      rank,
-      prize: prize,
+    const winnerDetails: any = {
+      rank: this.parseInt(source.rank),
+      prize: source.prize,
       isBounty: false,
-      childTournament: prizeCoinTypeId === 8
+      isChildTournament: source.prizeCoinTypeId === 8,
+    }
+    if (winnerDetails.isChildTournament) {
+      winnerDetails.ticketTournamentName = source.tournamentName
+      winnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
     }
     gameState.showTourneyWinner = true
     gameState.gameTourneyWinnerDetails = winnerDetails

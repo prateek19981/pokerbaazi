@@ -407,21 +407,21 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
     } else if (messageId === 308) {
 
-      const rank = source.rank
-      const prize = source.prize
-      const prizeCoinTypeId = source.prizeCoinTypeId
-
-      if ((this.parseFloat(prize) > 0 && prizeCoinTypeId === 1) || (this.parseString(prize) && prizeCoinTypeId === 8)) {
+      if (this.parseInt(source.prize) || source.prizeCoinTypeId === 8) {
         showTourneyWinner = true
-        gameTourneyWinnerDetails.rank = rank
-        gameTourneyWinnerDetails.prize = prize
+        gameTourneyWinnerDetails.rank = source.rank
+        gameTourneyWinnerDetails.prize = source.prize
         gameTourneyWinnerDetails.isBounty = false
-        gameTourneyWinnerDetails.childTournament = prizeCoinTypeId === 8
+        gameTourneyWinnerDetails.isChildTournament = source.prizeCoinTypeId === 8
 
+        if (gameTourneyWinnerDetails.isChildTournament) {
+          gameTourneyWinnerDetails.ticketTournamentName = source.tournamentName
+          gameTourneyWinnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
+        }
       } else {
         gameTableMessagesDetails.headerLabel = ''
         gameTableMessagesDetails.hideMessage = false
-        gameTableMessagesDetails.message = `Your rank: ${rank}`
+        gameTableMessagesDetails.message = `Your rank: ${source.rank}`
         showTableMessages = true
       }
 

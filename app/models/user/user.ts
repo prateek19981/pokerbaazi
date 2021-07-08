@@ -103,6 +103,7 @@ const UserStore = types
         }
       },
       message: '',
+      invoidFail: false,
       activeMethod: '',
       addressDocuments: []
     },
@@ -236,6 +237,7 @@ const UserStore = types
           addressDocuments,
           kycStepStatus,
           docDetails,
+          invoidFail,
           message,
         } = data.msg
         self.kycRemainingSteps.kycRemainingStep = kycRemainingStep
@@ -243,8 +245,11 @@ const UserStore = types
         self.kycRemainingSteps.addressDocuments = addressDocuments
         self.kycRemainingSteps.kycStepStatus = kycStepStatus
         self.kycRemainingSteps.docDetails = docDetails
+        self.kycRemainingSteps.invoidFail = invoidFail
         updateKycSteps(docDetails, kycRemainingStep, message)
+
         return kycRemainingStep
+
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
