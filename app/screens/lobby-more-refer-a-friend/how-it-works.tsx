@@ -12,7 +12,7 @@ export interface HowItWorksProps {
 
 export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
   const store = useStores()
-  const referFriendBanner = store?.AppConfigStore?.referFriendBannerhowItWorks
+  const referFriendBanner = store?.AppConfigStore?.referFriendBannerHowItWorks
   const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 0.68))
   const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
