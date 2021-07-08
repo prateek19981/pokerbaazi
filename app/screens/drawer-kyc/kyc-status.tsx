@@ -1,16 +1,33 @@
 import PendingNextStep from './assets/pending-next-step.svg'
 import Pending from './assets/pending.svg'
 import DoneWhiteCheck from './assets/done-white-check.svg'
-import AlterIcon from './assets/alert-triangle.svg'
+import AlertIcon from './assets/alert-triangle.svg'
 import { colors } from '@theme'
 
 export const STEPS = {
   pending: { icon: PendingNextStep, status: '(Pending)' },
   review: { icon: PendingNextStep, status: '(Pending)' },
-  'pending-next': { icon: Pending, status: 'Pending' },
-  failed: { icon: AlterIcon, status: '(Failed)' },
-  rejected: { icon: PendingNextStep, status: '(Failed)' },
+  'not_started': { icon: Pending, status: 'Pending' },
+  failed: { icon: AlertIcon, status: '(Failed)' },
+  rejected: { icon: AlertIcon, status: '(Failed)' },
   success: { icon: DoneWhiteCheck, status: '(Verified)' },
+}
+
+export const KYC_PROCESS = {
+  MANUAL: 'manual',
+  INVOID: 'invoid',
+}
+
+export const DOCUMENT_TYPE = {
+  AADHAAR_CARD: 'aadhaar',
+  VOTER_ID: 'voter_id',
+  DRIVING_LICENSE: 'dl',
+}
+
+export const KYC_STATUS = {
+  NOT_STARTED: 'NOT STARTED',
+  PENDING: 'PENDING',
+  SUCCESS: 'APPROVED',
 }
 
 export const KYC_STEP_STATUS = {
@@ -44,7 +61,7 @@ export const KYC_BUTTON = {
   },
   ACCOUNT_PENDING: {
     key: 'ACCOUNT_PENDING',
-    text: 'VERIFY BANK ACCOUNT AND COMPLETE KYC',
+    text: 'VERIFY BANK A/c AND COMPLETE KYC',
     color: colors.palette.green22,
   },
   ADDRESS_RETRY: {
@@ -59,7 +76,7 @@ export const KYC_BUTTON = {
   },
   ACCOUNT_RETRY: {
     key: 'ACCOUNT_RETRY',
-    text: 'RETRY BANK ACCOUNT VERIFICATION',
+    text: 'RETRY BANK A/c VERIFICATION',
     color: colors.palette.green22,
   },
   COMPLETE: {
