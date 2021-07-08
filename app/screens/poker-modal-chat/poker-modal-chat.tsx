@@ -120,7 +120,7 @@ const ChatItem = memo((props: ChatItemProps) => {
   }).current
 
   const onHandlerStateChange = useRef(({ nativeEvent }) => {
-    if (nativeEvent.state === State.END && isSwiped) {
+    if (nativeEvent.state === State.END && isSwiped.current) {
       Animated.parallel([
         Animated.spring(translateX, {
           toValue: 0,
