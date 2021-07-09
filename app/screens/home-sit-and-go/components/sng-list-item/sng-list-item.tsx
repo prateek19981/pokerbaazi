@@ -8,11 +8,13 @@ import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
-const speedIcon = (speed = 0) => {
-  switch (speed) {
-    case 1: return 'image_sng_turbo_speed'
-    case 2: return 'image_sng_hyper_turbo_speed'
-    default: return 'image_sng_regular_speed'
+const speedIcon = (blindIncrementInterval = 0) => {
+  if (blindIncrementInterval >= 7) {
+    return 'image_sng_regular_speed'
+  } else if (blindIncrementInterval >= 5) {
+    return 'image_sng_turbo_speed'
+  } else {
+    return 'image_sng_hyper_turbo_speed'
   }
 }
 
@@ -29,7 +31,7 @@ export interface SngListItemProps {
   tournamentMaxPlayers?: number
   remainingPlayersCount?: number
   timerTournament?: boolean
-  speed?: number
+  blindIncrementInterval?: number
   firstRankPrize?: number
   gameId?: number
   isEntryTicket?: boolean
@@ -52,7 +54,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
     tournamentMaxPlayers = 4,
     remainingPlayersCount = 0,
     timerTournament = false,
-    speed = 0,
+    blindIncrementInterval = 0,
     firstRankPrize = 1,
     gameId = 0,
     isEntryTicket = false,
@@ -165,10 +167,10 @@ const SngListItemComponent: Component<SngListItemProps> = (
                   style={styles.PlayerIcon}
                   source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
                 />
-                <Text style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : firstRankPrize}</Text>
+                <Text style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</Text>
               </View>
             ), {
-              text: timerTournament ? 'Time Bomb' : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, true, false, true)}`,
+              text: timerTournament ? 'Time Bomb' : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
               height: 40,
               width: 130
             })}
@@ -192,10 +194,10 @@ const SngListItemComponent: Component<SngListItemProps> = (
             {toolTip(() => (
               <CustomImage
                 style={styles.PlayerIcon}
-                source={images[speedIcon(speed)]}
+                source={images[speedIcon(blindIncrementInterval)]}
               />
             ), {
-              text: 'Blinds increase every 6 mins',
+              text: `Blinds increase every ${blindIncrementInterval} mins`,
               height: 40,
               width: 170
             })}

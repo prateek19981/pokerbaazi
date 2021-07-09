@@ -111,7 +111,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
             })
           }}
           timerTournament={item.timerTournament}
-          speed={item.speed}
+          blindIncrementInterval={item.blindIncrementInterval}
           firstRankPrize={item.firstRankPrize}
           gameId={item.gameId}
           isEntryTicket={item.isEntryTicket}
@@ -133,9 +133,9 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const renderEmptyListComponent = () => {
     return (
       <GenericErrorLottie
-        title={translate(`emptyStateMessages.noRegisteredTournamentsAvailableHeading`)}
-        detail={translate(`emptyStateMessages.noRegisteredTournamentsAvailableText`)}
-        actionText={translate(`emptyStateMessages.actionTextViewAllTournaments`)}
+        title={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableHeading' : 'noRegisteredTournamentsAvailableHeading'}`)}
+        detail={translate(`emptyStateMessages.${isSng ? 'noRegisteredSitAndGosAvailableText' : 'noRegisteredTournamentsAvailableText'}`)}
+        actionText={translate(`emptyStateMessages.${isSng ? 'actionTextViewAllSitAndGos' : 'actionTextViewAllTournaments'}`)}
         lottieSource={images['image_no_results']}
         isLottie={false}
         isImage={true}

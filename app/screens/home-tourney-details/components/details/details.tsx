@@ -179,7 +179,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   const renderPopover = () => (
-    <Text style={styles.DealBadgeTooltipText}>{translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourneyDetailMessage.dealAwardedRank')}</Text>
+    <Text style={styles.DealBadgeTooltipText}>
+      {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
+    </Text>
   )
 
   const getSpotText = () => {

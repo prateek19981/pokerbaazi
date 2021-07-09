@@ -119,7 +119,9 @@ const state: PokerTableState = {
 
   finalTableThemeId: 0,
 
-  isDealMaking: false
+  isDealMaking: false,
+
+  isSng: false
 }
 
 const gameState: PokerTableState | { } = { }

@@ -128,11 +128,10 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             winAmount: this.parseFloat(tourney.tournamentWinAmount),
             isSatellite: this.parseBool(tourney.parentTournamentId) && !this.parseBool(tourney.multiDay),
             isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
-            firstRankPrize: this.parseInt(this.parseInt(tourney.firstPrizeAmount)),
+            firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
-            prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
-
-            speed: this.parseInt(0),
+            prizeTicketsCount: this.parseInt(tourney.gtdTickets),
+            blindIncrementInterval: this.parseInt(tourney.blindIncrementInterval),
           })
         })
     }

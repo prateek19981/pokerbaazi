@@ -44,12 +44,10 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
             tournamentMaxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
             remainingPlayersCount: this.parseInt(tourney.sitAndGoRemainingPlayersCount),
             isEntryTicket: this.parseBool(this.parseInt(tourney.coinType) === 8),
-            firstRankPrize: this.parseInt(this.parseInt(tourney.firstPrizeAmount)),
+            firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
-            prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
-
-            // TODO : Need to map keys from BE after deployment
-            speed: this.parseInt(0),
+            prizeTicketsCount: this.parseInt(tourney.gtdTickets),
+            blindIncrementInterval: this.parseInt(tourney.blindIncrementInterval),
           })
         })
     }

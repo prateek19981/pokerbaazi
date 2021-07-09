@@ -10,6 +10,7 @@ import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
 import { tableDesks, tableBackgrounds } from '../assets'
+import { translate } from '@translate'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -533,6 +534,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-tourney-message-show') {
+      const isSng = gameState.state?.isSng
+      if (isSng && params.gameTableMessagesDetails) {
+        const messageId = params.gameTableMessagesDetails?.id
+        if (messageId === 304) {
+          params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoFinished`)
+        } else if (messageId === 310) {
+          params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndGoCancelled`)
+          params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoCancelledDesc`)
+        } else if (messageId === 312) {
+          params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndGoReschedule`)
+          params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndGoRescheduleDesc`)
+        } else if (messageId === 313) {
+          params.gameTableMessagesDetails.headerLabel = translate(`sitAndGo.sitAndTimesUp`)
+          params.gameTableMessagesDetails.message = translate(`sitAndGo.sitAndTimesUpDesc`)
+        }
+      }
       modals.tourneyMessage.current && modals.tourneyMessage.current.show(params.gameTableMessagesDetails)
     }
 
@@ -672,6 +689,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-making-message-show') {
+      const isSng = gameState.state?.isSng
+      if (isSng && params) {
+        const messageId = params?.id
+        if (messageId === 323) {
+          params.message = translate(`sitAndGo.tourneyFinishOnDealSuccessful`)
+        } else if (messageId === 324) {
+          params.message = translate(`sitAndGo.dealUnsuccessful`)
+        }
+      }
       modals.dealMessage.current && modals.dealMessage.current.show(params)
     }
 
