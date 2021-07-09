@@ -353,6 +353,8 @@ const PokerModalChatComponent = memo(
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
+    const chatPhrasesFromConfig = store.AppConfigStore.chatPhrases
+    const _chatPhrases = chatPhrasesFromConfig?.length > 0 ? chatPhrasesFromConfig : chatPhrases
 
     const closeActionSheet = () => {
       actionModalRef.current = false
@@ -946,7 +948,7 @@ const PokerModalChatComponent = memo(
           containerStyle={styles.CloseOptionModal}
         >
           <FlatList
-            data={chatPhrases}
+            data={_chatPhrases}
             scrollEnabled={false}
             keyExtractor={item => item.label}
             renderItem={chatPhrasesItems}

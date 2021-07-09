@@ -4,12 +4,13 @@ import { View, Text, FlatList, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, CustomGradient, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
 
+import Presets from './history.presets'
 import { styles } from '../history/history.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
@@ -17,83 +18,6 @@ const ScreenID = 'RewardsHistory'
 
 export interface HistoryProps {
 }
-
-const transactionsData = [
-  {
-    id: 1,
-    date: 'June, 2021',
-    statusTo: 'Upgraded to',
-    memberShipStatus: 'Gold',
-    transactionType: 'Total Diamonds',
-    rewardPoints: 250,
-  },
-  {
-    id: 2,
-    date: 'May 08 , 2021 - May 15, 2021',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Total Commission Balance',
-    rewardPoints: 250,
-  },
-  {
-    id: 3,
-    date: 'June 5, 2021 02:00PM',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Total Diamonds',
-    rewardPoints: 250,
-  },
-  {
-    id: 4,
-    date: 'June, 2021',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Net Commission Balance',
-    rewardPoints: 250,
-    balanceType: 'Commission Balance',
-  },
-  {
-    id: 5,
-    date: 'June 5, 2021 02:00PM',
-    refId: 'Ref no. 2345687900122',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Consumed',
-    rewardPoints: 900,
-    balanceType: 'Prize Claimed',
-    productType: 'Apple Airpods Pro',
-  },
-  {
-    id: 6,
-    date: 'May, 2021',
-    statusTo: 'Degraded to',
-    memberShipStatus: 'Gold',
-    transactionType: 'Total Diamonds',
-    rewardPoints: 250,
-  },
-  {
-    id: 7,
-    date: 'June 5, 2021 02:00PM',
-    refId: 'Ref no. 2345687900122',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Consumed',
-    rewardPoints: 650,
-    balanceType: 'Ticket 1109875643',
-    productType: 'The Submit 50 Lac GTD ( RE )',
-  },
-  {
-    id: 8,
-    date: 'June 5, 2021 02:00PM',
-    refId: 'Ref no. 2345687900122',
-    statusTo: '',
-    memberShipStatus: 'Platinum',
-    transactionType: 'Consumed',
-    rewardPoints: 250,
-    balanceType: 'Commission Balance',
-    productType: '',
-  },
-]
 
 const ITEM_HEIGHT = 406
 
@@ -130,7 +54,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     if (isScrollLoading || isRefreshing || isLoading) return
     if (totalRecords['totalHistoryTransactions'] > rewardsHistoryTransactions.length) {
       setIsScrollLoading(true)
-      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
+      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 1)
       setIsScrollLoading(false)
     }
   }
@@ -158,89 +82,97 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     }
   }
 
-  const getStatusToColor = (statusToType: string) => {
-    if (statusToType.toLowerCase().includes('upgraded')) {
+  const getStatusToColor = (levelChangeStatus: string) => {
+    if (levelChangeStatus.toLowerCase().includes('upgraded')) {
       return { color: colors.palette.green22 }
-    } else if (statusToType.toLowerCase().includes('degraded')) {
+    } else {
       return { color: colors.palette.redE8 }
     }
-    return {}
+  }
+
+  const upperLeftComponent = (item) => {
+    switch (item.txnType) {
+      case 'diamond_rewards':
+        return <Text style={styles.DateText}>{moment(item.month, 'MM/yyyy').format('MMMM YYYY')}</Text>
+      case 'tournament_fee_waiver':
+        return <Text style={styles.DateText}>{moment(item.month, 'MM/yyyy').format('MMMM, yyyy')}</Text>
+      case 'weekly_bonus':
+        return <View style={styles.WeeklyBonusData}>
+          <Text style={styles.DateText}>{moment(item.weekStart, 'DD/MM/yyyy').format('MMM DD, YYYY')} - </Text>
+          <Text style={styles.DateText}>{moment(item.weekEnd, 'DD/MM/yyyy').format('MMM DD, YYYY')}</Text>
+        </View>
+      default:
+        return <Text style={styles.DateText}>{moment(item.dateTime, 'DD/MM/yyyy hh:mm').format('MMMM D, yyyy hh:mmA')}</Text>
+    }
   }
 
   const upperRightComponent = (item) => {
-    return (
-      <>
-        {item.txnType === 'reward_store_claim_transaction' ? (
-          <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
-        ) : (
-          <View style={[styles.StatusTextContainer, {
-            backgroundColor: item.memberShipStatus.toLowerCase() === 'gold' ? colors.palette.gold01 : colors.palette.white,
-            borderColor: item.memberShipStatus.toLowerCase() === 'gold' ? colors.palette.goldFF : colors.palette.grayB9,
-          }]}>
-            {item.memberShipStatus.toLowerCase() !== 'gold' && <CustomGradient
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              locations={[0, 0.3, 0.9]}
-              colors={[colors.palette.grayB9, colors.palette.grayD4, colors.palette.grayB9]}
-              style={styles.MemberShipStatusGradient}
-            />}
-            <Text style={[styles.StatusText, { color: colors.palette.gold76 }]}>{item.memberShipStatus}</Text>
-          </View>
-        )
-        }
-      </>
-    )
+    const userLevel = item.newLevel?.toLowerCase() || item.currentLevel?.toLowerCase()
+    switch (item.txnType) {
+      case 'prizes_claimed':
+        return <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
+      default:
+        return <View style={[styles.MemberShipStatusCardContainer, {
+          borderColor: Presets[userLevel].borderColor,
+        }]}>
+          <CustomImage style={styles.MemberShipStatusCardImage} source={Presets[userLevel].bgImage} />
+          <Text style={[styles.StatusText, { color: Presets[userLevel].textColor }]}>{item.newLevel ? item.newLevel : item.currentLevel}</Text>
+        </View>
+    }
   }
 
   const getLeftComponent = (item) => {
-    return (
-      <>
-        {item.txnType === 'reward_store_claim_transaction' ? (
-          <View>
-            <View style={styles.ConsumedRewardPointsContainer}>
-              <Text style={styles.ConsumedRewardPoints}>{item.diamondConsumed}</Text>
-              <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-            </View>
-            <Text style={styles.BalanceType}>Consumed</Text>
+    switch (item.txnType) {
+      case 'prizes_claimed':
+        return <View>
+          <View style={styles.ConsumedRewardPointsContainer}>
+            <Text style={styles.ConsumedRewardPoints}>{item.diamondConsumed}</Text>
+            <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
           </View>
-        ) : (
-          <View>
-            <Text style={styles.DescriptionText1}>{item.title}</Text>
-          </View>
-        )}
-      </>
-    )
+          <Text style={styles.BalanceType}>Consumed</Text>
+        </View>
+      default:
+        return <View>
+          <Text style={styles.DescriptionText1}>{item.title}</Text>
+        </View>
+    }
   }
 
   const getRightComponent = (item) => {
-    return (
-      <>
-        {item.txnType === 'reward_store_claim_transaction' && !item.redemptionType.toLowerCase().includes('commission') ? (
-          <View style={styles.RightComponent}>
-            <Text style={styles.ProductConsumed}>{item.title}</Text>
-            <Text style={styles.BalanceType}>{item.redemptionType}</Text>
-          </View>
-        ) : (
-          <View style={styles.RightComponent}>
+    switch (item.txnType) {
+      case 'prizes_claimed':
+        return (
+          item.redemptionType.toLowerCase().includes('commission') ? (<View style={styles.RightComponent}>
             <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
               <CustomImage source={images[getIcon(item.title).iconName]}
                 style={getIcon(item.title).iconStyle} />
-              <Text style={styles.DescriptionText2}>{item.rewardPoints}</Text>
+              <Text style={styles.DescriptionText2}>{item.title}</Text>
             </View>
-            {item.txnType ? <Text style={styles.BalanceType}>{item.txnType}</Text> : null}
+            {item.redemptionType ? <Text style={styles.BalanceType}>{item.redemptionType}</Text> : null}
+          </View>) : (<View style={styles.RightComponent}>
+            <Text style={styles.ProductConsumed}>{item.title}</Text>
+            <Text style={styles.BalanceType}>{item.redemptionType}</Text>
+          </View>)
+        )
+      default:
+        return <View style={styles.RightComponent}>
+          <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
+            <CustomImage source={images[getIcon(item.title).iconName]}
+              style={getIcon(item.title).iconStyle} />
+            <Text style={styles.DescriptionText2}>{item.diamond}</Text>
           </View>
-        )}
-      </>
-    )
+          {item.redemptionType ? <Text style={styles.BalanceType}>{item.redemptionType}</Text> : null}
+        </View>
+    }
   }
 
   const renderItem = ({ item, index }) => {
     return (
       <CardView style={[styles.HistoryContainer, { marginTop: index === 0 ? 0 : 12 }]}>
         <View style={styles.HistoryHeader}>
-          <Text style={styles.DateText}>{moment(item.date).format('MMM D, yyyy hh:mmA')}</Text>
+          {upperLeftComponent(item)}
           <View style={styles.StatusHeader}>
-            {item.statusTo && <Text style={[styles.StatusToText, getStatusToColor(item.statusTo)]}>{item.statusTo}</Text>}
+            {item.levelChangeStatus && <Text style={[styles.StatusToText, getStatusToColor(item.levelChangeStatus)]}>{item.levelChangeStatus}</Text>}
             {upperRightComponent(item)}
           </View>
         </View>
@@ -285,8 +217,9 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
         <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        keyExtractor={(item) => item.txnId }
+        keyExtractor={() => Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
+        style={styles.ListContainer}
         data={rewardsHistoryTransactions}
         renderItem={renderItem}
         onRefresh={onRefresh}

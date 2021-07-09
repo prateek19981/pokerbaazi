@@ -14,9 +14,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContentContainer: {
-    flexGrow: 1,
     marginTop: 10,
-    paddingHorizontal: 16
+    paddingBottom: 20,
+    paddingHorizontal: 16,
+  } as ViewStyle,
+
+  ListContainer: {
+    flex: 1
   } as ViewStyle,
 
   HistoryContainer: {
@@ -40,10 +44,13 @@ export const styles = StyleSheet.create({
     lineHeight: 12,
   } as TextStyle,
 
+  WeeklyBonusData: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
   StatusHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 2
   } as ViewStyle,
 
   StatusToText: {
@@ -53,7 +60,13 @@ export const styles = StyleSheet.create({
     marginRight: 3,
   } as TextStyle,
 
-  StatusTextContainer: {
+  ReferenceId: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey9E
+  } as TextStyle,
+
+  MemberShipStatusCardContainer: {
     width: 55,
     height: 20,
     alignItems: 'center',
@@ -62,13 +75,14 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   } as ViewStyle,
 
-  MemberShipStatusGradient: {
+  MemberShipStatusCardImage: {
     ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%'
   } as ViewStyle,
 
   StatusText: {
     fontFamily: fonts.medium,
-    color: colors.palette.greyB3,
     fontSize: 10,
     lineHeight: 13,
     paddingLeft: 2,
@@ -89,6 +103,31 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 9
   } as ViewStyle,
+
+  ConsumedRewardPointsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ConsumedRewardPoints: {
+    marginRight: 4,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 14,
+    color: colors.palette.blackFF
+  } as TextStyle,
+
+  DiamondIcon: {
+    width: 14,
+    height: 11,
+  } as ImageStyle,
+
+  BalanceType: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 12,
+    color: colors.palette.grey9E
+  } as TextStyle,
 
   DescriptionText1: {
     fontFamily: fonts.regular,
@@ -111,11 +150,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueEB,
   } as ViewStyle,
 
-  DiamondIcon: {
-    width: 14,
-    height: 11,
-  } as ImageStyle,
-
   ClaimBenefitsIcon: {
     width: 17,
     height: 17
@@ -129,37 +163,11 @@ export const styles = StyleSheet.create({
     lineHeight: 14,
   } as TextStyle,
 
-  ConsumedRewardPointsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  ConsumedRewardPoints: {
-    marginRight: 4,
-    fontFamily: fonts.medium,
-    fontSize: 12,
-    lineHeight: 14,
-    color: colors.palette.blackFF
-  } as TextStyle,
-
   ProductConsumed: {
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 14,
     color: colors.palette.blue04
-  } as TextStyle,
-
-  BalanceType: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 12,
-    color: colors.palette.grey9E
-  } as TextStyle,
-
-  ReferenceId: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    color: colors.palette.grey9E
   } as TextStyle,
 
   ActivityIndicator: {

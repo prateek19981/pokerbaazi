@@ -6,13 +6,12 @@ import {
   FlatList,
   TouchableOpacity,
   ImageBackground,
-  LogBox,
 } from 'react-native'
 import { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
-import { CaptureShot, Device, images, RNShare } from '@utils'
+import { CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -43,7 +42,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const { onClaim } = props
   const rootStore = useStores()
 
-  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories } = rootStore.MyRewardStore
+  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenifitData } = rootStore.MyRewardStore
 
   useEffect(() => {
     (async () => {
@@ -96,6 +95,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   }).current
 
   const renderItem = ({ item, index }) => {
+    const claimButtonState = statusBenifitData.data?.diamondBalance < item.diamondsRequired
     return (
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
         <CardView style={styles.CardViewContainer}>
@@ -115,7 +115,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
                 <CustomImage source={images['image_diamond_reward_icon']} style={styles.RewardDiamondIcon} />
                 <Text style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</Text>
               </View>
-              <CardView style={[styles.ClaimButton, { backgroundColor: item.claimBtnBgColor }]} onPress={() => onClaim(item, item.rewardDeliveryType)} isTouchable={true}>
+              <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : item.claimBtnBgColor }]} onPress={() => onClaim(item, item.rewardDeliveryType)} isTouchable={true} disabled={claimButtonState}>
                 <Text style={[styles.ClaimButtonText, { color: item.claimBtnTextColor }]}>Claim</Text>
               </CardView>
             </View>
@@ -159,14 +159,14 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         </View>
         <View style={styles.RewardsPointsContainer}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.RewardsPointsText}>750</Text>
+          <Text style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenifitData.data ? statusBenifitData.data?.diamondBalance : 0)}</Text>
         </View>
       </View>
       {rewardsStoreProducts.length > 0 ? <View style={styles.FilterButtons}>
         <FilterButtons filters={rewardsStoreCategories} setDataFilter={getDataFilter} />
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        keyExtractor={(item) => item.productId}
+        keyExtractor={(item) => item.productId + Math.random()}
         contentContainerStyle={styles.ListContentContainer}
         data={rewardsStoreProducts}
         renderItem={renderItem}

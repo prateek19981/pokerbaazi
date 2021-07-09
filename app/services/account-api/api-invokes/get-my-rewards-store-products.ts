@@ -13,7 +13,7 @@ export class GetMyRewardsStoreProducts implements BaseApiHandler {
   async invoke(params: []): Promise<DefaultResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_STORE_PRODUCTS}?${queryString}`, {
-      baseURL: 'https://virtserver.swaggerhub.com/moonshinetech/BaaziRewards/1',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -25,29 +25,29 @@ export class GetMyRewardsStoreProducts implements BaseApiHandler {
     const productsList = []
     for (const obj of response.data.list) {
       const {
-        product_id: productId,
-        title,
-        title_text_color: titleTextColor,
-        sub_title: subTitle,
-        sub_title_text_color: subTitleTextColor,
-        desc,
-        image,
-        image_2x: image2x,
-        image_3x: image3x,
         background_image: backgroundImage,
         background_image_2x: backgroundImage2x,
         background_image_3x: backgroundImage3x,
+        category_key: categoryKey,
+        claim_btn_bg_color: claimBtnBgColor,
+        claim_btn_text_color: claimBtnTextColor,
+        desc,
+        diamond_btn_bg_color: diamondBtnBgColor,
+        diamond_btn_text_color: diamondBtnTextColor,
+        diamonds_required: diamondsRequired,
+        image,
+        image_2x: image2x,
+        image_3x: image3x,
+        product_id: productId,
+        reward_delivery_type: rewardDeliveryType,
+        shareable_message: shareableMessage,
+        sub_title: subTitle,
+        sub_title_text_color: subTitleTextColor,
+        title,
+        title_text_color: titleTextColor,
         shareable_image: shareableImage,
         shareable_image_2x: shareableImage2x,
         shareable_image_3x: shareableImage3x,
-        shareable_message: shareableMessage,
-        category_key: categoryKey,
-        reward_delivery_type: rewardDeliveryType,
-        diamonds_required: diamondsRequired,
-        diamond_btn_text_color: diamondBtnTextColor,
-        diamond_btn_bg_color: diamondBtnBgColor,
-        claim_btn_text_color: claimBtnTextColor,
-        claim_btn_bg_color: claimBtnBgColor,
         tournament_name: tournamentName,
         tournament_start_date: tournamentStartDate
       } = obj
