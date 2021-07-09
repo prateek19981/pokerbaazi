@@ -1,6 +1,6 @@
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
-import { Device, Storage } from '@utils'
+import { Device } from '@utils'
 import { UpdaterInfo, Options } from './types'
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
@@ -94,14 +94,15 @@ export class Updater {
       this.info = Object.assign({}, remoteVersion, {
         promo: historyRange,
         type: this.driver.type,
-        force: remoteVersion.build.includes('force')
+        force: remoteVersion.build.includes('force'),
+        enabled: true
       })
 
       return Object.assign({}, this.info)
     } catch (error) {
       Sentry.log(`[Updater]: ${JSON.stringify({ error })}`)
       console.error('[Updater]:', error)
-      return null
+      return { networkError: error.name === 'APIError' }
     }
   }
 

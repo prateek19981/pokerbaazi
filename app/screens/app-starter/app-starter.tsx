@@ -9,9 +9,8 @@ import { AppKeepAwake, Device, FlatList, images, codePush } from '@utils'
 import { config } from '@config'
 import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 
-import { convertFileSize } from '../../services/updater/utils'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
-import { LOGO_TRANSLATE_Y, styles, STARTER_COLOR } from './app-starter.styles'
+import { styles, STARTER_COLOR } from './app-starter.styles'
 
 import LottieMaintenance from './assets/lottie-maintenance.json'
 import LottieUpdate from './assets/lottie-update.json'
@@ -196,15 +195,12 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       }
     }
 
-    if (updateInfo) {
+    if (updateInfo && !updateInfo.networkError) {
       timeline.setValue(1)
       setShowUpdateModal(true)
       setUpdateInfo(updateInfo)
-      return true
-    } else {
-      return false
     }
-
+    return updateInfo
   }, [loaded])
 
   const checkForMaintenance = useCallback(async () => {
@@ -223,10 +219,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       timeline.setValue(1)
       setShowMaintenanceModal(true)
       setMaintenanceData(appMaintenance)
-      return true
-    } else {
-      return false
     }
+
+    return appMaintenance
 
   }, [loaded])
 

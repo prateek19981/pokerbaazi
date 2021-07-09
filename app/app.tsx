@@ -59,12 +59,12 @@ const App: React.FunctionComponent = observer(() => {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY, Device.isRelease)
       const currentAppVersion = getPackVersion()
       if (currentAppVersion !== previousAppVersion) {
-        const result = await AndroidUtils.clearCache()
+        await AndroidUtils.clearCache()
         await Storage.saveString(APP_VERSION_KEY, currentAppVersion, Device.isRelease)
       }
     }
 
-    const result = await Promise.all([
+    await Promise.all([
       initFonts(),
       initIcons(),
       initSounds(),
@@ -209,15 +209,22 @@ const App: React.FunctionComponent = observer(() => {
       // This is why we need canRenderNav variable.
       //
       if (starterReady && canRenderApp && !canRenderNav) {
-
         // Check if app is under maintenance
-        const appMaintenance = await starterRef.current.checkForMaintenance()
-        if (!appMaintenance) {
-          starterRef.current.updateInitStatus('Checking for updates')
-          const appShouldUpdate = await starterRef.current.checkForUpdate()
+        const appMaintenance = await starterRef.current.checkForMaintenance() || {}
+        if (!appMaintenance.enabled) {
+          if (appMaintenance.networkError) {
+            starterRef.current.disconnect()
+          } else {
+            starterRef.current.updateInitStatus('Checking for updates')
+            const appUpdate = await starterRef.current.checkForUpdate() || {}
 
-          if (!appShouldUpdate) {
-            await startApp()
+            if (!appUpdate.enabled) {
+              if (appUpdate.networkError) {
+                starterRef.current.disconnect()
+              } else {
+                await startApp()
+              }
+            }
           }
         }
 
