@@ -13,7 +13,7 @@ export class GetMyRewardsHistoryTransacations implements BaseApiHandler {
   async invoke(params: []): Promise<DefaultResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_HISTORY_TRANSACTIONS}?${queryString}`, {
-      baseURL: 'https://virtserver.swaggerhub.com/moonshinetech/BaaziRewards/1',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -25,14 +25,22 @@ export class GetMyRewardsHistoryTransacations implements BaseApiHandler {
     const transactionsList = []
     for (const obj of response.data.list) {
       const {
-        txn_id: txnId,
-        date,
-        txn_type: txnType,
+        diamond,
+        level_change_status: levelChangeStatus,
+        month,
+        new_level: newLevel,
         title,
+        txn_id: txnId,
+        txn_type: txnType,
+        current_level: currentLevel,
+        week_end: weekEnd,
+        week_start: weekStart,
+        reward_type: rewardType,
+        date_time: dateTime,
+        diamond_consumed: diamondConsumed,
         redemption_type: redemptionType,
-        diamond_consumed: diamondConsumed
       } = obj
-      transactionsList.push({ txnId, date, txnType, title, redemptionType, diamondConsumed })
+      transactionsList.push({ diamond, levelChangeStatus, month, newLevel, title, txnId, txnType, currentLevel, weekEnd, weekStart, rewardType, dateTime, diamondConsumed, redemptionType })
     }
 
     return { transactionsList, totalRecords: response.data.total_Records }

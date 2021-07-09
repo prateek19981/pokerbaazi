@@ -68,6 +68,7 @@ export const styles = StyleSheet.create({
     height: 406,
     width: '100%',
     borderRadius: 25,
+    marginBottom: 14
   } as ViewStyle,
 
   BackgroundImage: {
@@ -86,10 +87,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1,
-  } as ViewStyle,
-
-  CardViewGradient: {
-    ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
   RewardsDetailsContainer: {
@@ -134,7 +131,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 21,
+    borderRadius: 4,
     width: 114,
     height: 44,
     backgroundColor: colors.palette.blue47,
@@ -157,7 +154,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
-    borderRadius: 32,
+    borderRadius: 4,
     width: 126,
     height: 51,
   } as ViewStyle,
@@ -173,11 +170,4 @@ export const styles = StyleSheet.create({
     marginVertical: 20,
   } as ViewStyle,
 
-  Button: {
-    backgroundColor: colors.palette.greyF5
-  } as ViewStyle,
-
-  ButtonText: {
-    color: colors.palette.grey9E
-  } as TextStyle,
 })

@@ -10,7 +10,7 @@ export class GetMyRewardsStoreCategories implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(API_PATH.MY_REWARDS_STORE_CATEGORIES, {
-      baseURL: 'https://virtserver.swaggerhub.com/moonshinetech/BaaziRewards/1',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -19,14 +19,13 @@ export class GetMyRewardsStoreCategories implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const categoriesList = [{ title: 'All', name: 'all' }]
+    const categoriesList = []
     for (const obj of response.data.list) {
       const {
-        // category_id: categoryId,
         title,
-        // category_slug: categorySlug,
+        category_slug: categorySlug,
       } = obj
-      categoriesList.push({ title, name: title.trim().toLowerCase() })
+      categoriesList.push({ title, name: categorySlug })
     }
 
     return { categoriesList }

@@ -548,6 +548,11 @@ export const images = {
   'image_bonus_reward_image': getSource(require('../screens/lobby-rewards/assets/bonus.png')),
   'image_cashback_reward_image': getSource(require('../screens/lobby-rewards/assets/cashback.png')),
   'image_success_reward': getSource(require('../screens/lobby-rewards/components/rewards-common-modal/assets/success-image.png')),
+  'image_base_card_reward_image': getSource(require('../screens/lobby-rewards/assets/base.png')),
+  'image_sliver_card_reward_image': getSource(require('../screens/lobby-rewards/assets/silver.png')),
+  'image_gold_card_reward_image': getSource(require('../screens/lobby-rewards/assets/gold.png')),
+  'image_platinum_card_reward_image': getSource(require('../screens/lobby-rewards/assets/platinum.png')),
+  'image_black_card_reward_image': getSource(require('../screens/lobby-rewards/assets/black.png')),
 
   'image_background_1': getSource(require('../screens/poker-table-view/assets/backgrounds/background-1.jpg')),
   'image_background_2': getSource(require('../screens/poker-table-view/assets/backgrounds/background-2.jpg')),
