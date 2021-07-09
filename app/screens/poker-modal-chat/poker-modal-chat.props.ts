@@ -2,9 +2,10 @@ import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-
 
 export interface PokerModalChatComponentProps {
   onHide: () => void,
-  onSendPress: (msg: string) => Promise<void>
+  onSendPress: (data: object) => Promise<void>
   chatHistory: any
   renderContent: boolean
+  users: any
 }
 
 export interface PokerModalChatProps {

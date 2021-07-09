@@ -18,11 +18,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black1C,
     paddingLeft: Device.horizontalScale(10),
-    height: Device.isIOS ? 85 : 65,
+    minHeight: Device.isIOS ? 85 : 65,
+    maxHeight: Device.isIOS ? 135 : 115,
+    paddingVertical: 10,
   } as ViewStyle,
 
   Modal: {
-    zIndex: Z_INDEX_MODALS.CHAT
+    zIndex: Z_INDEX_MODALS.CHAT,
   } as ViewStyle,
 
   ChatActionIcon: {
@@ -43,7 +45,7 @@ export const styles = StyleSheet.create({
   FlatListItemContainer: {
     flexDirection: 'row',
     marginHorizontal: 10,
-    marginVertical: 20,
+    // marginVertical: 20,
   } as ViewStyle,
 
   ChatText: {
@@ -54,7 +56,7 @@ export const styles = StyleSheet.create({
   ModalSheetStyle: {
     width: Device.screenWidth * 0.8,
     height: Device.screenHeight - chatContainerHeight,
-  }as ViewStyle,
+  } as ViewStyle,
 
   CloseOptionModal: {
     justifyContent: 'flex-end',
@@ -63,35 +65,45 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InputContainer: {
+    display: 'flex',
     flexDirection: 'row',
     width: Device.horizontalScale(200),
-    height: 40,
-    borderRadius: 100,
+    minHeight: 40,
+    borderRadius: 20,
     backgroundColor: colors.palette.grey2B,
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingRight: 9,
+    // marginVertical: 10,
   } as ViewStyle,
 
   InputStyle: {
     flex: 1,
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 6,
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.white,
+    maxWidth: Device.horizontalScale(230),
+    marginRight: 30,
   } as TextStyle,
 
   BalloonOpponent: {
     width: 240,
-    paddingHorizontal: 15,
-    paddingTop: 10,
-    paddingBottom: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
     marginLeft: 10,
     borderBottomRightRadius: 20,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     backgroundColor: colors.palette.gray39,
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  SelfBalloon: {
+    backgroundColor: colors.palette.blue,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 0,
   } as ViewStyle,
 
   AvatarStyle: {
@@ -117,7 +129,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 50,
     alignItems: 'center',
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.blue012,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -139,10 +151,10 @@ export const styles = StyleSheet.create({
   SendButton: {
     height: 28,
     width: 28,
-  } as ViewStyle,
+  },
 
   ChatPhrasesFooterContainer: {
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.blue012,
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -192,4 +204,165 @@ export const styles = StyleSheet.create({
   InvertedEmptyListComponent: {
     transform: [{ scaleY: -1 }],
   } as ViewStyle,
+
+  TagText: {
+    color: colors.palette.greyCC,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  UserListAvatarStyle: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 32,
+    height: 32,
+    borderRadius: 32,
+  },
+
+  UserNameText: {
+    marginLeft: 16,
+  },
+
+  UserListContainer: {
+    justifyContent: 'flex-start',
+  },
+
+  ChatOptionText: {
+    marginLeft: 0,
+  },
+
+  ReplyContainer: {
+    height: 48,
+    backgroundColor: colors.palette.blue1C,
+    flexDirection: 'row',
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    display: 'none',
+  } as ViewStyle,
+
+  ReplyInnerContainer: {
+    borderLeftWidth: 1,
+    borderLeftColor: colors.palette.blue09,
+    paddingLeft: 10,
+    width: '100%',
+  } as ViewStyle,
+
+  ReplyUserNameText: {
+    fontSize: 10,
+    marginBottom: 4,
+    color: colors.palette.blue82,
+    padding: 0,
+  },
+
+  ReplyMessageText: {
+    fontSize: 10,
+    color: colors.palette.greyCC,
+    padding: 0,
+    width: '80%',
+  },
+
+  RowSB: {
+    justifyContent: 'space-between',
+  },
+
+  RowCentred: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  MessageOptionContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    width: '100%',
+    display: 'none',
+  },
+
+  MessageOptionBlock: { alignItems: 'center' },
+
+  MessageOptionText: {
+    color: colors.palette.greyCC,
+    fontSize: 10,
+  },
+  MessageOptionIcon: {
+    width: 33,
+    height: 33,
+  },
+
+  RepliedContainer: {
+    display: 'flex',
+    marginTop: 7,
+    marginBottom: 5,
+  },
+
+  GreyText: { color: colors.palette.greyCC },
+
+  CircularWrapper: {
+    position: 'relative',
+    overflow: 'hidden',
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MusicControlIcon: {
+    height: 10,
+    width: 10,
+    resizeMode: 'contain',
+  } as ImageStyle,
+
+  MusicControlButton: {
+    position: 'absolute',
+    zIndex: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 40,
+    height: 40,
+  } as ViewStyle,
+
+  AnimatedProgress: {
+    backgroundColor: colors.palette.white,
+    borderRadius: 20,
+  },
+
+  TimerText: { padding: 0, color: colors.palette.blue82, fontSize: 12 },
+
+  DurationText: {
+    height: 16,
+    width: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.white,
+    borderRadius: 16,
+    marginLeft: 10,
+  },
+
+  AudioContainer: {
+    display: 'none',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  SendMsgIconContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+  },
+
+  AudioNoteSmallImg: {
+    width: 20,
+    height: 20,
+  },
+
+  Wave: { marginRight: 10 },
+
+  WaveBar: {
+    height: 1,
+    width: 4,
+    backgroundColor: colors.palette.blue82,
+    marginHorizontal: 2
+  }
 })

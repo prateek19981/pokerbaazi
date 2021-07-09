@@ -347,7 +347,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
-      blocks.chatBubble.current && blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
+      // For Voice
+      const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
+      blocks.chatBubble.current && blocks.chatBubble.current.show(params.chatMessage.seatId, message)
     }
 
     else if (event === 'table-emoji-show') {
