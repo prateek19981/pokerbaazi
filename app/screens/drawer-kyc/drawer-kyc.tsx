@@ -291,7 +291,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             />
           </View>
           <View style={styles.KycFallBack}>
-            <Text style={styles.KycFallBackText}>
+            <Text style={styles.KycFallBackText} numberOfLines={2}>
               {kycRemainingSteps.invoidFail && `${translate('accountApi.kycFallback')}`}
             </Text>
           </View>

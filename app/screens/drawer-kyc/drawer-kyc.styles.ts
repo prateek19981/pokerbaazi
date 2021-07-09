@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   KycFallBack: {
     height: 119,
     justifyContent: 'center',
-    paddingHorizontal: 54
+    paddingHorizontal: 30
   } as ViewStyle,
 
   KycFallBackText: {
