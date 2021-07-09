@@ -22,13 +22,13 @@ import {
   SwipeModal,
 } from '@components'
 import { colors, Icon } from '@theme'
-import { Device, FlatList, images } from '@utils'
+import { Device, FlatList, images, AudioRecorderPlayer } from '@utils'
 import { translate } from '../../i18n'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 import Clipboard from '@react-native-community/clipboard'
-import { AudioRecorder } from '../../utils/audio-recorder'
+
 import * as RNFS from 'react-native-fs'
 
 const CancelButton = props => {
@@ -42,8 +42,6 @@ const CancelButton = props => {
 }
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
-
-const ITEM_HEIGHT = 64
 
 const chatPhrases = [
   { id: 1, label: 'Thanks Bro' },
@@ -206,22 +204,23 @@ const ChatItem = memo((props: ChatItemProps) => {
   }).current
 
   const onAudioClick = async () => {
-    if (AudioRecorder.path === path) {
+    if (AudioRecorderPlayer.path === path) {
       if (playing) {
-        AudioRecorder.onPausePlay()
+        AudioRecorderPlayer.pausePlayer()
         setPlaying(false)
       } else {
-        AudioRecorder.onResumePlay()
+        AudioRecorderPlayer.resumePlayer()
         setPlaying(true)
       }
     } else {
       setPlaying(true)
       const filePath = Device.isIOS ? `file://${path}` : path
-      AudioRecorder.onStartPlay(filePath, (duration, position, msg) => {
-        if (filePath === msg) {
+      AudioRecorderPlayer.startPlayer(filePath, (data) => {
+        const { totalDuration, progress, message } = data
+        if (filePath === message) {
           animatedCircularRef.current &&
-            animatedCircularRef.current.animate((position / duration) * 100, 1, Easing.quad)
-          if (duration === position) {
+            animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
+          if (totalDuration === progress) {
             setPlaying(false)
           }
         }
@@ -567,10 +566,6 @@ const PokerModalChatComponent = memo(
       return { length: CHAT_OPTION_ITEM_HEIGHT, offset: CHAT_OPTION_ITEM_HEIGHT * index, index }
     }
 
-    const getItemLayout = (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    }
-
     const chatOptionsList = [
       { id: 1, label: 'Mute spectator chat', key: 'muteSpectator' },
       { id: 2, label: 'Hide chat bubbles', key: 'hideChatBubble' },
@@ -704,8 +699,8 @@ const PokerModalChatComponent = memo(
       )
     }).current
 
-    const onDeleteAudio = useRef(() => {
-      AudioRecorder.onStopRecord()
+    const onDeleteAudio = useRef(async() => {
+      await AudioRecorderPlayer.stopRecorder()
       recordingAnimationRef.current && recordingAnimationRef.current.stop()
       audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: '00:00' })
       audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'none' })
@@ -731,7 +726,7 @@ const PokerModalChatComponent = memo(
     }).current
 
     const onSendAudio = useRef(async () => {
-      AudioRecorder.onStopRecord()
+      AudioRecorderPlayer.stopRecorder()
       recordingAnimationRef.current && recordingAnimationRef.current.stop()
       const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
       const fileSuffix = Device.isIOS ? '//' : '///'
@@ -751,11 +746,11 @@ const PokerModalChatComponent = memo(
       replyInfo.current = null
     }).current
 
-    const onLongPressAudioRecord = useRef(() => {
+    const onLongPressAudioRecord = useRef(async () => {
       textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'none' })
       audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'flex' })
       recordingAnimationRef.current && recordingAnimationRef.current.start()
-      AudioRecorder.onStartRecord(time => {
+      await AudioRecorderPlayer.startRecorder(time => {
         const _time = parseInt(`${time / 1000}`)
         const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
         audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })

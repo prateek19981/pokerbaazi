@@ -1,21 +1,19 @@
-import AudioRecorderPlayer, {
-  AudioEncoderAndroidType,
-  AudioSet,
-  AudioSourceAndroidType,
-  AVEncoderAudioQualityIOSType,
-  AVEncodingOption,
-} from 'react-native-audio-recorder-player'
+import RealAudioRecorderPlayer, { AudioSet } from 'react-native-audio-recorder-player'
 import Device from './device'
 import { AndroidUtils } from './android-utils.android'
 
 const MAX_RECORD_TIME = 10500
-// const audioSet: AudioSet = {
-//   AudioEncoderAndroid: AudioEncoderAndroidType.AAC,
-//   AudioSourceAndroid: AudioSourceAndroidType.MIC,
-//   AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.high,
-//   AVNumberOfChannelsKeyIOS: 2,
-//   AVFormatIDKeyIOS: AVEncodingOption.aac,
-// }
+
+const audioSet: AudioSet = {
+  // AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.min,
+  AVNumberOfChannelsKeyIOS: 1,
+  AVSampleRateKeyIOS: 7000,
+  // AVLinearPCMBitDepthKeyIOS: AVLinearPCMBitDepthKeyIOSType.bit8,
+  // AVFormatIDKeyIOS: AVEncodingOption.amr,
+
+  // AudioEncoderAndroid: AudioEncoderAndroidType.AMR_NB,
+  // AudioSourceAndroid: AudioSourceAndroidType.MIC,
+}
 const checkAudioPermission = async () => {
   if (Device.isAndroid) {
     try {
@@ -32,78 +30,84 @@ const checkAudioPermission = async () => {
 }
 
 class Recorder {
-  audioRecorderPlayer: AudioRecorderPlayer
+  audioRecorderPlayer: RealAudioRecorderPlayer
   playing: boolean
   path: string | null
+
   constructor() {
-    this.audioRecorderPlayer = new AudioRecorderPlayer()
+    this.audioRecorderPlayer = new RealAudioRecorderPlayer()
     this.playing = false
     this.path = null
   }
 
-  onStopRecord = async () => {
+  stopRecorder = async () => {
     const result = await this.audioRecorderPlayer.stopRecorder()
     this.audioRecorderPlayer.removeRecordBackListener()
+    return result
   }
 
-  onStartRecord = async (cb, stop = true) => {
-    if (!checkAudioPermission()) return
-    const result = await this.audioRecorderPlayer.startRecorder()
+  startRecorder = async (cb?, stop = true) => {
+    if (!checkAudioPermission()) return null
+
+    this.audioRecorderPlayer.setSubscriptionDuration(0.1)
     this.audioRecorderPlayer.addRecordBackListener(e => {
       const data = {
         recordSecs: e.currentPosition,
         recordTime: this.audioRecorderPlayer.mmss(Math.floor(e.currentPosition)),
       }
-      cb(data.recordSecs)
+      cb && cb(data.recordSecs)
       if (data.recordSecs > MAX_RECORD_TIME && stop) {
-        this.onStopRecord()
+        this.stopRecorder()
       }
     })
+
+    return await this.audioRecorderPlayer.startRecorder(null, audioSet)
   }
 
-  onPauseRecord = async () => {
+  pauseRecorder = async () => {
     await this.audioRecorderPlayer.pauseRecorder()
   }
 
-  onResumeRecord = async () => {
+  resumeRecorder = async () => {
     await this.audioRecorderPlayer.resumeRecorder()
   }
 
-  onStopPlay = async () => {
+  stopPlayer = async () => {
     this.playing = false
     this.path = null
     this.audioRecorderPlayer.stopPlayer()
     this.audioRecorderPlayer.removePlayBackListener()
   }
 
-  onStartPlay = async (path, cb) => {
+  startPlayer = async (path?, cb?) => {
     if (this.playing) {
-      this.onStopPlay()
+      this.stopPlayer()
     }
-    const msg = await this.audioRecorderPlayer.startPlayer(path)
+    const message = await this.audioRecorderPlayer.startPlayer(path)
     this.playing = true
     this.path = path
     this.audioRecorderPlayer.addPlayBackListener(e => {
       const data = {
-        currentPositionSec: e.currentPosition,
-        currentDurationSec: e.duration,
+        progress: e.currentPosition,
+        totalDuration: e.duration,
         playTime: this.audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)),
         duration: this.audioRecorderPlayer.mmssss(Math.floor(e.duration)),
+        message
       }
-      cb(data.currentDurationSec, data.currentPositionSec, msg)
+      cb && cb(data)
       if (e.currentPosition === e.duration) {
-        this.onStopPlay()
+        this.stopPlayer()
       }
     })
   }
 
-  onPausePlay = async () => {
+  pausePlayer = async () => {
     await this.audioRecorderPlayer.pausePlayer()
   }
 
-  onResumePlay = async () => {
+  resumePlayer = async () => {
     await this.audioRecorderPlayer.resumePlayer()
   }
 }
 
-export const AudioRecorder = new Recorder()
+export const AudioRecorderPlayer = new Recorder()
