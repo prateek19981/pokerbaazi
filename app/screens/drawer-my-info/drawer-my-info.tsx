@@ -102,7 +102,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }
 
   const navigationHandler = () => {
-    if (kycRemainingStep === 4) {
+    if (kycRemainingSteps.kycRemainingStep === 4) {
       navigation.navigate('CashierVerifyAccount')
     } else {
       if (kycRemainingSteps.activeMethod === 'invoid') {
