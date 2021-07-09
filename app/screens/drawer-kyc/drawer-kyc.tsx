@@ -101,14 +101,12 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }
 
-  // const runFirst = `
-  //     document.body.style.backgroundColor = 'red';
-  //     setTimeout(function() { window.alert('hi') }, 2000);
-  //     true;
-  //     document.querySelector('.continue-btn').click(function(){
-  //     alert('1');
-  //     navigation.goBack();
-  // })`
+  const backPress = async () => {
+    navigation.goBack()
+    setIsLoadingKycDetails(true)
+    await getKycRemainingSteps(ScreenID)
+    setIsLoadingKycDetails(false)
+  }
 
   useEffect(() => {
     if (kycUrl.url) {
@@ -116,7 +114,8 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
-        avoidKeyboard: true
+        avoidKeyboard: true,
+        onBackButtonPress: backPress
         // injectedJavaScript: runFirst
       })
     }
@@ -157,7 +156,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
           updatedList = iconStatusHandler({
             copyList,
             icon1: 2,
-            icon2: panStatus.toLowerCase() === 'failed' ? 3 : 0,
+            icon2: panStatus === 'not_started' ? 1 : (panStatus === 'rejected' || panStatus === 'failed') ? 3 : 0,
             icon3: 1,
             subTextColorIcon1: true,
             subTextColorIcon2: false,
@@ -169,7 +168,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             copyList,
             icon1: 2,
             icon2: 2,
-            icon3: bankStatus.toLowerCase() === 'failed' ? 3 : 0,
+            icon3: bankStatus === 'not_started' ? 1 : (bankStatus === 'rejected' || bankStatus === 'failed') ? 3 : 0,
             subTextColorIcon1: true,
             subTextColorIcon2: true,
             subTextColorIcon3: false,
@@ -189,9 +188,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         default:
           updatedList = iconStatusHandler({
             copyList,
-            icon1: addressStatus.toLowerCase() === 'failed' ? 3 : 0,
-            icon2: 1,
-            icon3: 1,
+            icon1: addressStatus === 'not_started' ? 1 : (addressStatus === 'rejected' || addressStatus === 'failed') ? 3 : 0,
+            icon2: panStatus === 'not_started' ? 1 : (panStatus === 'rejected' || panStatus === 'failed') ? 3 : 0,
+            icon3: bankStatus === 'not_started' ? 1 : (bankStatus === 'rejected' || bankStatus === 'failed') ? 3 : 0,
             subTextColorIcon1: false,
             subTextColorIcon2: false,
             subTextColorIcon3: false,
