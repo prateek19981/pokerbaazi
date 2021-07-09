@@ -3,26 +3,20 @@ import { useEffect, useState } from 'react'
 import { Image, InteractionManager, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-
-import { LoadProgress, ScreenHeader, Button } from '@components'
+import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
 import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
-
-import PendingNextStep from './assets/pending-next-step.svg'
-import Pending from './assets/pending.svg'
-import DoneWhiteCheck from './assets/done-white-check.svg'
-import Failed from './assets/alert-triangle.svg'
-
 import { useStores } from '@models'
 import { translate } from '../../i18n'
+import { images } from '@utils'
 
 const ScreenID = 'KYC'
 
 const StatusIcon = [
-  <PendingNextStep key={'PendingNextStep'} />,
-  <Pending key={'Pending'} />,
-  <DoneWhiteCheck key={'DoneWhiteCheck'} />,
-  <Failed key={'Failed'} />,
+  images['image_kyc_pending_next_icon'],
+  images['image_kyc_pending_icon'],
+  images['image_kyc_done_icon'],
+  images['image_kyc_failed_alert_icon']
 ]
 
 const StatusIconColor = [
@@ -259,7 +253,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
               kycStatusList.map((item, index) => <React.Fragment key={item.StatusKey}>
                 <View style={styles.IconContainer}>
                   <Text style={styles.KycSteps}>{item.StatusStep}</Text>
-                  <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
+                  <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{<CustomImage source={item.StatusIcon} height={40} width={40}/>}</View>
                   <Text style={styles.IconText}>{item.StatusText}</Text>
                   <Text style={styles.IconSubText}>{getStatus(index)}</Text>
                 </View>
