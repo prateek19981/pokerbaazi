@@ -87,7 +87,7 @@ const SngListComponent: Component<SngListProps> = props => {
               })
             }}
             timerTournament={item.timerTournament}
-            speed={item.speed}
+            blindIncrementInterval={item.blindIncrementInterval}
             firstRankPrize={item.firstRankPrize}
             gameId={item.gameId}
             isEntryTicket={item.isEntryTicket}
@@ -159,8 +159,8 @@ const SngListComponent: Component<SngListProps> = props => {
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
-        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+        emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
+        emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
       />
     </View>
   )

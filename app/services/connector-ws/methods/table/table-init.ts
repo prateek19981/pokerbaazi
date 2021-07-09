@@ -633,6 +633,14 @@ function getDealMakingInfo(this: TableConnector, response: any) {
   }
 }
 
+function getSitAndGoDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  return {
+    timestamp: null,
+    isSng: this.parseBool(source.sitAndGo)
+  }
+}
+
 function getTimerTournamentDetails(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -706,6 +714,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const tableThemeInfo = getTourneyThemeInfo.call(this, response)
   const extraTimeSeat = getExtraTimer.call(this, response)
+  const sngDetail = getSitAndGoDetails.call(this, response)
 
   const {
     isFolded,
@@ -805,6 +814,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.tableThemeId = tableThemeInfo.tableThemeId
   gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
   gameState.isDealMaking = dealMakingInfo.isDealMaking
+  gameState.isSng = sngDetail.isSng
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed

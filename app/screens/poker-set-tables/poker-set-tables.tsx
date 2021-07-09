@@ -19,10 +19,17 @@ export const PokerSetTables = observer(
           RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
 
         } else {
-          Alert.alert(
-            translate(`tableTourneyMessages.tournamentStarting`),
-            translate(`tableTourneyMessages.couldNotStartTourney`),
-          )
+          if (table.isSng) {
+            Alert.alert(
+              translate(`sitAndGo.sitAndGoStarting`),
+              translate(`sitAndGo.couldNotStartSitAndGo`),
+            )
+          } else {
+            Alert.alert(
+              translate(`tableTourneyMessages.tournamentStarting`),
+              translate(`tableTourneyMessages.couldNotStartTourney`),
+            )
+          }
         }
       },
       [store.PokerTables.openTables],
