@@ -5,7 +5,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import isFunction from 'lodash/isFunction'
 
 import { Updater, checkAppMaintenance, Sentry } from '@services'
-import { AppKeepAwake, Device, FlatList, images, codePush } from '@utils'
+import { AppKeepAwake, Device, FlatList, images } from '@utils'
 import { config } from '@config'
 import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
 
@@ -234,6 +234,11 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [])
 
+  const onRetryPress = () => {
+    timeline.setValue(0)
+    props.onRetryPress && props.onRetryPress()
+  }
+
   useEffect(() => {
     if (loaded) {
       RNBootSplash.hide().then(() => {})
@@ -306,8 +311,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         />
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
-        <TouchableOpacity activeOpacity={0.5} onPress={() => codePush.default.restartApp()}>
-          <Text style={styles.FailedDialogButtonText}> Retry </Text>
+        <TouchableOpacity activeOpacity={0.5} onPress={onRetryPress}>
+          <Text style={styles.FailedDialogButtonText}>Retry</Text>
         </TouchableOpacity>
         <Text style={styles.FailedTitle}>Your Internet is disconnected.</Text>
       </Animated.View>

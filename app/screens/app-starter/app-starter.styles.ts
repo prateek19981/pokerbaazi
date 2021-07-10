@@ -8,7 +8,6 @@ const FOOTER_CONTAINER_HEIGHT = Device.windowHeight / 2
 const LOGO_SIZE = scaleRatio * 96
 
 const deviceWidth = Device.windowWidth
-const deviceHeight = Device.windowHeight
 
 export const LOGO_TRANSLATE_Y = FOOTER_CONTAINER_HEIGHT / 2
 const isSplashDark = true
@@ -242,7 +241,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     color: STARTER_COLOR,
     paddingVertical: 5,
-    paddingHorizontal: 10,
+    paddingHorizontal: 15,
     textAlign: 'center',
     backgroundColor: colors.palette.transparent,
     marginRight: 10,

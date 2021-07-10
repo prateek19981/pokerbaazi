@@ -13,4 +13,5 @@ export default interface IntroScreenProps {
   onFinished?: () => void
   onRendered?: () => void
   onUpdateLaterPress?: () => void
+  onRetryPress: () => void
 }

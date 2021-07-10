@@ -200,6 +200,30 @@ const App: React.FunctionComponent = observer(() => {
       starterRef.current.disconnect()
     }
   }
+
+  const performInitialChecks = useRef(async () => {
+
+    // Check if app is under maintenance
+    const appMaintenance = await starterRef.current.checkForMaintenance() || {}
+    if (!appMaintenance.enabled) {
+      if (appMaintenance.networkError) {
+        starterRef.current.disconnect()
+      } else {
+        starterRef.current.updateInitStatus('Checking for updates')
+        // Check for app updates
+        const appUpdate = await starterRef.current.checkForUpdate() || {}
+        if (!appUpdate.enabled) {
+          if (appUpdate.networkError) {
+            starterRef.current.disconnect()
+          } else {
+            // Initial checks complete
+            await startApp()
+          }
+        }
+      }
+    }
+  }).current
+
   useEffect(() => {
 
     (async () => {
@@ -209,27 +233,8 @@ const App: React.FunctionComponent = observer(() => {
       // This is why we need canRenderNav variable.
       //
       if (starterReady && canRenderApp && !canRenderNav) {
-        // Check if app is under maintenance
-        const appMaintenance = await starterRef.current.checkForMaintenance() || {}
-        if (!appMaintenance.enabled) {
-          if (appMaintenance.networkError) {
-            starterRef.current.disconnect()
-          } else {
-            starterRef.current.updateInitStatus('Checking for updates')
-            const appUpdate = await starterRef.current.checkForUpdate() || {}
-
-            if (!appUpdate.enabled) {
-              if (appUpdate.networkError) {
-                starterRef.current.disconnect()
-              } else {
-                await startApp()
-              }
-            }
-          }
-        }
-
+        await performInitialChecks()
       }
-
       // STEP #3 - Hide RN-based splash screen.
       if (starterReady && canRenderApp && canRenderNav) {
         await starterRef.current.hide()
@@ -288,7 +293,7 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <Toaster />
-            <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp}/>
+            <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
           </CustomSafeAreaAssets.SafeAreaProvider>
         </RootStoreProvider>
