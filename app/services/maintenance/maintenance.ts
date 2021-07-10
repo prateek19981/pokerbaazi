@@ -1,5 +1,4 @@
 import { Device } from '../../utils/device'
-import { config } from '@config'
 import { Sentry } from '../sentry'
 import { Api } from '../account-api/network/api'
 
@@ -7,7 +6,8 @@ export const checkAppMaintenance = async () => {
   const appMaintenance = {
     enabled: false,
     messageDescription: "",
-    messageTitle: ""
+    messageTitle: "",
+    networkError: false
   }
 
   try {
@@ -24,6 +24,7 @@ export const checkAppMaintenance = async () => {
       appMaintenance.messageTitle = maintenanceCheck.messageTitle || "Maintenance"
     }
   } catch (err) {
+    appMaintenance.networkError = err.name === 'APIError'
     Sentry.log(`Maintenance Error: ${JSON.stringify({ err })}`)
     console.error("Maintenance Error:", err)
   }

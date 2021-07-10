@@ -160,14 +160,9 @@ const UserStore = types
           showMessage = true
         }
       } else if (kycRemainingStep === 0) {
-        steps[address].status = docDetails.address.documentStatus
-        steps[pan].status = docDetails.pan.documentStatus
-        steps[bank].status = docDetails.bankDetails.documentStatus
         button = KYC_BUTTON.COMPLETE
       }
-      self.kycSteps = steps
       self.kycButton = button
-      self.kycRemainingSteps.message = showMessage ? message : ''
     }
 
     /**
@@ -240,16 +235,18 @@ const UserStore = types
           invoidFail,
           message,
         } = data.msg
-        self.kycRemainingSteps.kycRemainingStep = kycRemainingStep
-        self.kycRemainingSteps.activeMethod = activeMethod
-        self.kycRemainingSteps.addressDocuments = addressDocuments
-        self.kycRemainingSteps.kycStepStatus = kycStepStatus
-        self.kycRemainingSteps.docDetails = docDetails
-        self.kycRemainingSteps.invoidFail = invoidFail
+        self.kycRemainingSteps = {
+          ...self.kycRemainingSteps,
+          kycRemainingStep,
+          activeMethod,
+          addressDocuments,
+          kycStepStatus,
+          docDetails,
+          invoidFail,
+          message,
+        }
         updateKycSteps(docDetails, kycRemainingStep, message)
-
-        return kycRemainingStep
-
+        return self.kycRemainingSteps
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false

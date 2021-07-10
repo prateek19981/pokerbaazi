@@ -615,6 +615,10 @@ export const images = {
   'image_sng_turbo_speed': getSource(require('../screens/home-sit-and-go/assets/turbo/h-turbo.png')),
   'image_sng_hyper_turbo_speed': getSource(require('../screens/home-sit-and-go/assets/hyper-turbo/hh-turbo.png')),
   'image_prize_ticket_icon': getSource(require('../screens/home-sit-and-go/assets/prize-ticket/prize-ticket.png')),
+  'image_kyc_failed_alert_icon': getSource(require('../screens/drawer-kyc/assets/failed-step-kyc.png')),
+  'image_kyc_pending_icon': getSource(require('../screens/drawer-kyc/assets/pending.png')),
+  'image_kyc_pending_next_icon': getSource(require('../screens/drawer-kyc/assets/pending-next-step.png')),
+  'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
 }
 
 export const initImages = () => {

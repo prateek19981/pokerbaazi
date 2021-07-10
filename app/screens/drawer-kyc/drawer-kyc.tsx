@@ -3,26 +3,20 @@ import { useEffect, useState } from 'react'
 import { Image, InteractionManager, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-
-import { LoadProgress, ScreenHeader, Button } from '@components'
+import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
 import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
-
-import PendingNextStep from './assets/pending-next-step.svg'
-import Pending from './assets/pending.svg'
-import DoneWhiteCheck from './assets/done-white-check.svg'
-import Failed from './assets/alert-triangle.svg'
-
 import { useStores } from '@models'
 import { translate } from '../../i18n'
+import { images } from '@utils'
 
 const ScreenID = 'KYC'
 
 const StatusIcon = [
-  <PendingNextStep key={'PendingNextStep'} />,
-  <Pending key={'Pending'} />,
-  <DoneWhiteCheck key={'DoneWhiteCheck'} />,
-  <Failed key={'Failed'} />,
+  images['image_kyc_pending_next_icon'],
+  images['image_kyc_pending_icon'],
+  images['image_kyc_done_icon'],
+  images['image_kyc_failed_alert_icon']
 ]
 
 const StatusIconColor = [
@@ -107,14 +101,12 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }
 
-  // const runFirst = `
-  //     document.body.style.backgroundColor = 'red';
-  //     setTimeout(function() { window.alert('hi') }, 2000);
-  //     true;
-  //     document.querySelector('.continue-btn').click(function(){
-  //     alert('1');
-  //     navigation.goBack();
-  // })`
+  const backPress = async () => {
+    navigation.goBack()
+    setIsLoadingKycDetails(true)
+    await getKycRemainingSteps(ScreenID)
+    setIsLoadingKycDetails(false)
+  }
 
   useEffect(() => {
     if (kycUrl.url) {
@@ -122,7 +114,8 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
-        avoidKeyboard: true
+        avoidKeyboard: true,
+        onBackButtonPress: backPress
         // injectedJavaScript: runFirst
       })
     }
@@ -163,7 +156,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
           updatedList = iconStatusHandler({
             copyList,
             icon1: 2,
-            icon2: panStatus.toLowerCase() === 'failed' ? 3 : 0,
+            icon2: panStatus === 'not_started' ? 1 : (panStatus === 'rejected' || panStatus === 'failed') ? 3 : 0,
             icon3: 1,
             subTextColorIcon1: true,
             subTextColorIcon2: false,
@@ -175,7 +168,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
             copyList,
             icon1: 2,
             icon2: 2,
-            icon3: bankStatus.toLowerCase() === 'failed' ? 3 : 0,
+            icon3: bankStatus === 'not_started' ? 1 : (bankStatus === 'rejected' || bankStatus === 'failed') ? 3 : 0,
             subTextColorIcon1: true,
             subTextColorIcon2: true,
             subTextColorIcon3: false,
@@ -195,9 +188,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         default:
           updatedList = iconStatusHandler({
             copyList,
-            icon1: addressStatus.toLowerCase() === 'failed' ? 3 : 0,
-            icon2: 1,
-            icon3: 1,
+            icon1: addressStatus === 'not_started' ? 1 : (addressStatus === 'rejected' || addressStatus === 'failed') ? 3 : 0,
+            icon2: panStatus === 'not_started' ? 1 : (panStatus === 'rejected' || panStatus === 'failed') ? 3 : 0,
+            icon3: bankStatus === 'not_started' ? 1 : (bankStatus === 'rejected' || bankStatus === 'failed') ? 3 : 0,
             subTextColorIcon1: false,
             subTextColorIcon2: false,
             subTextColorIcon3: false,
@@ -259,7 +252,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
               kycStatusList.map((item, index) => <React.Fragment key={item.StatusKey}>
                 <View style={styles.IconContainer}>
                   <Text style={styles.KycSteps}>{item.StatusStep}</Text>
-                  <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
+                  <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{<CustomImage source={item.StatusIcon} height={40} width={40}/>}</View>
                   <Text style={styles.IconText}>{item.StatusText}</Text>
                   <Text style={styles.IconSubText}>{getStatus(index)}</Text>
                 </View>
