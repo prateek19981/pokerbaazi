@@ -3,18 +3,13 @@ import { TableConnector } from '../../connector'
 // Server send us unnecessary 'WaitBBStateResponse' response.
 
 function getUserStateInfo(this: TableConnector, response: any) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
   const source = response.classObj
-  const result = {
+  return {
     seatId: this.parseInt(source.tableIndex),
     status: 'waitingForBlinds',
     gameHandId: this.parseInt(source.playGroupId),
     timestamp: source.timestamp,
   }
-
-  return result
 }
 
 function processWaitBBState(this: TableConnector, response: any) {
@@ -30,7 +25,7 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
   const session = lobbyConnector.getSession()
 
   try {
-    const response: any = await this.emitAsync(
+    await this.emitAsync(
       'WaitBBStateRequest',
       {
         roomId: this.roomId,

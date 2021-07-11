@@ -21,7 +21,7 @@ export const FilterDetail = types.model('FilterDetail')
       if (!lowBuyIn && !midBuyIn && !highBuyIn) {
         return list
       } else {
-        const filteredListData = list.filter(item => {
+        return list.filter(item => {
           let isAllowed = false
 
           if (lowBuyIn) {
@@ -38,8 +38,6 @@ export const FilterDetail = types.model('FilterDetail')
 
           return isAllowed
         })
-
-        return filteredListData
       }
     }
   }))

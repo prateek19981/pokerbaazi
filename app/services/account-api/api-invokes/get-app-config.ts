@@ -1,8 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_OK } from '../network/api-constants'
-import { getQueryString } from '@utils'
+import { API_OK } from '../network/api-constants'
 import { config } from '@config'
 
 export class GetAppConfig implements BaseApiHandler {

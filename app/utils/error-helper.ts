@@ -1,6 +1,3 @@
-import Device from './device'
-import { Sentry } from '../services/sentry'
-
 const Messages = {
   "100": {
     "message": "Two factor authentication required"

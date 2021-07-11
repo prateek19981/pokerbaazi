@@ -52,7 +52,7 @@ import { GetTableHistory } from '../api-invokes/get-table-history'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
 import { PostAddCash } from '../api-invokes/post-add-cash'
-import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
+import { PostClaimPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
 import { GetWinners } from '../api-invokes/get-winners'
@@ -75,10 +75,10 @@ import { GetAppInfo } from '../api-invokes/get-app-info'
 import { GetMyRewardsStoreCategories } from '../api-invokes/get-my-rewards-store-categories'
 import { GetMyRewardsStoreProducts } from '../api-invokes/get-my-rewards-store-products'
 import { GetMyRewardsHistoryCategories } from '../api-invokes/get-my-rewards-history-categories'
-import { GetMyRewardsHistoryTransacations } from '../api-invokes/get-my-rewards-history-transactions'
+import { GetMyRewardsHistoryTransactions } from '../api-invokes/get-my-rewards-history-transactions'
 import { PostRewardClaimDetails } from '../api-invokes/post-reward-claim-details'
 import { GetTdsCertificate } from '../api-invokes/tds-certificate'
-import { GetMyRewardStatusBenifitData } from '../api-invokes/get-my-reward-status-benifit-data'
+import { GetMyRewardStatusBenefitData } from '../api-invokes/get-my-reward-status-benifit-data'
 import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
 
 /**
@@ -267,14 +267,14 @@ export class Api {
    * Get my rewards using axios
    */
   static async getMyRewardStatusBenifitData(params) {
-    return new GetMyRewardStatusBenifitData().invoke(params)
+    return new GetMyRewardStatusBenefitData().invoke(params)
   }
 
   /**
    * Get my rewards using axios
    */
   static async getMyRewardsHistoryTransacations(params) {
-    return new GetMyRewardsHistoryTransacations().invoke(params)
+    return new GetMyRewardsHistoryTransactions().invoke(params)
   }
 
   /**
@@ -583,7 +583,7 @@ export class Api {
    * to claim practice chips
    */
   static async claimPracticeChips(): Promise<Types.APIResult> {
-    return new PostCliamPracticeChips().invoke()
+    return new PostClaimPracticeChips().invoke()
   }
 
   /**

@@ -1,12 +1,14 @@
-import React, { memo } from 'react'
+import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './store-reward-modal-ui.styles'
-import { colors, fonts, Icon } from '@theme'
+import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+
+import { colors, Icon } from '@theme'
 import { Button, CustomImage } from '@components'
 import { images } from '@utils'
-import moment from 'moment'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
+import { styles } from './store-reward-modal-ui.styles'
 
 interface StoreRewardModalUIProps {
   header?: string
@@ -32,7 +34,7 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
     crossIconHandler(false)
   }
 
-  const onConfirm = (action = () => {}, actionText) => {
+  const onConfirm = (action = () => {}) => {
     action()
   }
 
@@ -65,7 +67,7 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
         </View> : null}
         {note && <Text style={styles.NoteText}>{note}</Text>}
         <View style={styles.ButtonWrraper}>
-          {buttons.map(({ actionText, action, style }, index) => {
+          {buttons.map(({ actionText, action, style }) => {
             const { button, text } = style || {}
             return (
               <View key={actionText} style={styles.VerificationButtonContainer}>

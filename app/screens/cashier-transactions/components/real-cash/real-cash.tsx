@@ -1,35 +1,24 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { observer, useObserver } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './real-cash.styles'
-import { CardView, InfoButton, LoadProgress, OtpModal } from '../../../../components'
+import { useIsFocused } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, InfoButton, LoadProgress, OtpModal } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
+
+import { styles } from './real-cash.styles'
 
 const ANIMATION_DURATION = 250
 const ScreenID = 'RealCashMyTransaction'
 
 export interface RealCashScreenProps {}
 
-// FIXME: Refactor this component
-//  Do not supress errors instead of solving them.
-//  Do not push unnecessary comments.
-
 export const FilterButtons: React.FunctionComponent<any> = props => {
   const { filters = [], transactionTypeData } = props
-  // selectedIndex
-  // console.log('transactionTypeData.selectedIndex', transactionTypeData.selectedIndex)
-  const buttons = filters.map(() => ({ // FIXME: Remove hooks from callbacks. Please refer hooks rules.
-    // eslint-disable-next-line
-    check: useState(false),
-    // eslint-disable-next-line
-    value: useState(new Animated.Value(0))
-  }))
-  // eslint-disable-next-line
-  const _filterButton = filters.map(() => useRef(null))
+  const buttons = useRef(filters.map(() => ({ check: false, value: new Animated.Value(0) }))).current
+
   return (
     <View style={styles.Row}>
       {filters.map((title, index) => {
@@ -75,7 +64,7 @@ export const FilterButtons: React.FunctionComponent<any> = props => {
                 useNativeDriver: false,
                 toValue: 0,
               }).start()
-              buttons[i].check[1](v => false)
+              buttons[i].check[1](() => false)
             }
           })
         }
@@ -84,7 +73,6 @@ export const FilterButtons: React.FunctionComponent<any> = props => {
             key={'button-' + index}
             style={styles.ButtonContainer}
             activeOpacity={0.75}
-            ref={_filterButton[index]}
             onPress={() => {
               setTimeout(() => {
                 handleFilterButtonPress()
@@ -106,7 +94,7 @@ export const FilterButtons: React.FunctionComponent<any> = props => {
   )
 }
 
-export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(props => {
+export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(() => {
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [revertTransId, setRevertTransId] = useState('')
@@ -119,7 +107,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
   const { transData, totalPages, isWalletTransactionLoading, revertTransaction } = transactionSubTypeData
   const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog } = rootStore.OtpStore
+  const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.OtpStore
 
   useEffect(() => {
     if (isFocused) {
@@ -143,7 +131,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
     revertTransaction(ScreenID, revertTransId, 'cash', otp)
   }
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const statusColor = item.status === 'In-Process' ? 'orange' : item.status === 'Approved' ? 'green0F' : 'redC5'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>

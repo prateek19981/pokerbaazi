@@ -1,33 +1,22 @@
-import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
-import {
-  InteractionManager,
-  Keyboard,
-  KeyboardAvoidingView, Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { useFocusEffect } from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
 
 import { BetterInput, CardView, LoadProgress, Button } from '@components'
 import { colors, Icon } from '@theme'
+import { useStores } from '@models'
 import { validate } from '@utils'
-
-import { styles } from './pan.styles'
 
 import PanCard from './assets/pan-card.svg'
 import UnderProcess from './assets/under-process.svg'
 
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+import { styles } from './pan.styles'
 
 export interface PanScreenProps {}
 
-const ScreenID = 'PANNUMBER'
+const ScreenID = 'PAN_NUMBER'
 
 const panNumberConstraints = {
   panNumber: {
@@ -38,7 +27,7 @@ const panNumberConstraints = {
   }
 }
 
-export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
+export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   const panRef = useRef(null)
   const [panNumber, setPanNumber] = useState('')
   const [errorMsgForPan, setErrorMsgForPan] = useState('')
@@ -47,9 +36,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
 
   const rootStore = useStores()
 
-  const {
-    postDocDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, panCard
-  } = rootStore.UserStore
+  const { postDocDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, panCard } = rootStore.UserStore
 
   const getDetails = async () => {
     await getProfileDetails(ScreenID, ['pan_detail'])

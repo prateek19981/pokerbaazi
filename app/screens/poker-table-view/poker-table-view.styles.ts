@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+
+import { colors } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
@@ -76,7 +77,7 @@ export const styles = StyleSheet.create({
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
-    zIndex: 0 // This should be zero in order to handle chat modal opening when buy-in modal is opened and to fix tounrey message visibility
+    zIndex: 0 // This should be zero in order to handle chat modal opening when buy-in modal is opened and to fix tourney message visibility
     // padding: 30, // Use this to control the size of a table image
   } as ViewStyle,
 

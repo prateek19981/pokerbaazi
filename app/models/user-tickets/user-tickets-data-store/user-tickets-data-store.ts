@@ -1,6 +1,3 @@
-import { types } from 'mobx-state-tree'
-import { UserTicketsData } from '../user-tickets-data'
-
 const TicketsData = {
   name: "",
   typeId: 0,

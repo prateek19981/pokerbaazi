@@ -1,8 +1,7 @@
-/* eslint-disable camelcase */
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { BaseApiHandler } from '../network/api-types'
 
-import { API_OK, API_PATH } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
 
 export class GetKycUrl implements BaseApiHandler {
 

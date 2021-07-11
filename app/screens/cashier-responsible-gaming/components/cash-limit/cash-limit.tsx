@@ -1,20 +1,22 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
-import { styles } from './cash-limit.styles'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
+import { useStores } from '@models'
 import { colors } from '@theme'
 import { Device } from '@utils'
+
+import { styles } from './cash-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const ScreenID = 'ResponsibleGaming.CashLimit'
 
 interface CashLimitProps {}
 
-export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
+export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   const rootStore = useStores()
-  const { cashLimitStore, isLoading: isGettingLimitData } = rootStore.ResponsibleGamingStore.tableLimitStore
+  const { cashLimitStore } = rootStore.ResponsibleGamingStore.tableLimitStore
   const {
     selectedOption,
     postCashLimitData,
@@ -28,10 +30,9 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
 
   const cashLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
 
-  const items = cashLimitOptionList.map(({ label, value }, index) => ({ label, value }))
+  const items = cashLimitOptionList.map(({ label, value }) => ({ label, value }))
   const onValueChange = useCallback((itemValue, index) => {
-    const i = index
-    const { label, value } = items?.[i] || {}
+    const { label, value } = items?.[index] || {}
     label && updateSelectedOption(ScreenID, { label, value })
   }, [])
 

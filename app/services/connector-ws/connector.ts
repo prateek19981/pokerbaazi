@@ -67,7 +67,6 @@ import tableSendChatMessage from './methods/table/table-send-chat-message'
 import tableSendEmoji from './methods/table/table-send-emoji'
 import tableSetUserAdvanceAction from './methods/table/table-set-user-advance-action'
 import tableSetWaitForBigBlindState from './methods/table/table-set-wait-for-big-blind-state'
-import tableSetWaitForBigBlindTurn from './methods/table/table-set-wait-for-big-blind-turn'
 import tableStartGameDetails from './methods/table/table-start-game-details'
 import tableTopUpUserChips from './methods/table/table-top-up-user-chips'
 import tableUpdatePlayerNotes from './methods/table/table-update-player-notes'
@@ -570,7 +569,6 @@ export class TableConnector extends BaseConnector {
   sendEmoji = tableSendEmoji.requestMethod
   setUserAdvanceAction = tableSetUserAdvanceAction.requestMethod
   setWaitForBigBlindState = tableSetWaitForBigBlindState.requestMethod
-  setWaitForBigBlindTurn = tableSetWaitForBigBlindTurn.requestMethod
   topUpUserChips = tableTopUpUserChips.requestMethod
   updatePlayerNotes = tableUpdatePlayerNotes.requestMethod
   userSitOut = tableUserSitOut.requestMethod

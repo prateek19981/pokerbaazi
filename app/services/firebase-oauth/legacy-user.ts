@@ -10,7 +10,7 @@ import { ActivateLegacyReponse } from './types/legacy-user/activate-legacy-repon
 import { ActivateSendOtp } from './types/legacy-user/activate-send-otp'
 import { ActivateUpdate } from './types/legacy-user/activate-update'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
-import { ActivateLegacyUserStatus, SignUpFlowTypes } from './api-types'
+import { ActivateLegacyUserStatus } from './api-types'
 import { config } from '@config'
 import { UpdatePass } from './types/legacy-user/update-pass'
 import { ChangePassword } from './types/legacy-user/change-password'

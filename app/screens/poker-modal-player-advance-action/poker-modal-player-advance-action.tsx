@@ -1,10 +1,13 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
-import { styles } from './poker-modal-player-advance-action.styles'
-import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
-import { useStores } from '@models'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { Animated, Easing, View } from 'react-native'
+
 import { CheckboxButtonGlow } from '@components'
+import { useStores } from '@models'
+
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+
+import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
+import { styles } from './poker-modal-player-advance-action.styles'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -16,7 +19,7 @@ const ADVANCE_OPTIONS = {
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
-  const { table, onCloseModal } = props
+  const { table } = props
   const store = useStores()
   const gameState = useGameState(table?.roomId)
   const opacity = useRef(new Animated.Value(0)).current
@@ -51,13 +54,13 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   )
 
   const advanceActionRequest = useCallback(action => {
-    const requestedkey = action.key === selectedKey ? -1 : action.key
-    setSelectedKey(requestedkey)
-    table.c.setUserAdvanceAction(requestedkey, action.amount)
+    const requestedKey = action.key === selectedKey ? -1 : action.key
+    setSelectedKey(requestedKey)
+    table.c.setUserAdvanceAction(requestedKey, action.amount)
   }, [selectedKey])
 
   const setData = useRef(actionData => {
-    const { roundMaxBet, advanceBet, currentBetAmount } = actionData
+    const { advanceBet } = actionData
     const buttons = [advanceOptions.FOLD_ANY]
     if (advanceBet) {
       advanceOptions.CALL.amount = advanceBet

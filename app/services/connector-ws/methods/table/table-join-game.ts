@@ -58,10 +58,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 }
 
 function getPostBlindInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
-
-  return result
+  return { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
 }
 
 function processUserJoinGame(this: TableConnector, response: any) {

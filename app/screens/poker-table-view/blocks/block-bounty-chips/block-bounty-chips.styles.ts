@@ -1,9 +1,7 @@
-import { StyleSheet, Platform, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-
-const totalPotTextWidth = 150
 
 const imageMarginLeft = 0
 

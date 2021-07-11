@@ -1,10 +1,8 @@
 import ApiService from '../network/api-service'
-import { APIResult, BaseApiHandler, DefaultResult } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 import { getQueryString } from '@utils'
-import { types } from 'mobx-state-tree'
-import { UserTicketsData } from '../../../models/user-tickets/user-tickets-data'
 
 export class GetUserTickets implements BaseApiHandler {
   /**

@@ -1,17 +1,17 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { TextInput, TouchableOpacity, View } from 'react-native'
-import { CustomImage, SwipeModal } from '@components'
-import { styles } from './poker-modal-deal-message.styles'
+
+import { CustomImage } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
+
+import { styles } from './poker-modal-deal-message.styles'
 
 interface PokerModalDealMessageProps {}
 
 export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessageProps, ref) => {
   const containerRef = useRef(null)
   const messageRef = useRef(null)
-
-  const onBackdropPress = useRef(() => {}).current
 
   const show = useRef((data) => {
     messageRef.current && messageRef.current.setNativeProps({ text: `${data.message || ''}` })

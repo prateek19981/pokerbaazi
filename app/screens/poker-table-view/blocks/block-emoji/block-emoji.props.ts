@@ -16,11 +16,6 @@ export interface EmojiProps {
   onPressEmoji: (seatId: number) => void
 }
 
-export interface EmojiRef {
-  current: {}
-  setEmojiId: (emojiId: number) => void
-}
-
 export interface BlockEmojiRef {
   show: (seatId: number, index: number, selfEmoji: boolean) => void
   hide: (index: number) => void

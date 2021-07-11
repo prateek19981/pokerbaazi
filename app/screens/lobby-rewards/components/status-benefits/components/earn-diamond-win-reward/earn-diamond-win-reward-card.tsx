@@ -16,7 +16,7 @@ const rewardsStore = [
     },
     productImage: '',
     productText1: 'Apple Airpods Pro',
-    productText2: 'INSTANT WITHDRABLE',
+    productText2: 'INSTANT WITHDRAWABLE',
     productPoints: '250',
     productText1Color: '#FFFFFF',
     productText2Color: '#E6E6E6',
@@ -31,7 +31,7 @@ const rewardsStore = [
     },
     productImage: '',
     productText1: 'Apple Airpods Pro',
-    productText2: 'INSTANT WITHDRABLE',
+    productText2: 'INSTANT WITHDRAWABLE',
     productPoints: '250',
     productText1Color: '#041B67',
     productText2Color: '#4E67BD',
@@ -46,7 +46,7 @@ const rewardsStore = [
     },
     productImage: '',
     productText1: 'Apple Airpods Pro',
-    productText2: 'INSTANT WITHDRABLE',
+    productText2: 'INSTANT WITHDRAWABLE',
     productPoints: '250',
     productText1Color: '#FFFFFF',
     productText2Color: '#E6E6E6',
@@ -55,7 +55,7 @@ const rewardsStore = [
   },
 ]
 
-export const EarnDiamondWinRewardCard: React.FunctionComponent = (props) => (
+export const EarnDiamondWinRewardCard: React.FunctionComponent = () => (
   <View style={styles.EarnDiamondWinRewardsContainer}>
     <View style={styles.RowVCenter}>
       <Text style={styles.EarnDiamondWinRewardsText1}>EARN DIAMONDS &</Text>
@@ -89,9 +89,7 @@ export const EarnDiamondWinRewardCard: React.FunctionComponent = (props) => (
     </View>
     <CardView style={styles.EarnDiamondRewardsCaruselCard}>
       <View style={styles.EarnDiamondRewardsCaruselContainer}>
-        <RewardsCarousel
-          caruselData={rewardsStore}
-        />
+        <RewardsCarousel carouselData={rewardsStore} />
       </View>
     </CardView>
   </View>

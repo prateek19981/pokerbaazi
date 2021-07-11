@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
@@ -11,11 +11,11 @@ export interface AddNameProps { }
 
 const ScreenId = 'Cashier.AddName'
 
-export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((props) => {
+export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(() => {
   const rootStore = useStores()
   const navigation = useNavigation()
   const [name, setName] = useState('')
-  const [errorMsgForName, setErrorMsgForName] = useState('')
+  const [errorMsgForName] = useState('')
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
 
   const onSubmit = async () => {

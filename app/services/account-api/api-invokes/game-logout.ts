@@ -3,7 +3,6 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
-import { getSignInParams } from '@utils'
 
 export class GameLogout implements BaseApiHandler {
   /**

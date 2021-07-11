@@ -1,11 +1,9 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, APIResult } from '../network/api-types'
-import { API_PATH } from '../network/api-constants'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 import { config } from '@config'
 
 const percentValue = (value) => {
-  const percentage = +(value * 100).toFixed(0)
-  return percentage
+  return +(value * 100).toFixed(0)
 }
 const cache = {}
 const CACHE_AGE = 20 * 60
@@ -34,7 +32,7 @@ export class MyCareerStats implements BaseApiHandler {
       baseURL: config.CAREER_STATS_API,
       transformResponse: this.transformResponse
     })
-    const { data = {}, kind = '' } = result
+    const { data = {} } = result
     const userData = data?.userData
     if (userData) {
       for (const userId in userData) {

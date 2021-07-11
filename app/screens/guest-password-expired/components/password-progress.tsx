@@ -1,10 +1,12 @@
-import React, { useRef, memo, useState, useEffect } from 'react'
-import { Alert, Animated, Text, View, TouchableOpacity } from 'react-native'
+import React, { memo, useEffect } from 'react'
+import { Text, View } from 'react-native'
+
+import { ProgressBar } from '@components'
+import { Device, PasswordStrengthType, PasswordValidationRules, getPasswordStrength } from '@utils'
+import { colors } from '@theme'
+
 import { PasswordProgressProps } from './password-progress.props'
 import { styles } from './password-progress.styles'
-import { ProgressBar } from '@components'
-import { colors } from '@theme'
-import { Device, PasswordStrengthType, PasswordValidationRules, getPasswordStrength } from '@utils'
 
 export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = memo(props => {
 
@@ -54,7 +56,7 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
           progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
           progress={passwordStrength.progressValue} />
       </View>
-      <View style={styles.PasswordStrenghCharactersMeter}>
+      <View style={styles.PasswordStrengthCharactersMeter}>
         {passwordStrengthChar.map(item => {
           return (
             <View key={item.header}>

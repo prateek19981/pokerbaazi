@@ -1,20 +1,22 @@
-import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
+import { Animated, Easing, TextInput, TouchableOpacity } from 'react-native'
+
+import { CustomImageBackground, CustomImage } from '@components'
+import { images, isNumber } from '@utils'
+
 import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { images, isNumber } from '@utils'
-import { CustomImageBackground, CustomImage } from '@components'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
-    const { points, duration, onShowAnimationStart, onShowAnimationEnd, onTimerPress, sharedComponents, tableIndex } = props
+    const { points, duration, onShowAnimationStart, onTimerPress, sharedComponents, tableIndex } = props
 
     const extraTimerRef = useRef(null)
-    const extratimerTextRef = useRef(null)
+    const extraTimerTextRef = useRef(null)
     const soundPlayed = useRef(false)
     const timerRef = useRef(null)
     const containerRef = useRef(null)
@@ -66,7 +68,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         }
         const timerText = `0${value}`.slice(-2)
         timerRef.current.setNativeProps({ text: timerText })
-        metadata.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
+        metadata.isExtraTimer && extraTimerTextRef.current.setNativeProps({ text: timerText })
         selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
       }
     }).current
@@ -170,13 +172,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
     const showExtraTimer = (time: number) => {
       const timerText = `0${time}`.slice(-2)
-      extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
+      extraTimerTextRef.current && extraTimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
     }
 
     const hideExtraTimer = () => {
       extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' }, opacity: 0 })
-      extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      extraTimerTextRef.current && extraTimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
     useImperativeHandle(ref, () => ({ hide, show, stop, showExtraTimer, hideExtraTimer }))
@@ -194,10 +196,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         </Animated.View>
 
         <CustomImageBackground viewRef={extraTimerRef} style={styles.ExtraTimerIcon} source={images['image_extra_time']}>
-          <TextInput ref={extratimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
+          <TextInput ref={extraTimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
         </CustomImageBackground>
       </>
     )
   }),
-  (prevProps, nextProps) => true,
+  () => true,
 )

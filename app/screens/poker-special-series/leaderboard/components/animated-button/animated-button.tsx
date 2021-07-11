@@ -1,9 +1,11 @@
 import React, { FunctionComponent } from 'react'
 import { Animated, TouchableOpacity } from 'react-native'
-import { styles } from './animated-button.style'
+
+import { CustomImage } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
-import { CustomImage } from '@components'
+
+import { styles } from './animated-button.style'
 
 const buttonActiveOpacity = 0.6
 
@@ -25,7 +27,7 @@ export interface AnimatedButtonProps {
 
 // noinspection DuplicatedCode
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
-  const { animatedValue = new Animated.Value(0), onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
+  const { animatedValue = new Animated.Value(0), onPress, index, displayTitle, iconPosition = 'right' } = props
 
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
@@ -42,13 +44,10 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
     outputRange: [0, 16],
   })
 
-  const iconOpacity = animatedValue
-  const iconScale = animatedValue
-
   const iconContainerStyle = {
     width: iconWidth,
-    opacity: iconOpacity,
-    transform: [{ scale: iconScale }],
+    opacity: animatedValue,
+    transform: [{ scale: animatedValue }],
   }
 
   return (

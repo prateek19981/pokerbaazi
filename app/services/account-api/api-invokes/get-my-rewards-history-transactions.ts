@@ -2,10 +2,9 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 import { getQueryString } from '@utils'
 
-export class GetMyRewardsHistoryTransacations implements BaseApiHandler {
+export class GetMyRewardsHistoryTransactions implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch my rewards
    * @param params

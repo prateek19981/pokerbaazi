@@ -9,17 +9,11 @@ import { makeFirebaseSession, sendOTP, validateAjaxResp } from "./util"
 import { API_NOT_IMPLEMENTED, MFA_REQUIRED, SDK_API_UNKOWN_SERVER_ERROR } from "./oauth-errors/err-codes"
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from "./config"
 import { config } from '@config'
-/* ----
-* import the types
-* --- */
 import { CheckUser } from "./types/others/check-user"
 import { SignInCredentials } from "./types/sign-in/sign-in-credentials"
 import { SignUpCredentials } from "./types/sign-up/sign-up-credentials"
 import { MfaChannels } from "./types/others/mfa-helper"
 import { signInMfaRequiredType, SignUpFlowTypes } from "./api-types"
-import { ActivateLegacyReponse } from './types/legacy-user/activate-legacy-reponse'
-import { ActivateLegacy } from './types/legacy-user/acitvate-legacy'
-import { ActivateSendOtp } from './types/legacy-user/activate-send-otp'
 
 /**
  * Signs in the user with the credentials
@@ -58,7 +52,7 @@ export function signInCreds(creds: SignInCredentials): Observable<SignUpFlowType
     body: JSON.stringify(creds)
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
-    catchError((err, obc) => {
+    catchError((err) => {
 
       // this is an API error
       // check for the MFA code

@@ -1,8 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import Reanimated from 'react-native-reanimated'
-import React from 'react'
 
 export const styles = StyleSheet.create({
 

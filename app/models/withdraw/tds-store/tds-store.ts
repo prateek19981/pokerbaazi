@@ -1,5 +1,4 @@
 import { types } from 'mobx-state-tree'
-import { formatNumber } from '../../../services/account-api/utils'
 
 const TdsStore = types
   .model('TdsStore', {

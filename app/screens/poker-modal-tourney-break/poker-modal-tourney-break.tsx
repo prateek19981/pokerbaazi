@@ -1,16 +1,17 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, View } from 'react-native'
-import { styles } from './poker-modal-tourney-break.styles'
+import { TextInput, View } from 'react-native'
+
 import { SwipeModal, Timer } from '@components'
 import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
+
+import { styles } from './poker-modal-tourney-break.styles'
 
 interface PokerModalTournamentBreakProps { }
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTournamentBreakProps, ref) => {
 
   const breakModalRef = useRef(null)
-  const isAddOn = useRef(false).current
   const timerRef = useRef(null)
 
   const headerRef = useRef<TextInput>(null)
@@ -20,7 +21,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
     modalContainerRef.current.setNativeProps({ display: 'none' })
 
     if (!breakModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-toruney-break, method: hide, ref: breakModalRef, refValue: ${breakModalRef}`)
+      Sentry.log(`Screen: poker-modal-tourney-break, method: hide, ref: breakModalRef, refValue: ${breakModalRef}`)
     }
     breakModalRef.current && breakModalRef.current.hide()
   }
@@ -42,7 +43,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
     setData(data)
 
     if (!breakModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-toruney-break, method: show, ref: breakModalRef, refValue: ${breakModalRef}`)
+      Sentry.log(`Screen: poker-modal-tourney-break, method: show, ref: breakModalRef, refValue: ${breakModalRef}`)
     }
     breakModalRef.current && breakModalRef.current.show()
   }

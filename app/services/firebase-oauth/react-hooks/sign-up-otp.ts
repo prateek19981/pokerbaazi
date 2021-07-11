@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Errs } from '../oauth-errors'
-import { sendOtp, signInOtp, signUpOtp } from '../signup-in-otp'
+import { signUpOtp } from '../signup-in-otp'
 import { SignUpFlowTypes } from '../api-types'
 import { SignUpOtp } from '../types/sign-up/sign-up-otp'
 

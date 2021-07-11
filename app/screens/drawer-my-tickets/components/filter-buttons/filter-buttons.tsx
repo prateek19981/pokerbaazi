@@ -1,11 +1,9 @@
-import React, { FunctionComponent, useRef, useState } from 'react'
-import { Animated, InteractionManager, ScrollView, TouchableOpacity, View } from 'react-native'
-import { observer, useObserver } from 'mobx-react-lite'
+import React, { useRef, useState } from 'react'
+import { Animated, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { styles } from './filter-buttons.styles'
 import { colors, Icon } from '@theme'
-
-const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
 const ANIMATION_DURATION = 150
 

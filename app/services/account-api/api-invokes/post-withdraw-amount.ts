@@ -3,9 +3,9 @@
 import ApiService from '../network/api-service'
 import { get } from 'lodash'
 import { config } from '@config'
-import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
+import { APIResult, BaseApiHandler, ObjectInterface } from '../network/api-types'
 
-import { API_PATH, API_OK } from '../network/api-constants'
+import { API_OK, API_PATH } from '../network/api-constants'
 
 export class PostWithdrawAmount implements BaseApiHandler {
   /**
@@ -29,7 +29,7 @@ export class PostWithdrawAmount implements BaseApiHandler {
       result = JSON.parse(`${result}`)
     }
     const data = get(result, ['response', 'data'], {})
-    const translatedData = {
+    return {
       tdsRequired: data.tds_requied || false,
       amount: data.amount || 0,
       taxableAmount: data.taxable_amount || 0,
@@ -37,6 +37,5 @@ export class PostWithdrawAmount implements BaseApiHandler {
       tds: data.tds,
       fee: data.fee || 0
     }
-    return translatedData
   }
 }

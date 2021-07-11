@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 import { getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
@@ -18,7 +18,7 @@ export class GetTableHistoryDetail implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { type, hand_detail: handDetail = {} } = response?.data || {}
     const { summary, details } = handDetail || {}
-    const summaryList = summary.map((item, index) => {
+    const summaryList = summary.map((item) => {
       const { position, username, player_cards: playerCards, win_type: winType, win_loss: winLoss, is_muck_enabled: isMuckEnabled, round } = item
       return { position, username, winType, winLoss, playerCards: modifyCardsValue(playerCards || []), isMuckEnabled, round }
     })

@@ -1,5 +1,5 @@
-import React, { useMemo, useImperativeHandle, useRef, useCallback } from 'react'
-import { Animated, View } from 'react-native'
+import React, { useMemo, useImperativeHandle, useRef } from 'react'
+import { Animated } from 'react-native'
 
 import { getTransXValue, sin, translateZ } from '@utils'
 
@@ -8,12 +8,7 @@ import { CardProps } from './card.props'
 import ShadowInside from './shadow-inside'
 import { styles } from './card-river.styles'
 
-const {
-  Value,
-  add,
-  subtract,
-  multiply
-} = Animated
+const { Value, add, subtract, multiply } = Animated
 
 const steps = {
   start: 0,

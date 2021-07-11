@@ -12,7 +12,7 @@ const ScreenID = 'ResponsibleGaming.OfcLimit'
 
 interface OFCLimitProps {}
 
-export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
+export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
   const rootStore = useStores()
   const [show, setShow] = useState(false)
 
@@ -26,12 +26,11 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
   const { kycRemainingSteps } = rootStore.UserStore
   const ofcLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
-  const items = ofcLimitOptionList.map(({ label, value }, index) => ({ label, value }))
+  const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
   const isButtonDiabled = defaultOption.value === selectedOption.value
 
   const onValueChange = useCallback((itemValue, index) => {
-    const i = index
-    const { label, value } = items?.[i] || {}
+    const { label, value } = items?.[index] || {}
     label && updateSelectedOption(ScreenID, { label, value })
   }, [])
 

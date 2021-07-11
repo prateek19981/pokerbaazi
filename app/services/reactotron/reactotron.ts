@@ -1,10 +1,11 @@
 import Tron from 'reactotron-react-native'
 import { RootStore } from '@models'
 import { onSnapshot } from 'mobx-state-tree'
-import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
+
 import { Device, RootNavigation, Storage } from '@utils'
-import { config } from '@config'
+
+import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {

@@ -1,20 +1,20 @@
 import React, { useCallback, useState } from 'react'
+import { FlatList, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
+
 import { useStores } from '@models'
 import { LoadProgress, ScreenHeader } from '@components'
-import { styles } from './cashier-wallet-list.styles'
 import { convertNumberToCommasKLC } from '@utils'
-import { FlatList, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
+
+import { styles } from './cashier-wallet-list.styles'
 
 const ScreenId = 'Cashier.WalletsList'
 const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}
 
 export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
-  const navigation = useNavigation()
   const rootStore = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
   const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod } = rootStore.PaymentStore
@@ -22,11 +22,11 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const juspay = Juspay.getInstance()
 
-  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId) {
-      const juspayResponse = await cb(clientAuthToken, orderId)
+    if (clientTokenExpiry > +new Date() && orderId && cb) {
+      await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -35,13 +35,12 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     updateSelectedPaymentMethod('wallet')
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      const data = await juspay.wallet(orderId, clientAuthToken, wallet.code)
-      return data
+      return await juspay.wallet(orderId, clientAuthToken, wallet.code)
     })
   }
 
-  const renderItem = useCallback(({ item, index }) => {
-    const { code, logo, name } = item
+  const renderItem = useCallback(({ item }) => {
+    const { name } = item
     return (
       <TouchableOpacity style={styles.BankNameContainer} onPress={() => onWalletPress(item)}>
         <Text>{name}</Text>

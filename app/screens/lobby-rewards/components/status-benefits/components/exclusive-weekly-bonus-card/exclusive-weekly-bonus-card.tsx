@@ -2,16 +2,13 @@ import React from 'react'
 import { Text, View } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { styles } from './exclusive-weekly-bonus-card.styles'
-
-import ExclusiveWeeklyBonusLock from '../../assets/exclusive-weekly-bonus-lock.svg'
-import ExclusiveWeeklyBonus from '../../assets/exclusive-weekly-bonus.svg'
-import CommissionBalanceIcon from '../../assets/commission-balance-icon.svg'
-import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
-
-import Alert from '../../assets/alert.svg'
 import { CustomImage } from '@components'
 import { images } from '@utils'
+
+import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
+import Alert from '../../assets/alert.svg'
+
+import { styles } from './exclusive-weekly-bonus-card.styles'
 
 export const ExclusiveWeeklyBonusCard: React.FunctionComponent = () => (
   <View style={styles.WeeklyBonusCardContainer}>

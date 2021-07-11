@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '../../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -16,10 +15,6 @@ export const styles = StyleSheet.create({
   SuccessImageContainer: {
     height: 152,
     alignItems: 'center',
-    // marginTop: 8,
-    // marginBottom: 38,
-    // marginHorizontal: 20,
-    // minHeight: Device.verticalScale(100),
   } as ViewStyle,
 
   SuccessImage: {

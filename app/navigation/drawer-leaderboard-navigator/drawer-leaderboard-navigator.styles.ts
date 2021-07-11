@@ -1,6 +1,6 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80

@@ -1,15 +1,15 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TextInput, View } from 'react-native'
-import { styles } from './poker-modal-join-waiting-list.styles'
-import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
-import { useStores } from '@models'
+
 import { CheckboxButtonGlow } from '@components'
-import { toPosition } from '../../utils/number'
+import { toPosition } from '@utils'
+
+import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
+import { styles } from './poker-modal-join-waiting-list.styles'
 
 export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWaitingListProps> = memo(
   forwardRef((props, ref) => {
     const { table } = props
-    const store = useStores()
     const containerRef = useRef(null)
 
     const [isChecked, setChecked] = useState(false)
@@ -38,7 +38,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     const setData = useRef(waitingListDetails => {
       const position = waitingListDetails.userPosition + 1
       const count = waitingListDetails.usersCount
-      let text = ''
+      let text: string
       if (position) {
         text = `You are ${toPosition(position)} in line`
       } else {

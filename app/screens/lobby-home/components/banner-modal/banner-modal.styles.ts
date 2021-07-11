@@ -1,4 +1,3 @@
-import { colors } from '@theme'
 import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 

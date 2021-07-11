@@ -1,9 +1,9 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
+import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
-export class PostCliamPracticeChips implements BaseApiHandler {
+export class PostClaimPracticeChips implements BaseApiHandler {
   /**
    * Function to invoke PUT account-api-invokes to put practice chips
    */

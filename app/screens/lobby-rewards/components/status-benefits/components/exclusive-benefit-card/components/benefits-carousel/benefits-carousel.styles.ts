@@ -1,15 +1,10 @@
-import { Dimensions, ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-
-import { colors } from '@theme'
-
-const width = Dimensions.get('window').width
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
 
   CardViewContainer: {
     width: 288,
     height: 129,
-    // marginHorizontal: 17
   } as ViewStyle,
 
   CardView: {

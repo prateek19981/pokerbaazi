@@ -184,14 +184,14 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               />
               <View style={styles.CommissionButtonContainer}>
                 <TouchableOpacity
-                  onPress={() => { onTransaction() }}
+                  onPress={async () => await onTransaction()}
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
                   style={{ ...styles.Button, ...styles.TransferButton }}
                 >
                   <Text style={styles.ButtonText}>TRANSFER</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  onPress={() => { onTransaction(true) }}
+                  onPress={async () => await onTransaction(true)}
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
                   style={[styles.Button, styles.WithdrawButton]}
                 >

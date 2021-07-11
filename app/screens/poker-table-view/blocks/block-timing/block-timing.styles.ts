@@ -1,6 +1,8 @@
-import { ImageBackground, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const seatAvatarSize = 60

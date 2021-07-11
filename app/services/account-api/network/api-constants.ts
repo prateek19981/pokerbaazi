@@ -1,11 +1,9 @@
-import { config } from '@config'
-
 // API status
 export const API_ERROR = 'error'
-export const API_FAIL = 'fail'
 export const API_OK = 'ok'
 export const API_SUCCESS = 'success'
-export const API_UPDATED = 'updated'
+// export const API_FAIL = 'fail'
+// export const API_UPDATED = 'updated'
 
 export const API_RESPONSE_TYPE = 'json'
 export type API_TYPE_OK = 'ok';

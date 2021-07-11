@@ -1,6 +1,5 @@
 import { NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 import { StyleProp, TextStyle, ViewStyle } from 'react-native'
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs/src/types'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'

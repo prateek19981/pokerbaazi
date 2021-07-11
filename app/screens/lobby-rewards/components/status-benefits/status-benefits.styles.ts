@@ -1,6 +1,6 @@
-import { Dimensions, ImageBackground, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '../../../../utils/device'
+import { Device } from '@utils'
 
 export const tinyCarousel = {
   width: 288,
@@ -12,8 +12,6 @@ export const mainCarousel = {
   width: Device.screenWidth,
   itemWidth: Device.screenWidth * 0.83,
 }
-
-const { width, height } = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
 

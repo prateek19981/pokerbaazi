@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './store-reward-modal-success-ui.styles'
-import { colors, fonts, Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 

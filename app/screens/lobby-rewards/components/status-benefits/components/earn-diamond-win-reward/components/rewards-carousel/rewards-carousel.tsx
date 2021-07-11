@@ -1,10 +1,9 @@
 import React, { memo, useCallback } from 'react'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { Dimensions, View, ViewStyle, TouchableOpacity, Image, ImageBackground, Text } from 'react-native'
+import { View, ViewStyle, TouchableOpacity, Text } from 'react-native'
 
 import { CardView, Carousel, Pagination, CustomImage } from '@components'
-import { images, deeplinkNavigate, Device, CustomSvg } from '@utils'
-import { colors } from '@theme'
+import { images, Device, CustomSvg } from '@utils'
 
 import { styles } from './rewards-carousel.styles'
 import TopArrow from '../../../../assets/top-arrow.svg'
@@ -12,7 +11,7 @@ import TopArrow from '../../../../assets/top-arrow.svg'
 export interface RewardsCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
   text?: string
-  caruselData?: any
+  carouselData?: any
 }
 
 const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = (props) => {
@@ -87,7 +86,7 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
       autoplay={isFocused}
       loop
       interval={5000}
-      data={props.caruselData}
+      data={props.carouselData}
       renderItem={renderTinyItem}
       renderPagination={renderTinyPagination}
       inactiveClickable={true}

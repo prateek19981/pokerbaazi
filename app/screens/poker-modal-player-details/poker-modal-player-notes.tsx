@@ -1,10 +1,11 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import { KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+
 import { CardView, SwipeModal } from '@components'
-import { KeyboardAvoidingView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
-import { Device } from '@utils'
 import { Sentry } from '@services'
+
+import { styles } from './poker-modal-player-details.styles'
 
 interface NotesInputProps {
   showPlayerInfo: any

@@ -21,8 +21,7 @@ export const Keychain = {
         },
         service
       }
-      const credentials = await KeychainService.getGenericPassword(options)
-      return credentials
+      return await KeychainService.getGenericPassword(options)
     } catch (err) {
       return err
       // console.log(err)

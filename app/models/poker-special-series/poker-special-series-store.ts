@@ -1,6 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
-import { config } from '@config'
+
 import { Sentry } from '@services'
+
 import { Api } from '../../services/account-api/network/api'
 
 const specialSeriesConfig = {
@@ -16,7 +17,7 @@ const specialSeriesConfig = {
 
 export const PokerSpecialSeriesModel = types
   .model('PokerSpecialSeries')
-  .volatile(self => ({
+  .volatile(() => ({
     tabsInfo: null,
     isLoading: true,
     seriesId: null

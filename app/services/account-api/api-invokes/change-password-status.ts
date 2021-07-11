@@ -4,7 +4,7 @@ import {
   DefaultResult,
 } from '../network/api-types'
 
-import { API_OK, API_PATH } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
 
 export class ChangePasswordStatus implements BaseApiHandler {
   /**

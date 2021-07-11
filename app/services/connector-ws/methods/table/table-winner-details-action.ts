@@ -121,7 +121,6 @@ function getUserShowCards(this: TableConnector, response: any) {
 }
 
 function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
-  const source = response.classObj
   const result = []
 
   const autoMuckCards = getAutoMuckCards.call(this, response)
@@ -156,7 +155,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
   const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
 
-  winningUserIds.forEach((userId, index) => {
+  winningUserIds.forEach((userId) => {
     const { seatId, balance, userCards, winnerProfit, isWinTheButton } = getUserInfo.call(this, this.parseInt(userId), source)
 
     result.betChipsInfo.push({ seatId, balance })
@@ -171,8 +170,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
   })
 
-  const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
-  result.userCards = userCards
+  result.userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
   result.timestamp = source.timestamp
 
   return result

@@ -1,9 +1,7 @@
-import React, { FunctionComponent } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 
-interface OFCHandHistoryProps {}
-
-export const OFCHandHistory = (props: OFCHandHistoryProps) => {
+export const OFCHandHistory = () => {
   return (
     <View/>
   )

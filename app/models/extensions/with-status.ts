@@ -1,5 +1,3 @@
-import { types } from 'mobx-state-tree'
-
 export type StatusType = 'idle' | 'pending' | 'done' | 'error'
 
 /**

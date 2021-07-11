@@ -1,13 +1,16 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TouchableOpacity, View, TextInput, Animated, TouchableWithoutFeedback } from 'react-native'
+import { TouchableOpacity, View, Animated, TouchableWithoutFeedback } from 'react-native'
+
+import { RangeSlider, Button, Input } from '@components'
+import { AudioPlayer, SoundType } from '@utils'
 import { colors } from '@theme'
-import { RangeSlider, SwipeModal, Button, Input } from '@components'
-import { styles } from './poker-modal-player-raise-action.styles'
-import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
-import { AudioPlayer } from '@utils'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
 import { config } from '@config'
+
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+
+import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
+import { styles } from './poker-modal-player-raise-action.styles'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -23,7 +26,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const gameState = useGameState(table?.roomId)
-    const raiseStep = gameState.state?.gameBigBlind || 1
     const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
     const userBalance = user[0]?.stake
     const isRaiseVisible = useRef(false)
@@ -59,7 +61,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
-    const show = useRef((data) => {
+    const show = useRef(() => {
       isRaiseVisible.current = true
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
       opacity.setValue(1)
@@ -71,7 +73,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisibile }))
 
-    const play = useCallback(async (sound: string) => {
+    const play = useCallback(async (sound: SoundType) => {
       try {
         if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
           await AudioPlayer.playSound(sound, true)
@@ -102,7 +104,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onRaiseRequest = async () => {
-      const value = raiseValue - gameState.state?.currentBetAmount
       const raiseAmount = validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
       await table.c.gameRaiseAction(raiseAmount)
       hide()
@@ -125,7 +126,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderValueChange = (value: number) => {
-      let newValue = value
+      let newValue: number
       if (value >= values.max) newValue = values.max
       else if (value <= values.min) newValue = values.min
       else newValue = values.min + Math.round((value - values.min) / step.current) * step.current

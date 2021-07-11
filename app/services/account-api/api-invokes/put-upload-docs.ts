@@ -1,7 +1,4 @@
-import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
-
-import { API_PATH, API_OK } from '../network/api-constants'
 
 export class PutUploadDocs implements BaseApiHandler {
   /**
@@ -9,10 +6,6 @@ export class PutUploadDocs implements BaseApiHandler {
    */
   async invoke(payload: ObjectInterface): Promise<APIResult> {
     const baseURL = payload.uploadUrl
-
-    // const formData = new FormData()
-    // formData.append('image', payload.uri)
-    //
 
     const response = await fetch(payload.uri)
     const imgBlob = await response.blob()

@@ -1,18 +1,11 @@
-import * as React from 'react'
-import { useEffect, useReducer, useRef, useState } from 'react'
-import {
-  InteractionManager,
-  Keyboard,
-  KeyboardAvoidingView, Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import React, { useEffect, useReducer, useRef, useState } from 'react'
+import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, LoadProgress, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
+import { useStores } from '@models'
 
 import PanCard from '../pan/assets/pan-card.svg'
 import BankCard from './assets/bank-card.svg'
@@ -20,12 +13,8 @@ import UnderProcess from '../pan/assets/under-process.svg'
 
 import { styles } from './bank-account.styles'
 
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-
 export interface BankAccountScreenProps {}
 
-const REQUIRED_MESSAGE = 'Field is required'
 const CODE_LENGTH = { min: 9, max: 20 }
 
 const accountConstraints = {
@@ -81,7 +70,7 @@ const formReducer = (state, action) => {
   }
 }
 
-export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = observer(props => {
+export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = observer(() => {
   const rootStore = useStores()
 
   const ifscNumberRef = useRef(null)

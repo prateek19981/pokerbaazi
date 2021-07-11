@@ -1,14 +1,11 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
+
 import { TableConnector } from '@services'
-import { RootStore } from '@models'
+
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import EventEmitter from "events"
 import { EventQueueManager } from './event-queue-manager'
-import { Device } from '@utils'
 import { Api } from '../../services/account-api/network/api'
-
-const EVENT_EXEC_TIMEOUT = 5000
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -33,11 +30,11 @@ const pokerTableProps = {
   serverUrl: types.string
 }
 
-const pokerTableInstances = (self) => ({
+const pokerTableInstances = () => ({
   connector: TableConnector,
 })
 
-const pokerTableInitState = (self) => ({
+const pokerTableInitState = () => ({
   willDestroy: false,
   forceActive: false,
 

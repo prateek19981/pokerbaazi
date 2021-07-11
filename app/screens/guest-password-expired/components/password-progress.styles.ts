@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     height: 2,
   } as ViewStyle,
 
-  PasswordStrenghCharactersMeter: {
+  PasswordStrengthCharactersMeter: {
     flexDirection: 'row',
     marginTop: 10,
     justifyContent: 'space-between'

@@ -1,5 +1,6 @@
 import ApiService from './network/api-service'
-import moment from "moment"
+import moment from 'moment'
+
 /**
  * Set the authToken
  * @param authToken
@@ -14,8 +15,7 @@ export const getQueryString = (params) => {
     const { key = '', value = '' } = input
     queryString += key + '=' + value + '&'
   })
-  const newParam = queryString.slice(0, -1)
-  return newParam
+  return queryString.slice(0, -1)
 }
 
 /**
@@ -33,8 +33,7 @@ export const translate = (key: string) => {
  */
 export const cooldownDaysCalculator = (date = '') => {
   const today = moment()
-  const dayDifference = today.diff(moment(date), 'days')
-  return dayDifference
+  return today.diff(moment(date), 'days')
 }
 
 /**

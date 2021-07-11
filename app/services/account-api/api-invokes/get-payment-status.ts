@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, APIResult } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 import { getQueryString } from '@utils'
 import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
@@ -21,12 +21,12 @@ export class GetPaymentStatus implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
-    const tickets = (data.deposit_code_offers?.tickets || []).map((ticket, index) => {
-      const [name, startTime] = Object.values(ticket)
+    const tickets = (data.deposit_code_offers?.tickets || []).map((ticket) => {
+      const [name] = Object.values(ticket)
       return name
     })
 
-    const result = {
+    return {
       amount: data.amount,
       totalAmount: +data.total_amount_with_bonus || 0,
       createdDate: data.created_date,
@@ -38,6 +38,5 @@ export class GetPaymentStatus implements BaseApiHandler {
       tickets: tickets || [],
       rcb: data.deposit_code_offers?.rcb || ''
     }
-    return result
   }
 }

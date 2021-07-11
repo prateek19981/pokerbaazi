@@ -93,7 +93,7 @@ const load = async (
   options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<any | null> => {
   try {
-    let almostThere = null
+    let almostThere: null
     if (securely) {
       const checkValue = await RealSecureStorage.getItemAsync(key, options)
       if (checkValue) {
@@ -138,8 +138,7 @@ const remove = async (key: string, securely: boolean, options?: RealSecureStorag
  */
 const getAllKeys = async (): Promise<any | null> => {
   try {
-    const keys = await RealAsyncStorage.getAllKeys()
-    return keys
+    return await RealAsyncStorage.getAllKeys()
   } catch {}
 }
 

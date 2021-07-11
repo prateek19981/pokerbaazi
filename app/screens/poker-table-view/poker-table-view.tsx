@@ -1,33 +1,33 @@
-import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { TouchableOpacity, View, Text } from 'react-native'
+import React, { useEffect, useCallback, useRef } from 'react'
+import { TouchableOpacity, View } from 'react-native'
+import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
-import { assets } from './poker-table-view.assets'
-import { styles } from './poker-table-view.styles'
-import { PokerTableViewProps } from './poker-table-view.props'
+import { Sentry } from '@services'
+import { CustomImage, CustomImageBackground } from '@components'
+
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
 import { TableTopUp } from './components/table-top-up/table-top-up'
-import { Sentry } from '@services'
 import { tableBackgrounds, tableDesks } from './assets'
+
+import { PokerTableViewProps } from './poker-table-view.props'
+import { styles } from './poker-table-view.styles'
 
 const PERIMETER_POINTS_COUNT = 500
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { tableIndex, sharedComponents } = props
-  const { handHistory, chat, buyIn, playerDetails, topUp } = sharedComponents
+  const { handHistory, chat } = sharedComponents
 
   const store = useStores()
-  const navigation = useNavigation()
   const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(table.roomId)
   const prevRoomId = useRef<number>(null)
@@ -37,9 +37,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, modals)
-
-  const deskRef = useRef<CustomImageRef>(null)
-  const backgroundRef = useRef(null)
 
   const handleHandHistory = useCallback(() => {
     handHistory.current && handHistory.current.show(gameState)
@@ -153,25 +150,26 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   useEffect(() => {
-    if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
-      // Updating handler when the room id changes due to exiting or replacing a table
+    (async () => {
+      if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
+        // Updating handler when the room id changes due to exiting or replacing a table
 
-      // Hide animation blocks (user feedback first of all).
-      blocks.hideBlocks()
+        // Hide animation blocks (user feedback first of all).
+        blocks.hideBlocks()
 
-      // When our game table screen unmounts, we should stop event handling ASAP,
-      // before DOM stops being unavailable and this results in an exception.
-      table.eventQueueManager.detachQueueHandler()
-      table.c.detachEventHandler()
-      prevRoomId.current = table?.roomId
+        // When our game table screen unmounts, we should stop event handling ASAP,
+        // before DOM stops being unavailable and this results in an exception.
+        table.eventQueueManager.detachQueueHandler()
+        table.c.detachEventHandler()
+        prevRoomId.current = table?.roomId
 
-      // Pass events from connector to event queue
-      table.c.attachEventHandler(handleEvent)
+        // Pass events from connector to event queue
+        table.c.attachEventHandler(handleEvent)
 
-      // Update game table and start animation
-      table.eventQueueManager.attachQueueHandler(events.handleMain)
-
-    }
+        // Update game table and start animation
+        table.eventQueueManager.attachQueueHandler(events.handleMain)
+      }
+    })()
   }, [table?.roomId])
 
   useEffect(() => {
@@ -299,9 +297,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
-
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { backgroundType } = currentTheme
 
   return (
     <CustomImageBackground

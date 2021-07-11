@@ -2,7 +2,6 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 import { getQueryString } from '@utils'
 
 export class GetMyRewardsStoreProducts implements BaseApiHandler {
@@ -45,8 +44,6 @@ export class GetMyRewardsStoreProducts implements BaseApiHandler {
         sub_title_text_color: subTitleTextColor,
         title,
         title_text_color: titleTextColor,
-        shareable_image: shareableImage,
-        shareable_image_2x: shareableImage2x,
         shareable_image_3x: shareableImage3x,
         tournament_name: tournamentName,
         tournament_start_date: tournamentStartDate

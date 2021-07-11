@@ -1,23 +1,18 @@
-import React, { useState } from 'react'
-import { Animated, TouchableOpacity, View, Text } from 'react-native'
+import React from 'react'
+import { Animated, TouchableOpacity, View } from 'react-native'
+
+import { CardView } from '@components'
+import { Device } from '@utils'
+import { colors } from '@theme'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '@utils'
-import { CardView } from '../../../../components'
-import { colors, Icon } from '@theme'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-export const Tabs: React.FunctionComponent<TabsProps> = ({
-  state,
-  descriptors,
-  navigation,
-  position,
-  tables,
-  setTables,
-}) => {
-  const [route, setRoute] = useState(state.routes?.[0]?.name || '')
+export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
+  const { state, descriptors, navigation, position } = props
 
   const TAB_WITH = windowWidth / state.routes.length
   return (
@@ -42,7 +37,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             })
 
             if (!isFocused && !event.defaultPrevented) {
-              setRoute(route.name)
               navigation.navigate(route.name)
             }
           }

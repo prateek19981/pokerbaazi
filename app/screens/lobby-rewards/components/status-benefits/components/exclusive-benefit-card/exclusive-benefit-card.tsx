@@ -37,9 +37,7 @@ export const ExclusiveBenefitsCard: React.FunctionComponent<ExclusiveBenifitProp
       <Text style={styles.ExclusiveBenefitsText1}>EXCLUSIVE BENEFITS</Text>
       <Text style={styles.ExclusiveBenefitsText2}>The best in class benefits.</Text>
       <View style={styles.BenefitsCaruselContainer}>
-        <BenefitsCarousel
-          caruselData={ blackStatusBenefits}
-        />
+        <BenefitsCarousel carouselData={ blackStatusBenefits} />
       </View>
     </View>
   )

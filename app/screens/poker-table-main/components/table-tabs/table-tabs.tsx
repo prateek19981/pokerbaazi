@@ -1,22 +1,22 @@
-import React, { useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { Animated, TextInput, View } from 'react-native'
-
-import { TableTabsProps } from './table-tabs.props'
-import { styles } from './table-tabs.styles'
+import React, { useEffect, useImperativeHandle, useRef } from 'react'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+
 import { useStores } from '@models'
+
 import { Tabs } from '../tabs/tabs'
+import { TableTabsProps } from './table-tabs.props'
 import { TabsRef } from '../tabs/tabs.props'
+import { styles } from './table-tabs.styles'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((props: TableTabsProps, ref) => {
-  const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, updateIndex, absolutePosition, tabAnimationDuration = 200 } = props
+  const { position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, updateIndex, absolutePosition } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
   const tabsRef = useRef<TabsRef>(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
-  const tabTimersRef = new Array(maximumTabs).fill(0).map((_, i) => (useRef<TextInput>(null)))
   const onTabPress = useRef((index) => { handleOpenTable && index < store.PokerTables.openTables.length && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
   const onJoinSimilarPress = useRef(() => { handleJoinSimilarTable && handleJoinSimilarTable() }).current

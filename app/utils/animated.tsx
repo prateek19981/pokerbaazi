@@ -1,14 +1,7 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef } from 'react'
 import { Animated } from 'react-native'
 
-const {
-  subtract,
-  multiply,
-  divide,
-  add,
-  modulo,
-} = Animated
+const { subtract, multiply, divide, add, modulo } = Animated
 
 export const sin = (angle, H = 1) => {
   const normalisedAngleFactor = modulo(angle, 2 * Math.PI)
@@ -40,6 +33,3 @@ export const interpolate = (animatedValue, {
     )
   )
 )
-
-const isUndefined = (val) => val === undefined
-const isNumber = (num) => typeof num === 'number'

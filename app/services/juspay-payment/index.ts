@@ -30,8 +30,8 @@ export class Juspay {
     }
     this.requests = {}
     this.hyperEventListner = null
-    this.errorListner = (string) => {}
-    this.successListner = (payload) => {}
+    this.errorListner = () => {}
+    this.successListner = () => {}
   }
 
   /**
@@ -104,7 +104,7 @@ export class Juspay {
    * To creating instance and fetch the changes
    * @memberof Juspay
    */
-  init = (errorListner = (text) => {}, successListner = (payload) => {}) => {
+  init = (errorListner = () => {}, successListner = () => {}) => {
     const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact)
     this.hyperEventListner = eventEmitter.addListener('HyperEvent', this.listner)
     BackHandler.addEventListener('hardwareBackPress', () => {
@@ -240,7 +240,7 @@ export class Juspay {
       delete this.requests[requestId]
     }
     if (errorCode && error) {
-      let juspayError = ''
+      let juspayError: string
       if (errorMessage && errorMessage.toLowerCase() === 'reason not available') {
         juspayError = 'We couldn\'t complete your request. Please try again in some time'
       } else if (errorMessage === 'USER_ABORTED' || errorMessage.toLowerCase() === 'unexpected result (goback)') {

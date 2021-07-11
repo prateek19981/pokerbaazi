@@ -1,24 +1,25 @@
 import React from 'react'
 import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
-import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { styles, SECONDARY_BANNER_WIDTH, SECONDARY_BANNER_HORIZONTAL_WIDTH } from './info.style'
-import { colors } from '@theme'
-import { useStores } from '@models'
-import CountDown from './components/countdown'
 import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
+import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
+import { useStores } from '@models'
+
+import CountDown from './components/countdown'
+
+import { styles, SECONDARY_BANNER_WIDTH, SECONDARY_BANNER_HORIZONTAL_WIDTH } from './info.style'
 
 export interface SpecialSeriesInfoProps {
   specialSeriesId: string
 }
 
-export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer((props) => {
+export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { specialSeriesId } = props
-  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const info = tabsInfo?.info
 
   const MAIN_BANNER_WIDTH_ASPECT_RATIO = info?.mainBanner?.width / info?.mainBanner?.height

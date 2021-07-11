@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native'
-import { colors, cardAspectRatio } from '@theme'
+import { cardAspectRatio } from '@theme'
 import { Device } from '@utils'
 
 export const scaleRatio = 1

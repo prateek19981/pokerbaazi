@@ -1,12 +1,13 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
-import { SwipeModal } from '../../../../components'
-import { styles } from './tds-dialog.style'
-import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
-import { useEffect, useState } from 'react'
-import { fonts } from '@theme'
+
+import { SwipeModal } from '@components'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+
+import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
+
+import { styles } from './tds-dialog.style'
 
 interface DialogProps {
   header: string

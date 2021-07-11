@@ -39,13 +39,10 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
     outputRange: [0, 16],
   })
 
-  const iconOpacity = animatedValue
-  const iconScale = animatedValue
-
   const iconContainerStyle = {
     width: iconWidth,
-    opacity: iconOpacity,
-    transform: [{ scale: iconScale }],
+    opacity: animatedValue,
+    transform: [{ scale: animatedValue }],
   }
 
   return (

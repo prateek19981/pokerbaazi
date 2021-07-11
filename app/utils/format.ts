@@ -1,5 +1,4 @@
 import { moderateScale } from 'react-native-size-matters'
-import { toRound } from './number'
 
 export const formatCurrency = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
@@ -22,20 +21,9 @@ export const addCommasToNumber = (value: number) => {
   return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree + decimalValue
 }
 
-// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
-// export const addCommasToNumber = (value: number) => {
-//   return value.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",")
-// }
+export const addKLCToNumber = (value) => {
 
-const NumberRange = [
-  { unit: 'Cr', limit: 10000000 },
-  { unit: 'K', limit: 1000 },
-  { unit: 'K', limit: 1000 }
-]
-
-export const addKLCToNumber = (value, afterDot = 0) => {
-
-  let res = value
+  let res
   const len = value.toString().length
   if (len === 4 || len === 5) {
     res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
@@ -158,7 +146,7 @@ export const getLastFourSession = () => {
 
   const sessions = []
   let y = 0
-  Array(NUMBER_OF_SESSION).fill(0).map((e, index) => {
+  Array(NUMBER_OF_SESSION).fill(0).map(() => {
     sessions.push(`${Number(currentCentury)}${String((Number(currentYear) - y))}-${String((Number(currentYear) + 1) - y)}`)
     y += 1
   })
@@ -218,18 +206,16 @@ export const getQueryString = params => {
     const { key = '', value = '' } = input
     queryString += key + '=' + value + '&'
   })
-  const newParam = queryString.slice(0, -1)
-  return newParam
+  return queryString.slice(0, -1)
 }
 
 export const modifyCardsValue = (cards) => {
   const cardRanks = [null, '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
-  const modifiedCards = cards.map((card, index) => {
+  return cards.map((card) => {
     const [suit, rank] = card.split('_')
     const suitValue = suit.substr(0, 1).toUpperCase()
     return `${cardRanks[+rank - 1]}${suitValue}`
   })
-  return modifiedCards
 }
 
 /**

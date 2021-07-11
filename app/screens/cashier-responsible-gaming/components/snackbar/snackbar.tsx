@@ -1,7 +1,6 @@
-import { forwardRef, FunctionComponent, memo, useImperativeHandle, useRef, useState } from 'react'
+import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { colors } from '@theme'
 import { Text, View } from 'react-native'
-import { Device } from '@utils'
 import { SwipeModal } from '@components'
 import * as React from 'react'
 import { styles } from './snackbar.styles'

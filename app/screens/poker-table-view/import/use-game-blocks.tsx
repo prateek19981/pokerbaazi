@@ -1,6 +1,9 @@
 import React, { useCallback, useRef, useMemo, useEffect } from 'react'
 import { Animated } from 'react-native'
-import { useStores } from '@models'
+
+import { config } from '@config'
+import { Sentry } from '@services'
+
 import {
   BlockChatBubble,
   BlockDealCards,
@@ -16,13 +19,12 @@ import {
   BlockRit,
   BlockHandStrengthMeter
 } from '../blocks'
-import { config } from '@config'
+
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { Sentry } from '@services'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -135,7 +137,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }, [table])
 
   const showBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       if (!blockerVisible.current) {
         blockerVisible.current = true
         Animated.timing(blocksCommonValues.animatedValues.opacity, {
@@ -150,7 +152,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       table.setBlocksVisible(false)
       if (blockerVisible.current) {
         blockerVisible.current = false

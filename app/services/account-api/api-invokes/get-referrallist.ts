@@ -1,6 +1,5 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 

@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react'
-import { ActivateLegacyUserStatus, signInMfaRequiredType, SignUpFlowTypes } from '../api-types'
-import { SignInCredentials } from '../types/sign-in/sign-in-credentials'
+import { useState } from 'react'
+import { ActivateLegacyUserStatus } from '../api-types'
 import { Errs } from '../oauth-errors'
 import { initActivateLegacyUser, sendOtpActivateLegacyUser, updateActivateLegacyUser } from '../legacy-user'
 import { ActivateLegacy } from '../types/legacy-user/acitvate-legacy'
-import { ActivateLegacyReponse } from '../types/legacy-user/activate-legacy-reponse'
 import { ActivateUpdate } from '../types/legacy-user/activate-update'
 import { ActivateSendOtp } from '../types/legacy-user/activate-send-otp'
 

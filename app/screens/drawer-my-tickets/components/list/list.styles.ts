@@ -1,5 +1,5 @@
-import { StyleSheet, ViewStyle, Dimensions } from 'react-native'
-import { Device } from '../../../../utils/device'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {

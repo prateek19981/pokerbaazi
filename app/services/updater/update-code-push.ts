@@ -1,5 +1,4 @@
 import { codePush } from '@utils'
-import { number } from 'mobx-state-tree/dist/internal'
 import { UpdateInfo, Version, Options } from './types'
 
 export class UpdaterCodePush {

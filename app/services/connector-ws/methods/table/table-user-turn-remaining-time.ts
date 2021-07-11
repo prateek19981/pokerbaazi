@@ -91,7 +91,7 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
   return null
 }
 
-function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
+function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = {
     seatId: null,
@@ -140,9 +140,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
     const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
-    const isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
-
-    gameSpinner.isExtraTimer = isExtraTimer
+    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
     if (this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)

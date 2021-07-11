@@ -2,31 +2,18 @@ import React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 
+import { CardView } from '@components'
+import { Device } from '@utils'
+import { fonts } from '@theme'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '@utils'
-import { useStores } from '@models'
-import { CardView } from '@components'
-import { fonts } from '@theme'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-const { multiply, Extrapolate } = Animated
-
-export const Tabs: React.FunctionComponent<TabsProps> = ({
-  state,
-  descriptors,
-  navigation,
-  position,
-  tables,
-  setTables,
-}) => {
-  const TAB_WITH = windowWidth / state.routes.length
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  // const rootStore = useStores()
+export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
+  const { state, descriptors, navigation, position } = props
 
   return (
     <View>
@@ -59,30 +46,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             inputRange,
             outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
           })
-
-          const getTranslateX = (position, routes, TAB_WITH) => {
-            const inputRange = routes.map((_, i) => i)
-
-            const outputRange = routes.reduce((acc, _, i) => {
-              if (i === 0) return [0]
-              return [...acc, acc[i - 1] + TAB_WITH]
-            }, [])
-
-            return Animated.interpolate(position, {
-              inputRange,
-              outputRange,
-              extrapolate: Extrapolate.CLAMP,
-            })
-          }
-
-          const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
-
           return (
             <TouchableOpacity
               key={`tab-${index}`}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
-              // Commented out since TypeScript was complaining.
-              // accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}

@@ -234,22 +234,6 @@ function getBetChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getSitOutInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  if (source.sitOutCheckBox) {
-    return {
-      sitOutAll: this.parseBool(source.sitOutCheckBox.sitOutAll),
-      sitOutTourney: this.parseBool(source.sitOutCheckBox.sitOutTourney),
-      sitOutNextHand: this.parseBool(source.sitOutCheckBox.sitOutNextHand),
-      sitOutNextBB: this.parseBool(source.sitOutCheckBox.sitOutNextBB),
-      sitOutCash: this.parseBool(source.sitOutCheckBox.sitOutCash)
-    }
-  }
-
-  return { }
-}
-
 function getUserState(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -310,11 +294,10 @@ function getBountyInfo(this: TableConnector, response: any) {
 
 function getDealMakingInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
+  return {
     timestamp: null,
     isDealMaking: this.parseBool(source.isDealMaking)
   }
-  return result
 }
 
 function getTimerTournamentDetails(this: TableConnector, response: any) {

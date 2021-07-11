@@ -1,8 +1,8 @@
 import React, { MutableRefObject, useRef } from 'react'
 import { Animated, Easing, Text, TextStyle, ViewStyle } from 'react-native'
-import { Device, sin, cos } from '@utils'
+
+import { Device } from '@utils'
 import { colors } from '@theme'
-import isNumber from 'lodash/isNumber'
 
 const getDistanceBetweenPoints = (x1: number, y1: number, x2: number, y2: number) => {
   return Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2))
@@ -205,8 +205,6 @@ export interface PlayerPoints {
 
 const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: number, numberOfCards: number, numberOfPoints: number) {
 
-  const PI = Math.PI
-
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
     y: new Animated.Value(-136 * Device.tableScale),
@@ -214,8 +212,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const { points, layout } = getLayout('seats', getEllipsePoints(145, 140, 150, 110, 210, Device.tableScale, numberOfPoints))
   const { points: chipsPoints, layout: chipsLayout } = getLayout('chips', getEllipsePoints(85, 80, 75, 70, 170, Device.tableScale, numberOfPoints))
   const { points: dealerPoints, layout: dealerLayout } = getLayout('dealer', getEllipsePoints(135, 110, 110, 120, 220, Device.tableScale, numberOfPoints))
-
-  const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
   const midPoint = Math.floor(numberOfSeats / 2)
@@ -260,19 +256,19 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               chip.x.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x)
               chip.y.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y)
             })
-            ref.current.timing.forEach((point, index) => {
+            ref.current.timing.forEach((point) => {
               const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
               const seatValue = playerPoints[seatIndex]
               point.x.setValue(points[seatValue].x)
               point.y.setValue(points[seatValue].y)
             })
-            ref.current.winner.forEach((point, index) => {
+            ref.current.winner.forEach((point) => {
               const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
               const seatValue = playerPoints[seatIndex]
               point.x.setValue(points[seatValue].x)
               point.y.setValue(points[seatValue].y)
             })
-            ref.current.dealer.forEach((point, index) => {
+            ref.current.dealer.forEach((point) => {
               const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
               const seatValue = dealerLayout[numberOfSeats][seatIndex]
               point.x.setValue(dealerPoints[seatValue].x)
@@ -302,7 +298,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               Animated.timing(chip.x, { ...animationConfig, toValue: chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x }),
               Animated.timing(chip.y, { ...animationConfig, toValue: chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y }))
           })
-          ref.current.timing.forEach((point, index) => {
+          ref.current.timing.forEach((point) => {
             const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
             const seatValue = playerPoints[seatIndex]
             floatingAnimations.push(
@@ -310,7 +306,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               Animated.timing(point.y, { ...animationConfig, toValue: points[seatValue].y })
             )
           })
-          ref.current.winner.forEach((point, index) => {
+          ref.current.winner.forEach((point) => {
             const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
             const seatValue = playerPoints[seatIndex]
             floatingAnimations.push(
@@ -318,7 +314,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               Animated.timing(point.y, { ...animationConfig, toValue: points[seatValue].y })
             )
           })
-          ref.current.dealer.forEach((point, index) => {
+          ref.current.dealer.forEach((point) => {
             const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
             const seatValue = dealerLayout[numberOfSeats][seatIndex]
             floatingAnimations.push(
@@ -508,7 +504,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.seatOffset = seatOffset
 }
 
-export const useGamePoints = (table): PlayerPoints => {
+export const useGamePoints = (): PlayerPoints => {
   const points = useRef<PlayerPoints>({
     initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
       initialize(points, numberOfSeats, numberOfCards, numberOfPoints)

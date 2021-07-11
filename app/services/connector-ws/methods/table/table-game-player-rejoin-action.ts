@@ -3,14 +3,12 @@ import { TableConnector } from '@services'
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
-  const result = {
+  return {
     seatId: this.parseInt(source.tableIndex),
     status: !this.isTourney ? 'waitingForBlinds' : 'rejoin',
     gameHandId: this.parseInt(source.playGroupId),
     timestamp: source.timestamp
   }
-
-  return result
 }
 
 function processUserBackAction(this: TableConnector, response: any) {

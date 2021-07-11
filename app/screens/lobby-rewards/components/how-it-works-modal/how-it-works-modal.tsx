@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { styles } from './how-it-works-modal.styles'
 import { SwipeModal } from '@components'
 import { View, Text, TouchableOpacity } from 'react-native'

@@ -1,8 +1,5 @@
 import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
-import { Platform } from 'react-native'
-import * as ApiConstants from '../../account-api/network/api-constants'
-import { ObjectInterface } from '../../account-api/network/api-types'
 
 const CHECK_FIREBASE_USER_TIMEOUT = 10000
 
@@ -56,8 +53,8 @@ export const getDecodedToken: any = () => {
   })
 }
 
-export async function initFirebase(config) {
-  return new Promise((resolve, reject) => {
+export async function initFirebase() {
+  return new Promise((resolve) => {
     const auth = firebaseAuth()
 
     auth.onAuthStateChanged(async (user) => {

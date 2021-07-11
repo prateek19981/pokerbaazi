@@ -1,10 +1,12 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
+
+import { AnimatedFastImage } from '@components'
+import { isNumber } from '@utils'
+
 import assets from './block-dealer.assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
-import { isNumber } from '@utils'
-import { AnimatedFastImage } from '@components'
 
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {

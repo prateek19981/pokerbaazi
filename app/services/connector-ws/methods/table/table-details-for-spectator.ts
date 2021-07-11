@@ -265,11 +265,10 @@ function getBountyInfo(this: TableConnector, response: any) {
 
 function getDealMakingInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
+  return {
     timestamp: null,
     isDealMaking: this.parseBool(source.isDealMaking)
   }
-  return result
 }
 
 function getTimerTournamentDetails(this: TableConnector, response: any) {
@@ -305,24 +304,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
 
-  const {
-    isFolded,
-    isSitOut
-  } = getUserState.call(this, response)
+  const { isFolded, isSitOut } = getUserState.call(this, response)
 
-  const {
-    userInGame,
-    userSeatId,
-    flopState,
-    gameTotalPotAmount,
-    gameOptionAutoReBuyChecked,
-    gameOptionAutoDoubleReBuyChecked,
-    gameOptionAutoAddOnChecked,
-    gameLevel,
-    gameSmallBlind,
-    gameBigBlind,
-    anteAmount
-  } = getGameStateInfo.call(this, response)
+  const { userInGame, userSeatId, flopState, gameTotalPotAmount, gameLevel, gameSmallBlind, gameBigBlind, anteAmount } = getGameStateInfo.call(this, response)
 
   const dealCards = getDealCardsInfo.call(this, response, userInGame)
 

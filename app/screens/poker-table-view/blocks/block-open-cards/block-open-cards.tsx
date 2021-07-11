@@ -141,7 +141,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
 
       const getScale = (id: number, card) => {
-        let inputRange = []
+        let inputRange: any[]
         switch (id) {
           case 4:
             inputRange = [0, 0.75, 1]
@@ -377,14 +377,11 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     }, [])
 
     const open = useCallback(
-      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFininshed) => {
+      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFinished) => {
         if (!newCards.length) {
           return null
         }
-
         const { timeline } = metadata
-        const isRITRound = newCards.length > 5
-
         const getValue = (cardsLength: number) => {
 
           let fromValue = 0
@@ -428,10 +425,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
         const durationOpen = toValue - fromValue
 
-        const DURATION_END = isRITRound ? STEPS.END_RIT : STEPS.END
-
-        const tempOldCards = cards.current
-
         cards.current = newCards
 
         newCards.slice(oldCardsLength).forEach((card: string, index) => {
@@ -458,14 +451,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             useNativeDriver: true,
           }).start(({ finished }) => {
             if (finished) {
-              onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
+              onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
             }
             !!onAnimationEnd && onAnimationEnd()
           })
 
         } else {
           timeline.setValue(toValue)
-          onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
+          onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
         }
       },
       [cards],

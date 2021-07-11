@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Animated, TouchableOpacity, View, ScrollView } from 'react-native'
 import { styles } from './filter-button.styles'
 import { colors } from '@theme'

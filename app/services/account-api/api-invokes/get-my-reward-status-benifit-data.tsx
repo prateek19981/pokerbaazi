@@ -2,10 +2,9 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 import { getDeepClone } from '../../../utils/helper'
 
-export class GetMyRewardStatusBenifitData implements BaseApiHandler {
+export class GetMyRewardStatusBenefitData implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch my rewards
    */

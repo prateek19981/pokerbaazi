@@ -1,21 +1,16 @@
-import * as React from 'react'
-import { memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
-import { useObserver } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { styles } from './list-item.styles'
-import { ListItemComponentProps } from './list-item.props'
 import { CardView, CustomImage } from '@components'
+import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { Icon } from '@theme'
-import { convertNumberToCommasKLC, getDurationFromNow, images, CustomSvg } from '@utils'
 
-const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
-  props,
-) => {
-  const {
-    item, tournamentDate, buyIn
-  } = props
+import { ListItemComponentProps } from './list-item.props'
+import { styles } from './list-item.styles'
+
+const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (props) => {
+  const { item, tournamentDate, buyIn } = props
 
   const [isExpanded, setIsExpanded] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current

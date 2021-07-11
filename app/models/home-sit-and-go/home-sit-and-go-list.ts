@@ -1,4 +1,4 @@
-import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { defaultFilterValues, FilterDetail } from './home-sit-and-go-list-filter'
 
@@ -8,7 +8,7 @@ export const HomeSitAndGoListModel = types
     filterDetails: types.optional(FilterDetail, defaultFilterValues),
   })
   .extend(withEnvironment)
-  .volatile(self => ({
+  .volatile(() => ({
     list: [],
     isLoading: true,
     isFailed: false,
@@ -51,5 +51,3 @@ export const HomeSitAndGoListModel = types
       }
     }),
   }))
-
-type SitAndGosTableListType = Instance<typeof HomeSitAndGoListModel>

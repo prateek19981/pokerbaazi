@@ -1,6 +1,3 @@
-// import get from 'lodash/get'
-
-import { UpdateInfo } from './types'
 export const isTrueString = (name: boolean | string): boolean => ['true', 'yes'].indexOf(String(name).toLowerCase()) > -1
 
 export const convertFileSize = (sizeInBytes: number) => {

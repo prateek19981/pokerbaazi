@@ -1,8 +1,10 @@
-import React, { MutableRefObject, Ref } from 'react'
+import { Ref } from 'react'
+import { Animated, TextInput, View } from 'react-native'
+
+import { CustomImageRef } from '@components'
+
 import { PlayerPoints } from '../../import/use-game-points'
 import { BlocksCommonValues } from '../../import/use-game-blocks'
-import { Animated, TextInput, View } from 'react-native'
-import { CustomImageRef } from '@components'
 
 export interface UserInfo {
     seatId: number

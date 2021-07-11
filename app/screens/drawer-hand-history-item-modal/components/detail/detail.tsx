@@ -1,11 +1,14 @@
-import React, { useCallback } from 'react'
-import { FlatList, ScrollView, Text, View } from 'react-native'
-import { CardView, LoadProgress, OverlapCardHolder } from '@components'
-import { styles } from './detail.styles'
-import Chip from '../../assets/chip.svg'
+import React from 'react'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+
+import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
+
+import Chip from '../../assets/chip.svg'
+
+import { styles } from './detail.styles'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -18,9 +21,7 @@ const actionThemeColor = (action) => {
   }
 }
 
-interface DetailProps {}
-
-export const Detail = observer((props: DetailProps) => {
+export const Detail = observer(() => {
   const rootStore = useStores()
   const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
   const { flop, preFlop, river, turn } = handHistoryDetail

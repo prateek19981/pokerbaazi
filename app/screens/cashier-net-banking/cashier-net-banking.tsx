@@ -1,20 +1,20 @@
 import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
-import { LoadProgress, ScreenHeader } from '@components'
-import { styles } from './cashier-net-banking.styles'
-import { convertNumberToCommasKLC } from '@utils'
 import { FlatList, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+
+import { LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC } from '@utils'
+import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
+
+import { styles } from './cashier-net-banking.styles'
 
 const ScreenId = 'Cashier.NetBanking'
 const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
 export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> = observer(() => {
-  const navigation = useNavigation()
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
@@ -22,11 +22,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod } = rootStore.PaymentStore
   const { netBankingStore } = paymentMethods
 
-  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId) {
-      const juspayResponse = await cb(clientAuthToken, orderId)
+    if (clientTokenExpiry > +new Date() && orderId && cb) {
+      await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -35,12 +35,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     updateSelectedPaymentMethod('netbanking')
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      const data = await juspay.netBanking(orderId, clientAuthToken, bank.value)
-      return data
+      return await juspay.netBanking(orderId, clientAuthToken, bank.value)
     })
   }
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const { label } = item
     return (
       <TouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>

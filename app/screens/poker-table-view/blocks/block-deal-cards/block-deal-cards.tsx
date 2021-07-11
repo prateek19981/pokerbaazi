@@ -1,19 +1,11 @@
-import * as React from 'react'
-import {
-  forwardRef,
-  FunctionComponent,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-} from 'react'
+import React, { forwardRef, FunctionComponent, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, TextInput, TouchableOpacity } from 'react-native'
+
 import { CustomImage, IconCard } from '@components'
+import { Device, images, isNumber } from '@utils'
+
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
-import { Device, images, isNumber } from '@utils'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
 
@@ -46,12 +38,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const currentPlayerOffset = 12 * Device.tableScale
   const margins = 17 * Device.tableScale
   const percentageWidth = 38 * Device.tableScale
-  const percentageCenterOffset = 16 * Device.tableScale
-  const centerOffset = 2 * Device.tableScale
 
   const center = (margins * numberOfCards) / 2 + margins
-  const marginOffset = (margins * numberOfCards)
-  const currentUserPercentageCenterOffset = marginOffset + margins + percentageWidth - percentageCenterOffset / 2
 
   const anim = useMemo(() => {
     const number = id % numberOfSeats
@@ -499,7 +487,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           return prev
         }, [])
         .sort((a, b) => a.value - b.value)
-        .map(({ id, value }) => {
+        .map(({ id }) => {
           const meta = metadata[id]
           if (meta) {
             meta.setCard(null, backDecktype)

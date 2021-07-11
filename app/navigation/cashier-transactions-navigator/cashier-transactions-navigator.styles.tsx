@@ -1,6 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 const TAB_WIDTH = 80
 

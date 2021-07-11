@@ -1,19 +1,21 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Text, View } from 'react-native'
-
-import { GenericErrorLottie, LoadProgress } from '@components'
-import { colors } from '@theme'
-import { styles } from './list.styles'
-import { ListComponentProps } from './list-component.props'
-import { ListItem } from '../list-item/list-item'
-import { translate } from '@translate'
-import { images } from '@utils'
+import React, { useCallback, useState } from 'react'
+import { ActivityIndicator, FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
+import { GenericErrorLottie } from '@components'
+import { images } from '@utils'
+import { colors } from '@theme'
+import { translate } from '@translate'
+
+import { ListItem } from '../list-item/list-item'
+
+import { ListComponentProps } from './list-component.props'
+import { styles } from './list.styles'
 
 const ITEM_HEIGHT = 99
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
-  const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
+  const { ticketsData, fetchData, tabName, totalRecords, filterType } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 

@@ -1,20 +1,12 @@
-import * as React from 'react'
-import { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  StyleSheet,
-  Text,
-  TextInput,
-  TextStyle,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-} from 'react-native'
+import React, { FunctionComponent, useRef } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
+
+import { colors } from '@theme'
+
 import { TabsProps } from './tab.props'
-import { colors, fonts } from '@theme'
 import { styles } from './tab.style'
 
-export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress }) => {
+export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, onTabPress }) => {
   const tabRefs = useRef<Array<View>>([]).current
   const activeTabIndicatorRef = useRef<Array<View>>([]).current
   const activeTabIndex = useRef(0)

@@ -1,10 +1,11 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-deal-action.styles'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+
 import { CustomImage } from '@components'
 import { images } from '@utils'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { styles } from './poker-modal-deal-action.styles'
 
 interface PokerModalDealActionProps {
   ref?: Ref<{ show: any, hide: any }>
