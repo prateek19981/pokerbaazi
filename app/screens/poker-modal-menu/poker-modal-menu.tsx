@@ -6,11 +6,11 @@ import { styles } from './poker-modal-menu.styles'
 import { AppHaptics, images } from '@utils'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
-import { GameListType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { Sentry } from '@services'
 import debounce from 'lodash/debounce'
+import { GAME_LIST_TYPE } from '@constants'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -29,7 +29,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const navigation = useNavigation()
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const table = store.PokerTables
 
   const [itemsList, setActiveItems] = useState([])
@@ -108,7 +108,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     } else if (gameState.state?.isPracticeGame) {
       navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
     } else {
-      navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame, from: 'PokerTable' })
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
     }
   }
 

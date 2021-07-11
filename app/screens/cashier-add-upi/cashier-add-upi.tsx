@@ -1,34 +1,23 @@
 import React, { useCallback, useState } from 'react'
-import {
-  FlatList,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { BetterInput, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { styles } from '../cashier-add-card/cashier-add-card.styles'
-import { colors, Icon } from '@theme'
-import { payLogoImageName } from '../cashier-add-cash-method/constants'
 import { Juspay } from '@services'
+
+import { payLogoImageName } from '../cashier-add-cash-method/constants'
+import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
 export interface AddUpiProps {
   route?: any
 }
 
 const ScreenId = 'Cashier.AddUpi'
-const ITEM_HEIGHT = 56
 
-export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((props) => {
+export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() => {
   const rootStore = useStores()
-  const navigation = useNavigation()
   const juspay = Juspay.getInstance()
 
   const [vpa, setVpa] = useState('')
@@ -37,12 +26,12 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
 
   const { amount, depositCash, availableApps, updateSelectedPaymentMethod } = rootStore.PaymentStore
 
-  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId) {
-      const juspayResponse = await cb(clientAuthToken, orderId)
+    if (clientTokenExpiry > +new Date() && orderId && cb) {
+      await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -50,8 +39,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
     await onDeposit(async (clientAuthToken, orderId) => {
-      const data = await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
-      return data
+      return await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
@@ -60,8 +48,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
     if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
       updateSelectedPaymentMethod('upi')
       await onDeposit(async (clientAuthToken, orderId) => {
-        const data = await juspay.upiCollect(orderId, clientAuthToken, vpa)
-        return data
+        return await juspay.upiCollect(orderId, clientAuthToken, vpa)
       })
     } else {
       setErrorMsgForVPA('Invalid UPI ID!')
@@ -73,16 +60,12 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
     setVpa(text)
   }
 
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [ITEM_HEIGHT])
-
   const renderUpiApps = useCallback((item) => {
     const { appName } = item
     const imgName = payLogoImageName(appName)
     return (
       <View key={appName} style={styles.RecommendedContainer}>
-        <View style={styles.MoreOptionWraper}>
+        <View style={styles.MoreOptionWrapper}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
             <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
             <Text style={styles.UpiAppName}>{appName}</Text>
@@ -125,7 +108,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
           </TouchableOpacity>
         </CardView>
         <View style={styles.UpiList}>
-          {availableApps && availableApps.map((item, index) => {
+          {availableApps && availableApps.map((item) => {
             return renderUpiApps(item)
           })}
         </View>

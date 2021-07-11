@@ -1,8 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '../../../../utils/device'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import * as React from 'react'
 
 export const styles = StyleSheet.create({
   Container: {

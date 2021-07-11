@@ -1,7 +1,5 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getQueryString } from '@utils'
-
 import { API_PATH, API_OK } from '../network/api-constants'
 
 export class GetReferralCode implements BaseApiHandler {
@@ -27,9 +25,9 @@ export class GetReferralCode implements BaseApiHandler {
     const { data = [] } = response
 
     const referralCodeData = {
-      referalCode: data.referal_code,
+      referralCode: data.referal_code,
       friendsInvited: data.friends_invited,
-      rackbackEarned: data.rackback_earned,
+      rackBackEarned: data.rackback_earned,
       moreToEarn: data.more_to_earn
     }
 

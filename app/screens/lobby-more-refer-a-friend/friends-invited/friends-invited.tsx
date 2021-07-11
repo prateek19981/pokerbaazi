@@ -1,49 +1,33 @@
-import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Text, TouchableOpacity, View } from 'react-native'
-
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
-
+import { CardView, GenericErrorLottie, LoadProgress, CustomImage } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { Icon } from '@theme'
-import { styles } from './friends-invited.styles'
+import { translate } from '@translate'
+
 import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
-import { CustomImage } from '../../../components/custom-image/custom-image'
-import { translate } from '../../../i18n'
+import { styles } from './friends-invited.styles'
 
 const ITEM_HEIGHT = 75
-
-const Tab = createMaterialTopTabNavigator()
 
 export interface FriendsInvitedProps {
   navigation: any
 }
 
-const customProps = {
-  title: 'Referrals',
-}
-
 const ScreenID = 'ReferAndEarn'
 
-export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer(props => {
-  const unsubscribe = useRef(null)
+export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer(() => {
   const store = useStores()
-  const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [active, setActive] = useState(false)
-  const [pullToRefresh, setPullToRefresh] = useState(false)
-  const [cardOpen, setCardOpen] = useState(false)
   const navigation = useNavigation()
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map((item) => item)
-  const width = Device.screenWidth
 
   useEffect(() => {
     (async () => {
@@ -180,7 +164,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
           onRefresh={onRefresh}
           getItemLayout={getItemLayout}
           refreshing={refreshing}
-          renderItem={({ item, index }) => (<RenderItem item={item} />)}
+          renderItem={({ item }) => (<RenderItem item={item} />)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={{ paddingBottom: 0 }}
           ListEmptyComponent={listEmptyComponent}

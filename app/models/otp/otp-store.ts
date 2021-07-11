@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
-import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 import { API_OK } from '../../services/account-api/network/api-constants'
@@ -36,7 +36,7 @@ const OtpStore = types
       self.isOtpRequesting = { ...self.isOtpRequesting, [screenId]: status }
     }
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -52,11 +52,11 @@ const OtpStore = types
         self.sendingOTP = true
         setListenForOtp(true)
         otpRequestStatus(screenId, false)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const response = yield Api.sendOtp(payload)
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { kind } = response
         return kind === API_OK
       } catch (error) {
@@ -64,22 +64,22 @@ const OtpStore = types
         if (error.code === 422006) {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.otpLimitExceeded',
           })
         } else if (error.code === 422002) {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.invalidEmail',
           })
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.requestOtpFailed',
           })
-          showDialog(screenId, DialogStateEnum.FAILURE)
+          showDialog(screenId, DIALOG_STATE.FAILURE)
         }
         toggleOTPDialog(screenId, false)
         self.sendingOTP = false

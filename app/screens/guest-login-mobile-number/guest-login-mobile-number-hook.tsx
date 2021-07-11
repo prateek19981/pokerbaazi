@@ -7,9 +7,9 @@ import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { countryCode, FlowType, getMessage, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
-  const { apiStatus, apiError, sendOTP, signInWithOTP } = useSignInOTP()
+  const { apiStatus, apiError, sendOTP } = useSignInOTP()
   const [mobile, setMobile] = useState('')
-  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
@@ -23,13 +23,13 @@ export const useLoginMobile = () => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      setIsloading(false)
+      setLoading(false)
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           navigation.navigate('GuestOneTimePassword', {
@@ -50,7 +50,7 @@ export const useLoginMobile = () => {
   }, [apiStatus])
 
   const submitDetails = (phone) => {
-    setIsloading(true)
+    setLoading(true)
     setMobile(phone)
     sendOTP(phone, countryCode)
   }

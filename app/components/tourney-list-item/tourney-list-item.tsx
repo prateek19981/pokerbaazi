@@ -6,7 +6,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { TourneyListPresets, TOURNEY_LIST_STATUS } from '@constants'
 
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { CardView } from '../card-view/card-view'
 
 import { styles } from './tourney-list-item.styles'

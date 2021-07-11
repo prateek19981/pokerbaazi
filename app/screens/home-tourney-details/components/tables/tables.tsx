@@ -6,7 +6,7 @@ import { CardView, CustomImage, IconHighlightActiveTable } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { TourneyType } from '@constants'
+import { GameVariants, TourneyType } from '@constants'
 
 import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
 
@@ -39,14 +39,14 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           lobbyId: item.lobbyId,
           serverUrl: item.serverUrl,
           gameId: item.gameId,
-          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }]
       }
     })
   }
 
   const onTablePress = useCallback(async item => {
-    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthDetails.userNickname)
+    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthStore.userNickname)
     const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
 
     if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {

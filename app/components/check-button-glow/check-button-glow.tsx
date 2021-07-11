@@ -2,7 +2,7 @@ import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import React, { memo } from 'react'
 import { Text, TouchableOpacity } from 'react-native'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { CheckButtonGlowProps } from './check-button-glow.props'
 import { styles } from './check-button-glow.styles'
 

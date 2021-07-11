@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View, ViewStyle } from 'react-native'
 
 import { colors } from '@theme'
@@ -34,7 +34,6 @@ const getBadgeTextStyle = (turn) => {
   }
 }
 
-const status = ['reserved', 'empty', 'sitOut', 'waitingForBlinds', 'fold']
 const imageAction = {
   seatStatusImage: {
     none: images['image_seat_plus'],
@@ -70,29 +69,13 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const {
-    seatId,
-    onPress,
-    point,
-    status,
-    visible,
-    blockOpacity,
-    statusName,
-    playerRef
-  } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef } = props
 
   const anim = useMemo(() => {
-
-    const seatTransform = [
-      { translateX: Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1)) },
-      {
-        translateY: Animated.multiply(45 * Device.tableScale,
-          Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
-        )
-      },
-      { scale: status.seatStatusImage }
-    ]
-
+    Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))
+    Animated.multiply(45 * Device.tableScale,
+      Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
+    )
     return {
       container: {
         opacity: Animated.multiply(blockOpacity, visible),
@@ -221,8 +204,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     const {
       points,
       onPress,
-      onInitAnimationStart,
-      onInitAnimationEnd,
       onStatusAnimationStart,
       onStatusAnimationEnd,
       onHideAnimationStart,
@@ -369,7 +350,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // This is for handling the use case when user rejoins in a Tournament
         // only for this case, we will get 'rejoin' status
         // Do nothing if user is folded and rejoins
-        // Changing status to none so that user will be active when user is 'sitout' and rejoins
+        // Changing status to none so that user will be active when user is 'sit-out' and rejoins
         if (meta.statusName.label === 'fold' && statusName === 'rejoin') return
 
         if (meta.statusName.label === 'sitOut' && statusName === 'rejoin') {
@@ -385,12 +366,12 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.status.isFade.setValue(0)
         }
 
-        // Return if we recieve same status name
+        // Return if we receive same status name
         // Here none is made exception, because to remove reserve status from image in case of auto buyIn closes
         if (meta.status.statusName === statusName && meta.statusName.label === statusName && statusName !== 'none') return
 
         if (turns.includes(statusName)) {
-          meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we recieve any turn badge
+          meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we receive any turn badge
         }
 
         // Finding user status for badge
@@ -453,7 +434,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             current && current.setValue(1)
           }
         } else {
-          // Uncommnet this to debug, if some status is missing
+          // Uncomment this to debug, if some status is missing
           // console.warn('User status not found', statusName)
         }
 
@@ -511,11 +492,11 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
           } else {
             meta.setImageStatus(statusName)
-            prvStatus && prvStatus.setValue(0) // Hide prveious status
+            prvStatus && prvStatus.setValue(0) // Hide previous status
             currentStatus && currentStatus.setValue(1) // Show current status
           }
         } else {
-          // Uncommnet this to debug, if some status is missing
+          // Uncomment this to debug, if some status is missing
           // console.warn('User status not found', statusName)
         }
       }
@@ -530,8 +511,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           continue
         }
 
-        const otherstatus = metadata[i].status['otherAction']
-        otherstatus && otherstatus.value.setValue(0)
+        const otherStatus = metadata[i].status['otherAction']
+        otherStatus && otherStatus.value.setValue(0)
 
         if (metadata[i].statusName.label !== 'waitingForBlinds') {
           const status = metadata[i].status['action']

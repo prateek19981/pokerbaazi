@@ -1,10 +1,4 @@
 {
-  "gameVariants": {
-    "variant-1": "Hold'em",
-    "variant-2": "4 PLO",
-    "variant-17": "5 PLO",
-    "variant-18": "Texas 6+"
-  },
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",

@@ -29,7 +29,7 @@ export const HomeTourneyDetailsModal = memo(
     const store = useStores()
     const modalRef = useRef(null)
 
-    const authDetails = store.AuthDetails
+    const authDetails = store.AuthStore
     const balance = authDetails.userBalance
 
     const [isLoading, setLoading] = useState<boolean>(false)

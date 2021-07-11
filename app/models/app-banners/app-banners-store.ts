@@ -1,7 +1,9 @@
 import { types, flow } from 'mobx-state-tree'
-import { config } from '@config'
+
 import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
+import { config } from '@config'
 import { Sentry } from '@services'
+
 import { Api } from '../../services/account-api/network/api'
 
 export const AppBannersModel = types
@@ -10,8 +12,8 @@ export const AppBannersModel = types
     lastShownBannerTimestamp: types.maybe(types.number),
     timesBannerShown: types.maybe(types.number),
   })
-  .volatile(self => ({
-    homescreenBanner: null,
+  .volatile(() => ({
+    homeScreenBanner: null,
     isVisible: false,
   }))
   .actions(self => ({
@@ -32,12 +34,13 @@ export const AppBannersModel = types
       ]
       try {
         const response = yield Api.getAppBanner(payload)
-        if (response?.msg?.homescreenBanner && response.msg.homescreenBanner.lastUpdatedTimestamp) {
-          const lastUpdatedTimestamp = getMillis(response?.msg?.homescreenBanner?.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+        const homeScreenBanner = response?.msg?.homescreenBanner
+        if (homeScreenBanner?.lastUpdatedTimestamp) {
+          const lastUpdatedTimestamp = getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
 
           const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
 
-          self.homescreenBanner = response.msg.homescreenBanner
+          self.homeScreenBanner = homeScreenBanner
 
           if (self.lastUpdatedBannerTimestamp !== lastUpdatedTimestamp) {
             self.lastUpdatedBannerTimestamp = lastUpdatedTimestamp

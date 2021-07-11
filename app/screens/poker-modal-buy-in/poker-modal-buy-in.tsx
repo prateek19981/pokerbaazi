@@ -7,8 +7,9 @@ import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpaci
 import { CircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { Sentry } from '@services'
+import { GameVariants } from '@constants'
 
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
@@ -237,7 +238,7 @@ const PokerModalBuyInComponent = memo(
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
                 {`${gameSmallBlind}/${gameBigBlind} `}
-                ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
+                ({gameId ? GameVariants[gameId].toUpperCase() : ''})
               </Text>
             </View>
           </View>

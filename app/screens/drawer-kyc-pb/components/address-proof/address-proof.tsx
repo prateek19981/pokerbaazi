@@ -84,7 +84,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
 
   const rootStore = useStores()
 
-  const { userNickname } = rootStore.AuthDetails
+  const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
 
   const [formState, dispatch] = useReducer(formReducer, {
@@ -176,7 +176,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
         dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['backImageName'], errorMsg: 'File size is greater than 5 MB', input: 'backImageName' })
       }
       if ((formState.inputValues.documentType === 'aadhaar') && (!/^\d{12}$/.test(formState.inputValues.documentNumber))) {
-        dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['documentNumber'], errorMsg: 'Inavlid aadhar number', input: 'documentNumber' })
+        dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['documentNumber'], errorMsg: 'Invalid Aadhaar number', input: 'documentNumber' })
       }
       return
     }

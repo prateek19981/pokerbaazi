@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { TourneyType } from '../constants'
+import { TOURNEY_VARIANT } from '@constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -31,15 +31,15 @@ export const HomeTourneyListModel = types
     },
 
     get satelliteList() {
-      return self.filterDetails.filter(self.list, TourneyType.satellite)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SATELLITE)
     },
 
     get nlpList() {
-      return self.filterDetails.filter(self.list, TourneyType.special1)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL1)
     },
 
     get plsList() {
-      return self.filterDetails.filter(self.list, TourneyType.special2)
+      return self.filterDetails.filter(self.list, TOURNEY_VARIANT.SPECIAL2)
     }
   }))
   .actions(self => ({

@@ -5,11 +5,11 @@ import { useStores } from '@models'
 import { NotesInput } from './poker-modal-player-notes'
 import { PlayerInfo } from './poker-modal-player-info'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import Preset from './poker-modal-player-details.presets'
 import { Sentry } from '@services'
-import { SnackbarStatusEnum } from '../../models/constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { convertNumberToCommasKLC } from '@utils'
 
 const colorLiterals = [
@@ -164,7 +164,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     }
     store.ToasterStore.showSnackbar({
       id: screenId,
-      status: SnackbarStatusEnum.ERROR,
+      status: SNACKBAR_STATUS.ERROR,
       error: 'tableErrorMessages.playerNotesUpdateFail'
     })
     return false
@@ -245,7 +245,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       careerStats: {},
       tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
     }
-    playerInfoModalRef.current.setStasticsData(statsData)
+    playerInfoModalRef.current.setStatisticsData(statsData)
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
@@ -260,13 +260,11 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     showPlayerInfo()
     getPlayerNote()
     const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
-    const careerStats = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
-    statsData['careerStats'] = careerStats
-    playerInfoModalRef.current.setStasticsData(statsData)
+    statsData['careerStats'] = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
+    playerInfoModalRef.current.setStatisticsData(statsData)
     if (isTourney) {
-      const tourneyStats = await store.WinnersStore.fetchUserDetails(screenId, userId, true)
-      statsData['tourneyStats'] = tourneyStats
-      playerInfoModalRef.current.setStasticsData(statsData)
+      statsData['tourneyStats'] = await store.WinnersStore.fetchUserDetails(screenId, userId, true)
+      playerInfoModalRef.current.setStatisticsData(statsData)
     }
   }
 

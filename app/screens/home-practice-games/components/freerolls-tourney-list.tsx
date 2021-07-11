@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-import { LobbyType } from '../../../models/constants'
+import { LOBBY_TYPE } from '@constants'
 
 interface FreerollsTourneyListProps {
   navigation: any
@@ -21,7 +21,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   const [isFetchingData, setFetchingData] = useState(true)
 
   const fetchData = useRef(async() => {
-    await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
+    await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.PRACTICE_GAME)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -36,7 +36,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   useEffect(() => {
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysListStore.fetchTourneys(LobbyType.practiceGame)
+        await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.PRACTICE_GAME)
         setFetchingData(false)
       })
     }

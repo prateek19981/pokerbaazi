@@ -1,6 +1,13 @@
 import { colors } from '@theme'
 import { translate } from '@translate'
 
+export enum TOURNEY_VARIANT {
+  ALL = 1,
+  SATELLITE = 2,
+  SPECIAL1 = 3,
+  SPECIAL2 = 4,
+}
+
 export enum TOURNEY_LIST_STATUS {
   ANNOUNCED = 0,
   REGISTERING = 1,
@@ -10,17 +17,6 @@ export enum TOURNEY_LIST_STATUS {
   CANCELLED = 6,
   LATE_REG = 8,
   REGISTERED = 9,
-}
-
-export const TourneyListPresets = {
-  0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, },
-  1: { label: translate('tourney.registering'), backgroundColor: colors.palette.blue04, },
-  2: { label: translate('tourney.seating'), backgroundColor: colors.palette.orange, },
-  3: { label: translate('tourney.started'), backgroundColor: colors.palette.redC5, },
-  5: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, },
-  6: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, },
-  8: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, },
-  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, }
 }
 
 export enum TOURNEY_DETAILS_STATUS {
@@ -38,6 +34,17 @@ export enum TOURNEY_DETAILS_STATUS {
   CANCELLED = 10,
   REGISTERED = 11,
   TICKET_UNAVAILABLE = 12, // Ticket Unavailable
+}
+
+export const TourneyListPresets = {
+  0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, },
+  1: { label: translate('tourney.registering'), backgroundColor: colors.palette.blue04, },
+  2: { label: translate('tourney.seating'), backgroundColor: colors.palette.orange, },
+  3: { label: translate('tourney.started'), backgroundColor: colors.palette.redC5, },
+  5: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, },
+  6: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, },
+  8: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, },
+  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, }
 }
 
 export const TourneyDetailsPresets = {

@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { LobbyType } from '../constants'
+import { LOBBY_TYPE } from '@constants'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -34,7 +34,7 @@ export const HomeCashGamesGroupsListModel = types
     fetch: flow(function*(listType: string) {
       self.isLoading = true
       self.isFailed = false
-      const response = yield self.env.lobbyConnector.getTableGroupList(LobbyType.cashGame, 1)
+      const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
         self.filterDetails.setListType(listType)
         self.setList(response.list)

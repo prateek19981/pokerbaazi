@@ -1,29 +1,20 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CardView } from '../../../../components'
-import { Device, formatDecimal } from '@utils'
+import { formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
 import Presets from './main-card-data.json'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { CustomImage } from '@components'
 
 const activeOpacityBtn = 0.6
 
 export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
-    const {
-      preset = 'cash-games',
-      totalPlayersStats = { },
-      onSeatTapped,
-      onViewTapped,
-      showImage,
-      showStats,
-      actionMethod,
-      toolTip,
-    } = props
+    const { preset = 'cash-games', totalPlayersStats = { }, onViewTapped, showImage, showStats } = props
     const customProps = Presets[preset]
     const [enabled, setEnabled] = useState(true)
 

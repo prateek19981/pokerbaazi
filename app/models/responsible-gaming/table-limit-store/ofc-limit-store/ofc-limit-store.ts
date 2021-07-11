@@ -3,7 +3,7 @@ import { types, getParent, flow } from 'mobx-state-tree'
 import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { SnackbarStatusEnum, DialogStateEnum } from '../../../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import moment from 'moment'
 import { Sentry } from '@services'
 import { withRootStore } from '../../../extensions/with-root-store'
@@ -27,7 +27,7 @@ const OFCLimitStore = types
     isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
-    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string, dynamicValues = {}) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, dynamicValues = {}) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
     }
 
@@ -72,7 +72,7 @@ const OFCLimitStore = types
         const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
         showDialog(
           screenId,
-          DialogStateEnum.FAILURE,
+          DIALOG_STATE.FAILURE,
           'accountApi.coolDownPeriodHeader',
           'accountApi.coolDownPeriodMessage',
           { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
@@ -81,7 +81,7 @@ const OFCLimitStore = types
       }
       const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
       self.isLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
@@ -90,16 +90,16 @@ const OFCLimitStore = types
           self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
         }
         const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
-          showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+          showDialog(screenId, DIALOG_STATE.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
         } else {
           let errorMsg = 'accountApi.postOfcLimitUpdateFailed'
           if (error.code === 422026) {
             errorMsg = 'accountApi.putDepositLimitDataAlreadyMaximumLimit'
           }
-          const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMsg }
+          const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: errorMsg }
           Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }

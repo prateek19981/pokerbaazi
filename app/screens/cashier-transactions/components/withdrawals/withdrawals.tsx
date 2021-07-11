@@ -1,17 +1,17 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View, TouchableOpacity } from 'react-native'
-import { useIsFocused } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { styles } from './withdrawals.styles'
+
 import { CardView, CustomImage, GenericErrorLottie, InfoButton, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+import { DIALOG_STATE } from '@constants'
+
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { translate } from '../../../../i18n'
-import { DialogStateEnum } from '../../../../models/constants'
+import { styles } from './withdrawals.styles'
 
 const ScreenID = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
@@ -21,30 +21,18 @@ export interface WithdrawalsScreenProps {
 }
 
 export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = observer(props => {
-  const rootStore = useStores()
-  const isFocused = useIsFocused()
-  const [revertTransId, setRevertTransId] = useState('')
+  const store = useStores()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const { showDialog } = rootStore.WithDrawStore
-
-  const {
-    fetchTransactions,
-    totalPages,
-    withdrawalTransactions,
-    isRevertSuccessful,
-    revertTransaction,
-    resetData,
-  } = rootStore.WalletTransactionStore
+  const { totalPages, withdrawalTransactions } = store.WalletTransactionStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await getProfileDetails('PersonalInfo', ['personal_info'])
-      await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+      await store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
+      await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
       setIsLoading(false)
     })()
   }, [])
@@ -52,14 +40,14 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
     setIsRefreshing(false)
   }
 
   const onPendingPress = () => {
-    showDialog(
+    store.WithDrawStore.showDialog(
       ScreenID,
-      DialogStateEnum.REQUESTED,
+      DIALOG_STATE.REQUESTED,
       'accountApi.fraudWithdrawHeader',
       'accountApi.fraudWithdrawMessage',
       null,
@@ -68,7 +56,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     )
   }
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const isPending = item.status.toLowerCase() === 'pending'
     const statusColor = (isPending || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
     return (
@@ -101,7 +89,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     if (isRefreshingFromBottom || isRefreshing) return
     if (totalPages[ScreenID] > withdrawalTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
+      await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
       setIsRefreshingFromBottom(false)
     }
   }

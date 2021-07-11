@@ -10,9 +10,9 @@ import { useStores } from '@models'
 import { images } from '@utils'
 import { config } from '@config'
 
-import { GameListType } from '../../models/constants'
 import { GameList, FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 const buttonActiveOpacity = 0.6
 
@@ -32,7 +32,7 @@ const dropDownData = [
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash', goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GameListType.cashGame } },
+    navigationParams: { screen: 'Cash', goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME } },
   },
   {
     title: 'How to play poker',
@@ -48,7 +48,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
-  const isCashGames = gameListType === GameListType.cashGame
+  const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -175,7 +175,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   list={filteredList}
                   onRefresh={onRefresh}
                   onItemPress={onPress}
-                  showEmptyFooter = {gameListType === GameListType.practiceGame}
+                  showEmptyFooter = {gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 />
               )
           }

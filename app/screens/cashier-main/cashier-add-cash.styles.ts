@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  BalnceFieldWrapper: {
+  BalanceFieldWrapper: {
     marginTop: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',

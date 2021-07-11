@@ -1,25 +1,18 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  Animated,
-  InteractionManager,
-  TouchableOpacity,
-  View,
-  BackHandler,
-  Text,
-  ActivityIndicator,
-} from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text, ActivityIndicator } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC } from '@utils'
-import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
-import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
+
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '@components'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
-import CardsData from './components/main-card/main-card-data.json'
-import { GameListType } from '../../models/constants'
+import { colors, Icon } from '@theme'
 import { translate } from '@translate'
+import { GAME_LIST_TYPE } from '@constants'
+
+import { MainCard, TinyCard } from './components'
+import CardsData from './components/main-card/main-card-data.json'
+import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -52,12 +45,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
 
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
   const { getCashierData, totalBalance, isBalanceInitiallyFetched } = store.CashierStore
   const { personalInformation, getProfileDetails } = store.UserStore
-
-  const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
@@ -126,7 +117,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
-              navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
               break
             case 'tournaments':
               navigation.navigate('HomeTourney')
@@ -191,10 +182,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const navigateToNotifications = () => {
     navigation.navigate('UserNotifications')
-  }
-
-  const navigateToSpecialSeries = () => {
-    navigation.navigate('SpecialSeries')
   }
 
   const getRightComponent = () => (

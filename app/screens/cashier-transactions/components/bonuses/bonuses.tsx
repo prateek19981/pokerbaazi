@@ -1,15 +1,16 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { styles } from './bonuses.styles'
+
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+
+import { styles } from './bonuses.styles'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { translate } from '../../../../i18n'
 
 const ITEM_HEIGHT = 89
 const ScreenID = 'Bonus'
@@ -23,18 +24,12 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const {
-    fetchTransactions,
-    totalPages,
-    transactions,
-    bonusTransactions,
-    resetData,
-  } = rootStore.WalletTransactionStore
+  const { totalPages, bonusTransactions } = rootStore.WalletTransactionStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
       setIsLoading(false)
     })()
   }, [])
@@ -42,7 +37,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
+    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
     setIsRefreshing(false)
   }
 
@@ -67,7 +62,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     if (isRefreshingFromBottom || isRefreshing) return
     if (totalPages[ScreenID] > bonusTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.bonus, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.bonus, 1)
       setIsRefreshingFromBottom(false)
     }
   }

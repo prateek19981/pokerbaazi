@@ -10,7 +10,7 @@ import { config } from '@config'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog/tds-dialog'
 import { styles } from './cashier-commission.styles'
-import { DialogStateEnum } from '../../models/constants'
+import { DIALOG_STATE } from '@constants'
 import TDSIcon from './assets/tds-icon.svg'
 
 export interface CashierCommissionProps {}
@@ -69,7 +69,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const openTransferConfirmDialog = () => {
     toggleTransferConfirmDialog(false)
     showDialog(
-      ScreenID, DialogStateEnum.FAILURE,
+      ScreenID, DIALOG_STATE.FAILURE,
       'accountApi.commissionTransferConfirmHeader',
       'accountApi.commissionTransferConfirmMessage',
       null,
@@ -126,7 +126,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
-      showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
+      showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
     }
   }, [isAmountTransferred])
 

@@ -4,15 +4,15 @@ import { Switch, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { colors, Icon } from '@theme'
-import { CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { CardView, LoadProgress, OtpModal, ScreenHeader, CustomImage } from '@components'
 import { styles } from './drawer-account-security.styles'
 import TwoFAIcon from './assets/two-fa.svg'
-import { CustomImage } from '../../components/custom-image/custom-image'
+
 import { images } from '@utils'
 
 import { useStores } from '@models'
 
-const ScreenID = 'DrawerAcccountSecurity'
+const ScreenID = 'DrawerAccountSecurity'
 
 export interface DrawerAccountSecurityProps {
   route?: {
@@ -61,7 +61,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     })()
   }, [])
 
-  const onToggleSwitchHandler = async (value) => {
+  const onToggleSwitchHandler = async () => {
     setIsLoading(true)
     const payload = { 'send_for': '2fa' }
     await requestOtp(ScreenID, payload)

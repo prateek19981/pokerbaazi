@@ -1,12 +1,15 @@
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
-import { AppHaptics, trackCustomEvent } from '@utils'
-import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, InteractionManager, Text, TouchableOpacity } from 'react-native'
-import { translate } from '../../i18n'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { AppHaptics, trackCustomEvent } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
+
 import { styles } from './active-table-badge.style'
+
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 interface ActiveTableBadgeProps {}
@@ -29,7 +32,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
   const translateY = useRef(new Animated.Value(0)).current
 
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)

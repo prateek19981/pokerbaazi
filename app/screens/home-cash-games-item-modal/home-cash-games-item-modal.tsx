@@ -21,8 +21,9 @@ import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { colors, Icon } from '@theme'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { IconHighlightActiveTable } from '../../components/icon-highlight-active-table/icon-highlight-active-table'
+import { GameVariants } from '@constants'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -64,7 +65,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
-  const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
+  const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
   const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.

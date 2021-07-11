@@ -29,8 +29,8 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
   const renderItems = ({ item }) => {
     const indexOfReentry = item.userName.indexOf("(")
     const isHighlight = (
-      (item.userName.toLowerCase() === store.AuthDetails.userNickname.toLowerCase()) ||
-      (indexOfReentry > 0 && item.userName.substring(0, indexOfReentry).toLowerCase() === store.AuthDetails.userNickname.toLowerCase())
+      (item.userName.toLowerCase() === store.AuthStore.userNickname.toLowerCase()) ||
+      (indexOfReentry > 0 && item.userName.substring(0, indexOfReentry).toLowerCase() === store.AuthStore.userNickname.toLowerCase())
     )
     return (
       <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>

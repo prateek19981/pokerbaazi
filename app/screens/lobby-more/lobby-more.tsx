@@ -34,7 +34,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   // const { someStore, anotherStore } = useStores()
   // OR
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   // Pull in navigation via hook
 
   const navigation = useNavigation()
@@ -65,8 +65,8 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
     return navigation.addListener('tabPress', () => {
       if (store.NavigationState.currentRouteName !== 'More') {
         Hansel.trackEvent('more_tab_press', {
-          userId: store.AuthDetails.userId,
-          username: store.AuthDetails.userNickname
+          userId: store.AuthStore.userId,
+          username: store.AuthStore.userNickname
         })
       }
     })

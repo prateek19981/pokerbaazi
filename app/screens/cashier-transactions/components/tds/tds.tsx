@@ -1,15 +1,16 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { styles } from './tds.styles'
+
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { translate } from '../../../../i18n'
+import { styles } from './tds.styles'
 
 const ITEM_HEIGHT = 103
 const ScreenID = 'TDS'
@@ -17,24 +18,18 @@ const ScreenID = 'TDS'
 export interface TdsScreenProps {
 }
 
-export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
+export const Tds: React.FunctionComponent<TdsScreenProps> = observer(() => {
   const rootStore = useStores()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const {
-    fetchTransactions,
-    totalPages,
-    transactions,
-    tdsTransactions,
-    resetData,
-  } = rootStore.WalletTransactionStore
+  const { totalPages, tdsTransactions } = rootStore.WalletTransactionStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.tds)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds)
       setIsLoading(false)
     })()
   }, [])
@@ -42,7 +37,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.tds)
+    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds)
     setIsRefreshing(false)
   }
 
@@ -75,7 +70,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     if (isRefreshingFromBottom || isRefreshing) return
     if (totalPages[ScreenID] > tdsTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.tds, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds, 1)
       setIsRefreshingFromBottom(false)
     }
   }

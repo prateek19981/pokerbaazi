@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
 import { colors, Icon } from '@theme'
-import { GameListType } from '../../models/constants'
+import { GAME_LIST_TYPE } from '@constants'
 
 export interface ModalProps {
   activeRoute?: string
@@ -13,7 +13,7 @@ export interface ModalProps {
 
 const routes = [
   { routeName: 'Home', navigateTo: 'LobbyNavigator', params: { } },
-  { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GameListType.cashGame } },
+  { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GAME_LIST_TYPE.CASH_GAME } },
   { routeName: 'Tournaments', navigateTo: 'HomeTourney', params: { } },
   { routeName: 'Sit & Go', navigateTo: 'HomeSitAndGo', params: { } },
   { routeName: 'Freerolls & Practice', navigateTo: 'HomePracticeGames', params: { } },

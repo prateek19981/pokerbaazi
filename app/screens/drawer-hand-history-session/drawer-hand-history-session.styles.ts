@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     marginVertical: 20
   } as ViewStyle,
 
-  FlatListConatiner: {
+  FlatListContainer: {
     paddingBottom: 20
   } as ViewStyle,
 
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
-  ItemConatiner: {
+  ItemContainer: {
     marginHorizontal: 15,
     marginTop: 14,
     backgroundColor: colors.palette.white
@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     borderRadius: 2
   } as TextStyle,
 
-  TounamentNameText: {
+  TournamentNameText: {
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,

@@ -31,9 +31,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   const store = useStores()
   const isFocused = useIsFocused()
 
-  const authDetails = store.AuthDetails
-
-  const { fetchReferralCode, referralCode } = store.ReferralStore
+  const { referralCode } = store.ReferralStore
 
   const width = Device.screenWidth
 
@@ -73,19 +71,19 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
     ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
-    'sign_up_code': referralCode.referalCode,
+    'sign_up_code': referralCode.referralCode,
   }
 
   const onShare = async () => {
     try {
-      const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
-      const result = await Share.share({
+      const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+      await Share.share({
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
       })

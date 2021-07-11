@@ -35,13 +35,13 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const [isLoading, setIsLoading] = useState(true)
   const [isCopy, setIsCopy] = useState(false)
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referalCode)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referalCode)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
-    'sign_up_code': referralCode.referalCode,
+    'sign_up_code': referralCode.referralCode,
   }
   const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
   const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
@@ -125,11 +125,11 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   CODE !</Text>
               <TouchableOpacity style={styles.ReferCodeContainer}
                 onPress={async () => {
-                  await Clipboard.setString(referralCode.referalCode)
+                  await Clipboard.setString(referralCode.referralCode)
                   setIsCopy(true)
                 }}
               >
-                <Text style={styles.ReferCode}>{referralCode.referalCode}</Text>
+                <Text style={styles.ReferCode}>{referralCode.referralCode}</Text>
                 <Text style={{
                   textAlign: 'right',
                   color: isCopy ? colors.palette.green22 : colors.palette.black4E,
@@ -171,9 +171,9 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView isTouchable={true}
                   style={styles.FriendInvitedCard}
                   onPress={() => navigation.navigate('Transactions')}>
-                  <CustomImage source={images['image_total_winnings']} style={styles.Rakeback} />
+                  <CustomImage source={images['image_total_winnings']} style={styles.RakeBack} />
                   <Text style={styles.FriendInvitedText}>
-                    {convertNumberToCommasKLC(referralCode.rackbackEarned, true, false)}
+                    {convertNumberToCommasKLC(referralCode.rackBackEarned, true, false)}
                   </Text>
                   <Text style={styles.DetailText}>
                       Bonus Earned</Text>
@@ -181,7 +181,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView style={styles.FriendInvitedCard}
                   isTouchable={true}
                   onPress={() => navigation.navigate('Friends Invited')}>
-                  <CustomImage source={images['image_total_winnings']} style={styles.Rakeback} />
+                  <CustomImage source={images['image_total_winnings']} style={styles.RakeBack} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.moreToEarn, true, false)}
                   </Text>

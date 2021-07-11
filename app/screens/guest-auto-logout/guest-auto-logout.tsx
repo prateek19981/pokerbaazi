@@ -2,8 +2,8 @@ import * as React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './guest-auto-logout.styles'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { StatusBar } from '@components'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { StatusBar, CustomImage } from '@components'
+
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 

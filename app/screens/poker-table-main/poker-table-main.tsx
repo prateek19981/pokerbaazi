@@ -10,13 +10,13 @@ import { colors, Icon } from '@theme'
 import { ScreenBlocker, StatusBar } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
-import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { PokerTableMainTopNavigator } from '../../navigation/poker-table-main-navigator'
 import { AppHaptics, AppKeepAwake } from '@utils'
+import { GAME_LIST_TYPE } from '@constants'
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -106,7 +106,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               {
                 text: "Lobby",
                 style: "default",
-                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame, from: 'PokerTable' }) }
+                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
               }
             ]
           )
@@ -212,7 +212,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (gameState.state?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
         } else {
-          navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame, from: 'PokerTable' })
+          navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
         return true
       }

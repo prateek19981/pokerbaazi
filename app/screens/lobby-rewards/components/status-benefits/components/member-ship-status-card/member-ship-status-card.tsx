@@ -1,19 +1,18 @@
-import * as React from 'react'
+import React from 'react'
 import { ImageBackground, Linking, Text, TouchableOpacity, View } from 'react-native'
+import { ShareDialog } from 'react-native-fbsdk-next'
+import moment from 'moment'
 
-import ShadowDiamond from '../../assets/shadow-diamond.svg'
+import { generateBranchObjectLink, images } from '@utils'
+import { translate } from '@translate'
+import { useStores } from '@models'
+import { CustomImage } from '@components'
+
 import Facebook from '../../assets/facebook.svg'
 import Twitter from '../../assets/twitter.svg'
 import Whatsapp from '../../assets/whatsapp.svg'
 
 import { styles } from './member-ship-status-card.styles'
-
-import { generateBranchObjectLink, images } from '@utils'
-import { translate } from '@translate'
-import { ShareDialog } from 'react-native-fbsdk-next'
-import { useStores } from '@models'
-import { CustomImage } from '@components'
-import moment from 'moment'
 
 export interface MemberShipStatusCardProps {
   membershipInfo: object
@@ -24,22 +23,21 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   const { membershipInfo } = props
 
   const store = useStores()
-  const { fetchReferralCode, referralCode } = store.ReferralStore
+  const { referralCode } = store.ReferralStore
 
-  const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
-    'sign_up_code': referralCode.referalCode,
+    'sign_up_code': referralCode.referralCode,
   }
   const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
   const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
 
   const onFacebookShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const shareLinkContent: any = {
       contentType: 'link',
       contentUrl: branchObjectLink.url,
@@ -53,7 +51,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   }
 
   const onWhatsAppShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
     Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
       if (supported) {
@@ -63,7 +61,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   }
 
   const onTwitterShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
     const twitterParameters = []
     twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
     const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')

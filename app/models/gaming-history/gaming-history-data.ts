@@ -1,5 +1,3 @@
-import { types } from 'mobx-state-tree'
-
 export const GamingHistoryData = {
   gameType: '',
   selectedInternalRef: '',
@@ -9,7 +7,7 @@ export const GamingHistoryData = {
     blinds: '',
     buyIn: '0',
     gameType: '',
-    minigamesTypeId: 0,
+    miniGamesTypeId: 0,
     startDateTime: '',
     tournamentName: '',
     winLoss: '0',

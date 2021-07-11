@@ -1,18 +1,19 @@
 import React, { useEffect } from 'react'
 import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
-import { styles } from './tournaments.styles'
-import { CardView, Filter, LoadProgress } from '@components'
-import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, Filter, LoadProgress, CustomImage } from '@components'
 import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { DIALOG_STATE } from '@constants'
+
+import { CircleProgress, HorizontalProgress, StackedProgress } from '../progress/progress'
 import Cup from '../../assets/cup.svg'
 import Trophy from '../../assets/trophy.svg'
 import Medal from '../../assets/medal.svg'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { GAME_TYPES } from '../../../drawer-hand-history/constants'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { DialogStateEnum } from '../../../../models/constants'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+
+import { styles } from './tournaments.styles'
 
 const ScreenId = 'MyCareer.Tournament'
 const filters = [
@@ -25,7 +26,7 @@ const filters = [
 export const Tournaments = observer(() => {
   const rootStore = useStores()
   const { userData, fetchUserDetails, isLoading } = rootStore.WinnersStore
-  const { userId } = rootStore.AuthDetails
+  const { userId } = rootStore.AuthStore
   const { getMyCareerStats, isStatsLoading, showDialog, data, setFilter, filter } = rootStore.MyCareerStore
   const {
     totalWinnings,
@@ -60,43 +61,43 @@ export const Tournaments = observer(() => {
   }, [])
 
   const openVPIPModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
   }
 
   const openPFRModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
   }
 
   const openWSDModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
   }
 
   const openWTSDModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
   }
 
   const openStealModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.stealHeader', 'accountApi.stealMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.stealHeader', 'accountApi.stealMessage')
   }
 
   const openCheckRaiseModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
   }
 
   const openThreeBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.threeBetHeader', 'accountApi.threeBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.threeBetHeader', 'accountApi.threeBetMessage')
   }
 
   const openFoldToThreeBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
   }
 
   const openCBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.cBetHeader', 'accountApi.cBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.cBetHeader', 'accountApi.cBetMessage')
   }
 
   const openFoldToCModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
   }
 
   const BetInfo = [
@@ -207,7 +208,7 @@ export const Tournaments = observer(() => {
                   <Text style={styles.ProgressText}>{steal}%</Text>
                   <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal}/>
                 </View>
-                <HorizontalPropgress
+                <HorizontalProgress
                   inactiveProgressColor={colors.palette.grey3E3}
                   progressColor={colors.palette.blue67}
                   progress={steal}
@@ -220,7 +221,7 @@ export const Tournaments = observer(() => {
                   <Text style={styles.ProgressText}>{checkRaise}%</Text>
                   <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal}/>
                 </View>
-                <HorizontalPropgress
+                <HorizontalProgress
                   inactiveProgressColor={colors.palette.grey3E3}
                   progressColor={colors.palette.blue67}
                   progress={checkRaise}

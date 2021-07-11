@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { FlatList, Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { styles } from '../my-offer/offer.styles'
-import { CardView, GenericErrorLottie, IconHeader, LoadProgress, Button } from '@components'
-import { colors, fonts, Icon } from '@theme'
-import { Tooltip } from '../../../../components/tooltip/tooltip'
-import { translate } from '../../../../i18n'
-import { images } from '@utils'
+import { CardView, GenericErrorLottie, LoadProgress, Button, Tooltip } from '@components'
+import { colors, Icon } from '@theme'
 
+import { translate } from '@translate'
+import { images } from '@utils'
 import { useStores } from '@models'
+
+import { styles } from '../my-offer/offer.styles'
 
 export interface AllOffersScreenProps {
 
@@ -28,9 +28,9 @@ const ITEM_HEIGHT = 124
 export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const isFocused = useIsFocused()
+
   const [refreshing, setRefreshing] = useState(false)
-  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
+  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForAppliedCode } = rootStore.PaymentStore
   const { getPromoCodes, allPromoCards } = rootStore.PromoCardStore
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
@@ -52,11 +52,11 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     setRefreshing(false)
   }
 
-  const applyForCoupan = (coupan) => {
-    updateMinDepositForApplyiedCode(coupan.minDeposit)
-    updateAppliedDepositCode(coupan.code)
+  const applyForCoupon = (coupon) => {
+    updateMinDepositForAppliedCode(coupon.minDeposit)
+    updateAppliedDepositCode(coupon.code)
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash', { coupanApplied: true })
+      navigation.navigate('CashierAddCash', { couponApplied: true })
     } else {
       navigation.navigate('CashierAddName')
     }
@@ -71,8 +71,8 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     />
   )
 
-  const renderItem = useCallback((item, index) => {
-    const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
+  const renderItem = useCallback(({ item }) => {
+
     const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
     const renderPopover = () =>
       (item.isApplied === true || item.isExpired === true) ? null : (
@@ -156,7 +156,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                     ...styles.ApplyButton,
                     borderColor: isCodeApplied ? colors.palette.green0F : colors.palette.black00,
                   }}
-                  onPress={() => applyForCoupan(item)}
+                  onPress={() => applyForCoupon(item)}
                 />
               </View>
             </View>
@@ -179,7 +179,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           onRefresh={onRefresh}
           refreshing={refreshing}
           data={allPromoCards}
-          renderItem={({ item, index }) => renderItem(item, index)}
+          renderItem={renderItem}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
           getItemLayout={getItemLayout}

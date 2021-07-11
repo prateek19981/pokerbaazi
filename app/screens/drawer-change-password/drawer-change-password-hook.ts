@@ -23,7 +23,7 @@ export const useUpdatePassword = () => {
         if (typeof apiStatus === 'boolean') {
           addSnackbar(translate('accountApi.changePasswordSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM)
           toggleOTPDialog(ScreenID, false)
-          setTimeout(() => rootStore.AuthDetails.logout(), 500)
+          setTimeout(() => rootStore.AuthStore.logout(), 500)
           if (!unmounted) setLoading(false)
         } else {
           toggleOTPDialog(ScreenID, false)
@@ -59,7 +59,7 @@ export const useUpdatePassword = () => {
       } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
         addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         toggleOTPDialog(ScreenID, false)
-        rootStore.AuthDetails.logout()
+        rootStore.AuthStore.logout()
         return
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_VALIDATION.errCode) {
         addSnackbar(translate('accountApi.invalidNewPassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
@@ -74,7 +74,7 @@ export const useUpdatePassword = () => {
   const submitDetails = async (uuid, currentPassword, newPassword, otp) => {
     setLoading(true)
     const signInParams = await getSignInParams()
-    const firebaseIdToken = await rootStore.AuthDetails.getFirebaseIdToken()
+    const firebaseIdToken = await rootStore.AuthStore.getFirebaseIdToken()
     setCreds({
       'uuid': uuid,
       'otp': otp,

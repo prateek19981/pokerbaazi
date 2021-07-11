@@ -149,7 +149,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10
   },
 
-  Rakeback: {
+  RakeBack: {
     height: 24,
     width: 24
   } as ImageStyle,

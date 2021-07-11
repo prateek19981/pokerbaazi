@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
     marginBottom: 15,
   } as ViewStyle,
 
-  MoreOptionWraper: {
+  MoreOptionWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

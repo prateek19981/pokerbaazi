@@ -1,14 +1,12 @@
 import React, { useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, Animated, FlatList } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { Text, TouchableOpacity, View, Animated } from 'react-native'
 
 import { ScreenHeader } from '@components'
-
-import { styles } from './lobby-rewards.styles'
-import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
-
 import { useStores } from '@models'
+
 import { HowItWorksModal, LobbyRewardsHeader, RewardsCommonModal } from './components'
+import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
+import { styles } from './lobby-rewards.styles'
 
 interface LobbyRewardsProps {
   route: {
@@ -21,10 +19,9 @@ interface LobbyRewardsProps {
 
 export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) => {
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
 
   // Pull in navigation via hook
-  const navigation = useNavigation()
   const scrollY = useRef(new Animated.Value(0)).current
   const [worksModal, setWorksModal] = useState(false)
   const [commonModal, setCommonModal] = useState(false)

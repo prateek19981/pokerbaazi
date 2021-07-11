@@ -12,7 +12,7 @@ import { config } from '@config'
 
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 import { styles } from './home-tourney.styles'
-import { LobbyType } from '../../models/constants'
+import { LOBBY_TYPE } from '@constants'
 
 export interface MainTourneyProps {
   navigation: any
@@ -55,7 +55,7 @@ const dropDownData = [
     title: 'Registered Tournaments',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
-    navigationParams: { lobbyType: LobbyType.tourney, uri: '' },
+    navigationParams: { lobbyType: LOBBY_TYPE.TOURNEY, uri: '' },
   },
   {
     title: 'Leaderboards',
@@ -84,7 +84,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const unsubscribeVibration = useRef(null)
 
   const fetchTourneyList = useRef(async() => {
-    await store.HomeTourneysListStore.fetchTourneys(LobbyType.tourney)
+    await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -117,7 +117,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysListStore.fetchTourneys(LobbyType.tourney)
+        await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
         store.HomeTourneysListStore.setShowTourneyLoader(false)
         unsubscribeVibration.current = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)

@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     height: 15
   } as ImageStyle,
 
-  ItemConatiner: {
+  ItemContainer: {
     paddingTop: 14,
     paddingHorizontal: 15,
     backgroundColor: colors.palette.white,

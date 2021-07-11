@@ -9,7 +9,7 @@ import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 import { Device, trackCustomEvent } from '@utils'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { useStores } from '@models'
 import { Hansel } from '@services'
 
@@ -31,7 +31,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   } = props
   const navigation = useNavigation()
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
   const getBackButtonComponent = (backButtonColor) => (
@@ -45,7 +45,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    Hansel.trackEvent('profile_menu_press', { userId: store.AuthDetails.userId, username: store.AuthDetails.userNickname })
+    Hansel.trackEvent('profile_menu_press', { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
     await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
     if (onUserAvatarPress) {
       onUserAvatarPress()

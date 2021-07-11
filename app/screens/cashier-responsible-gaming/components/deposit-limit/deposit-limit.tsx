@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { DialogStateEnum } from '../../../../models/constants'
+import { DIALOG_STATE } from '@constants'
 
 import { styles } from './deposit-limit.styles'
 
@@ -148,7 +148,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const openTwoTimesIncreaseRequestModal = () => {
     showDialog(
       ScreenID,
-      DialogStateEnum.REQUESTED,
+      DIALOG_STATE.REQUESTED,
       'accountApi.increaseDepositLimitHeader',
       'accountApi.increaseDepositLimitMessage',
       'accountApi.increaseDepositLimitNote',
@@ -167,7 +167,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
       showDynamicDialog(
         ScreenID,
-        DialogStateEnum.FAILURE,
+        DIALOG_STATE.FAILURE,
         'accountApi.coolDownPeriodHeader',
         'accountApi.coolDownPeriodMessage',
         { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
@@ -197,7 +197,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const showKycPendingModal = () => {
     showDialog(
       ScreenID,
-      DialogStateEnum.FAILURE,
+      DIALOG_STATE.FAILURE,
       'accountApi.kycPendingHeader',
       'accountApi.kycPendingIncreaseDepositLimitMessage',
       null,

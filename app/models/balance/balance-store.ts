@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 
 import * as ApiConstants from '../../services/account-api/network/api-constants'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const BalanceStore = types
@@ -41,18 +41,18 @@ const BalanceStore = types
     const getBalanceDetails = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const storeData = yield Api.getBalances()
         self.isLoading = false
         if (storeData.kind === ApiConstants.API_OK) {
           updateBalanceStore(storeData.msg)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBalanceDetailFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBalanceDetailFailed' })
         }
       } catch (error) {
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBalanceDetailFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBalanceDetailFailed' })
         Sentry.log(`Get balance detail failed: ${error}`)
       }
     })

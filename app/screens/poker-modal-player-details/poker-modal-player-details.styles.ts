@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.blackE6
   } as ViewStyle,
 
-  OverlapedProgressView: {
+  OverlappedProgressView: {
     position: 'absolute',
     top: 1,
   } as ViewStyle,

@@ -1,21 +1,18 @@
 import React, { useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, ScreenHeader, Button } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
-import { styles } from './guest-password-expired.styles'
 
-import { useStores } from '@models'
 import { PasswordProgress } from './components/password-progress'
 import { useUpdateExpiredPassword } from './guest-password-expired-hook'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { styles } from './guest-password-expired.styles'
+
 const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
-const PASSWARD_DO_NOT_MATCH = 'Password do not match'
+const PASSWORD_DO_NOT_MATCH = 'Password do not match'
 
 const passwordConstraints = {
   currentPassword: {
@@ -47,7 +44,7 @@ const passwordEqualityConstraints = {
   confirmPassword: {
     equality: {
       attribute: 'password',
-      message: PASSWARD_DO_NOT_MATCH,
+      message: PASSWORD_DO_NOT_MATCH,
       comparator: function(v1, v2) {
         return v1 === v2
       },
@@ -75,8 +72,6 @@ const formReducer = (state, action) => {
   }
 }
 
-const ScreenID = 'ChangePassword'
-
 export interface GuestPasswordExpiredProps {
   route: {
     params?: {
@@ -86,10 +81,8 @@ export interface GuestPasswordExpiredProps {
   }
 }
 
-export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredProps> = observer(({ route }) => {
+export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredProps> = ({ route }) => {
 
-  const rootStore = useStores()
-  const navigation = useNavigation()
   const { submitDetails, isLoading } = useUpdateExpiredPassword()
   const { userKey, keyType } = route.params
 
@@ -107,7 +100,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
   })
 
   const [passwordStrength, setPasswordStrength] = useState(0)
-  const [showPasswordStrength, setShowPasswordStregth] = useState('')
+  const [showPasswordStrength, setShowPasswordStrength] = useState('')
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -180,7 +173,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
             input: 'confirmPassword'
           })
         }
-      } else if ((formState.inputValidities.confirmPassword === PASSWARD_DO_NOT_MATCH && text.length === 0) || formState.inputValues.confirmPassword.length > 0) {
+      } else if ((formState.inputValidities.confirmPassword === PASSWORD_DO_NOT_MATCH && text.length === 0) || formState.inputValues.confirmPassword.length > 0) {
         dispatch({
           type: FORM_INPUT_UPDATE,
           value: formState.inputValues.confirmPassword,
@@ -193,11 +186,11 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
   }
 
   const onFocusHandler = (inputIdentifier) => {
-    setShowPasswordStregth(inputIdentifier)
+    setShowPasswordStrength(inputIdentifier)
   }
 
   const onBlurHandler = () => {
-    setShowPasswordStregth('')
+    setShowPasswordStrength('')
   }
 
   function isFormValid() {
@@ -205,7 +198,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
       !formState.inputValues.newPassword || !formState.inputValues.confirmPassword || formState.inputValidities.confirmPassword
   }
 
-  const getQualfiedConditions = (value) => {
+  const getQualifiedConditions = (value) => {
     setPasswordStrength(value)
   }
 
@@ -248,7 +241,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
               onFocus={onFocusHandler.bind(null, 'newPassword')}
               onBlur={onBlurHandler}
             />
-            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualfiedConditions}/> : null}
+            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
             <BetterInput
               containerStyle={{ marginTop: 30 }}
               placeholder={'Confirm New Password'}
@@ -284,4 +277,4 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
       </KeyboardAvoidingView>
     </View>
   )
-})
+}

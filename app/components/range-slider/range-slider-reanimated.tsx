@@ -18,7 +18,7 @@ import Animated, {
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 
 export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = React.memo(props => {

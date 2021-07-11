@@ -1,10 +1,10 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
 import MyTickets, { StackType } from './ticket-offers/my-tickets'
 import PastTickets from './ticket-offers/past-tickets'
 import MoreOffers from './ticket-offers/more-offers'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
@@ -32,11 +32,10 @@ const TicketOffersStore = types
     // to prepare list of menuItems for search bar on myTickets
     const fetchMenuItems = () => {
       const menuItems = self.groupedMyTickets.map((ticketArray, index) => {
-        const obj = {
+        return {
           label: ticketArray[0].name,
           value: `${index}`,
         }
-        return obj
       })
       self.myTicketsOptionList = MyTicketsOptionListArray.create(menuItems)
     }
@@ -106,10 +105,10 @@ const TicketOffersStore = types
       try {
         fetchMenuItems()
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const result = yield Api.getTicketOffers(filter)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { msg } = result
         const { response } = msg
         const { data } = response
@@ -121,7 +120,7 @@ const TicketOffersStore = types
       } catch (error) {
         self.isLoading = false
         Sentry.log(`Get ticket offers failed: ${error}`)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTicketOffersFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getTicketOffersFailed' })
       }
     })
 

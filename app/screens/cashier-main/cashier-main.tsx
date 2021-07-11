@@ -1,17 +1,16 @@
-import { useStores } from '@models'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { observer } from 'mobx-react-lite'
-import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './cashier-add-cash.styles'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
-import { CardView, InfoButton, LoadProgress } from '../../components'
-import { CustomImage } from '../../components/custom-image/custom-image'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { DialogStateEnum } from '../../models/constants'
-import { translate } from '../../i18n'
+import { CardView, InfoButton, LoadProgress, CustomImage, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
+import * as React from 'react'
+import { styles } from './cashier-add-cash.styles'
+import { translate } from '@translate'
+
+import { DIALOG_STATE } from '@constants'
 
 export interface CashierMain {}
 
@@ -22,7 +21,7 @@ interface SectionCard {
   subText: string
 }
 
-const ScreenID = 'CahierMain'
+const ScreenID = 'CashierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon, text, subText }) => (
@@ -48,7 +47,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const store = useStores()
   const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
   const { getCashierData, showDialog, claimPracticeChips, isPracticeChipsClaimed } = store.CashierStore
-  const { isLoggedIn, avatarImage } = store.AuthDetails
+  const { isLoggedIn, avatarImage } = store.AuthStore
   const { getPasswordStatus, passwordStatus } = store.ChangePasswordStore
   const { personalInformation, getProfileDetails } = store.UserStore
 
@@ -65,7 +64,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const openWithdrawableModal = () => {
     showDialog(
       ScreenID,
-      DialogStateEnum.NONE,
+      DIALOG_STATE.NONE,
       'accountApi.withdrawableBalanceInfoHeader',
       'accountApi.withdrawableBalanceInfoMessage',
       // 'accountApi.withdrawableBalanceInfoNote',
@@ -75,7 +74,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const openRealCashBonusModal = () => {
     showDialog(
       ScreenID,
-      DialogStateEnum.NONE,
+      DIALOG_STATE.NONE,
       'accountApi.realCashInfoHeader',
       'accountApi.realCashInfoMessage',
       // 'accountApi.realCashInfoNote',
@@ -83,13 +82,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openPracticeChipsModal = () => {
-    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
+    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
   }
   //
   // const openRewardPointsModal = () => {
   //   showDialog(
   //     ScreenID,
-  //     DialogStateEnum.NONE,
+  //     DIALOG_STATE.NONE,
   //     'accountApi.rewardsPointsInfoHeader',
   //     'accountApi.rewardsPointsInfoMessage',
   //   )
@@ -98,7 +97,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const openLockedAmountModal = () => {
     showDialog(
       ScreenID,
-      DialogStateEnum.NONE,
+      DIALOG_STATE.NONE,
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
       // 'accountApi.lockedAmountInfoNote'
@@ -106,7 +105,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openCommissionAmountModal = () => {
-    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
+    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
   }
 
   useEffect(() => {
@@ -156,7 +155,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     } else {
       showDialog(
         ScreenID,
-        DialogStateEnum.FAILURE,
+        DIALOG_STATE.FAILURE,
         'accountApi.kycPendingHeader',
         'accountApi.kycPendingMessage',
         null,
@@ -338,7 +337,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     style = {}
   }) => {
     return (
-      <View style={[styles.BalnceFieldWrapper, style]}>
+      <View style={[styles.BalanceFieldWrapper, style]}>
         <View style={styles.FieldTextContainer}>
           <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
             {IconSvg ? (

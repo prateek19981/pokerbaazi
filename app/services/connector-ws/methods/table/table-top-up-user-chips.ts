@@ -1,10 +1,9 @@
 import { TableConnector } from '../../connector'
-import { translate } from '../../../../i18n'
+import { translate } from '@translate'
 
 let topUpResponseReceived = false
 
 function processTopUpDetails(this: TableConnector, response: any) {
-  const source = response.classObj
   const result = { topUpMessage: null, timestamp: 0 }
 
   if (!topUpResponseReceived) {

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './generic-error-lottie.styles'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { LottieView } from '../lottie-view/lottie-view'
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 

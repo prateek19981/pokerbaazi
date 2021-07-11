@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../../services/account-api/network/api'
 import { CashLimitStore } from './cash-limit-store'
 import { OFCLimitStore } from './ofc-limit-store'
-import { SnackbarStatusEnum, DialogStateEnum, typeOfDialogStatus } from '../../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../extensions/with-root-store'
 
@@ -16,7 +16,7 @@ const TableLimitStore = types
     isLoading: false,
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
     }
 
@@ -30,11 +30,11 @@ const TableLimitStore = types
         self.ofcLimitStore.updateOFCLimitData(ofcTableLimit)
         self.isLoading = false
       } catch (error) {
-        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getTableLimitDataFailed' }
+        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getTableLimitDataFailed' }
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
         self.isLoading = false
         Sentry.log(`Get table limit data error: ${{ error: snackbarData }}`)
-        showDialog(screenId, DialogStateEnum.FAILURE)
+        showDialog(screenId, DIALOG_STATE.FAILURE)
       }
     })
 

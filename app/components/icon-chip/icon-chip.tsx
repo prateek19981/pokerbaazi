@@ -1,7 +1,7 @@
 import { images } from '@utils'
 import React, { memo } from 'react'
 import { Animated, View } from 'react-native'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { IconChipProps } from './icon-chip.props'
 import { styles } from './icon-chip.styles'
 export { IconChipTypes } from './icon-chip.props'

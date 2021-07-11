@@ -1,6 +1,6 @@
 import { getFirebaseCustomClaimsUserId, getFirebaseCustomClaimsUsername, getFirebaseUser, } from '../services/firebase-oauth/react-hooks/firebase-config'
 import { trackEventLogin, trackEventRegistration } from './track-events'
-import { translate } from '../i18n'
+import { translate } from '@translate'
 
 export const getLoginMethod = (provider) => {
   if (provider === 'facebook') {

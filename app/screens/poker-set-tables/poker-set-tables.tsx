@@ -1,86 +1,86 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { Alert } from 'react-native'
-import { useStores } from '@models'
-import { MAX_OPEN_TABLES } from '../../models/poker-tables/poker-table-main'
 import { observer } from 'mobx-react-lite'
+
+import { useStores } from '@models'
 import { RootNavigation } from '@utils'
 import { translate } from '@translate'
 
-export const PokerSetTables = observer(
-  (props, ref) => {
-    const store = useStores()
-    const tourneyTables = useRef(null)
-    const canShowAlerts = useRef(false)
+import { MAX_OPEN_TABLES } from '@constants'
 
-    const showTourneyStartAlert = useCallback(
-      table => {
-        if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-          // open game table right away
-          RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+export const PokerSetTables = observer(() => {
+  const store = useStores()
+  const tourneyTables = useRef(null)
 
+  const showTourneyStartAlert = useCallback(
+    table => {
+      if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
+        // open game table right away
+        RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+
+      } else {
+        if (table.isSng) {
+          Alert.alert(
+            translate(`sitAndGo.sitAndGoStarting`),
+            translate(`sitAndGo.couldNotStartSitAndGo`),
+          )
         } else {
-          if (table.isSng) {
-            Alert.alert(
-              translate(`sitAndGo.sitAndGoStarting`),
-              translate(`sitAndGo.couldNotStartSitAndGo`),
-            )
-          } else {
-            Alert.alert(
-              translate(`tableTourneyMessages.tournamentStarting`),
-              translate(`tableTourneyMessages.couldNotStartTourney`),
-            )
-          }
+          Alert.alert(
+            translate(`tableTourneyMessages.tournamentStarting`),
+            translate(`tableTourneyMessages.couldNotStartTourney`),
+          )
         }
-      },
-      [store.PokerTables.openTables],
-    )
-
-    const handleTourneyStarting = useRef((type, event, data) => {
-      if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
-        showTourneyStartAlert(data.userTourneyTable)
-        tourneyTables.current = null
       }
-    }).current
+    },
+    [store.PokerTables.openTables],
+  )
 
-    useEffect(() => {
-      (async() => {
-        if (store.AuthDetails.isLoggedIn && store.isLobbyConnected) {
+  const handleTourneyStarting = useRef((type, event, data) => {
+    if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
+      showTourneyStartAlert(data.userTourneyTable)
+      tourneyTables.current = null
+    }
+  }).current
 
-          // Upon receiving this event, we should display a prompt asking
-          // user whether he wants to join tournament, which is starting.
-          store.lobbyConnector.on('connector', handleTourneyStarting)
+  useEffect(() => {
+    (async() => {
+      if (store.AuthStore.isLoggedIn && store.isLobbyConnected) {
 
-          // Automatically open game tables, where user is currently playing.
-          const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
-          if (openTableIds && openTableIds.length) {
-            RootNavigation.navigate('PokerTableMain', { openTableIds })
-          }
-        } else {
+        // Upon receiving this event, we should display a prompt asking
+        // user whether he wants to join tournament, which is starting.
+        store.lobbyConnector.on('connector', handleTourneyStarting)
 
-          store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
-
+        // Automatically open game tables, where user is currently playing.
+        const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
+        if (openTableIds && openTableIds.length) {
+          RootNavigation.navigate('PokerTableMain', { openTableIds })
         }
-      })()
+      } else {
 
-    }, [store.AuthDetails.isLoggedIn, store.isLobbyConnected])
+        store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
 
-    useEffect(() => {
-      (async() => {
-        if (store.PokerTables.loadUserTables) {
-          // Automatically open game tables, where user is currently playing.
-          const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
-          if (openTableIds && openTableIds.length) {
-            RootNavigation.navigate('PokerTableMain', { openTableIds })
-          }
-          store.PokerTables.setLoadUserTables(false)
+      }
+    })()
+
+  }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
+
+  useEffect(() => {
+    (async() => {
+      if (store.PokerTables.loadUserTables) {
+        // Automatically open game tables, where user is currently playing.
+        const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
+        if (openTableIds && openTableIds.length) {
+          RootNavigation.navigate('PokerTableMain', { openTableIds })
         }
-      })()
+        store.PokerTables.setLoadUserTables(false)
+      }
+    })()
 
-    }, [store.PokerTables.loadUserTables])
+  }, [store.PokerTables.loadUserTables])
 
-    return null
+  return null
 
-  }, {
-    forwardRef: true,
-  },
+}, {
+  forwardRef: true,
+},
 )

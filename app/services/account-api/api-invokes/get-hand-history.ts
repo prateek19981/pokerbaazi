@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 import { getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
@@ -17,7 +17,7 @@ export class GetHandHistory implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { hands_list: handList, tournament_detail: tournamentDetail, total_records: totalRecords } = response?.data || {}
-    const hands = handList.map((hand, index) => {
+    const hands = handList.map((hand) => {
       const {
         hand_id: handId,
         player_cards: playerCards,
@@ -41,12 +41,12 @@ export class GetHandHistory implements BaseApiHandler {
       blinds,
       buy_in: buyIn,
       game_type: gameType,
-      minigames_type_id: minigamesTypeId,
+      minigames_type_id: miniGamesTypeId,
       start_datetime: startDateTime,
       tournament_name: tournamentName,
       win_loss: winLoss,
       rank
     } = tournamentDetail
-    return { totalRecords, blinds, buyIn, gameType, minigamesTypeId, startDateTime, tournamentName, winLoss, hands, rank }
+    return { totalRecords, blinds, buyIn, gameType, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank }
   }
 }

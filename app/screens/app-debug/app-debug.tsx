@@ -1,27 +1,25 @@
-import * as React from 'react'
-import { useCallback, useRef } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import React, { useCallback, useRef } from 'react'
 import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
-import { styles } from './app-debug.styles'
-import { CardView, StatusBar } from '@components'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, StatusBar, CustomImage } from '@components'
 import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
-import { observer } from 'mobx-react-lite'
-import { AppDebugProps } from './app-debug.props'
-import { CustomImage } from '../../components/custom-image/custom-image'
 import { Sentry } from '@services'
+
+import { AppDebugProps } from './app-debug.props'
+import { styles } from './app-debug.styles'
 
 const testID = 'StartScreen'
 
-export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props) => {
+export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
 
   const version = getVersion()
-
-  const imageRef = useRef(null)
 
   const alertAnimation = useRef(new Animated.Value(0)).current
 
@@ -48,26 +46,6 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
     transform: [{ scale: alertScale }, { translateY: alertTranslateY }]
   }
 
-  const hideAlert = useCallback((delay = 0) => {
-    // alertAnimation.setValue(1)
-    Animated.timing(alertAnimation, {
-      toValue: 2,
-      duration: 250,
-      delay: delay,
-      useNativeDriver: true,
-    }).start(() => {})
-  }, [])
-
-  const showAlert = useCallback(() => {
-    alertAnimation.setValue(0)
-    Animated.timing(alertAnimation, {
-      toValue: 1,
-      duration: 250,
-      useNativeDriver: true,
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    }).start(() => hideAlert(500))
-  }, [])
-
   const toggleEventQueue = useCallback(() => {
     store.PokerTables.setEventQueueEnabled(!store.PokerTables.isEventQueueEnabled)
   }, [store.PokerTables.isEventQueueEnabled])
@@ -82,9 +60,9 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
     }
   }, [])
 
-  const setEnvAndProceed = useCallback(async (env) => {
+  const setEnvAndProceed = useCallback(async () => {
 
-    store.AuthDetails.isLoggedIn
+    store.AuthStore.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
       : navigation.navigate('MainStack', { screen: 'GuestLoginCredentials' })
   }, [])
@@ -94,7 +72,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
     icon: images['image_mode_prod'],
     title: `Main Application ${Device.isProd ? 'PROD' : 'TEST'}`,
     description: `Use ${Device.isProd ? 'https://prodmain.pokerbaazi.com' : 'https://qamain.alphabetabox.com'}`,
-    onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
+    onPress: useCallback(async () => await setEnvAndProceed(), []),
   }, {
     enabled: true,
     icon: images['image_storybook'],
@@ -181,7 +159,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
         {/*   style={{ width: '100%', height: '100%' }} */}
         {/*   source={images['image_desk_2']} */}
         {/*   onLoadStart={() => { global.timer = Date.now() }} */}
-        {/*   onLoadEnd={() => console.log('Imageloaded in: ', Date.now() - global.timer)} */}
+        {/*   onLoadEnd={() => console.log('Image loaded in: ', Date.now() - global.timer)} */}
         {/* /> */}
 
       </View>

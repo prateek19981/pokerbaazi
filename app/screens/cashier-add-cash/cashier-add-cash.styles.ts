@@ -151,7 +151,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
   } as TextStyle,
 
-  ApplyButtonWapper: {
+  ApplyButtonWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingBottom: 5
@@ -231,7 +231,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  PromoExpityText: {
+  PromoExpiryText: {
     color: colors.palette.redD5,
     fontSize: 10,
     lineHeight: 12,

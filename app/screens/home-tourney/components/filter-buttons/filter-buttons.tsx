@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedButton } from './animated-button'
-import { LobbyType } from '../../../../models/constants'
+import { LOBBY_TYPE } from '@constants'
 
 import { styles } from './filter-buttons.styles'
 
@@ -50,7 +50,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
     if (key === 'categoryMyTourneys') {
-      navigation.navigate('HomeTourneyRegistered', { lobbyType: LobbyType.tourney, uri: '' })
+      navigation.navigate('HomeTourneyRegistered', { lobbyType: LOBBY_TYPE.TOURNEY, uri: '' })
       return
     }
 

@@ -1,11 +1,9 @@
-import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 'mobx-state-tree'
+import { Instance, detach, flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { convertNumberToCommasKLC, Device } from '@utils'
-import { Sentry } from '@services'
-
-export const MAX_OPEN_TABLES = 3
+import { convertNumberToCommasKLC } from '@utils'
+import { MAX_OPEN_TABLES } from '@constants'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -60,12 +58,6 @@ export const initialBetOptions = [
   { label: '3/4Pot', value: 75, isSelected: false },
   { label: 'Pot', value: 100, isSelected: false },
 ]
-
-const PokerModalsModel = types.model({
-  seatId: -1,
-  isVisible: false,
-  autoOpen: false
-})
 
 const EmojiUsedModel = types.model({
   'emojiId-0': 0,
@@ -368,7 +360,7 @@ const pokerTableMainProps = {
   openTables: types.array(PokerTableViewModel),
 }
 
-const pokerTableMainInstances = self => ({
+const pokerTableMainInstances = () => ({
   isTransitionComplete: false,
   isJoinSimilarInProgress: false,
   isFocused: false,

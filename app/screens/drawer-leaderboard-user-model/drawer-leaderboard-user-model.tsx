@@ -14,7 +14,7 @@ import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import moment from 'moment'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage } from '@components'
 
 export interface DrawerLeaderboardUserProps {
   route: {

@@ -1,38 +1,35 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { styles } from './deposits.styles'
+
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { translate } from '../../../../i18n'
+
+import { styles } from './deposits.styles'
 
 const ScreenID = 'DepositsMyTransaction'
 const ITEM_HEIGHT = 103
 
 export interface DepositsScreenProps {}
 
-export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(props => {
+export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(() => {
   const rootStore = useStores()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const {
-    fetchTransactions,
-    totalPages,
-    depositTransactions,
-    resetData,
-  } = rootStore.WalletTransactionStore
+  const { totalPages, depositTransactions } = rootStore.WalletTransactionStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
       setIsLoading(false)
     })()
   }, [])
@@ -40,11 +37,11 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
     setIsRefreshing(false)
   }
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
@@ -81,7 +78,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     if (isRefreshingFromBottom || isRefreshing) return
     if (totalPages[ScreenID] > depositTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
       setIsRefreshingFromBottom(false)
     }
   }

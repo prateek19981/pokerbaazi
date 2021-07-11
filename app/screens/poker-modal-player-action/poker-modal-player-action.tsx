@@ -6,7 +6,7 @@ import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { Sentry } from '@services'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(

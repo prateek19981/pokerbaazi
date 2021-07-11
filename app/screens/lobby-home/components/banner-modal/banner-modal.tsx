@@ -13,7 +13,7 @@ export const BannerModal: FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { homescreenBanner, isVisible } = store.AppBannersStore
+  const { homeScreenBanner, isVisible } = store.AppBannersStore
   const [imageLoaded, setImageLoaded] = useState(false)
   const bannerState = useRef({ visible: false }).current
 
@@ -32,10 +32,10 @@ export const BannerModal: FunctionComponent = observer(() => {
 
   const onBannerPress = useRef(() => {
     closeBannerModal()
-    deeplinkNavigate(navigation, store.AppBannersStore.homescreenBanner, true).then(() => {})
+    deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, true).then(() => {})
   }).current
 
-  if (!homescreenBanner) return null
+  if (!homeScreenBanner) return null
 
   return (
     <SwipeModal
@@ -52,9 +52,9 @@ export const BannerModal: FunctionComponent = observer(() => {
         activeOpacity={0.95}
         onPress={onBannerPress}
       >
-        { homescreenBanner?.imageUri &&
+        { homeScreenBanner?.imageUri &&
             <CustomImage
-              source={{ uri: homescreenBanner.imageUri }}
+              source={{ uri: homeScreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadStart={onLoad}

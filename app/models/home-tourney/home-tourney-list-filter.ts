@@ -1,6 +1,6 @@
 import { types } from 'mobx-state-tree'
-import { TourneyStatus } from '../constants'
 import { checkUpcomingTourney } from '../../utils/date'
+import { TOURNEY_LIST_STATUS } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -138,8 +138,8 @@ export const HomeTourneyFilterModel = types
           (
             (self.categoryFeatured && item.featured) ||
             (self.categoryUpcoming && checkUpcomingTourney(item)) ||
-            (self.categoryStarted && item.status === TourneyStatus.started) ||
-            (self.categoryFinished && item.status === TourneyStatus.finished)
+            (self.categoryStarted && item.status === TOURNEY_LIST_STATUS.STARTED) ||
+            (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)
           )
         ) &&
         (!self.categoryHideSatellites || !item.isSatellite)

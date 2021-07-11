@@ -12,7 +12,7 @@ import { translate } from '@translate'
 import { colors } from '@theme'
 import { Sentry } from '@services'
 
-import { SnackbarStatusEnum } from '../../models/constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { styles } from './cashier-tds-cetificate.style'
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
 
@@ -52,12 +52,12 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   }
 
   const showDownloadSuccess = () => {
-    const snackbarData = { id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'tdsCertificate.downloadSuccess' }
+    const snackbarData = { id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'tdsCertificate.downloadSuccess' }
     store.ToasterStore.showSnackbar(snackbarData)
   }
 
   const showDownloadFailed = () => {
-    const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'tdsCertificate.downloadFailed' }
+    const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'tdsCertificate.downloadFailed' }
     store.ToasterStore.showSnackbar(snackbarData)
   }
 
@@ -172,7 +172,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   }
 
   const onPdfLoadError = () => {
-    const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'tdsCertificate.loadFailed' }
+    const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'tdsCertificate.loadFailed' }
     store.ToasterStore.showSnackbar(snackbarData)
   }
 

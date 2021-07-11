@@ -3,7 +3,7 @@ import { types, flow } from 'mobx-state-tree'
 import AllTickets from './baazi-rewards/all-tickets'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -24,18 +24,18 @@ const BaaziRewardsStore = types
     const getBaaziRewards = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getBaaziRewards()
         self.isLoading = false
         if (data.msg) {
           updateBaaziRewards(data.msg)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
         }
       } catch (error) {
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
         Sentry.log(`Get baazi rewards failed: ${error}`)
       }
     })

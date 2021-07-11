@@ -1,26 +1,24 @@
 import React, { useCallback, useEffect } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
-import { styles } from './drawer-hand-history-session.styles'
-import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
-import UpArrow from './assets/up-arrow.svg'
-import DownArrow from './assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { CustomImage } from '../../components/custom-image/custom-image'
-import { translate } from '../../i18n'
+
+import { convertNumberToCommasKLC, images } from '@utils'
+import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage } from '@components'
+import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+import { GameVariants } from '@constants'
+
+import UpArrow from './assets/up-arrow.svg'
+import DownArrow from './assets/down-arrow.svg'
 import Presets from '../home-cash-games/components/game-list-item/game-list-item.presets'
+
+import { styles } from './drawer-hand-history-session.styles'
 
 const ITEM_HEIGHT = 127
 
 const ScreenID = 'HandHistory.HandHistorySession'
-
-interface DrawerHandHistorySessionProps {}
-
-const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 const formatDate = (date) => {
   return moment(date).format("DD MMMM YYYY, h:mm A")
@@ -28,37 +26,17 @@ const formatDate = (date) => {
 
 const OFFSET_KEY = 'session'
 
-export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessionProps) => {
+export const DrawerHandHistorySession = observer(() => {
   const rootStore = useStores()
-  const {
-    getHandHistory,
-    handsHistory,
-    setSelectedHandIndex,
-    isHandHistoryLoading,
-    gameType: game,
-    increaseOffset,
-    resetOffset,
-    isHandSessionHistoryAppending
-  } = rootStore.GamingHistoryStore
-  const {
-    blinds,
-    buyIn,
-    gameType,
-    minigamesTypeId,
-    startDateTime,
-    tournamentName,
-    winLoss,
-    hands,
-    rank,
-    totalRecords
-  } = handsHistory
+  const { getHandHistory, handsHistory, setSelectedHandIndex, isHandHistoryLoading, gameType, increaseOffset, resetOffset, isHandSessionHistoryAppending } = rootStore.GamingHistoryStore
+  const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
 
   useEffect(() => {
     getHandHistory(ScreenID)
     return () => { resetOffset(OFFSET_KEY) }
   }, [])
 
-  const isTournament = game === 'tournament'
+  const isTournament = gameType === 'tournament'
 
   const renderItem = useCallback(({ item, index }) => {
     return <HandItem {...item} index={index} setSelectedHandIndex={setSelectedHandIndex}/>
@@ -88,9 +66,9 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           <View style={styles.HeaderContainer}>
             <View style={styles.ItemHeader}>
               {isTournament ? (
-                <Text style={styles.TounamentNameText}>{tournamentName}</Text>
+                <Text style={styles.TournamentNameText}>{tournamentName}</Text>
               ) : (
-                <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase()}</Text>
+                <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId].toUpperCase()}</Text>
               )}
               <Text style={styles.HeaderRightText}>{formatDate(startDateTime)}</Text>
             </View>
@@ -144,7 +122,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
             )}
           </View>
           <FlatList
-            contentContainerStyle={styles.FlatListConatiner}
+            contentContainerStyle={styles.FlatListContainer}
             data={hands}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
@@ -171,17 +149,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
 
 const HandItem = (props) => {
   const navigation = useNavigation()
-  const {
-    handId,
-    startDateTime,
-    playerCards,
-    tableCards,
-    tableRitCards,
-    winLoss,
-    tableRit,
-    setSelectedHandIndex,
-    index
-  } = props
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
@@ -191,7 +159,7 @@ const HandItem = (props) => {
   }
 
   return (
-    <CardView style={styles.ItemConatiner} isTouchable={true} onPress={onPress}>
+    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemHeader}>
         <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
         <View style={styles.TimeContainer}>

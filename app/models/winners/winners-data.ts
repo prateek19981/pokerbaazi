@@ -9,7 +9,7 @@ export const userData = {
   tournamentsWon: 0,
   tournamentsCashed: 0,
   tournamentsPlayed: 0,
-  recentAcitivities: [],
+  recentActivities: [],
 }
 export const WinnersData = {
   winnersList: [],

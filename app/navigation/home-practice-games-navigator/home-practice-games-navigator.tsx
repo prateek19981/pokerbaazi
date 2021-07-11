@@ -5,7 +5,7 @@ import { FreerollsTourneyList, Tabs } from '../../screens/home-practice-games/co
 import { styles } from './home-practice-games-navigator.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { HomeCashGames as FreerollsGamesList } from '../../screens/home-cash-games/home-cash-games'
-import { GameListType } from '../../models/constants'
+import { GAME_LIST_TYPE } from '@constants'
 
 export interface HomePracticeGamesTopNavigatorProps {
   route: {
@@ -24,7 +24,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
 
   const tabs = [
     { name: 'TAB1', component: FreerollsTourneyList, props: { }, initialParams: { } },
-    { name: 'TAB2', component: FreerollsGamesList, props: { showBanners: false }, initialParams: { gameListType: GameListType.practiceGame, from: props.route?.params?.from } },
+    { name: 'TAB2', component: FreerollsGamesList, props: { showBanners: false }, initialParams: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } },
   ]
 
   return (

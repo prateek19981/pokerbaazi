@@ -1,26 +1,26 @@
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { getMessage, getSignInParams } from '@utils'
+import { getMessage } from '@utils'
 import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useUpdatePassword } from '../../services/firebase-oauth/react-hooks/update-password'
 
 export const useUpdateExpiredPassword = () => {
-  const [isLoading, setIsloading] = useState<boolean>(false)
-  const { apiError, apiStatus, creds, setCreds } = useUpdatePassword()
-  const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const { apiError, apiStatus, setCreds } = useUpdatePassword()
+  const store = useStores()
+  const { addSnackbar } = store.ToasterStore
   const navigation = useNavigation()
 
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      setIsloading(false)
+      setLoading(false)
       if (apiStatus) {
         if (typeof apiStatus === 'boolean') {
           navigation.navigate('GuestResetPasswordSuccess')
-          if (!unmounted) setIsloading(false)
+          if (!unmounted) setLoading(false)
         } else {
           addSnackbar('Password update failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
@@ -37,12 +37,11 @@ export const useUpdateExpiredPassword = () => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const submitDetails = async (userKey, keyType, currentPassword, newPassword) => {
-    setIsloading(true)
-    const signInParams = await getSignInParams()
+    setLoading(true)
     setCreds({
       "userKey": userKey,
       "pass": currentPassword,

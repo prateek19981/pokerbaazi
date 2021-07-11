@@ -1,27 +1,28 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
-import { styles } from './tournaments.styles'
-import { CardView, GenericErrorLottie, LoadProgress, Filter } from '@components'
-import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
-import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
-import { convertNumberToCommasKLC, images } from '@utils'
-import UpArrow from '../../assets/up-arrow.svg'
-import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+
+import { CardView, GenericErrorLottie, LoadProgress, Filter, CustomImage } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
 import { translate } from '@translate'
+import { colors, Icon } from '@theme'
+
+import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
+
+import UpArrow from '../../assets/up-arrow.svg'
+import DownArrow from '../../assets/down-arrow.svg'
+
+import { styles } from './tournaments.styles'
 
 const ScreenID = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
-interface TournamentHandHistoryProps {}
-
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
-export const TournamentHandHistory = observer((props: TournamentHandHistoryProps) => {
+export const TournamentHandHistory = observer(() => {
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const rootStore = useStores()
@@ -65,7 +66,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     }
   }, [isTableHistoryLoading[GAME_TYPES.TOURNAMENT]])
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     return <TournamentListItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
 
@@ -106,7 +107,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
         <>
           <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(ScreenID, value?.name || '')}/>
           <FlatList
-            contentContainerStyle={styles.FlatListConatiner}
+            contentContainerStyle={styles.FlatListContainer}
             data={tournamentGameTableHistoryList}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
@@ -136,7 +137,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
 
 const TournamentListItem = (props) => {
   const navigation = useNavigation()
-  const { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winLoss, setSelectedInternalRef } = props
+  const { rank, buyIn, internalRef, startGameTime, tournamentName, winLoss, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   const onPress = () => {
@@ -149,7 +150,7 @@ const TournamentListItem = (props) => {
   }
 
   return (
-    <CardView style={styles.ItemConatiner} isTouchable={true} onPress={onPress}>
+    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemHeader}>
         <Text style={styles.HeaderLeftText}>{tournamentName}</Text>
         <View style={styles.TimeContainer}>

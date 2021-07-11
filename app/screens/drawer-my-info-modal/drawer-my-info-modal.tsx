@@ -20,15 +20,11 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
 
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
 
-  const {
-    personalInformation,
-    updateProfileDetails,
-    isUpdatingProfileDetails,
-  } = rootStore.UserStore
-  const authDetails = rootStore.AuthDetails
+  const { isUpdatingProfileDetails } = store.UserStore
+  const authDetails = store.AuthStore
 
   const onBackButtonPress = () => {
     navigation.goBack()
@@ -46,7 +42,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   const updateIcon = async (value) => {
     if (value !== avatarId) {
-      await updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
+      await store.UserStore.updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
         authDetails.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
       })
       navigation.goBack()
@@ -90,7 +86,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
       <ScreenHeader title={'Select Avatar'} leftComponent={getLeftComponent()} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
-        {Object.keys(icons).map((icon, index) => (
+        {Object.keys(icons).map((icon) => (
           <TouchableOpacity activeOpacity={0.6}
             key={icon}
             style={styles.Icon}

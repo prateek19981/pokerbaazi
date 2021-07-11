@@ -26,7 +26,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
   const { headerTitle = '', headerLinks = null, screenLinks = null } = props
 
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
 
   const navigation = useNavigation()
 

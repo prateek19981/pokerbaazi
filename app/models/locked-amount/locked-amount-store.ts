@@ -2,7 +2,7 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const AmountDepositStore = types.model('AmountDepositStore', {
@@ -68,7 +68,7 @@ const LockedAmountStore = types
 
     const getLockedAmountDetails = flow(function* (screenId: string) {
       self.isLockedAmountDetailsLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const payload = [
         { key: 'limit', value: 10 },
         { key: 'offset', value: 0 }
@@ -78,11 +78,11 @@ const LockedAmountStore = types
         const { msg = {} } = data
         updateLockedAmountStore(msg)
         self.isLockedAmountDetailsLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getLockedAmountDetailsFailed',
         }
         Sentry.log(`Get locked amount details: ${{ error: snackbarData }}`)
@@ -93,17 +93,17 @@ const LockedAmountStore = types
 
     const getWithDrawableBalance = flow(function* (screenId: string) {
       self.isWithdrawableBalanceLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const data = yield Api.getWithDrawableBalance()
         const { msg = {} } = data
         updateWithdrawableAmountStore(msg)
         self.isWithdrawableBalanceLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getWithDrawableBalanceFailed',
         }
         Sentry.log(`Get withdrawable balance: ${{ error: snackbarData }}`)

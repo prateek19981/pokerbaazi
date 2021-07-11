@@ -1,5 +1,5 @@
 import { TableConnector } from '@services'
-import { translate } from '../../../../i18n'
+import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '../../../../utils'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000

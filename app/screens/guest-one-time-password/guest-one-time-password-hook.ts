@@ -57,12 +57,12 @@ export const useOauthHook = (flowType: FlowType): { apiStatus, apiError, setCred
 }
 
 export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) => {
-  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
 
-  const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP, signUpWithOTP, update } = useOauthHook(flowType)
+  const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP, update } = useOauthHook(flowType)
 
   const addAuthEventTracker = () => {
     switch (flowType) {
@@ -92,16 +92,16 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in / sign up opertation success, Redirect user to dashboard
-        const isLoginSuccess = await rootStore.AuthDetails.login()
+        const isLoginSuccess = await rootStore.AuthStore.login()
         if (isLoginSuccess) {
           if (flowType === FlowType.SignInCredential) {
-            await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+            await rootStore.AuthStore.saveCredentials(creds.userKey, creds.pass)
           }
           addAuthEventTracker()
         }
-        if (!unmounted) setIsloading(false)
+        if (!unmounted) setLoading(false)
       } else {
-        setIsloading(false)
+        setLoading(false)
       }
     })()
     return () => { unmounted = true }
@@ -124,7 +124,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
         navigation.goBack()
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const getCustomMfaPayload = (otp: string): MfaHelper => {
@@ -140,7 +140,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   }
 
   const submit = async (otp: string) => {
-    setIsloading(true)
+    setLoading(true)
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
@@ -168,7 +168,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   }
 
   const resendOtp = () => {
-    setIsloading(true)
+    setLoading(true)
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:

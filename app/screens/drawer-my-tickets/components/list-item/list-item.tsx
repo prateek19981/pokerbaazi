@@ -3,13 +3,12 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView } from '@components'
+import { CardView, CustomImage } from '@components'
 import { styles } from './list-item.styles'
 import { ListItemProps } from './list-item.props'
 import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
 import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, tabName } = props

@@ -39,7 +39,7 @@ export interface LoginCredentialsProps {
 export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
 
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const [emailUsername, setEmailUsername] = useState('')
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')

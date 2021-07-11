@@ -7,7 +7,7 @@ import { colors, Icon } from '@theme'
 import { config } from '@config'
 
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
-import { LobbyType } from '../../models/constants'
+import { LOBBY_TYPE } from '@constants'
 import { styles } from './home-practice-games.styles'
 
 const buttonActiveOpacity = 0.6
@@ -38,7 +38,7 @@ const dropDownData = [
     title: 'Registered Tourneys',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
-    navigationParams: { lobbyType: LobbyType.practiceGame }
+    navigationParams: { lobbyType: LOBBY_TYPE.PRACTICE_GAME }
   },
   {
     title: 'Leaderboards',

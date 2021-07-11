@@ -1,23 +1,15 @@
-import React, { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  FlatList,
-  ActivityIndicator,
-} from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from '../lobby-winners/lobby-winners.styles'
-import { CardView, IconAvatar, LoadProgress, ScreenHeader } from '@components'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomImage, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import TotalPrize from './assets/prize/total-prize.svg'
-import { Tooltip } from '../../components/tooltip/tooltip'
 import moment from 'moment'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CustomImage } from '../../components/custom-image/custom-image'
 import { colors } from '@theme'
+
+import { styles } from '../lobby-winners/lobby-winners.styles'
 
 export interface LobbyWinners {}
 
@@ -33,10 +25,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const [isLoading, setIsLoading] = useState(true)
   const { winnersList, totalRecords } = store.WinnersStore
 
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
-  const refer = useRef(false)
 
   const fetch = async (ScreenID, offset = 0, limit = 10) => {
     await store.WinnersStore.fetchHeader(ScreenID, offset, limit)
@@ -51,12 +42,11 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   }, [])
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', e => {
+    return navigation.addListener('tabPress', () => {
       if (winnersList?.length && store.NavigationState.currentRouteName !== 'Winners') {
         flatlistRef?.current && flatlistRef.current.scrollToIndex({ index: 0 })
       }
     })
-    return unsubscribe
   }, [navigation])
 
   const onRefresh = async () => {
@@ -90,7 +80,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     <Text style={styles.TooltipText}>A Deal was successfully made between the players on the final table</Text>
   )
 
-  const tourneyWinners = useCallback(({ item, index }) => {
+  const tourneyWinners = useCallback(({ item }) => {
     return (
       <CardView style={styles.Margin}>
         <View>

@@ -1,19 +1,20 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
-import { CardView, GenericErrorLottie, LoadProgress } from '@components'
-import { styles } from './rewards.styles'
-import { colors } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { useStores } from '@models'
-import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { translate } from '../../../../i18n'
-import RewardsStar from './assets/rewards-star.svg'
 
-export interface RewardsScreenProps {
-}
+import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { colors } from '@theme'
+import { useStores } from '@models'
+import { translate } from '@translate'
+
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+
+import RewardsStar from './assets/rewards-star.svg'
+import { styles } from './rewards.styles'
+
+export interface RewardsScreenProps {}
 
 const ScreenID = 'RewardsMyTransaction'
 const ITEM_HEIGHT = 100
@@ -25,18 +26,12 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const {
-    fetchTransactions,
-    totalPages,
-    transactions,
-    rewardTransactions,
-    resetData,
-  } = rootStore.WalletTransactionStore
+  const { totalPages, rewardTransactions } = rootStore.WalletTransactionStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward)
       setIsLoading(false)
     })()
   }, [])
@@ -44,12 +39,11 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward)
     setIsRefreshing(false)
   }
 
-  const renderItem = useCallback(({ item, index }) => {
-    // const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated' || item.status.toLowerCase() === 'order received' || item.status.toLowerCase() === 'processing order' || item.status.toLowerCase() === 'order dispatched') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'order delivered') ? 'green22' : 'brown73'
+  const renderItem = useCallback(({ item }) => {
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -74,7 +68,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
     if (isRefreshingFromBottom || isRefreshing) return
     if (totalPages[ScreenID] > rewardTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions(ScreenID, WalletTransactionTabs.reward, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward, 1)
       setIsRefreshingFromBottom(false)
     }
   }

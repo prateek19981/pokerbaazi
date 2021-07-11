@@ -1,13 +1,12 @@
-import * as React from 'react'
-import { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, TextInput } from 'react-native'
+
+import { CustomImage, LottieView, AnimatedFastImage } from '@components'
+import { Device, hash, sin } from '@utils'
+
+import assets from './block-winner.assets'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { Device, hash, sin } from '@utils'
-import assets from './block-winner.assets'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { LottieView, AnimatedFastImage } from '@components'
-import { AVATAR_BASE_RADIUS } from '../block-player/block-player.styles'
 
 const DEFAULT_PARTICLE_COUNT = 10
 
@@ -20,7 +19,7 @@ const uniq = (a, key) => {
   })
 }
 
-function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+function createAnimatedComponentForwardingRef<P, S>(Component: React.ComponentClass<P, S>) {
   return forwardRef<React.Component<P, S>, P>((props, ref) => {
     class Wrapper extends React.Component<P, S> {
       render() {
@@ -35,12 +34,12 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
   })
 }
 
-const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+const AnimatedTextInput = createAnimatedComponentForwardingRef(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo(props => {
   const { duration, particleCount = DEFAULT_PARTICLE_COUNT, meta, abort, progress, blockOpacity } = props
 
-  const { point, visible, amount, isWinTheButton, winTheButtonLottie } = meta
+  const { point, visible, amount, isWinTheButton } = meta
 
   const isNotWinTheButton = Animated.subtract(1, isWinTheButton)
 
@@ -182,7 +181,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         inputRange: [duration.WINNER_START, duration.WINNER_SHOW],
         outputRange: [0, Math.PI / 2],
 
-        // Alternative version with a deleay
+        // Alternative version with a delay
         // inputRange: [duration.WINNER_START, MAX_TIMELINE * 0.45, MAX_TIMELINE / 2, MAX_TIMELINE * 0.55, MAX_TIMELINE],
         // outputRange: [Math.PI / 8, Math.PI / 2, Math.PI / 2, Math.PI / 2, Math.PI * 7 / 8],
 

@@ -23,7 +23,7 @@ import {
 } from '@components'
 import { colors, Icon } from '@theme'
 import { AudioRecorderPlayer, Device, FlatList, images } from '@utils'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
@@ -356,7 +356,7 @@ const PokerModalChatComponent = memo(
     const recordingAnimationRef = useRef(null)
 
     const store = useStores()
-    const username = store.AuthDetails?.userNickname
+    const username = store.AuthStore?.userNickname
     const chatPhrasesFromConfig = store.AppConfigStore.chatPhrases
     const _chatPhrases = chatPhrasesFromConfig?.length > 0 ? chatPhrasesFromConfig : chatPhrases
 

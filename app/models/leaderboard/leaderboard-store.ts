@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Sentry } from '@services'
 
-import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { LeaderboardGameType } from './constant'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -61,7 +61,7 @@ const LeaderboardHeader = types
   }))
   .actions((self) => {
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note })
     }
 
@@ -202,9 +202,9 @@ const LeaderboardHeader = types
         }
         self.isLoading = false
       } catch (e) {
-        Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
+        Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
     })
 
@@ -249,7 +249,7 @@ const LeaderboardHeader = types
           params = getFilterUserParams(tournamentGame[0] || {}, filter)
         }
 
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         self.isErrorUserList = false
         self.lastFilter = filter
         const { msg } = yield Api.getLeaderboardUsers(params)
@@ -268,27 +268,27 @@ const LeaderboardHeader = types
       } catch (e) {
         self.isLoadingUserList = false
         self.isErrorUserList = true
-        Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SnackbarStatusEnum.ERROR }}`)
+        Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         updateLeaderboardUsers([])
         // switch (e.code) {
         //   case 422080 :
         //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
-        //       status: SnackbarStatusEnum.ERROR,
+        //       status: SNACKBAR_STATUS.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
         //     })
         //     break
         //   case 422110 :
         //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
-        //       status: SnackbarStatusEnum.ERROR,
+        //       status: SNACKBAR_STATUS.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
         //     })
         //     break
         //   default :
         //     self.rootStore.ToasterStore.showSnackbar({
         //       id: screenId,
-        //       status: SnackbarStatusEnum.ERROR,
+        //       status: SNACKBAR_STATUS.ERROR,
         //       error: 'accountApi.noLeaderboardFound',
         //     })
         // }

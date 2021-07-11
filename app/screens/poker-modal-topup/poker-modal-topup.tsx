@@ -5,10 +5,10 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-topup.styles'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
 
 interface PokerModalTopUpProps {
@@ -245,7 +245,7 @@ const PokerModalTopupComponent = memo(
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
                 {gameSmallBlind}/{gameBigBlind}
-                ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
+                ({gameId ? GameVariants[gameId].toUpperCase() : ''})
               </Text>
             </View>
           </View>

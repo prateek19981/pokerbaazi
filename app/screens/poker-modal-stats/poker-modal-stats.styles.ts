@@ -1,6 +1,8 @@
-import { Dimensions, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+
 import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
@@ -142,7 +144,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.redE85,
   } as ViewStyle,
 
-  PieChartDiscriptionText: {
+  PieChartDescriptionText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 11,

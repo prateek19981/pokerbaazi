@@ -1,15 +1,12 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { IconAvatar, SwipeModal, RNProgress } from '@components'
+import { IconAvatar, SwipeModal, RNProgress, CustomImage } from '@components'
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
-import { CustomImage } from '../../components/custom-image/custom-image'
+
 import { useNavigation } from '@react-navigation/native'
 import { Sentry } from '@services'
-import Medal from '../drawer-my-career/assets/medal.svg'
-import Trophy from '../drawer-my-career/assets/trophy.svg'
-import Cup from '../drawer-my-career/assets/cup.svg'
 
 const ITEM_HEIGHT = 72
 
@@ -24,10 +21,6 @@ interface PlayerInfoProps {
   emojiHandler: any
   onInfoIconPress: any
   emojiData: any
-}
-
-interface StatsRowProps {
-  onInfoIconPress: (fieldName: string) => void
 }
 
 interface PlayerInfoData {
@@ -46,7 +39,7 @@ interface PlayerInfoRef {
   show: () => void,
   hide: () => void,
   setPlayerInfoData: (infoData: PlayerInfoData) => void,
-  setStasticsData: (data, tourneyStats) => void
+  setStatisticsData: (data, tourneyStats) => void
 }
 
 const getAvatarIcon = avatarId => {
@@ -75,14 +68,7 @@ const statsInfo = [
   { title: 'Check/Raise', label: 'checkRaise' }
 ]
 
-const secondStatisticRowTitle = [
-  { title: 'C-Bet', label: 'cbet' },
-  { title: 'Fold to C-Bet', label: 'foldToCbet' },
-  { title: 'Steal', label: 'steal' },
-  { title: 'Check/Raise', label: 'checkRaise' }
-]
-
-const tournametStats = [
+const tournamentStats = [
   [
     { ref: { current: null }, title: 'Total Winnings', label: 'totalWinnings', preFix: '₹', image: 'image_stats_total_cashes' },
     { ref: { current: null }, title: 'Tournaments Won', label: 'tournamentsWon', preFix: '', image: 'image_stats_tour_won' }
@@ -135,8 +121,8 @@ export const PlayerInfo = memo(
       userLocationRef.current.setNativeProps({ text: location })
     }).current
 
-    const setIsOpponent = useRef((isOpponent: boolean, isAnonymus: boolean) => {
-      opponentViewRef.current && opponentViewRef.current.setNativeProps({ display: (isOpponent && !isAnonymus) ? 'flex' : 'none' })
+    const setIsOpponent = useRef((isOpponent: boolean, isAnonymous: boolean) => {
+      opponentViewRef.current && opponentViewRef.current.setNativeProps({ display: (isOpponent && !isAnonymous) ? 'flex' : 'none' })
       editAvatarRef.current && editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
       lottiesViewRef.current && lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
@@ -153,13 +139,11 @@ export const PlayerInfo = memo(
     )).current
 
     const statsRow = useRef(() => {
-      const { onInfoIconPress } = props
-
       return (
         <Fragment>
           <View style={styles.HorizontalLine}/>
           <View style={styles.SecondRowStatView}>
-            {statsData.map((item, index) => (
+            {statsData.map((item) => (
               <Fragment key={item.title}>
                 <View style={styles.SeparateStatView} key={item.title}>
                   <TextInput ref={item.ref}
@@ -191,7 +175,7 @@ export const PlayerInfo = memo(
       }
     }
 
-    const setStasticsData = useRef((stats) => {
+    const setStatisticsData = useRef((stats) => {
       const { careerStats, tourneyStats } = stats
       const _formatStatsData = formatStatsData(careerStats)
       statsData.forEach(item => {
@@ -199,7 +183,7 @@ export const PlayerInfo = memo(
       })
       if (tourneyStats) {
         tabBarRef.current.setNativeProps({ display: 'flex' })
-        tournametStats.forEach(row => {
+        tournamentStats.forEach(row => {
           row.forEach(item => {
             const text = `${item.preFix}${convertNumberToCommasKLC(tourneyStats[item.label] || 0, false, true)}`
             item.ref.current.setNativeProps({ text })
@@ -254,7 +238,7 @@ export const PlayerInfo = memo(
       playerInfoModalRef.current && playerInfoModalRef.current.hide()
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStasticsData }))
+    useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStatisticsData }))
 
     const colorTag = () => (
       <View style={styles.ColorContainer}>
@@ -349,7 +333,7 @@ export const PlayerInfo = memo(
       </View>
     )).current
 
-    const onPressUserInfo = (screen = null, params = {}) => {
+    const onPressUserInfo = () => {
       hideModal()
       requestAnimationFrame(() => {
         navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfoModal', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
@@ -411,7 +395,7 @@ export const PlayerInfo = memo(
             {showDownProgress()}
           </View>
           <View ref={tournamentStatTabRef} style={styles.TournamentStatisticContainer}>
-            {tournametStats.map((row, rowIndex) => {
+            {tournamentStats.map((row, rowIndex) => {
               return (
                 <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
                   {row.map((item, index) => {
@@ -470,7 +454,7 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
         width={progressWidth}
         height={7}
       />
-      <View style={styles.OverlapedProgressView}>
+      <View style={styles.OverlappedProgressView}>
         <RNProgress.Bar
           progress={1}
           color={colors.palette.blueE3}

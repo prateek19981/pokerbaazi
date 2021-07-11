@@ -1,31 +1,33 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { CardView, LoadProgress, CustomImage, GenericErrorLottie, Filter } from '@components'
-import { styles } from './cash-game.styles'
-import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
-import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
-import UpArrow from '../../assets/up-arrow.svg'
-import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
+
+import { CardView, LoadProgress, CustomImage, GenericErrorLottie, Filter } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { GameVariants } from '@constants'
+
+import UpArrow from '../../assets/up-arrow.svg'
+import DownArrow from '../../assets/down-arrow.svg'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
-import { translate } from '../../../../i18n'
+import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
+
+import { styles } from './cash-game.styles'
 
 const ITEM_HEIGHT = 113
 
 const ScreenID = 'HandHistory.CashGame'
 
-interface CashGameHandHistoryProps {}
-
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
-export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) => {
+export const CashGameHandHistory = observer(() => {
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
   const {
     setGameType,
@@ -40,7 +42,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     isTableHistoryAppending,
     selectedFilter,
     setFilter
-  } = rootStore.GamingHistoryStore
+  } = store.GamingHistoryStore
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -66,7 +68,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     }
   }, [isTableHistoryLoading[GAME_TYPES.CASH]])
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     return <CashGameItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
 
@@ -106,7 +108,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
         <>
           <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(ScreenID, value.name)}/>
           <FlatList
-            contentContainerStyle={styles.FlatListConatiner}
+            contentContainerStyle={styles.FlatListContainer}
             data={cashGameTableHistoryList}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
@@ -136,7 +138,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
 
 const CashGameItem = (props) => {
   const navigation = useNavigation()
-  const { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
+  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
   let stakes = 'NA'
   if (blinds) {
@@ -153,9 +155,9 @@ const CashGameItem = (props) => {
   }
 
   return (
-    <CardView isTouchable={true} style={styles.ItemConatiner} onPress={onItemPress}>
+    <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
-        <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{minigamesTypeId ? translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase() : 'NA'}</Text>
+        <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>

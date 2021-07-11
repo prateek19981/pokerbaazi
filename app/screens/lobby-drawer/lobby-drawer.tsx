@@ -16,7 +16,7 @@ import { styles } from './lobby-drawer.styles'
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
-  const authDetails = store.AuthDetails
+  const authDetails = store.AuthStore
   const navigation = useNavigation()
 
   const onPressLogout = useCallback(async () => {

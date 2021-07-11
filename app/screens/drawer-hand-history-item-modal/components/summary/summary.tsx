@@ -17,7 +17,7 @@ const ITEM_HEIGHT = 115
 export const Summary = observer(() => {
   const rootStore = useStores()
   const { handHistorySummaryList, isHandHistoryDetailLoading, handsHistory, selectedHandIndex } = rootStore.GamingHistoryStore
-  const { userNickname } = rootStore.AuthDetails
+  const { userNickname } = rootStore.AuthStore
   const tableRit = handsHistory.hands[selectedHandIndex].tableRit
   const userRitData = handHistorySummaryList.filter(({ username }) => username === userNickname)
   const roundOne = handHistorySummaryList.filter(({ round }) => round === 1)

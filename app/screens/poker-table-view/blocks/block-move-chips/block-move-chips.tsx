@@ -1,9 +1,11 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, TextInput } from 'react-native'
-import { Device, interpolate, isNumber } from '@utils'
-import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
+
 import { IconChip, IconChipTypes } from '@components'
+import { Device, interpolate, isNumber } from '@utils'
+
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
+import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 
 const POT_UPDATE_DURATION = 100
 const POT_CREATE_DURATION = 200
@@ -43,7 +45,7 @@ const getChipType = index => {
   }
 }
 
-function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+function createAnimatedComponentForwardingRef<P, S>(Component: React.ComponentClass<P, S>) {
   return forwardRef<React.Component<P, S>, P>((props, ref) => {
     class Wrapper extends React.Component<P, S> {
       render() {
@@ -58,11 +60,11 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
   })
 }
 
-const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+const AnimatedTextInput = createAnimatedComponentForwardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(
   props => {
-    const { duration, animatedValue, amountRef, isMove, point, notMove, index, potsCount, isTwain } = props
+    const { duration, animatedValue, amountRef, isMove, point, index, potsCount } = props
 
     const animatedStyles = useMemo(
       () => {
@@ -78,7 +80,6 @@ const Pot: React.FunctionComponent<any> = memo(
         })
 
         const absoluteIndex = index % 7
-        const currentRow = Math.ceil((absoluteIndex + 1) / maxRowStacks)
         const zIndex = maxRowStacks - Math.floor(absoluteIndex / maxRowStacks)
         const maxOpacity = zIndex === 3 ? 1 : 0.6
 
@@ -291,7 +292,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const currentChipsArr = useRef([])
 
     const metadata = useRef({
-      chips: initialChips.map(index => {
+      chips: initialChips.map(() => {
         const amountCache = { current: null }
         const amountRef = { current: null }
         const setAmount = (amount: number) => {
@@ -349,12 +350,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const resetPots = () => {
       metadata.movePots.setValue(0)
-      metadata.pots.forEach((meta, i) => {
+      metadata.pots.forEach((meta) => {
         meta.visible.setValue(0)
         meta.setAmount(0)
       })
       metadata.wins.move.setValue(0)
-      metadata.wins.chips.forEach((meta, i) => {
+      metadata.wins.chips.forEach((meta) => {
         meta.visible.setValue(0)
       })
       potsAmounts.current = [0]

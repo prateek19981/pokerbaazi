@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const ChangePasswordStore = types
@@ -11,7 +11,7 @@ const ChangePasswordStore = types
     isPasswordStatusLoading: true,
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -24,7 +24,7 @@ const ChangePasswordStore = types
       } catch (error) {
         const data = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.changePasswordStatusFailed',
         }
         self.isPasswordStatusLoading = false

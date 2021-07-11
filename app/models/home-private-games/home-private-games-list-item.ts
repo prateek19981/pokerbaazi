@@ -1,5 +1,5 @@
 import { Instance, types } from 'mobx-state-tree'
-import { translate } from '../../i18n'
+import { GameVariants } from '@constants'
 
 export const HomePrivateGamesListItemModel = types.model('HomePrivateGamesListItem', {
   id: types.identifier,
@@ -13,7 +13,7 @@ export const HomePrivateGamesListItemModel = types.model('HomePrivateGamesListIt
 })
   .views(self => ({
     get gameTitle() {
-      return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+      return GameVariants[self.gameId].toUpperCase()
     }
   }))
 

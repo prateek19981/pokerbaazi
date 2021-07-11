@@ -23,9 +23,9 @@ const badgesIndexImages = {
 }
 const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
-  const rootStore = useStores()
-  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = rootStore.LeaderboardStore
-  const currentUserName = rootStore.AuthDetails?.userNickname
+  const store = useStores()
+  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = store.LeaderboardStore
+  const currentUserName = store.AuthStore?.userNickname
   const navigation = useNavigation()
   const onPressSelected = () => {
     // To correctly map the data from leaderboardUserList as Rank section and header are added in the FlatList
@@ -103,7 +103,7 @@ const UserListComponent = forwardRef(
     ref: Ref<FlatList>,
   ) => {
     const navigation = useNavigation()
-    const rootStore = useStores()
+    const store = useStores()
     const {
       currentUser,
       leaderboardUserList,
@@ -112,7 +112,7 @@ const UserListComponent = forwardRef(
       isPodium,
       isDummyList,
       isErrorUserList,
-    } = rootStore.LeaderboardStore
+    } = store.LeaderboardStore
     const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
     const promotionUri =
       leaderboardTypeDetails.promotionLink ||

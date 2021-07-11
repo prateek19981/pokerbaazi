@@ -1,16 +1,18 @@
 import React, { useState } from 'react'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { styles } from './cashier-add-card.styles'
-import { BetterInput, CardView, LoadProgress, ScreenHeader, CustomSafeAreaView, CheckBox } from '@components'
+import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, CheckBox, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { DialogStateEnum } from '../../models/constants'
+import { DIALOG_STATE } from '@constants'
+import { Juspay } from '@services'
+
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
-import { Juspay } from '@services'
+
+import { styles } from './cashier-add-card.styles'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
 const MAX_CARD_NUMBER_LENGTH = 23
@@ -19,8 +21,8 @@ const ScreenId = 'Cashier.AddCard'
 
 const REGEX = {
   CVV: /^[0-9]{3,4}$/,
-  EXPITY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
-  EXPITY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
+  EXPIRY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
+  EXPIRY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
@@ -28,9 +30,8 @@ export interface AddCardProps {
   route?: any
 }
 
-export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((props) => {
+export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(() => {
   const rootStore = useStores()
-  const navigation = useNavigation()
   const juspay = Juspay.getInstance()
 
   const [cardNumber, setCardNumber] = useState('')
@@ -50,12 +51,12 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     updateSelectedPaymentMethod
   } = rootStore.PaymentStore
 
-  const onDeposit = async (cb = (clientAuthToken, orderId) => {}) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId) {
-      const juspayResponse = await cb(clientAuthToken, orderId)
+      cb && await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -64,7 +65,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError = false
-    const expiryRegex = selectedPaymentMode !== 'juspay' ? REGEX.EXPITY_DATE_WITH_FULL_YEAR : REGEX.EXPITY_DATE
+    const expiryRegex = selectedPaymentMode !== 'juspay' ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     if (!expiryRegex.test(expiry)) {
       hasError = true
       setErrorMsgForExpiry('Invalid expiry date')
@@ -85,23 +86,14 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       setErrorMsgForCardNumber('Invalid card number')
     }
     if (!hasError) {
-      const card = {
-        cardNo: String(cardNo),
-        expiryDate: expiry,
-        paymentOptionId: '6535',
-        name: 'temp',
-        cvv: String(cvv)
-      }
-
       await onDeposit(async (clientAuthToken, orderId) => {
         updateSelectedPaymentMethod('card')
-        const data = await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
-        return data
+        return await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
     }
   }
 
-  const setFormatedExpiry = (text) => {
+  const setFormattedExpiry = (text) => {
     const length = text.length
     const [month = 0, year = 0] = text.split('/')
     const isInvalidSlash = (length < 2 && text.includes('/'))
@@ -130,7 +122,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     }
   }
 
-  const getFormatedCardNo = (cardNo) => {
+  const getFormattedCardNo = (cardNo) => {
     cardNo = String(cardNo)
     cardNo = cardNo.replace(/\W/gi, '')
     return cardNo.replace(/(.{4})/g, '$1 ').trim()
@@ -138,12 +130,12 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
 
   const handleCardNumberTextChange = (text) => {
     if (/^[\d ]*$/.test(text)) {
-      setCardNumber(getFormatedCardNo(text))
+      setCardNumber(getFormattedCardNo(text))
     }
     setErrorMsgForCardNumber('')
   }
   const handleExpiryTextChanges = (text) => {
-    setFormatedExpiry(text)
+    setFormattedExpiry(text)
     setErrorMsgForExpiry('')
   }
   const handleCVVChanges = (text) => {
@@ -156,7 +148,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const openCvvInfoDialog = () => {
     showDialog(
       ScreenId,
-      DialogStateEnum.NONE,
+      DIALOG_STATE.NONE,
       'accountApi.cvvInfoHeader',
       'accountApi.cvvInfoMessage'
     )
@@ -229,7 +221,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
               />
             </View>
           </View>
-          <View style={styles.CVVSecureTextConteiner}>
+          <View style={styles.CVVSecureTextContainer}>
             <Lock height={18} width={18}/>
             <Text style={styles.CVVSecureText}>
               Your CVV will not be saved

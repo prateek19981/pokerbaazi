@@ -2,7 +2,7 @@ import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const codeInformation = types.model('codeInformation', {
@@ -22,12 +22,12 @@ const staticStore = types
     const getStaticData = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         // To load static content like iframe link
         const { msg } = yield Api.getStaticContent()
         self.isLoading = false
         const allCodes = msg.response.data
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         allCodes.forEach((code) => {
           const codeData: any = Object.values(code)[0]
           self.codes.put({
@@ -39,7 +39,7 @@ const staticStore = types
         console.info('Failed to static contents', error)
         Sentry.log(`Failed to static contents: ${error}`)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getStaticDataFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getStaticDataFailed' })
       }
     })
 

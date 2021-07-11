@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
+
+import { CustomImage, CustomImageBackground, Button } from '@components'
+
 import {
   BlockChatBubble,
   BlockDealCards,
@@ -14,14 +17,12 @@ import {
   handStrengthDetails
 } from '../../../app/screens/poker-table-view/blocks'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
-
-import { styles } from './table-animations.styles'
 import { UseCase } from '../../views'
 import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
-import { CustomImage } from '../../../app/components/custom-image/custom-image'
-import { CustomImageBackground, Button } from '@components'
 import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 import { BlockPlayer } from '../../../app/screens/poker-table-view/blocks/block-player/block-player'
+
+import { styles } from './table-animations.styles'
 
 const cards = [
   'AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', '10S', 'JS', 'QS', 'KS',
@@ -59,14 +60,13 @@ const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
 
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: seatId }, { seatId }))
 
-const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'disconnectedTime', 'waitingForBlinds', 'sitOut', 'Reserved', 'none']
+// const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'disconnectedTime', 'waitingForBlinds', 'sitOut', 'Reserved', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const chipRef = useRef(null)
   const spinnerRef = useRef(null)
   const playerRef = useRef(null)
-  const playerImageRef = useRef(null)
   const playerBadgeRef = useRef(null)
   const cardsBetRef = useRef(null)
   const dealerRef = useRef(null)
@@ -89,17 +89,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }).current
 
-  const self = useRef({
-    status: 'none',
-    turn: 'none',
-  }).current
-
   const [ready, setReady] = useState(false)
   const points = useGamePoints(ready)
 
-  // useMemo(() => points.initialize(8, 500), [])
-
-  // const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef(null)
 
   const winnerShow = (time) => {
@@ -152,19 +144,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     users.forEach((_, i) => {
       playerRef.current && playerRef.current.hide(time, seatIds[i])
     })
-  }
-
-  const onChangeStatus = (time) => {
-    const seatId = seatIds[0]
-
-    const index = statuses.findIndex(el => el === self.status)
-
-    if (index !== -1) {
-      const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
-      const status = statuses[nextIndex]
-      playerRef.current && playerRef.current.status(time, seatId, status)
-      self.status = status
-    }
   }
 
   const onToggleStatus = (time, status) => {
@@ -1268,7 +1247,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title={'Set Not Tourey'}
+            title={'Set Not Tourney'}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.SpinButton}
             onPress={() => blocksCommonValues.animatedValues.isTourney.setValue(0)}

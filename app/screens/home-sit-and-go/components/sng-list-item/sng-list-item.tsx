@@ -1,12 +1,12 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { GestureResponderEvent, Text, View } from 'react-native'
-import { styles } from './sng-list-item.styles'
-// import Presets from '../../../../components/tourney-list-item/tourney-list-item.presets'
+
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
-import { Device, convertNumberToCommasKLC, images, getDateDiffInMiliseconds, getSplitDateTime, getMillis, DATE_FORMAT } from '@utils'
-import { colors, Icon } from '@theme'
-import { translate } from '@translate'
-import { TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
+import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
+import { colors } from '@theme'
+import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
+
+import { styles } from './sng-list-item.styles'
 
 const speedIcon = (blindIncrementInterval = 0) => {
   if (blindIncrementInterval >= 7) {
@@ -65,9 +65,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
   const progress = (totalPlayersCount / tournamentMaxPlayers) * 100
 
   const timeDifference = +startTime - +new Date()
-  const [remainsDays, remainsHours, remainsMins] = (startTime)
-    ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
-    : []
+  const [, remainsHours, remainsMinutes] = startTime ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
 
   const getSpotText = () => {
     if (+preset === 8) {
@@ -79,8 +77,8 @@ const SngListItemComponent: Component<SngListItemProps> = (
       return `Starts when ${remainingPlayersCount} player${singularCheck} join`
     } else if (+preset === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
-      const mins = remainsMins > 0 ? `${remainsMins}m ` : '0m'
-      return `Running since ${hrs}${mins}`
+      const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
+      return `Running since ${hrs}${minutes}`
     }
     return ''
   }
@@ -108,7 +106,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
     <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={onPress} shadowRatio={0}>
       {[2, 17].includes(gameId) && (
         <View style={styles.GameTypeBadge}>
-          <Text style={styles.GameTypeBadgeText}>{translate(`gameVariants.variant-${gameId}`).toUpperCase()}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</Text>
         </View>
       )}
       <View style={styles.UserInfoContainer}>

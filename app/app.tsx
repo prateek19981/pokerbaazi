@@ -3,6 +3,8 @@ import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
+
+import { CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
@@ -20,11 +22,10 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
-import { Sentry } from '@services'
+import { Sentry, CleverTap } from '@services'
+
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
-import './i18n'
-import { CleverTap } from './services/clevertap'
+import '@translate'
 
 ReactScreens.enableScreens()
 
@@ -46,10 +47,10 @@ const App: React.FunctionComponent = observer(() => {
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
-  let rootStore = rootStoreRef.current
+  let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
-  let isLoggedIn = !!rootStore?.AuthDetails?.isLoggedIn
+  let isLoggedIn = !!store?.AuthStore?.isLoggedIn
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -72,23 +73,23 @@ const App: React.FunctionComponent = observer(() => {
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
-    rootStore = rootStoreRef.current = await initStore()
+    store = rootStoreRef.current = await initStore()
 
     // Initialize firebase app
-    await rootStore.AuthDetails.init()
+    await store.AuthStore.init()
 
     // As requested by Avneet, we should not wait for the following calls execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging()
     appTrackingTransparency()
-    rootStore.AppConfigStore.fetchAppConfig()
+    store.AppConfigStore.fetchAppConfig()
     return true
 
   }
 
   const appResetSession = async () => {
-    await rootStore.appResetSession()
+    await store.appResetSession()
   }
 
   const appCheckSession = async () => {
@@ -98,7 +99,7 @@ const App: React.FunctionComponent = observer(() => {
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
     // user session.
-    if (await rootStore.AuthDetails.check(true)) {
+    if (await store.AuthStore.check(true)) {
       if (!prevIsLoggedIn)
         await appResetSession()
     } else {
@@ -107,7 +108,7 @@ const App: React.FunctionComponent = observer(() => {
     }
 
     // Required to clear the navigation state
-    await rootStore.validateNavState()
+    await store.validateNavState()
 
   }
 
@@ -122,25 +123,25 @@ const App: React.FunctionComponent = observer(() => {
   }).current
 
   const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
-    if (!rootStore) return
+    if (!store) return
 
     const appState = appStateRef.current
 
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
-      await rootStore.setAppMinimized(false)
+      await store.setAppMinimized(false)
 
       // We don't know for how long our app was minimized,
       // so need to make sure our session is still valid.
-      // await rootStore.AuthDetails.check()
+      // await rootStore.AuthStore.check()
 
       attachScreenshotListener()
     }
 
     else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
-      // await rootStore.AuthDetails.reset()
-      await rootStore.setAppMinimized(true)
+      // await rootStore.AuthStore.reset()
+      await store.setAppMinimized(true)
       if (screenshotListenerRef.current) {
         ScreenshotDetector.removeScreenshotListener(screenshotListenerRef.current)
       }
@@ -158,8 +159,8 @@ const App: React.FunctionComponent = observer(() => {
   const setSentryUserData = useCallback((isLoggedIn) => {
     if (isLoggedIn && !Device.isDebug) {
       Sentry.setUser({
-        id: rootStore?.AuthDetails.userId,
-        username: rootStore?.AuthDetails?.userNickname
+        id: store?.AuthStore.userId,
+        username: store?.AuthStore?.userNickname
       })
     }
   }, [])
@@ -272,23 +273,23 @@ const App: React.FunctionComponent = observer(() => {
     }
 
     // Otherwise, we're ready to render the app.
-    isLoggedIn = rootStore.AuthDetails.isLoggedIn
+    isLoggedIn = store.AuthStore.isLoggedIn
 
     // Get initial navigation state from AsyncStorage.
-    let initialState = rootStore.initialNavState()
+    let initialState = store.initialNavState()
 
     // We ignore initialState when player is sitting at at least one table.
     // Then we open tables player is sitting at, in app-navigator.tsx.
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
-    if (rootStore.isPlayingTable) initialState = null
+    if (store.isPlayingTable) initialState = null
 
     // noinspection RequiredAttributes
     return (
       <ThemeProvider theme={rootTheme}>
-        <RootStoreProvider value={rootStore}>
+        <RootStoreProvider value={store}>
           <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
             {canRenderNav && (
-              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}>
+              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
             )}

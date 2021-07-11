@@ -5,7 +5,7 @@ import { isNumber } from '@utils'
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 
 const getIcon = (deck: string, type: string, card: string) => {
   const isTabDeck = deck === 'tab'

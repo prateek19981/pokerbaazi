@@ -1,11 +1,12 @@
 import axios from 'axios'
-import { getGeneralApiProblem } from './api-problem'
 
-import * as ApiConstants from './api-constants'
-import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
 import { translate } from '@translate'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
+
+import { getGeneralApiProblem } from './api-problem'
+import * as ApiConstants from './api-constants'
+import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
@@ -67,7 +68,7 @@ class ApiService {
    */
   static rootStore
 
-  private readonly unauthApiCount: {}
+  private readonly unAuthApiCount: {}
   private tokenExpirationTime: number
 
   /**
@@ -80,7 +81,7 @@ class ApiService {
     }
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
     this.tokenExpirationTime = +new Date()
-    this.unauthApiCount = {}
+    this.unAuthApiCount = {}
     this.configureInterceptors()
   }
 
@@ -110,9 +111,8 @@ class ApiService {
    */
   setTokenExpirationTime = async () => {
     const { issuedAtTime, expirationTime } = await getDecodedToken()
-    const exipryTime = +new Date(expirationTime || '') - +new Date(issuedAtTime || '')
-    const localExipry = +new Date() + exipryTime
-    this.tokenExpirationTime = localExipry
+    const expiryTime = +new Date(expirationTime || '') - +new Date(issuedAtTime || '')
+    this.tokenExpirationTime = +new Date() + expiryTime
   }
 
   /**
@@ -193,7 +193,7 @@ class ApiService {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
             ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-            ApiService.rootStore.AuthDetails.logout()
+            ApiService.rootStore.AuthStore.logout()
           }
         }
       }
@@ -214,25 +214,25 @@ class ApiService {
     if (!getFirebaseInstance()?.auth()?.currentUser) return Promise.reject(response.error)
 
     // Checking the count of unauthorised api call to prevent infinite call to the function
-    if (this.unauthApiCount[response.request.responseURL]) {
-      if (this.unauthApiCount[response.request.responseURL] >= MAX_RETRY) {
-        delete this.unauthApiCount[response.request.responseURL]
+    if (this.unAuthApiCount[response.request.responseURL]) {
+      if (this.unAuthApiCount[response.request.responseURL] >= MAX_RETRY) {
+        delete this.unAuthApiCount[response.request.responseURL]
         return Promise.reject(response.error)
       } else {
-        this.unauthApiCount[response.request.responseURL] += 1
+        this.unAuthApiCount[response.request.responseURL] += 1
       }
     } else {
-      this.unauthApiCount[response.request.responseURL] = 1
+      this.unAuthApiCount[response.request.responseURL] = 1
     }
 
     return new Promise((resolve, reject) => {
       (async () => {
         try {
 
-          // original requst, with old auth header
+          // original request, with old auth header
           const originalRequest = response.config
 
-          // Fetch new idToken from firebase, using forcre refresh = true
+          // Fetch new idToken from firebase, using force refresh = true
           const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
 
           // Update auth token so upcoming requests will have a valid idToken
@@ -241,13 +241,13 @@ class ApiService {
           // Updating original request to use new valid idToken as authorization header
           originalRequest.headers.Authorization = 'Bearer ' + idToken
 
-          const resonse = await this.axiosClient.request(originalRequest)
-          resolve(resonse)
+          const finalResponse = await this.axiosClient.request(originalRequest)
+          resolve(finalResponse)
         } catch (error) {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
             ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-            ApiService.rootStore.AuthDetails.logout()
+            ApiService.rootStore.AuthStore.logout()
           } else {
             reject(error)
           }

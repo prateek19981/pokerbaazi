@@ -1,16 +1,18 @@
 import { useCallback, useRef, useEffect } from 'react'
+
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
+import { config } from '@config'
+import { Sentry } from '@services'
+import { translate } from '@translate'
+
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { Sentry } from '@services'
 import { tableDesks, tableBackgrounds } from '../assets'
-import { translate } from '@translate'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -728,7 +730,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-chat-message') { // Confirm this logic
-      const { userId } = store.AuthDetails
+      const { userId } = store.AuthStore
       if ((userId === params.chatMessage.userId) ||
         (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
         gameState.setState(table.roomId, { chatMessages: [params.chatMessage, ...gameState.state.chatMessages].slice(0, 20) })

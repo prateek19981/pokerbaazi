@@ -1,15 +1,17 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime } from '@utils'
-import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { DIALOG_STATE } from '@constants'
+
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import NotificationIcon from './assets/notification-icon.svg'
-import { observer } from 'mobx-react-lite'
-import { DialogStateEnum } from '../../models/constants'
+
+import { styles } from './home-notifications.styles'
 
 export interface UserNotificationsProps { }
 
@@ -17,11 +19,11 @@ const ITEM_HEIGHT = 113
 
 const ScreenID = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
-  const rootStore = useStores()
-  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = rootStore.UserNotificationsStore
+  const store = useStores()
+  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = store.UserNotificationsStore
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const [initalLoader, setInitalLoader] = useState(true)
+  const [initialLoader, setInitialLoader] = useState(true)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const ref = useRef({ offset: 0 }).current
 
@@ -31,10 +33,10 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
 
   useEffect(() => {
     (async () => {
-      setInitalLoader(true)
+      setInitialLoader(true)
       setIsMarked(false)
       await fetchNotifications(ScreenID)
-      setInitalLoader(false)
+      setInitialLoader(false)
     })()
   }, [])
 
@@ -54,7 +56,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     }
   }, [isLoading])
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
     const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     const finalDate =
@@ -88,7 +90,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     if (notifications.length > 0) {
       showDialog(
         ScreenID,
-        DialogStateEnum.REQUESTED,
+        DIALOG_STATE.REQUESTED,
         'accountApi.clearNotificationHeader',
         'accountApi.clearNotificationConfirmationMessage',
         'accountApi.clearNotificationDisclaimer',
@@ -102,7 +104,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     } else {
       showDialog(
         ScreenID,
-        DialogStateEnum.FAILURE,
+        DIALOG_STATE.FAILURE,
         'accountApi.clearNotificationHeader',
         'accountApi.clearNotificationNoNotification',
       )
@@ -119,7 +121,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   )
 
   const onRefresh = async () => {
-    if (isRefreshing || isScrollLoading || initalLoader) return
+    if (isRefreshing || isScrollLoading || initialLoader) return
     setIsRefreshing(true)
     setIsMarked(false)
     ref.offset = 0
@@ -137,7 +139,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }
 
   const onEndReached = async () => {
-    if (isRefreshing || isScrollLoading || initalLoader) return
+    if (isRefreshing || isScrollLoading || initialLoader) return
     if (totalRecords > notifications.length) {
       ref.offset = ref.offset + 1
       setIsScrollLoading(true)
@@ -153,7 +155,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader title={'Notifications'} showBackButton={true} rightComponent={getRightComponent()} />
-      {initalLoader
+      {initialLoader
         ? (<LoadProgress visible={true} />)
         : (
           <View style={styles.Container}>

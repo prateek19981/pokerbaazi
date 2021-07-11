@@ -6,10 +6,10 @@ import { Pressable, StatusBar, Text, TextInput, TouchableOpacity, View } from 'r
 import { CustomImage, SwipeModal } from '@components'
 import { styles } from './poker-modal-hand-history-style'
 import { colors, Icon } from '@theme'
-import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
 import { AppHaptics, Device, images } from '@utils'
 import { Sentry } from '@services'
+import { GameVariants } from '@constants'
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
@@ -164,7 +164,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             <View style={styles.StakeContainer}>
               <Text style={styles.StakeText}>Stakes </Text>
               <TextInput editable={false} style={styles.IdText}>
-                ({smallBlind}/{bigBlind} {gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
+                ({smallBlind}/{bigBlind} {gameId ? GameVariants[gameId].toUpperCase() : ''})
               </TextInput>
             </View>
             <View style={styles.IdContainer}>

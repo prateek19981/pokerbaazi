@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular
   } as TextStyle,
 
-  UserGameCareerContainter: {
+  UserGameCareerContainer: {
     flex: 1,
     marginTop: 10
     // marginBottom: 135

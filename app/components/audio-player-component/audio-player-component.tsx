@@ -8,7 +8,7 @@ import { AudioPlayer, images, SoundType } from '@utils'
 
 import { CircularProgress } from '../animated-circular-progress'
 
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { styles } from './audio-player-component.style'
 
 interface NpsMusicPlaceholderProps {

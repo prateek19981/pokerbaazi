@@ -2,8 +2,8 @@ import * as React from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './lobby-ofc-list-item.styles'
 import Presets from './lobby-ofc-list-item.presets'
-import { CardView } from '../../../../components'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { CardView, CustomImage } from '@components'
+
 import { images } from '@utils'
 
 export interface LobbyOfcListItemProps {

@@ -1,23 +1,13 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { styles } from './guest-activate-legacy-user.styles'
-import { countryCode, Device, FlowType, MfaType, validate } from '@utils'
 import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+import { countryCode, Device, validate } from '@utils'
+
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
+
+import { styles } from './guest-activate-legacy-user.styles'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -42,17 +32,15 @@ const signInConstraints = {
   }
 }
 
-export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = observer(({ route, navigation }) => {
+export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = ({ route, navigation }) => {
 
-  const store = useStores()
   const { activateCreds } = route.params
   const { isLoading, loadingInit, submitDetails, initActivateLegacyUser, userInfo } = useActivateLegacyUserHook(activateCreds)
-  const authDetails = store.AuthDetails
   const [mobile, setMobile] = useState<string>('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
 
   useEffect(() => {
-    // initilizing activate legacy user transaction
+    // initializing activate legacy user transaction
     initActivateLegacyUser(activateCreds)
   }, [activateCreds])
 
@@ -143,4 +131,4 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
       }
     </CustomSafeAreaView>
   )
-})
+}

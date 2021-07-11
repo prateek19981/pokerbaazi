@@ -1,11 +1,13 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
+
 import { CardView, CustomImage } from '@components'
-import { styles } from './game-list-item.styles'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { GameVariants } from '@constants'
+
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { translate } from '@translate'
+import { styles } from './game-list-item.styles'
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
@@ -69,7 +71,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{translate(`gameVariants.variant-${gameId}`).toUpperCase()}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</Text>
         </View>
       )}
     </View>

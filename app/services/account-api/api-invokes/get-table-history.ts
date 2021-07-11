@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 import { getQueryString } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
@@ -18,31 +18,31 @@ export class GetTableHistory implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { game_type: gameType, list = [], total_records: totalRecords } = response?.data || {}
     if (gameType === 'cash') {
-      const cashGameTableList = list.map((item, index) => {
+      const cashGameTableList = list.map((item) => {
         const {
           blinds,
           buy_in: buyIn,
           game_type: gameType,
           internal_ref: internalRef,
-          minigames_type_id: minigamesTypeId,
+          minigames_type_id: miniGamesTypeId,
           start_datetime: startGameTime,
           win_loss: winLoss
         } = item
-        return { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef }
+        return { blinds, buyIn, gameType, miniGamesTypeId, startGameTime, winLoss, internalRef }
       })
       return { gameType, cashGameTableList, totalRecords }
     } else if (gameType === "tournament") {
-      const tournamentGameTableList = list.map((item, index) => {
+      const tournamentGameTableList = list.map((item) => {
         const {
           rank,
           buy_in: buyIn,
           internal_ref: internalRef,
-          minigames_type_id: minigamesTypeId,
+          minigames_type_id: miniGamesTypeId,
           start_datetime: startGameTime,
           tournament_name: tournamentName,
           win_loss: winLoss
         } = item
-        return { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winLoss }
+        return { rank, buyIn, internalRef, miniGamesTypeId, startGameTime, tournamentName, winLoss }
       })
       return { gameType, tournamentGameTableList, totalRecords }
     } else {

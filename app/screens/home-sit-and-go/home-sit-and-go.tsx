@@ -1,20 +1,20 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
-import { styles } from './home-sit-and-go.styles'
-import { AppHaptics, Device, images } from '@utils'
-import { useStores } from '@models'
-import { LobbyType } from '../../models/constants'
-import { colors, Icon } from '@theme'
-import { Tooltip } from '../../components/tooltip/tooltip'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel } from '@components'
+import { AppHaptics, images } from '@utils'
+import { useStores } from '@models'
+import { LOBBY_TYPE } from '@constants'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
+
 import { URL } from '../static-screen-urls'
-import { translate } from '../../i18n'
 import { SngList } from './components/sng-list/sng-list'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
-import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
+
+import { styles } from './home-sit-and-go.styles'
 
 export interface MainTourneyProps {
   navigation: any
@@ -82,7 +82,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async() => {
-    await store.HomeSitAndGoListStore.fetch(LobbyType.sng)
+    await store.HomeSitAndGoListStore.fetch(LOBBY_TYPE.SNG)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -115,9 +115,9 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeSitAndGoListStore.fetch(LobbyType.sng)
+        await store.HomeSitAndGoListStore.fetch(LOBBY_TYPE.SNG)
         setShowSngLoader(false)
-        self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
+        self.unsubscribeVibration = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
         })
       })

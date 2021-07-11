@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import React from 'react'
 import { styles } from './progress.styles'
-import { colors } from '@theme'
 import { Device } from '@utils'
 import { CustomSvgCharts, RNProgress } from '@components'
 
@@ -13,7 +12,7 @@ export const CircleProgress = (props) => {
         startAngle={Math.PI * -0.75}
         endAngle={Math.PI * 0.75}
         strokeWidth={7}
-        style={styles.CicleProgressContainer}
+        style={styles.CircleProgressContainer}
         progress={vpip / 100}
         progressColor={PFRProgressColor}
         cornerRadius={0}
@@ -23,7 +22,7 @@ export const CircleProgress = (props) => {
           startAngle={Math.PI * -0.75}
           endAngle={Math.PI * 0.75}
           strokeWidth={7}
-          style={styles.CicleProgressContainer}
+          style={styles.CircleProgressContainer}
           progress={pfr / 100}
           progressColor={VPIPProgressColor}
           backgroundColor={'transparent'}
@@ -36,14 +35,7 @@ export const CircleProgress = (props) => {
 }
 
 export const StackedProgress = (props) => {
-  const {
-    inactiveProgressColor,
-    WTSDProgressColor,
-    WSDProgressColor,
-    WTSDProgress,
-    WSDProgress,
-    style
-  } = props
+  const { inactiveProgressColor, WTSDProgressColor, WSDProgressColor, WTSDProgress, WSDProgress } = props
 
   const progressWidth = Device.horizontalScale(325)
   const wtsd = WTSDProgress / 100
@@ -59,7 +51,7 @@ export const StackedProgress = (props) => {
         width={progressWidth}
         height={7}
       />
-      <View style={styles.OverlapedProgressView}>
+      <View style={styles.OverlappedProgressView}>
         <RNProgress.Bar
           progress={1}
           color={WSDProgressColor}
@@ -71,7 +63,7 @@ export const StackedProgress = (props) => {
   )
 }
 
-export const HorizontalPropgress = (props) => {
+export const HorizontalProgress = (props) => {
   const {
     inactiveProgressColor,
     progressColor,

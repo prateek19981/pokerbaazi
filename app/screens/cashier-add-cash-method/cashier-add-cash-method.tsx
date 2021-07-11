@@ -2,14 +2,14 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
-import { LoadProgress, ScreenHeader } from '@components'
+import { LoadProgress, ScreenHeader, CustomImage } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { CustomImage } from '../../components/custom-image/custom-image'
+
 import { Juspay } from '../../services/juspay-payment'
 import { config } from '@config'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
@@ -186,14 +186,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return formBody.join("&")
   }
 
-  const removeHttp = (url) => {
-    if (url.includes('http')) {
-      const [http, domain] = url.split('//')
-      return domain
-    }
-    return url
-  }
-
   const onWebViewStateChange = (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
     if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
@@ -276,7 +268,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       <>
         <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
         <View style={styles.RecommendedContainer}>
-          <View style={styles.MoreOptionWraper}>
+          <View style={styles.MoreOptionWrapper}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
               <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
             </View>

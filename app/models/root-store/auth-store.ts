@@ -14,14 +14,13 @@ import {
   getFirebaseUser,
   deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
-  getFirebaseCustomClaimsUsername,
   getFirebaseInstance,
   initFirebase,
   signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import includes from 'lodash/includes'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { Api } from '../../services/account-api/network/api'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -31,7 +30,7 @@ const authProps = {
   userId: types.maybeNull(types.number),
 }
 
-const authInstance = self => ({
+const authInstance = () => ({
   isVerified: false,
   isLoggedIn: false,
   autoLogout: false,
@@ -78,7 +77,6 @@ const authSessionActions = (self) => ({
       self.isVerified = false
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
-      const gameUsername = yield getFirebaseCustomClaimsUsername(user)
 
       if (gameUserId) {
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
@@ -252,7 +250,7 @@ const authSessionActions = (self) => ({
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
     ApiService.getInstance().updateAuthToken('')
-    const result = yield Api.gameLogout()
+    yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
     yield deleteSecondaryFirebase()

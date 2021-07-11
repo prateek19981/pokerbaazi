@@ -3,13 +3,12 @@ import { StyleSheet, View, ViewStyle, ImageStyle } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Icon, colors } from '@theme'
-import { Switch, CardView, LottieView, PieChart, RangeSlider, Button } from '@components'
+import { Switch, CardView, LottieView, PieChart, RangeSlider, Button, CustomImage } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
 import IconObject from '../../../app/theme/fonts/IcoMoon-Config.json'
-import { CustomImage } from '../../../app/components/custom-image/custom-image'
 
 const cardImage = { uri: 'image_card' }
 

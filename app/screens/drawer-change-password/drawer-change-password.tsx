@@ -1,6 +1,5 @@
 import React, { useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
@@ -12,10 +11,9 @@ import { useStores } from '@models'
 import { PasswordProgress } from './components/password-progress'
 import { useUpdatePassword } from './drawer-change-password-hook'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
-const PASSWARD_DO_NOT_MATCH = 'Password do not match'
+const PASSWORD_DO_NOT_MATCH = 'Password do not match'
 const SAME_PASSWORD = 'New and old password cannot be same'
 
 const passwordConstraints = {
@@ -48,7 +46,7 @@ const passwordEqualityConstraints = {
   confirmPassword: {
     equality: {
       attribute: 'password',
-      message: PASSWARD_DO_NOT_MATCH,
+      message: PASSWORD_DO_NOT_MATCH,
       comparator: function(v1, v2) {
         return v1 === v2
       },
@@ -81,16 +79,11 @@ const ScreenID = 'ChangePassword'
 export interface DrawerChangePasswordProps {}
 
 export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  const rootStore = useStores()
-  // Pull in navigation via hook
-  const navigation = useNavigation()
+  const store = useStores()
   const { isLoading, submitDetails } = useUpdatePassword()
-  const { userNickname } = rootStore.AuthDetails
-  const { personalInformation } = rootStore.UserStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = rootStore.OtpStore
+  const { userNickname } = store.AuthStore
+  const { personalInformation } = store.UserStore
+  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
@@ -106,7 +99,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   })
 
   const [passwordStrength, setPasswordStrength] = useState(0)
-  const [showPasswordStrength, setShowPasswordStregth] = useState('')
+  const [showPasswordStrength, setShowPasswordStrength] = useState('')
 
   const otpRequest = () => {
     const payload = { 'send_for': 'change-pwd' }
@@ -191,7 +184,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             input: 'confirmPassword'
           })
         }
-      } else if ((formState.inputValidities.confirmPassword === PASSWARD_DO_NOT_MATCH && text.length === 0) || formState.inputValues.confirmPassword.length > 0) {
+      } else if ((formState.inputValidities.confirmPassword === PASSWORD_DO_NOT_MATCH && text.length === 0) || formState.inputValues.confirmPassword.length > 0) {
         dispatch({
           type: FORM_INPUT_UPDATE,
           value: formState.inputValues.confirmPassword,
@@ -214,11 +207,11 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   }
 
   const onFocusHandler = (inputIdentifier) => {
-    setShowPasswordStregth(inputIdentifier)
+    setShowPasswordStrength(inputIdentifier)
   }
 
   const onBlurHandler = () => {
-    setShowPasswordStregth('')
+    setShowPasswordStrength('')
   }
 
   function isFormValid() {
@@ -226,7 +219,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       !formState.inputValues.newPassword || !formState.inputValues.confirmPassword || formState.inputValidities.confirmPassword
   }
 
-  const getQualfiedConditions = (value) => {
+  const getQualifiedConditions = (value) => {
     setPasswordStrength(value)
   }
 
@@ -274,7 +267,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
               onFocus={onFocusHandler.bind(null, 'newPassword')}
               onBlur={onBlurHandler}
             />
-            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualfiedConditions}/> : null}
+            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
             <BetterInput
               containerStyle={{ marginTop: 30 }}
               placeholder={'Confirm New Password'}

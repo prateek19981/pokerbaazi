@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { DialogStateEnum, SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { WalletTransactionTabs } from './constant'
@@ -14,7 +14,6 @@ const WalletTransactionModel = types
     selectedIndex: types.number,
     transactions: types.optional(types.array(TransactionData), []),
   }).extend(withRootStore)
-  .views((self) => ({}))
   .volatile(() => ({
     isWalletTransactionLoading: true,
     isRevertWalletTransactionLoading: false,
@@ -31,9 +30,6 @@ const WalletTransactionModel = types
   }))
   .actions((self) => {
 
-    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
-    }
     const toggleRevertStatus = (status: boolean) => {
       self.isRevertSuccessful = status
     }
@@ -119,7 +115,7 @@ const WalletTransactionModel = types
       updateTransData([], type, subType, screenId)
     }
 
-    const fetchTransactions = flow(function* (screenId: string, selectedTab, offset = 0) {
+    const fetchTransactions = flow(function* (screenId: string, selectedTab: any, offset = 0) {
       const type = selectedTab['transaction_type']
       const subType = selectedTab['transaction_sub_type']
       if (offset === 0) {
@@ -129,7 +125,7 @@ const WalletTransactionModel = types
       }
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const params = [
         { key: 'offset', value: self.offset[screenId] },
         { key: 'limit', value: self.limit },
@@ -140,7 +136,7 @@ const WalletTransactionModel = types
         const { msg } = yield Api.getWalletTransaction(params)
         const { response } = msg
         const { data } = response
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
         updateTransData(newData, type, subType, screenId)
@@ -150,7 +146,7 @@ const WalletTransactionModel = types
         self.isWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getWalletTransactionFailed',
         })
       }
@@ -166,23 +162,23 @@ const WalletTransactionModel = types
       }
       self.rootStore.OtpStore.setOtpError(false)
       self.isRevertWalletTransactionLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
-        const result = yield Api.revertWalletTransaction(payload)
+        yield Api.revertWalletTransaction(payload)
         callback && callback()
         yield fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
         self.isRevertWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SnackbarStatusEnum.SUCCESS,
+          status: SNACKBAR_STATUS.SUCCESS,
           error: 'accountApi.revertedSuccessfully',
         })
-        // showDialog(screenId, DialogStateEnum.UPDATED)
+        // showDialog(screenId, DIALOG_STATE.UPDATED)
         toggleRevertStatus(false)
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.revertWalletTransactionFailed',
         }
         toggleRevertStatus(false)

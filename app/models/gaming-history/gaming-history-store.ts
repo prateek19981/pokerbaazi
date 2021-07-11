@@ -2,7 +2,7 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const HandSummaryListItem = types.model('HandSummaryListItem', {
@@ -38,7 +38,7 @@ const CashGameTableItem = types.model('CashGameTableItem', {
   blinds: types.maybeNull(types.string),
   buyIn: types.string,
   gameType: types.maybeNull(types.string),
-  minigamesTypeId: types.maybeNull(types.number),
+  miniGamesTypeId: types.maybeNull(types.number),
   startGameTime: types.string,
   winLoss: types.string,
   internalRef: types.string
@@ -48,7 +48,7 @@ const TournamentGameTableItem = types.model('TournamentGameTableItem', {
   rank: types.number,
   buyIn: types.string,
   internalRef: types.string,
-  minigamesTypeId: types.number,
+  miniGamesTypeId: types.number,
   startGameTime: types.string,
   tournamentName: types.string,
   winLoss: types.string
@@ -69,7 +69,7 @@ const HandsHistory = types.model('HandsHistory', {
   blinds: types.string,
   buyIn: types.string,
   gameType: types.string,
-  minigamesTypeId: types.number,
+  miniGamesTypeId: types.number,
   startDateTime: types.string,
   tournamentName: types.maybeNull(types.string),
   winLoss: types.string,
@@ -117,7 +117,7 @@ const GamingHistoryStore = types
     selectedFilter: {}
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
     const setGameType = (gameType: string) => { self.gameType = gameType }
@@ -137,7 +137,7 @@ const GamingHistoryStore = types
           { key: 'offset', value: self.offsets[game] }
         ]
         const data = yield Api.getTableHistory(payload)
-        const { kind, msg } = data
+        const { msg } = data
         const { gameType, cashGameTableList, tournamentGameTableList, totalRecords } = msg
         if (gameType === 'cash') {
           self.cashGameTableHistoryList = isOffsetIncreased ? self.cashGameTableHistoryList.concat(cashGameTableList) : cashGameTableList
@@ -152,14 +152,14 @@ const GamingHistoryStore = types
         Sentry.log(`Get table history: ${
           {
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
           }
         }`)
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getTableHistoryFailed',
         })
       }
@@ -176,7 +176,7 @@ const GamingHistoryStore = types
           { key: 'offset', value: self.offsets.session }
         ]
         const data = yield Api.getHandHistory(payload)
-        const { kind, msg } = data
+        const { msg } = data
         if (isOffsetIncreased) {
           const hands = self.handsHistory.hands.concat(msg.hands)
           self.handsHistory = { ...msg, hands }
@@ -188,13 +188,13 @@ const GamingHistoryStore = types
       } catch (error) {
         Sentry.log(`Get hand history: ${{
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
         }}`)
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getHandHistoryFailed',
         })
       }
@@ -208,20 +208,20 @@ const GamingHistoryStore = types
           { key: 'hand_id', value: self.handsHistory.hands[self.selectedHandIndex].handId }
         ]
         const data = yield Api.getHandHistoryDetail(payload)
-        const { kind, msg } = data
-        const { type, summaryList, detailList } = msg
+        const { msg } = data
+        const { summaryList, detailList } = msg
         self.handHistorySummaryList = summaryList
         self.handHistoryDetail = detailList
         self.isHandHistoryDetailLoading = false
       } catch (error) {
         Sentry.log(`Get hand history details: ${{
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
         }}`)
         self.isHandHistoryDetailLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getHandHistoryDetailFailed',
         })
       }

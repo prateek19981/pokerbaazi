@@ -8,9 +8,9 @@ import { ActivateSendOtp } from '../../services/firebase-oauth/types/legacy-user
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 export const useActivateLegacyUserHook = (creds) => {
-  const { apiStatus, apiError, init, sendOTP, update } = useActivateLegacyUser()
+  const { apiStatus, apiError, init, sendOTP } = useActivateLegacyUser()
   const [mobile, setMobile] = useState('')
-  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const [loadingInit, setLoadingInit] = useState<boolean>(false)
   const [initFailed, setInitFailed] = useState<boolean>(false)
   const [initCreds, setInitCreds] = useState<any>()
@@ -20,7 +20,7 @@ export const useActivateLegacyUserHook = (creds) => {
   const { addSnackbar } = rootStore.ToasterStore
 
   const submitDetails = (phoneNumber) => {
-    setIsloading(true)
+    setLoading(true)
     const payload: ActivateSendOtp = {
       'phno': phoneNumber,
       'user_id': userInfo.user_id,
@@ -39,7 +39,7 @@ export const useActivateLegacyUserHook = (creds) => {
         init(initCreds)
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        setIsloading(false)
+        setLoading(false)
       }
     }
   }, [apiError])
@@ -47,7 +47,7 @@ export const useActivateLegacyUserHook = (creds) => {
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      setIsloading(false)
+      setLoading(false)
       if (apiStatus && typeof apiStatus === 'object') {
         if ('initStatus' in apiStatus && apiStatus.initStatus === 'INIT_SUCCESS') {
           setUserInfo(apiStatus.userInfo)

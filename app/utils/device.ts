@@ -1,7 +1,8 @@
 import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, StatusBar } from 'react-native'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
-import { isNumber } from './format'
 import DeviceInfo from 'react-native-device-info'
+
+import { isNumber } from './format'
 
 const orientations = {
   PORTRAIT: 'portrait',
@@ -107,7 +108,6 @@ function getOrientation(height: number, width: number) {
 function initializeTable() {
   const tableHeaderHeight = 60
   const tableFooterHeight = 60
-  const iphoneX = isIphoneX()
 
   insetTop = initialWindowMetrics?.insets?.top || 0
   insetBottom = initialWindowMetrics?.insets?.bottom || 0

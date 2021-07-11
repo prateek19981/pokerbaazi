@@ -1,8 +1,9 @@
-import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
+import { Sentry } from '@services'
+import { SNACKBAR_STATUS } from '@constants'
+
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { UserTicketsConstants } from './user-tickets-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -52,7 +53,7 @@ const UserTicketsStore = types
 
     const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, ticketType = '') {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         if (offset === 0) {
           self.offset[screenId] = offset
         } else {
@@ -76,14 +77,14 @@ const UserTicketsStore = types
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.userTicketFailed',
           })
         }
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.userTicketFailed',
         }
         Sentry.log(`Get user tickets error: ${{ error: snackbarData }}`)

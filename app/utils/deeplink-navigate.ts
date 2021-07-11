@@ -1,12 +1,12 @@
-import { NavigationContainerRef, NavigationState, PartialState, useNavigation } from '@react-navigation/native'
 import { Linking } from 'react-native'
-import { GameListType } from '../models/constants'
-import { Storage } from './storage'
-import { Device } from './device'
+
 import { config } from '@config'
 import { colors } from '@theme'
+import { GAME_LIST_TYPE } from '@constants'
 
-// TODO: Remove console logs from this file
+import { Storage } from './storage'
+import { Device } from './device'
+
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
@@ -59,7 +59,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {
-        navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
       } else if (item.redirectionParams.gameType === "TOURNAMENT" && item.redirectionParams.subGameType) {
         navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType })
       } else if (item.redirectionParams.gameType === "FREEROLL" && item.redirectionParams.subGameType) {

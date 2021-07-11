@@ -1,13 +1,13 @@
-import * as React from 'react'
-import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './hand-detail.style'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { Text, View } from 'react-native'
+
 import { GenericErrorLottie, IconCard } from '@components'
-import { colors } from '@theme'
-import { HandSummaryProps } from '..'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { colors } from '@theme'
+
+import { styles } from './hand-detail.style'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -104,7 +104,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
         />
       </View>
 
-      {roundDetails.map(([roundName, roundInfo], index) => {
+      {roundDetails.map(([roundName, roundInfo]) => {
         if (!roundInfo || roundInfo.length === 0) return null
         return (
           <View key={roundName}>
@@ -121,7 +121,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
             </View>
             {roundInfo.map((infoRow, indexRow) => {
               const { backgroundColor, color } = getActionColorTheme(infoRow.userAction)
-              const isSelf = infoRow.username === store.AuthDetails.userNickname
+              const isSelf = infoRow.username === store.AuthStore.userNickname
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
                   <Text style={styles.EventText}>{infoRow.userPosition}</Text>
@@ -170,8 +170,8 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
             </View>
           </View>
         )}
-        {playerDetails.map((item, index) => {
-          const isSelf = item.username === store.AuthDetails.userNickname
+        {playerDetails.map((item) => {
+          const isSelf = item.username === store.AuthStore.userNickname
           return (
             <View key={item.username} style={styles.ItemContainer}>
               <View style={styles.ItemLeftBox} >

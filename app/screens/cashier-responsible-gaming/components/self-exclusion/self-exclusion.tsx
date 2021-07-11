@@ -1,12 +1,14 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity } from 'react-native'
-import { CardView, CustomPicker, DatePicker, PickerText } from '@components'
-import { styles } from './self-exclusion.styles'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
 import moment from 'moment'
-import { colors, fonts } from '@theme'
+
+import { CardView, CustomPicker, DatePicker, PickerText } from '@components'
+import { useStores } from '@models'
+import { colors } from '@theme'
 import { Device } from '@utils'
+
+import { styles } from './self-exclusion.styles'
 
 const CUSTOM = 'c'
 
@@ -17,7 +19,7 @@ const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
 
 interface SelfExclusionProps {}
 
-export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(props => {
+export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() => {
   const [date, setDate] = useState(new Date())
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
@@ -29,12 +31,11 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     updateSelectedOption,
     postPokerBreakData,
     updateCustomDate,
-    onCancelClick,
     isSelfExcluded,
-    uppdateSelfExclusionStatus
+    updateSelfExclusionStatus
   } = rootStore.ResponsibleGamingStore.pokerBreakStore
-  const authDetails = rootStore.AuthDetails
-  const items = pokerBreakOptionList.map(({ label, value }, index) => ({ label, value }))
+  const authDetails = rootStore.AuthStore
+  const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
   const onCloseSelectPicker = () => {
     setShowDatePicker(selectedOption.value === CUSTOM)
@@ -42,14 +43,13 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
 
   useEffect(() => {
     if (isSelfExcluded) {
-      uppdateSelfExclusionStatus(false)
+      updateSelfExclusionStatus(false)
       authDetails.logout()
     }
   }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
-    const i = index
-    const { label, value } = items?.[i] || {}
+    const { label, value } = items?.[index] || {}
     setIsDatePicked(label === CUSTOM)
     label && updateSelectedOption({ label, value })
     Device.isAndroid && setShowDatePicker(value === CUSTOM)
@@ -76,11 +76,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     updateSelectedOption(DEFAULT_OPTION)
   }
 
-  const onSunmit = () => {
+  const onSubmit = () => {
     postPokerBreakData('SelfExclusion')
   }
 
-  const valueToBeShown = { value: isDatePicked ? dateFormatToShown(date) : selectedOption.label, style: styles.InputStyle }
   const valueToBeTexted = () => {
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
@@ -110,7 +109,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
-        <TouchableOpacity onPress={onSunmit} style={styles.Button}>
+        <TouchableOpacity onPress={onSubmit} style={styles.Button}>
           <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
         </TouchableOpacity>
         <Text style={styles.FooterText}>

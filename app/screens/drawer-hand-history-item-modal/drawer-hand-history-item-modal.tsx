@@ -1,31 +1,26 @@
 import React, { FunctionComponent, useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CustomImage, OverlapCardHolder, ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './drawer-hand-history-item-modal.styles'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+
+import { CustomImage, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
+
+import { styles } from './drawer-hand-history-item-modal.styles'
 
 const ScreenId = 'HandHistoryModal'
 
 interface DrawerHandHistoryItemModalProps {}
 
-export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItemModalProps> = observer((props) => {
+export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItemModalProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { selectedHandIndex, getHandHistoryDetail, handsHistory } = rootStore.GamingHistoryStore
-  const {
-    handId,
-    startDateTime,
-    playerCards,
-    tableCards,
-    tableRitCards,
-    winLoss,
-    tableRit,
-  } = handsHistory.hands[selectedHandIndex]
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handsHistory.hands[selectedHandIndex]
 
   useEffect(() => { getHandHistoryDetail(ScreenId) }, [])
 
@@ -39,7 +34,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           </TouchableOpacity>
         }
       />
-      <View style={styles.ItemConatiner}>
+      <View style={styles.ItemContainer}>
         <View style={styles.ItemHeader}>
           <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
           <View style={styles.TimeContainer}>

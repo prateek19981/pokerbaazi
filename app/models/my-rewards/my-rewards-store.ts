@@ -1,9 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 
-import Achievement from './my-rewards/achievement'
-import Bonus from './my-rewards/bonus'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
@@ -55,7 +53,7 @@ export const MyRewardsModel = types
       } catch (err) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
         Sentry.log(`Fetch rewards store products: ${err}`)
@@ -70,7 +68,7 @@ export const MyRewardsModel = types
       } catch (err) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
         Sentry.log(`Fetch rewards store categories: ${err}`)
@@ -78,7 +76,7 @@ export const MyRewardsModel = types
       }
     }),
 
-    fetchRewardsStoreAddressModalStates: flow(function*(screenId: string, params) {
+    fetchRewardsStoreAddressModalStates: flow(function*(screenId: string) {
       try {
         const params = [
           { key: 'type', value: 'allowed' }
@@ -89,7 +87,7 @@ export const MyRewardsModel = types
         console.log("Error", err)
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
         Sentry.log(`Fetch rewards store states: ${err}`)
@@ -114,7 +112,7 @@ export const MyRewardsModel = types
         self.isLoading = false
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
         Sentry.log(`Fetch rewards store categories: ${err}`)
@@ -130,7 +128,7 @@ export const MyRewardsModel = types
       catch (err) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStatusBenifitDataFailed',
         }
         Sentry.log(`Fetch rewards status benifit data: ${err}`)
@@ -156,7 +154,7 @@ export const MyRewardsModel = types
       } catch (err) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getHistoryDetailsFailed',
         }
         Sentry.log(`Fetch rewards history transactions: ${err}`)
@@ -171,7 +169,7 @@ export const MyRewardsModel = types
       } catch (err) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getHistoryDetailsFailed',
         }
         Sentry.log(`Fetch rewards history categories: ${err}`)

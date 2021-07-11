@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
     marginVertical: 20
   } as ViewStyle,
 
-  ItemConatiner: {
+  ItemContainer: {
     marginHorizontal: 15,
     marginTop: 14
   } as ViewStyle,
 
-  FlatListConatiner: {
+  FlatListContainer: {
     paddingBottom: 20
   } as ViewStyle,
 

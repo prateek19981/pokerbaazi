@@ -11,9 +11,9 @@ import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 
-import { GameListType } from '../../models/constants'
 import { ListItem } from './components/list-item/list-item'
 import { styles } from './home-private-games.style'
+import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -67,7 +67,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async () => {
-    await store.HomePrivateGamesStore.fetch(GameListType.cashGame)
+    await store.HomePrivateGamesStore.fetch(GAME_LIST_TYPE.CASH_GAME)
   }).current
 
   const getTableList = async() => {
@@ -143,7 +143,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           lobbyId: item.lobbyId,
           serverUrl: item.serverUrl,
           gameId: item.gameId,
-          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }]
       }
     })

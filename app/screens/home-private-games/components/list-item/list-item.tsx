@@ -1,25 +1,18 @@
 import React, { memo } from 'react'
 import { Text, View, TouchableOpacity } from 'react-native'
+
 import { CardView, CustomImage } from '@components'
-import { styles } from './list-item.style'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+import { GameVariants } from '@constants'
+
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { ListItemProps } from './list-item.props'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { CashGameVariants } from '../../../../models/constants'
-import { translate } from '@translate'
+import { styles } from './list-item.style'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isTouchable = false, isPlaceholder, sharePrivateTable, modalShow, isShareableContent = true } = props
-  const {
-    id = 0,
-    gameId = 0,
-    coinType = 0,
-    bigBlind = 1,
-    smallBlind = 1,
-    playersCount = 0,
-    minBuyIn = 0,
-    gameTitle,
-  } = item
+  const { id = 0, gameId = 0, bigBlind = 1, smallBlind = 1, playersCount = 0, minBuyIn = 0 } = item
 
   const getContentValue = (item) => {
     if (item) {
@@ -95,7 +88,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{CashGameVariants[gameId]}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</Text>
         </View>
       )}
     </View>

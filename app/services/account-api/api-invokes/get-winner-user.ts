@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { getAvatarIcon, getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { types } from 'mobx-state-tree'
 
 const cache = {}
 const CACHE_AGE = 20 * 60
@@ -50,7 +49,7 @@ export class GetWinnersUser implements BaseApiHandler {
       tournamentsWon: data.tournament_won,
       tournamentsCashed: data.tournament_cashed,
       tournamentsPlayed: data.tournament_played,
-      recentAcitivities: data.recent_activities.map((item) => {
+      recentActivities: data.recent_activities.map((item) => {
         return {
           date: item.date,
           prize: item.prize,

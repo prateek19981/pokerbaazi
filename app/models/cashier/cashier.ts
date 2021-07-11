@@ -1,10 +1,9 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
-import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
-import { UserLoginType } from '../../services/account-api/network/api-types'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
+
+import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const CashierStore = types
@@ -26,7 +25,7 @@ const CashierStore = types
     isBalanceInitiallyFetched: false
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -51,7 +50,7 @@ const CashierStore = types
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const payload = [
           { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
         ]
@@ -60,14 +59,14 @@ const CashierStore = types
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           updateCashierBalance(data.msg.response.data)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         }
       } catch (error) {
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         Sentry.log(`Get cashier balances failed: ${error}`)
       }
     })
@@ -75,10 +74,10 @@ const CashierStore = types
     const claimPracticeChips = flow(function* (screenId: string) {
       try {
         self.isClaimingPracticeChips = true
-        const result = yield Api.claimPracticeChips()
+        yield Api.claimPracticeChips()
         showDialog(
           screenId,
-          DialogStateEnum.SUCCESS,
+          DIALOG_STATE.SUCCESS,
           'accountApi.practiceChipsClaimedHeader',
           'accountApi.practiceChipsClaimedMessage'
         )
@@ -89,13 +88,13 @@ const CashierStore = types
         if (error.code === 422095) {
           showDialog(
             screenId,
-            DialogStateEnum.FAILURE,
+            DIALOG_STATE.FAILURE,
             'accountApi.practiceChipsAlreadyClaimedHeader',
             'accountApi.practiceChipsAlreadyClaimedMessage',
             'accountApi.practiceChipsAlreadyClaimedNote'
           )
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
         }
         self.isClaimingPracticeChips = false
       }

@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  CVVSecureTextConteiner: {
+  CVVSecureTextContainer: {
     marginTop: 22,
     marginHorizontal: 10,
     flexDirection: 'row',
@@ -166,7 +166,7 @@ export const styles = StyleSheet.create({
     marginRight: 10
   } as ImageStyle,
 
-  MoreOptionWraper: {
+  MoreOptionWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

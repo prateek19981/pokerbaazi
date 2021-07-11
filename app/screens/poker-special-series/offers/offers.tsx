@@ -1,23 +1,15 @@
 import React, { useCallback } from 'react'
-import { Device, images, deeplinkNavigate } from '@utils'
-import { observer } from 'mobx-react-lite'
-import {
-  CardView,
-  CustomImage,
-  CustomSafeAreaView,
-  GenericErrorLottie,
-  LoadProgress,
-  ScreenHeader,
-  Button
-} from '@components'
-import { styles } from './offers.style'
 import { FlatList, Text, View, TouchableOpacity } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomImage, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Button, Tooltip, TinyCarousel } from '@components'
+import { Device, images, deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Tooltip } from '../../../components/tooltip/tooltip'
-import { useNavigation } from '@react-navigation/core'
-import { translate } from '../../../i18n'
-import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
+import { translate } from '@translate'
+
+import { styles } from './offers.style'
 
 const ITEM_HEIGHT = 125
 
@@ -31,7 +23,7 @@ export interface SpecialSeriesOffersProps {}
 export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const offers = tabsInfo?.offers
   const { personalInformation } = store.UserStore
 
@@ -39,17 +31,17 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const MAIN_BANNER_WIDTH = Device.screenWidth
   const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
-  const applyForCoupan = (offer) => {
-    store.PaymentStore.updateMinDepositForApplyiedCode(Number(offer.minimumDeposit))
+  const applyForCoupon = (offer) => {
+    store.PaymentStore.updateMinDepositForAppliedCode(Number(offer.minimumDeposit))
     store.PaymentStore.updateAppliedDepositCode(offer.offerName)
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash', { coupanApplied: true })
+      navigation.navigate('CashierAddCash', { couponApplied: true })
     } else {
       navigation.navigate('CashierAddName')
     }
   }
 
-  const renderItem = useCallback((item, index) => {
+  const renderItem = useCallback((item) => {
     const renderPopover = () => (
       <View style={styles.DropDownContentContainer}>
         <View style={styles.DropDownItem1}>
@@ -130,7 +122,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
                     ...styles.ApplyButton,
                     borderColor: colors.palette.black00,
                   }}
-                  onPress={() => applyForCoupan(item)}
+                  onPress={() => applyForCoupon(item)}
                 />
               </View>
             </View>

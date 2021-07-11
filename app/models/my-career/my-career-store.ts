@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { DialogStateEnum, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 const myCareerStore = types
   .model('myCareerStore', {
@@ -19,7 +19,7 @@ const myCareerStore = types
   }))
   .actions((self) => {
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -42,12 +42,12 @@ const myCareerStore = types
         self.noStatisticFound = [121, 103].includes(error.code)
         if (!noToaster) {
           if (error.code === 121) {
-            showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
+            showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
           } else {
             Sentry.log(`Get my career stats: ${error}`)
             self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
-              status: SnackbarStatusEnum.ERROR,
+              status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.getMyCareerStatsFailed'
             })
           }

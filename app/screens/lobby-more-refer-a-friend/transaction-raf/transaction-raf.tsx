@@ -1,15 +1,16 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './transaction-raf.styles'
+import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { images } from '@utils'
 import moment from 'moment'
-import { translate } from '../../../i18n'
+import { translate } from '@translate'
+
+import { styles } from './transaction-raf.styles'
 
 const ANIMATION_DURATION = 250
 
@@ -88,7 +89,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
                 useNativeDriver: false,
                 toValue: 0,
               }).start()
-              buttons[i].check[1](v => false)
+              buttons[i].check[1](() => false)
             }
           })
         }
@@ -120,16 +121,12 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
   )
 })
 
-export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
+export const Transactions: React.FunctionComponent<TransactionsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [active, setActive] = useState(false)
-  const { fetchReferralTransaction, referralTransacion, isTransactionlistLoad } = store.ReferralStore
-  const selectedTransaction = useRef(null)
-  const transData = referralTransacion
+  const { fetchReferralTransaction, referralTransaction } = store.ReferralStore
 
   /**
    * Will show error for given key thrown by API call
@@ -150,7 +147,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     setRefreshing(false)
   }
 
-  const renderItem = useCallback((item, index) => {
+  const renderItem = useCallback((item) => {
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.textContainer}>
@@ -198,7 +195,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             <FlatList
               onRefresh={onRefresh}
               refreshing={refreshing}
-              data={transData}
+              data={referralTransaction}
               getItemLayout={getItemLayout}
               renderItem={({ item, index }) => renderItem(item, index)}
               keyExtractor={(item, index) => String(index)}

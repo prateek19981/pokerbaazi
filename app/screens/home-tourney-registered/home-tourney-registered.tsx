@@ -9,7 +9,7 @@ import { translate } from '@translate'
 import { AppHaptics, images } from '@utils'
 
 import { styles } from './home-tourney-registered.style'
-import { LobbyType } from '../../models/constants'
+import { LOBBY_TYPE } from '@constants'
 import { SngListItem } from '../home-sit-and-go/components/sng-list-item/sng-list-item'
 
 export interface TourneyRegisteredProps {
@@ -30,7 +30,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const navigation = useNavigation()
   const lobbyType = props.route.params.lobbyType
   const store = useStores()
-  const isSng = lobbyType === LobbyType.sng
+  const isSng = lobbyType === LOBBY_TYPE.SNG
   const { isRegisteredTourneyLoading, registeredTourneyList, showTourneyLoader } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)

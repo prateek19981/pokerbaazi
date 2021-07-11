@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
-import { translate } from '../../../../i18n'
 import { colors } from '@theme'
 import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
+import { GameVariants } from '@constants'
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
@@ -52,7 +52,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       } else {
         timerInfo.current.setNativeProps({ display: 'none' })
         gameInfoRef.current.setNativeProps({ display: 'none' })
-        gameNameRef.current.setNativeProps({ text: `${translate(`gameVariants.variant-${gameId}`)} - ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)}${gameRitAllowed ? ' (RIT)' : ''}` })
+        gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)}${gameRitAllowed ? ' (RIT)' : ''}` })
       }
     }).current
 

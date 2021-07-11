@@ -104,7 +104,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular
   } as TextStyle,
 
-  UserGameCareerContainter: {
+  UserGameCareerContainer: {
     paddingHorizontal: 4,
     paddingVertical: 3,
     marginTop: 15

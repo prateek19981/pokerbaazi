@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  Wrappper: {
+  Wrapper: {
     paddingHorizontal: 15
   } as ViewStyle,
 

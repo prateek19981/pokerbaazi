@@ -6,7 +6,7 @@ import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
 import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {

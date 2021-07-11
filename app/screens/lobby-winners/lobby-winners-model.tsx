@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, IconAvatar, LoadProgress, Header } from '../../components'
+import { CardView, Header, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './lobby-winners-model.styles'
@@ -12,7 +12,7 @@ import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import moment from 'moment'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage } from '@components'
 
 export interface LobbyWinnersModalProps {
   route: {
@@ -25,7 +25,7 @@ export interface LobbyWinnersModalProps {
 
 export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer(({ route }) => {
   const store = useStores()
-  const { userData, fetchUserDetails, isuserDetailLoading } = store.WinnersStore
+  const { userData, fetchUserDetails, isUserDetailLoading } = store.WinnersStore
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
   const userName = route.params.userName
@@ -60,7 +60,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
     </View>
   )
 
-  const renderItem = useCallback(() => {
+  const UserInfo = useCallback(() => {
     return (
       <View style={styles.MainContainer}>
         <View>
@@ -95,7 +95,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
           <View style={styles.InnerHeadingView}>
             <Text style={styles.LeaderboardName}>Tournament Stats</Text>
           </View>
-          <CardView style={styles.UserGameCareerContainter}>
+          <CardView style={styles.UserGameCareerContainer}>
             {statsInfo.map((row, rowIndex) => {
               return (
                 <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
@@ -122,12 +122,12 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
           </CardView>
           <View style={styles.RecentActivityContainer}>
             <Text style={[styles.LeaderboardName, styles.MB15]}>Recent Tournament Activity</Text>
-            {userData.recentAcitivities.length === 0 ? (
+            {userData.recentActivities.length === 0 ? (
               <View style={styles.NoActivity}>
                 <Text>no recent activity found for the user</Text>
               </View>
             ) : (
-              userData.recentAcitivities.map((item, i) => (
+              userData.recentActivities.map((item, i) => (
                 <CardView key={i} style={styles.RecentActivityCardContainer}>
                   <View>
                     <View style={styles.RecentActivityCardTop}>
@@ -161,9 +161,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
         </ScrollView>
       </View>
     )
-  }, [isuserDetailLoading])
-
-  const UserInfo = renderItem
+  }, [isUserDetailLoading])
 
   return (
     <View style={styles.ModalContainer}>
@@ -172,7 +170,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
         centerComponent={getCenterComponent()}
         containerStyle={styles.HeaderContainer}
       />
-      {isuserDetailLoading ? <LoadProgress visible={true} /> : <UserInfo />}
+      {isUserDetailLoading ? <LoadProgress visible={true} /> : <UserInfo />}
     </View>
   )
 })

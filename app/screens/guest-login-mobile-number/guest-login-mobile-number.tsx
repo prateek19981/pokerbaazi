@@ -1,13 +1,12 @@
-import * as React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-
-import { styles } from './guest-login-mobile-number.styles'
-import { countryCode, Device, validate } from '@utils'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { countryCode, Device, validate } from '@utils'
+
 import { useLoginMobile } from './guest-login-mobile-number-hook'
+import { styles } from './guest-login-mobile-number.styles'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -29,21 +28,9 @@ const signInConstraints = {
 
 export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberProps> = observer((props) => {
 
-  const store = useStores()
   const { isLoading, submitDetails } = useLoginMobile()
-  const authDetails = store.AuthDetails
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
-
-  // TODO: Need to prefill last login mobile number
-  // useEffect(() => {
-  //   (async () => {
-  //     const username = await authDetails.getLastUsername()
-  //     setEmailMobileUsername(username || '')
-  //   })()
-  //   return () => {
-  //   }
-  // }, [authDetails])
 
   const onSubmit = async () => {
     Keyboard.dismiss()

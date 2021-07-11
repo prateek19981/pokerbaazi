@@ -1,31 +1,20 @@
-import React, {
-  memo,
-  forwardRef,
-  Ref,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  MutableRefObject,
-} from 'react'
+import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 
-import { useStores } from '@models'
-import { IconCard, Loader, LottieView, CustomImage, AnimatedFastImage } from '@components'
+import { IconCard, LottieView, CustomImage, AnimatedFastImage } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { translate } from '../../../../i18n'
+import { GameVariants } from '@constants'
 
+import loader from './assets/table-tab-loader.json'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import loader from './assets/table-tab-loader.json'
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 interface TabsInfoRef {
   active: boolean
-  visiblity: Animated.Value
+  visibility: Animated.Value
   highlightOpacity: Animated.AnimatedInterpolation
   turnIndicatorOpacity: Animated.Value
   cardsOpacity: Animated.Value
@@ -43,21 +32,16 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     animationDuration = 200,
     openTables = [],
     position,
-    onActiveScreenChange,
     absolutePosition,
-    updateIndex
   } = props
-
-  const store = useStores()
 
   const activeTabsCount = useRef(0)
   const positionAnimationEnabled = useRef(new Animated.Value(1)).current
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
   const tabCards = new Array(5).fill('')
   const tabsRange = new Array(maximumTabs).fill(0).map((_, i) => i)
   const tabsInfo = useRef<TabsInfoRef[]>(tabsRange.map((tabIndex) => ({
     active: false,
-    visiblity: new Animated.Value(openTables.length > tabIndex ? 1 : 0),
+    visibility: new Animated.Value(openTables.length > tabIndex ? 1 : 0),
     highlightOpacity: position.interpolate({ inputRange: tabsRange, outputRange: tabsRange.map(i => i === tabIndex ? 1 : 0) }),
     turnIndicatorOpacity: new Animated.Value(0),
     cardsOpacity: new Animated.Value(0),
@@ -68,7 +52,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }))).current
 
   const joinSimilarInfo = useRef({
-    visiblity: new Animated.Value(1),
+    visibility: new Animated.Value(1),
     highlightOpacity: new Animated.Value(0),
     translation: new Animated.Value(0),
   }).current
@@ -81,7 +65,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       if (duration) {
         positionAnimationEnabled.setValue(0)
         Animated.timing(
-          tabsInfo[activeTabsCount.current].visiblity,
+          tabsInfo[activeTabsCount.current].visibility,
           {
             toValue: 1,
             duration,
@@ -91,7 +75,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           positionAnimationEnabled.setValue(1)
         })
       } else {
-        tabsInfo[activeTabsCount.current].visiblity.setValue(1)
+        tabsInfo[activeTabsCount.current].visibility.setValue(1)
       }
       tabsInfo[activeTabsCount.current].active = true
       activeTabsCount.current++
@@ -131,7 +115,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       tabsInfo[index].active = false
       if (duration) {
         Animated.timing(
-          tabsInfo[index].visiblity,
+          tabsInfo[index].visibility,
           {
             toValue: 0,
             duration,
@@ -139,7 +123,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
             useNativeDriver: true
           }).start()
       } else {
-        tabsInfo[index].visiblity.setValue(0)
+        tabsInfo[index].visibility.setValue(0)
       }
       activeTabsCount.current--
     }
@@ -201,7 +185,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
       tabInfo.gameId = gameId
-      tabInfo.tabTitleRef.setNativeProps({ text: translate(`gameVariants.variant-${gameId}`).toUpperCase() })
+      tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
       tabInfo.tabCardsRef.forEach(card => card.setNativeProps({ style: gameId === 1 ? styles.TabCard : styles.TabCardPLO }))
     }
   }).current
@@ -237,10 +221,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
             style={[
               styles.PokerTableTabsButton,
               {
-                opacity: tabInfo.visiblity,
+                opacity: tabInfo.visibility,
                 transform: [
-                  { scale: tabInfo.visiblity },
-                  { translateX: index === 0 ? Animated.multiply(Animated.subtract(1, tabsInfo[1].visiblity), 39 * Device.tableScale) : 0 }
+                  { scale: tabInfo.visibility },
+                  { translateX: index === 0 ? Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), 39 * Device.tableScale) : 0 }
                 ]
               },
             ]}
@@ -301,10 +285,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         style={[
           styles.JoinSimilarTableTabButton,
           {
-            opacity: Animated.subtract(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity),
+            opacity: Animated.subtract(joinSimilarInfo.visibility, tabsInfo[tabsInfo.length - 1].visibility),
             transform: [
-              { scale: Animated.subtract(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity) },
-              { translateX: Animated.multiply(Animated.subtract(1, tabsInfo[1].visiblity), -39 * Device.tableScale) }
+              { scale: Animated.subtract(joinSimilarInfo.visibility, tabsInfo[tabsInfo.length - 1].visibility) },
+              { translateX: Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), -39 * Device.tableScale) }
             ]
           },
         ]}

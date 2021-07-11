@@ -5,10 +5,9 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
-import { CashGameLobbyType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { translate } from '../../i18n'
+import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
+import { translate } from '@translate'
 import { Sentry } from '@services'
 
 const ITEM_HEIGHT = 44
@@ -103,7 +102,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
-    isPLO.current = [CashGameLobbyType['5 PLO'], CashGameLobbyType['PLO']].includes(store.PokerTables.activeTable.gameId)
+    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable.gameId)
 
     if (tableSettingsRef.current) {
       if (tableSettingsRef.current.settingOptions) {

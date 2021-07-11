@@ -8,10 +8,10 @@ import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
-  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const { apiError, apiStatus, creds, setCreds } = useSignInCred()
-  const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const store = useStores()
+  const { addSnackbar } = store.ToasterStore
   const navigation = useNavigation()
 
   useEffect(() => {
@@ -19,15 +19,15 @@ export const useLoginCredentials = () => {
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
-        const isLoginSuccess = await rootStore.AuthDetails.login()
+        const isLoginSuccess = await store.AuthStore.login()
         if (isLoginSuccess) {
-          await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+          await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
         }
-        if (!unmounted) setIsloading(false)
+        if (!unmounted) setLoading(false)
       } else if (apiStatus && typeof apiStatus === 'object') {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-          setIsloading(false)
+          setLoading(false)
           navigation.navigate('GuestOneTimePassword', {
             creds,
             apiStatus,
@@ -36,7 +36,7 @@ export const useLoginCredentials = () => {
             mfaType: MfaType.CustomMfa,
           })
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          setIsloading(false)
+          setLoading(false)
           navigation.navigate('GuestOneTimePassword', {
             creds,
             apiStatus,
@@ -67,11 +67,11 @@ export const useLoginCredentials = () => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const submitDetails = async (emailUsername: string, password: string) => {
-    setIsloading(true)
+    setLoading(true)
     let keyType: 'email' | 'username'
     if (isEmail(emailUsername)) {
       keyType = 'email'

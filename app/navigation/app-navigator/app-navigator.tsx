@@ -281,7 +281,7 @@ const GuestStackNavigator = observer((props) => {
   const store = useStores()
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      {store.AuthDetails.autoLogout && (
+      {store.AuthStore.autoLogout && (
         <GuestStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
       <GuestStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
@@ -305,7 +305,7 @@ const MainStackNavigator = observer((props) => {
   const store = useStores()
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      {!store.AuthDetails.isLoggedIn ? (
+      {!store.AuthStore.isLoggedIn ? (
         <MainStack.Screen name="GuestStack" component={GuestStackNavigator} options={styles.fadeScreenConfig}/>
       ) : (
         <MainStack.Screen name="SwitchTabs" component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>

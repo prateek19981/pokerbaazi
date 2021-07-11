@@ -8,20 +8,20 @@ import { useForgetPassword } from '../../services/firebase-oauth/react-hooks/for
 import { translate } from '@translate'
 
 export const useResetPassword = () => {
-  const [isLoading, setIsloading] = useState<boolean>(false)
-  const { apiError, apiStatus, creds, setCreds } = useForgetPassword()
-  const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const { apiError, apiStatus, setCreds } = useForgetPassword()
+  const store = useStores()
+  const { addSnackbar } = store.ToasterStore
   const navigation = useNavigation()
 
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      setIsloading(false)
+      setLoading(false)
       if (apiStatus) {
         if (typeof apiStatus === 'boolean') {
           navigation.navigate('GuestResetPasswordSuccess')
-          if (!unmounted) setIsloading(false)
+          if (!unmounted) setLoading(false)
         } else {
           addSnackbar('Password reset failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
@@ -42,11 +42,11 @@ export const useResetPassword = () => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const submitDetails = async (uuid, password, otp) => {
-    setIsloading(true)
+    setLoading(true)
     const signInParams = await getSignInParams()
     setCreds({
       uuid,

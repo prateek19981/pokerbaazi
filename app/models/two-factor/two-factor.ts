@@ -1,5 +1,5 @@
 import { types, flow } from 'mobx-state-tree'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
@@ -12,14 +12,14 @@ const TwoFactorStore = types.model('TwoFactorModel', {
 
   const getTwoStepVerificationStatus = flow(function* (screenId: string) {
     try {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
       const data = yield Api.getTwoStepVerificationStatus()
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
       self.twoStepStatus = data.status
     } catch (error) {
       const snackbarData = {
         id: screenId,
-        status: SnackbarStatusEnum.ERROR,
+        status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.getTwoStepStatusFailed',
       }
       Sentry.log(`Get two step verification status: ${{ error: snackbarData }}`)
@@ -36,7 +36,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
 
   const updateTwoStepVerificationStatus = flow(function* (screenId: string, payload, callback: Function) {
     try {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const reqParams = {
         ...payload
       }
@@ -46,13 +46,13 @@ const TwoFactorStore = types.model('TwoFactorModel', {
       self.twoStepStatus = data.status === 'enabled' ? 2 : 0
       self.rootStore.ToasterStore.showSnackbar({
         id: screenId,
-        status: SnackbarStatusEnum.SUCCESS,
+        status: SNACKBAR_STATUS.SUCCESS,
         error: 'accountApi.updateTwoStepVerificationStatusSuccess',
       })
     } catch (error) {
       const snackbarData = {
         id: screenId,
-        status: SnackbarStatusEnum.ERROR,
+        status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.updateTwoStepVerificationStatusFailed',
       }
       if (error.code === 422006) {

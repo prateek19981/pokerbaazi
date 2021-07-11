@@ -47,7 +47,7 @@ export const PaymentStoreData = {
   selectedPaymentMethodId: '',
   amount: 0,
   appliedDepositCode: '',
-  minDepositForApplyiedCode: 0,
+  minDepositForAppliedCode: 0,
   newCard: card,
   paymentUrl: '',
   selectedCardCvv: '',

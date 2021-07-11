@@ -26,7 +26,6 @@ import { GamingHistoryData } from '../gaming-history/gaming-history-data'
 import { LockedAmountModel } from '../locked-amount'
 import { LockedAmountStoreData } from '../locked-amount/locked-amount-store-data'
 import { MyRewardsModel } from '../my-rewards'
-import { MyRewardsData } from '../my-rewards/my-rewards-data'
 import { PaymentModel } from '../payment'
 import { PaymentStoreData } from '../payment/payment-store-data'
 import { PokerInsuranceModel } from '../poker-insurance'
@@ -71,7 +70,7 @@ const rootStoreProps = {
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
 
-  AuthDetails: types.optional(AuthStoreModel, {}),
+  AuthStore: types.optional(AuthStoreModel, {}),
   UserStore: types.optional(UserModel, UserStoreData),
 
   HomeTourneysListStore: types.optional(HomeTourneyListModel, {}),
@@ -175,8 +174,8 @@ const rootNavStateActions = (self) => {
       yield self.resetNavState()
 
       // Clearing auth details only if user is logged out
-      if (!self.AuthDetails.isLoggedIn) {
-        yield self.AuthDetails.reset(true, self.AuthDetails.autoLogout)
+      if (!self.AuthStore.isLoggedIn) {
+        yield self.AuthStore.reset(true, self.AuthStore.autoLogout)
       }
     }),
 
@@ -189,7 +188,7 @@ const rootNavStateActions = (self) => {
           stack = self.NavigationState.state
         }
         const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
-        if ((self.AuthDetails.isLoggedIn && guestStack) || (!self.AuthDetails.isLoggedIn && !guestStack)) {
+        if ((self.AuthStore.isLoggedIn && guestStack) || (!self.AuthStore.isLoggedIn && !guestStack)) {
           self.NavigationState = { state: null }
         }
       }

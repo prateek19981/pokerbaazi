@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react'
-import { StyleSheet, View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity } from 'react-native'
+
 import { CardView, Filter, LoadProgress } from '@components'
-import { styles } from './cash-games-style'
-import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { DialogStateEnum } from '../../../../models/constants'
+
+import { DIALOG_STATE } from '@constants'
+import { CircleProgress, HorizontalProgress, StackedProgress } from '../progress/progress'
+import { styles } from './cash-games-style'
 
 const ScreenId = 'MyCareer.CashGame'
 const filters = [
@@ -19,7 +21,7 @@ const filters = [
 export const CashGames = observer(() => {
   const rootStore = useStores()
   const { getMyCareerStats, isStatsLoading, showDialog, data, setFilter, filter } = rootStore.MyCareerStore
-  const { userId } = rootStore.AuthDetails
+  const { userId } = rootStore.AuthStore
   const payload = {
     gameType: 'cash',
     userId: [userId],
@@ -44,43 +46,43 @@ export const CashGames = observer(() => {
   }, [])
 
   const openVPIPModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
   }
 
   const openPFRModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
   }
 
   const openWSDModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
   }
 
   const openWTSDModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
   }
 
   const openStealModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.stealHeader', 'accountApi.stealMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.stealHeader', 'accountApi.stealMessage')
   }
 
   const openCheckRaiseModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
   }
 
   const openThreeBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.threeBetHeader', 'accountApi.threeBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.threeBetHeader', 'accountApi.threeBetMessage')
   }
 
   const openFoldToThreeBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
   }
 
   const openCBetModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.cBetHeader', 'accountApi.cBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.cBetHeader', 'accountApi.cBetMessage')
   }
 
   const openFoldToCModal = () => {
-    showDialog(ScreenId, DialogStateEnum.NONE, 'accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
+    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
   }
 
   const BetInfo = [
@@ -118,7 +120,7 @@ export const CashGames = observer(() => {
             onChange={(item) => { item && setFilter(ScreenId, item.id) }}
             filterList={filters}
           />
-          <View style={styles.Wrappper}>
+          <View style={styles.Wrapper}>
             <CardView style={styles.CircularProgressContainer}>
               <CircleProgress
                 VPIPProgressColor={colors.palette.red06}
@@ -180,7 +182,7 @@ export const CashGames = observer(() => {
                   <Text style={styles.ProgressText}>{steal}%</Text>
                   <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal}/>
                 </View>
-                <HorizontalPropgress
+                <HorizontalProgress
                   inactiveProgressColor={colors.palette.grey3E3}
                   progressColor={colors.palette.blue67}
                   progress={steal}
@@ -193,7 +195,7 @@ export const CashGames = observer(() => {
                   <Text style={styles.ProgressText}>{checkRaise}%</Text>
                   <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal}/>
                 </View>
-                <HorizontalPropgress
+                <HorizontalProgress
                   inactiveProgressColor={colors.palette.grey3E3}
                   progressColor={colors.palette.blue67}
                   progress={checkRaise}

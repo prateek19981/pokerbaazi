@@ -79,7 +79,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
       )}
 
       {playerDetails.map((item) => {
-        const isSelf = item.username === store.AuthDetails.userNickname
+        const isSelf = item.username === store.AuthStore.userNickname
         return (
           <View key={item.username} style={styles.ItemContainer}>
             <View style={styles.ItemLeftBox} >

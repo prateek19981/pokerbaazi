@@ -3,7 +3,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { Details, Entries, Prize, Tables } from '../../screens/home-tourney-details/components'
 import { styles } from './home-tourney-details-navigator.styles'
 import { colors } from '@theme'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage } from '@components'
 import { images } from '@utils'
 import { TourneyType } from '@constants'
 

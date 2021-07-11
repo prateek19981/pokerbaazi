@@ -1,13 +1,12 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import toLower from 'lodash/toLower'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './filter-buttons.styles'
-
 import { AnimatedButton } from './animated-button'
-import { LobbyType } from '../../../../models/constants'
+import { LOBBY_TYPE } from '@constants'
+
+import { styles } from './filter-buttons.styles'
 
 const filters = [
   { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
@@ -25,7 +24,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const { filterDetails } = props
   const navigation = useNavigation()
   const activeButton = useRef(new Animated.Value(0)).current
-  const buttons = useRef(filters.map(el => new Animated.Value(0))).current
+  const buttons = useRef(filters.map(() => new Animated.Value(0))).current
   const getFilterPrams = (filter) => ({ key: filter.key, value: filterDetails[filter.key] })
   const filterValues = filters.map(getFilterPrams)
 
@@ -39,7 +38,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
     if (key === 'mySng') {
-      navigation.navigate('HomeTourneyRegistered', { lobbyType: LobbyType.sng, uri: '' })
+      navigation.navigate('HomeTourneyRegistered', { lobbyType: LOBBY_TYPE.SNG, uri: '' })
       return
     }
 

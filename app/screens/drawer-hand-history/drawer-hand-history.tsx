@@ -1,22 +1,24 @@
-import * as React from 'react'
+import React from 'react'
 import { TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { DialogStateEnum } from '../../models/constants'
+import { DIALOG_STATE } from '@constants'
+
 import { DrawerHandHistoryTopNavigator } from '../../navigation/drawer-hand-history-navigator'
 
-const ScreenID = 'Drawrer.HandHistory'
+const ScreenID = 'Drawer.HandHistory'
 
 export interface HandHistoryProps {}
 
-export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = observer((props) => {
+export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = observer(() => {
   const rootStore = useStores()
   const { showDialog } = rootStore.GamingHistoryStore
 
   const openDialog = () => {
-    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')
+    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')
   }
 
   return (

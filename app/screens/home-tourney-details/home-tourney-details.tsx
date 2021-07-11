@@ -8,7 +8,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS } from '@constants'
+import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants } from '@constants'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
@@ -79,7 +79,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   useFocusEffect(useCallback(() => {
     const userBalanceHandler = async() => {
       if (!unsubscribeBalance.current) {
-        unsubscribeBalance.current = await store.AuthDetails.getUserBalance()
+        unsubscribeBalance.current = await store.AuthStore.getUserBalance()
       }
     }
     userBalanceHandler().then()
@@ -126,7 +126,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           lobbyId: table.lobbyId,
           serverUrl: table.serverUrl,
           gameId: table.gameId,
-          gameTitle: table.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : ''
+          gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
         }]
       }
     })
@@ -141,7 +141,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
-        const tableInfo = await store.HomeTourneysDetails.joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthDetails.userNickname)
+        const tableInfo = await store.HomeTourneysDetails.joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthStore.userNickname)
         if (tableInfo) navigateToTableNavigator(tableInfo)
         break
       }

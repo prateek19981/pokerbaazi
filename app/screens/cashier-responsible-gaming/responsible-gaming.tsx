@@ -1,19 +1,19 @@
-import * as React from 'react'
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { colors, Icon } from '@theme'
+
 import { ScreenHeader } from '@components'
-// import { styles } from './components/'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { DialogStateEnum } from '../../models/constants'
+import { DIALOG_STATE } from '@constants'
+
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 
 const ScreenID = 'ResponsibleGaming'
 
 export interface ResponsibleGamingProps {}
 
-export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(props => {
+export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(() => {
   const rootStore = useStores()
   const { getTableLimitData, showDialog } = rootStore.ResponsibleGamingStore.tableLimitStore
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.pokerBreakStore
@@ -24,7 +24,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.responsibleGamingInfoHeader', 'accountApi.responsibleGamingInfoMessage')
+    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.responsibleGamingInfoHeader', 'accountApi.responsibleGamingInfoMessage')
   }
 
   return (

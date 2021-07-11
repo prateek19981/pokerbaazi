@@ -5,7 +5,7 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-stats.styles'
 import { GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
 
@@ -55,9 +55,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     flopSeenOther = 0,
     noShowDown = 0,
     numberOfPlayedHands = 0,
-    profit = 0,
     showDown = 0,
-    wonHands = 0,
   } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
@@ -200,23 +198,23 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
                     <View style={styles.CheckBox}>
                       <View style={styles.SB}>
                         <View style={styles.ContentSB}/>
-                        <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
+                        <Text style={styles.PieChartDescriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
                       </View>
                       <View style={styles.SB}>
                         <View style={styles.ContentSB}/>
-                        <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown ?? '-'}</Text>
+                        <Text style={styles.PieChartDescriptionText}>Showdown : {showDown ?? '-'}</Text>
                       </View>
                       <View style={styles.SB}>
                         <View style={styles.ContentBB}/>
-                        <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
+                        <Text style={styles.PieChartDescriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
                       </View>
                       <View style={styles.SB}>
                         <View style={styles.ContentBB}/>
-                        <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
+                        <Text style={styles.PieChartDescriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
                       </View>
                       <View style={styles.SB}>
                         <View style={styles.ContentOthers}/>
-                        <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther ?? '-'}</Text>
+                        <Text style={styles.PieChartDescriptionText}>Others : {flopSeenOther ?? '-'}</Text>
                       </View>
                     </View>
                     <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
@@ -322,7 +320,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   return (
     <PokerModalStatsComponent
       ref={gameStatsModalRef}
-      username={store.AuthDetails.userNickname}
+      username={store.AuthStore.userNickname}
       userStats={data.gameStats}
       profitLossData={data.userProfitLossList}
       isSeated={data.userSeated}

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { View } from 'react-native'
 
 import { HighlightActiveTableProps } from './icon-highlist-active-table.props'
-import { CustomImage } from '../custom-image/custom-image'
+import { CustomImage } from '../custom-image'
 import { images } from '@utils'
 import { styles } from './icon-highlist-active-table.style'
 

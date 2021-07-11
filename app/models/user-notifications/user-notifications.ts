@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
@@ -16,7 +16,7 @@ const UserNotificationsStore = types
     totalRecords: 0
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
       self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
     }
 
@@ -73,7 +73,7 @@ const UserNotificationsStore = types
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
         Sentry.log(`Clear notifications error: ${{ ErrorOnClearingNotifications: snackbarData }}`)
@@ -87,12 +87,12 @@ const UserNotificationsStore = types
           const params = {
             'notification_user_ids': data,
           }
-          const resData = yield Api.markUserNotificationsRead(params)
+          yield Api.markUserNotificationsRead(params)
         }
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
         Sentry.log(`Mark notification read: ${{ ErrorOnMarkingNotifications: snackbarData }}`)
@@ -110,7 +110,7 @@ const UserNotificationsStore = types
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false
@@ -122,7 +122,7 @@ const UserNotificationsStore = types
     const getNotifications = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
           { key: 'limit', value: limit }
@@ -136,14 +136,14 @@ const UserNotificationsStore = types
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
-            status: SnackbarStatusEnum.ERROR,
+            status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.userNotificationsFailed',
           })
         }
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.userNotificationsFailed',
         }
         self.isLoading = false

@@ -3,7 +3,7 @@ import { types, flow } from 'mobx-state-tree'
 import { PromoCard } from './promo-card'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarStatusEnum } from '../constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
@@ -58,14 +58,14 @@ const PromoCardStore = types
           withAuth: withAuth,
         }
         self.isPromoCodesLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getPromoCards(payload)
         // updatePromoCards(data.msg)
         updatePromoCards(data.msg, codeType)
         self.isPromoCodesLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
-        const snackbarData = { id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPromoCodesFailed' }
+        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false
         Sentry.log(`Get error in promo code: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
@@ -80,15 +80,15 @@ const PromoCardStore = types
     const getAllPromoCodes = flow(function* (screenId: string) {
       try {
         self.isAllPromoCodesLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getAllPromoCards()
         updateAllPromoCards(data.msg)
         self.isAllPromoCodesLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
-          status: SnackbarStatusEnum.ERROR,
+          status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getAllPromoCodesFailed',
         }
         self.isAllPromoCodesLoading = false

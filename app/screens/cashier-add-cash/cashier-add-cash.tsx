@@ -1,22 +1,20 @@
-import * as React from 'react'
-import { useCallback, useEffect, useState } from 'react'
-import { Keyboard, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './cashier-add-cash.styles'
-import OfferIcon from './assets/offer-icon.svg'
-import LockIcon from './assets/lock-icon.svg'
+import React, { useCallback, useEffect, useState } from 'react'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel } from '../../components'
-import { colors, Icon } from '@theme'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
 import moment from 'moment'
+import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+
 import Coin from './assets/coin.svg'
 import Ticket from './assets/ticket.svg'
 
+import { styles } from './cashier-add-cash.styles'
+
 const ScreenId = 'Cashier.AddCash'
-const { Carousel, Pagination } = RNSnapCarousel
 
 export interface LobbyAddCashScreenProps {
   route
@@ -25,10 +23,9 @@ export interface LobbyAddCashScreenProps {
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
   const [value, onChangeText] = useState('')
   const [defaultValue, pushDefaultValue] = useState('')
-  const [couponApplied, setCoupon] = useState(true)
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
-  const coupanApplied = route.params?.coupanApplied
+  const couponApplied = route.params?.couponApplied
   const goBackRouteParams = route.params?.goBackRouteParams
   const store = useStores()
   const {
@@ -40,11 +37,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     isDepositValid,
     updateIsDepositValid,
     setError,
-    updateMinDepositForApplyiedCode,
-    minDepositForApplyiedCode
+    updateMinDepositForAppliedCode,
+    minDepositForAppliedCode
   } = store.PaymentStore
 
-  const { kycRemainingSteps, isLoadingProfileDetails } = store.UserStore
+  const { kycRemainingSteps } = store.UserStore
 
   const {
     totalBalance,
@@ -58,7 +55,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     (async () => {
       await getPromoCodes(ScreenId, 'other_offers', true)
     })()
-    if (!coupanApplied) {
+    if (!couponApplied) {
       updateAppliedDepositCode(null)
     }
   }, [])
@@ -77,7 +74,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       }
       navigation.navigate(goBackRoute, goBackRouteParams)
     }
-    if (coupanApplied) {
+    if (couponApplied) {
       updateAppliedDepositCode(null)
     }
     navigation.goBack()
@@ -86,8 +83,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const onAddCash = () => {
     Keyboard.dismiss()
     updateDepositAmount(parseInt(value))
-    if (+value < minimumDeposit || +value < minDepositForApplyiedCode) {
-      setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForApplyiedCode, minimumDeposit) })
+    if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
+      setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) })
     } else {
       validateDepositAmount(ScreenId)
     }
@@ -181,7 +178,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const goToOffers = () => { navigation.push('CashierOffers') }
-  const goToDeopsitLimits = () => { navigation.navigate('ResponsibleGaming') }
+  const goToDepositLimits = () => { navigation.navigate('ResponsibleGaming') }
 
   const offersAndPromotionsCard = () => {
     return (
@@ -204,7 +201,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToDeopsitLimits}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToDepositLimits}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
             <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
@@ -231,12 +228,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
           <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
         </View>
-        <View style={styles.ApplyButtonWapper}>
+        <View style={styles.ApplyButtonWrapper}>
           <View style={styles.PromoCodeWrapper}>
             <Text style={styles.CodeText}>{code}</Text>
           </View>
           <TouchableOpacity style={styles.ApplyButton} onPress={() => {
-            updateMinDepositForApplyiedCode(minDeposit)
+            updateMinDepositForAppliedCode(minDeposit)
             updateAppliedDepositCode(code)
           }}>
             <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
@@ -257,7 +254,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           </View>
           <View style={styles.PromoCardBottomValueContainer}>
             <Text style={styles.PromoInfoTitleText}>Expiry: </Text>
-            <Text style={styles.PromoExpityText}>
+            <Text style={styles.PromoExpiryText}>
               {moment(expireOn).format('MMM D, yyyy hh:mm A')}
             </Text>
           </View>
@@ -294,7 +291,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             {featuredPromoCards && featuredPromoCards.length > 0 && (
               <View style={styles.FeaturedOffersContainer}>
                 <Text style={styles.CouponSectionText}>Featured Coupons</Text>
-                <Carousel
+                <RNSnapCarousel.Carousel
                   layout={'stack'}
                   data={featuredPromoCards}
                   sliderWidth={Device.screenWidth}

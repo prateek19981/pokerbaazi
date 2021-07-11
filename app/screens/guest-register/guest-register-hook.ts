@@ -1,31 +1,33 @@
-import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 import { useEffect, useState } from 'react'
-import { useStores } from '@models'
-import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType } from '@utils'
-import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
+
+import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType } from '@utils'
+import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
+
+import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()
   const { apiError, apiStatus, creds, setCreds } = useSignUpOTP()
-  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const [validationErrors, setValidationErrors] = useState({})
-  const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const store = useStores()
+  const { addSnackbar } = store.ToasterStore
 
   useEffect(() => {
     let unmounted = false
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
-        const isLoginSuccess = await rootStore.AuthDetails.login()
+        const isLoginSuccess = await store.AuthStore.login()
         if (isLoginSuccess) {
           addRegisterEvent('signUpInMethods.signUpNormal', creds.extras["sign_up_code"]).then(() => {})
         }
-        if (!unmounted) setIsloading(false)
+        if (!unmounted) setLoading(false)
       } else if (apiStatus && typeof apiStatus === 'object') {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-          setIsloading(false)
+          setLoading(false)
           navigation.navigate('GuestOneTimePassword', {
             creds,
             phoneNo: creds.phno.number,
@@ -33,7 +35,7 @@ export const useRegisterHook = () => {
             mfaType: MfaType.CustomMfa,
           })
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          setIsloading(false)
+          setLoading(false)
           navigation.navigate('GuestOneTimePassword', {
             creds,
             phoneNo: creds.phno.number,
@@ -68,11 +70,11 @@ export const useRegisterHook = () => {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    setIsloading(false)
+    setLoading(false)
   }, [apiError])
 
   const submitDetails = async (phoneNumber, username, inviteCode?) => {
-    setIsloading(true)
+    setLoading(true)
     // Resetting validation errors
     setValidationErrors({})
     const signUpParams = await getSignUpParams(inviteCode)

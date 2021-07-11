@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
+import { GameVariants } from '@constants'
 
 export interface JoinTableProps {
   navigation: any
@@ -66,7 +67,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           lobbyId: item.lobbyId,
           serverUrl: item.serverUrl,
           gameId: item.gameId,
-          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }]
       }
     })

@@ -49,13 +49,9 @@ export interface DrawerMyInfoProps {
 }
 
 export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  const rootStore = useStores()
-  const authDetails = rootStore.AuthDetails
+  const store = useStores()
+  const authDetails = store.AuthStore
 
-  // Pull in navigation via hook
   const navigation = useNavigation()
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
@@ -67,13 +63,12 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     addressProof,
     panCard,
     account,
-    kycRemainingStep,
     getProfileDetails,
     updateProfileDetails,
     getKycRemainingSteps,
     kycRemainingSteps,
-  } = rootStore.UserStore
-  const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
+  } = store.UserStore
+  const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = store.ChangePasswordStore
 
   const onBackButtonPress = () => {
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()

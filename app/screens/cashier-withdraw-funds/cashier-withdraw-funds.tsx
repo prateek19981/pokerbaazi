@@ -9,7 +9,7 @@ import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 
-import { DialogStateEnum } from '../../models/constants'
+import { DIALOG_STATE } from '@constants'
 import { TdsDialog } from './components/tds-dialog/tds-dialog'
 
 import SummaryIcon from './assets/summary-icon.svg'
@@ -76,7 +76,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       if (isFraud) {
         store.WithDrawStore.showDialog(
           ScreenID,
-          DialogStateEnum.REQUESTED,
+          DIALOG_STATE.REQUESTED,
           'accountApi.fraudWithdrawHeader',
           'accountApi.fraudWithdrawMessage',
           null,
@@ -129,7 +129,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const openLockedAmountModal = () => {
-    store.WithDrawStore.showDialog(ScreenID, DialogStateEnum.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
+    store.WithDrawStore.showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
   }
 
   const withdrawalCardView = () => {

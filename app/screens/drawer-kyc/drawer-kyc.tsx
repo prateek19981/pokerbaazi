@@ -7,7 +7,7 @@ import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
 import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { translate } from '../../i18n'
+import { translate } from '@translate'
 import { images } from '@utils'
 
 const ScreenID = 'KYC'
@@ -17,17 +17,6 @@ const StatusIcon = [
   images['image_kyc_pending_icon'],
   images['image_kyc_done_icon'],
   images['image_kyc_failed_alert_icon']
-]
-
-const StatusIconColor = [
-  colors.palette.white,
-  colors.palette.green65
-]
-
-const StatusIconSubText = [
-  '(pending)',
-  '(failed)',
-  '(verified)',
 ]
 
 const InitialKycStatusList = [{
@@ -61,20 +50,11 @@ export interface DrawerKycProps {
 /**
  * Describe your component here
  */
-export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((props) => {
+export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const {
-    getKycUrl,
-    getKycRemainingSteps,
-    kycRemainingSteps,
-    kycStatus,
-    kycStepStatus,
-    kycUrl,
-    resetUrl,
-    kycButton,
-    documentComment,
-  } = rootStore.UserStore
+  const { getKycUrl, getKycRemainingSteps, kycRemainingSteps, kycStatus, kycUrl, resetUrl, kycButton } = rootStore.UserStore
+
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)

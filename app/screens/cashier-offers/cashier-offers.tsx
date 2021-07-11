@@ -1,51 +1,36 @@
 import React, { useRef, useState } from 'react'
-import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { styles } from './cashier-offers.styles'
+
 import { BetterInput, ScreenHeader } from '@components'
 import { useStores } from '@models'
+
 import { CashierOffersTopNavigator } from '../../navigation/cashier-offers-navigator'
+import { styles } from './cashier-offers.styles'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-export interface LobbyOffersProps {
-  route
-}
+export interface LobbyOffersProps {}
 
-export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(({ route }) => {
+export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(() => {
   const navigation = useNavigation()
   const couponRef = useRef(null)
   const rootStore = useStores()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
   const { personalInformation } = rootStore.UserStore
-  const goBackRoute = route.params?.goBackRoute
-  const goBackRouteParams = route.params?.goBackRouteParams
 
-  /* comment these line to overcome the code clearing issue on add cash */
-
-  // useEffect(() => {
-  //   return () => {
-  //     // if (goBackRoute === 'Cashier')
-  //       // updateAppliedDepositCode(null)
-  //   }
-  // }, [])
-
-  const [coupanCode, updateCoupanCode] = useState('')
-
-  const keyboardHandler = () => {
-    Keyboard.dismiss()
-  }
+  const [couponCode, setCouponCode] = useState('')
 
   const onChangeHandler = (text) => {
-    updateCoupanCode(text)
+    setCouponCode(text)
   }
 
-  const applyForCoupan = () => {
-    if (coupanCode) {
-      updateAppliedDepositCode(coupanCode)
+  const applyForCoupon = () => {
+    if (couponCode) {
+      updateAppliedDepositCode(couponCode)
       if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', { coupanApplied: true })
+        navigation.navigate('CashierAddCash', { couponApplied: true })
       } else {
         navigation.navigate('CashierAddName')
       }
@@ -66,13 +51,13 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             isUnderline={false}
             onChangeText={text => onChangeHandler(text)}
             ref={couponRef}
-            value={coupanCode}
+            value={couponCode}
             returnKeyType={'done'}
           />
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             style={styles.ForgotPasswordView}
-            onPress={() => applyForCoupan()}
+            onPress={() => applyForCoupon()}
           >
             <Text style={styles.ApplyText}>APPLY</Text>
           </TouchableOpacity>
