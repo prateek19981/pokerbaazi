@@ -188,9 +188,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         default:
           updatedList = iconStatusHandler({
             copyList,
-            icon1: addressStatus === 'not_started' ? 1 : (addressStatus === 'rejected' || addressStatus === 'failed') ? 3 : 0,
-            icon2: panStatus === 'not_started' ? 1 : (panStatus === 'rejected' || panStatus === 'failed') ? 3 : 0,
-            icon3: bankStatus === 'not_started' ? 1 : (bankStatus === 'rejected' || bankStatus === 'failed') ? 3 : 0,
+            icon1: addressStatus === 'not_started' ? 1 : addressStatus === 'rejected' || addressStatus === 'failed' ? 3 : 0,
+            icon2: panStatus === 'not_started' ? 1 : panStatus === 'rejected' || panStatus === 'failed' ? 3 : 0,
+            icon3: bankStatus === 'not_started' ? 1 : bankStatus === 'rejected' || bankStatus === 'failed' ? 3 : 0,
             subTextColorIcon1: false,
             subTextColorIcon2: false,
             subTextColorIcon3: false,
