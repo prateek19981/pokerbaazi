@@ -1,32 +1,23 @@
-import RealAudioRecorderPlayer, { AudioSet } from 'react-native-audio-recorder-player'
-import Device from './device'
-import { AndroidUtils } from './android-utils.android'
+import RealAudioRecorderPlayer, {
+  AudioEncoderAndroidType,
+  AudioSet,
+  AudioSourceAndroidType,
+  AVEncoderAudioQualityIOSType,
+  AVEncodingOption,
+  OutputFormatAndroidType,
+} from 'react-native-audio-recorder-player'
 
 const MAX_RECORD_TIME = 10500
 
 const audioSet: AudioSet = {
-  // AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.min,
   AVNumberOfChannelsKeyIOS: 1,
   AVSampleRateKeyIOS: 7000,
-  // AVLinearPCMBitDepthKeyIOS: AVLinearPCMBitDepthKeyIOSType.bit8,
-  // AVFormatIDKeyIOS: AVEncodingOption.amr,
-
-  // AudioEncoderAndroid: AudioEncoderAndroidType.AMR_NB,
-  // AudioSourceAndroid: AudioSourceAndroidType.MIC,
-}
-const checkAudioPermission = async () => {
-  if (Device.isAndroid) {
-    try {
-      return (
-        (await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE)) &&
-        (await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE)) &&
-        (await AndroidUtils.checkPermission(AndroidUtils.RECORD_AUDIO))
-      )
-    } catch (err) {
-      return false
-    }
-  }
-  return true
+  AudioEncoderAndroid: AudioEncoderAndroidType.AAC,
+  AudioSamplingRateAndroid: 44100,
+  AudioSourceAndroid: AudioSourceAndroidType.MIC,
+  AVEncoderAudioQualityKeyIOS: AVEncoderAudioQualityIOSType.medium,
+  AVFormatIDKeyIOS: AVEncodingOption.aac,
+  OutputFormatAndroid: OutputFormatAndroidType.AAC_ADTS,
 }
 
 class Recorder {
@@ -47,8 +38,6 @@ class Recorder {
   }
 
   startRecorder = async (cb?, stop = true) => {
-    if (!checkAudioPermission()) return null
-
     this.audioRecorderPlayer.setSubscriptionDuration(0.1)
     this.audioRecorderPlayer.addRecordBackListener(e => {
       const data = {
@@ -92,7 +81,7 @@ class Recorder {
         totalDuration: e.duration,
         playTime: this.audioRecorderPlayer.mmssss(Math.floor(e.currentPosition)),
         duration: this.audioRecorderPlayer.mmssss(Math.floor(e.duration)),
-        message
+        message,
       }
       cb && cb(data)
       if (e.currentPosition === e.duration) {

@@ -129,7 +129,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 50,
     alignItems: 'center',
-    backgroundColor: colors.palette.blue012,
+    backgroundColor: colors.palette.blue0F3,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -154,7 +154,7 @@ export const styles = StyleSheet.create({
   },
 
   ChatPhrasesFooterContainer: {
-    backgroundColor: colors.palette.blue012,
+    backgroundColor: colors.palette.blue53,
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -326,7 +326,7 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
   },
 
-  TimerText: { padding: 0, color: colors.palette.blue82, fontSize: 12 },
+  TimerText: { padding: 0, color: colors.palette.blue82, fontSize: 12, width: 42 },
 
   DurationText: {
     height: 16,

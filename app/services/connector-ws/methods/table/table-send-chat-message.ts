@@ -1,12 +1,9 @@
 import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
-import { Device } from '@utils'
 
 function getMessagePath(voiceMessage, username) {
-  // Extension need to come from socket
   if (voiceMessage) {
-    const extension = Device.isIOS ? 'm4a' : 'mp4'
-    const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.${extension}`
+    const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.aac`
     RNFS.writeFile(path, voiceMessage, 'base64').then()
     return path
   }
