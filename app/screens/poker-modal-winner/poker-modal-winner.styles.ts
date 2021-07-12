@@ -221,7 +221,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   WinningTextContainer: {
-    height: 200
+    position: 'absolute',
+    top: 250,
+    height: 220,
   } as ViewStyle,
 
   BountyContainer: {

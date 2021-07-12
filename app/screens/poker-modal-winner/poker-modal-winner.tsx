@@ -37,6 +37,7 @@ export const PokerModalWinner = memo(
 
     const setData = data => {
       if (data.isBounty) {
+
         eliminatedPlayersRef.current.setNativeProps({ text: `${data.eliminatedUsersCount}` })
         bountyAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.earnedBountyAmount)}` })
 
@@ -45,26 +46,38 @@ export const PokerModalWinner = memo(
         ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
 
       } else {
-        if (data.isChildTournament || data.prize) {
+        if (data.isChildTournament) {
+
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
+
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
 
-          if (data.isChildTournament) {
+          if (data.ticketTournamentName && data.ticketTournamentStartTime) {
             const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
 
             winningAmountRef.current.setNativeProps({ text: '' })
             ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
             ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
             ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
-          } else {
-            const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
-            winningAmountRef.current.setNativeProps({ text: `${amount}` })
           }
+
+        } else if (data.prize) {
+
+          shareButtonRef.current.setNativeProps({ display: 'flex' })
+          downloadRef.current.setNativeProps({ display: 'flex' })
+
+          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
+          const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
+          winningAmountRef.current.setNativeProps({ text: `${amount}` })
+
         } else {
+
           shareButtonRef.current.setNativeProps({ display: 'none' })
           downloadRef.current.setNativeProps({ display: 'none' })
+
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
+
         }
 
         rankRef.current.setNativeProps({ text: `${data.rank}` })
@@ -87,6 +100,9 @@ export const PokerModalWinner = memo(
         Sentry.log(`Screen: poker-modal-bounty, method: hide, ref: bountyModalRef, refValue: ${bountyModalRef}`)
       }
       bountyModalRef.current && bountyModalRef.current.hide()
+      winnerContainerRef.current.setNativeProps({ display: 'none' })
+      bountyContainerRef.current.setNativeProps({ display: 'none' })
+      ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
     }).current
 
     const setTournamentName = useRef(name => {
