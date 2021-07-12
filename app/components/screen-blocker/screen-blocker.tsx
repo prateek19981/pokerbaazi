@@ -19,7 +19,7 @@ export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress, type } = props
+  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress, type, backgroundColor } = props
 
   const blockerContainerRef = useRef<View>(null)
   const gameTypeImageRef = useRef<View>(null)
@@ -30,7 +30,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const visibilityState = useRef<boolean>(defaultVisible)
   const timeoutRef = useRef<any>(null)
 
-  const blockerFadeOpacity = useRef<Animated.Value>(new Animated.Value(defaultVisible ? 1 : 0)).current
+  const opacity = useRef<Animated.Value>(new Animated.Value(defaultVisible ? 1 : 0)).current
 
   const showButton = useRef(() => {
     clearTimeout(timeoutRef.current)
@@ -67,7 +67,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       } else if (duration > 0) {
 
         visibilityState.current = true
-        Animated.timing(blockerFadeOpacity, {
+        Animated.timing(opacity, {
           toValue: 1,
           duration: duration,
           useNativeDriver: true,
@@ -78,7 +78,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       } else {
 
         visibilityState.current = true
-        blockerFadeOpacity.setValue(1)
+        opacity.setValue(1)
         resolve()
 
       }
@@ -98,7 +98,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         resolve()
       } else if (duration > 0) {
 
-        Animated.timing(blockerFadeOpacity, {
+        Animated.timing(opacity, {
           toValue: 0,
           duration: duration,
           useNativeDriver: true,
@@ -115,7 +115,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
       } else {
 
-        blockerFadeOpacity.setValue(0)
+        opacity.setValue(0)
         visibilityState.current = false
         blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
         loaderRef.current.setNativeProps({ animating: false })
@@ -142,7 +142,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton, setType }))
 
   return (
-    <Animated.View ref={blockerContainerRef} style={[styles.Container, { opacity: blockerFadeOpacity }]}>
+    <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor, opacity }]}>
 
       <View style={styles.RowContainer}>
         <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
