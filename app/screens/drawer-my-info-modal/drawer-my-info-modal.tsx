@@ -19,7 +19,6 @@ export interface DrawerMyInfoModalProps {
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
-
   const store = useStores()
   const navigation = useNavigation()
 
@@ -27,7 +26,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const authDetails = store.AuthStore
 
   const onBackButtonPress = () => {
-    navigation.goBack()
+    goBackRoute && navigation.goBack()
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
@@ -45,7 +44,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
       await store.UserStore.updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
         authDetails.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
       })
-      navigation.goBack()
+      onBackButtonPress()
     }
   }
 
