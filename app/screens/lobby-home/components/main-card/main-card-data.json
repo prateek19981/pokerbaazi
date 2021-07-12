@@ -47,22 +47,6 @@
     "helperText": "Tournaments running",
     "helperText2": "84"
   },
-  "open-face": {
-    "titleOne": "Open",
-    "titleTwo": " Face Chinese",
-    "imageSrc": "Open-face",
-    "imageType": "image",
-    "contentTextColor": "#D9FFFC",
-    "backgroundColor": "#0E4335",
-    "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#0E4335",
-    "buttonBorderColor": "#D9FFFC",
-    "buttonTextColor": "#D9FFFC",
-    "showEyeButton": false,
-    "tooolTipText": "An exciting poker variant that's coming soon",
-    "helperText": "Coming soon",
-    "helperText2": ""
-  },
   "private-tables": {
     "titleOne": "Private",
     "titleTwo": " Tables",
@@ -80,20 +64,20 @@
     "helperText2": ""
   },
   "nps": {
-    "titleOne": "National",
-    "titleTwo": " Poker Series",
+    "titleOne": "Asian",
+    "titleTwo": " Poker Tour 2021",
     "imageSrc": "nps",
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
-    "backgroundColor": "#191111",
+    "backgroundColor": "#000000",
     "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#191111",
+    "buttonBackgroundColor": "#000000",
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
     "tooolTipText": "Indian poker's search for its first gold-medallist, an opportunity to represent the country internationally in Las Vegas, and win from a guranteed prize pool of Rs. 15,00,00,000.",
-    "helperText": "India's biggest",
-    "helperText2": "tournament series"
+    "helperText": "The Glory of Asia",
+    "helperText2": "The Spirit of India"
   },
   "sit-and-go": {
     "titleOne": "Sit & ",
