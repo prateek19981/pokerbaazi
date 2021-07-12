@@ -135,7 +135,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               navigation.navigate('HomeSitAndGo')
               break
             case 'nps':
-              navigation.navigate('SpecialSeries')
+              navigation.navigate('SpecialSeries', { specialSeriesId: 2 })
               break
             default:
               break
