@@ -285,7 +285,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>
+                  <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                     {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(buyIn), true, false, true)}
                   </Text>
                 </View>

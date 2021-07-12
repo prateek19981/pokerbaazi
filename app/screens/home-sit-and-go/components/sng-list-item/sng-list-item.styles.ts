@@ -113,7 +113,7 @@ export const styles = StyleSheet.create({
     top: -8,
     left: 30,
     zIndex: 9,
-    backgroundColor: colors.palette.redCDD,
+    backgroundColor: colors.palette.redA80,
     height: 17,
     width: 64,
     justifyContent: 'center',
@@ -122,7 +122,7 @@ export const styles = StyleSheet.create({
 
   GameTypeBadgeText: {
     textAlign: 'center',
-    color: colors.palette.greyD4D,
+    color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.medium,
   } as TextStyle,
@@ -208,6 +208,12 @@ export const styles = StyleSheet.create({
     marginRight: 4
   } as ViewStyle,
 
+  SpeedIcon: {
+    width: 14,
+    height: 14,
+    marginRight: 0
+  } as ViewStyle,
+
   CashIcon: {
     width: 16,
     height: 16,
@@ -254,6 +260,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.blackF3F,
     fontFamily: fonts.medium,
     fontSize: 14,
+    marginLeft: 3
+  } as TextStyle,
+
+  BuyInTicketValue: {
+    color: colors.palette.blackF3F,
+    fontFamily: fonts.regular,
+    fontSize: 12,
     marginLeft: 3
   } as TextStyle,
 

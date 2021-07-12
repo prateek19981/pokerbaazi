@@ -72,7 +72,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             <View style={styles.BuyInContainer}>
               <Text style={styles.BuyInLabel}>{translate('tourney.buyIn')}:</Text>
               <CustomImage style={styles.BuyInIcon} source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} />
-              <Text style={styles.BuyInValue}>
+              <Text style={isEntryTicket ? styles.BuyInTicketValue : styles.BuyInValue}>
                 {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(buyIn, true, false, true)}
               </Text>
             </View>
