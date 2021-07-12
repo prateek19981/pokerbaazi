@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "splash_nps_sketch_thank_you.png",
+      "filename" : "asian-poker.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "splash_nps_sketch_thank_you@2x.png",
+      "filename" : "asian-poker@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "splash_nps_sketch_thank_you@3x.png",
+      "filename" : "asian-poker@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

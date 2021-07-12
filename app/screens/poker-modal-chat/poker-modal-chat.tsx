@@ -221,7 +221,7 @@ const ChatItem = memo((props: ChatItemProps) => {
         const { totalDuration, progress, message } = data
         if (filePath === message) {
           animatedCircularRef.current &&
-            animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
+          animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
           if (totalDuration === progress) {
             setPlaying(false)
           }
@@ -649,12 +649,12 @@ const PokerModalChatComponent = memo(
       replyNameRef.current.setNativeProps({ text: username })
       messageRef.current.setNativeProps({ text: msg })
       replyBoxRef.current.setNativeProps({ display: 'flex' })
-      chatInputRef.current && chatInputRef.current.focus()
       replyInfo.current = {
         replyUsername: username,
         replyMessage: message,
         replyMessageType: msgType,
       }
+      chatInputRef.current && chatInputRef.current.focus()
     }
     const closeReplyBox = () => {
       replyBoxRef.current.setNativeProps({ display: 'none' })
@@ -686,6 +686,7 @@ const PokerModalChatComponent = memo(
       Clipboard.setString(replyInfo.current.replyMessage)
       msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
       inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
+      chatInputRef.current && chatInputRef.current.focus()
       replyInfo.current = null
     }
 
@@ -946,7 +947,7 @@ const PokerModalChatComponent = memo(
           </View>
           <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
             <View style={styles.AudioContainer} ref={audioContainerRef}>
-              <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={onDeleteAudio}>
+              <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
                 <CustomImage source={images['image_bin']} style={{ width: 40, height: 40 }} />
               </TouchableOpacity>
               <RecordingAnimation ref={recordingAnimationRef} />
@@ -1116,7 +1117,7 @@ const PokerModalChatComponent = memo(
         contentContainerStyle={styles.MainContainer}
       >
         <View style={{ flex: 1 }}>
-          <KeyboardAvoidingView style={{ flex: 1 }} enabled={true} behavior={'height'} keyboardVerticalOffset={15}>
+          <KeyboardAvoidingView style={{ flex: 1 }} enabled={true} behavior={Device.isIOS ? 'height' : 'padding'} keyboardVerticalOffset={15}>
             {chatContent()}
           </KeyboardAvoidingView>
         </View>
