@@ -77,7 +77,8 @@ export function UseCase(props: UseCaseProps) {
     ...{ paddingVertical: props.noPad ? 0 : 32 },
     ...{ backgroundColor: props.noBackground ? 'rgba(0,0,0,0)' : Component.backgroundColor },
     ...props.style,
-  }
+  } as ViewStyle
+
   return (
     <View style={Root}>
       {props.text ? (

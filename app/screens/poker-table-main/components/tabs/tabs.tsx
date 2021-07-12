@@ -241,7 +241,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: Animated.subtract(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={images['image_table_switch_active']}
-                fadeDuration={0}
                 resizeMode={'contain'}
               />
 

@@ -14,15 +14,18 @@ export interface UpdaterServiceProps {
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
-    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : config.UPDATE_VERSION_URL_STAGING,
-    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : config.UPDATE_HISTORY_URL_STAGING,
-    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : config.UPDATE_APK_PROVIDER_STAGING,
+    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE
+      : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+    storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
+    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
+    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
     enabled: {
-      apk: Device.isAndroid && !Device.isDebug,
-      ipa: Device.isIOS && !Device.isDebug,
+      apk: !Device.isDebug && Device.isAndroid,
+      ipa: !Device.isDebug && Device.isIOS,
       app: !Device.isDebug,
     }
   }), [config])
+
   const [isLoading, setLoading] = useState<boolean>(false)
   const [info, setInfo] = useState<any>(null)
   const [progress, setProgress] = useState<number>(0)
@@ -42,7 +45,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
   }
 
   const onSkip = async () => {
-    await update.skip()
+    // await update.skip()
   }
 
   const onCheck = async () => {

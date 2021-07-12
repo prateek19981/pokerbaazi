@@ -7,14 +7,12 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black45,
     flexDirection: 'row',
     height: 40,
-    backgroundColor: colors.palette.black2D,
 
   } as ViewStyle,
 
   CardContainer: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: colors.palette.black2D,
   } as ViewStyle,
 
   HeaderContainer: {
@@ -28,7 +26,6 @@ export const styles = StyleSheet.create({
   ContentContainer: {
     flexGrow: 1,
     justifyContent: 'flex-start',
-    backgroundColor: colors.palette.black2D,
     paddingBottom: 35,
   } as ViewStyle,
 
@@ -85,7 +82,6 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.black2D,
   } as ViewStyle,
 
   MR5: {

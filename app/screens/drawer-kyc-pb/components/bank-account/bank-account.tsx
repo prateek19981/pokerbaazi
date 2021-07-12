@@ -48,7 +48,7 @@ const accountConstraints = {
   },
 }
 
-const ScreenID = 'BANKACCOUNT'
+const ScreenID = 'BANK_ACCOUNT'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -71,7 +71,9 @@ const formReducer = (state, action) => {
 }
 
 export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = observer(() => {
-  const rootStore = useStores()
+  const store = useStores()
+
+  const { kycRemainingSteps, account } = store.UserStore
 
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
@@ -91,19 +93,15 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     },
   })
 
-  const {
-    postAcccountDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, account
-  } = rootStore.UserStore
-
   const getDetails = async () => {
-    await getProfileDetails(ScreenID, ['account_detail'])
+    await store.UserStore.getProfileDetails(ScreenID, ['account_detail'])
   }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps(ScreenID)
         if (kycRemainingStep === 0) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -131,8 +129,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     }
 
     setIsLoading(true)
-    await postAcccountDetails(ScreenID, payload)
-    await getKycRemainingSteps(ScreenID)
+    await store.UserStore.postAccountDetails(ScreenID, payload)
+    await store.UserStore.getKycRemainingSteps(ScreenID)
     setIsLoading(false)
   }
 
@@ -279,7 +277,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
