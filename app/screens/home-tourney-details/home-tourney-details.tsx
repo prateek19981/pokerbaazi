@@ -127,7 +127,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           serverUrl: table.serverUrl,
           gameId: table.gameId,
           gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
-        }]
+        }],
+        blockerType: 'tourney'
       }
     })
   }

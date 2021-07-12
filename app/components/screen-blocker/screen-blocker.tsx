@@ -1,19 +1,28 @@
-import * as React from 'react'
-import { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Animated, ActivityIndicator, TextInput, View, TouchableOpacity, Text } from 'react-native'
-import { styles } from './screen-blocker.styles'
-import { ScreenBlockerProps } from './screen-blocker.props'
+
 import { colors, Icon } from '@theme'
-import { CustomImage } from '../custom-image'
 import { images } from '@utils'
 
+import { CustomImage } from '../custom-image'
+
+import { BlockerType, ScreenBlockerProps } from './screen-blocker.props'
+import { styles } from './screen-blocker.styles'
+
+const blockerImages = {
+  cash: images['image_blocker_game_type_cash'],
+  tourney: images['image_blocker_game_type_tourney'],
+  sng: images['image_blocker_game_type_sng'],
+
+}
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress } = props
+  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress, type } = props
 
   const blockerContainerRef = useRef<View>(null)
+  const gameTypeImageRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
   const buttonRef = useRef<TouchableOpacity>(null)
@@ -35,13 +44,17 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     buttonRef.current && buttonRef.current.setNativeProps({ display: 'none' })
   }).current
 
-  const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
+  const show = useRef((duration = FADE_DURATION, message = 'Initializing...', type?: BlockerType) => {
 
     return new Promise((resolve) => {
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       loaderRef.current.setNativeProps({ animating: true })
+
+      if (type) {
+        gameTypeImageRef.current.setNativeProps({ source: blockerImages[type] })
+      }
 
       if (!timeoutRef.current && timeout && onTimeout) {
         timeoutRef.current = setTimeout(onTimeout, timeout)
@@ -94,6 +107,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           visibilityState.current = false
           blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           loaderRef.current.setNativeProps({ animating: false })
+          gameTypeImageRef.current.setNativeProps({ source: null })
           hideButton()
           resolve()
 
@@ -114,6 +128,10 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   }).current
 
+  const setType = useRef((type: BlockerType) => {
+    gameTypeImageRef.current.setNativeProps({ source: blockerImages[type] })
+  })
+
   useEffect(() => {
     return () => {
       clearTimeout(timeoutRef.current)
@@ -121,20 +139,19 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     }
   }, [])
 
-  useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
+  useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton, setType }))
 
   return (
-    <Animated.View
-      ref={blockerContainerRef}
-      style={[styles.Container, { opacity: blockerFadeOpacity }]}
-    >
+    <Animated.View ref={blockerContainerRef} style={[styles.Container, { opacity: blockerFadeOpacity }]}>
 
       <View style={styles.RowContainer}>
         <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
 
-      <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={false} />
+      {type && <CustomImage style={styles.GameTypeImage} ref={gameTypeImageRef} source={blockerImages[type]} />}
+
+      <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={true} />
 
       <TextInput
         style={styles.MessageText}
@@ -145,7 +162,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       />
       <View style={styles.ButtonContainer}>
         <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
-          <Text style={styles.ButtonText} >{buttonText}</Text>
+          <Text style={styles.ButtonText}>{buttonText}</Text>
         </TouchableOpacity>
       </View>
 

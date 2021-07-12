@@ -50,7 +50,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
 
   const navigateToTableNavigator = (item) => {
     // Issue or restriction with stackPresentation:modal doesn't close the modal
-    // when navgating away (works for 1st time)
+    // when navigating away (works for 1st time)
     // Could be related to https://github.com/software-mansion/react-native-screens/issues/826
     if (Device.isIOS) {
       navigation.goBack()
@@ -68,7 +68,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           serverUrl: item.serverUrl,
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }]
+        }],
+        blockerType: 'cash'
       }
     })
   }

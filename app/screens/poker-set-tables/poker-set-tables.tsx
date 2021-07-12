@@ -16,7 +16,7 @@ export const PokerSetTables = observer(() => {
     table => {
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
-        RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+        RootNavigation.navigate('PokerTableMain', { openTableIds: [table], blockerType: 'tourney' })
 
       } else {
         if (table.isSng) {
@@ -53,7 +53,7 @@ export const PokerSetTables = observer(() => {
         // Automatically open game tables, where user is currently playing.
         const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
         if (openTableIds && openTableIds.length) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds })
+          RootNavigation.navigate('PokerTableMain', { openTableIds, blockerType: 'cash' })
         }
       } else {
 
@@ -70,7 +70,7 @@ export const PokerSetTables = observer(() => {
         // Automatically open game tables, where user is currently playing.
         const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
         if (openTableIds && openTableIds.length) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds })
+          RootNavigation.navigate('PokerTableMain', { openTableIds, blockerType: 'cash' })
         }
         store.PokerTables.setLoadUserTables(false)
       }

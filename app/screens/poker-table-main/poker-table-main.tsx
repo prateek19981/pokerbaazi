@@ -2,31 +2,23 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { styles } from './poker-table-main.styles'
-import { PokerTableMainProps } from './poker-table-main.props'
-import { useStores } from '@models'
-import { colors, Icon } from '@theme'
 
 import { ScreenBlocker, StatusBar } from '@components'
+import { AppHaptics, AppKeepAwake } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
+import { Sentry } from '@services'
+import { GAME_LIST_TYPE } from '@constants'
+
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
-import { translate } from '@translate'
-import { Sentry } from '@services'
 import { PokerTableMainTopNavigator } from '../../navigation/poker-table-main-navigator'
-import { AppHaptics, AppKeepAwake } from '@utils'
-import { GAME_LIST_TYPE } from '@constants'
 
-// FIXME: Try eliminate excessive re-renders by:
-//
-// - by patching https://github.com/satya164/react-native-tab-view
-// - by introducing a custom tab navigator (not part of the react navigation)
-// - by optimizing isReady reactive behavior
-//   - use MobX's intercept (https://mobx.js.org/intercept-and-observe.html)
-//   - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
-// Uncomment to debug re-rendering. Remove all logs once resolved.
-//
+import { PokerTableMainProps } from './poker-table-main.props'
+import { styles } from './poker-table-main.styles'
 
 const MAXIMUM_TABLES = 3
 
@@ -40,7 +32,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
-  // of an inifinitely playing animations. Once the last pixel of any table
+  // of an infinitely playing animations. Once the last pixel of any table
   // becomes invisible, that table immediately switches into a queued mode.
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
@@ -112,7 +104,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )
         } else {
           if (blockerRef?.current) {
-            await blockerRef.current.show(200, 'Joining a table...')
+            await blockerRef.current.show(200, 'Joining a table...', 'cash')
           } else {
             Sentry.log(`Screen: poker-modal-menu, method: handleJoinTable, ref: blockerRef, refValue: ${blockerRef}`)
           }
@@ -174,8 +166,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     // IMPORTANT! We allow rendering modals right after mounting PokerTableMain.
     // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
-    // This way, PokerTableMain prerenders modals right after user logs in. This approach reduces
-    // the time required to open first table, since modals are already prerendered by then.
+    // This way, PokerTableMain pre-renders modals right after user logs in. This approach reduces
+    // the time required to open first table, since modals are already pre-rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
     console.log(Date.now(), 'PokerTableMain - MOUNT')
@@ -231,28 +223,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-
+        const table = store.PokerTables.activeTable
+        const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
+        const currentGameType = gameState.state.isSng ? 'sng' : gameState.state.isTourney ? 'tourney' : 'cash'
         console.log(Date.now(), 'PokerTableMain - BLOCK')
         if (store.PokerTables.isReplacingTable) {
-          if (!blockerRef?.current) {
-            Sentry.log(`Screen: poker-table-main, method: isReplacingTable useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
-          }
-          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
+
+          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...', 'tourney')
+
         } else if (store.PokerTables.isCannotConnect) {
-          if (!blockerRef?.current) {
-            Sentry.log(`Screen: poker-table-main, method: isCannotConnect useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
-          }
-          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...')
+
+          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...', currentGameType)
+
         } else if (store.PokerTables.isReconnecting) {
-          if (!blockerRef?.current) {
-            Sentry.log(`Screen: poker-table-main, method: isReconnecting useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
-          }
-          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+
+          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...', currentGameType)
+
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          if (!blockerRef?.current) {
-            Sentry.log(`Screen: poker-table-main, method: isJoinSimilarInProgress useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
-          }
-          blockerRef.current && blockerRef.current.show(0, 'Initializing...')
+
+          blockerRef.current && blockerRef.current.show(0, 'Initializing...', props?.route?.params?.blockerType)
+
         }
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
@@ -315,6 +305,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onTimeout={onBlockerTimeout}
         buttonText={translate('pokerTable.retry')}
         onButtonPress={onBlockerButtonPress}
+        type={'cash'}
       />
 
     </View>

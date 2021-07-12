@@ -1,16 +1,18 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { useStores } from '@models'
-import { CustomImage, CustomImageRef, Divider, IconAvatar, SwipeModal } from '@components'
-import { useNavigation } from '@react-navigation/native'
-import { styles } from './poker-modal-menu.styles'
-import { AppHaptics, images } from '@utils'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import debounce from 'lodash/debounce'
+
+import { CustomImage, CustomImageRef, Divider, IconAvatar, SwipeModal } from '@components'
+import { AppHaptics, images } from '@utils'
+import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import debounce from 'lodash/debounce'
 import { GAME_LIST_TYPE } from '@constants'
+
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { styles } from './poker-modal-menu.styles'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -213,7 +215,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
     store.PokerTables.activeTable.setExitInProgress(true)
     !userSeated && hide() // it has already been hidden in case of user seated
-    userSeated && exitTable() // Removing table manully from MST instead of onModalHide
+    userSeated && exitTable() // Removing table manually from MST instead of onModalHide
     if (store.PokerTables.openTables.length === 1) {
       goBack()
     }
@@ -518,7 +520,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const { settings, theme, topUp, commonModal } = props.componentsRef || { }
   const gameMenuModalRef = useRef(null)
 
-  const [gameState, setGameState] = useState({})
+  const [gameState, setGameState] = useState<any>({})
 
   const exitTable = async () => {
 

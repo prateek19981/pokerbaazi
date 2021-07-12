@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
   FlatListStyle: {
   } as ViewStyle,
 
-  FooterContainter: {
+  FooterContainer: {
     height: Device.isIphoneX ? 100 : 80
   } as ViewStyle,
 
