@@ -3,7 +3,7 @@ const enableMainModals = true
 const enableViewModals = true
 
 export default {
-  API_TIMEOUT: 10000,
+  API_TIMEOUT: 5000,
   AUTH_API_TIMEOUT: 15000,
 
   // Lobby socket

@@ -263,9 +263,13 @@ class ApiService {
    */
   get = async (apiPath: string, options?: Options) => {
 
+    const source = axios.CancelToken.source()
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+
     return await this.axiosClient
       .get(apiPath, {
         baseURL: options?.baseURL,
+        cancelToken: source.token,
         transformRequest: [
           (data, headers) => {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
@@ -288,9 +292,15 @@ class ApiService {
           return true
         },
         ...options?.extras
-      })
-      .then((response) => {
+
+      }).then((response) => {
+        clearTimeout(timeout)
         return response
+      }).catch(() => {
+        clearTimeout(timeout)
+        const error = new Error('Network Error')
+        error.name = 'APIError'
+        throw error
       })
   }
 
@@ -309,9 +319,13 @@ class ApiService {
    * @memberof ApiService
    */
   post = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
+    const source = axios.CancelToken.source()
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+
     return await this.axiosClient
       .post(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
+        cancelToken: source.token,
         headers: this.axiosClient.defaults.headers.common,
         transformRequest: [
           (data, headers) => {
@@ -325,8 +339,16 @@ class ApiService {
         validateStatus: () => {
           return true
         },
+      }).then((response) => {
+        clearTimeout(timeout)
+        return response
       })
-      .then((response) => response)
+      .catch(() => {
+        clearTimeout(timeout)
+        const error = new Error('APIError')
+        error.name = 'APIError'
+        throw error
+      })
   }
 
   /**
@@ -335,9 +357,13 @@ class ApiService {
    * @memberof ApiService
    */
   put = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
+    const source = axios.CancelToken.source()
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+
     return await this.axiosClient
       .put(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
+        cancelToken: source.token,
         headers: this.axiosClient.defaults.headers.common,
         transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),
         /*
@@ -346,8 +372,16 @@ class ApiService {
         validateStatus: () => {
           return true
         },
+      }).then((response) => {
+        clearTimeout(timeout)
+        return response
       })
-      .then((response) => response)
+      .catch(() => {
+        clearTimeout(timeout)
+        const error = new Error('APIError')
+        error.name = 'APIError'
+        throw error
+      })
   }
 
   /**
