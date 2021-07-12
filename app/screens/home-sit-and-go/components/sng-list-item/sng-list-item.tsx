@@ -67,8 +67,8 @@ const SngListItemComponent: Component<SngListItemProps> = (
       return `Starts when ${remainingPlayersCount} player${singularCheck} join`
     } else if (+preset === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
-      const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
-      return `Running since ${hrs}${minutes}`
+      const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
+      return `Running ${minutes ? 'since' : ''} ${hrs}${minutes}`
     }
     return ''
   }

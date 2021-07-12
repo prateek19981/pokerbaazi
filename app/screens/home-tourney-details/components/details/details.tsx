@@ -194,8 +194,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
       return `Starts when ${minPlayers} player${singularCheck} join`
     } else if (+status === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
-      const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : '0m'
-      return `Running since ${hrs}${mins}`
+      const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
+      return `Running ${mins ? 'since' : ''} ${hrs}${mins}`
     }
     return ''
   }
