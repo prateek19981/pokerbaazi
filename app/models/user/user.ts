@@ -1,10 +1,9 @@
-import { types, flow, getParent } from 'mobx-state-tree'
+import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { KycStep } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { SNACKBAR_STATUS } from '@constants'
-import { RootStore } from '../root-store/root-store'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
@@ -207,16 +206,9 @@ const UserStore = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
+
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
-        const {
-          kycRemainingStep,
-          activeMethod,
-          addressDocuments,
-          kycStepStatus,
-          docDetails,
-          invoidFail,
-          message,
-        } = data.msg
+        const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
         self.kycRemainingSteps = {
           ...self.kycRemainingSteps,
           kycRemainingStep,
@@ -227,8 +219,10 @@ const UserStore = types
           invoidFail,
           message,
         }
-        updateKycSteps(docDetails, kycRemainingStep, message)
+
+        updateKycSteps(docDetails, kycRemainingStep)
         return self.kycRemainingSteps
+
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
@@ -240,6 +234,7 @@ const UserStore = types
         Sentry.log(`Get kyc remaining steps error: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
+      return null
     })
 
     /**
@@ -332,7 +327,7 @@ const UserStore = types
         const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
 
         const avatarId = self.personalInformation.avatarImg
-        const settings = getParent<RootStore>(self, 1).PokerTables.pokerTableSettings.currentSettings.settingOptions
+        const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
         yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
         yield self.env.lobbyConnector.setUserAvatar(avatarId)
@@ -354,7 +349,7 @@ const UserStore = types
 
         if (setAvatar) {
           setAvatar(profileDetails)
-          getParent<RootStore>(self, 1).PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
+          self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
         }
 
       } catch (error) {
@@ -407,7 +402,7 @@ const UserStore = types
     /**
      *  Update user account info
      */
-    const postAcccountDetails = flow(function* (screenId: string, payload: object) {
+    const postAccountDetails = flow(function* (screenId: string, payload: object) {
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postAccountDetails(payload)
@@ -420,14 +415,14 @@ const UserStore = types
             status: SNACKBAR_STATUS.ERROR,
             error: `apiErrorCodes.${error.code}.message`
           })
-          Sentry.log(`Post acccount details with error codes: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
+          Sentry.log(`Post account details with error codes: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
         } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SNACKBAR_STATUS.ERROR,
             error: `apiErrorMessages.${error.message.split('.')[0]}.message`
           })
-          Sentry.log(`Post acccount details with error messages: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
+          Sentry.log(`Post account details with error messages: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
         } else {
           const snackbarData = {
             id: screenId,
@@ -584,7 +579,7 @@ const UserStore = types
       getKycUrl,
       updateProfileDetails,
       postKycVerifyEmailOtp,
-      postAcccountDetails,
+      postAccountDetails,
       postDocDetails,
       postUserCoinSummary,
       processKycDetails,

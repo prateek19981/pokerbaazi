@@ -65,7 +65,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         <Button title="Flop" onPress={() => AudioPlayer.playSound('flop')} containerStyle={styles.AudioButton} />
         <Button title="Turn" onPress={() => AudioPlayer.playSound('turn')} containerStyle={styles.AudioButton} />
         <Button title="River" onPress={() => AudioPlayer.playSound('river')} containerStyle={styles.AudioButton} />
-        <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton} />
+        <Button title="Win" onPress={() => AudioPlayer.playSound('chipDistribution')} containerStyle={styles.AudioButton} />
       </View>
     </UseCase>
     <UseCase text="Switch" style={styles.Switch}>
@@ -146,7 +146,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
     <UseCase text="Should render SVG image">
       <SvgImage height={50} />
     </UseCase>
-    <UseCase text="Should render tapable CardView">
+    <UseCase text="Should render tappable CardView">
       <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView} onPress={() => {}}>
         <CustomImage source={cardImage} style={styles.CardViewImage} />
       </CardView>

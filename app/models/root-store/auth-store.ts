@@ -1,14 +1,13 @@
 import { flow, Instance, types } from 'mobx-state-tree'
+import includes from 'lodash/includes'
+
+import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams, addLoginEvent, getAvatarIcon } from '@utils'
+import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { translate } from '@translate'
+import { Sentry } from '@services'
+
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import {
-  Device,
-  Storage,
-  loadFirebaseMessagingTokenFromAsync,
-  getCommonParams,
-  addLoginEvent,
-  getAvatarIcon,
-} from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
@@ -18,12 +17,7 @@ import {
   initFirebase,
   signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import includes from 'lodash/includes'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { translate } from '@translate'
 import { Api } from '../../services/account-api/network/api'
-import { config } from '@config'
-import { Sentry } from '@services'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -55,7 +49,7 @@ const authViews = (self) => ({
 const authSessionActions = (self) => ({
 
   init: flow(function* () {
-    yield initFirebase(config)
+    yield initFirebase()
     ApiService.init(self.rootStore) // Initialize ApiService
   }),
 

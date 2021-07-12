@@ -20,8 +20,6 @@ export interface TabsProps {
   openTables? : any
   position? : Animated.Value
   absolutePosition? : Animated.Value
-  updateIndex: (index: number) => void
   onTabPress? : (index) => void
   onJoinSimilarPress? : () => void
-  onActiveScreenChange? : (activeScreens: number[]) => void
 }

@@ -8,16 +8,6 @@ import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constant
 
 import { styles } from './sng-list-item.styles'
 
-const speedIcon = (blindIncrementInterval = 0) => {
-  if (blindIncrementInterval >= 7) {
-    return 'image_sng_regular_speed'
-  } else if (blindIncrementInterval >= 5) {
-    return 'image_sng_turbo_speed'
-  } else {
-    return 'image_sng_hyper_turbo_speed'
-  }
-}
-
 export interface SngListItemProps {
   preset?: string
   totalValue?: number
@@ -189,12 +179,22 @@ const SngListItemComponent: Component<SngListItemProps> = (
             })}
           </View>
           <View style={[styles.IconRowWrapper, styles.Flex]}>
-            {toolTip(() => (
-              <CustomImage
-                style={styles.PlayerIcon}
-                source={images[speedIcon(blindIncrementInterval)]}
-              />
-            ), {
+            {toolTip(() => {
+              return (<View style={styles.Row}>
+                {blindIncrementInterval < 5 && blindIncrementInterval > 0 && (
+                  <CustomImage
+                    style={styles.SpeedIcon}
+                    source={images['image_sng_turbo_speed']}
+                  />
+                )}
+                <CustomImage
+                  style={styles.SpeedIcon}
+                  source={
+                    images[blindIncrementInterval >= 7 || blindIncrementInterval === 0 ? 'image_sng_regular_speed' : 'image_sng_turbo_speed']
+                  }
+                />
+              </View>)
+            }, {
               text: `Blinds increase every ${blindIncrementInterval} mins`,
               height: 40,
               width: 170

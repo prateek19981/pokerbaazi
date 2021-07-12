@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, TextInput } from 'react-native'
+import { Animated, Easing, TextInput, ViewStyle } from 'react-native'
 
 import { IconChip, IconChipTypes } from '@components'
 import { Device, interpolate, isNumber } from '@utils'
@@ -243,11 +243,10 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
     return (
       <Animated.View style={[styles.Container, animatedCollectionStyles]}>
         <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
-        <IconChip animated={true} style={[styles.Image, animatedBetStyle.image]} />
+        <IconChip animated={true} style={[styles.Image, animatedBetStyle.image] as ViewStyle} />
         <AnimatedTextInput
           ref={amountRef}
-          // @ts-ignore
-          style={[styles.Text, animatedBetStyle.text]}
+          style={[styles.Text, animatedBetStyle.text] as ViewStyle}
           editable={false}
           underlineColorAndroid={null}
         />
@@ -814,13 +813,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           <IconChip
             animated={true}
             key={`winChips-${meta.id}`}
-            style={[
-              styles.WinContainer,
-              {
-                opacity,
-                transform: [{ translateX }, { translateY }, { rotate }],
-              },
-            ]}
+            style={[styles.WinContainer, { opacity, transform: [{ translateX }, { translateY }, { rotate }] }] as ViewStyle}
           />
         )
       })
