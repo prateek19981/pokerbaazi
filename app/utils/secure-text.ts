@@ -1,8 +1,11 @@
 export const secureMail = (mail: string, hintLength = 2) => {
   if (mail.includes('@')) {
     const [address, domain] = mail.split('@')
-    const secureText = address.substr(0, hintLength) + 'X'.repeat(address.length - hintLength)
-    return `${secureText}@${domain}`
+    if (address && domain) {
+      const secureText = address.substr(0, hintLength) + 'X'.repeat(address.length - hintLength)
+      return `${secureText}@${domain}`
+    }
+    return mail
   }
   return mail
 }
