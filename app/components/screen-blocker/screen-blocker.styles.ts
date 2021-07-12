@@ -39,6 +39,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   GameTypeImage: {
+    display: 'none',
     height: 150,
     width: 184,
   } as ImageStyle,
