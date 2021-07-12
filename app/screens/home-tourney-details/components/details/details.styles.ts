@@ -151,6 +151,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  TextTicketHeadline: {
+    fontSize: 14,
+    lineHeight: 18,
+    color: colors.palette.black27,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   ContainerItemsFlexStart: {
     flex: 1,
     alignItems: 'flex-start',

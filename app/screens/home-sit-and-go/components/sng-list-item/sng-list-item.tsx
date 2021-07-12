@@ -129,7 +129,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
           {isEntryTicket ? (
             <View style={styles.IconRowWrapper}>
               <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
-              <Text style={styles.BuyInValue}>(Ticket)</Text>
+              <Text style={styles.BuyInTicketValue}>(Ticket)</Text>
             </View>
           ) : (
             <View style={styles.IconRowWrapper}>

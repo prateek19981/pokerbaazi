@@ -257,6 +257,13 @@ export const styles = StyleSheet.create({
     marginLeft: 3
   } as TextStyle,
 
+  BuyInTicketValue: {
+    color: colors.palette.blackF3F,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    marginLeft: 3
+  } as TextStyle,
+
   CurrentDate: {
     color: colors.palette.grey70,
     fontSize: 10,

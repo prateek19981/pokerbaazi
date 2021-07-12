@@ -73,6 +73,14 @@ export const styles = StyleSheet.create({
     marginLeft: 5
   } as TextStyle,
 
+  BuyInTicketValue: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.black24,
+    lineHeight: 16,
+    marginLeft: 5
+  } as TextStyle,
+
   DetailsContainer: {
     flex: 1,
     flexDirection: 'row',
