@@ -65,17 +65,22 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InputContainer: {
-    display: 'flex',
-    flexDirection: 'row',
     width: Device.horizontalScale(200),
     minHeight: 40,
+    display: 'flex',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputContainerGradient: {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'row',
     borderRadius: 20,
     backgroundColor: colors.palette.grey2B,
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingRight: 9,
-    // marginVertical: 10,
-  } as ViewStyle,
+  },
 
   InputStyle: {
     flex: 1,
@@ -326,7 +331,19 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
   },
 
-  TimerText: { padding: 0, color: colors.palette.blue82, fontSize: 12, width: 42 },
+  TimerText: {
+    padding: 0,
+    color: colors.palette.blue82,
+    fontSize: 12,
+    width: Device.tableScale * 55,
+    textAlign: 'center',
+  },
+
+  SendAudioImage: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
 
   DurationText: {
     height: 16,
@@ -357,12 +374,15 @@ export const styles = StyleSheet.create({
     height: 20,
   },
 
-  Wave: { marginRight: 10 },
-
   WaveBar: {
     height: 1,
-    width: 4,
+    width: Device.tableScale * 4,
     backgroundColor: colors.palette.blue82,
-    marginHorizontal: 2
-  }
+    marginHorizontal: 2,
+  },
+
+  BinImage: {
+    width: 40,
+    height: 40,
+  },
 })
