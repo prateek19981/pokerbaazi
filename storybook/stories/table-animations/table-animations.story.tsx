@@ -90,7 +90,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }).current
 
   const [ready, setReady] = useState(false)
-  const points = useGamePoints(ready)
+  const points = useGamePoints()
 
   const winnerRefs = useRef(null)
 
