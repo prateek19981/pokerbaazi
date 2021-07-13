@@ -296,11 +296,17 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch(() => {
+      }).catch((actualError) => {
         clearTimeout(timeout)
-        const error = new Error('Network Error')
-        error.name = 'APIError'
-        throw error
+        if (actualError.name === 'TypeError') {
+
+          const customError = new Error('Network Error')
+          customError.name = 'APIError'
+          throw customError
+
+        } else {
+          throw actualError
+        }
       })
   }
 
@@ -342,12 +348,17 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      })
-      .catch(() => {
+      }).catch((actualError) => {
         clearTimeout(timeout)
-        const error = new Error('APIError')
-        error.name = 'APIError'
-        throw error
+        if (actualError.name === 'TypeError') {
+
+          const customError = new Error('Network Error')
+          customError.name = 'APIError'
+          throw customError
+
+        } else {
+          throw actualError
+        }
       })
   }
 
@@ -375,12 +386,17 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      })
-      .catch(() => {
+      }).catch((actualError) => {
         clearTimeout(timeout)
-        const error = new Error('APIError')
-        error.name = 'APIError'
-        throw error
+        if (actualError.name === 'TypeError') {
+
+          const customError = new Error('Network Error')
+          customError.name = 'APIError'
+          throw customError
+
+        } else {
+          throw actualError
+        }
       })
   }
 
