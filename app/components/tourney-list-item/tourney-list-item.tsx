@@ -21,7 +21,7 @@ const tournamentCardIconUris = {
 }
 
 const getTourneyIcon = (tourney) => {
-  if (tourney.multiDay !== 0) return 4
+  if (tourney.isMultiDay) return 4
   else if (tourney.bountyTournament) return 3
   else if (tourney.timerTournament) return 5
   else if (tourney.parentTournamentId !== 0) return 2
@@ -42,10 +42,15 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
+    isMultiDay
   } = tourney
 
   const date = getDate(startTime)
   const time = getTime(startTime)
+
+  const prize = (isMultiDay || !isPrizeTicket)
+    ? convertNumberToCommasKLC(winAmount, true, false, true)
+    : (prizeTicketsCount || '')
 
   return (
     <CardView style={styles.Container} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
@@ -60,8 +65,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             <View style={styles.ContentContainer}>
               <View style={styles.PrizeContainer}>
                 <CustomImage source={images['image_small_cup_icon']} style={styles.PrizeCupIcon}/>
-                <Text style={styles.PrizeText}>{prizeTicketsCount || convertNumberToCommasKLC(winAmount, true, false, true)}</Text>
-                {isPrizeTicket && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
+                <Text style={styles.PrizeText}>{prize}</Text>
+                {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
               </View>
               <View style={styles.PlayersContainer}>
                 <CustomImage style={styles.PlayersIcon} source={images['image_cash_games_players_icon']} />

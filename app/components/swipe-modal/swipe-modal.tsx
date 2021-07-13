@@ -20,7 +20,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     animationOutDuration,
     animationDuration = 250,
     showHeader = true,
-    backdropColor = colors.palette.black90,
+    backdropColor = colors.palette.black0090,
     modalCloseGestureThreshold = 0,
     modalStyle,
     containerStyle,

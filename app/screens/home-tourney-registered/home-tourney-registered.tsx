@@ -88,37 +88,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
 
   const renderListItem = ({ item }) => {
     if (isSng) {
-      return (
-        <SngListItem
-          maxPlayers={item.maxPlayers}
-          tournamentMaxPlayers={item.tournamentMaxPlayers}
-          remainingPlayersCount={item.remainingPlayersCount}
-          totalValue={item.winAmount}
-          totalPlayersCount={item.playerCount}
-          minBuyInValue={item.buyIn}
-          startTime={item.startTime}
-          preset={item.status}
-          onPress={() => {
-            navigation.navigate('HomeTourneyDetails', {
-              tourney: {
-                status: item.status,
-                tourneyId: item.tourneyId,
-                serverId: item.serverId,
-                gameType: item.gameType,
-                serverUrl: item.serverUrl,
-                tourneyName: item.name,
-              },
-            })
-          }}
-          timerTournament={item.timerTournament}
-          blindIncrementInterval={item.blindIncrementInterval}
-          firstRankPrize={item.firstRankPrize}
-          gameId={item.gameId}
-          isEntryTicket={item.isEntryTicket}
-          isPrizeTicket={item.isPrizeTicket}
-          prizeTicketsCount={item.prizeTicketsCount}
-        />
-      )
+      return (<SngListItem tourney={item} onPress={onTourneyPress} />)
     } else {
       return (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
     }

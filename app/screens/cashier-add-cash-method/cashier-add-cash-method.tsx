@@ -3,7 +3,7 @@ import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpaci
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-cash-method.styles'
 import { LoadProgress, ScreenHeader, CustomImage } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
@@ -96,8 +96,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const juspayErrorListner = useCallback((juspayError) => {
-    clearPaymentState()
+  const juspayErrorListner = useCallback(({ juspayError, isAborted }) => {
+    clearPaymentState(false, isAborted)
     setError(ScreenId, 'accountApi.juspayError', { juspayError })
   }, [])
 
@@ -172,8 +172,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }
 
-  const onPaytmAllInOne = () => {
-    // juspaySdk.paytmAllInOne()
+  const onPaytmAllInOne = async () => {
+    await onDeposit(async (clientAuthToken, orderId) => {
+      const { status } = await juspay.isAppReady()
+      if (status) {
+        const response = await juspay.paytmAllInOne(orderId, clientAuthToken, true)
+        // console.log('response ', response)
+      } else {
+        // console.log('App is not ready')
+      }
+      return true
+    })
   }
 
   const getPaymentFormData = () => {

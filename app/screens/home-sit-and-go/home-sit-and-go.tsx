@@ -82,7 +82,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async() => {
-    await store.HomeSitAndGoListStore.fetch(LOBBY_TYPE.SNG)
+    await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -115,7 +115,7 @@ export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
-        await store.HomeSitAndGoListStore.fetch(LOBBY_TYPE.SNG)
+        await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
         setShowSngLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)

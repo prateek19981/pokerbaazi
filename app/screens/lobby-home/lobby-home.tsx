@@ -3,8 +3,16 @@ import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandle
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '@components'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC } from '@utils'
+import {
+  CardView,
+  Carousel,
+  CustomGradient,
+  CustomImage,
+  IconHeader,
+  Pagination,
+  ScreenHeader,
+} from '@components'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -49,6 +57,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
   const { getCashierData, totalBalance, isBalanceInitiallyFetched } = store.CashierStore
   const { personalInformation, getProfileDetails } = store.UserStore
+  const { lastTransaction, clearLastTransaction } = store.PaymentStore
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
@@ -184,6 +193,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     navigation.navigate('UserNotifications')
   }
 
+  const onRetryFailedPayment = () => {
+    const { amount, appliedDepositCode } = lastTransaction
+    navigation.navigate('CashierAddCash', { couponApplied: appliedDepositCode, amount })
+  }
+
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={styles.AddCashButton} onPress={() => navigateToCashier()}>
@@ -208,6 +222,33 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     </View>
   )
   const getCenterComponent = () => null
+
+  const paymentNudge = () => {
+    return (
+      <View style={styles.NudgeContainer}>
+        <View style={styles.NudgeWrapper}>
+          <View style={styles.CenteredRow}>
+            <CustomImage source={images['image_payment_nudge_icon']} style={styles.NudgeImage}/>
+          </View>
+          <View style={styles.NudgeTextContainer}>
+            <Text style={styles.PaymentNudgeTitle}>Complete your transaction</Text>
+            <Text style={styles.PaymentNudgeDesc}>for continue play & win more money</Text>
+          </View>
+          <View style={styles.CenteredRow}>
+            <TouchableOpacity onPress={onRetryFailedPayment} style={styles.RetryButtonContainer}>
+              <Text style={styles.RetryButtonText}>Retry</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.CloseIcon} onPress={clearLastTransaction}>
+              <Icon name={'header-cross'} size={12} color={colors.palette.blue04} />
+            </TouchableOpacity>
+          </View>
+        </View>
+        <CustomGradient colors={[colors.palette.white, colors.palette.grey4E4]}
+          style={styles.CardViewGradient}
+        />
+      </View>
+    )
+  }
 
   return (
     <View style={styles.Container}>
@@ -249,7 +290,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-
+      {lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
       {/* {renderTestTables()} */}
     </View>
   )

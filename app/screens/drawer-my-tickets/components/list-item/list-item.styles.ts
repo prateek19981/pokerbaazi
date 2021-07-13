@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   TicketValue: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.black262D
+    color: colors.palette.black2D
   } as TextStyle,
 
   CardContent2: {

@@ -33,9 +33,8 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
 
   const applyForCoupon = (offer) => {
     store.PaymentStore.updateMinDepositForAppliedCode(Number(offer.minimumDeposit))
-    store.PaymentStore.updateAppliedDepositCode(offer.offerName)
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash', { couponApplied: true })
+      navigation.navigate('CashierAddCash', { couponApplied: offer.offerName })
     } else {
       navigation.navigate('CashierAddName')
     }

@@ -51,6 +51,9 @@ export const images = {
   'image_guest_auto_logout': getSource(require('../screens/guest-auto-logout/assets/guest-auto-logout.png')),
   'image_welcome_background': getSource(require('../screens/guest-welcome/assets/guest-welcome-background.png')),
   'image_pokerbaazi_logo': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo.png')),
+  'image_blocker_game_type_cash': getSource(require('../components/screen-blocker/assets/cash-game.png')),
+  'image_blocker_game_type_tourney': getSource(require('../components/screen-blocker/assets/tourney.png')),
+  'image_blocker_game_type_sng': getSource(require('../components/screen-blocker/assets/sng.png')),
   'image_alarm_clock': getSource(require('../screens/home-tourney-details/assets/alarm-clock.png')),
   'image_game_cards': getSource(require('../screens/home-tourney-details/assets/game-cards.png')),
   'image_games_chip': getSource(require('../screens/home-tourney-details/assets/games-chip.png')),
@@ -619,6 +622,7 @@ export const images = {
   'image_kyc_pending_icon': getSource(require('../screens/drawer-kyc/assets/pending.png')),
   'image_kyc_pending_next_icon': getSource(require('../screens/drawer-kyc/assets/pending-next-step.png')),
   'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
+  'image_payment_nudge_icon': getSource(require('../screens/lobby-home/assets/cashless-payment/cashless-payment.png'))
 }
 
 export const initImages = () => {
@@ -627,7 +631,7 @@ export const initImages = () => {
 
   return new Promise((resolve) => {
     FastImage.preload(Object.values(images),
-      (urls, loaded, total) => { }, // onProgress
+      () => { }, // onProgress
       (urls, loaded, skipped) => { // onComplete
         if (skipped > 0) {
           console.warn(`${skipped} images are not successfully preloaded.`)

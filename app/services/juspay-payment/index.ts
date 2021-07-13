@@ -17,7 +17,7 @@ export class Juspay {
   readonly config: any
   readonly requests: any
   private hyperEventListner: any
-  private errorListner: (string) => void
+  private errorListner: (err) => void
   private successListner: (payload) => void
 
   constructor() {
@@ -202,7 +202,7 @@ export class Juspay {
     return this.process(payload)
   }
 
-  isAppReady = (sdkPresent = '') => {
+  isAppReady = (sdkPresent = 'ANDROID_PAYTM') => {
     const payload = {
       "action": "isDeviceReady",
       sdkPresent
@@ -240,10 +240,12 @@ export class Juspay {
       delete this.requests[requestId]
     }
     if (errorCode && error) {
+      let isAborted = false
       let juspayError: string
       if (errorMessage && errorMessage.toLowerCase() === 'reason not available') {
         juspayError = 'We couldn\'t complete your request. Please try again in some time'
       } else if (errorMessage === 'USER_ABORTED' || errorMessage.toLowerCase() === 'unexpected result (goback)') {
+        isAborted = true
         juspayError = 'You have aborted the transaction'
       } else if (errorMessage.includes('Transaction failed due to incorrectly calculated')) {
         juspayError = 'Transaction failed due to incorrect Hash'
@@ -252,7 +254,7 @@ export class Juspay {
       } else {
         juspayError = capitalize(errorMessage.split("_").join(" "))
       }
-      this.errorListner(juspayError)
+      this.errorListner({ isAborted, juspayError, errorCode, error, errorMessage })
     } else if (orderId && action) {
       this.successListner(payload)
     }

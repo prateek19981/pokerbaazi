@@ -1,71 +1,48 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { GestureResponderEvent, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
 import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
 import { colors } from '@theme'
 import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
+import { SngListItemProps } from './sng-list-item.props'
 import { styles } from './sng-list-item.styles'
 
-export interface SngListItemProps {
-  preset?: string
-  totalValue?: number
-  totalPlayersCount?: number
-  minBuyInValue?: number
-  startTime?: string
-  registrationAvailability?: string
-  onViewTapped?: (e: GestureResponderEvent) => boolean
-  onPress?: () => void
-  maxPlayers?: number
-  tournamentMaxPlayers?: number
-  remainingPlayersCount?: number
-  timerTournament?: boolean
-  blindIncrementInterval?: number
-  firstRankPrize?: number
-  gameId?: number
-  isEntryTicket?: boolean
-  isPrizeTicket?: boolean
-  prizeTicketsCount?: number
-}
-
-const SngListItemComponent: Component<SngListItemProps> = (
-  props,
-) => {
+const SngListItemComponent: Component<SngListItemProps> = (props) => {
+  const { tourney, onViewTapped, onPress, } = props
   const {
-    totalValue = 15,
-    totalPlayersCount = 564,
-    minBuyInValue = 5.5,
+    winAmount,
+    playerCount,
+    buyIn,
     startTime,
-    preset = 0,
-    onViewTapped,
-    onPress,
-    maxPlayers = 4,
-    tournamentMaxPlayers = 4,
-    remainingPlayersCount = 0,
-    timerTournament = false,
-    blindIncrementInterval = 0,
-    firstRankPrize = 1,
-    gameId = 0,
-    isEntryTicket = false,
-    isPrizeTicket = false,
-    prizeTicketsCount = 0
-  } = props
+    status,
+    maxPlayers,
+    tourneyMaxPlayers,
+    remainingPlayersCount,
+    timerTournament,
+    blindIncrementInterval,
+    firstRankPrize,
+    gameId,
+    isEntryTicket,
+    isPrizeTicket,
+    prizeTicketsCount,
+  } = tourney
 
-  const progress = (totalPlayersCount / tournamentMaxPlayers) * 100
+  const progress = (playerCount / tourneyMaxPlayers) * 100
 
   const timeDifference = +startTime - +new Date()
   const [, remainsHours, remainsMinutes] = startTime ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
 
   const getSpotText = () => {
-    if (+preset === 8) {
-      const remainingPlayersCount = tournamentMaxPlayers - totalPlayersCount
+    if (+status === 8) {
+      const remainingPlayersCount = tourneyMaxPlayers - playerCount
       const singularCheck = remainingPlayersCount > 1 ? 's' : ''
       return `${remainingPlayersCount} spot${singularCheck} left`
-    } else if (+preset === 1) {
+    } else if (+status === 1) {
       const singularCheck = remainingPlayersCount > 1 ? 's' : ''
       return `Starts when ${remainingPlayersCount} player${singularCheck} join`
-    } else if (+preset === 3) {
+    } else if (+status === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
       const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
       return `Running ${minutes ? 'since' : ''} ${hrs}${minutes}`
@@ -93,7 +70,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
   }
 
   return (
-    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={onPress} shadowRatio={0}>
+    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       {[2, 17].includes(gameId) && (
         <View style={styles.GameTypeBadge}>
           <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</Text>
@@ -109,11 +86,11 @@ const SngListItemComponent: Component<SngListItemProps> = (
             <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
             {isPrizeTicket ? (
               <View style={styles.CenterRow}>
-                <Text style={styles.ContentValue}>{prizeTicketsCount}</Text>
+                <Text style={styles.ContentValue}>{prizeTicketsCount || ''}</Text>
                 <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
               </View>
             ) : (
-              <Text style={styles.ContentValue}>₹{convertNumberToCommasKLC(totalValue, true, false, true)}</Text>
+              <Text style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</Text>
             )}
           </View>
           {isEntryTicket ? (
@@ -128,7 +105,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
                 source={images['image_cash_games_buyIn_icon']}
               />
               <Text style={styles.BuyInValue}>
-                ₹{convertNumberToCommasKLC(minBuyInValue, true, false, true)}
+                ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
               </Text>
             </View>
           )}
@@ -142,7 +119,7 @@ const SngListItemComponent: Component<SngListItemProps> = (
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
             <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${totalPlayersCount}/${tournamentMaxPlayers}`}</Text>
+            <Text style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</Text>
           </View>
         </View>
       </View>
@@ -204,16 +181,12 @@ const SngListItemComponent: Component<SngListItemProps> = (
         <View
           style={[
             styles.RegistrationTextContainer,
-            { backgroundColor: TourneyListPresets[preset]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
+            { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
           ]}
         >
-          <Text style={styles.RegistrationText}>{TourneyListPresets[preset]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</Text>
+          <Text style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</Text>
           <View style={styles.ArrowWrapper}>
-            <View
-              style={styles.Arrow}
-              hitSlop={styles.ArrowPosition}
-              onStartShouldSetResponder={onViewTapped}
-            />
+            <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
           </View>
         </View>
       </View>

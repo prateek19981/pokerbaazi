@@ -40,7 +40,8 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           serverUrl: item.serverUrl,
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }]
+        }],
+        blockerType: 'tourney'
       }
     })
   }

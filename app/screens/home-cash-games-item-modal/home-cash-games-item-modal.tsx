@@ -1,15 +1,6 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  FlatList,
-  InteractionManager,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, Header } from '../../components'
@@ -90,7 +81,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameId,
             gameTitle
           }],
-          disableAnimation: true
+          disableAnimation: true,
+          blockerType: 'cash'
         }
       })
     }
@@ -230,7 +222,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               renderItem={_renderListItem}
               ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
               ListHeaderComponentStyle={{}}
-              ListFooterComponent={() => <View style={styles.FooterContainter} />}
+              ListFooterComponent={() => <View style={styles.FooterContainer} />}
               keyExtractor={item => item.id.toString()}
               extraData={item}
               getItemLayout={getItemLayout}

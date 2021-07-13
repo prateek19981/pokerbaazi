@@ -8,7 +8,7 @@ export const IconWidth = 24
 export const styles = StyleSheet.create({
   ModalStyle: {
     zIndex: Z_INDEX_MODALS.BOUNTY,
-    backgroundColor: colors.palette.black90
+    backgroundColor: colors.palette.black0090
   } as ViewStyle,
 
   ModalContentContainer: {
@@ -221,7 +221,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   WinningTextContainer: {
-    height: 200
+    position: 'absolute',
+    top: 250,
+    height: 220,
   } as ViewStyle,
 
   BountyContainer: {

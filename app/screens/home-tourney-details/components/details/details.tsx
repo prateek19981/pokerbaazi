@@ -77,10 +77,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     dealMakingEnabled,
     dealMakingContinue,
     isSng,
-    tournmentMaxEntries,
+    tourneyMaxEntries,
     isEntryTicket,
-    isPrizeTicket,
-    prizeTicketsCount,
     minPlayers,
     dealDone,
   } = store.HomeTourneysDetails
@@ -186,7 +184,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const getSpotText = () => {
     if (+status === 8) {
-      const remainingPlayersCount = tournmentMaxEntries - entrants
+      const remainingPlayersCount = tourneyMaxEntries - entrants
       const singularCheck = remainingPlayersCount > 1 ? 's' : ''
       return `${remainingPlayersCount} spot${singularCheck} left`
     } else if (+status === 1) {
@@ -224,13 +222,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
         <View style={styles.ProgressContainer}>
           <LinearGradientProgress
             width={Device.screenWidth - 80}
-            progress={(entrants / tournmentMaxEntries) * 100}
+            progress={(entrants / tourneyMaxEntries) * 100}
             startColor={colors.palette.orangeE62}
             endColor={colors.palette.red103}
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
             <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${entrants}/${tournmentMaxEntries}`}</Text>
+            <Text style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</Text>
           </View>
         </View>
       ) : (

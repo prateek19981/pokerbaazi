@@ -690,7 +690,7 @@ export class TableConnector extends BaseConnector {
 // This is an additional connector used in tournament details only.
 export class TourneyConnector extends BaseConnector {
 
-  getDetails = tourneyGetDetails.requestMethod
+  getTourneyDetails = tourneyGetDetails.requestMethod
   reJoinTable = tourneyRejoinTable.requestMethod
   setUserRegistrationStatus = tourneySetUserRegistrationStatus.requestMethod
   spectateTable = tourneySpectateTable.requestMethod
@@ -707,6 +707,12 @@ export class TourneyConnector extends BaseConnector {
     this._serverId = serverId
     this._serverUrl = serverUrl
   }
+
+  get tourneyId() { return this._tourneyId }
+
+  get serverId() { return this._serverId }
+
+  get serverUrl() { return this._serverUrl }
 
   getLobbyConnector(): LobbyConnector {
     return this._lobbyConnector

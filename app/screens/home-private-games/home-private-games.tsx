@@ -144,7 +144,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           serverUrl: item.serverUrl,
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }]
+        }],
+        blockerType: 'cash'
       }
     })
   }

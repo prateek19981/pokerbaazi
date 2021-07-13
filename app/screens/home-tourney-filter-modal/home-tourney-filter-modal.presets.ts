@@ -6,7 +6,7 @@ export const formatFilterValues = [
   { key: 'formatReEntry', title: 'Re-Entry' },
   { key: 'formatReBuyAddOn', title: 'Rebuy+Addon' },
   { key: 'formatTimeBomb', title: 'Time Bomb' },
-  { key: 'formatMultiFight', title: 'Multi-Flight' },
+  { key: 'formatMultiFlight', title: 'Multi-Flight' },
   { key: 'formatKnockOut', title: 'Knockout' },
   { key: 'formatWinTheButtons', title: 'Win The Button' },
 ]

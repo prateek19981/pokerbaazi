@@ -98,7 +98,7 @@ const PaymentStore = types
     selectedCardDetail: {},
     saveCard: true,
     availableApps: null,
-    lastTransactions: {}
+    lastTransaction: {}
   }))
   .actions((self) => {
 
@@ -431,15 +431,13 @@ const PaymentStore = types
       }
     })
 
-    const clearPaymentState = (isDetailsSubmitted) => {
-      self.lastTransactions = {
-        ...self.lastTransactions,
-        [self.juspayOrderInfo.orderId]: {
-          timestamp: +new Date(),
-          appliedDepositCode: self.appliedDepositCode,
-          amount: self.amount,
-          selectedPaymentMethod: self.selectedPaymentMethod
-        }
+    const clearPaymentState = (isDetailsSubmitted = false, isAborted = false) => {
+      self.lastTransaction = {
+        timestamp: +new Date(),
+        appliedDepositCode: self.appliedDepositCode,
+        amount: self.amount,
+        selectedPaymentMethod: self.selectedPaymentMethod,
+        paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : ''
       }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
@@ -452,6 +450,10 @@ const PaymentStore = types
       }
     }
 
+    const clearLastTransaction = () => {
+      self.lastTransaction = {}
+    }
+
     const getPaymentStatus = flow(function* (screenId: string) {
       try {
         self.paymentStatusRetryCount += 1
@@ -460,12 +462,9 @@ const PaymentStore = types
         const result = yield Api.getPaymentStatus(payload)
         result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
-        self.lastTransactions = {
-          ...self.lastTransactions,
-          [self.paymentParameters.txnid]: {
-            ...self.lastTransactions[self.paymentParameters.txnid],
-            paymentStatusInfo: self.paymentStatusInfo
-          }
+        self.lastTransaction = {
+          ...self.lastTransaction,
+          paymentStatus: self.paymentStatusInfo?.paymentStatus
         }
         self.isGettingPaymentStatus = false
       } catch (error) {
@@ -533,6 +532,7 @@ const PaymentStore = types
       updateTransactionId,
       setSaveCard,
       updateAvailableApps,
+      clearLastTransaction
     }
   })
 

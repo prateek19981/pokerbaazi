@@ -15,7 +15,7 @@ import { styles } from './poker-modal-chat-style'
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import {
   AnimatedFastImage,
-  CircularProgress,
+  CircularProgress, CustomGradient,
   CustomImage,
   GenericErrorLottie,
   IconAvatar,
@@ -30,7 +30,6 @@ import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-
 import Clipboard from '@react-native-community/clipboard'
 import { check, PERMISSIONS, request, requestMultiple, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
-import debounce from 'lodash/debounce'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 
 const CancelButton = props => {
@@ -125,7 +124,7 @@ const RecordingAnimation = forwardRef((props, ref) => {
   useImperativeHandle(ref, () => ({ start, stop }))
 
   return (
-    <View style={[styles.RowCentred, styles.Wave]}>
+    <View style={styles.RowCentred}>
       <Animated.View style={[styles.WaveBar, { transform: [{ scaleY }] }]} />
       <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY2 }] }]} />
       <Animated.View style={[styles.WaveBar, { transform: [{ scaleY: scaleY3 }] }]} />
@@ -221,7 +220,7 @@ const ChatItem = memo((props: ChatItemProps) => {
         const { totalDuration, progress, message } = data
         if (filePath === message) {
           animatedCircularRef.current &&
-          animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
+            animatedCircularRef.current.animate((progress / totalDuration) * 100, 1, Easing.quad)
           if (totalDuration === progress) {
             setPlaying(false)
           }
@@ -230,7 +229,12 @@ const ChatItem = memo((props: ChatItemProps) => {
     }
   }
   return (
-    <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={onHandlerStateChange}>
+    <PanGestureHandler
+      onGestureEvent={onGestureEvent}
+      onHandlerStateChange={onHandlerStateChange}
+      activeOffsetX={0}
+      activeOffsetY={500}
+    >
       <LongPressGestureHandler
         onHandlerStateChange={({ nativeEvent }) => {
           if (nativeEvent.state === State.ACTIVE) {
@@ -259,7 +263,17 @@ const ChatItem = memo((props: ChatItemProps) => {
             ]}
           >
             <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.AvatarStyle} />
-            <View style={[styles.BalloonOpponent, isSelf && styles.SelfBalloon]}>
+            <CustomGradient
+              colors={
+                isSelf
+                  ? [colors.palette.blue007, colors.palette.blue2A]
+                  : [colors.palette.grey2B, colors.palette.grey45]
+              }
+              style={styles.BalloonOpponent}
+              useAngle={true}
+              angle={isSelf ? 238 : 253}
+              angleCenter={{ x: 0.5, y: 0.5 }}
+            >
               {!isSelf && <Text style={styles.GreyText}>{username}</Text>}
 
               {!!replyUsername && (
@@ -307,7 +321,6 @@ const ChatItem = memo((props: ChatItemProps) => {
                       ref={ref => {
                         animatedCircularRef.current = ref
                       }}
-                      // style={styles.AnimatedProgress}
                       tintColor={colors.palette.orange}
                       backgroundColor={colors.palette.whiteO1}
                     />
@@ -317,7 +330,7 @@ const ChatItem = memo((props: ChatItemProps) => {
                   </View>
                 </View>
               )}
-            </View>
+            </CustomGradient>
           </Animated.View>
         </View>
       </LongPressGestureHandler>
@@ -354,6 +367,7 @@ const PokerModalChatComponent = memo(
     const textContainerRef = useRef(null)
     const audioDuration = useRef(0)
     const recordingAnimationRef = useRef(null)
+    const sendAudioRef = useRef(null)
 
     const store = useStores()
     const username = store.AuthStore?.userNickname
@@ -746,9 +760,10 @@ const PokerModalChatComponent = memo(
     }).current
 
     const onSendAudio = useRef(
-      debounce(async () => {
+      async () => {
         await AudioRecorderPlayer.stopRecorder()
         recordingAnimationRef.current && recordingAnimationRef.current.stop()
+        sendAudioRef.current && sendAudioRef.current.setNativeProps({ pointerEvents: 'none' })
         const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
         const fileSuffix = Device.isIOS ? '//' : '///'
         const path = `file:${fileSuffix}${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
@@ -765,7 +780,7 @@ const PokerModalChatComponent = memo(
         }
         onSendPress(data)
         replyInfo.current = null
-      }, 400),
+      }
     ).current
 
     const onLongPressAudioRecord = useRef(async () => {
@@ -818,37 +833,35 @@ const PokerModalChatComponent = memo(
 
     const checkPermissionAudio = async () => {
       if (Device.isIOS) {
-        check(PERMISSIONS.IOS.MICROPHONE)
-          .then(async result => {
-            switch (result) {
-              case RESULTS.UNAVAILABLE:
-                store.ToasterStore.addSnackbar(
-                  'Microphone Permission not available on this device',
-                  SnackbarStatus.FAILURE,
-                  true,
-                  SnackbarDuration.MEDIUM,
-                )
-                break
-              case RESULTS.DENIED:
-                requestAudioIosPermission()
-                break
-              case RESULTS.LIMITED:
-                requestAudioIosPermission()
-                break
-              case RESULTS.GRANTED:
-                await onLongPressAudioRecord()
-                break
-              case RESULTS.BLOCKED:
-                store.ToasterStore.addSnackbar(
-                  'Microphone Permission denied',
-                  SnackbarStatus.FAILURE,
-                  true,
-                  SnackbarDuration.MEDIUM,
-                )
-                break
-            }
-          })
-
+        check(PERMISSIONS.IOS.MICROPHONE).then(async result => {
+          switch (result) {
+            case RESULTS.UNAVAILABLE:
+              store.ToasterStore.addSnackbar(
+                'Microphone Permission not available on this device',
+                SnackbarStatus.FAILURE,
+                true,
+                SnackbarDuration.MEDIUM,
+              )
+              break
+            case RESULTS.DENIED:
+              requestAudioIosPermission()
+              break
+            case RESULTS.LIMITED:
+              requestAudioIosPermission()
+              break
+            case RESULTS.GRANTED:
+              await onLongPressAudioRecord()
+              break
+            case RESULTS.BLOCKED:
+              store.ToasterStore.addSnackbar(
+                'Microphone Permission denied',
+                SnackbarStatus.FAILURE,
+                true,
+                SnackbarDuration.MEDIUM,
+              )
+              break
+          }
+        })
       } else {
         requestMultiple([
           PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
@@ -891,6 +904,7 @@ const PokerModalChatComponent = memo(
 
     const onModalHide = useRef(async () => {
       await AudioRecorderPlayer.stopRecorder()
+      replyInfo.current = null
       iconTranslateX.setValue(0)
       width.setValue(Device.horizontalScale(200))
       iconOpacity.setValue(1)
@@ -946,73 +960,83 @@ const PokerModalChatComponent = memo(
             </TouchableOpacity>
           </View>
           <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
-            <View style={styles.AudioContainer} ref={audioContainerRef}>
-              <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
-                <CustomImage source={images['image_bin']} style={{ width: 40, height: 40 }} />
-              </TouchableOpacity>
-              <RecordingAnimation ref={recordingAnimationRef} />
-              <TextInput
-                ref={audioTimerRef}
-                editable={false}
-                underlineColorAndroid={null}
-                style={styles.TimerText}
-                defaultValue={'00:00'}
-              />
-              <TouchableOpacity onPress={onSendAudio}>
-                <AnimatedFastImage
-                  source={images['image_send_button']}
-                  style={styles.SendButton}
-                  resizeMode="contain"
+            <CustomGradient
+              colors={[colors.palette.grey2B, colors.palette.grey45]}
+              useAngle={true}
+              angle={260}
+              angleCenter={{ x: 0.5, y: 0.5 }}
+              style={styles.InputContainerGradient}
+            >
+              <View style={styles.AudioContainer} ref={audioContainerRef}>
+                <TouchableOpacity activeOpacity={0.5} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                  <CustomImage source={images['image_bin']} style={styles.BinImage} />
+                </TouchableOpacity>
+                <RecordingAnimation ref={recordingAnimationRef} />
+                <TextInput
+                  ref={audioTimerRef}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  style={styles.TimerText}
+                  defaultValue={'00:00'}
                 />
-              </TouchableOpacity>
-            </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }} ref={textContainerRef}>
-              <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={openUserList}>
-                <Text style={styles.TagText}>@</Text>
-              </TouchableOpacity>
-              <TextInput
-                ref={chatInputRef}
-                onFocus={closeSheet}
-                placeholder={'Type your message'}
-                placeholderTextColor={colors.palette.greyCC}
-                style={styles.InputStyle}
-                autoCorrect={false}
-                onChangeText={onChangeText}
-                underlineColorAndroid={null}
-                multiline={true}
-              />
-              <View style={styles.SendMsgIconContainer}>
-                <TouchableOpacity
-                  style={{ position: 'absolute', right: 0, zIndex: iconOpacity }}
-                  onLongPress={checkPermissionAudio}
-                >
-                  <AnimatedFastImage
-                    source={images['image_audio_note']}
-                    style={{ width: 36, height: 36, opacity: iconOpacity }}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={submitText}
-                  style={{
-                    position: 'absolute',
-                    right: 2,
-                    zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
-                  }}
-                >
-                  <AnimatedFastImage
-                    source={images['image_send_button']}
-                    style={[
-                      styles.SendButton,
-                      {
-                        opacity: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
-                      },
-                    ]}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
+                <View ref={sendAudioRef} style={styles.SendAudioImage}>
+                  <TouchableOpacity onPress={onSendAudio}>
+                    <AnimatedFastImage
+                      source={images['image_send_button']}
+                      style={styles.SendButton}
+                      resizeMode="contain"
+                    />
+                  </TouchableOpacity>
+                </View>
               </View>
-            </View>
+              <View style={styles.RowCentred} ref={textContainerRef}>
+                <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={openUserList}>
+                  <Text style={styles.TagText}>@</Text>
+                </TouchableOpacity>
+                <TextInput
+                  ref={chatInputRef}
+                  onFocus={closeSheet}
+                  placeholder={'Type your message'}
+                  placeholderTextColor={colors.palette.greyCC}
+                  style={styles.InputStyle}
+                  autoCorrect={false}
+                  onChangeText={onChangeText}
+                  underlineColorAndroid={null}
+                  multiline={true}
+                />
+                <View style={styles.SendMsgIconContainer}>
+                  <TouchableOpacity
+                    style={{ position: 'absolute', right: -2, zIndex: iconOpacity }}
+                    onLongPress={checkPermissionAudio}
+                  >
+                    <AnimatedFastImage
+                      source={images['image_audio_note']}
+                      style={{ width: 36, height: 36, opacity: iconOpacity }}
+                      resizeMode="contain"
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={submitText}
+                    style={{
+                      position: 'absolute',
+                      right: 2,
+                      zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
+                    }}
+                  >
+                    <AnimatedFastImage
+                      source={images['image_send_button']}
+                      style={[
+                        styles.SendButton,
+                        {
+                          opacity: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
+                        },
+                      ]}
+                      resizeMode="contain"
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </CustomGradient>
           </Animated.View>
           <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: iconTranslateX }] }}>
             <Icon
@@ -1117,7 +1141,12 @@ const PokerModalChatComponent = memo(
         contentContainerStyle={styles.MainContainer}
       >
         <View style={{ flex: 1 }}>
-          <KeyboardAvoidingView style={{ flex: 1 }} enabled={true} behavior={Device.isIOS ? 'height' : 'padding'} keyboardVerticalOffset={15}>
+          <KeyboardAvoidingView
+            style={{ flex: 1 }}
+            enabled={true}
+            behavior={Device.isIOS ? 'height' : 'padding'}
+            keyboardVerticalOffset={15}
+          >
             {chatContent()}
           </KeyboardAvoidingView>
         </View>

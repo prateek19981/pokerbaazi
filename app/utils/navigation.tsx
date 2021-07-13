@@ -3,11 +3,11 @@ import { BackHandler } from 'react-native'
 import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
 
 export const RootNavigation = {
-  navigate() {},
-  dispatch() {},
-  goBack() {},
-  resetRoot() {},
-  getRootState(): NavigationState { return {} as any },
+  navigate: (name: string, params?: any) => console.log(name, params),
+  dispatch: (action: any) => console.log(action),
+  goBack: () => null,
+  resetRoot: (state?: PartialState<NavigationState> | NavigationState) => console.log(state),
+  getRootState: () => { return {} as any },
 }
 
 export const setRootNavigation = (ref: React.RefObject<NavigationContainerRef>) => {

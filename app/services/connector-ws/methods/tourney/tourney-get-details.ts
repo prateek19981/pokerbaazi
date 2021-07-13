@@ -70,7 +70,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
     data.tourneyCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
     data.isEntryTicket = this.parseBool(this.parseInt(mainTourneyDetails.tournmentCoinType) === 8)
-    data.tournmentMaxEntries = this.parseInt(mainTourneyDetails.tournmentMaxEntries)
+    data.tourneyMaxEntries = this.parseInt(mainTourneyDetails.tournmentMaxEntries)
     data.firstRankPrize = this.parseInt(mainTourneyDetails.firstPrizeAmount)
     data.isPrizeTicket = this.parseBool(this.parseInt(mainTourneyDetails.prizeCoinType) === 8)
     data.prizeTicketsCount = this.parseBool(this.parseInt(mainTourneyDetails.gtdTickets))
@@ -148,7 +148,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   this.fireDataEvent('tourney-main-tourney-details', data)
 }
 
-async function getDetails(this: TourneyConnector, tourneyId, gameType) {
+async function getTourneyDetails(this: TourneyConnector, tourneyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -173,7 +173,7 @@ async function getDetails(this: TourneyConnector, tourneyId, gameType) {
 }
 
 export default {
-  requestMethod: getDetails,
+  requestMethod: getTourneyDetails,
   responseHandlers: [{
     triggerAction: 'TournamentDetailsResponse',
     processMethod: processMainTourneyDetails

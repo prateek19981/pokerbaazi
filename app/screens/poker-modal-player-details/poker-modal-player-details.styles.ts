@@ -91,7 +91,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.blackE6
+    color: colors.palette.black2EE6
   } as ViewStyle,
 
   OverlappedProgressView: {

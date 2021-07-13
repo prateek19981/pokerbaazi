@@ -42,9 +42,6 @@ const styles = StyleSheet.create({
 
 export const useGameTests = function(table: PokerTableView, points, modals) {
 
-  // const navigation = useNavigation()
-  // const store = useStores()
-
   const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal') => {
     const gameTourneyWinnerDetails = {
       rank: 1,

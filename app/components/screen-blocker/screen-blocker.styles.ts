@@ -38,6 +38,12 @@ export const styles = StyleSheet.create({
     width: 72,
   } as ImageStyle,
 
+  GameTypeImage: {
+    display: 'none',
+    height: 150,
+    width: 184,
+  } as ImageStyle,
+
   ButtonContainer: {
     height: 50,
     overflow: 'hidden'
