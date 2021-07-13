@@ -4,6 +4,7 @@ export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
   READ_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
   RECORD_AUDIO: PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+  FINE_LOCATION: PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
 
   checkPermission: async (permission) => {
     if (await PermissionsAndroid.check(permission)) {

@@ -476,6 +476,8 @@ PODS:
   - react-native-fbsdk-next/Share (4.2.0):
     - FBSDKShareKit (~> 9.0.1)
     - React
+  - react-native-geolocation-service (5.3.0-beta.1):
+    - React
   - react-native-image-picker (3.3.2):
     - React-Core
   - react-native-pager-view (5.1.10):
@@ -725,6 +727,7 @@ DEPENDENCIES:
   - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-cameraroll (from `../node_modules/@react-native-community/cameraroll`)"
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
+  - react-native-geolocation-service (from `../node_modules/react-native-geolocation-service`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -907,6 +910,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-community/cameraroll"
   react-native-fbsdk-next:
     :path: "../node_modules/react-native-fbsdk-next"
+  react-native-geolocation-service:
+    :path: "../node_modules/react-native-geolocation-service"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-pager-view:
@@ -1100,6 +1105,7 @@ SPEC CHECKSUMS:
   react-native-branch: be13c92d6fa4e9b0904d65f6ea910905c8f074bd
   react-native-cameraroll: 7c6c7ca84844f93b3dac9a87670bbad6541684ec
   react-native-fbsdk-next: 641adea0e1fbc0aa384ad059aa98c8b649b34f21
+  react-native-geolocation-service: 4030de78cdeb93ebef1fdc1971668bea6c0bc59b
   react-native-image-picker: 5b2f1ea1f9230b131abbfb8a4aa1eb209aba9ed9
   react-native-pager-view: 30d972691913da1f3d85dfa7f5cab62a571e5f1a
   react-native-safe-area-context: 0ed9288ed4409beabb0817b54efc047286fc84da

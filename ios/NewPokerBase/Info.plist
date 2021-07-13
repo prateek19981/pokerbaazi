@@ -61,6 +61,10 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>CleverTapAccountID</key>
+	<string>${CLEVERTAP_ACCOUNT_ID}</string>
+	<key>CleverTapToken</key>
+	<string>${CLEVERTAP_TOKEN}</string>
 	<key>CodePushDeploymentKey</key>
 	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
 	<key>FacebookAppID</key>
@@ -96,13 +100,13 @@
 		<string>fbauth2</string>
 		<string>fbshareextension</string>
 		<string>instagram-stories</string>
-    <string>instagram</string>
-    <string>twitter</string>
-    <string>upi</string>
-    <string>devtools</string>
-    <string>phonepe</string>
-    <string>paytmmp</string>
-    <string>tez</string>
+		<string>instagram</string>
+		<string>twitter</string>
+		<string>upi</string>
+		<string>devtools</string>
+		<string>phonepe</string>
+		<string>paytmmp</string>
+		<string>tez</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -125,18 +129,22 @@
 	<string>We require access to your camera to upload pictures</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>PokerBaazi requires Face ID to authenticate you</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We require access to your location to check your current state</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We require access to your location to check your current state</string>
+	<key>NSLocationUsageDescription</key>
+	<string>We require access to your location to check your current state</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>We require access to your location to check your current state</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This app requires microphone access to run and function properly</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires a photo-library access to run and function properly</string>
+	<string>Give PokerBaazi permission to use your microphone. Your record wont be shared without your permission.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>This app requires access to save photo to your photo library</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app requires a photo-library access to run and function properly</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
-	<key>NSMicrophoneUsageDescription</key>
-  <string>Give PokerBaazi permission to use your microphone. Your record wont be shared without your permission.</string>
 	<key>SmartechKeys</key>
 	<dict>
 		<key>SmartechAppGroup</key>
@@ -176,9 +184,5 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
-	<key>CleverTapAccountID</key>
-	<string>${CLEVERTAP_ACCOUNT_ID}</string>
-	<key>CleverTapToken</key>
-	<string>${CLEVERTAP_TOKEN}</string>
 </dict>
 </plist>
