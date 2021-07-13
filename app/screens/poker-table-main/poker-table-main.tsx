@@ -223,25 +223,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        const table = store.PokerTables.activeTable
-        const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
-        const currentGameType = gameState.state.isSng ? 'sng' : gameState.state.isTourney ? 'tourney' : 'cash'
         console.log(Date.now(), 'PokerTableMain - BLOCK')
         if (store.PokerTables.isReplacingTable) {
 
-          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...', 'tourney')
+          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
 
         } else if (store.PokerTables.isCannotConnect) {
 
-          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...', currentGameType)
+          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...')
 
         } else if (store.PokerTables.isReconnecting) {
 
-          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...', currentGameType)
+          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
 
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
 
-          blockerRef.current && blockerRef.current.show(0, 'Initializing...', props?.route?.params?.blockerType)
+          blockerRef.current && blockerRef.current.show(0, 'Initializing...')
 
         }
 
@@ -305,8 +302,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onTimeout={onBlockerTimeout}
         buttonText={translate('pokerTable.retry')}
         onButtonPress={onBlockerButtonPress}
-        type={'cash'}
-        backgroundColor={colors.palette.black00E6}
+        backgroundColor={colors.palette.black00D9}
       />
 
     </View>

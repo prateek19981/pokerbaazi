@@ -145,7 +145,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }],
-        blockerType: 'cash'
       }
     })
   }

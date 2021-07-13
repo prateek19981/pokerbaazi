@@ -184,7 +184,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
               Sentry.log(`Screen: poker-modal-mini-tourney, method: onTablePress-2, ref: miniTourneyRef, refValue: ${miniTourneyRef}`)
             }
             miniTourneyRef.current && miniTourneyRef.current.hide()
-            navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], blockerType: 'tourney' })
+            navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(
               translate(`commonMessage.maximumTableOpened`),

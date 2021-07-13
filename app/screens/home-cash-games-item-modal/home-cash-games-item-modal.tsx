@@ -82,7 +82,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameTitle
           }],
           disableAnimation: true,
-          blockerType: 'cash'
         }
       })
     }
