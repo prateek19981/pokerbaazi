@@ -15,7 +15,8 @@ import { styles } from './poker-modal-chat-style'
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import {
   AnimatedFastImage,
-  CircularProgress, CustomGradient,
+  CircularProgress,
+  CustomGradient,
   CustomImage,
   GenericErrorLottie,
   IconAvatar,
@@ -35,7 +36,7 @@ import { SnackbarDuration, SnackbarStatus } from '@constants'
 const CancelButton = props => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
-      <TouchableOpacity activeOpacity={1} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
+      <TouchableOpacity activeOpacity={0.6} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
         <Text style={styles.ChatPhrasesFooterText}>Cancel</Text>
       </TouchableOpacity>
     </View>
@@ -205,7 +206,8 @@ const ChatItem = memo((props: ChatItemProps) => {
   }).current
 
   const onAudioClick = async () => {
-    if (AudioRecorderPlayer.path === path) {
+    const filePath = Device.isIOS ? `file://${path}` : path
+    if (AudioRecorderPlayer.path === filePath) {
       if (playing) {
         AudioRecorderPlayer.pausePlayer()
         setPlaying(false)
@@ -215,7 +217,6 @@ const ChatItem = memo((props: ChatItemProps) => {
       }
     } else {
       setPlaying(true)
-      const filePath = Device.isIOS ? `file://${path}` : path
       AudioRecorderPlayer.startPlayer(filePath, data => {
         const { totalDuration, progress, message } = data
         if (filePath === message) {
@@ -374,6 +375,14 @@ const PokerModalChatComponent = memo(
     const chatPhrasesFromConfig = store.AppConfigStore.chatPhrases
     const _chatPhrases = chatPhrasesFromConfig?.length > 0 ? chatPhrasesFromConfig : chatPhrases
 
+    useEffect(() => {
+      if (inputText.current) {
+        iconTranslateX.setValue(500)
+        width.setValue(Device.horizontalScale(280))
+        iconOpacity.setValue(0)
+      }
+    }, [renderContent])
+
     const closeActionSheet = () => {
       actionModalRef.current = false
       if (!actionSheetRef?.current) {
@@ -526,7 +535,7 @@ const PokerModalChatComponent = memo(
     const chatPhrasesItems = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={1}
+          activeOpacity={0.6}
           style={[
             styles.ChatPhrasesContainer,
             index === 5 && styles.ChatOptionsBottomRadius,
@@ -607,7 +616,7 @@ const PokerModalChatComponent = memo(
     const chatOptions = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={1}
+          activeOpacity={0.6}
           style={[
             styles.ChatPhrasesContainer,
             index === 2 && styles.ChatOptionsBottomRadius,
@@ -633,7 +642,7 @@ const PokerModalChatComponent = memo(
 
     const renderUsers = useRef(({ item, index }) => (
       <TouchableOpacity
-        activeOpacity={1}
+        activeOpacity={0.6}
         style={[
           styles.ChatPhrasesContainer,
           styles.UserListContainer,
@@ -904,6 +913,7 @@ const PokerModalChatComponent = memo(
 
     const onModalHide = useRef(async () => {
       await AudioRecorderPlayer.stopRecorder()
+      await AudioRecorderPlayer.stopPlayer()
       replyInfo.current = null
       iconTranslateX.setValue(0)
       width.setValue(Device.horizontalScale(200))
@@ -941,7 +951,7 @@ const PokerModalChatComponent = memo(
                 underlineColorAndroid={null}
                 editable={false}
               />
-              <TouchableOpacity onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
+              <TouchableOpacity activeOpacity={0.6} onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
                 <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
               </TouchableOpacity>
             </View>
@@ -950,11 +960,11 @@ const PokerModalChatComponent = memo(
         </View>
         <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
           <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
-            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.5} onPress={onClickReplyOption}>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.6} onPress={onClickReplyOption}>
               <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
               <Text style={styles.MessageOptionText}>Reply</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.5} onPress={onClickCopyOption}>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.6} onPress={onClickCopyOption}>
               <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
               <Text style={styles.MessageOptionText}>Copy</Text>
             </TouchableOpacity>
@@ -968,7 +978,7 @@ const PokerModalChatComponent = memo(
               style={styles.InputContainerGradient}
             >
               <View style={styles.AudioContainer} ref={audioContainerRef}>
-                <TouchableOpacity activeOpacity={0.5} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                <TouchableOpacity activeOpacity={0.6} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
                   <CustomImage source={images['image_bin']} style={styles.BinImage} />
                 </TouchableOpacity>
                 <RecordingAnimation ref={recordingAnimationRef} />
@@ -980,7 +990,7 @@ const PokerModalChatComponent = memo(
                   defaultValue={'00:00'}
                 />
                 <View ref={sendAudioRef} style={styles.SendAudioImage}>
-                  <TouchableOpacity onPress={onSendAudio}>
+                  <TouchableOpacity activeOpacity={0.6} onPress={onSendAudio}>
                     <AnimatedFastImage
                       source={images['image_send_button']}
                       style={styles.SendButton}
@@ -990,7 +1000,7 @@ const PokerModalChatComponent = memo(
                 </View>
               </View>
               <View style={styles.RowCentred} ref={textContainerRef}>
-                <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.5} onPress={openUserList}>
+                <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.6} onPress={openUserList}>
                   <Text style={styles.TagText}>@</Text>
                 </TouchableOpacity>
                 <TextInput
@@ -1006,8 +1016,9 @@ const PokerModalChatComponent = memo(
                 />
                 <View style={styles.SendMsgIconContainer}>
                   <TouchableOpacity
+                    activeOpacity={0.6}
                     style={{ position: 'absolute', right: -2, zIndex: iconOpacity }}
-                    onLongPress={checkPermissionAudio}
+                    onPress={checkPermissionAudio}
                   >
                     <AnimatedFastImage
                       source={images['image_audio_note']}
@@ -1016,6 +1027,7 @@ const PokerModalChatComponent = memo(
                     />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    activeOpacity={0.6}
                     onPress={submitText}
                     style={{
                       position: 'absolute',
