@@ -19,6 +19,6 @@ export interface BlockTimingProps {
   onShowAnimationStart?: () => void
   onShowAnimationEnd?: () => void
   onTimerPress?: (seatId: number) => void
-  sharedComponents: SharedComponentsRef
-  tableIndex: { current: number }
+  sharedComponents?: SharedComponentsRef
+  tableIndex?: { current: number }
 }
