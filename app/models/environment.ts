@@ -35,28 +35,29 @@ export class Environment {
   getTableConnector(gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl) {
     // Note that we're not storing table connector instances here,
     // since this would require to maintain a map of [tableId -> connectorInstance].
-    return new TableConnector(
-      config,
-      this.lobbyConnector,
-      gameType,
-      roomId,
-      gameId,
-      tourneyId,
-      lobbyId,
-      serverId,
-      serverUrl,
-    )
+    return new TableConnector(config, this.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
   }
 
   getTourneyConnector(tourneyId, serverId, serverUrl) {
-    if (!this.tourneyConnector && tourneyId && serverId && serverUrl) {
-      this.tourneyConnector = new TourneyConnector(
-        config,
-        this.lobbyConnector,
-        tourneyId,
-        serverId,
-        serverUrl,
-      )
+    if (!this.tourneyConnector) {
+      if (tourneyId && serverId && serverUrl) {
+        this.tourneyConnector = new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
+      }
+    } else {
+      if (tourneyId && serverId && serverUrl) {
+        if (
+          this.tourneyConnector.tourneyId !== tourneyId ||
+          this.tourneyConnector.serverId !== serverId ||
+          this.tourneyConnector.serverUrl !== serverUrl
+        ) {
+
+          // Disconnect the previous connector
+          this.tourneyConnector.disconnect()
+
+          // Create new connector instance
+          this.tourneyConnector = new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
+        }
+      }
     }
     return this.tourneyConnector
   }

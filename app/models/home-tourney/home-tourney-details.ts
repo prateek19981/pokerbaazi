@@ -110,7 +110,7 @@ export const HomeTourneyDetailsModel = types
         try {
 
           yield self.env.tourneyConnector.connect()
-          yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
+          yield self.env.tourneyConnector.getTourneyDetails(tourneyId, gameType)
 
         } catch (error) {
           Sentry.log(`Get tourney details: ${error}`)
