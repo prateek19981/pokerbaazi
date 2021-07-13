@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.black1F,
-    shadowColor: colors.palette.black4D,
+    shadowColor: colors.palette.black004D,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
     shadowRadius: 20,

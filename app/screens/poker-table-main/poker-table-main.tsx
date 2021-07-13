@@ -306,7 +306,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         buttonText={translate('pokerTable.retry')}
         onButtonPress={onBlockerButtonPress}
         type={'cash'}
-        backgroundColor={colors.palette.black90}
+        backgroundColor={colors.palette.black00E6}
       />
 
     </View>

@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
   CardWrapper: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: colors.palette.black262D,
+    backgroundColor: colors.palette.black2D,
     justifyContent: 'center',
     alignItems: 'center',
     borderBottomWidth: 0.5,

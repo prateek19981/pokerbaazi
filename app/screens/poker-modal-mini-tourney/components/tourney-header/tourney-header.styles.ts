@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
 
   Separator: {
     height: 8,
-    backgroundColor: colors.palette.blackE6,
+    backgroundColor: colors.palette.black2EE6,
   },
 
   PD8: {

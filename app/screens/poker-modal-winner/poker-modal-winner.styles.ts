@@ -8,7 +8,7 @@ export const IconWidth = 24
 export const styles = StyleSheet.create({
   ModalStyle: {
     zIndex: Z_INDEX_MODALS.BOUNTY,
-    backgroundColor: colors.palette.black90
+    backgroundColor: colors.palette.black0090
   } as ViewStyle,
 
   ModalContentContainer: {
