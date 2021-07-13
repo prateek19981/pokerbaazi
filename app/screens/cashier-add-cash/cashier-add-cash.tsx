@@ -21,11 +21,11 @@ export interface LobbyAddCashScreenProps {
 }
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
-  const [value, onChangeText] = useState('')
+  const { couponApplied, amount = '' } = route.params || {}
+  const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
-  const couponApplied = route.params?.couponApplied
   const goBackRouteParams = route.params?.goBackRouteParams
   const store = useStores()
   const {
@@ -55,7 +55,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     (async () => {
       await getPromoCodes(ScreenId, 'other_offers', true)
     })()
-    if (!couponApplied) {
+    if (couponApplied) {
+      updateAppliedDepositCode(couponApplied)
+    } else {
       updateAppliedDepositCode(null)
     }
   }, [])

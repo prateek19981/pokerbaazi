@@ -622,6 +622,7 @@ export const images = {
   'image_kyc_pending_icon': getSource(require('../screens/drawer-kyc/assets/pending.png')),
   'image_kyc_pending_next_icon': getSource(require('../screens/drawer-kyc/assets/pending-next-step.png')),
   'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
+  'image_payment_nudge_icon': getSource(require('../screens/lobby-home/assets/cashless-payment/cashless-payment.png'))
 }
 
 export const initImages = () => {

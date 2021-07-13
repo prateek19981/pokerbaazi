@@ -47,10 +47,10 @@ export const CashierPaymentStatus = observer(() => {
     paymentStatusInfo,
     preFetchPaymentStatus,
     paymentParameters,
-    lastTransactions,
+    lastTransaction,
     updateAppliedDepositCode
   } = rootStore.PaymentStore
-  const { selectedPaymentMethod, appliedDepositCode } = lastTransactions[paymentParameters.txnid] || {}
+  const { selectedPaymentMethod, appliedDepositCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)

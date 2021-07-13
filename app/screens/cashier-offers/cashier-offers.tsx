@@ -17,7 +17,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const navigation = useNavigation()
   const couponRef = useRef(null)
   const rootStore = useStores()
-  const { updateAppliedDepositCode } = rootStore.PaymentStore
   const { personalInformation } = rootStore.UserStore
 
   const [couponCode, setCouponCode] = useState('')
@@ -28,9 +27,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = () => {
     if (couponCode) {
-      updateAppliedDepositCode(couponCode)
       if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', { couponApplied: true })
+        navigation.navigate('CashierAddCash', { couponApplied: couponCode })
       } else {
         navigation.navigate('CashierAddName')
       }
