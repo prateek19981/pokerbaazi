@@ -46,44 +46,43 @@ export const PokerModalWinner = memo(
         ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
 
       } else {
-        if (data.isChildTournament) {
 
-          shareButtonRef.current.setNativeProps({ display: 'flex' })
-          downloadRef.current.setNativeProps({ display: 'flex' })
+        rankRef.current.setNativeProps({ text: `${data.rank}` })
+        winnerContainerRef.current.setNativeProps({ display: 'flex' })
+        bountyContainerRef.current.setNativeProps({ display: 'none' })
+
+        if (data.isChildTournament && data.ticketTournamentName && data.ticketTournamentStartTime) {
+
+          const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
 
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
-
-          if (data.ticketTournamentName && data.ticketTournamentStartTime) {
-            const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
-
-            winningAmountRef.current.setNativeProps({ text: '' })
-            ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
-            ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
-            ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
-          }
-
-        } else if (data.prize) {
+          winningAmountRef.current.setNativeProps({ text: '' })
+          ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
+          ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
+          ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
 
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
+
+        } else if (data.prize) {
 
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
           const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
           winningAmountRef.current.setNativeProps({ text: `${amount}` })
 
+          shareButtonRef.current.setNativeProps({ display: 'flex' })
+          downloadRef.current.setNativeProps({ display: 'flex' })
+
         } else {
+
+          winningTextRef.current.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
+          winningAmountRef.current.setNativeProps({ text: '' })
 
           shareButtonRef.current.setNativeProps({ display: 'none' })
           downloadRef.current.setNativeProps({ display: 'none' })
 
-          winningTextRef.current.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
-
         }
 
-        rankRef.current.setNativeProps({ text: `${data.rank}` })
-
-        winnerContainerRef.current.setNativeProps({ display: 'flex' })
-        bountyContainerRef.current.setNativeProps({ display: 'none' })
       }
     }
 

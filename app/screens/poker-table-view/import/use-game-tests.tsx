@@ -46,16 +46,20 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
     const gameTourneyWinnerDetails = {
       rank: 1,
       isBounty: false,
-      prize: '10000',
+      prize: '',
       isChildTournament: false,
-      earnedBountyAmount: 10000,
-      eliminatedUsersCount: 100,
+      earnedBountyAmount: 0,
+      eliminatedUsersCount: 0,
       ticketTournamentName: '',
       ticketTournamentStartTime: ''
     }
+    if (type === 'normal') {
+      gameTourneyWinnerDetails.prize = '10000'
 
-    if (type === 'bounty') {
+    } else if (type === 'bounty') {
       gameTourneyWinnerDetails.isBounty = true
+      gameTourneyWinnerDetails.earnedBountyAmount = 10000
+      gameTourneyWinnerDetails.eliminatedUsersCount = 100
 
     } else if (type === 'ticket') {
       gameTourneyWinnerDetails.isChildTournament = true
