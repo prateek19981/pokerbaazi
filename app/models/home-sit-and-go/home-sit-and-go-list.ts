@@ -34,7 +34,7 @@ export const HomeSitAndGoListModel = types
     },
   }))
   .actions(self => ({
-    fetch: flow(function*(lobbyType: number) {
+    fetchSngList: flow(function*(lobbyType: number) {
       self.isLoading = true
       self.isFailed = false
       try {
@@ -46,7 +46,6 @@ export const HomeSitAndGoListModel = types
           self.isFailed = true
         }
       } catch (e) {
-        console.log('e', e)
         self.isFailed = true
       }
     }),

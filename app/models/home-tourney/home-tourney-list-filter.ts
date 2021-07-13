@@ -46,7 +46,7 @@ export const defaultFilterValues = {
   formatReEntry: false,
   formatReBuyAddOn: false,
   formatTimeBomb: false,
-  formatMultiFight: false,
+  formatMultiFlight: false,
   formatKnockOut: false,
   formatWinTheButtons: false,
   formatLiveTournaments: false,
@@ -77,7 +77,7 @@ export const HomeTourneyFilterModel = types
     formatReEntry: false,
     formatReBuyAddOn: false,
     formatTimeBomb: false,
-    formatMultiFight: false,
+    formatMultiFlight: false,
     formatKnockOut: false,
     formatWinTheButtons: false,
     formatLiveTournaments: false,
@@ -101,7 +101,7 @@ export const HomeTourneyFilterModel = types
           self.formatReEntry ||
           self.formatReBuyAddOn ||
           self.formatTimeBomb ||
-          self.formatMultiFight ||
+          self.formatMultiFlight ||
           self.formatKnockOut ||
           self.formatWinTheButtons
         )
@@ -124,7 +124,7 @@ export const HomeTourneyFilterModel = types
         (self.formatReEntry && !item.isAddon) ||
         (self.formatReBuyAddOn && item.isRebuy && item.isAddon) ||
         (self.formatTimeBomb && item.timerTournament && !item.parentTournamentId) ||
-        (self.formatMultiFight && item.multiDay === 2) ||
+        (self.formatMultiFlight && item.multiDayType === 2) ||
         (self.formatKnockOut && item.bountyTournament) ||
         (self.formatWinTheButtons && item.winTheButtons)
       )
@@ -168,7 +168,7 @@ export const HomeTourneyFilterModel = types
       self.formatReEntry && counter++
       self.formatReBuyAddOn && counter++
       self.formatTimeBomb && counter++
-      self.formatMultiFight && counter++
+      self.formatMultiFlight && counter++
       self.formatKnockOut && counter++
       self.formatWinTheButtons && counter++
       self.formatLiveTournaments && counter++

@@ -65,6 +65,7 @@ export const TourneyDetailsPresets = {
 
 export interface TourneyType {
   tourneyId: string
+  gameId: number
   tourneyName: string
   status: string
   featured: boolean
@@ -73,11 +74,17 @@ export interface TourneyType {
   buyIn: number
   startTime: string
   showNps: boolean
-  multiDay: number
+  isMultiDay: boolean
+  multiDayType: number
   bountyTournament: boolean
   timerTournament: boolean
   parentTournamentId: number
   isEntryTicket: boolean
   isPrizeTicket: boolean
   prizeTicketsCount: boolean
+  maxPlayers: number
+  tourneyMaxPlayers: number
+  remainingPlayersCount: number
+  blindIncrementInterval: number
+  firstRankPrize: number
 }

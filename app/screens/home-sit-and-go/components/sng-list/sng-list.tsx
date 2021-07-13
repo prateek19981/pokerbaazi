@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useMemo } from 'react'
+import React, { FunctionComponent as Component, memo, useMemo, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { styles } from '../../../../components/tourney-list/tourney-list.styles'
 import { LayoutProvider, RecyclerView } from '@components'
@@ -12,22 +12,22 @@ interface SngListProps {
   list?: any
   onRefresh: () => void
   isRefreshing: boolean
-  isPlaceholderVisible: boolean,
+  isPlaceholderVisible: boolean
 }
 
 enum TITLE {
   NO_TITLE = -1,
-  LATE_REG,
-  STARTING_NEXT,
-  STARTING_LATER,
-  FINISHED
+  LATE_REG = 0,
+  STARTING_NEXT = 1,
+  STARTING_LATER = 2,
+  FINISHED = 3,
 }
 
 const titleDetails = [
   { title: 'Registrations ending soon', icon: 'late-reg-available-icon' },
   { title: 'Starting Soon', icon: 'starting-next-hours-icon' },
   { title: 'Starting later', icon: 'starting-later-icon' },
-  { title: 'Started/Finished', icon: 'started-finished-icon' }
+  { title: 'Started/Finished', icon: 'started-finished-icon' },
 ]
 
 const ITEM_HEIGHT = 127 + 14 // height + marginVertical
@@ -41,8 +41,8 @@ const SngListComponent: Component<SngListProps> = props => {
   list.sort((a, b) => {
     if (a.status === b.status) {
       if ([0, 1].includes(+a.status)) {
-        const remainingPlayersCountOfA = a.tournamentMaxPlayers - a.playerCount
-        const remainingPlayersCountOfB = b.tournamentMaxPlayers - b.playerCount
+        const remainingPlayersCountOfA = a.tourneyMaxPlayers - a.playerCount
+        const remainingPlayersCountOfB = b.tourneyMaxPlayers - b.playerCount
         return remainingPlayersCountOfA > remainingPlayersCountOfB ? 0 : -1
       }
       return a.startTime - b.startTime ? -1 : 0
@@ -52,50 +52,35 @@ const SngListComponent: Component<SngListProps> = props => {
   })
   const navigation = useNavigation()
 
-  const getSectionTitle = (title) => (
-    titleDetails[title]
-      ? <View style={styles.Content}>
-        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/>
+  const getSectionTitle = title =>
+    titleDetails[title] ? (
+      <View style={styles.Content}>
+        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
         <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
       </View>
-      : null
-  )
+    ) : null
 
-  const renderItem = ({ type, item, index }) => {
+  const onTourneyPress = useRef(tourney => {
+    navigation.navigate('HomeTourneyDetails', {
+      tourney: {
+        status: tourney.status,
+        tourneyId: tourney.tourneyId,
+        serverId: tourney.serverId,
+        gameType: tourney.gameType,
+        serverUrl: tourney.serverUrl,
+        tourneyName: tourney.tourneyName,
+      }
+    })
+  }).current
+
+  const renderItem = ({ item }) => {
     return (
       <>
-        { item.itemType === -1
-          ? <SngListItem
-            maxPlayers={item.maxPlayers}
-            tournamentMaxPlayers={item.tournamentMaxPlayers}
-            remainingPlayersCount={item.remainingPlayersCount}
-            totalValue={item.winAmount}
-            totalPlayersCount={item.playerCount}
-            minBuyInValue={item.buyIn}
-            startTime={item.startTime}
-            preset={item.status}
-            onPress={() => {
-              navigation.navigate('HomeTourneyDetails', {
-                tourney: {
-                  status: item.status,
-                  tourneyId: item.tourneyId,
-                  serverId: item.serverId,
-                  gameType: item.gameType,
-                  serverUrl: item.serverUrl,
-                  tourneyName: item.name,
-                },
-              })
-            }}
-            timerTournament={item.timerTournament}
-            blindIncrementInterval={item.blindIncrementInterval}
-            firstRankPrize={item.firstRankPrize}
-            gameId={item.gameId}
-            isEntryTicket={item.isEntryTicket}
-            isPrizeTicket={item.isPrizeTicket}
-            prizeTicketsCount={item.prizeTicketsCount}
-          />
-          : getSectionTitle(item.itemType)
-        }
+        {item.itemType === -1 ? (
+          <SngListItem tourney={item} onPress={onTourneyPress} />
+        ) : (
+          getSectionTitle(item.itemType)
+        )}
       </>
     )
   }
@@ -106,7 +91,7 @@ const SngListComponent: Component<SngListProps> = props => {
 
     const titleIndexes = []
 
-    list.forEach((item, index) => {
+    list.forEach((item) => {
       if (item.status === 8) {
         lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
       }
@@ -140,15 +125,19 @@ const SngListComponent: Component<SngListProps> = props => {
     }
 
     return mergedData
-
   }, [list])
 
-  const layoutProvider = useMemo(() => new LayoutProvider(
-    (index) => data[index]?.itemType,
-    (type, dim) => {
-      dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
-      dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-    }), [data])
+  const layoutProvider = useMemo(
+    () =>
+      new LayoutProvider(
+        index => data[index]?.itemType,
+        (type, dim) => {
+          dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
+          dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
+        },
+      ),
+    [data],
+  )
 
   return (
     <View style={styles.Container}>
