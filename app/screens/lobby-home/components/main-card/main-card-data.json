@@ -92,7 +92,7 @@
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
     "tooolTipText": "Poker games that run constantly in a tournament format with limited players. A Sit & Go does not have a scheduled starting time and starts as soon as minimum no. of spots required are filled.",
-    "helperText": "Quick games, around the clock",
-    "helperText2": ""
+    "helperText": "Quick games",
+    "helperText2": "Around the clock"
   }
 }
