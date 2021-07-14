@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   IconPosition: {
@@ -48,6 +49,10 @@ export const styles = StyleSheet.create({
 
   Flex: {
     flex: 1,
+  } as ViewStyle,
+
+  FirstPrizeContainer: {
+    minWidth: '40%'
   } as ViewStyle,
 
   ShadowWrapper: {
@@ -250,6 +255,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
+    maxWidth: Device.screenWidth - 100
   } as TextStyle,
 
   RedText: {

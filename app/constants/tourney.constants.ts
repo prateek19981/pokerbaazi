@@ -87,4 +87,6 @@ export interface TourneyType {
   remainingPlayersCount: number
   blindIncrementInterval: number
   firstRankPrize: number
+  tournamentMinPlayers?: number
+  timerTournamentEndLevel?: number
 }

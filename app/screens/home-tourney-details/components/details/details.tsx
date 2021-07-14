@@ -70,8 +70,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     isSng,
     tourneyMaxEntries,
     isEntryTicket,
-    minPlayers,
     dealDone,
+    tournamentMinPlayers
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -173,18 +173,22 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     </Text>
   )
 
+  const singularCheck = (check) => (check ? 's' : '')
+
   const getSpotText = () => {
     if (+status === 8) {
       const remainingPlayersCount = tourneyMaxEntries - entrants
-      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
-      return `${remainingPlayersCount} spot${singularCheck} left`
+      return `${remainingPlayersCount} spot${singularCheck(remainingPlayersCount > 1)} left`
     } else if (+status === 1) {
-      const singularCheck = minPlayers > 1 ? 's' : ''
-      return `Starts when ${minPlayers} player${singularCheck} join`
+      const remainingPlayersCount = tournamentMinPlayers - entrants
+      if (remainingPlayersCount <= 0) {
+        return 'Starting soon'
+      }
+      return `Starts when ${remainingPlayersCount} player${singularCheck(remainingPlayersCount > 1)} join${singularCheck(remainingPlayersCount <= 1)}`
     } else if (+status === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
-      const mins = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
-      return `Running ${mins ? 'since' : ''} ${hrs}${mins}`
+      const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
+      return `Running ${minutes ? 'since' : ''} ${hrs}${minutes}`
     }
     return ''
   }

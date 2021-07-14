@@ -49,10 +49,18 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(tourney.gtdTickets),
             blindIncrementInterval: this.parseInt(tourney.blindIncrementInterval),
+            timerTournamentEndLevel: this.parseInt(tourney.timerTournamentEndLevel),
+            tournamentMinPlayers: this.parseInt(tourney.tournamentMinPlayers),
+            tournamentEndTime: this.parseInt(tourney.tournamentEndTime),
           })
         })
     }
   }
+
+  result.list.sort((a, b) => {
+    const statusOrder = [3, 0, 1, 9, 5, 6]
+    return statusOrder.indexOf(a.status) > statusOrder.indexOf(b.status) ? 1 : -1
+  })
 
   return result
 }

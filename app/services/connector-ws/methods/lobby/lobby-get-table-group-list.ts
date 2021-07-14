@@ -134,10 +134,36 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(tourney.gtdTickets),
             blindIncrementInterval: this.parseInt(tourney.blindIncrementInterval),
+            timerTournamentEndLevel: this.parseInt(tourney.timerTournamentEndLevel),
+            tournamentMinPlayers: this.parseInt(tourney.tournamentMinPlayers),
+            tournamentEndTime: this.parseInt(tourney.tournamentEndTime),
           })
         })
     }
   }
+
+  result.list.sort((a, b) => {
+    if (a.status === b.status) {
+      if ([0, 1].includes(+b.status)) {
+        const remainingPlayersCountA = a.playerCount - a.tournamentMinPlayers
+        const remainingPlayersCountB = b.playerCount - b.tournamentMinPlayers
+        let sortOrder = remainingPlayersCountA > remainingPlayersCountB ? -1 : 1
+        if (remainingPlayersCountA === remainingPlayersCountB) {
+          sortOrder = a.buyIn > b.buyIn ? 1 : -1
+          if (b.isEntryTicket || a.isEntryTicket) {
+            sortOrder = a.isEntryTicket ? 1 : -1
+          }
+        }
+        return sortOrder
+      } else if (+b.status === 5) {
+        return a.tournamentEndTime - b.tournamentEndTime ? -1 : 0
+      }
+      return a.startTime - b.startTime ? -1 : 0
+    } else {
+      return -1
+    }
+  })
+
   return result
 }
 

@@ -17,9 +17,7 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
     buyIn,
     startTime,
     status,
-    maxPlayers,
     tourneyMaxPlayers,
-    remainingPlayersCount,
     timerTournament,
     blindIncrementInterval,
     firstRankPrize,
@@ -27,6 +25,9 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
     isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
+    tourneyName,
+    tournamentMinPlayers,
+    timerTournamentEndLevel = 4
   } = tourney
 
   const progress = (playerCount / tourneyMaxPlayers) * 100
@@ -34,14 +35,18 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
   const timeDifference = +startTime - +new Date()
   const [, remainsHours, remainsMinutes] = startTime ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
 
+  const singularCheck = (check) => (check ? 's' : '')
+
   const getSpotText = () => {
     if (+status === 8) {
       const remainingPlayersCount = tourneyMaxPlayers - playerCount
-      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
-      return `${remainingPlayersCount} spot${singularCheck} left`
-    } else if (+status === 1) {
-      const singularCheck = remainingPlayersCount > 1 ? 's' : ''
-      return `Starts when ${remainingPlayersCount} player${singularCheck} join`
+      return `${remainingPlayersCount} spot${singularCheck(remainingPlayersCount > 1)} left`
+    } else if ([1, 9].includes(+status)) {
+      const remainingPlayersCount = tournamentMinPlayers - playerCount
+      if (remainingPlayersCount <= 0) {
+        return 'Starting soon'
+      }
+      return `Starts when ${remainingPlayersCount} player${singularCheck(remainingPlayersCount > 1)} join${singularCheck(remainingPlayersCount <= 1)}`
     } else if (+status === 3) {
       const hrs = remainsHours > 0 ? `${remainsHours}h ` : ''
       const minutes = remainsMinutes > 0 ? `${remainsMinutes}m ` : hrs ? '0m' : ''
@@ -78,7 +83,7 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
       )}
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
-          <Text style={styles.EntryTitle}>Prize Pool</Text>
+          <Text numberOfLines={1} style={styles.EntryTitle}>{tourneyName}</Text>
           <Text style={styles.EntryTitle}>Entry</Text>
         </View>
         <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
@@ -125,7 +130,7 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
       </View>
       <View style={[styles.CenterSpacedRow, styles.Footer]}>
         <View style={styles.FooterInfoContainer}>
-          <View style={[styles.IconRowWrapper, styles.Flex]}>
+          <View style={[styles.IconRowWrapper, styles.FirstPrizeContainer]}>
             {toolTip(() => (
               <View style={styles.Row}>
                 <CustomImage
@@ -135,26 +140,26 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
                 <Text style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</Text>
               </View>
             ), {
-              text: timerTournament ? 'Time Bomb' : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
+              text: timerTournament ? `Tournament ends after ${timerTournamentEndLevel}th level` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
               height: 40,
-              width: 130
+              width: 190
             })}
           </View>
-          <View style={[styles.IconRowWrapper, styles.Flex]}>
-            {toolTip(() => (
-              <View style={styles.Row}>
-                <CustomImage
-                  style={styles.PlayerIcon}
-                  source={images['image_player']}
-                />
-                <Text style={styles.FooterValueText}>{`${maxPlayers}-Max`}</Text>
-              </View>
-            ), {
-              text: `${maxPlayers} Maximum player per table`,
-              height: 40,
-              width: 170
-            })}
-          </View>
+          {/* <View style={[styles.IconRowWrapper, styles.Flex]}> */}
+          {/*  {toolTip(() => ( */}
+          {/*    <View style={styles.Row}> */}
+          {/*      <CustomImage */}
+          {/*        style={styles.PlayerIcon} */}
+          {/*        source={images['image_player']} */}
+          {/*      /> */}
+          {/*      <Text style={styles.FooterValueText}>{`${maxPlayers}-Max`}</Text> */}
+          {/*    </View> */}
+          {/*  ), { */}
+          {/*    text: `${maxPlayers} Maximum player per table`, */}
+          {/*    height: 40, */}
+          {/*    width: 170 */}
+          {/*  })} */}
+          {/* </View> */}
           <View style={[styles.IconRowWrapper, styles.Flex]}>
             {toolTip(() => {
               return (<View style={styles.Row}>

@@ -1,18 +1,19 @@
 import { TourneyConnector } from '../../connector'
 
-function getBuyInBreakUp(this: TourneyConnector, buyIn: number, entryFee: number, bountyAmt: number, bountyFee: number, bountyPercentage: number, isBounty: boolean, isProgressiveBounty: boolean) {
-  const result = [{ type: 'Buy-in', value: buyIn }, { type: 'Entry Fee', value: entryFee }]
-  const bountyInfoArr = [{ type: 'Bounty Amount', value: bountyAmt }, { type: 'Bounty Fee', value: bountyFee }]
-  if (isProgressiveBounty) {
-    result.push(...bountyInfoArr, { type: 'Bounty %', value: bountyPercentage })
-  } else if (isBounty) {
-    result.push(...bountyInfoArr)
-  }
-  return result
-}
 function processMainTourneyDetails(this: TourneyConnector, response: any) {
   const source = response.classObj
   const data: any = { }
+
+  function getBuyInBreakUp(this: TourneyConnector, buyIn: number, entryFee: number, bountyAmt: number, bountyFee: number, bountyPercentage: number, isBounty: boolean, isProgressiveBounty: boolean) {
+    const result = [{ type: 'Buy-in', value: buyIn }, { type: 'Entry Fee', value: entryFee }]
+    const bountyInfoArr = [{ type: 'Bounty Amount', value: bountyAmt }, { type: 'Bounty Fee', value: bountyFee }]
+    if (isProgressiveBounty) {
+      result.push(...bountyInfoArr, { type: 'Bounty %', value: bountyPercentage })
+    } else if (isBounty) {
+      result.push(...bountyInfoArr)
+    }
+    return result
+  }
 
   data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
   data.dealMakingContinue = this.parseBool(source.dealMakingContinue)
@@ -74,6 +75,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.firstRankPrize = this.parseInt(mainTourneyDetails.firstPrizeAmount)
     data.isPrizeTicket = this.parseBool(this.parseInt(mainTourneyDetails.prizeCoinType) === 8)
     data.prizeTicketsCount = this.parseBool(this.parseInt(mainTourneyDetails.gtdTickets))
+    data.tournamentMinPlayers = this.parseInt(mainTourneyDetails.tournamentMinPlayers)
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(
@@ -95,15 +97,15 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.ticketAvailable = this.parseBool(source.ticketAvailable)
 
   source.tournamentTablesList &&
-    (data.tableList = source.tournamentTablesList.map(table => ({
-      playerCount: this.parseInt(table.currentPlayersCount),
-      status: this.parseInt(table.status),
-      maxStake: this.parseInt(table.largestStake),
-      minStake: this.parseInt(table.smallestStake),
-      tourneyId: this.parseInt(table.tournamentId),
-      tableId: this.parseInt(table.tableId),
-      tableName: this.parseString(table.tableName)
-    })))
+  (data.tableList = source.tournamentTablesList.map(table => ({
+    playerCount: this.parseInt(table.currentPlayersCount),
+    status: this.parseInt(table.status),
+    maxStake: this.parseInt(table.largestStake),
+    minStake: this.parseInt(table.smallestStake),
+    tourneyId: this.parseInt(table.tournamentId),
+    tableId: this.parseInt(table.tableId),
+    tableName: this.parseString(table.tableName)
+  })))
 
   if (source.childTournamentDetails) {
     data.satelliteTourneyList = source.childTournamentDetails.map(childTourney => ({

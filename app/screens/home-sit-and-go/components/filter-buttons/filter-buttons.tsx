@@ -13,6 +13,10 @@ const filters = [
   { title: 'lowBuyIn', name: 'Low (<= ₹100)', key: 'lowBuyIn' },
   { title: 'midBuyIn', name: 'Mid (₹101-500)', key: 'midBuyIn' },
   { title: 'highBuyIn', name: 'High (> ₹500)', key: 'highBuyIn' },
+  { title: 'hyperTurbo', name: 'Hyper Turbo', key: 'hyperTurbo' },
+  { title: 'turbo', name: 'Turbo', key: 'turbo' },
+  { title: 'timeBomb', name: 'Time Bomb', key: 'timeBomb' },
+  { title: 'satellites', name: 'Satellites', key: 'satellites' },
 ]
 
 export interface FilterButtonsProps {
