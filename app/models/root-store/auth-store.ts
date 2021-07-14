@@ -240,7 +240,7 @@ const authSessionActions = (self) => ({
   }),
 
   logout: flow(function* () {
-
+    self.rootStore.PaymentStore.clearLastTransaction()
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
     ApiService.getInstance().updateAuthToken('')
