@@ -84,6 +84,7 @@ const App: React.FunctionComponent = observer(() => {
     initFirebaseMessaging()
     appTrackingTransparency()
     store.AppConfigStore.fetchAppConfig()
+    store.AppStaticConfigStore.fetchAppStaticConfig()
     return true
 
   }

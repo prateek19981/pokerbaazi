@@ -16,7 +16,6 @@ export const AppConfigData = {
   tournamentTabs: {},
   referFriendBanner: {},
   referFriendBannerHowItWorks: {},
-  chatPhrases: [],
 }
 
 export const AppConfigModel = types
@@ -32,7 +31,6 @@ export const AppConfigModel = types
     tournamentTabs: types.maybe(types.frozen()),
     referFriendBanner: types.maybe(types.frozen()),
     referFriendBannerHowItWorks: types.maybe(types.frozen()),
-    chatPhrases: types.maybe(types.frozen())
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -49,7 +47,6 @@ export const AppConfigModel = types
         self.tournamentTabs = response?.msg?.tournamentTabs
         self.referFriendBanner = (response?.msg?.referFriendBannermastHead && response?.msg?.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks = (response?.msg?.referFriendBannerhowItWorks && response?.msg?.referFriendBannerhowItWorks[0]) || {}
-        self.chatPhrases = response?.msg?.chatPhrases
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
       }

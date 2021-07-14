@@ -46,6 +46,11 @@ export const env = {
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    configFileName: 'app-static-config.json?V=10',
+    timeout: 5000,
+  },
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     maxTimesBannerShouldShow: 3,

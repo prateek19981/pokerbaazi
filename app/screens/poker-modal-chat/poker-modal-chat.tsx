@@ -372,7 +372,7 @@ const PokerModalChatComponent = memo(
 
     const store = useStores()
     const username = store.AuthStore?.userNickname
-    const chatPhrasesFromConfig = store.AppConfigStore.chatPhrases
+    const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
     const _chatPhrases = chatPhrasesFromConfig?.length > 0 ? chatPhrasesFromConfig : chatPhrases
 
     useEffect(() => {

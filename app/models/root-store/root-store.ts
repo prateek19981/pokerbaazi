@@ -57,6 +57,7 @@ import { MyCareerModel, MyCareerData } from '../my-career'
 import { WinnersData } from '../winners/winners-data'
 import { TwoFactorStore } from '../two-factor'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
+import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config/app-static-config-store'
 import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
@@ -67,6 +68,7 @@ const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
   ToasterStore: types.optional(ToasterStore, {}),
   AppConfigStore: types.optional(AppConfigModel, AppConfigData),
+  AppStaticConfigStore: types.optional(AppStaticConfigModel, AppStaticConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
 

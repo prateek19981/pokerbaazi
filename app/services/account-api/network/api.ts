@@ -69,6 +69,7 @@ import { PutUploadDocs } from '../api-invokes/put-upload-docs'
 import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
 import { GetAppBanner } from '../api-invokes/get-app-banner'
 import { GetAppConfig } from '../api-invokes/get-app-config'
+import { GetAppStaticConfig } from '../api-invokes/get-app-static-config'
 import { GetAppSpecialSeries } from '../api-invokes/get-app-special-series'
 import { GetAppMaintenanceStatus } from '../api-invokes/get-app-maintenance-status'
 import { GetAppInfo } from '../api-invokes/get-app-info'
@@ -640,6 +641,13 @@ export class Api {
    */
   static async getAppConfig() {
     return new GetAppConfig().invoke()
+  }
+
+  /**
+   * Get App Configs
+   */
+  static async getAppStaticConfig() {
+    return new GetAppStaticConfig().invoke()
   }
 
   /**

@@ -47,6 +47,12 @@ export const env = {
     timeout: 5000,
   },
 
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config.json?V=10',
+    timeout: 5000,
+  },
+
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     maxTimesBannerShouldShow: 3,
