@@ -275,7 +275,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
                   <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
-                    {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(buyIn), true, false, true)}
+                    {
+                      isEntryTicket
+                        ? `(${translate('tourney.ticket')})`
+                        : convertNumberToCommasKLC(Number(buyIn), true, false, true)
+                    }
                   </Text>
                 </View>
                 <View style={styles.RowContainerCentered}>

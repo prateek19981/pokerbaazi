@@ -147,13 +147,14 @@ export const styles = StyleSheet.create({
 
   TextHeadline: {
     fontSize: 16,
+    lineHeight: 20,
     color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextTicketHeadline: {
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 20,
     color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
