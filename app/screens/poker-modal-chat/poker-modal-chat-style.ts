@@ -135,7 +135,8 @@ export const styles = StyleSheet.create({
     height: 50,
     alignItems: 'center',
     backgroundColor: colors.palette.blue0F3,
-    paddingHorizontal: 20,
+    paddingRight: 12,
+    paddingLeft: 10,
     justifyContent: 'space-between',
   } as ViewStyle,
 
