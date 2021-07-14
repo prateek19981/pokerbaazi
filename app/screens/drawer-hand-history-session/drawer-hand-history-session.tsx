@@ -68,7 +68,7 @@ export const DrawerHandHistorySession = observer(() => {
               {isTournament ? (
                 <Text style={styles.TournamentNameText}>{tournamentName}</Text>
               ) : (
-                <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId].toUpperCase()}</Text>
+                <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
               )}
               <Text style={styles.HeaderRightText}>{formatDate(startDateTime)}</Text>
             </View>
