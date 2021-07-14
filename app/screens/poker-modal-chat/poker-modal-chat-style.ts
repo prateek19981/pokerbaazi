@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InputContainer: {
-    width: Device.horizontalScale(200),
+    // width: Device.horizontalScale(200),z/
     minHeight: 40,
     display: 'flex',
     flexDirection: 'row',

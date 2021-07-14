@@ -241,7 +241,8 @@
     "getUserInfoFailed": "We could not fetch your details. Please log in again"
   },
   "trackingEventNames": {
-    "buttonClick": "button_click"
+    "buttonClick": "button_click",
+    "templateChatMsg": "template_chat_message_posted"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

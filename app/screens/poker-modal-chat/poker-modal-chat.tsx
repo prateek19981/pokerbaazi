@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -23,13 +23,13 @@ import {
   SwipeModal,
 } from '@components'
 import { colors, Icon } from '@theme'
-import { AudioRecorderPlayer, Device, FlatList, images } from '@utils'
+import { AudioRecorderPlayer, Device, FlatList, images, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 import { Sentry } from '@services'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 import Clipboard from '@react-native-community/clipboard'
-import { check, PERMISSIONS, request, requestMultiple, RESULTS } from 'react-native-permissions'
+import { check, checkMultiple, PERMISSIONS, request, requestMultiple, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 
@@ -45,15 +45,6 @@ const CancelButton = props => {
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
-const chatPhrases = [
-  { id: 1, label: 'Thanks Bro' },
-  { id: 2, label: 'I won. Wow!' },
-  { id: 3, label: 'I wanna go all-in' },
-  { id: 4, label: 'Such a big fish' },
-  { id: 5, label: 'Lucky you' },
-  { id: 6, label: 'Impossible Call !' },
-]
-
 interface ChatItemProps {
   avatarId: number
   username: string
@@ -66,6 +57,8 @@ interface ChatItemProps {
   path: string
   replyMessageType: string
   voiceDuration: number
+  currentAudio: string
+  setAudio: (path) => void
 }
 
 const getAvatarIcon = avatarId => {
@@ -162,6 +155,8 @@ const ChatItem = memo((props: ChatItemProps) => {
     onLongPress,
     path,
     voiceDuration,
+    currentAudio,
+    setAudio
   } = props
   const translateX = useRef(new Animated.Value(0)).current
   const opacity = useRef(new Animated.Value(0)).current
@@ -169,6 +164,13 @@ const ChatItem = memo((props: ChatItemProps) => {
   const animatedCircularRef = useRef(null)
   const [playing, setPlaying] = useState(false)
   const replyingToMessageType = path ? 'AUDIO' : 'TEXT'
+  const filePath = Device.isIOS ? `file://${path}` : path
+
+  useEffect(() => {
+    if (currentAudio && playing && currentAudio !== filePath) {
+      setPlaying(false)
+    }
+  }, [currentAudio])
 
   const onGestureEvent = useRef(({ nativeEvent }) => {
     if (nativeEvent.translationX > 0) {
@@ -206,7 +208,6 @@ const ChatItem = memo((props: ChatItemProps) => {
   }).current
 
   const onAudioClick = async () => {
-    const filePath = Device.isIOS ? `file://${path}` : path
     if (AudioRecorderPlayer.path === filePath) {
       if (playing) {
         AudioRecorderPlayer.pausePlayer()
@@ -217,6 +218,9 @@ const ChatItem = memo((props: ChatItemProps) => {
       }
     } else {
       setPlaying(true)
+      if (currentAudio !== filePath) {
+        setAudio(filePath)
+      }
       AudioRecorderPlayer.startPlayer(filePath, data => {
         const { totalDuration, progress, message } = data
         if (filePath === message) {
@@ -369,11 +373,15 @@ const PokerModalChatComponent = memo(
     const audioDuration = useRef(0)
     const recordingAnimationRef = useRef(null)
     const sendAudioRef = useRef(null)
+    const copyRef = useRef(null)
+    const [currentAudio, setAudio] = useState(null)
+    const inputAnimation = useRef(null)
 
     const store = useStores()
-    const username = store.AuthStore?.userNickname
+    const authDetails = store.AuthStore
+    const { userNickname: username } = authDetails
     const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
-    const _chatPhrases = chatPhrasesFromConfig?.length > 0 ? chatPhrasesFromConfig : chatPhrases
+    const voiceMaxDuration = store.AppStaticConfigStore.voiceMaxDuration
 
     useEffect(() => {
       if (inputText.current) {
@@ -393,7 +401,7 @@ const PokerModalChatComponent = memo(
       actionSheetRef.current && actionSheetRef.current.hide()
     }
 
-    const openedActionSheet = () => {
+    const openedActionSheet = async () => {
       actionModalRef.current = true
       if (!actionSheetRef?.current) {
         Sentry.log(
@@ -402,6 +410,7 @@ const PokerModalChatComponent = memo(
       }
       actionSheetRef.current && actionSheetRef.current.show()
       Keyboard.dismiss()
+      await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`)
     }
 
     const closeOptionSheet = () => {
@@ -478,7 +487,7 @@ const PokerModalChatComponent = memo(
       if (actionModalRef.current) {
         closeActionSheet()
       } else {
-        openedActionSheet()
+        openedActionSheet().then()
       }
     }
 
@@ -532,31 +541,35 @@ const PokerModalChatComponent = memo(
       gameModalRef.current && gameModalRef.current.show()
     }).current
 
+    const onClickChatPhrases = useRef(async (item) => {
+      const data = {
+        message: item,
+        ...(replyInfo.current && {
+          replyToMessageType: replyInfo.current.replyMessageType,
+          replyToUsername: replyInfo.current.replyUsername,
+          replyToMessage: replyInfo.current.replyMessage,
+        }),
+      }
+
+      onSendPress(data).then()
+      closeActionSheet()
+      replyInfo.current = null
+      await trackCustomEvent(authDetails, translate(`trackingEventNames.templateChatMsg`), `TEMPLATE_MESSAGE - ${item}`)
+
+    }).current
+
     const chatPhrasesItems = ({ item, index }) => {
       return (
         <TouchableOpacity
           activeOpacity={0.6}
           style={[
             styles.ChatPhrasesContainer,
-            index === 5 && styles.ChatOptionsBottomRadius,
+            index === (chatPhrasesFromConfig.length - 1) && styles.ChatOptionsBottomRadius,
             index === 0 && styles.ChatOptionsTopRadius,
           ]}
-          onPress={() => {
-            const data = {
-              message: item.label,
-              ...(replyInfo.current && {
-                replyToMessageType: replyInfo.current.replyMessageType,
-                replyToUsername: replyInfo.current.replyUsername,
-                replyToMessage: replyInfo.current.replyMessage,
-              }),
-            }
-
-            onSendPress(data).then()
-            closeActionSheet()
-            replyInfo.current = null
-          }}
+          onPress={() => onClickChatPhrases(item)}
         >
-          <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
+          <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item} </Text>
           <CustomImage resizeMode="contain" source={images['image_send']} style={styles.SendChatLogo} />
         </TouchableOpacity>
       )
@@ -565,38 +578,44 @@ const PokerModalChatComponent = memo(
     const onChangeText = (text: string) => {
       inputText.current = text
       if (text.length > 0) {
-        Animated.parallel([
-          Animated.timing(iconTranslateX, {
-            toValue: 100,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(iconOpacity, {
-            toValue: 0,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(width, {
-            toValue: Device.horizontalScale(280),
-            duration: 500,
-            useNativeDriver: false,
-          }),
-        ]).start()
+        if (!inputAnimation.current) {
+          inputAnimation.current = Animated.parallel([
+            Animated.timing(iconTranslateX, {
+              toValue: 100,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+            Animated.timing(iconOpacity, {
+              toValue: 0,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+            Animated.timing(width, {
+              toValue: Device.horizontalScale(280),
+              duration: 200,
+              useNativeDriver: false,
+            }),
+          ])
+          inputAnimation.current.start(() => {
+            inputAnimation.current = null
+          })
+        }
+
       } else {
         Animated.parallel([
           Animated.timing(iconTranslateX, {
             toValue: 0,
-            duration: 500,
+            duration: 200,
             useNativeDriver: true,
           }),
           Animated.timing(iconOpacity, {
             toValue: 1,
-            duration: 500,
+            duration: 200,
             useNativeDriver: true,
           }),
           Animated.timing(width, {
             toValue: Device.horizontalScale(200),
-            duration: 500,
+            duration: 200,
             useNativeDriver: false,
           }),
         ]).start()
@@ -677,7 +696,10 @@ const PokerModalChatComponent = memo(
         replyMessage: message,
         replyMessageType: msgType,
       }
-      chatInputRef.current && chatInputRef.current.focus()
+      setTimeout(() => {
+        chatInputRef.current && chatInputRef.current.focus()
+      }, 0)
+
     }
     const closeReplyBox = () => {
       replyBoxRef.current.setNativeProps({ display: 'none' })
@@ -687,10 +709,15 @@ const PokerModalChatComponent = memo(
     }
 
     const onLongPress = useRef((username, message, msgType) => {
+      closeReplyBox()
+      Keyboard.dismiss()
       replyInfo.current = {
         replyUsername: username,
         replyMessage: message,
         replyMessageType: msgType,
+      }
+      if (replyInfo.current.replyMessageType === 'TEXT') {
+        copyRef.current && copyRef.current.setNativeProps({ display: 'flex' })
       }
       inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'none' })
       msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'flex' })
@@ -709,11 +736,14 @@ const PokerModalChatComponent = memo(
       Clipboard.setString(replyInfo.current.replyMessage)
       msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
       inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
-      chatInputRef.current && chatInputRef.current.focus()
+      copyRef.current && copyRef.current.setNativeProps({ display: 'none' })
       replyInfo.current = null
+      setTimeout(() => {
+        chatInputRef.current && chatInputRef.current.focus()
+      }, 0)
     }
 
-    const renderItem = useRef(({ item }) => {
+    const renderItem = useCallback(({ item }) => {
       const {
         avatarId,
         username: name,
@@ -738,9 +768,11 @@ const PokerModalChatComponent = memo(
           path={path}
           replyMessageType={replyMessageType}
           voiceDuration={voiceDuration}
+          currentAudio={currentAudio}
+          setAudio={setAudio}
         />
       )
-    }).current
+    }, [currentAudio])
 
     const onDeleteAudio = useRef(async () => {
       await AudioRecorderPlayer.stopRecorder()
@@ -752,17 +784,17 @@ const PokerModalChatComponent = memo(
       Animated.parallel([
         Animated.timing(iconTranslateX, {
           toValue: 0,
-          duration: 500,
+          duration: 200,
           useNativeDriver: true,
         }),
         Animated.timing(iconOpacity, {
           toValue: 1,
-          duration: 500,
+          duration: 200,
           useNativeDriver: true,
         }),
         Animated.timing(width, {
           toValue: Device.horizontalScale(200),
-          duration: 500,
+          duration: 200,
           useNativeDriver: false,
         }),
       ]).start()
@@ -793,20 +825,21 @@ const PokerModalChatComponent = memo(
     ).current
 
     const onLongPressAudioRecord = useRef(async () => {
+      Keyboard.dismiss()
       Animated.parallel([
         Animated.timing(iconTranslateX, {
           toValue: 100,
-          duration: 500,
+          duration: 200,
           useNativeDriver: true,
         }),
         Animated.timing(iconOpacity, {
           toValue: 0,
-          duration: 500,
+          duration: 200,
           useNativeDriver: true,
         }),
         Animated.timing(width, {
           toValue: Device.horizontalScale(280),
-          duration: 500,
+          duration: 200,
           useNativeDriver: false,
         }),
       ]).start(async () => {
@@ -818,10 +851,10 @@ const PokerModalChatComponent = memo(
           const timeToShow = _time <= 9 ? `00:0${_time}` : `00:${_time}`
           audioTimerRef.current && audioTimerRef.current.setNativeProps({ text: timeToShow })
           audioDuration.current = _time
-          if (_time > 9) {
+          if (_time > (voiceMaxDuration - 1)) {
             recordingAnimationRef.current && recordingAnimationRef.current.stop()
           }
-        })
+        }, voiceMaxDuration)
       })
     }).current
 
@@ -872,24 +905,38 @@ const PokerModalChatComponent = memo(
           }
         })
       } else {
-        requestMultiple([
+        checkMultiple([
           PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
           PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
           PERMISSIONS.ANDROID.RECORD_AUDIO,
-        ]).then(async statuses => {
+        ]).then(async status => {
           if (
-            statuses[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
-            statuses[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
-            statuses[PERMISSIONS.ANDROID.RECORD_AUDIO] === RESULTS.GRANTED
+            status[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+            status[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+            status[PERMISSIONS.ANDROID.RECORD_AUDIO] === RESULTS.GRANTED
           ) {
             await onLongPressAudioRecord()
           } else {
-            store.ToasterStore.addSnackbar(
-              'All Permissions are not granted',
-              SnackbarStatus.FAILURE,
-              true,
-              SnackbarDuration.MEDIUM,
-            )
+            requestMultiple([
+              PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
+              PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+              PERMISSIONS.ANDROID.RECORD_AUDIO,
+            ]).then(async statuses => {
+              if (
+                statuses[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+                statuses[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+                statuses[PERMISSIONS.ANDROID.RECORD_AUDIO] === RESULTS.GRANTED
+              ) {
+                await onLongPressAudioRecord()
+              } else {
+                store.ToasterStore.addSnackbar(
+                  'All Permissions are not granted',
+                  SnackbarStatus.FAILURE,
+                  true,
+                  SnackbarDuration.MEDIUM,
+                )
+              }
+            })
           }
         })
       }
@@ -912,6 +959,7 @@ const PokerModalChatComponent = memo(
     }
 
     const onModalHide = useRef(async () => {
+      Keyboard.dismiss()
       await AudioRecorderPlayer.stopRecorder()
       await AudioRecorderPlayer.stopPlayer()
       replyInfo.current = null
@@ -964,7 +1012,7 @@ const PokerModalChatComponent = memo(
               <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
               <Text style={styles.MessageOptionText}>Reply</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.6} onPress={onClickCopyOption}>
+            <TouchableOpacity ref={copyRef} style={[styles.MessageOptionBlock, { display: 'none' }]} activeOpacity={0.6} onPress={onClickCopyOption}>
               <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
               <Text style={styles.MessageOptionText}>Copy</Text>
             </TouchableOpacity>
@@ -1000,7 +1048,7 @@ const PokerModalChatComponent = memo(
                 </View>
               </View>
               <View style={styles.RowCentred} ref={textContainerRef}>
-                <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.6} onPress={openUserList}>
+                <TouchableOpacity style={{ marginLeft: 10 }} activeOpacity={0.6} onPress={openUserList} disabled={users.length === 0}>
                   <Text style={styles.TagText}>@</Text>
                 </TouchableOpacity>
                 <TextInput
@@ -1078,9 +1126,9 @@ const PokerModalChatComponent = memo(
           containerStyle={styles.CloseOptionModal}
         >
           <FlatList
-            data={_chatPhrases}
+            data={chatPhrasesFromConfig}
             scrollEnabled={false}
-            keyExtractor={item => item.label}
+            keyExtractor={item => item}
             renderItem={chatPhrasesItems}
             getItemLayout={getChatOptionItemLayout}
             ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}

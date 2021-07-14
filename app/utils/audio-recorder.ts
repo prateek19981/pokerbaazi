@@ -7,7 +7,7 @@ import RealAudioRecorderPlayer, {
   OutputFormatAndroidType,
 } from 'react-native-audio-recorder-player'
 
-const MAX_RECORD_TIME = 10500
+const MAX_RECORD_TIME = 10
 
 const audioSet: AudioSet = {
   AVNumberOfChannelsKeyIOS: 1,
@@ -37,7 +37,7 @@ class Recorder {
     return result
   }
 
-  startRecorder = async (cb?, stop = true) => {
+  startRecorder = async (cb?, maxTime = MAX_RECORD_TIME, stop = true) => {
     this.audioRecorderPlayer.setSubscriptionDuration(0.1)
     this.audioRecorderPlayer.addRecordBackListener(e => {
       const data = {
@@ -45,7 +45,7 @@ class Recorder {
         recordTime: this.audioRecorderPlayer.mmss(Math.floor(e.currentPosition)),
       }
       cb && cb(data.recordSecs)
-      if (data.recordSecs > MAX_RECORD_TIME && stop) {
+      if (data.recordSecs > (maxTime * 1000 + 500) && stop) {
         this.stopRecorder()
       }
     })
