@@ -4,16 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
-import {
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  getMillis,
-  images,
-  getDateDiffInMiliseconds,
-  getSplitDateTime,
-  getTimeInHMS,
-  Device,
-} from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -280,7 +271,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.ContentContainer}>
             {renderTime()}
             <CardView style={styles.FirstCardContainer}>
-              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6}>
+              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6} disabled={isEntryTicket}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
                   <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
@@ -289,10 +280,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 </View>
                 <View style={styles.RowContainerCentered}>
                   <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
-                  <View>
-                    {renderBreakIn()}
-                    <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                  </View>
+                  {
+                    !isEntryTicket &&
+                    <View>
+                      {renderBreakIn()}
+                      <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                    </View>
+                  }
                 </View>
               </TouchableOpacity>
               <View style={styles.ContainerItemsCenter}>
@@ -382,10 +376,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               </TouchableOpacity>
             ))}
 
-            <TouchableOpacity
-              activeOpacity={0.6}
-              onPress={() => navigation.navigate('HomeTourneyBlindsModal')}
-            >
+            <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>
                 <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
