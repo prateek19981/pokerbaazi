@@ -19,7 +19,17 @@ export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, onOpen, onClose, timeout, onTimeout, buttonText = 'Close', onButtonPress, type, backgroundColor } = props
+  const {
+    defaultVisible = true,
+    backgroundColor = colors.palette.black35,
+    timeout,
+    buttonText = 'Close',
+    type,
+    onOpen,
+    onClose,
+    onTimeout,
+    onButtonPress
+  } = props
 
   const blockerContainerRef = useRef<View>(null)
   const gameTypeImageRef = useRef<View>(null)
@@ -142,7 +152,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton, setType }))
 
   return (
-    <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor, opacity }]}>
+    <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor, opacity: 1 }]}>
 
       <View style={styles.RowContainer}>
         <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
