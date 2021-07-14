@@ -141,6 +141,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatPhrasesText: {
+    width: '90%',
     fontSize: 14,
     color: colors.palette.white,
     lineHeight: 20,
