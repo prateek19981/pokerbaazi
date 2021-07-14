@@ -14,17 +14,8 @@ import { URL } from '../static-screen-urls'
 import { SngList } from './components/sng-list/sng-list'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
 
+import { HomeSitAndGoProps } from './home-sit-and-go.props'
 import { styles } from './home-sit-and-go.styles'
-
-export interface MainTourneyProps {
-  navigation: any
-  route: {
-    params: {
-      from?: string
-      tab?: string
-    }
-  }
-}
 
 const customProps = {
   title: 'Sit & Go',
@@ -63,7 +54,7 @@ const dropDownData = [
 
 const buttonActiveOpacity = 0.6
 
-export const HomeSitAndGo: React.FunctionComponent<MainTourneyProps> = observer(props => {
+export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)

@@ -9,20 +9,12 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
-
-import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
-import { styles } from './home-tourney.styles'
 import { LOBBY_TYPE } from '@constants'
 
-export interface MainTourneyProps {
-  navigation: any
-  route: {
-    params: {
-      from?: string
-      tab?: string
-    }
-  }
-}
+import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
+
+import { HomeTourneyProps } from './home-tourney.props'
+import { styles } from './home-tourney.styles'
 
 const customProps = {
   title: 'Tournaments',
@@ -73,7 +65,7 @@ const dropDownData = [
 
 const buttonActiveOpacity = 0.6
 
-export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
+export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
