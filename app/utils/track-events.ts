@@ -301,7 +301,7 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
 export const initFirebaseMessaging = async () => {
 
   let subscribtionConfig = config.FIREBASE_CONFIG.defaultTopic
-  if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultiOSTopic
+  if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultIOSTopic
   if (Device.isAndroid) subscribtionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
 
   const enabled = await requestUserPermission()

@@ -9,7 +9,7 @@ export const env = {
   OLD_LOBBY: 'wss://prodmain.pokerbaazi.com',
   OLD_TABLE: 'wss://prodcash.pokerbaazi.com',
 
-  // My career stastics api end point
+  // My career statistics api end point
   CAREER_STATS_API: 'https://nxtgenapi.pokerbaazi.com/ps/stats',
 
   // New firebase authentication end point
@@ -19,8 +19,6 @@ export const env = {
   TRANSACTION_API: 'https://nxtgenapi.pokerbaazi.com/txn',
   ACCOUNT_API: 'https://nxtgenapi.pokerbaazi.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
-
-  TDS_CERTIFICATE: 'https://nxtgenapiqa.alphabetabox.com/msc',
 
   // Add cash api
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
@@ -72,7 +70,7 @@ export const env = {
   },
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile',
-    defaultiOSTopic: 'pokerbaazi-mobile-ios',
+    defaultIOSTopic: 'pokerbaazi-mobile-ios',
     defaultAndroidTopic: 'pokerbaazi-mobile-android',
     notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
   },
