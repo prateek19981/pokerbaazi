@@ -33,8 +33,8 @@ const customProps = {
   dropDownText3: 'Leaderboards',
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
-  dropDownHeight: 100,
-  dropDownWidth: 200,
+  dropDownHeight: 125,
+  dropDownWidth: 180,
 }
 
 const dropDownData = [
@@ -45,8 +45,14 @@ const dropDownData = [
     navigationParams: { uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
   },
   {
+    title: 'What is a Sit & Go?',
+    IconName: 'more-about',
+    navigateTo: 'BrowserView',
+    navigationParams: { uri: URL.HOW_TO_PLAY_SNG },
+  },
+  {
     title: 'How to play poker',
-    IconName: 'leader-boards',
+    IconName: 'more-about',
     navigateTo: 'BrowserView',
     navigationParams: { uri: URL.HOW_TO_PLAY_POKER },
   }

@@ -36,7 +36,7 @@ const dropDownData = [
   },
   {
     title: 'How to play poker',
-    IconName: 'leader-boards',
+    IconName: 'more-about',
     navigateTo: 'BrowserView',
     navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
   }

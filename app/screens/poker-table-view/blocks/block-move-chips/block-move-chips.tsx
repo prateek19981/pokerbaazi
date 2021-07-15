@@ -161,7 +161,7 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
           {
             scale: animatedBump.interpolate({
               inputRange: [duration.MOVE_CHIPS_BUMP_START, duration.MOVE_CHIPS_BUMP_BUMP / 2, duration.MOVE_CHIPS_BUMP_BUMP],
-              outputRange: [1, 1.4, 1],
+              outputRange: [1, 1.1, 1],
               extrapolate: 'clamp',
             }),
           },
