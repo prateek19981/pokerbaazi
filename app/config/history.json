@@ -1,5 +1,20 @@
 [
   {
+    "time": "2021-07-15T15:06:08.603Z",
+    "version": "2.0.417+release.hard.force",
+    "changes": [
+      "Whether you're in a 🚕, 🚝 or sneaking a quick 🍱 break - enjoy your favourite game in a brand new format - Introducing Sit & Go! Faster Games. Quicker Rewards. ⏱️",
+      "In-game 💬 is now better than ever! Share voice notes, tag your peers, swipe 👉 to reply or use one of our hilarious auto-reply texts with the new and improved chat experience.",
+      "You're special to us, and we remember what you like! Filter preferences are now stored in the cash, tournament and Sit & Go lobbies. 💯",
+      "We called the exterminator and got rid of all those pesky 🦗! Experience smoother performance and crisp loading ⌛",
+      "We've got your back 👊 Check out the new and improved payment interface which connects you to our support team in a 💨 in case of any issues.",
+      "Your 👀 are completely fine! A new and improved user interface allows you to easily see the tickets you have won and start preparing for your ✌️ lap!",
+      "The modern day user is a multi-tasker! We've fixed the 🦗 that caused performance issues on certain phones while using multiple apps."
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.417.apk"
+  },
+  {
     "time": "2021-07-15T12:36:24.437Z",
     "version": "2.0.416+staging-prod.soft.force",
     "changes": [
