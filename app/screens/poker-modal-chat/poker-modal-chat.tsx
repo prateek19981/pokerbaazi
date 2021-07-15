@@ -1,5 +1,16 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  StatusBar,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
@@ -1192,6 +1203,7 @@ const PokerModalChatComponent = memo(
             style={styles.FlexOne}
             behavior={'height'}
             keyboardVerticalOffset={15}
+            enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
           >
             {chatContent()}
           </KeyboardAvoidingView>
