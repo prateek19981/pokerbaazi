@@ -551,6 +551,7 @@
   },
   "commonMessages": {
     "permissionDenied": "Required permission denied. Please try again",
+    "micPermissionDenied": "Microphone permission required. You can grant access by changing the permission in your phone settings.",
     "storagePermissionDenied": "Storage permission denied. Please try again",
     "downloadSuccess": "Downloaded Successfully",
     "downloadFailed": "Downloaded Failed"

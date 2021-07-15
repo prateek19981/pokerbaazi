@@ -918,7 +918,7 @@ const PokerModalChatComponent = memo(
           } else {
 
             store.ToasterStore.addSnackbar(
-              translate('commonMessages.permissionDenied'),
+              translate('commonMessages.micPermissionDenied'),
               SnackbarStatus.FAILURE,
               true,
               SnackbarDuration.MEDIUM,
