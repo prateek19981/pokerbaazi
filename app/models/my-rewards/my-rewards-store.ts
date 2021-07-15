@@ -13,7 +13,7 @@ export const MyRewardsModel = types
     rewardsStoreCategories: [],
     rewardStoreStates: [{
       label: '',
-      value: 0
+      value: 2
     }],
     rewardsHistoryCategories: [],
     rewardsHistoryTransactions: [],

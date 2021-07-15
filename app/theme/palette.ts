@@ -35,6 +35,8 @@ export const palette = {
   grey88: '#888888',
   greyEE: '#EEEEEE',
   greyD4D: '#4D4D4D',
+  grayB7: '#B7B7B7',
+  gray9E: '#9E9E9E1A',
 
   whiteFF: '#FFFAFA',
   whiteF8: '#FAFAF8',
@@ -223,7 +225,7 @@ export const palette = {
   green4C: '#4CA06A',
   green32: '#32D74B',
   green5A: '#19A05A',
-
+  green6A: '#06A240',
   green35: '#0E4335',
   green0F: '#0F5845',
   green29: '#132229',
@@ -248,6 +250,8 @@ export const palette = {
   green04: '#046135',
   greenDF: '#DFF8EC',
   green19: '#19D445',
+  greenF0: '#F0FCF4',
+  green11: '#11A24B',
 
   blue: '#0175E3',
   blue112: '#11242E',

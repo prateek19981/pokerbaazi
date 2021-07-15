@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   ImageBackground,
 } from 'react-native'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
@@ -94,7 +94,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
     })
   }).current
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
     const claimButtonState = statusBenifitData.data?.diamondBalance < item.diamondsRequired
     return (
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
@@ -123,7 +123,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         </CardView>
       </CaptureShot.ViewShot>
     )
-  }
+  }, [])
 
   const listEmptyComponent = () => (
     <GenericErrorLottie

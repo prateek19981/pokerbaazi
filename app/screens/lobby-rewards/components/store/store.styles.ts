@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   RewardsPointsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    // justifyContent: 'center',
     borderRadius: 21,
     width: 80,
     height: 34,
@@ -43,6 +43,7 @@ export const styles = StyleSheet.create({
   DiamondIcon: {
     width: 22,
     height: 16,
+    marginLeft: 14
   } as ImageStyle,
 
   RewardsPointsText: {

@@ -89,11 +89,10 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
       return { color: colors.palette.redE8 }
     }
   }
-
+  
   const upperLeftComponent = (item) => {
     switch (item.txnType) {
       case 'diamond_rewards':
-        return <Text style={styles.DateText}>{moment(item.month, 'MM/yyyy').format('MMMM YYYY')}</Text>
       case 'tournament_fee_waiver':
         return <Text style={styles.DateText}>{moment(item.month, 'MM/yyyy').format('MMMM, yyyy')}</Text>
       case 'weekly_bonus':

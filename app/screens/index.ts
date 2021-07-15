@@ -110,3 +110,7 @@ export * from './home-private-games/components/share-table/share-table'
 export * from './poker-special-series/poker-special-series'
 export * from './poker-special-series/leaderboard/leaderboard-details/leaderboard-details'
 export * from './cashier-tds-certificate-preview-modal/cashier-tds-certificate-preview-modal'
+
+export * from './lobby-rewards/components/store-reward-address-screen/store-reward-address-screen'
+export * from './lobby-rewards/components/store-reward-select-address-screen/store-reward-select-address-screen'
+export * from './lobby-rewards/components/store-reward-address-detail-screen/store-reward-address-detail-screen'

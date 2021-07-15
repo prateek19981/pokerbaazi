@@ -21,8 +21,7 @@ const tabs: any[] = [
   { name: 'History', component: History },
   { name: 'All Tiers', component: AllTiers },
   { name: 'Terms & Conditions', component: TermsConditions },
-  { name: 'FAQ\'s', component: Faqs },
-  { name: 'Congratulations', component: CongratulationsScreen },
+  { name: 'FAQ\'s', component: Faqs }
 ]
 
 interface LobbyRewardsTopNavigatorProps {

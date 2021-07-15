@@ -97,7 +97,10 @@ import {
   SpecialSeriesLeaderboardDetails,
   CashierTdsCertificate,
   CashierTdsCertificatePreviewModal,
-  HomeSitAndGo
+  HomeSitAndGo,
+  StoreRewardAddressScreen,
+  StoreRewardSelectAddressScreen,
+  StoreRewardAddressDetailScreen
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -251,6 +254,9 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" component={SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCoinEnquiry" component={CashierCoinEnquiry} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierCommission" component={CashierCommission} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="StoreRewardAddressScreen" component={StoreRewardAddressScreen} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="StoreRewardSelectAddressScreen" component={StoreRewardSelectAddressScreen} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="StoreRewardAddressDetailScreen" component={StoreRewardAddressDetailScreen} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

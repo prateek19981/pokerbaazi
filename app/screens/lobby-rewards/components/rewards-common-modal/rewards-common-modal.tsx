@@ -5,6 +5,7 @@ import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI, StoreRewardModalAddressUI } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/core'
 
 interface RewardsCommonModalProps {
   visible: boolean
@@ -22,6 +23,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
   const { visible, type, claimData, onHideModal, onModalChange } = props
 
   const rootStore = useStores()
+  const navigation = useNavigation()
 
   const { successModalMessage, postRewardClaimDetails, openSuccessModal } = rootStore.MyRewardStore
 
@@ -40,64 +42,68 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
   }, [successModalMessage])
 
   const placeOrderHandler = async (modalData, modalType, userAddress?) => {
+    if (modalType.includes('physical')) {
+      onHideModal()
+      navigation.navigate('StoreRewardAddressScreen', { modalData })
+      return
+    }
     const payload = {
       'reward_id': modalData.productId,
       ...userAddress
     }
-    if (modalType.includes('physical')) {
-      return onModalChange(modalData, 'addressModal')
-    }
+    // if (modalType.includes('physical')) {
+    //   return onModalChange(modalData, 'addressModal')
+    // }
     await postRewardClaimDetails(ScreenID, payload)
   }
 
   const getComponent = () => {
-    if (type === 'addressModal') {
-      return <StoreRewardModalAddressUI
+    // if (type === 'addressModal') {
+    //   return <StoreRewardModalAddressUI
+    //     crossIconHandler={onHideModal}
+    //     modalData={claimData}
+    //     buttons={[
+    //       {
+    //         actionText: 'CANCEL',
+    //         action: () => onHideModal(),
+    //         style: { button: styles.Button, text: styles.ButtonText },
+    //       },
+    //       {
+    //         actionText: 'PLACE ORDER',
+    //         action: (payload) => placeOrderHandler(claimData, type, payload),
+    //         style: { button: {}, text: {} },
+    //       },
+    //     ]}
+    //   />
+    // } else {
+    if (type === 'successModal') {
+      return <StoreRewardModalSuccessUI
         crossIconHandler={onHideModal}
-        modalData={claimData}
-        buttons={[
-          {
-            actionText: 'CANCEL',
-            action: () => onHideModal(),
-            style: { button: styles.Button, text: styles.ButtonText },
-          },
-          {
-            actionText: 'PLACE ORDER',
-            action: (payload) => placeOrderHandler(claimData, type, payload),
-            style: { button: {}, text: {} },
-          },
-        ]}
-      />
-    } else {
-      if (type === 'successModal') {
-        return <StoreRewardModalSuccessUI
-          crossIconHandler={onHideModal}
-          successMessage={claimData}
-        />
-      }
-      return <StoreRewardModalUI
-        crossIconHandler={onHideModal}
-        header={'REWARD'}
-        subHeader={claimData?.title}
-        costHeading={'Cost'}
-        rewardPoints={claimData?.diamondsRequired}
-        tournamentName={claimData?.tournamentName}
-        tournamentDate={claimData?.tournamentStartDate}
-        note={'Do you want to continue ?'}
-        buttons={[
-          {
-            actionText: 'CANCEL',
-            action: () => onHideModal(),
-            style: { button: styles.Button, text: styles.ButtonText },
-          },
-          {
-            actionText: 'PLACE ORDER',
-            action: () => placeOrderHandler(claimData, type),
-            style: { button: {}, text: {} },
-          },
-        ]}
+        successMessage={claimData}
       />
     }
+    return <StoreRewardModalUI
+      crossIconHandler={onHideModal}
+      header={'REWARD'}
+      subHeader={claimData?.title}
+      costHeading={'Cost'}
+      rewardPoints={claimData?.diamondsRequired}
+      tournamentName={claimData?.tournamentName}
+      tournamentDate={claimData?.tournamentStartDate}
+      note={'Do you want to continue ?'}
+      buttons={[
+        {
+          actionText: 'CANCEL',
+          action: () => onHideModal(),
+          style: { button: styles.Button, text: styles.ButtonText },
+        },
+        {
+          actionText: 'PLACE ORDER',
+          action: () => placeOrderHandler(claimData, type),
+          style: { button: {}, text: {} },
+        },
+      ]}
+    />
   }
 
   return (

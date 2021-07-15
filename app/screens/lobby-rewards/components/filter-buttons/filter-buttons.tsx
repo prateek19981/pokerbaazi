@@ -50,11 +50,11 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           //   transform: [{ scale: iconScale }],
           // }
           const handleFilterButtonPress = index => {
-            const seletedFilterIndex = filters.findIndex(el => el.name === filterSelected)
-            if (index === seletedFilterIndex) {
+            const selectedFilterIndex = filters.findIndex(el => el.name === filterSelected)
+            if (index === selectedFilterIndex) {
               return
             }
-            const prevAnimatedButton = buttons[seletedFilterIndex]
+            const prevAnimatedButton = buttons[selectedFilterIndex]
             const animatedButton = buttons[index]
 
             const animations = [
