@@ -144,7 +144,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatPhrasesText: {
-    width: '90%',
     fontSize: 14,
     color: colors.palette.white,
     lineHeight: 20,
@@ -152,6 +151,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   } as TextStyle,
+
+  ChatPhrasesTextWidth: {
+    width: '90%'
+  },
 
   SendChatLogo: {
     height: 16,

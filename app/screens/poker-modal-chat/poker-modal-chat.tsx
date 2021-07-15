@@ -563,7 +563,7 @@ const PokerModalChatComponent = memo(
           ]}
           onPress={() => onClickChatPhrases(item)}
         >
-          <Text style={[styles.ChatPhrasesText, styles.TextAlign]}>{item}</Text>
+          <Text style={[styles.ChatPhrasesText, styles.ChatPhrasesTextWidth, styles.TextAlign]}>{item}</Text>
           <CustomImage resizeMode="contain" source={images['image_send']} style={styles.SendChatLogo} />
         </TouchableOpacity>
       )
@@ -901,8 +901,6 @@ const PokerModalChatComponent = memo(
       } else {
         try {
           if (
-            await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE) &&
-            await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE) &&
             await AndroidUtils.checkPermission(AndroidUtils.RECORD_AUDIO)
           ) {
             await onLongPressAudioRecord()
@@ -1192,7 +1190,6 @@ const PokerModalChatComponent = memo(
         <View style={styles.FlexOne}>
           <KeyboardAvoidingView
             style={styles.FlexOne}
-            enabled={Device.isIOS}
             behavior={'height'}
             keyboardVerticalOffset={15}
           >
