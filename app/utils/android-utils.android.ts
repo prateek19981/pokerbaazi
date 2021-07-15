@@ -10,7 +10,7 @@ export const AndroidUtils = {
     if (await PermissionsAndroid.check(permission)) {
       return true
     } else {
-      return await PermissionsAndroid.request(permission) === 'granted'
+      return await PermissionsAndroid.request(permission) === PermissionsAndroid.RESULTS.GRANTED
     }
   },
 

@@ -402,7 +402,8 @@
     "tournamentName": "TOURNAMENT NAME",
     "time": "TIME",
     "thanksForPlaying": "THANKS FOR PLAYING",
-    "youWon": "YOU WON"
+    "youWon": "YOU WON",
+    "typeYourMessage": "Type your message"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
@@ -549,6 +550,7 @@
     }
   },
   "commonMessages": {
+    "permissionDenied": "Required permission denied. Please try again",
     "storagePermissionDenied": "Storage permission denied. Please try again",
     "downloadSuccess": "Downloaded Successfully",
     "downloadFailed": "Downloaded Failed"

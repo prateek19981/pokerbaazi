@@ -1,48 +1,22 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Keyboard,
-  KeyboardAvoidingView,
-  PermissionsAndroid,
-  StatusBar,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { useStores } from '@models'
-import { styles } from './poker-modal-chat-style'
-import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
-import {
-  AnimatedFastImage,
-  CircularProgress,
-  CustomGradient,
-  CustomImage,
-  GenericErrorLottie,
-  IconAvatar,
-  SwipeModal,
-} from '@components'
-import { colors, Icon } from '@theme'
-import { AudioRecorderPlayer, Device, FlatList, images, trackCustomEvent } from '@utils'
-import { translate } from '@translate'
-import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
-import { Sentry } from '@services'
+import { Animated, Easing, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
-import Clipboard from '@react-native-community/clipboard'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
+import Clipboard from '@react-native-community/clipboard'
+
+import { AnimatedFastImage, CircularProgress, CustomGradient, CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, trackCustomEvent } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { translate } from '@translate'
+import { Sentry } from '@services'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 
-const CancelButton = props => {
-  return (
-    <View style={styles.ChatPhrasesFooterWrapper}>
-      <TouchableOpacity activeOpacity={0.6} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
-        <Text style={styles.ChatPhrasesFooterText}>Cancel</Text>
-      </TouchableOpacity>
-    </View>
-  )
-}
+import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
+
+import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
+import { styles } from './poker-modal-chat.style'
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
@@ -60,6 +34,16 @@ interface ChatItemProps {
   voiceDuration: number
   currentAudio: string
   setAudio: (path) => void
+}
+
+const CancelButton = props => {
+  return (
+    <View style={styles.ChatPhrasesFooterWrapper}>
+      <TouchableOpacity activeOpacity={0.6} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
+        <Text style={styles.ChatPhrasesFooterText}>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  )
 }
 
 const getAvatarIcon = avatarId => {
@@ -916,26 +900,23 @@ const PokerModalChatComponent = memo(
         })
       } else {
         try {
-          const grants = await PermissionsAndroid.requestMultiple([
-            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-            PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-            PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-          ])
-
           if (
-            grants['android.permission.WRITE_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED &&
-            grants['android.permission.READ_EXTERNAL_STORAGE'] === PermissionsAndroid.RESULTS.GRANTED &&
-            grants['android.permission.RECORD_AUDIO'] === PermissionsAndroid.RESULTS.GRANTED
+            await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE) &&
+            await AndroidUtils.checkPermission(AndroidUtils.READ_EXTERNAL_STORAGE) &&
+            await AndroidUtils.checkPermission(AndroidUtils.RECORD_AUDIO)
           ) {
             await onLongPressAudioRecord()
           } else {
+
             store.ToasterStore.addSnackbar(
-              'All required permissions not granted',
+              translate('commonMessages.permissionDenied'),
               SnackbarStatus.FAILURE,
               true,
               SnackbarDuration.MEDIUM,
             )
+
           }
+
         } catch (err) {
           console.warn(err)
         }
@@ -1062,7 +1043,7 @@ const PokerModalChatComponent = memo(
                 <TextInput
                   ref={chatInputRef}
                   onFocus={closeSheet}
-                  placeholder={'Type your message'}
+                  placeholder={translate('pokerTable.typeYourMessage')}
                   placeholderTextColor={colors.palette.greyCC}
                   style={styles.InputStyle}
                   autoCorrect={false}
