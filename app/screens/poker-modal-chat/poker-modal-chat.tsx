@@ -955,7 +955,7 @@ const PokerModalChatComponent = memo(
     }
 
     const chatContent = () => (
-      <View style={{ flex: 1 }}>
+      <View style={styles.FlexOne}>
         <FlatList
           ref={chatList}
           data={chatHistory || []}
@@ -963,7 +963,7 @@ const PokerModalChatComponent = memo(
           keyExtractor={(item, index) => item.username + index}
           inverted={true}
           ListEmptyComponent={listEmptyComponent}
-          contentContainerStyle={!chatHistory?.length && { flex: 1 }}
+          contentContainerStyle={!chatHistory?.length && styles.FlexOne}
         />
         <View ref={replyBoxRef} style={styles.ReplyContainer}>
           <View style={styles.ReplyInnerContainer}>
@@ -1189,11 +1189,11 @@ const PokerModalChatComponent = memo(
         containerStyle={styles.ModalContainer}
         contentContainerStyle={styles.MainContainer}
       >
-        <View style={{ flex: 1 }}>
+        <View style={styles.FlexOne}>
           <KeyboardAvoidingView
-            style={{ flex: 1 }}
-            enabled={true}
-            behavior={Device.isIOS ? 'height' : 'padding'}
+            style={styles.FlexOne}
+            enabled={Device.isIOS}
+            behavior={'height'}
             keyboardVerticalOffset={15}
           >
             {chatContent()}

@@ -6,6 +6,9 @@ import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
 const chatContainerHeight = Device.isIOS ? 105 : 85
 
 export const styles = StyleSheet.create({
+  FlexOne: {
+    flex: 1
+  },
   MainContainer: {
     width: Device.screenWidth * 0.8,
     backgroundColor: colors.palette.blue112,
