@@ -21,7 +21,7 @@ export const ScreenshotDetector = {
       )
       return eventEmitter
     }
-    return null
+    return false
   },
   removeScreenshotListener(eventEmitter: NativeEventEmitter) {
     eventEmitter.removeAllListeners(EventsName.UserDidTakeScreenshot)

@@ -118,7 +118,7 @@ const App: React.FunctionComponent = observer(() => {
   }).current
 
   const attachScreenshotListener = useRef(async () => {
-    if (!screenshotListenerRef.current) {
+    if (screenshotListenerRef.current === null) {
       screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
     }
   }).current
