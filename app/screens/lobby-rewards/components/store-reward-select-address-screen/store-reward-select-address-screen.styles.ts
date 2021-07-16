@@ -3,7 +3,8 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   AddNewAddressButtonContainer: {
@@ -28,8 +29,12 @@ export const styles = StyleSheet.create({
     lineHeight: 17
   } as TextStyle,
 
+  ListContainer: {
+    marginTop: 10,
+  } as ViewStyle,
+
   ListContentContainer: {
-    marginTop: 10
+    flex: 1
   } as ViewStyle,
 
   ListHeader: {
@@ -57,7 +62,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: colors.palette.white,
     paddingTop: 13,
-    paddingRight: 13
+    paddingRight: 13,
   } as ViewStyle,
 
   CheckBoxContainerStyle: {
@@ -191,9 +196,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    marginTop: 10,
+    // marginTop: 10,
     // justifyContent: 'flex-end',
-    marginHorizontal: 16
+    marginHorizontal: 16,
+    marginBottom: 21
   } as ViewStyle,
 
   ContinueButton: {

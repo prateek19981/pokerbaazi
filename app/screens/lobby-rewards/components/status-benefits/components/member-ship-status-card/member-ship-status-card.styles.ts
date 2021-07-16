@@ -53,27 +53,27 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.bold,
     lineHeight: 19,
-    color: colors.palette.blue75,
+    color: colors.palette.blackFF,
   } as TextStyle,
 
   MemberShipValidity: {
     fontSize: 14,
     fontFamily: fonts.medium,
     lineHeight: 16,
-    color: colors.palette.blue75,
+    color: colors.palette.blackFF,
   } as TextStyle,
 
   MemberShipSeparator: {
     height: 1,
-    backgroundColor: colors.palette.blue75,
-    marginTop: 6,
+    backgroundColor: colors.palette.blackFF,
+    marginVertical: 6,
   } as ViewStyle,
 
   MemberName: {
     fontSize: 14,
     fontFamily: fonts.regular,
     lineHeight: 17,
-    color: colors.palette.blue75,
+    color: colors.palette.blackFF,
   } as TextStyle,
 
   MemberShipShareContainer: {} as ViewStyle,
@@ -110,13 +110,14 @@ export const styles = StyleSheet.create({
 
   InvertedDiamondIconRotate: {
     position: 'absolute',
-    right: -15,
+    right: -5,
     bottom: -20,
   } as unknown,
 
   InvertedDiamondIcon: {
-    width: 50,
-    height: 50,
+    width: 32,
+    height: 32,
+    transform: [{ rotate: '-45deg' }],
   } as ImageStyle,
 
   UserNameContainer: {

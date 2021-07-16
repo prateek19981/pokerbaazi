@@ -929,7 +929,6 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 378086333414385;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",

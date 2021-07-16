@@ -3,7 +3,8 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   AddressContainer: {
@@ -209,8 +210,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    marginTop: 39,
-    justifyContent: 'flex-end'
+    // marginTop: 39,
+    // justifyContent: 'flex-end'
+    marginBottom: 21
   } as ViewStyle,
 
   ContinueButton: {

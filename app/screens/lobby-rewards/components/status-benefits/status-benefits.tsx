@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react"
-import { View, ScrollView } from 'react-native'
+import { View } from 'react-native'
 import { observer } from "mobx-react-lite"
+import { ScrollView } from 'react-native-gesture-handler'
 
 import { styles } from './status-benefits.styles'
 import { Button, LoadProgress } from '@components'
@@ -34,7 +35,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
 
   const store = useStores()
 
-  const { fetchRewardsStatusBenifitData, statusBenifitData } = store.MyRewardStore
+  const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts } = store.MyRewardStore
 
   const [powerUpData, setPowerUpData] = useState({})
   const [membershipInfo, setMembershipInfo] = useState({})
@@ -42,19 +43,23 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   const [nextLevelInfo, setNextLevelInfo] = useState({})
   const [exclusiveBenifits, setExclusiveBenifits] = useState([])
   const [isLoading, setIsLoading] = useState(false)
+  const [rewardsFeatureProduct, setRewardsFeatureProduct] = useState([])
+  const [weeklyBonus, setWeeklyBonus] = useState({})
+  const [tournamentDetail, setTournamentDetail] = useState({})
 
-  const getStatusBenifitData = async () => {
-    await fetchRewardsStatusBenifitData(ScreenID, { userId: 100 })
+  const getStatusBenefitData = async () => {
+    await fetchRewardsStatusBenefitData(ScreenID)
+    await fetchRewardsExclusiveProductData(ScreenID)
   }
 
-  const getBenifitData = async() => {
+  const getData = async() => {
     await setIsLoading(true)
-    await getStatusBenifitData()
+    await getStatusBenefitData()
     setIsLoading(false)
   }
 
   useEffect(() => {
-    (async() => await getBenifitData())()
+    (async() => await getData())()
   }, [])
 
   const formatData = (data) => {
@@ -66,7 +71,11 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
       diamondBalance,
       maintenance,
       nextLevel,
-      exclusiveBenefitsBottom
+      exclusiveBenefitsBottom,
+      weeklyTarget,
+      tournamentBenefitsEligibility,
+      tournamentBenefits,
+      tournamentFeesCashbackEarned
     } = data
     setPowerUpData(powerUps)
     setMembershipInfo({ currentLevel, name: `${firstName} ${lastName}` })
@@ -74,13 +83,32 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     setNextLevelInfo(nextLevel || {})
     setExclusiveBenifits(exclusiveBenefitsBottom || [])
     setBalance(diamondBalance)
+    setWeeklyBonus(weeklyTarget)
+    setTournamentDetail({ tournamentBenefitsEligibility, tournamentBenefits, tournamentFeesCashbackEarned })
   }
 
   useEffect(() => {
-    if (statusBenifitData && statusBenifitData.data) {
-      formatData(statusBenifitData.data)
+    if (statusBenefitData && statusBenefitData.data) {
+      formatData(statusBenefitData.data)
     }
-  }, [statusBenifitData])
+  }, [statusBenefitData])
+
+  const formatExclusiveProductData = (data) => {
+    const {
+      featuredProduct,
+      exclusiveBenefitsBottom,
+      exclusiveBenefits
+    } = data
+    setRewardsFeatureProduct(featuredProduct)
+  }
+
+  useEffect(() => {
+    if (exclusiveProducts && exclusiveProducts.data) {
+      formatExclusiveProductData(exclusiveProducts.data)
+    }
+  }, [exclusiveProducts])
+
+  const Spacer = () => <View style={styles.Spacer} />
 
   if (isLoading) {
     return <LoadProgress visible={true} />
@@ -99,14 +127,25 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
           // onPress={() => setTab('tiers')}
         />
       </View>
+      <Spacer />
       <LevelUpgradeMaintainanceCard
         nextLevelInfo={nextLevelInfo}
         maintainanceInfo={maintainanceInfo}
+        membershipInfo={membershipInfo || {} }
       />
-      <EarnDiamondWinRewardCard />
-      <ExclusiveWeeklyBonusCard />
+      <Spacer />
+      <EarnDiamondWinRewardCard featureProducts={rewardsFeatureProduct || []} />
+      <Spacer />
+      <ExclusiveWeeklyBonusCard weeklyBonus={weeklyBonus} />
+      <Spacer />
       <PowerUpsCard data={powerUpData} />
-      <TournamentFeeWaiverCard />
+      <Spacer />
+      <TournamentFeeWaiverCard
+        tournamentBenefitsEligibility={tournamentDetail.tournamentBenefitsEligibility ? tournamentDetail.tournamentBenefitsEligibility : {} }
+        tournamentBenefits={tournamentDetail.tournamentBenefits ? tournamentDetail.tournamentBenefits : {}}
+        tournamentFeesCashbackEarned={tournamentDetail.tournamentFeesCashbackEarned ? tournamentDetail.tournamentFeesCashbackEarned : 0}
+      />
+      <Spacer />
       <View style={styles.AllTearBenefitsButtonContainer}>
         <Button
           title={'View all tiers and benefits'}
@@ -117,6 +156,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
           // onPress={() => setTab('tiers')}
         />
       </View>
+      <Spacer />
       <ExclusiveBenefitsCard benefits={exclusiveBenifits} />
       <View style={styles.AllTearBenefitsButtonContainer}>
         <Button

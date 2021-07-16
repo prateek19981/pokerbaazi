@@ -41,7 +41,9 @@ export const styles = StyleSheet.create({
     marginHorizontal: 14,
     paddingVertical: 6,
     marginTop: 14,
-    zIndex: 1
+    zIndex: 1,
+    alignItems: 'center',
+    flex: 1
   } as ViewStyle,
 
   TournamentFeeAlert: {
@@ -52,12 +54,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
+    flex: 0.1
   } as ViewStyle,
 
   TournamentFeeAlertText: {
     alignItems: 'center',
     marginLeft: 22,
     flexDirection: 'row',
+    flex: 0.9
   } as ViewStyle,
 
   TournamentFeeAlertText1: {

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    flexGrow: 1,
   } as ViewStyle,
 
   AddressDetailHeader: {
@@ -170,7 +170,8 @@ export const styles = StyleSheet.create({
   TagsContainer: {
     flexDirection: 'row',
     marginHorizontal: 16,
-    paddingVertical: 8
+    paddingVertical: 8,
+    marginBottom: 10
   } as ViewStyle,
 
   AddressTagContainer: {
@@ -193,8 +194,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    marginTop: 10,
-    marginBottom: 23
+    // marginTop: 10,
+    marginBottom: 21
   } as ViewStyle,
 
   ContinueButton: {

@@ -1,10 +1,12 @@
-import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
+import { StyleSheet, ViewStyle, TextStyle, ImageStyle, Dimensions } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   BaseContainer: {
-    flexGrow: 1,
+    // flex: 1,
     backgroundColor: colors.palette.grayF9,
+    height: Device.screenHeight
   } as ViewStyle,
 
   FilterButtons: {
@@ -17,10 +19,14 @@ export const styles = StyleSheet.create({
     marginTop: 10,
     paddingBottom: 20,
     paddingHorizontal: 16,
+    flex: 1
   } as ViewStyle,
 
   ListContainer: {
-    flex: 1
+    // flex: 1
+    marginTop: 10,
+    paddingBottom: 20,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   HistoryContainer: {

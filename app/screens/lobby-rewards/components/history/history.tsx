@@ -219,7 +219,11 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         keyExtractor={() => Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={rewardsHistoryTransactions}
+        data={
+          rewardsHistoryTransactions && rewardsHistoryTransactions.length
+            ? [...rewardsHistoryTransactions.splice(0, 5)]
+            : []
+        }
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

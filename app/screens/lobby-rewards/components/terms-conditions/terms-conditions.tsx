@@ -14,7 +14,7 @@ export const TermsConditions: React.FunctionComponent<TermsConditionsProps> = pr
   return (
     <View style={styles.Container}>
       <ProgressWebView
-        source={{ uri: URL.NEED_HELP }}
+        source={{ uri: URL.REWARDS_TERMS_CONDITIONS }}
         style={{
           height: ITEM_HEIGHT
         }}

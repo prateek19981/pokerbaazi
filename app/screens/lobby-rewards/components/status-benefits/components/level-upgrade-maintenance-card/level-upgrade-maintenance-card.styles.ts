@@ -157,7 +157,7 @@ export const styles = StyleSheet.create({
   LevelText: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    color: colors.palette.black3F,
+    color: colors.palette.white,
   } as TextStyle,
 
   LevelCoinsValue2: {

@@ -81,6 +81,7 @@ import { PostRewardClaimDetails } from '../api-invokes/post-reward-claim-details
 import { GetTdsCertificate } from '../api-invokes/tds-certificate'
 import { GetMyRewardStatusBenefitData } from '../api-invokes/get-my-reward-status-benifit-data'
 import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
+import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
 
 /**
  * Manages all requests to the API.
@@ -267,8 +268,16 @@ export class Api {
   /**
    * Get my rewards using axios
    */
-  static async getMyRewardStatusBenifitData(params) {
-    return new GetMyRewardStatusBenefitData().invoke(params)
+  static async getMyRewardStatusBenefitData() {
+    return new GetMyRewardStatusBenefitData().invoke()
+  }
+
+  /**
+   * Get my rewards exclusive products using axios
+   */
+
+  static async getMyRewardsExclusiveProducts() {
+    return new GetMyRewardExclusiveProductsData().invoke()
   }
 
   /**

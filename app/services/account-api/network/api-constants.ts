@@ -30,7 +30,8 @@ export const API_PATH = {
   MY_REWARDS_HISTORY_CATEGORIES: '/store/transaction-types',
   USER_BALANCES: '/user-balances.json',
   POST_PAYMENT_DEPOSIT: '/payment-deposit.json',
-  MY_REWARDS_STATUS_BENIFITS: '/status/benefits',
+  MY_REWARDS_STATUS_BENEFITS: '/status/benefits',
+  MY_REWARDS_EXCLUSIVE_PRODUCTS: '/status/exclusive',
 
   /* Uses msc api endpoint */
   CASHIER_BALANCES: '/user/cashier/balances',

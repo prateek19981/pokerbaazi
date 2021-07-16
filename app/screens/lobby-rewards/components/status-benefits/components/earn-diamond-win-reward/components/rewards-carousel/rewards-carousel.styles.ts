@@ -14,10 +14,10 @@ export const styles = StyleSheet.create({
 
   CardViewContainer: {
     width: 131,
-    height: 175,
+    height: 182,
     backgroundColor: colors.palette.greyEE,
     borderRadius: 4,
-    // paddingHorizontal: 7,
+    paddingHorizontal: 7,
     alignItems: 'center',
     overflow: 'hidden'
   } as ViewStyle,
@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
   CardViewGradient: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 4,
+    alignItems: 'center',
   } as ViewStyle,
 
   ProductImageContainer: {

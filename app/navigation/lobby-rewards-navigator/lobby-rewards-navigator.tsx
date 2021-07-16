@@ -10,8 +10,9 @@ import {
 } from '../../screens/lobby-rewards/components'
 import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
 import { colors } from '@theme'
-import { LogBox, Animated } from 'react-native'
+import { LogBox, Animated, Dimensions } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { Dimension } from 'recyclerlistview'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -58,6 +59,10 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
 
   return (
     <Tab.Navigator
+      style={{
+        height: Dimensions.get('screen').height - 140
+        // flex: 1
+      }}
       swipeEnabled={false}
       initialRouteName={tab}
       screenOptions={{

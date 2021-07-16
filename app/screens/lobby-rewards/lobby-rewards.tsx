@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, Animated } from 'react-native'
+import { Text, TouchableOpacity, View, Animated, ScrollView, FlatList } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -48,6 +48,19 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
     setWorksModal(value)
   }
 
+  const mainPageData = {
+    1: <LobbyRewardsHeader balance={daimondBalance || 0 }/>,
+    2: <View style={styles.NavigationContainer}>
+      <LobbyRewardsTopNavigator {...props}
+        onClaim={showModal}
+        setDaimondBalance={(balance) => setDaimondBalance(balance)}
+        scrollY={scrollY}
+      />
+    </View>
+  }
+
+  const renderItem = ({ item }) => mainPageData[item]
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -60,14 +73,14 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
           </TouchableOpacity>
         }
       />
-      <LobbyRewardsHeader balance={daimondBalance || 0 }/>
-      <View style={styles.NavigationContainer}>
-        <LobbyRewardsTopNavigator {...props}
-          onClaim={showModal}
-          setDaimondBalance={(balance) => setDaimondBalance(balance)}
-          scrollY={scrollY}
-        />
-      </View>
+      <FlatList
+        data={[1, 2]}
+        renderItem={renderItem}
+        stickyHeaderIndices={[1]}
+        style={{
+          flex: 1
+        }}
+      />
       <HowItWorksModal
         visible={worksModal}
         onBackDropPress={howItWorksModalHandler}

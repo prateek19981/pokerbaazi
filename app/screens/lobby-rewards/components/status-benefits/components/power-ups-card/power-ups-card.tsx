@@ -30,16 +30,20 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
         <View style={styles.PowerUPSAlertTextContainer}>
           <View style={styles.PowerUPSAlert}><Alert /></View>
           <View style={styles.PowerUPSAlertText}>
-            <Text style={styles.PowerUPSAlertText1}>Upgrade </Text>
-            <Text style={styles.PowerUPSAlertText2}>to start earning Power Ups.</Text>
+            {/* <Text style={styles.PowerUPSAlertText1}>Upgrade </Text> */}
+            <Text style={styles.PowerUPSAlertText2}>Use this week Power Up to earn diamonds.</Text>
           </View>
         </View>
         <View style={styles.PowerUPSCardContainer}>
           <View style={styles.PowerUpIconContainer}>
             <CustomImage source={images['image_powerups_reward_icon']} style={styles.PowerUpIcon}/>
-            <View style={styles.PowerUpLockIconContainer}>
-              <CustomImage source={images['image_powerups_lock_reward_icon']} style={styles.PowerUpIcon}/>
-            </View>
+            {
+              !powerUpEligible
+                ? <View style={styles.PowerUpLockIconContainer}>
+                  <CustomImage source={images['image_powerups_lock_reward_icon']} style={styles.PowerUpIcon}/>
+                </View>
+                : null
+            }
           </View>
           {
             powerUpEligible || powerUpUsed
@@ -54,18 +58,22 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
                       style={[styles.PowerUPSProgressBar, index === 0 && styles.PowerUPSProgressLeftBorder, index === 4 && styles.PowerUPSProgressRightBorder, { backgroundColor: index < powerUpUsed ? colors.palette.blueFF : colors.palette.blueFF40 }]} />)}
                 </View>
                 <TouchableOpacity
-                  style={[styles.PowerUPSButton, powerUpEligible && !claimedForCurrentWeek ? { zIndex: 1 } : {}]}
+                  style={styles.PowerUPSButton}
                   onPress={() => null}
                 >
                   <Text style={styles.PowerUPSButtonText}>Activate Power Ups</Text>
-                  {/* <PowerButton /> */}
+                  {/* <PowerUpButton /> */}
                 </TouchableOpacity>
                 <Text style={styles.PowerUPSConditionsText}>* You can use only one powerup per week *</Text>
               </View>
               : null
           }
         </View>
-        <View style={styles.PowerUPSOverlay} />
+        {
+          !powerUpEligible
+            ? <View style={styles.PowerUPSOverlay} />
+            : null
+        }
       </View>
     </View>
   )

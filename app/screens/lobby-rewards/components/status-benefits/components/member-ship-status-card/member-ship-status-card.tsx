@@ -76,7 +76,13 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
     <Text style={styles.MemberShipStatus}>MEMBERSHIP STATUS</Text>
     <Text style={styles.MemberShipStatusInfo}>You earn benefits as per current status.</Text>
     <View style={styles.MemberShipStatusCardContainer}>
-      <ImageBackground source={require('../../assets/base-card.png')} style={styles.MemberShipStatusBGImage}>
+      <ImageBackground
+        source={
+          membershipInfo && membershipInfo.currentLevel
+            ? { uri: membershipInfo.currentLevel.levelImage2x }
+            : require('../../assets/base-card.png')}
+        style={styles.MemberShipStatusBGImage}
+      >
         <View style={styles.MemberShipStatusCard}>
           <View>
             <View style={styles.MemberShipStatusValidity}>
@@ -103,7 +109,14 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                   <Twitter/>
                 </TouchableOpacity>
               </View>
-              <View style={styles.InvertedDiamondIconRotate}><CustomImage source={images['image_inverted_diamond_reward_icon']} style={styles.InvertedDiamondIcon} /></View>
+              <View style={styles.InvertedDiamondIconRotate}>
+                <CustomImage
+                  source={ membershipInfo && membershipInfo.currentLevel
+                    ? { uri: membershipInfo.currentLevel.levelDiamond3x }
+                    : images['image_inverted_diamond_reward_icon']}
+                  style={styles.InvertedDiamondIcon}
+                />
+              </View>
             </View>
           </View>
         </View>

@@ -19,5 +19,7 @@ export const URL = {
   "LEGALITY": "https://www.pokerbaazi.com/legality",
   "NEED_HELP": "https://www.pokerbaazi.com/faq",
   "SUPPORT": "https://www.pokerbaazi.com/support",
-  "COMMISSION_TRANSACTIONS": "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission"
+  "COMMISSION_TRANSACTIONS": "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission",
+  "REWARDS_FAQ": "https://www.pokerbaazi.com/faq",
+  "REWARDS_TERMS_CONDITIONS": "https://www.pokerbaazi.com/terms-of-use"
 }

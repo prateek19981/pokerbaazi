@@ -17,7 +17,7 @@ export const MyRewardsModel = types
     }],
     rewardsHistoryCategories: [],
     rewardsHistoryTransactions: [],
-    statusBenifitData: {},
+    statusBenefitData: {},
     totalRecords: {
       totalStoreProducts: 0,
       totalHistoryTransactions: 0
@@ -27,7 +27,8 @@ export const MyRewardsModel = types
       historyTransactions: 0
     },
     isLoading: false,
-    successModalMessage: ''
+    successModalMessage: '',
+    exclusiveProducts: {}
   }))
   .actions((self) => ({
     openSuccessModal: (message) => {
@@ -120,10 +121,10 @@ export const MyRewardsModel = types
       }
     }),
 
-    fetchRewardsStatusBenifitData: flow(function*(screenId: string, params: any) {
+    fetchRewardsStatusBenefitData: flow(function*(screenId: string) {
       try {
-        const resp = yield Api.getMyRewardStatusBenifitData(params)
-        self.statusBenifitData = resp.msg
+        const resp = yield Api.getMyRewardStatusBenefitData()
+        self.statusBenefitData = resp.msg
       }
       catch (err) {
         const snackbarData = {
@@ -132,6 +133,22 @@ export const MyRewardsModel = types
           error: 'accountApi.getStatusBenifitDataFailed',
         }
         Sentry.log(`Fetch rewards status benifit data: ${err}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      }
+    }),
+
+    fetchRewardsExclusiveProductData: flow(function*(screenId: string) {
+      try {
+        const resp = yield Api.getMyRewardsExclusiveProducts()
+        self.exclusiveProducts = resp.msg
+      }
+      catch (err) {
+        const snackbarData = {
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.getMyRewardsExclusiveProductsFailed',
+        }
+        Sentry.log(`Fetch rewards exclusive product data: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),

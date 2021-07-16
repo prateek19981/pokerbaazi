@@ -7,60 +7,99 @@ import FiftyIcon from '../../assets/50PercentSticker.svg'
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
 
 import { styles } from './tournament-fee-waiver-card.styles'
-import { images } from '@utils'
+import { styles as weeklyStyles } from '../exclusive-weekly-bonus-card/exclusive-weekly-bonus-card.styles'
 
-export const TournamentFeeWaiverCard: React.FunctionComponent = () => (
-  <View style={styles.TournamentCardContainer}>
-    <View style={styles.TournamentHeadingContainer}>
-      <Text style={styles.TournamentFeeText1}>TOURNAMENT FEE WAVER</Text>
+import { images } from '@utils'
+import { useNavigation } from '@react-navigation/core'
+
+interface TournamentFeeWaiverCardProps {
+  tournamentBenefitsEligibility: object,
+  tournamentBenefits: [],
+  tournamentFeesCashbackEarned: number
+}
+
+export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaiverCardProps> = (props) => {
+
+  const navigation = useNavigation()
+  const { tournamentBenefits, tournamentBenefitsEligibility, tournamentFeesCashbackEarned } = props
+
+  return (
+    <View style={styles.TournamentCardContainer}>
+      <View style={styles.TournamentHeadingContainer}>
+        <Text style={styles.TournamentFeeText1}>TOURNAMENT FEE WAVER</Text>
+      </View>
+      <Text style={styles.TournamentFeeStatusInfo}>Get 50% entry fee as commission balance.</Text>
+      <CardView style={styles.TournamentFeeInfoContainer}>
+        {
+          tournamentFeesCashbackEarned
+            ? <View style={styles.TournamentFeeAlertTextContainer}>
+              <View style={styles.TournamentFeeAlert}><Alert /></View>
+              <View style={weeklyStyles.ClaimTopHeader}>
+                <View style={weeklyStyles.ClaimBenefitsTopIconContainer}>
+                  <CustomImage source={images['image_commission_balance_reward_icon']} style={weeklyStyles.ClaimBenefitsIcon}/>
+                  <View style={weeklyStyles.WeeklyCommissionEarnedTextContainer}>
+                    <Text style={weeklyStyles.WeeklyCommissionEarnedText}>
+                      {tournamentFeesCashbackEarned}
+                    </Text>
+                  </View>
+                </View>
+                <View style={weeklyStyles.WeeklyBonusAlertText}>
+                  <Text style={styles.TournamentFeeAlertText1}>Total earning this month</Text>
+                </View>
+              </View>
+            </View>
+            : <View style={styles.TournamentFeeAlertTextContainer}>
+              <View style={styles.TournamentFeeAlert}><Alert /></View>
+              <View style={styles.TournamentFeeAlertText}>
+                <Text style={styles.TournamentFeeAlertText2}>Upgrade </Text>
+                <Text style={styles.TournamentFeeAlertText1}>to get benefit of </Text>
+                <Text style={styles.TournamentFeeAlertText2}>Black & Platinum.</Text>
+              </View>
+            </View>
+        }
+        <View style={styles.TournamentFeeDetailsContainer}>
+          <View style={styles.TournamentFeeHeading}>
+            <FiftyIcon />
+            <Text style={styles.TournamentFeeHeadingText1}>off </Text>
+            <Text style={styles.TournamentFeeHeadingText2}>for Platinum and Black</Text>
+          </View>
+          <View style={styles.TournamentFeeDetails}>
+            {
+              tournamentBenefits && tournamentBenefits.length
+                ? tournamentBenefits.map((item, index) =>
+                  <CardView style={styles.TournamentFeeDetail} key={`tournament-fee-weaver-${index}`}>
+                    <CustomImage
+                      source={
+                        item.image2x
+                          ? { uri: item.image2x }
+                          : images['image_grinders_reward_icon']}
+                      style={styles.TournamentFeeDetailIcon}
+                    />
+                    {
+                      !tournamentBenefitsEligibility
+                        ? <View style={styles.TournamentFeeDetailLockIconContainer}>
+                          <TournamentLockIcon width={31} height={41}/>
+                        </View>
+                        : null
+                    }
+                  </CardView>
+                )
+                : null
+            }
+          </View>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => navigation.navigate('HomeTourney')}
+            style={styles.TournamentViewAllContainer}>
+            <Text style={styles.TournamentViewAllText}>View All</Text>
+          </TouchableOpacity>
+        </View>
+        {
+          !tournamentBenefitsEligibility
+            ? <View style={styles.TournamentFeeOverlay} />
+            : null
+        }
+      </CardView>
     </View>
-    <Text style={styles.TournamentFeeStatusInfo}>Get 50% entry fee as commission balance.</Text>
-    <CardView style={styles.TournamentFeeInfoContainer}>
-      <View style={styles.TournamentFeeAlertTextContainer}>
-        <View style={styles.TournamentFeeAlert}><Alert /></View>
-        <View style={styles.TournamentFeeAlertText}>
-          <Text style={styles.TournamentFeeAlertText2}>Upgrade </Text>
-          <Text style={styles.TournamentFeeAlertText1}>to get benefit of </Text>
-          <Text style={styles.TournamentFeeAlertText2}>Black & Platinum.</Text>
-        </View>
-      </View>
-      <View style={styles.TournamentFeeDetailsContainer}>
-        <View style={styles.TournamentFeeHeading}>
-          <FiftyIcon />
-          <Text style={styles.TournamentFeeHeadingText1}>off </Text>
-          <Text style={styles.TournamentFeeHeadingText2}>for Platinum and Black</Text>
-        </View>
-        <View style={styles.TournamentFeeDetails}>
-          <CardView style={styles.TournamentFeeDetail}>
-            <CustomImage source={images['image_grinders_reward_icon']} style={styles.TournamentFeeDetailIcon}/>
-            <View style={styles.TournamentFeeDetailLockIconContainer}>
-              <TournamentLockIcon width={31} height={41}/>
-            </View>
-          </CardView>
-          <CardView style={styles.TournamentFeeDetail}>
-            <CustomImage source={images['image_bank_roll_reward_icon']} style={styles.TournamentFeeDetailIcon}/>
-            <View style={styles.TournamentFeeDetailLockIconContainer}>
-              <TournamentLockIcon width={31} height={41}/>
-            </View>
-          </CardView>
-          <CardView style={styles.TournamentFeeDetail}>
-            <CustomImage source={images['image_endboss_fee_reward_icon']} style={styles.TournamentFeeDetailIcon}/>
-            <View style={styles.TournamentFeeDetailLockIconContainer}>
-              <TournamentLockIcon width={31} height={41}/>
-            </View>
-          </CardView>
-          <CardView style={styles.TournamentFeeDetail}>
-            <CustomImage source={images['image_ppl_fee_reward_icon']} style={styles.TournamentFeeDetailIcon}/>
-            <View style={styles.TournamentFeeDetailLockIconContainer}>
-              <TournamentLockIcon width={31} height={41}/>
-            </View>
-          </CardView>
-        </View>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => {}} style={styles.TournamentViewAllContainer}>
-          <Text style={styles.TournamentViewAllText}>View All</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.TournamentFeeOverlay} />
-    </CardView>
-  </View>
-)
+  )
+}

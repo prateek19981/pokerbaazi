@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
 
   TopContainer: {
     backgroundColor: colors.palette.white,
-    flex: 1,
+    flexGrow: 1,
   } as ViewStyle,
 
   TopContainerContent: {
@@ -46,4 +46,8 @@ export const styles = StyleSheet.create({
     marginVertical: 14,
     width: 220,
   } as ViewStyle,
+
+  Spacer: {
+    height: 20
+  }
 })

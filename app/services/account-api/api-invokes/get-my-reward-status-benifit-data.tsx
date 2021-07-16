@@ -8,10 +8,9 @@ export class GetMyRewardStatusBenefitData implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch my rewards
    */
-  async invoke(params): Promise<DefaultResult> {
-    const queryString = `userId=${params.userId}`
-    const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_STATUS_BENIFITS}?${queryString}`, {
-      baseURL: 'https://virtserver.swaggerhub.com/moonshinetech/BaaziRewards/1',
+  async invoke(): Promise<DefaultResult> {
+    const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_STATUS_BENEFITS}`, {
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
       transformResponse: this.transformResponse
     })
 

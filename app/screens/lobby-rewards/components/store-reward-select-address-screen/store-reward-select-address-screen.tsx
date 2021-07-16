@@ -200,7 +200,8 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       />
 
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        style={styles.ListContentContainer}
+        style={styles.ListContainer}
+        contentContainerStyle={styles.ListContentContainer}
         keyExtractor={() => Math.random().toString()}
         data={rewardsStoreAddresses}
         renderItem={renderItem}

@@ -14,7 +14,7 @@ export const Faqs: React.FunctionComponent<FaqsProps> = props => {
   return (
     <View style={styles.Container}>
       <ProgressWebView
-        source={{ uri: URL.NEED_HELP }}
+        source={{ uri: URL.REWARDS_FAQ }}
       />
     </View>
   )

@@ -42,7 +42,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const { onClaim } = props
   const rootStore = useStores()
 
-  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenifitData } = rootStore.MyRewardStore
+  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenefitData } = rootStore.MyRewardStore
 
   useEffect(() => {
     (async () => {
@@ -95,7 +95,9 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   }).current
 
   const renderItem = useCallback(({ item }) => {
-    const claimButtonState = statusBenifitData.data?.diamondBalance < item.diamondsRequired
+
+    const claimButtonState = statusBenefitData.data && statusBenefitData.data?.diamondBalance < item.diamondsRequired
+
     return (
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
         <CardView style={styles.CardViewContainer}>
@@ -159,7 +161,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         </View>
         <View style={styles.RewardsPointsContainer}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenifitData.data ? statusBenifitData.data?.diamondBalance : 0)}</Text>
+          <Text style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenefitData.data ? statusBenefitData.data?.diamondBalance : 0)}</Text>
         </View>
       </View>
       {rewardsStoreProducts.length > 0 ? <View style={styles.FilterButtons}>
@@ -168,7 +170,8 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
         keyExtractor={(item) => item.productId + Math.random()}
         contentContainerStyle={styles.ListContentContainer}
-        data={rewardsStoreProducts}
+        style={styles.ListContainer}
+        data={rewardsStoreProducts.length ? [rewardsStoreProducts[0]] : []}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

@@ -65,6 +65,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 17,
   } as ViewStyle,
 
+  ListContainer: {
+    marginTop: 7,
+    paddingHorizontal: 17,
+  } as ViewStyle,
+
   CardViewContainer: {
     height: 406,
     width: '100%',

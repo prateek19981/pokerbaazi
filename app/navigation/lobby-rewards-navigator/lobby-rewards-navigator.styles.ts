@@ -9,6 +9,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabBarContentContainerStyle: {
+    padding: 2,
+    width: 130
   } as ViewStyle,
 
   LabelStyle: {

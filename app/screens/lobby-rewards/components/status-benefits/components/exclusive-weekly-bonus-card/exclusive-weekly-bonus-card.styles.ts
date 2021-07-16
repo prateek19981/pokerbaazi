@@ -100,6 +100,16 @@ export const styles = StyleSheet.create({
     color: colors.palette.green04,
   } as TextStyle,
 
+  WeeklyCommissionEarnedText: {
+    fontSize: 18,
+    fontFamily: fonts.bold,
+    marginHorizontal: 5
+  } as TextStyle,
+
+  WeeklyCommissionEarnedTextContainer: {
+    justifyContent: 'flex-end',
+  } as ViewStyle,
+
   WeeklyBonusWithdrawContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -136,6 +146,19 @@ export const styles = StyleSheet.create({
     marginBottom: 7,
     alignItems: 'center',
     justifyContent: 'center'
+  } as ViewStyle,
+
+  ClaimBenefitsTopIconContainer: {
+    justifyContent: 'center',
+    flexDirection: 'row',
+    marginBottom: 5
+  } as ViewStyle,
+
+  ClaimTopHeader: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 0.9,
+    flexDirection: 'column'
   } as ViewStyle,
 
   ClaimBenefitsIcon: {

@@ -140,6 +140,7 @@ class ApiService {
    * @memberof ApiService
    */
   errorHandler = (error) => {
+    console.log(" error  ", error)
     return getGeneralApiProblem(error)
   }
 
