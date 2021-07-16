@@ -245,21 +245,21 @@ const ChatItem = memo((props: ChatItemProps) => {
         }}
         minDurationMs={800}
       >
-        <View style={{ flexDirection: 'row', marginVertical: 20 }}>
+        <View style={styles.ChatMessageBlock}>
           <AnimatedFastImage
             source={images['image_reply_chat']}
-            style={{
-              height: 20,
-              width: 20,
-              position: 'absolute',
-              opacity: opacity,
-              transform: [{ translateX: Animated.subtract(translateX, 30) }],
-            }}
+            style={[
+              styles.ReplyChatImg,
+              {
+                opacity: opacity,
+                transform: [{ translateX: Animated.subtract(translateX, 30) }],
+              },
+            ]}
           />
           <Animated.View
             style={[
               styles.FlatListItemContainer,
-              isSelf && { flexDirection: 'row-reverse' },
+              isSelf && styles.FlexReverse,
               { transform: [{ translateX }] },
             ]}
           >
@@ -292,7 +292,7 @@ const ChatItem = memo((props: ChatItemProps) => {
                     ]}
                   >
                     <Text style={[styles.ReplyUserNameText, styles.GreyText]}>{replyUsername}</Text>
-                    <View style={[styles.RowCentred, replyMessageType === 'AUDIO' && { left: -8 }]}>
+                    <View style={[styles.RowCentred, replyMessageType === 'AUDIO' && styles.AudioMessage]}>
                       {replyMessageType === 'AUDIO' && (
                         <CustomImage source={images['image_audio_note_small']} style={styles.AudioNoteSmallImg} />
                       )}
@@ -303,9 +303,9 @@ const ChatItem = memo((props: ChatItemProps) => {
                   </View>
                 </View>
               )}
-              {!path && <Text style={[styles.ChatText, isSelf && { paddingTop: 0 }]}>{message}</Text>}
+              {!path && <Text style={[styles.ChatText, isSelf && styles.AudioText]}>{message}</Text>}
               {!!path && (
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={styles.RowCentred}>
                   <TouchableOpacity activeOpacity={0.6} onPress={onAudioClick} style={styles.CircularWrapper}>
                     <View style={styles.MusicControlButton}>
                       <CustomImage
@@ -326,8 +326,8 @@ const ChatItem = memo((props: ChatItemProps) => {
                       backgroundColor={colors.palette.whiteO1}
                     />
                   </TouchableOpacity>
-                  <View style={styles.DurationText}>
-                    <Text style={{ fontSize: 10 }}>{voiceDuration}s</Text>
+                  <View style={styles.DurationContainer}>
+                    <Text style={styles.DurationText}>{voiceDuration}s</Text>
                   </View>
                 </View>
               )}
@@ -580,49 +580,53 @@ const PokerModalChatComponent = memo(
       )
     }
 
+    const expandInputAnim = useRef(Animated.parallel([
+      Animated.timing(iconTranslateX, {
+        toValue: 100,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(iconOpacity, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(width, {
+        toValue: Device.horizontalScale(280),
+        duration: 200,
+        useNativeDriver: false,
+      }),
+    ])).current
+
+    const scaleDownInputAnim = useRef(Animated.parallel([
+      Animated.timing(iconTranslateX, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(iconOpacity, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(width, {
+        toValue: Device.horizontalScale(200),
+        duration: 200,
+        useNativeDriver: false,
+      }),
+    ])).current
+
     const onChangeText = (text: string) => {
       inputText.current = text
       if (text.length > 0) {
         if (!inputAnimation.current) {
-          inputAnimation.current = Animated.parallel([
-            Animated.timing(iconTranslateX, {
-              toValue: 100,
-              duration: 200,
-              useNativeDriver: true,
-            }),
-            Animated.timing(iconOpacity, {
-              toValue: 0,
-              duration: 200,
-              useNativeDriver: true,
-            }),
-            Animated.timing(width, {
-              toValue: Device.horizontalScale(280),
-              duration: 200,
-              useNativeDriver: false,
-            }),
-          ])
+          inputAnimation.current = expandInputAnim
           inputAnimation.current.start(() => {
             inputAnimation.current = null
           })
         }
       } else {
-        Animated.parallel([
-          Animated.timing(iconTranslateX, {
-            toValue: 0,
-            duration: 200,
-            useNativeDriver: true,
-          }),
-          Animated.timing(iconOpacity, {
-            toValue: 1,
-            duration: 200,
-            useNativeDriver: true,
-          }),
-          Animated.timing(width, {
-            toValue: Device.horizontalScale(200),
-            duration: 200,
-            useNativeDriver: false,
-          }),
-        ]).start()
+        scaleDownInputAnim.start()
       }
     }
 
@@ -787,23 +791,7 @@ const PokerModalChatComponent = memo(
       audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'none' })
 
       textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'flex' })
-      Animated.parallel([
-        Animated.timing(iconTranslateX, {
-          toValue: 0,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(iconOpacity, {
-          toValue: 1,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(width, {
-          toValue: Device.horizontalScale(200),
-          duration: 200,
-          useNativeDriver: false,
-        }),
-      ]).start()
+      scaleDownInputAnim.start()
     }).current
 
     const onSendAudio = useRef(async () => {
@@ -831,23 +819,7 @@ const PokerModalChatComponent = memo(
     const onLongPressAudioRecord = useRef(async () => {
       closeSheet()
       Keyboard.dismiss()
-      Animated.parallel([
-        Animated.timing(iconTranslateX, {
-          toValue: 100,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(iconOpacity, {
-          toValue: 0,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(width, {
-          toValue: Device.horizontalScale(280),
-          duration: 200,
-          useNativeDriver: false,
-        }),
-      ]).start(async () => {
+      expandInputAnim.start(async () => {
         textContainerRef.current && textContainerRef.current.setNativeProps({ display: 'none' })
         audioContainerRef.current && audioContainerRef.current.setNativeProps({ display: 'flex' })
         recordingAnimationRef.current && recordingAnimationRef.current.start()
@@ -976,7 +948,7 @@ const PokerModalChatComponent = memo(
         />
         <View ref={replyBoxRef} style={styles.ReplyContainer}>
           <View style={styles.ReplyInnerContainer}>
-            <View style={[styles.RowCentred, styles.RowSB]}>
+            <View style={[styles.RowCentred, styles.JustifyContentSB]}>
               <TextInput
                 ref={replyNameRef}
                 style={styles.ReplyUserNameText}
@@ -1002,7 +974,7 @@ const PokerModalChatComponent = memo(
             </TouchableOpacity>
             <TouchableOpacity
               ref={copyRef}
-              style={[styles.MessageOptionBlock, { display: 'none' }]}
+              style={[styles.MessageOptionBlock, styles.CopyOption]}
               activeOpacity={0.6}
               onPress={onClickCopyOption}
             >
@@ -1042,7 +1014,7 @@ const PokerModalChatComponent = memo(
               </View>
               <View style={styles.RowCentred} ref={textContainerRef}>
                 <TouchableOpacity
-                  style={{ marginLeft: 10 }}
+                  style={styles.TagUserContainer}
                   activeOpacity={0.6}
                   onPress={openUserList}
                   disabled={users.length === 0}
@@ -1063,23 +1035,21 @@ const PokerModalChatComponent = memo(
                 <View style={styles.SendMsgIconContainer}>
                   <TouchableOpacity
                     activeOpacity={0.6}
-                    style={{ position: 'absolute', right: -2, zIndex: iconOpacity }}
+                    style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
                     onPress={checkPermissionAudio}
                   >
                     <AnimatedFastImage
                       source={images['image_audio_note']}
-                      style={{ width: 36, height: 36, opacity: iconOpacity }}
+                      style={[styles.StartRecordButton, { opacity: iconOpacity }]}
                       resizeMode="contain"
                     />
                   </TouchableOpacity>
                   <TouchableOpacity
                     activeOpacity={0.6}
                     onPress={submitText}
-                    style={{
-                      position: 'absolute',
-                      right: 2,
+                    style={[styles.SendButtonContainer, {
                       zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
-                    }}
+                    }]}
                   >
                     <AnimatedFastImage
                       source={images['image_send_button']}
@@ -1096,7 +1066,7 @@ const PokerModalChatComponent = memo(
               </View>
             </CustomGradient>
           </Animated.View>
-          <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: iconTranslateX }] }}>
+          <Animated.View style={[styles.Row, { transform: [{ translateX: iconTranslateX }] }]}>
             <Icon
               onPress={toggleActionSheet}
               style={styles.ChatActionIcon}

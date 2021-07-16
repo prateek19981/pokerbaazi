@@ -7,7 +7,7 @@ const chatContainerHeight = Device.isIOS ? 105 : 85
 
 export const styles = StyleSheet.create({
   FlexOne: {
-    flex: 1
+    flex: 1,
   },
   MainContainer: {
     width: Device.screenWidth * 0.8,
@@ -96,6 +96,11 @@ export const styles = StyleSheet.create({
     marginRight: 30,
   } as TextStyle,
 
+  ChatMessageBlock: {
+    flexDirection: 'row',
+    marginVertical: 20,
+  },
+
   BalloonOpponent: {
     width: 240,
     paddingHorizontal: 16,
@@ -113,6 +118,24 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 0,
   } as ViewStyle,
+
+  FlexReverse: {
+    flexDirection: 'row-reverse',
+  },
+
+  AudioMessage: {
+    left: -8,
+  },
+
+  AudioText: {
+    paddingTop: 0,
+  },
+
+  ReplyChatImg: {
+    height: 20,
+    width: 20,
+    position: 'absolute',
+  },
 
   AvatarStyle: {
     justifyContent: 'center',
@@ -153,13 +176,18 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ChatPhrasesTextWidth: {
-    width: '90%'
+    width: '90%',
   },
 
   SendChatLogo: {
     height: 16,
     width: 16,
   } as ViewStyle,
+
+  SendButtonContainer: {
+    position: 'absolute',
+    right: 2,
+  },
 
   SendButton: {
     height: 28,
@@ -274,7 +302,9 @@ export const styles = StyleSheet.create({
     width: '80%',
   },
 
-  RowSB: {
+  Row: { flexDirection: 'row' },
+
+  JustifyContentSB: {
     justifyContent: 'space-between',
   },
 
@@ -353,7 +383,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
 
-  DurationText: {
+  DurationContainer: {
     height: 16,
     width: 32,
     justifyContent: 'center',
@@ -362,6 +392,8 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     marginLeft: 10,
   },
+
+  DurationText: { fontSize: 10 },
 
   AudioContainer: {
     display: 'none',
@@ -392,5 +424,23 @@ export const styles = StyleSheet.create({
   BinImage: {
     width: 40,
     height: 40,
+  },
+
+  CopyOption: {
+    display: 'none',
+  },
+
+  TagUserContainer: {
+    marginLeft: 10,
+  },
+
+  StartRecordButtonContainer: {
+    position: 'absolute',
+    right: -2,
+  },
+
+  StartRecordButton: {
+    width: 36,
+    height: 36,
   },
 })
