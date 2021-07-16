@@ -17,7 +17,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
   // const _filterButton = filters.map(() => useRef(null))
   // const buttons = useRef(filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))).current
   const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
-  const [filterSelected, setFilter] = useState('all')
+  const [filter, setFilter] = useState('all')
 
   return (
     <View style={styles.Row}>
@@ -50,7 +50,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           //   transform: [{ scale: iconScale }],
           // }
           const handleFilterButtonPress = index => {
-            const selectedFilterIndex = filters.findIndex(el => el.name === filterSelected)
+            const selectedFilterIndex = filters.findIndex(el => el.name === filter)
             if (index === selectedFilterIndex) {
               return
             }

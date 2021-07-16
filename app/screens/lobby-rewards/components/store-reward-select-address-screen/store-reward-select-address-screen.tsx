@@ -4,10 +4,9 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-select-address-screen.styles'
 import { Button, CardView, CheckBox, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { Device, images } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
-import moment from 'moment'
 import { useNavigation } from '@react-navigation/core'
 
 export interface StoreRewardSelectAddressScreenProps {
@@ -46,9 +45,8 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [checkboxState, setCheckboxState] = useState(false)
-  const animatedValue = useRef(new Animated.Value(0)).current
-  const animatedIndex = useRef({ index: null }).current
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const animatedValue = useRef([]).current
 
   const navigation = useNavigation()
 
@@ -60,59 +58,63 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     })()
   }, [])
 
-  const removeHandler = () => {
-    console.log("Remove")
-  }
+  const renderItem = useCallback(({ item, index }) => {
 
-  const editHandler = () => {
-    navigation.navigate('StoreRewardAddressDetailScreen', {
-      headerText: 'Edit Address',
-      buttonText: 'SAVE ADDRESS'
-    })
-  }
+    const AnimatedBox = () => {
+      if (!animatedValue[index]) {
+        animatedValue[index] = new Animated.Value(0)
+      }
 
-  useEffect(() => {
-    Animated.timing(animatedValue, {
-      toValue: checkboxState ? 1 : 0,
-      duration: 250,
-      easing: Easing.linear,
-      useNativeDriver: false,
-    }).start()
-  }, [checkboxState])
+      useEffect(() => {
+        Animated.timing(animatedValue[index], {
+          toValue: currentIndex === index ? 1 : 0,
+          duration: 250,
+          easing: Easing.linear,
+          useNativeDriver: false,
+        }).start()
+      }, [currentIndex])
 
-  const renderItem = ({ item, index }) => {
+      const removeHandler = () => {
+        console.log("Remove")
+      }
 
-    const AnimatedBox = () => (<Animated.View style={[
-      styles.RemoveEditButtonContainer,
-      {
-        height: index === animatedIndex.index ? animatedValue.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 72]
-        }) : 0
-      },
-      { opacity: index === animatedIndex.index ? animatedValue : 0 },
-    ]}>
-      <Button
-        title={'REMOVE'}
-        type="solid"
-        containerStyle={styles.RemoveButtonContainer}
-        buttonStyle={styles.RemoveButton}
-        titleStyle={styles.RemoveButtonText}
-        onPress={removeHandler}
-      />
-      <Button
-        title={'EDIT'}
-        type="solid"
-        containerStyle={styles.EditButtonContainer}
-        buttonStyle={styles.EditButton}
-        titleStyle={styles.EditButtonText}
-        onPress={editHandler}
-      />
-    </Animated.View>
-    )
+      const editHandler = () => {
+        navigation.navigate('StoreRewardAddressDetailScreen', {
+          headerText: 'Edit Address',
+          buttonText: 'SAVE ADDRESS'
+        })
+      }
+
+      return (
+        <Animated.View style={[
+          styles.RemoveEditButtonContainer,
+          {
+            height: Animated.multiply(animatedValue[index], 72)
+          },
+          { opacity: animatedValue[index] },
+        ]}>
+          <Button
+            title={'REMOVE'}
+            type="solid"
+            containerStyle={styles.RemoveButtonContainer}
+            buttonStyle={styles.RemoveButton}
+            titleStyle={styles.RemoveButtonText}
+            onPress={removeHandler}
+          />
+          <Button
+            title={'EDIT'}
+            type="solid"
+            containerStyle={styles.EditButtonContainer}
+            buttonStyle={styles.EditButton}
+            titleStyle={styles.EditButtonText}
+            onPress={editHandler}
+          />
+        </Animated.View>
+      )
+    }
+
     const cardToggleHandler = (index) => {
-      animatedIndex.index = index
-      setCheckboxState(!checkboxState)
+      setCurrentIndex(index)
     }
 
     const getOtherAddressHeader = (index) => {
@@ -134,7 +136,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
             uncheckedIcon={<Icon name={'radio-unchecked'} size={15} color={colors.palette.blackFF} />}
             checkedColor={colors.palette.green11}
             uncheckedColor={colors.palette.blackFF}
-            checked={checkboxState}
+            checked={currentIndex === index}
             containerStyle={styles.CheckBoxContainerStyle}
             onPress={() => cardToggleHandler(index)}
           />
@@ -159,7 +161,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         </CardView>
       </>
     )
-  }
+  }, [currentIndex])
 
   const onRefresh = async () => {
     if (isRefreshing || isLoading) return
@@ -168,7 +170,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     setIsRefreshing(false)
   }
 
-  const listHeaderComponent = (index) => {
+  const listHeaderComponent = () => {
     return (
       <View style={styles.ListHeader}>
         <Text style={styles.ListHeaderText}>DEFAULT ADDRESS</Text>
@@ -209,9 +211,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         refreshing={isRefreshing}
         ListHeaderComponent={listHeaderComponent}
         ListEmptyComponent={listEmptyComponent}
-        // ListFooterComponent={listFooterComponent}
-        // onEndReached={onEndReached}
-        // onEndReachedThreshold={0.7}
       />}
 
       <Button

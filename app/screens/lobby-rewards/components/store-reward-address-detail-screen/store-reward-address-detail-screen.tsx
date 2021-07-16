@@ -156,8 +156,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
   const [addressType, setAddressType] = useState('')
 
   const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }]
-
-  console.log("RouteParams", props.route?.params)
+  
   const { headerText = 'Add New Address', buttonText = 'ADD NEW ADDRESS' } = props.route?.params
 
   useEffect(() => {

@@ -95,7 +95,6 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   }).current
 
   const renderItem = useCallback(({ item }) => {
-
     const claimButtonState = statusBenefitData.data && statusBenefitData.data?.diamondBalance < item.diamondsRequired
 
     return (
