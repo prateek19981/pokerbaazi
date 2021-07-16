@@ -4,7 +4,9 @@ import { Animated, TextInput } from 'react-native'
 import { CustomImage, LottieView, AnimatedFastImage } from '@components'
 import { Device, hash, sin } from '@utils'
 
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import assets from './block-winner.assets'
+
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
 
@@ -250,7 +252,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
       {particles}
       {background}
       <Animated.View
-        ref={meta.winTheButtonLottieContainer}
+        ref={meta.winTheButtonContainer}
         style={[styles.LottieContainer, {
           opacity: Animated.multiply(isWinTheButton, fadeIn),
           transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
@@ -305,7 +307,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
 
           amount: { current: null },
           winTheButtonLottie: { current: null },
-          winTheButtonLottieContainer: { current: null },
+          winTheButtonContainer: { current: null },
         })),
       [points],
     )
@@ -323,7 +325,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
             meta.winTheButtonLottie.current.pause()
             meta.winTheButtonLottie.current.reset()
           }
-          meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: 0 } })
+          meta.winTheButtonContainer.current && meta.winTheButtonContainer.current.setNativeProps({ style: { zIndex: 0 } })
         }
       })
       if (animations.start) {
@@ -344,7 +346,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
         const meta = metadata[index]
         if (meta) {
           if (winner.isWinTheButton) {
-            meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: 2 } })
+            meta.winTheButtonContainer.current && meta.winTheButtonContainer.current.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON } })
             meta.isWinTheButton.setValue(1)
             meta.winTheButtonLottie.current && meta.winTheButtonLottie.current.play()
           }

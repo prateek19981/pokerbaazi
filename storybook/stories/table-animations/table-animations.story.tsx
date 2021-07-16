@@ -94,13 +94,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const winnerRefs = useRef(null)
 
-  const winnerShow = (time) => {
+  const winnerShow = (time, isWinTheButton = false) => {
     winnerRefs.current.show(
       time,
       [
-        { seatId: 1, winnerProfit: 100, isWinTheButton: false },
-        { seatId: 2, winnerProfit: 200, isWinTheButton: true },
-        { seatId: 4, winnerProfit: 400, isWinTheButton: false },
+        { seatId: 1, winnerProfit: 100, isWinTheButton: isWinTheButton },
+        { seatId: 2, winnerProfit: 200, isWinTheButton: isWinTheButton },
+        { seatId: 4, winnerProfit: 400, isWinTheButton: isWinTheButton },
       ]
     )
   }
@@ -983,6 +983,50 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     )
   }
 
+  const WinTheButtonAnimationUseCase = () => {
+    return (
+      <UseCase text="Should play win the button animation">
+        <View style={styles.Column}>
+          <Button
+            title="Winner"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => winnerShow(0, true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="50%"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => winnerShow(1000, true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="null"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => winnerShow(null, true)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <Button
+          title="Hide"
+          titleStyle={styles.TableButtonTitle}
+          buttonStyle={styles.Button}
+          onPress={() => winnerHide(0)}
+          containerStyle={styles.ButtonContainer}
+        />
+        <Button
+          title="Reset"
+          titleStyle={styles.TableButtonTitle}
+          buttonStyle={styles.Button}
+          onPress={() => winnerReset()}
+          containerStyle={styles.ButtonContainer}
+        />
+      </UseCase>
+    )
+  }
+
   const BetChipsUseCase = () => {
     return (
 
@@ -1271,6 +1315,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <TableCardsUseCase/>
           <PlayerUseCase/>
           <WinnerAnimationUseCase/>
+          <WinTheButtonAnimationUseCase/>
           <SpinnerUseCase/>
           <DealerUseCase/>
           <ChatBubbleUseCase/>

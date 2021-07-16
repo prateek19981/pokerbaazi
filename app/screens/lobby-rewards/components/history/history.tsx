@@ -24,7 +24,7 @@ const ITEM_HEIGHT = 406
 /**
  * Describe your component here
  */
-export const History: React.FunctionComponent<HistoryProps> = observer((props) => {
+export const History: React.FunctionComponent<HistoryProps> = observer(() => {
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
@@ -89,7 +89,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
       return { color: colors.palette.redE8 }
     }
   }
-  
+
   const upperLeftComponent = (item) => {
     switch (item.txnType) {
       case 'diamond_rewards':
