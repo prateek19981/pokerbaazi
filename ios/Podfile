@@ -2,6 +2,21 @@ require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/react-native-unimodules/cocoapods.rb'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
 
+def find_and_replace(dir, findstr, replacestr)
+  Dir[dir].each do |name|
+      text = File.read(name)
+      replace = text.gsub(findstr,replacestr)
+
+      if text != replace
+          puts "Fix: " + name
+          system("chmod +w " + name)
+          File.open(name, "w") { |file| file.puts replace }
+          STDOUT.flush
+      end
+  end
+  Dir[dir + '*/'].each(&method(:find_and_replace))
+end
+
 def codegen_pre_install(installer, options={})
   # Path to React Native
   prefix = options[:path] ||= "../node_modules/react-native"
@@ -19,7 +34,7 @@ def codegen_pre_install(installer, options={})
   end
 end
 
-platform :ios, '10.0'
+platform :ios, '11.0'
 
 project 'NewPokerBase', {
   'DebugTest' => :debug,
@@ -55,9 +70,17 @@ target 'NewPokerBase' do
   #   react_native_post_install(installer)
   # end
 
-  use_flipper!(configurations: ['DebugTest', 'DebugProd'])
+  use_flipper!({
+    configurations: ['DebugTest', 'DebugProd'],
+    'Flipper' => '0.88.0',
+    'Flipper-Folly' => '2.6.7',
+    'Flipper-RSocket' => '1.4.3'
+  })
+
   post_install do |installer|
     flipper_post_install(installer)
+    find_and_replace("Pods/RCT-Folly/folly/synchronization/DistributedMutex-inl.h",
+              "  atomic_notify_one(state);", "  folly::atomic_notify_one(state);")
   end
 
   # react-native-permissions
