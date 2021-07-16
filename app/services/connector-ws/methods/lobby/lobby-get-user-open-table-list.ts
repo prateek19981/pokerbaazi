@@ -42,7 +42,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
         triggerAction: 'TournamentGamePlayedTablesResponse',
         processMethod: processUserOpenTableList,
         canFail: true,
-        count: 6
+        count: 7
       }
       ]
     )
