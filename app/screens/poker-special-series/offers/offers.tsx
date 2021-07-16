@@ -32,9 +32,8 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
   const applyForCoupon = (offer) => {
-    store.PaymentStore.updateMinDepositForAppliedCode(Number(offer.minimumDeposit))
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash', { couponApplied: offer.offerName })
+      navigation.navigate('CashierAddCash', { couponApplied: offer.offerName, couponMinDeposit: Number(offer.minimumDeposit) })
     } else {
       navigation.navigate('CashierAddName')
     }

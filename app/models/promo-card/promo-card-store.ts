@@ -1,46 +1,27 @@
 import { types, flow } from 'mobx-state-tree'
-
-import { PromoCard } from './promo-card'
-
 import { Api } from '../../services/account-api/network/api'
 import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 
-const PROMO_CARD_IN_ONE_PAGE = 3
-const CURRENT_PAGE_NUMBER = 0
+const couponTypeSortOrder = ['MY OFFER', 'FEATURED', 'SPECIAL', '']
 
 const PromoCardStore = types
-  .model('PromoCardStore', {
-    appliedPromoCode: types.string,
-    currentPage: types.number,
-    numberOfPages: types.number,
-    promoCards: types.array(PromoCard),
-    allPromoCards: types.array(PromoCard),
-  })
+  .model('PromoCardStore', {})
   .extend(withRootStore)
   .volatile(() => ({
     isPromoCodesLoading: true,
     isAllPromoCodesLoading: false,
+    allPromoCards: [],
+    promoCards: [],
   }))
   .actions((self) => {
 
     const updatePromoCards = (promoCardsData, codeType) => {
-      const data = { ...promoCardsData }
-      delete data.status
-      self.numberOfPages = Math.ceil(promoCardsData.length / PROMO_CARD_IN_ONE_PAGE)
-      self.currentPage = CURRENT_PAGE_NUMBER
-      // self.promoCards = promoCardsData
-      // const newData: any = promoCardsData.map((item) => PromoCard.create(item))
-
-      const newData: any = Object.keys(data).map(key => {
-        return PromoCard.create(data[key])
-      })
       if (codeType === 'my_offers') {
-        self.promoCards = newData
-
+        self.promoCards = promoCardsData
       } else {
-        self.allPromoCards = newData
+        self.allPromoCards = promoCardsData
       }
     }
 
@@ -60,8 +41,7 @@ const PromoCardStore = types
         self.isPromoCodesLoading = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getPromoCards(payload)
-        // updatePromoCards(data.msg)
-        updatePromoCards(data.msg, codeType)
+        updatePromoCards(data.msg?.cardsList || [], codeType)
         self.isPromoCodesLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
@@ -71,57 +51,7 @@ const PromoCardStore = types
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
-
-    // TODO: need to remove
-    const updateAllPromoCards = (promoCards) => {
-      self.promoCards = promoCards
-    }
-
-    const getAllPromoCodes = flow(function* (screenId: string) {
-      try {
-        self.isAllPromoCodesLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
-        const data = yield Api.getAllPromoCards()
-        updateAllPromoCards(data.msg)
-        self.isAllPromoCodesLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
-      } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getAllPromoCodesFailed',
-        }
-        self.isAllPromoCodesLoading = false
-        Sentry.log(`Get all promo codes: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
-      }
-    })
-
-    const updateCurrentPageNumber = (pageNumber = 0) => {
-      self.currentPage = pageNumber - 1
-    }
-
-    const updateAppliedPromoCode = (promoCode = '') => {
-      self.appliedPromoCode = promoCode
-      let appliedPromoCardIndex = 0
-      self.promoCards.forEach((promoCodeObj, index) => {
-        if (promoCodeObj.id === promoCode) {
-          promoCodeObj.updateAppliedStatus(true)
-          appliedPromoCardIndex = index + 1
-        } else {
-          promoCodeObj.updateAppliedStatus(false)
-        }
-      })
-
-      updateCurrentPageNumber(Math.ceil(appliedPromoCardIndex / PROMO_CARD_IN_ONE_PAGE))
-    }
-
-    return {
-      getPromoCodes,
-      getAllPromoCodes,
-      updateAppliedPromoCode,
-      updateCurrentPageNumber,
-    }
+    return { getPromoCodes }
   })
 
 export default PromoCardStore

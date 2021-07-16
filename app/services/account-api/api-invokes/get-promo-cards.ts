@@ -6,6 +6,7 @@ import { getQueryString } from '@utils'
 import { API_PATH } from '../network/api-constants'
 
 const FEATURED_PROMO_CARD = 'feature'
+const SORT_ORDER = ['MY OFFER', 'FEATURED', 'SPECIAL', '']
 
 export class GetPromoCards implements BaseApiHandler {
   /**
@@ -54,7 +55,10 @@ export class GetPromoCards implements BaseApiHandler {
       }
       cardsList.push(promoCard)
     })
-    return cardsList
+
+    cardsList.sort((a, b) => (SORT_ORDER.indexOf(a.couponTag) > SORT_ORDER.indexOf(b.couponTag) ? 1 : -1))
+
+    return { cardsList }
   }
 
   transformRequest = (data, headers, withAuth) => {

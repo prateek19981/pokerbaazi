@@ -194,8 +194,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }
 
   const onRetryFailedPayment = () => {
-    const { amount, appliedDepositCode } = lastTransaction
-    navigation.navigate('CashierAddCash', { couponApplied: appliedDepositCode, amount })
+    const { amount, appliedDepositCode, minDepositForAppliedCode } = lastTransaction
+    navigation.navigate('CashierAddCash', { couponApplied: appliedDepositCode, amount, couponMinDeposit: minDepositForAppliedCode })
   }
 
   const getRightComponent = () => (

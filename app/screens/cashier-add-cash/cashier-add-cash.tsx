@@ -21,7 +21,7 @@ export interface LobbyAddCashScreenProps {
 }
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
-  const { couponApplied, amount = '' } = route.params || {}
+  const { couponApplied, amount = '', couponMinDeposit = 0 } = route.params || {}
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
   const navigation = useNavigation()
@@ -37,7 +37,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     isDepositValid,
     updateIsDepositValid,
     setError,
-    updateMinDepositForAppliedCode,
     minDepositForAppliedCode
   } = store.PaymentStore
 
@@ -49,14 +48,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     minimumDeposit
   } = store.CashierStore
   const { getPromoCodes, isPromoCodesLoading, allPromoCards } = store.PromoCardStore
-  const featuredPromoCards = allPromoCards.filter(item => item.couponTag === 'FEATURED')
+  const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
 
   useEffect(() => {
     (async () => {
-      await getPromoCodes(ScreenId, 'other_offers', true)
+      await getPromoCodes(ScreenId, 'all', true)
     })()
     if (couponApplied) {
-      updateAppliedDepositCode(couponApplied)
+      updateAppliedDepositCode(couponApplied, couponMinDeposit)
     } else {
       updateAppliedDepositCode(null)
     }
@@ -222,21 +221,21 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const renderWelcomeCarousel = useCallback(({ item }) => {
-    const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName } = item || {}
+    const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName, couponTag } = item || {}
+    const isExclusive = couponTag === 'MY OFFER'
     return (
       <CardView style={styles.CarouselCard}>
         <View style={styles.GameTypeBadge}>
           <View style={styles.RibbonLower} />
-          <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
-          <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
+          <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
+          <Text style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</Text>
         </View>
         <View style={styles.ApplyButtonWrapper}>
           <View style={styles.PromoCodeWrapper}>
             <Text style={styles.CodeText}>{code}</Text>
           </View>
           <TouchableOpacity style={styles.ApplyButton} onPress={() => {
-            updateMinDepositForAppliedCode(minDeposit)
-            updateAppliedDepositCode(code)
+            updateAppliedDepositCode(code, minDeposit)
           }}>
             <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
           </TouchableOpacity>

@@ -70,7 +70,6 @@ const PaymentStore = types
     paymentStatusInfo: PaymentStatusInfo,
     selectedPaymentMethodId: types.string,
     amount: types.number,
-    appliedDepositCode: types.maybeNull(types.string),
     minDepositForAppliedCode: types.number,
     newCard: card,
     selectedCardCvv: types.string,
@@ -98,7 +97,8 @@ const PaymentStore = types
     selectedCardDetail: {},
     saveCard: true,
     availableApps: null,
-    lastTransaction: {}
+    lastTransaction: {},
+    appliedDepositCode: null
   }))
   .actions((self) => {
 
@@ -127,15 +127,9 @@ const PaymentStore = types
       self.amount = amount
     }
 
-    const updateMinDepositForAppliedCode = (minDeposit) => {
+    const updateAppliedDepositCode = (depositCode = '', minDeposit = 0) => {
+      self.appliedDepositCode = depositCode
       self.minDepositForAppliedCode = minDeposit
-    }
-
-    const updateAppliedDepositCode = (DepositCode) => {
-      self.appliedDepositCode = DepositCode
-      if (!DepositCode) {
-        updateMinDepositForAppliedCode(0)
-      }
     }
 
     const updateSelectedPaymentMode = (selectedPaymentMode) => {
@@ -437,7 +431,8 @@ const PaymentStore = types
         appliedDepositCode: self.appliedDepositCode,
         amount: self.amount,
         selectedPaymentMethod: self.selectedPaymentMethod,
-        paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : ''
+        paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : '',
+        minDepositForAppliedCode: self.minDepositForAppliedCode
       }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
@@ -523,7 +518,6 @@ const PaymentStore = types
       updateSelectedWallet,
       updateSelectedUpi,
       setError,
-      updateMinDepositForAppliedCode,
       updateMessage,
       fetchPaymentStatus,
       setPaymentStatusLoader,

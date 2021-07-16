@@ -50,7 +50,7 @@ export const CashierPaymentStatus = observer(() => {
     lastTransaction,
     updateAppliedDepositCode
   } = rootStore.PaymentStore
-  const { selectedPaymentMethod, appliedDepositCode } = lastTransaction || {}
+  const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
@@ -68,7 +68,7 @@ export const CashierPaymentStatus = observer(() => {
   }, [])
 
   const onTryAgain = () => {
-    updateAppliedDepositCode(appliedDepositCode)
+    updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
   }
 

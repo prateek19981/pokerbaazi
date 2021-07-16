@@ -98,4 +98,7 @@ export const styles = StyleSheet.create({
     bottom: 0,
   } as ViewStyle,
 
+  FlatListContentContainer: {
+    paddingBottom: 20,
+  } as ViewStyle,
 })
