@@ -21,73 +21,62 @@ export interface LobbyAddCashScreenProps {
 }
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
-  const { couponApplied, amount = '', couponMinDeposit = 0 } = route.params || {}
+  const { couponApplied, amount = '', couponMinDeposit = 0, goBackRoute, goBackRouteParams } = route.params || {}
+
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const { appliedDepositCode, isValidateDepositAmountLoading, isDepositValid, minDepositForAppliedCode } = store.PaymentStore
+  const { kycRemainingSteps } = store.UserStore
+  const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
+  const { isPromoCodesLoading, allPromoCards } = store.PromoCardStore
+
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
-  const navigation = useNavigation()
-  const goBackRoute = route.params?.goBackRoute
-  const goBackRouteParams = route.params?.goBackRouteParams
-  const store = useStores()
-  const {
-    appliedDepositCode,
-    updateAppliedDepositCode,
-    updateDepositAmount,
-    validateDepositAmount,
-    isValidateDepositAmountLoading,
-    isDepositValid,
-    updateIsDepositValid,
-    setError,
-    minDepositForAppliedCode
-  } = store.PaymentStore
 
-  const { kycRemainingSteps } = store.UserStore
-
-  const {
-    totalBalance,
-    availableLimit,
-    minimumDeposit
-  } = store.CashierStore
-  const { getPromoCodes, isPromoCodesLoading, allPromoCards } = store.PromoCardStore
   const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
 
   useEffect(() => {
     (async () => {
-      await getPromoCodes(ScreenId, 'all', true)
+      await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
     })()
-    if (couponApplied) {
-      updateAppliedDepositCode(couponApplied, couponMinDeposit)
-    } else {
-      updateAppliedDepositCode(null)
-    }
   }, [])
+
+  useEffect(() => {
+    if (couponApplied) {
+      store.PaymentStore.updateAppliedDepositCode(couponApplied, couponMinDeposit)
+    } else {
+      store.PaymentStore.updateAppliedDepositCode(null)
+    }
+  }, [couponApplied])
 
   useEffect(() => {
     if (isDepositValid) {
       navigation.navigate('CashierAddCashMethod')
-      updateIsDepositValid(false)
+      store.PaymentStore.updateIsDepositValid(false)
     }
   }, [isDepositValid])
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
       if (goBackRoute === 'Cashier') {
-        updateAppliedDepositCode(null)
+        store.PaymentStore.updateAppliedDepositCode(null)
       }
       navigation.navigate(goBackRoute, goBackRouteParams)
     }
     if (couponApplied) {
-      updateAppliedDepositCode(null)
+      store.PaymentStore.updateAppliedDepositCode(null)
     }
     navigation.goBack()
   }
 
   const onAddCash = () => {
     Keyboard.dismiss()
-    updateDepositAmount(parseInt(value))
+    store.PaymentStore.updateDepositAmount(parseInt(value))
     if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
-      setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) })
+      store.PaymentStore.setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) })
     } else {
-      validateDepositAmount(ScreenId)
+      store.PaymentStore.validateDepositAmount(ScreenId)
     }
   }
 
@@ -118,7 +107,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               appliedDepositCode ? (
                 <View style={styles.CouponView}>
                   <Text style={styles.CouponCodeText}>{appliedDepositCode}</Text>
-                  <TouchableOpacity onPress={() => updateAppliedDepositCode('')} style={styles.CrossButtonView}>
+                  <TouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
                     <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04} />
                   </TouchableOpacity>
                 </View>
@@ -235,7 +224,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             <Text style={styles.CodeText}>{code}</Text>
           </View>
           <TouchableOpacity style={styles.ApplyButton} onPress={() => {
-            updateAppliedDepositCode(code, minDeposit)
+            store.PaymentStore.updateMinDepositForAppliedCode(code, minDeposit)
           }}>
             <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
           </TouchableOpacity>

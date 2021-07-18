@@ -1,5 +1,19 @@
 [
   {
+    "time": "2021-07-18T01:51:53.380Z",
+    "version": "2.0.420+release.soft.force",
+    "changes": [
+      "Fixed an issue where on some phones, you couldn’t apply bonus codes"
+    ]
+  },
+  {
+    "time": "2021-07-17T12:59:44.673Z",
+    "version": "2.0.419+staging-prod.soft.force",
+    "changes": [
+      "Promo code apply issue fixed"
+    ]
+  },
+  {
     "time": "2021-07-16T09:39:10.058Z",
     "version": "2.0.418+release.hard.force",
     "changes": [

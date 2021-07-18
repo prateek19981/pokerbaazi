@@ -22,7 +22,7 @@ git clone git@bitbucket.org:newpoker/new-poker-base.git
 git clone https://bitbucket.org/newpoker/new-poker-base.git
 ```
 
-### Install depedencies
+### Install dependencies
   ```
   npm i
   ```
@@ -47,7 +47,7 @@ npm run <Operating System> <Flavour/Scheme> <Enviroment>
       ├── staging
       └── release
   ```
-- **Enviroment** - Select app environment for running app 
+- **Environment** - Select app environment for running app 
   ```
   Options
       ├── test
@@ -152,7 +152,7 @@ Here lives the theme for your application, including spacing, colors, and typogr
 
 
 - **utils**
-This is a great place to put miscellaneous helpers and utilities. Things like date helpers, formatters, etc. are often found here. However, it should only be used for things that are truely shared across your application. If a helper or utility is only used by a specific component or model, consider co-locating your helper with that component or model.
+This is a great place to put miscellaneous helpers and utilities. Things like date helpers, formatters, etc. are often found here. However, it should only be used for things that are truly shared across your application. If a helper or utility is only used by a specific component or model, consider co-locating your helper with that component or model.
 
 
 - **app.tsx** This is the entry point to your app. This is where you will find the main App component which renders the rest of the application. This is also where you will specify whether you want to run the app in the storybook mode.
