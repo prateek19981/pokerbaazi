@@ -23,41 +23,44 @@ export const FilterDetail = types.model('FilterDetail')
     applyFilter: (filter) => {
       Object.assign(self, filter)
     },
+  })).actions(self => ({
+    getGameTypeFilteredResult: (item) => {
+      return (
+        (self.timeBomb && item.timerTournament) ||
+        (self.hyperTurbo && item.blindIncrementInterval < 5 && item.blindIncrementInterval > 0) ||
+        (self.turbo && item.blindIncrementInterval >= 5 && item.blindIncrementInterval <= 7 && item.blindIncrementInterval > 0) ||
+        (self.satellites && item.isPrizeTicket)
+      )
+    },
+
+    getBuyInFilteredResult: (item) => {
+      return (
+        (self.lowBuyIn && item.buyIn <= 100) ||
+        (self.midBuyIn && item.buyIn > 100 && item.buyIn < 500) ||
+        (self.highBuyIn && item.buyIn > 500)
+      )
+    }
+
   })).views(self => ({
     filter: (list) => {
       const { lowBuyIn, midBuyIn, highBuyIn, hyperTurbo, turbo, timeBomb, satellites } = self
-      if (!lowBuyIn && !midBuyIn && !highBuyIn && !hyperTurbo && !turbo && !timeBomb && !satellites) {
+      const isBuyInSelected = lowBuyIn || midBuyIn || highBuyIn
+      const isGameTypeSelected = timeBomb || hyperTurbo || turbo || satellites
+
+      if (!isBuyInSelected && !isGameTypeSelected) {
+
         return list
+
       } else {
+
         return list.filter(item => {
-          let isAllowed = false
+          let isAllowed = true
 
-          if (lowBuyIn) {
-            isAllowed = isAllowed || item.buyIn <= 100
+          if (isGameTypeSelected) {
+            isAllowed = self.getGameTypeFilteredResult(item)
           }
-
-          if (midBuyIn) {
-            isAllowed = isAllowed || (item.buyIn > 100 && item.buyIn < 500)
-          }
-
-          if (highBuyIn) {
-            isAllowed = isAllowed || item.buyIn > 500
-          }
-
-          if (timeBomb) {
-            isAllowed = isAllowed || item.timerTournament
-          }
-
-          if (hyperTurbo) {
-            isAllowed = isAllowed || (item.blindIncrementInterval < 5 && item.blindIncrementInterval > 0)
-          }
-
-          if (turbo) {
-            isAllowed = isAllowed || (item.blindIncrementInterval >= 5 && item.blindIncrementInterval <= 7 && item.blindIncrementInterval > 0)
-          }
-
-          if (satellites) {
-            isAllowed = isAllowed || item.isPrizeTicket
+          if (isAllowed && isBuyInSelected) {
+            isAllowed = self.getBuyInFilteredResult(item)
           }
 
           return isAllowed

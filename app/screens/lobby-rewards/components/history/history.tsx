@@ -89,7 +89,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
       return { color: colors.palette.redE8 }
     }
   }
-  
+
   const upperLeftComponent = (item) => {
     switch (item.txnType) {
       case 'diamond_rewards':

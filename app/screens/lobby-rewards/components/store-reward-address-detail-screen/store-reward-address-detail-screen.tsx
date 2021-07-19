@@ -156,7 +156,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
   const [addressType, setAddressType] = useState('')
 
   const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }]
-  
+
   const { headerText = 'Add New Address', buttonText = 'ADD NEW ADDRESS' } = props.route?.params
 
   useEffect(() => {
@@ -193,7 +193,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
     },
   })
 
-  const pickerText = stateOptionList.filter(({ label, value }) => value === formState.inputValues.state)[0]?.label || DEFAULT_OPTION.label
+  const pickerText = stateOptionList.filter(({ value }) => value === formState.inputValues.state)[0]?.label || DEFAULT_OPTION.label
 
   const onSubmit = async () => {
 
@@ -378,7 +378,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           prompt={DEFAULT_OPTION.label}
           isVisible={show}
           selectedValue={formState.inputValues.state}
-          onValueChange={(value, itemIndex) => {
+          onValueChange={(value) => {
             textChangeHandler('state', value)
             setSelectedPickerValue(value)
             Device.isAndroid && setShow(false)
