@@ -231,21 +231,18 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             <CustomImage source={images['image_payment_nudge_icon']} style={styles.NudgeImage}/>
           </View>
           <View style={styles.NudgeTextContainer}>
-            <Text style={styles.PaymentNudgeTitle}>Complete your transaction</Text>
-            <Text style={styles.PaymentNudgeDesc}>for continue play & win more money</Text>
+            <Text style={styles.PaymentNudgeTitle}>Add cash and head to the felts</Text>
+            <Text style={styles.PaymentNudgeDesc}>Top-up your cash balance now!</Text>
           </View>
           <View style={styles.CenteredRow}>
             <TouchableOpacity onPress={onRetryFailedPayment} style={styles.RetryButtonContainer}>
-              <Text style={styles.RetryButtonText}>Retry</Text>
+              <Text style={styles.RetryButtonText}>RETRY NOW</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.CloseIcon} onPress={clearLastTransaction}>
-              <Icon name={'header-cross'} size={12} color={colors.palette.blue04} />
+              <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
             </TouchableOpacity>
           </View>
         </View>
-        <CustomGradient colors={[colors.palette.white, colors.palette.grey4E4]}
-          style={styles.CardViewGradient}
-        />
       </View>
     )
   }

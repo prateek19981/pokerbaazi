@@ -105,10 +105,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NudgeContainer: {
-    height: 60,
+    height: 56,
     position: 'absolute',
-    bottom: 0,
-    width: '100%'
+    bottom: 2,
+    width: '100%',
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   NudgeWrapper: {
@@ -127,41 +128,37 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RetryButtonContainer: {
-    paddingHorizontal: 13,
-    paddingVertical: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.green22,
-    borderRadius: 5,
-    marginRight: 13
+    paddingHorizontal: 4,
+    paddingVertical: 6,
+    marginRight: 8
   } as ViewStyle,
 
   RetryButtonText: {
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67
   } as TextStyle,
 
   PaymentNudgeTitle: {
-    fontSize: 14,
-    fontFamily: fonts.bold,
-    color: colors.palette.black
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.greyD4D,
+    marginBottom: 2
   } as TextStyle,
 
   PaymentNudgeDesc: {
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.blackD7D
+    color: colors.palette.grey
   } as TextStyle,
 
   CloseIcon: {
-    height: 16,
-    width: 16,
-    borderRadius: 8,
+    height: 20,
+    width: 20,
     backgroundColor: colors.palette.white,
     marginRight: 8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   CenteredRow: {
@@ -175,8 +172,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NudgeImage: {
-    height: 38,
-    width: 35,
-    marginHorizontal: 10
+    height: 24,
+    width: 24,
+    marginHorizontal: 15
   } as ImageStyle
 })
