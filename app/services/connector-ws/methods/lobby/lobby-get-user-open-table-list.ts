@@ -18,52 +18,22 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
       })
     })
   }
-
-  return openTableList
+  if (openTableList.length > 0) {
+    this.fireDataEvent('current-playing-table', openTableList)
+  }
 }
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
   const session = this.getSession()
   try {
-    const response: any = await this.emitAsync(
+    await this.emitAsync(
       'userPlayedTableRequest', {
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
         gameType: gameType,
-      },
-      [{
-        triggerAction: 'CashGamePlayedTablesResponse',
-        processMethod: processUserOpenTableList
-      }, {
-        triggerAction: 'OfcCashGamePlayedTablesResponse',
-        processMethod: processUserOpenTableList,
-      },
-      {
-        triggerAction: 'TournamentGamePlayedTablesResponse',
-        processMethod: processUserOpenTableList,
-        canFail: true,
-        count: 7
       }
-      ]
     )
-
-    const openTables = []
-
-    if (response['CashGamePlayedTablesResponse']) {
-      openTables.push(...response['CashGamePlayedTablesResponse'])
-    }
-
-    if (response['OfcCashGamePlayedTablesResponse']) {
-      openTables.push(...response['OfcCashGamePlayedTablesResponse'])
-    }
-
-    if (response['TournamentGamePlayedTablesResponse']) {
-      response['TournamentGamePlayedTablesResponse'].forEach(tourneyResponse => {
-        openTables.push(...tourneyResponse)
-      })
-    }
-
-    return { success: true, openTables }
+    return { success: true }
   } catch {
     return { success: false }
   }
@@ -77,6 +47,9 @@ export default {
     processMethod: processUserOpenTableList
   }, {
     triggerAction: 'OfcCashGamePlayedTablesResponse',
+    processMethod: processUserOpenTableList
+  }, {
+    triggerAction: 'TournamentGamePlayedTablesResponse',
     processMethod: processUserOpenTableList
   }]
 }

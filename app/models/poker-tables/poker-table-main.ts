@@ -107,14 +107,10 @@ const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try {
-      const result = yield self.env.lobbyConnector.getUserOpenTableList(1)
-      if (result.success) {
-        return result.openTables
-      }
+      yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
       console.warn('Could not fetch auto-open table info: ', err)
     }
-    return []
   }),
 
   openTable: flow(function*(tableInfo: any) {

@@ -519,6 +519,7 @@ export class LobbyConnector extends BaseConnector {
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
       'LogoutResponse': lobbyLogout,
       'ThemeEngineResponse': lobbySetTableSettings,
+      'TournamentGamePlayedTablesResponse': lobbyGetUserOpenTableList
     }
   }
 

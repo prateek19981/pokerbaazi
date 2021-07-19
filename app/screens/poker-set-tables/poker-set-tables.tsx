@@ -39,26 +39,21 @@ export const PokerSetTables = observer(() => {
     if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
       showTourneyStartAlert(data.userTourneyTable)
       tourneyTables.current = null
+    } else if (event === 'current-playing-table') {
+      RootNavigation.navigate('PokerTableMain', { openTableIds: data })
     }
   }).current
 
   useEffect(() => {
     (async() => {
       if (store.AuthStore.isLoggedIn && store.isLobbyConnected) {
-
         // Upon receiving this event, we should display a prompt asking
         // user whether he wants to join tournament, which is starting.
         store.lobbyConnector.on('connector', handleTourneyStarting)
-
         // Automatically open game tables, where user is currently playing.
-        const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
-        if (openTableIds && openTableIds.length) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds })
-        }
+        store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
       } else {
-
         store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
-
       }
     })()
 
@@ -68,14 +63,10 @@ export const PokerSetTables = observer(() => {
     (async() => {
       if (store.PokerTables.loadUserTables) {
         // Automatically open game tables, where user is currently playing.
-        const openTableIds = store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
-        if (openTableIds && openTableIds.length) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds })
-        }
+        store.lobbyConnector.isConnected && await store.PokerTables.fetchAutoOpenTables()
         store.PokerTables.setLoadUserTables(false)
       }
     })()
-
   }, [store.PokerTables.loadUserTables])
 
   return null
