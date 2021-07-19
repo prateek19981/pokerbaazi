@@ -167,7 +167,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         <FilterButtons filters={rewardsStoreCategories} setDataFilter={getDataFilter} />
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        keyExtractor={(item) => item.productId + Math.random()}
+        keyExtractor={(item) => item.productId}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
         data={rewardsStoreProducts.length ? [rewardsStoreProducts[0]] : []}

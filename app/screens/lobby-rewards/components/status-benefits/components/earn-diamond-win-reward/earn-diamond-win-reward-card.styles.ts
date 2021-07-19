@@ -37,11 +37,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  EarnDiamondRewardsCaruselCard: {
+  EarnDiamondRewardsCarouselCard: {
     marginVertical: 15,
   } as ViewStyle,
 
-  EarnDiamondRewardsCaruselContainer: {
+  EarnDiamondRewardsCarouselContainer: {
     marginVertical: 14,
     justifyContent: 'center',
     paddingLeft: 10,

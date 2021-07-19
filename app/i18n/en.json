@@ -230,7 +230,8 @@
     "otpExpired": "Your otp has been expired. Please try again after some time",
     "otpVerificationExceeded": "Maximum limit of verification is exceeded. Please try again after some time",
     "fraudWithdrawHeader": "Withdrawal Pending",
-    "fraudWithdrawMessage": "Our team will process your request by next calendar day and update the status soon.\nIn case of any queries reach out to us at **support@pokerbaazi.com**\n"
+    "fraudWithdrawMessage": "Our team will process your request by next calendar day and update the status soon.\nIn case of any queries reach out to us at **support@pokerbaazi.com**\n",
+    "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support"
   },
 
   "authApi": {

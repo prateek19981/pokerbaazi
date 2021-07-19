@@ -216,7 +216,8 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        keyExtractor={() => Math.random().toString()}
+        listKey={'History'}
+        keyExtractor={(item) => item.txnId + Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
         data={

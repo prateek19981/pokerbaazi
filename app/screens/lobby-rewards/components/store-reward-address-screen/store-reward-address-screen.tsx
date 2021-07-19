@@ -90,7 +90,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
         containerStyle={styles.ContinueButtonContainer}
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
-        onPress={() => navigation.navigate('Store')}
+        onPress={() => navigation.popToTop()}
       />
     </CustomSafeAreaView>
   )

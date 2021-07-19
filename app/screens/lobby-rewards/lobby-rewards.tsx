@@ -27,7 +27,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
   const [commonModal, setCommonModal] = useState(false)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
-  const [daimondBalance, setDaimondBalance] = useState(0)
+  const [diamondBalance, setDiamondBalance] = useState(0)
 
   const showModal = (modalData, modalType) => {
     setCommonModal(true)
@@ -49,11 +49,11 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
   }
 
   const mainPageData = {
-    1: <LobbyRewardsHeader balance={daimondBalance || 0 }/>,
+    1: <LobbyRewardsHeader balance={diamondBalance || 0 }/>,
     2: <View style={styles.NavigationContainer}>
       <LobbyRewardsTopNavigator {...props}
         onClaim={showModal}
-        setDaimondBalance={(balance) => setDaimondBalance(balance)}
+        setDiamondBalance={(balance) => setDiamondBalance(balance)}
         scrollY={scrollY}
       />
     </View>
@@ -75,6 +75,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
       />
       <FlatList
         data={[1, 2]}
+        keyExtractor={(item) => item.toString()}
         renderItem={renderItem}
         stickyHeaderIndices={[1]}
         style={{

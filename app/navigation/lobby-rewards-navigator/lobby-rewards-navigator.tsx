@@ -26,7 +26,7 @@ const tabs: any[] = [
 ]
 
 interface LobbyRewardsTopNavigatorProps {
-  setDaimondBalance: (balance) => void,
+  setDiamondBalance: (balance) => void,
   onClaim: (modalData, modalType) => void,
   scrollY: Animated.Value,
   route: {
@@ -37,7 +37,7 @@ interface LobbyRewardsTopNavigatorProps {
 }
 
 export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNavigatorProps> = (props) => {
-  const { route, onClaim, setDaimondBalance, scrollY } = props
+  const { route, onClaim, setDiamondBalance, scrollY } = props
   const { tab } = route?.params || {}
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
   const getComponent = (tab) => {
     switch (tab.name) {
       case 'Status & Benefits':
-        return () => <tab.component setBalance={(balance) => setDaimondBalance(balance)} />
+        return () => <tab.component setBalance={(balance) => setDiamondBalance(balance)} onClaim={onClaim}/>
       case 'Store':
         return () => <tab.component onClaim={onClaim} />
       default:

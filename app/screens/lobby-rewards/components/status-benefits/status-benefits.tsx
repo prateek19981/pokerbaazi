@@ -20,14 +20,15 @@ import { useStores } from "@models"
 
 export interface StatusBenefitsProps {
   setBalance: (balance) => void,
-  setTab: (tab) => void
+  setTab: (tab) => void,
+  onClaim: (modalData, modalType) => void
 }
 
 /**
  * Describe your component here
  */
 export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = observer((props) => {
-  const { setBalance, setTab } = props
+  const { setBalance, setTab, onClaim } = props
 
   const ScreenID = 'BaaziRewards'
 
@@ -134,7 +135,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
         membershipInfo={membershipInfo || {} }
       />
       <Spacer />
-      <EarnDiamondWinRewardCard featureProducts={rewardsFeatureProduct || []} />
+      <EarnDiamondWinRewardCard featureProducts={rewardsFeatureProduct || []} onClaim={onClaim}/>
       <Spacer />
       <ExclusiveWeeklyBonusCard weeklyBonus={weeklyBonus} />
       <Spacer />

@@ -93,12 +93,12 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
       note={'Do you want to continue ?'}
       buttons={[
         {
-          actionText: 'CANCEL',
+          actionText: 'No',
           action: () => onHideModal(),
           style: { button: styles.Button, text: styles.ButtonText },
         },
         {
-          actionText: 'PLACE ORDER',
+          actionText: 'Yes',
           action: () => placeOrderHandler(claimData, type),
           style: { button: {}, text: {} },
         },

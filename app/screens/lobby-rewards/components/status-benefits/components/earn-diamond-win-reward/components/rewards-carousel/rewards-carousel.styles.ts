@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 21,
+    borderRadius: 2,
     width: 44,
     height: 17
   } as ViewStyle,
@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
-    borderRadius: 32,
+    borderRadius: 2,
     width: 50,
     height: 20
   } as ViewStyle,

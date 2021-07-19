@@ -105,8 +105,8 @@ export const MyRewardsModel = types
           self.openSuccessModal('The amount has been successfully credited in your balance')
         } else if (response.txnType === 'ticket_cackback') {
           self.openSuccessModal('The ticket has been successfully credited in your my tickets section.')
-        } else if (response.txnType === 'reward_store_claim_transaction') {
-          self.openSuccessModal('Our team will get in touch with you to confirm order details.')
+        } else if (response.txnType === 'prizes_claimed') {
+          self.openSuccessModal('Please write to us at support@pokerbaazi.com in case of any queries.')
         }
         self.isLoading = false
       } catch (err) {
@@ -130,9 +130,9 @@ export const MyRewardsModel = types
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStatusBenifitDataFailed',
+          error: 'accountApi.getStatusBenefitsDataFailed',
         }
-        Sentry.log(`Fetch rewards status benifit data: ${err}`)
+        Sentry.log(`Fetch rewards status benefits data: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),

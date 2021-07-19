@@ -1,51 +1,81 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { View, ViewStyle, TouchableOpacity, Text, ImageBackground } from 'react-native'
 
 import { CardView, Carousel, Pagination, CustomImage } from '@components'
-import { images, Device, CustomSvg } from '@utils'
+import { images, Device, CaptureShot, RNShare } from '@utils'
 
 import { styles } from './rewards-carousel.styles'
 import TopArrow from '../../../../assets/top-arrow.svg'
+import { colors } from '@theme'
+import { useStores } from '@models'
+import { Sentry } from '@services'
 
 export interface RewardsCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
   text?: string
-  carouselData?: any
+  carouselData?: any,
+  onClaim: (modalData, modalType) => void
 }
 
 const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = (props) => {
+
+  const rootStore = useStores()
+  const { statusBenefitData } = rootStore.MyRewardStore
   const width = Device.screenWidth
-  const navigation = useNavigation()
+  const claimButtonRef = useRef<View>(null)
+  const viewShotRef = useRef(null)
+  const { onClaim } = props
 
   const isFocused = useIsFocused()
 
+  const onShare = useRef(async (item: any) => {
+    claimButtonRef.current.setNativeProps({ opacity: 0 })
+    viewShotRef.current.capture().then(uri => {
+      claimButtonRef.current.setNativeProps({ opacity: 1 })
+      const options = {
+        title: 'PokerBaazi.com',
+        url: Device.isAndroid ? 'file://' + uri : uri,
+        type: 'image/jpeg',
+        message: item.shareableMessage
+      }
+      RNShare.open(options)
+        .then(res => {})
+        .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
+    }).catch(err => {
+      console.log("Error", err)
+    })
+  }).current
+
   const renderTinyItem = ({ item }) => {
-    return <View style={styles.CardViewContainer}>
-      <ImageBackground
-        source={{ uri: item.backgroundImage }}
-        style={styles.CardViewGradient}
-      >
-        <TouchableOpacity activeOpacity={0.6} style={styles.TopArrow} onPress={() => {}}>
-          <TopArrow />
-        </TouchableOpacity>
-        <View style={styles.ProductImageContainer}>
-          <CustomImage resizeMode={'contain'} source={item.imgSrc} style={styles.ProductImage}/>
-        </View>
-        <Text style={[styles.ProductText1, { color: item.productText1Color }]}>{item.productText1}</Text>
-        <Text style={[styles.ProductText2, { color: item.productText2Color }]}>{item.productText2}</Text>
-        <View style={styles.ButtonContainer}>
-          <View style={[styles.RewardsPointsContainer, { backgroundColor: item.rewardsPointsBackgroundColor }]}>
-            {/* Icon pending */}
-            <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-            <Text style={[styles.ProductPointsText, { color: item.productPointsTextColor }]}>{item.productPoints}</Text>
+    const claimButtonState = statusBenefitData.data && statusBenefitData.data?.diamondBalance < item.diamondsRequired
+
+    return <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
+      <View style={styles.CardViewContainer}>
+        <ImageBackground
+          source={{ uri: item.backgroundImage3x }}
+          style={styles.CardViewGradient}
+        >
+          <TouchableOpacity activeOpacity={0.6} style={styles.TopArrow} onPress={() => onShare(item)}>
+            <TopArrow />
+          </TouchableOpacity>
+          <View style={styles.ProductImageContainer}>
+            <CustomImage resizeMode={'contain'} source={{ uri: item.image3x }} style={styles.ProductImage}/>
           </View>
-          <CardView style={styles.ClaimButton} isTouchable={true} onPress={() => navigation.navigate('Store')}>
-            <Text style={styles.ClaimButtonText}>Claim</Text>
-          </CardView>
-        </View>
-      </ImageBackground>
-    </View>
+          <Text style={[styles.ProductText1, { color: item.titleTextColor }]}>{item.title}</Text>
+          <Text style={[styles.ProductText2, { color: item.subTitleTextColor }]}>{item.subTitle}</Text>
+          <View style={styles.ButtonContainer} ref={claimButtonRef}>
+            <View style={[styles.RewardsPointsContainer, { backgroundColor: item.diamondBtnBgColor }]}>
+              <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
+              <Text style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</Text>
+            </View>
+            <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : colors.palette.white }]} onPress={() => onClaim(item, item.rewardDeliveryType)} isTouchable={true} disabled={claimButtonState}>
+              <Text style={styles.ClaimButtonText}>Claim</Text>
+            </CardView>
+          </View>
+        </ImageBackground>
+      </View>
+    </CaptureShot.ViewShot>
   }
 
   const renderTinyPagination = useCallback(
