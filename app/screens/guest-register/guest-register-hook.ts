@@ -5,7 +5,10 @@ import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, M
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 
-import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import {
+  DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE,
+  USER_ALREADY_EXIST,
+} from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 
 export const useRegisterHook = () => {
@@ -66,6 +69,13 @@ export const useRegisterHook = () => {
         } else {
           addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
+      } else if (
+        'errCode' in apiError && (apiError.errCode === DEVICE_ALREADY_GOT_REFER_BENEFITS.errCode ||
+        apiError.errCode === REFER_FROM_SAME_DEVICE.errCode)
+      ) {
+        addSnackbar(getMessage(apiError), SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+        creds?.extras['sign_up_code'] && delete creds.extras.sign_up_code
+        setCreds({ ...creds })
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }

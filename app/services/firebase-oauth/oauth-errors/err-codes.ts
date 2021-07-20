@@ -439,4 +439,37 @@ export const MOBILE_ALREADY_VERIFIED: Errs = Object.defineProperties({}, {
   }
 })
 
+export const REFER_FROM_SAME_DEVICE: Errs = Object.defineProperties({}, {
+  errCode: {
+    writable: false,
+    value: 422125,
+  },
+  errMessage: {
+    writable: false,
+    value: `Referral benefit can not be provided since referrer and referee are signing up from the same device.`,
+  },
+})
+
+export const DEVICE_ALREADY_GOT_REFER_BENEFITS: Errs = Object.defineProperties({}, {
+  errCode: {
+    writable: false,
+    value: 422126,
+  },
+  errMessage: {
+    writable: false,
+    value: `Referral benefit will be provided only to the 1st account created in a device.`,
+  },
+})
+
+export const DEVICE_FINGER_PRINT_BLOCK: Errs = Object.defineProperties({}, {
+  errCode: {
+    writable: false,
+    value: 401009,
+  },
+  errMessage: {
+    writable: false,
+    value: `Only 2 signups allowed in a device every 24 hours`,
+  },
+})
+
 export const ContextParamValidationError = 4050
