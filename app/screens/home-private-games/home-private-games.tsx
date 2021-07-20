@@ -3,7 +3,16 @@ import { View, FlatList, RefreshControl, TouchableOpacity, Text, Alert, Interact
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import {
+  CustomImage,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  LoadProgress,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
@@ -240,12 +249,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   )
 
   const getRightComponent = () => (
-    <>
-      <IconHeader icon="header-wallet"
-        color={colors.palette.white}
-        onPress={() => navigation.navigate('Cashier')}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}/>
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -261,7 +266,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           size={24}
           style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
-    </>
+    </View>
   )
 
   const handleNavigateToCreateTableModal = () => {

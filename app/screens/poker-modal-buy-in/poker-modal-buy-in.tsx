@@ -27,6 +27,7 @@ const PokerModalBuyInComponent = memo(
       itemsList: items,
     }).current
 
+    const store = useStores()
     const loaderRef = useRef<View>(null)
     const circularProgressRef = useRef(null)
     const errorTrueRef = useRef<View>(null)
@@ -46,6 +47,7 @@ const PokerModalBuyInComponent = memo(
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
     const messageCode = useRef(0)
+    const { personalInformation } = store.UserStore
 
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
@@ -200,6 +202,15 @@ const PokerModalBuyInComponent = memo(
       buyInRef.current && buyInRef.current.hide()
     }
 
+    const buyChips = () => {
+      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+        navigation.navigate('CashierAddCash', params)
+      } else {
+        navigation.navigate('CashierAddName', params)
+      }
+    }
+
     useImperativeHandle(ref, () => ({
       show,
       hide,
@@ -261,7 +272,7 @@ const PokerModalBuyInComponent = memo(
                     style={styles.AddCashButton}
                     onPress={() => {
                       resetTimer()
-                      navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
+                      buyChips()
                     }}
                   >
                     <Text style={styles.SmallText}>ADD CASH</Text>
@@ -348,7 +359,7 @@ const PokerModalBuyInComponent = memo(
                   activeOpacity={0.6}
                   onPress={() => {
                     hide()
-                    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
+                    buyChips()
                   }}
                   style={styles.AddCashErrorButton}
                 >

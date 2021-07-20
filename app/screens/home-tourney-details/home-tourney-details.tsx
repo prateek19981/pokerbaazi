@@ -61,6 +61,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     tourneyCoinType,
     success
   } = store.HomeTourneysDetails
+  const { personalInformation } = store.UserStore
 
   const shouldShowTicketAvailability = ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
 
@@ -163,7 +164,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
-        navigation.navigate('Cashier', { goBackRoute: 'HomeTourneyDetails' })
+        const params = { goBackRoute: 'HomeTourneyDetails' }
+        if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+          navigation.navigate('CashierAddCash', params)
+        } else {
+          navigation.navigate('CashierAddName', params)
+        }
         break
       }
     }

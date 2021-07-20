@@ -128,4 +128,10 @@ export const styles = StyleSheet.create({
     marginLeft: 10,
     fontFamily: fonts.regular,
   } as TextStyle,
+
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle
 })

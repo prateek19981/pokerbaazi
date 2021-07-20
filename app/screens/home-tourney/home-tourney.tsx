@@ -3,7 +3,7 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, TourneyList, Tooltip } from '@components'
+import { GenericErrorLottie, IconHeader, ScreenHeader, TourneyList, Tooltip, HeaderAddCashButton } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -88,8 +88,6 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     }
   }).current
 
-  const openCashier = useRef(() => { navigation.navigate('Cashier') }).current
-
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
@@ -173,12 +171,8 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   )
 
   const getRightComponent = () => (
-    <>
-      <IconHeader icon="header-wallet"
-        color={colors.palette.white}
-        onPress={openCashier}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}/>
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -194,7 +188,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
           size={24}
           style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
-    </>
+    </View>
   )
 
   return (

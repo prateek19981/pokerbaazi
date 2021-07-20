@@ -33,6 +33,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
+  const { personalInformation } = store.UserStore
 
   const hide = useRef(() => {
     if (!commmonModalRef?.current) {
@@ -44,7 +45,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const buyChips = useRef(() => {
     hide()
-    navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
+    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('CashierAddCash', params)
+    } else {
+      navigation.navigate('CashierAddName', params)
+    }
   }).current
 
   const setData = useRef((data) => {

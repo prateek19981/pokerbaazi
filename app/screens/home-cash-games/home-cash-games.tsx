@@ -3,7 +3,15 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCarousel, ScreenHeader } from '@components'
+import {
+  Tooltip,
+  CustomImageBackground,
+  GenericErrorLottie,
+  IconHeader,
+  TinyCarousel,
+  ScreenHeader,
+  HeaderAddCashButton,
+} from '@components'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -110,12 +118,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   )
 
   const getRightComponent = () => (
-    <>
-      <IconHeader icon="header-wallet"
-        color={colors.palette.white}
-        onPress={() => navigation.navigate('Cashier')}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}/>
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -131,7 +135,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           size={24}
           style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
-    </>
+    </View>
   )
 
   return (

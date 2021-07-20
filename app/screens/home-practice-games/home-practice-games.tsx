@@ -2,7 +2,7 @@ import React, { FunctionComponent, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { Tooltip, IconHeader, ScreenHeader } from '@components'
+import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton } from '@components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 
@@ -75,12 +75,8 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
   )
 
   const getRightComponent = () => (
-    <>
-      <IconHeader icon="header-wallet"
-        color={colors.palette.white}
-        onPress={() => navigation.navigate('Cashier')}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}/>
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -96,7 +92,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
           size={24}
           style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
-    </>
+    </View>
   )
 
   return (

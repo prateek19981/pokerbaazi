@@ -62,6 +62,7 @@ const PokerModalTopupComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
 
     const balanceTextRef = useRef<TextInput>(null)
+    const { personalInformation } = store.UserStore
 
     const topUpData = useRef<ToupDataRef>({
       minBuyIn: 0,
@@ -224,6 +225,16 @@ const PokerModalTopupComponent = memo(
       setSliderValue(value)
     }
 
+    const goToAddCash = () => {
+      closeModal()
+      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+        navigation.navigate('CashierAddCash', params)
+      } else {
+        navigation.navigate('CashierAddName', params)
+      }
+    }
+
     return (
       <SwipeModal
         tag={'PokerModalTopUp'}
@@ -264,10 +275,7 @@ const PokerModalTopupComponent = memo(
               <TouchableOpacity
                 activeOpacity={activeOpacity}
                 style={styles.AddCashButton}
-                onPress={() => {
-                  closeModal()
-                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
-                }}
+                onPress={goToAddCash}
               >
                 <Text style={styles.SmallText}>ADD CASH</Text>
               </TouchableOpacity>
@@ -359,10 +367,7 @@ const PokerModalTopupComponent = memo(
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
               <TouchableOpacity
                 activeOpacity={activeOpacity}
-                onPress={() => {
-                  closeModal()
-                  navigation.navigate('Cashier', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
-                }}
+                onPress={goToAddCash}
                 style={styles.AddCashErrorButton}
               >
                 <Text style={styles.TopUpButtonText}>ADD CASH</Text>

@@ -3,7 +3,7 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel } from '@components'
+import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, HeaderAddCashButton } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { LOBBY_TYPE } from '@constants'
@@ -91,8 +91,6 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     }
   }).current
 
-  const openCashier = useRef(() => { navigation.navigate('Cashier') }).current
-
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
@@ -152,12 +150,8 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   )
 
   const getRightComponent = () => (
-    <>
-      <IconHeader icon="header-wallet"
-        color={colors.palette.white}
-        onPress={openCashier}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}/>
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -173,7 +167,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           size={24}
           style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
-    </>
+    </View>
   )
 
   return (

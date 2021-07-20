@@ -249,4 +249,9 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
   } as ViewStyle,
 
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle
 })

@@ -158,6 +158,11 @@ export const styles = StyleSheet.create({
   EmptyText: {
     fontFamily: fonts.regular,
     fontSize: 14
-  } as TextStyle
+  } as TextStyle,
 
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle
 })

@@ -11,7 +11,8 @@ export interface AddNameProps { }
 
 const ScreenId = 'Cashier.AddName'
 
-export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(() => {
+export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({ route }) => {
+  const params = route.params || {}
   const rootStore = useStores()
   const navigation = useNavigation()
   const [name, setName] = useState('')
@@ -31,7 +32,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(()
 
   useEffect(() => {
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
+      navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier', ...params })
     }
   }, [personalInformation.firstName])
 

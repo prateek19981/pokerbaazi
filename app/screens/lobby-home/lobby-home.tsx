@@ -7,7 +7,7 @@ import {
   CardView,
   Carousel,
   CustomGradient,
-  CustomImage,
+  CustomImage, HeaderAddCashButton,
   IconHeader,
   Pagination,
   ScreenHeader,
@@ -181,37 +181,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
-  const navigateToCashier = () => {
-    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash')
-    } else {
-      navigation.navigate('CashierAddName')
-    }
-  }
+  const navigateToNotifications = () => { navigation.navigate('UserNotifications') }
 
-  const navigateToNotifications = () => {
-    navigation.navigate('UserNotifications')
-  }
-
-  const onRetryFailedPayment = () => {
-    const { amount, appliedDepositCode, minDepositForAppliedCode } = lastTransaction
-    navigation.navigate('CashierAddCash', { couponApplied: appliedDepositCode, amount, couponMinDeposit: minDepositForAppliedCode })
-  }
+  const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={styles.AddCashButton} onPress={() => navigateToCashier()}>
-        {isBalanceInitiallyFetched ? (
-          <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
-        ) : (
-          <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'small'}/>
-          </View>
-        )}
-        <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.white} size={12}/>
-        </View>
-      </TouchableOpacity>
+      <HeaderAddCashButton/>
       <TouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&

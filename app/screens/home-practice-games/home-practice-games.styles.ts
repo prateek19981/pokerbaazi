@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 24,
   },
   IconWallet: {
     marginRight: Device.isShortScreen ? 0 : 20,
@@ -153,4 +152,9 @@ export const styles = StyleSheet.create({
     height: 100,
   } as ViewStyle,
 
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle
 })

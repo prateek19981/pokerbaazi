@@ -21,15 +21,22 @@ export interface LobbyAddCashScreenProps {
 }
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
-  const { couponApplied, amount = '', couponMinDeposit = 0, goBackRoute, goBackRouteParams } = route.params || {}
-
   const navigation = useNavigation()
   const store = useStores()
 
-  const { appliedDepositCode, isValidateDepositAmountLoading, isDepositValid, minDepositForAppliedCode } = store.PaymentStore
+  const { appliedDepositCode, isValidateDepositAmountLoading, isDepositValid, minDepositForAppliedCode, lastTransaction } = store.PaymentStore
   const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { isPromoCodesLoading, allPromoCards } = store.PromoCardStore
+  const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
+
+  const {
+    couponApplied = isLastDepositFailed ? lastTransaction.appliedDepositCode : '',
+    amount = isLastDepositFailed ? lastTransaction.amount : '',
+    couponMinDeposit = isLastDepositFailed ? lastTransaction.minDepositForAppliedCode : '',
+    goBackRoute,
+    goBackRouteParams
+  } = route.params || {}
 
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
@@ -224,7 +231,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             <Text style={styles.CodeText}>{code}</Text>
           </View>
           <TouchableOpacity style={styles.ApplyButton} onPress={() => {
-            store.PaymentStore.updateMinDepositForAppliedCode(code, minDeposit)
+            store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
           }}>
             <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
           </TouchableOpacity>
