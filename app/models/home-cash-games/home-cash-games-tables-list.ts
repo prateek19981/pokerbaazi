@@ -16,7 +16,7 @@ export const HomeCashGamesTablesListModel = types
     get filteredList() {
 
       if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice) {
-        let filteredListData = self.list.filter(item => {
+        const filteredListData = self.list.filter(item => {
           let isAllowed = true
 
           if (self.filterDetails.headsUp) {
@@ -34,10 +34,9 @@ export const HomeCashGamesTablesListModel = types
           return isAllowed
         })
 
-        filteredListData = self.filterDetails.sortList(filteredListData)
         return filteredListData
       }
-      return self.filterDetails.sortList(self.list)
+      return self.list
     },
 
   }))
