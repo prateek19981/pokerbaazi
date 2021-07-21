@@ -115,7 +115,6 @@ const UserNotificationsStore = types
         }
         self.isLoading = false
         Sentry.log(`Get notifications status error: ${{ ErrorOnGettingNotificationsStatus: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     })
 
