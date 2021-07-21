@@ -87,11 +87,11 @@ const PaymentStore = types
     isHyperSdkInitiating: false,
     isHyperSdkInitiateFailed: false,
     isNewCardAdded: false,
-    selectedNetBankingOption: { value: '', label: '' },
+    selectedNetBankingOption: { value: '', label: '', code: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
     isGettingPaymentStatus: true,
     isNewUpiAdded: false,
-    selectedWallet: '',
+    selectedWallet: { name: '', code: '' },
     selectedUpi: '',
     paymentStatusRetryCount: 0,
     selectedCardDetail: {},
@@ -271,32 +271,22 @@ const PaymentStore = types
       switch (self.selectedPaymentMethod) {
         case 'card': {
           const [expiryMonth, expiryYear] = self.newCard.expiryDate.split('/')
-          if (self.isNewCardAdded) {
-            paymentMethodPayloads['card_number'] = self.newCard.cardNo
-            paymentMethodPayloads['name'] = self.newCard.name
-            paymentMethodPayloads['expiry_month'] = expiryMonth
-            paymentMethodPayloads['expiry_year'] = expiryYear
-          } else {
-            paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
-            paymentMethodPayloads['cvv'] = self.selectedCardCvv
-          }
+          paymentMethodPayloads['card_number'] = self.newCard.cardNo
+          paymentMethodPayloads['name'] = self.newCard.name
+          paymentMethodPayloads['expiry_month'] = expiryMonth
+          paymentMethodPayloads['expiry_year'] = expiryYear
           break
         }
         case 'netbanking': {
-          paymentMethodPayloads['nb_code'] = self.selectedNetBankingOption.value
+          paymentMethodPayloads['nb_code'] = self.selectedNetBankingOption.code
           break
         }
         case 'upi': {
-          if (self.isNewUpiAdded) {
-            paymentMethodPayloads['vpa'] = self.newUPI
-            paymentMethodPayloads['nb_code'] = self.selectedUpi
-          } else {
-            paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
-          }
+          paymentMethodPayloads['vpa'] = self.newUPI
           break
         }
         case 'wallet': {
-          paymentMethodPayloads['wallet_code'] = self.selectedWallet
+          paymentMethodPayloads['wallet_code'] = self.selectedWallet.code
           break
         }
       }
@@ -322,7 +312,7 @@ const PaymentStore = types
         const { msg } = yield Api.postAddCash(payload)
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           if (self.selectedPaymentMethod === PaymentMethods.CARD) {
-            self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
+            self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
           } else {
             self.paymentParameters = msg.paymentParams
           }
@@ -438,7 +428,7 @@ const PaymentStore = types
       updateSelectedNetBankingOption({ value: '', label: '' })
       self.isNewUpiAdded = false
       self.isNewCardAdded = false
-      self.selectedWallet = ''
+      self.selectedWallet = { name: '', code: '' }
       self.juspayOrderInfo.clientTokenExpiry = 0
       if (isDetailsSubmitted) {
         updateAppliedDepositCode('')

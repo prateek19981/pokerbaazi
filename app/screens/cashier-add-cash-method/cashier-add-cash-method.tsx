@@ -83,10 +83,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     juspayCustomerId,
     availableApps,
     updateAvailableApps,
-    updateTransactionId
+    updateTransactionId,
+    updateSelectedNetBankingOption,
+    updateSelectedWallet
   } = rootStore.PaymentStore
 
   const { cardStore, netBankingStore, walletStore } = paymentMethods
+  const isPayU = selectedPaymentMode === PaymentModes.PAYU
+  const isJsupayMode = selectedPaymentMode === PaymentModes.JUSPAY
 
   const initiateHyperSdk = async (withLoader = false) => {
     if (withLoader) setLoader(true)
@@ -138,13 +142,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId) {
+    if (clientTokenExpiry > +new Date() && orderId && isJsupayMode) {
       cb && await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
 
   const onNetBankingPress = async (bank) => {
+    if (isPayU) updateSelectedNetBankingOption(bank)
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.netBanking(orderId, clientAuthToken, bank.code)
@@ -152,6 +157,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onWalletPress = async (wallet) => {
+    if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.wallet(orderId, clientAuthToken, wallet.code)
@@ -259,8 +265,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           <AddedCard onPayPress={onSavedCardPay} cards={cardStore.cardList}/>
           <AddNewButton
             onPress={() => { navigation.navigate('CashierAddCard') }}
-            title={'ADD NEW CARD'}
-            subTitle={'Save and pay via cards'}
+            title={isPayU ? 'PAY VIA CARD' : 'ADD NEW CARD'}
+            subTitle={isPayU ? 'Pay via credit / debit card' : 'Save and pay via cards'}
             iconList={[
               { name: 'image_visa', height: 12, width: 37 },
               { name: 'image_master', height: 18, width: 30 },
@@ -321,7 +327,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             ) : (
               <AddNewButton
                 onPress={() => { navigation.navigate('CashierAddUpi') }}
-                title={'ADD A NEW UPI'}
+                title={isPayU ? 'PAY VIA UPI' : 'ADD A NEW UPI'}
                 subTitle={'You need to have a registered UPI ID'}
                 iconList={[
                   { name: 'image_gpay', height: 12, width: 31 },

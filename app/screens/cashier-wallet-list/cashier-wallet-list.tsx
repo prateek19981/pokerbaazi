@@ -17,21 +17,25 @@ interface CashierWalletsListProps {}
 export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
   const rootStore = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet } = rootStore.PaymentStore
   const { walletStore } = paymentMethods
+
+  const isPayU = selectedPaymentMode === 'payu_seamless'
+  const isJuspay = selectedPaymentMode === 'juspay'
 
   const juspay = Juspay.getInstance()
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb) {
+    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
 
   const onWalletPress = async (wallet) => {
+    if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod('wallet')
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()

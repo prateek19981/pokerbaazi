@@ -19,19 +19,23 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption } = rootStore.PaymentStore
   const { netBankingStore } = paymentMethods
+
+  const isPayU = selectedPaymentMode === 'payu_seamless'
+  const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb) {
+    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
 
   const onNetBankingPress = async (bank) => {
+    if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
     updateSelectedPaymentMethod('netbanking')
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
