@@ -10,6 +10,7 @@ import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { GameVariants } from '@constants'
+import debounce from 'lodash/debounce'
 
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
@@ -172,10 +173,10 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
     }
 
-    const onPressBuyIn = async () => {
+    const onPressBuyIn = debounce(async () => {
       validateBuyInAmount()
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
-    }
+    }, 500)
 
     const closeModal = async () => {
       loaderRef.current && loaderRef.current.setNativeProps({ animating: false })

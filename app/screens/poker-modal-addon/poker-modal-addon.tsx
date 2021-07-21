@@ -7,6 +7,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
+import debounce from 'lodash/debounce'
 
 interface PokerModalAddonProps {
   table: PokerTableView
@@ -33,10 +34,10 @@ export const PokerModalAddon = memo(
       addOnModalRef.current && addOnModalRef.current.hide()
     }
 
-    const addOn = async () => {
+    const addOn = debounce(async () => {
       await table.c.addOnChips()
       hide()
-    }
+    }, 500)
 
     const show = (data) => {
       if (data.isAddOnAllowed) {

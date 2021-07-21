@@ -219,7 +219,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     if (store.PokerTables.openTables.length === 1) {
       goBack()
     }
-  }, 200)
+  }, 500)
 
   const onExitTablePress = async () => {
     const userSeated = gameState?.state?.userSeated
