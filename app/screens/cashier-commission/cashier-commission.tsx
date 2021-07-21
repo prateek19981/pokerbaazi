@@ -50,7 +50,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     toggleTransferSuccessModal,
     isAmountTransferred,
     showDialog,
-    toggleTransferConfirmDialog
+    toggleTransferConfirmDialog,
+    isTransferConfirmDialogOpen
   } = store.WithDrawStore
 
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
@@ -105,10 +106,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   useEffect(() => {
-    if (openTransferConfirmDialog) {
+    if (isTransferConfirmDialogOpen) {
       openTransferConfirmDialog()
     }
-  }, [openTransferConfirmDialog])
+  }, [isTransferConfirmDialogOpen])
 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {

@@ -30,7 +30,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.WalletTransactionStorefetchTransactions(ScreenID, WalletTransactionTabs.commission)
+      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.commission)
       setIsLoading(false)
     })()
   }, [])
