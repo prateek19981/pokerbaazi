@@ -8,8 +8,13 @@ import { Device, images } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/core'
+import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
+import { useStores } from '@models'
 
 export interface StoreRewardSelectAddressScreenProps {
+  route: {
+    params: any
+  }
 }
 
 const rewardsStoreAddresses = [
@@ -44,17 +49,49 @@ const ScreenID = 'MyRewards'
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isScreenLoading, setIsScreenLoading] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(0)
   const animatedValue = useRef([]).current
 
+  const rootStore = useStores()
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog } = rootStore.MyRewardStore
+  const [data, setData] = useState(null)
+  const [modalType, setModalType] = useState('')
+
+  const { modalData } = props.route?.params
+
   const navigation = useNavigation()
+
+  const hideModal = () => {
+    toggleDialog(ScreenID, false)
+  }
+
+  const showModal = (modalData, modalType) => {
+    setData(modalData)
+    setModalType(modalType)
+  }
+
+  const onSubmit = async (userAddress) => {
+
+    const payload = {
+      'reward_id': modalData.productId,
+      ...userAddress
+    }
+    await postRewardClaimDetails(ScreenID, payload)
+    toggleDialog(ScreenID, true)
+  }
+
+  useEffect(() => {
+    if (successModalMessage[ScreenID]) {
+      showModal(successModalMessage[ScreenID], 'successModal')
+    }
+  }, [successModalMessage[ScreenID]])
 
   useEffect(() => {
     (async () => {
-      setIsLoading(true)
+      setIsScreenLoading(true)
       // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
-      setIsLoading(false)
+      setIsScreenLoading(false)
     })()
   }, [])
 
@@ -79,6 +116,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       }
 
       const editHandler = () => {
+        // @ts-ignore
         navigation.navigate('StoreRewardAddressDetailScreen', {
           headerText: 'Edit Address',
           buttonText: 'SAVE ADDRESS'
@@ -164,7 +202,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   }, [currentIndex])
 
   const onRefresh = async () => {
-    if (isRefreshing || isLoading) return
+    if (isRefreshing || isScreenLoading) return
     setIsRefreshing(true)
     // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
     setIsRefreshing(false)
@@ -198,10 +236,11 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         containerStyle={styles.AddNewAddressButtonContainer}
         buttonStyle={styles.AddNewAddressButton}
         titleStyle={styles.AddNewAddressButtonText}
+        // @ts-ignore
         onPress={() => navigation.navigate('StoreRewardAddressDetailScreen', {})}
       />
 
-      {isLoading ? <LoadProgress visible={true}/> : <FlatList
+      {isScreenLoading ? <LoadProgress visible={true}/> : <FlatList
         style={styles.ListContainer}
         contentContainerStyle={styles.ListContentContainer}
         keyExtractor={() => Math.random().toString()}
@@ -219,7 +258,15 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         containerStyle={styles.ContinueButtonContainer}
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
-        onPress={() => navigation.popToTop()}
+        onPress={onSubmit}
+        loading={isLoading}
+      />
+      <RewardsCommonModal
+        visible={isDialogOpen[ScreenID]}
+        onShowModal={showModal}
+        onHideModal={hideModal}
+        type={modalType}
+        claimData={data}
       />
     </CustomSafeAreaView>
   )

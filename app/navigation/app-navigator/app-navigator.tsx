@@ -1,5 +1,5 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, StatusBar } from 'react-native'
+import { Text, StatusBar, View, StyleSheet } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
@@ -8,6 +8,9 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { IconFooter, ScreenBlocker, ActiveTableBadge } from '@components'
+
+import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
+import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 
 import { config } from '@config'
 
@@ -122,8 +125,18 @@ const LobbyTabsNavigator = observer((props) => {
         ? styles.tabBarOptions.tabBarActiveTintColor
         : styles.tabBarOptions.tabBarInactiveTintColor
     })
+
+    const getTabIcon = (focused) => {
+      switch (icon) {
+        case 'footer-rewards':
+          return <View>{focused ? <FooterRewardsActive width={25} height={25} /> : <IconFooter icon={icon} active={focused}/>}<RewardsBadge width={16} height={8} style={styles.rewardsTab}/></View>
+        default:
+          return <IconFooter icon={icon} active={focused}/>
+      }
+    }
+
     return {
-      tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused}/>,
+      tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
     }

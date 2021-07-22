@@ -110,7 +110,7 @@ export default {
   },
 
   LOBBY_REWARDS_CONFIG: {
-    rewardsEnabled: true
+    rewardsEnabled: false
   },
 
   STATIC_SCREENS: {

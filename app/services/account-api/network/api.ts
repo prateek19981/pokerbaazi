@@ -283,7 +283,7 @@ export class Api {
   /**
    * Get my rewards using axios
    */
-  static async getMyRewardsHistoryTransacations(params) {
+  static async getMyRewardsHistoryTransactions(params) {
     return new GetMyRewardsHistoryTransactions().invoke(params)
   }
 

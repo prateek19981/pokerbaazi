@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, Animated, ScrollView, FlatList } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Text, TouchableOpacity, View, Animated, FlatList } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { HowItWorksModal, LobbyRewardsHeader, RewardsCommonModal } from './components'
 import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
 import { styles } from './lobby-rewards.styles'
+import { observer } from 'mobx-react-lite'
 
 interface LobbyRewardsProps {
   route: {
@@ -17,31 +18,42 @@ interface LobbyRewardsProps {
   containerStyle: {}
 }
 
-export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) => {
-  const store = useStores()
-  const authDetails = store.AuthStore
+const ScreenID = 'LobbyRewards'
 
+export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer((props) => {
+  const rootStore = useStores()
+  const authDetails = rootStore.AuthStore
+
+  const { postRewardClaimDetails, isLoading, toggleDialog, isDialogOpen, successModalMessage, openSuccessModal } = rootStore.MyRewardStore
   // Pull in navigation via hook
   const scrollY = useRef(new Animated.Value(0)).current
   const [worksModal, setWorksModal] = useState(false)
-  const [commonModal, setCommonModal] = useState(false)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
   const [diamondBalance, setDiamondBalance] = useState(0)
 
   const showModal = (modalData, modalType) => {
-    setCommonModal(true)
+    toggleDialog(ScreenID, true)
     setData(modalData)
     setModalType(modalType)
   }
 
   const hideModal = () => {
-    setCommonModal(false)
+    toggleDialog(ScreenID, false)
+    openSuccessModal(ScreenID, '')
   }
 
-  const modalChange = (modalData, modalType) => {
-    setData(modalData)
-    setModalType(modalType)
+  useEffect(() => {
+    if (successModalMessage[ScreenID]) {
+      showModal(successModalMessage[ScreenID], 'successModal')
+    }
+  }, [successModalMessage[ScreenID]])
+
+  const onSubmit = async (productId) => {
+    const payload = {
+      'reward_id': productId,
+    }
+    await postRewardClaimDetails(ScreenID, payload)
   }
 
   const howItWorksModalHandler = (value) => {
@@ -87,13 +99,14 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = (props) 
         onBackDropPress={howItWorksModalHandler}
       />
       <RewardsCommonModal
-        visible={commonModal}
+        visible={isDialogOpen[ScreenID]}
         onShowModal={showModal}
         onHideModal={hideModal}
-        onModalChange={modalChange}
         type={modalType}
         claimData={data}
+        isLoading={isLoading}
+        onSubmit={onSubmit}
       />
     </View>
   )
-}
+})

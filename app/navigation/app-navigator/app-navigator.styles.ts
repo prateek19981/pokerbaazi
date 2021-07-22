@@ -1,5 +1,5 @@
 import { NativeStackNavigationOptions } from 'react-native-screens/native-stack'
-import { StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'
@@ -57,5 +57,6 @@ export const tabBarOptions: BottomTabNavigationOptions = {
   tabBarItemStyle: { height: 45 }
 }
 
+export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 18 }
 export const tabBarLabelStyle: TextStyle = { fontSize: 10 }
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
