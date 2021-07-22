@@ -192,7 +192,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 17,
     color: colors.palette.blueE3,
-    paddingBottom: Device.isAndroid ? 2 : 1
+    paddingBottom: Device.isAndroid ? 0 : 1,
   } as TextStyle,
 
   HorizontalLine: {

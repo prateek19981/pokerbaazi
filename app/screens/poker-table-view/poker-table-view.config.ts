@@ -119,7 +119,7 @@ export const Z_INDEX_BLOCKS = {
 
   PERCENTAGE: 7,
 
-  PLAYER_OVERLAY: 8,
+  PLAYER_OVERLAY: 7,
 
   CHAT_BUBBLE: 8,
 

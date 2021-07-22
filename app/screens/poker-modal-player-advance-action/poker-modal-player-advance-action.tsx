@@ -79,11 +79,11 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const hide = useRef(() => { start(false) }).current
 
-  const reset = useRef(() => {
+  const reset = useCallback(() => {
     if (!([-1, 2].includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }
-  }).current
+  }, [selectedKey])
 
   useImperativeHandle(ref, () => ({ show, hide, reset }))
 

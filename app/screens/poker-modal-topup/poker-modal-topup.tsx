@@ -10,6 +10,7 @@ import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
+import debounce from 'lodash/debounce'
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -437,15 +438,17 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     }
   }).current
 
-  const onTopUpPress = useRef(async topUpAmount => {
-    const table = store.PokerTables.activeTable
-    currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
-    await table.c.topUpUserChips(topUpAmount)
-    if (!topUpModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-topup, method: onTopUpPress, ref: topUpModalRef, refValue: ${topUpModalRef}`)
-    }
-    topUpModalRef.current && topUpModalRef.current.hide()
-  }).current
+  const onTopUpPress = useRef(
+    debounce(async topUpAmount => {
+      const table = store.PokerTables.activeTable
+      currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
+      await table.c.topUpUserChips(topUpAmount)
+      if (!topUpModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-topup, method: onTopUpPress, ref: topUpModalRef, refValue: ${topUpModalRef}`)
+      }
+      topUpModalRef.current && topUpModalRef.current.hide()
+    }, 500),
+  ).current
 
   const show = async (gameState) => {
     StatusBar.setHidden(false)

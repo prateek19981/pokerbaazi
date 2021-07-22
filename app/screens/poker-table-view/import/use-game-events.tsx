@@ -102,6 +102,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
   }, [tableIndex])
 
+  let flipCardResp = []
+
   const handleMain = useCallback((event: string, params: any) => {
     const theme = store.PokerTables.pokerTableSettings.currentTheme
     let syncTable = false
@@ -179,6 +181,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-reset' || event === 'table-connect' || syncTable) {
       let resetTime = time
+      flipCardResp = []
 
       if (event === 'table-connect' || syncTable) {
         resetTime = null
@@ -375,7 +378,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-cards-open-cards') {
       blocks.player.current && blocks.player.current.clean(false, true, false)
-      play('flipCard').then(() => {})
+      if (flipCardResp.length !== params.userCards.length) {
+        flipCardResp = [...params.userCards]
+        play('flipCard').then(() => {})
+      }
       blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType)
     }
 

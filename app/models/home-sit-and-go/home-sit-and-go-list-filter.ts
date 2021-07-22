@@ -24,12 +24,18 @@ export const FilterDetail = types.model('FilterDetail')
       Object.assign(self, filter)
     },
   })).actions(self => ({
-    getGameTypeFilteredResult: (item) => {
+    getTimeBombFilteredResult: (item) => {
+      return (self.timeBomb && item.timerTournament)
+    },
+
+    getSetellitesFilteredResult: (item) => {
+      return (self.satellites && item.isPrizeTicket)
+    },
+
+    getSpeedTypeFilterResult: (item) => {
       return (
-        (self.timeBomb && item.timerTournament) ||
         (self.hyperTurbo && item.blindIncrementInterval < 5 && item.blindIncrementInterval > 0) ||
-        (self.turbo && item.blindIncrementInterval >= 5 && item.blindIncrementInterval <= 7 && item.blindIncrementInterval > 0) ||
-        (self.satellites && item.isPrizeTicket)
+        (self.turbo && item.blindIncrementInterval >= 5 && item.blindIncrementInterval <= 7 && item.blindIncrementInterval > 0)
       )
     },
 
@@ -45,9 +51,9 @@ export const FilterDetail = types.model('FilterDetail')
     filter: (list) => {
       const { lowBuyIn, midBuyIn, highBuyIn, hyperTurbo, turbo, timeBomb, satellites } = self
       const isBuyInSelected = lowBuyIn || midBuyIn || highBuyIn
-      const isGameTypeSelected = timeBomb || hyperTurbo || turbo || satellites
+      const isSpeedTypeSelected = hyperTurbo || turbo
 
-      if (!isBuyInSelected && !isGameTypeSelected) {
+      if (!isBuyInSelected && !isSpeedTypeSelected && !timeBomb && !satellites) {
 
         return list
 
@@ -56,11 +62,20 @@ export const FilterDetail = types.model('FilterDetail')
         return list.filter(item => {
           let isAllowed = true
 
-          if (isGameTypeSelected) {
-            isAllowed = self.getGameTypeFilteredResult(item)
+          if (timeBomb) {
+            isAllowed = isAllowed && self.getTimeBombFilteredResult(item)
           }
-          if (isAllowed && isBuyInSelected) {
-            isAllowed = self.getBuyInFilteredResult(item)
+
+          if (satellites) {
+            isAllowed = isAllowed && self.getSetellitesFilteredResult(item)
+          }
+
+          if (isBuyInSelected) {
+            isAllowed = isAllowed && self.getBuyInFilteredResult(item)
+          }
+
+          if (isSpeedTypeSelected) {
+            isAllowed = isAllowed && self.getSpeedTypeFilterResult(item)
           }
 
           return isAllowed

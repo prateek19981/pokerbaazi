@@ -178,7 +178,14 @@ const WithDrawStore = types
           self.isPostWithdrawAmountLoading = false
           // Show error dialog
           // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
-          if (error.code === 422046) {
+          if (error.code === 422104) {
+            const state = error.message
+            self.rootStore.ToasterStore.showSnackbar({
+              id: screenId,
+              status: SNACKBAR_STATUS.FAILURE,
+              error: 'accountApi.belongToBannedState'
+            }, { 'STATE_NAME': state })
+          } else if (error.code === 422046) {
             if (error.message.includes('The amount may not be greater than 999999')) {
               self.rootStore.ToasterStore.showSnackbar({
                 id: screenId,

@@ -48,14 +48,18 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     showDialog,
     depositCash,
     selectedPaymentMode,
-    updateSelectedPaymentMethod
+    updateSelectedPaymentMethod,
+    addNewCard
   } = rootStore.PaymentStore
+
+  const isPayU = selectedPaymentMode === 'payu_seamless'
+  const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId) {
+    if (clientTokenExpiry > +new Date() && orderId && isJuspay) {
       cb && await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
@@ -86,8 +90,18 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       setErrorMsgForCardNumber('Invalid card number')
     }
     if (!hasError) {
+      if (isPayU) {
+        const card = {
+          cardNo: String(cardNo),
+          expiryDate: expiry,
+          name: 'Temp',
+          cvv: String(cvv),
+          paymentOptionId: ''
+        }
+        addNewCard(card)
+      }
+      updateSelectedPaymentMethod('card')
       await onDeposit(async (clientAuthToken, orderId) => {
-        updateSelectedPaymentMethod('card')
         return await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
     }

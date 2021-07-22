@@ -147,13 +147,27 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
       if ([0, 1].includes(+b.status)) {
         const remainingPlayersCountA = a.playerCount - a.tournamentMinPlayers
         const remainingPlayersCountB = b.playerCount - b.tournamentMinPlayers
+
+        const subscribeRatioA = a.playerCount / a.tournamentMinPlayers
+        const subscribeRatioB = b.playerCount / b.tournamentMinPlayers
+
         let sortOrder = remainingPlayersCountA > remainingPlayersCountB ? -1 : 1
+
         if (remainingPlayersCountA === remainingPlayersCountB) {
           sortOrder = a.buyIn > b.buyIn ? 1 : -1
           if (b.isEntryTicket || a.isEntryTicket) {
             sortOrder = a.isEntryTicket ? 1 : -1
           }
         }
+
+        if (+subscribeRatioB > 0 && +subscribeRatioA === 0) {
+          sortOrder = 1
+        } else if (+subscribeRatioA > 0 && +subscribeRatioB === 0) {
+          sortOrder = -1
+        } else if (+subscribeRatioA > 0 && +subscribeRatioB > 0) {
+          sortOrder = subscribeRatioA > subscribeRatioB ? -1 : 1
+        }
+
         return sortOrder
       } else if (+b.status === 5) {
         return a.tournamentEndTime - b.tournamentEndTime ? -1 : 0

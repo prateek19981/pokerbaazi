@@ -72,7 +72,11 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     Animated.parallel(animations).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        filterDetails.applyFilter({ [key]: newValue })
+        if (['hyperTurbo', 'turbo'].includes(key) && newValue) {
+          filterDetails.applyFilter({ hyperTurbo: false, turbo: false, [key]: newValue })
+        } else {
+          filterDetails.applyFilter({ [key]: newValue })
+        }
       })
     })
   }

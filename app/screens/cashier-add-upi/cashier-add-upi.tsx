@@ -24,13 +24,15 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const { amount, depositCash, availableApps, updateSelectedPaymentMethod } = rootStore.PaymentStore
+  const { amount, depositCash, availableApps, updateSelectedPaymentMethod, selectedPaymentMode, addNewUpi } = rootStore.PaymentStore
+
+  const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb) {
+    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
@@ -46,6 +48,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
+      addNewUpi(vpa)
       updateSelectedPaymentMethod('upi')
       await onDeposit(async (clientAuthToken, orderId) => {
         return await juspay.upiCollect(orderId, clientAuthToken, vpa)
