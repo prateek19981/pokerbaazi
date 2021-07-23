@@ -20,7 +20,7 @@ const getScreenSize = (): string => {
 
 const getDeviceFingerprintId = (): string => {
   try {
-    return ExpoConstants.deviceId
+    return CustomDeviceInfo.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
     return "NOT_FOUND"
