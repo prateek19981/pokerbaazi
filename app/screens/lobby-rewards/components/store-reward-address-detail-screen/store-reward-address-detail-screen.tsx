@@ -155,7 +155,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
   const [checkboxState, setCheckboxState] = useState(false)
   const [addressType, setAddressType] = useState('')
 
-  const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }]
+  const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }, { title: 'OTHER', name: 'other' }]
 
   const { headerText = 'Add New Address', buttonText = 'ADD NEW ADDRESS' } = props.route?.params
 
@@ -246,7 +246,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
 
   return (
     <>
-      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <View style={styles.Container}>
         <KeyboardAvoidingView style={styles.ScreenContainer} behavior={Device.isIOS ? 'padding' : null} key={rootStore.isAppMinimized}>
           <ScreenHeader
             title={headerText}
@@ -370,7 +370,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
             onPress={onSubmit}
           />
         </KeyboardAvoidingView>
-      </CustomSafeAreaView>
+      </View>
       <>
         <CustomPicker
           items={stateOptionList || []}

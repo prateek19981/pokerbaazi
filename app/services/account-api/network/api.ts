@@ -82,6 +82,7 @@ import { GetTdsCertificate } from '../api-invokes/tds-certificate'
 import { GetMyRewardStatusBenefitData } from '../api-invokes/get-my-reward-status-benifit-data'
 import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
 import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
+import { GetMyRewardsAddressList } from '../api-invokes/get-my-rewards-address-list'
 import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
 
 /**
@@ -257,6 +258,13 @@ export class Api {
    */
   static async getMyRewardsStoreCategories() {
     return new GetMyRewardsStoreCategories().invoke()
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewardsAddressList() {
+    return new GetMyRewardsAddressList().invoke()
   }
 
   /**
