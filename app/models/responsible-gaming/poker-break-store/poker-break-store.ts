@@ -15,7 +15,6 @@ const PokerBreakStore = types
     pokerBreakOptionList: types.array(options),
     // selectedOption: options,
     defaultOption: options,
-    customDate: types.string,
   })
   .extend(withRootStore)
   .volatile(() => ({
@@ -31,10 +30,6 @@ const PokerBreakStore = types
 
     const updateSelectedOption = (value) => {
       self.selectedOption = value
-    }
-
-    const updateCustomDate = (data) => {
-      self.customDate = data
     }
 
     const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string) => {
@@ -69,10 +64,10 @@ const PokerBreakStore = types
       }
     })
 
-    const postPokerBreakData = flow(function* (screenId: string) {
+    const postPokerBreakData = flow(function* (screenId: string, customDate: string) {
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': self.customDate
+        'custom_date': customDate
       }
       try {
         self.isPostPokerBreakDataLoading = true
@@ -98,7 +93,6 @@ const PokerBreakStore = types
     return {
       updatePokerBreakData,
       updateSelectedOption,
-      updateCustomDate,
       showDialog,
       getPokerBreakData,
       postPokerBreakData,
