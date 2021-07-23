@@ -23,11 +23,20 @@ export interface LobbyAddCashScreenProps {
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
+  const [isLoading, setLoadingStatus] = useState(false)
 
-  const { appliedDepositCode, isValidateDepositAmountLoading, isDepositValid, minDepositForAppliedCode, lastTransaction } = store.PaymentStore
+  const {
+    appliedDepositCode,
+    isValidateDepositAmountLoading,
+    isDepositValid,
+    minDepositForAppliedCode,
+    lastTransaction,
+    getAddCashAmountSuggestions,
+    amountSuggestions
+  } = store.PaymentStore
   const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
-  const { isPromoCodesLoading, allPromoCards } = store.PromoCardStore
+  const { allPromoCards } = store.PromoCardStore
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
   const {
@@ -45,7 +54,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   useEffect(() => {
     (async () => {
+      setLoadingStatus(true)
+      await getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
+      setLoadingStatus(false)
     })()
   }, [])
 
@@ -127,35 +139,20 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         <View style={styles.SeparatorView} />
 
         <View style={styles.AddDefaultMoneyContainer}>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => {
-              setTimeout(() => pushDefaultValue('1000'), 100)
-            }}
-            style={styles.AddDefaultMoneyView}
-          >
-            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}1000</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => {
-              setTimeout(() => pushDefaultValue('3000'), 100)
-            }}
-            style={styles.AddDefaultMoneyView}
-          >
-            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}3000</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => {
-              setTimeout(() => pushDefaultValue('5000'), 100)
-            }}
-            style={styles.AddDefaultMoneyView}
-          >
-            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}5000</Text>
-          </TouchableOpacity>
+          {amountSuggestions.map((item, index) => {
+            return (
+              <TouchableOpacity
+                key={index}
+                activeOpacity={0.6}
+                onPress={() => pushDefaultValue(String(item.amount))}
+                style={styles.AddDefaultMoneyView}
+              >
+                <Text style={styles.AddDefaultMoneyText}>
+                  {'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}
+                </Text>
+              </TouchableOpacity>
+            )
+          })}
         </View>
 
         <TouchableOpacity
@@ -262,7 +259,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
-      {isPromoCodesLoading ? (
+      {isLoading ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true} />
         </View>

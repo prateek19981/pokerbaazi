@@ -231,7 +231,8 @@
     "otpVerificationExceeded": "Maximum limit of verification is exceeded. Please try again after some time",
     "fraudWithdrawHeader": "Withdrawal Pending",
     "fraudWithdrawMessage": "Our team will process your request by next calendar day and update the status soon.\nIn case of any queries reach out to us at **support@pokerbaazi.com**\n",
-    "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support"
+    "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support",
+    "fetchAddCashAmountSuggestionsFailed": "Unable to fetch add cash amount suggestions. Please try again or contact support"
   },
 
   "authApi": {

@@ -98,7 +98,8 @@ const PaymentStore = types
     saveCard: true,
     availableApps: null,
     lastTransaction: {},
-    appliedDepositCode: null
+    appliedDepositCode: null,
+    amountSuggestions: [{ "amount": 1000 }, { "amount": 3000 }, { "amount": 5000 }]
   }))
   .actions((self) => {
 
@@ -459,6 +460,16 @@ const PaymentStore = types
       }
     })
 
+    const getAddCashAmountSuggestions = flow(function* (screenId: string) {
+      try {
+        const result = yield Api.getAddCashAmountSuggestions()
+        const { suggestions } = result?.msg?.response?.data || {}
+        self.amountSuggestions = suggestions
+      } catch (e) {
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.fetchAddCashAmountSuggestionsFailed' })
+      }
+    })
+
     const setError = (screenId: string, error: string, dynamicValues = {}) => {
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error }, dynamicValues)
     }
@@ -516,7 +527,8 @@ const PaymentStore = types
       updateTransactionId,
       setSaveCard,
       updateAvailableApps,
-      clearLastTransaction
+      clearLastTransaction,
+      getAddCashAmountSuggestions
     }
   })
 
