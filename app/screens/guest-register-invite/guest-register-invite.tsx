@@ -60,7 +60,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   const [inviteCode, setInviteCode] = useState('')
   const [mobile, setMobile] = useState('')
-  const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [errorMsgForInviteCode, setErrorMsgForInviteCode] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
@@ -137,10 +136,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           <View style={styles.RegistrationBonusContainer}>
             <WalletIcon />
             <View style={styles.RegistrationBonusTextContainer}>
-              <Text style={styles.RegistrationBonusTextOne}>₹100 Real Cash Bonus</Text>
-              <Text style={styles.RegistrationBonusTextTwo}>
-                Register and claim it now!
-              </Text>
+              <Text style={styles.RegistrationBonusTextOne}>Refer and Earn!</Text>
             </View>
           </View>
           <CardView

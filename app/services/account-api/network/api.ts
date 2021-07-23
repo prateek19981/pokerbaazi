@@ -82,6 +82,7 @@ import { GetTdsCertificate } from '../api-invokes/tds-certificate'
 import { GetMyRewardStatusBenefitData } from '../api-invokes/get-my-reward-status-benifit-data'
 import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
 import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
+import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
 
 /**
  * Manages all requests to the API.
@@ -283,7 +284,7 @@ export class Api {
   /**
    * Get my rewards using axios
    */
-  static async getMyRewardsHistoryTransacations(params) {
+  static async getMyRewardsHistoryTransactions(params) {
     return new GetMyRewardsHistoryTransactions().invoke(params)
   }
 
@@ -678,5 +679,12 @@ export class Api {
    */
   static async getAppInfo(url) {
     return new GetAppInfo().invoke(url)
+  }
+
+  /**
+   * Change Password Status of the user
+   */
+  static async getAddCashAmountSuggestions() {
+    return new GetAmountSuggestions().invoke()
   }
 }

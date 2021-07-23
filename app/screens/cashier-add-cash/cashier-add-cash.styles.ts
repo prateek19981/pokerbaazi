@@ -242,7 +242,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 20,
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
 
   InternalCardView: {
@@ -361,7 +361,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 26,
-    height: 32,
+    flexWrap: 'wrap',
   } as ViewStyle,
 
   AddDefaultMoneyView: {
@@ -372,6 +372,7 @@ export const styles = StyleSheet.create({
     borderRadius: 2,
     borderColor: colors.palette.blue04,
     borderWidth: 1,
+    marginBottom: 10,
   } as ViewStyle,
 
   AddDefaultMoneyText: {
@@ -394,7 +395,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 25,
+    marginTop: 10,
   } as ViewStyle,
 
   DescriptiveText: {

@@ -27,12 +27,13 @@ export const MyRewardsModel = types
       historyTransactions: 0
     },
     isLoading: false,
-    successModalMessage: '',
-    exclusiveProducts: {}
+    successModalMessage: {},
+    exclusiveProducts: {},
+    isDialogOpen: {}
   }))
   .actions((self) => ({
-    openSuccessModal: (message) => {
-      self.successModalMessage = message
+    openSuccessModal: (screenId: string, message: string) => {
+      self.successModalMessage = { ...self.successModalMessage, [screenId]: message }
     },
   }))
   .actions((self) => ({
@@ -85,7 +86,6 @@ export const MyRewardsModel = types
         const resp = yield Api.getMyRewardsStoreAddressModalStates(params)
         self.rewardStoreStates = resp.msg.statesList
       } catch (err) {
-        console.log("Error", err)
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
@@ -96,17 +96,21 @@ export const MyRewardsModel = types
       }
     }),
 
+    toggleDialog: (screenId: string, status = false): void => {
+      self.isDialogOpen = { ...self.isDialogOpen, [screenId]: status }
+    },
+
     postRewardClaimDetails: flow(function*(screenId: string, payload: object) {
       try {
         self.isLoading = true
         const resp = yield Api.postRewardClaimDetails(payload)
         const response = resp.msg
         if (response.txnType === 'commission_balance') {
-          self.openSuccessModal('The amount has been successfully credited in your balance')
+          self.openSuccessModal(screenId, 'The amount has been successfully credited in your balance')
         } else if (response.txnType === 'ticket_cackback') {
-          self.openSuccessModal('The ticket has been successfully credited in your my tickets section.')
+          self.openSuccessModal(screenId, 'The ticket has been successfully credited in your my tickets section.')
         } else if (response.txnType === 'prizes_claimed') {
-          self.openSuccessModal('Please write to us at support@pokerbaazi.com in case of any queries.')
+          self.openSuccessModal(screenId, 'Please write to us at support@pokerbaazi.com in case of any queries.')
         }
         self.isLoading = false
       } catch (err) {
@@ -165,7 +169,7 @@ export const MyRewardsModel = types
           { key: 'offset', value: self.offset['historyTransactions'] },
           { key: 'limit', value: 10 },
         ]
-        const resp = yield Api.getMyRewardsHistoryTransacations(params)
+        const resp = yield Api.getMyRewardsHistoryTransactions(params)
         self.rewardsHistoryTransactions = resp.msg.transactionsList
         self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
       } catch (err) {

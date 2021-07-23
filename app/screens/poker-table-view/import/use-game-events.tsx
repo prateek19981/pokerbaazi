@@ -71,15 +71,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
     const isFinalGame = gameState?.state?.isFinalGame
-    const isThemeEngineEnabled = !gameState?.state?.tableThemeId
-    if (!isFinalGame && currentTheme && isThemeEngineEnabled) {
+    const tableThemeId = gameState?.state?.tableThemeId
+    if (currentTheme) {
+
       const { backgroundType, frontCardType, backCardType } = currentTheme
+      if (!isFinalGame && !tableThemeId) {
+        // Updating Desk image
+        sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[backgroundType] })
 
-      // Updating Desk image
-      sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[backgroundType] })
-
-      // Updating Background image
-      sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[backgroundType] })
+        // Updating Background image
+        sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[backgroundType] })
+      }
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
@@ -622,7 +624,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-waiting-list-show') {
-      if (!gameState.state?.userSeated) { // Sometime BE is not handling this case
+      // Sometime BE is not handling this case
+      if (!gameState.state?.userSeated && gameState.state?.userSeatId === -1 && gameState.state?.userSeats.length === gameState.state?.gameNumberOfSeats) {
         modals.joinWaitingList.current && modals.joinWaitingList.current.show(params)
       }
     }

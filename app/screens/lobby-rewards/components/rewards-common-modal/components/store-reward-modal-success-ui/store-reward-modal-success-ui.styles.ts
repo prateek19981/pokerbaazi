@@ -38,6 +38,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9E,
     textAlign: 'center',
     marginBottom: 37,
-    marginHorizontal: 60
+    marginHorizontal: 20
   } as TextStyle
 })

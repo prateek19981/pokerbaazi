@@ -30,7 +30,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     selectedOption,
     updateSelectedOption,
     postPokerBreakData,
-    updateCustomDate,
     isSelfExcluded,
     updateSelfExclusionStatus
   } = rootStore.ResponsibleGamingStore.pokerBreakStore
@@ -57,16 +56,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
 
   useEffect(() => {
     updateSelectedOption(DEFAULT_OPTION)
-  }, [])
-
-  useEffect(() => {
     return () => {
       updateSelectedOption(DEFAULT_OPTION)
     }
   }, [])
 
   const onDatePicked = () => {
-    updateCustomDate(dateFormatToSave(date))
     setShowDatePicker(false)
     setIsDatePicked(true)
   }
@@ -77,10 +72,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   }
 
   const onSubmit = () => {
-    postPokerBreakData('SelfExclusion')
+    postPokerBreakData('SelfExclusion', dateFormatToSave(date))
   }
 
-  const valueToBeTexted = () => {
+  const dateTillExclusion = () => {
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
       const [amount, unit] = selectedOption.label.split(' ')
@@ -88,13 +83,18 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     } else if (isDatePicked) {
       tillDate = dateFormatToShown(date)
     }
+    return tillDate
+  }
+
+  const valueToBeTexted = () => {
+    const tillDate = dateTillExclusion()
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
   return (
     <>
       <CardView style={styles.CardView}>
         <PickerText
-          text={selectedOption.label || DEFAULT_OPTION.label}
+          text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
           style={{
             pickerView: styles.InputAndroidContainer,
             pickerText: styles.InputAndroidPicker

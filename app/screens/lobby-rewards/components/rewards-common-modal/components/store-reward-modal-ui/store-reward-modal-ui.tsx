@@ -20,15 +20,16 @@ interface StoreRewardModalUIProps {
   tournamentDate?: string
   buttons?: any
   crossIconHandler: (val) => void
+  isLoading?: boolean
 }
 
 export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps> = observer((props) => {
 
-  const { header, subHeader = '', costHeading, rewardPoints, note, tournamentName, tournamentDate, crossIconHandler } = props
+  const { header, subHeader = '', costHeading, rewardPoints, note, tournamentName, tournamentDate, crossIconHandler, isLoading } = props
   const buttons = props.buttons || []
 
-  const rootStore = useStores()
-  const { isLoading } = rootStore.MyRewardStore
+  // const rootStore = useStores()
+  // const { isLoading } = rootStore.MyRewardStore
 
   const closeModal = () => {
     crossIconHandler(false)
@@ -66,7 +67,7 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
           </View>
         </View> : null}
         {note && <Text style={styles.NoteText}>{note}</Text>}
-        <View style={styles.ButtonWrraper}>
+        <View style={styles.ButtonWrapper}>
           {buttons.map(({ actionText, action, style }) => {
             const { button, text } = style || {}
             return (
@@ -74,11 +75,11 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
                 <Button
                   title={actionText}
                   type="solid"
-                  disabled={actionText === 'PLACE ORDER' && isLoading}
+                  disabled={actionText === 'Yes' && isLoading}
                   buttonStyle={[styles.ButtonContainer, button]}
                   titleStyle={[styles.ButtonText, text]}
-                  onPress={() => onConfirm(action, actionText)}
-                  loading={actionText === 'PLACE ORDER' && isLoading}
+                  onPress={() => onConfirm(action)}
+                  loading={actionText === 'Yes' && isLoading}
                 />
               </View>
             )
