@@ -81,6 +81,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 25,
     marginLeft: 26,
+    alignItems: 'center',
   } as ViewStyle,
 
   RegistrationBonusTextContainer: {
