@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FeaturedOffersContainer: {
-    marginTop: 20,
+    paddingBottom: 20
   } as ViewStyle,
 
   CouponSectionText: {
@@ -26,6 +26,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.regular,
     marginLeft: 16,
+    marginTop: 20
   } as TextStyle,
 
   AbsoluteCenter: {
