@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
 import { CustomImage, CustomImageRef, Divider, IconAvatar, SwipeModal } from '@components'
-import { AppHaptics, images } from '@utils'
+import { Device, AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -369,7 +369,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </TouchableOpacity>
         ) : null}
 
-        {!gameState?.state?.isTourney ? (
+        {!Device.isFree && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={onLeaderboardPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
@@ -498,13 +498,15 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         ) : null}
       </ScrollView>
       <Divider style={styles.Divider} />
-      <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
-        <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
-        <Text style={styles.CashierText}>Cashier</Text>
-        <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
-        </View>
-      </TouchableOpacity>
+      {
+        Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
+          <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
+          <Text style={styles.CashierText}>Cashier</Text>
+          <View style={styles.ProfileArrow}>
+            <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
+          </View>
+        </TouchableOpacity>
+      }
     </View>
   )
 })

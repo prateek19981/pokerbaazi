@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-topup.styles'
@@ -11,6 +11,8 @@ import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
 import debounce from 'lodash/debounce'
+
+const screenId = 'PokerModalTopup'
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -227,12 +229,16 @@ const PokerModalTopupComponent = memo(
     }
 
     const goToAddCash = () => {
-      closeModal()
-      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', params)
+      if (Device.isFree) {
+        store.CashierStore.claimPracticeChips(screenId)
       } else {
-        navigation.navigate('CashierAddName', params)
+        closeModal()
+        const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+        if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+          navigation.navigate('CashierAddCash', params)
+        } else {
+          navigation.navigate('CashierAddName', params)
+        }
       }
     }
 
@@ -278,7 +284,7 @@ const PokerModalTopupComponent = memo(
                 style={styles.AddCashButton}
                 onPress={goToAddCash}
               >
-                <Text style={styles.SmallText}>ADD CASH</Text>
+                <Text style={styles.SmallText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
               </TouchableOpacity>
             </View>
           </View>

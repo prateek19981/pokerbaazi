@@ -156,11 +156,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
-              translate(`commonMessage.maximumTableOpened`),
-              translate(`commonMessage.3TablesAllowed`),
+              translate(`commonMessages.maximumTableOpened`),
+              translate(`commonMessages.3TablesAllowed`),
               [
-                { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-                { text: translate(`commonMessage.continue`), onPress: () => { } }
+                { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+                { text: translate(`commonMessages.continue`), onPress: () => { } }
               ]
             )
           }

@@ -36,4 +36,21 @@ export const styles = StyleSheet.create({
     minWidth: 60,
     height: 26
   } as ViewStyle,
+
+  AddChipsButton: {
+    borderRadius: 20,
+    backgroundColor: colors.palette.blue99F,
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginRight: 5,
+    paddingEnd: 5,
+    minWidth: 70,
+  } as ViewStyle,
+
+  ChipIcon: {
+    width: 23,
+    height: 23,
+    marginEnd: 5
+  } as ViewStyle,
+
 })

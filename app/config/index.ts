@@ -6,5 +6,5 @@ const { env } = NativeModules.BuildConfig.MODE === 'prod' ? require('./env.prod'
 export const config = {
   ...baseEnv,
   ...env,
-  VERSION_ROW: packageJson.version
+  VERSION_ROW: packageJson.version,
 }

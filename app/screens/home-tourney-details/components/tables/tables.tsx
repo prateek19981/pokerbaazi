@@ -53,11 +53,11 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
       navigateToTableNavigator(tableInfo)
     } else {
       Alert.alert(
-        translate(`commonMessage.maximumTableOpened`),
-        translate(`commonMessage.3TablesAllowed`),
+        translate('commonMessages.maximumTableOpened'),
+        translate('commonMessages.3TablesAllowed'),
         [
-          { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-          { text: translate(`commonMessage.continue`), onPress: () => { } },
+          { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
+          { text: translate('commonMessages.continue'), onPress: () => { } },
         ],
       )
     }

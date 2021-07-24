@@ -1,22 +1,14 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text, ActivityIndicator } from 'react-native'
+import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  Carousel,
-  CustomGradient,
-  CustomImage, HeaderAddCashButton,
-  IconHeader,
-  Pagination,
-  ScreenHeader,
-} from '@components'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, convertNumberToCommasKLC, images } from '@utils'
+import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader } from '@components'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE } from '@constants'
+import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import CardsData from './components/main-card/main-card-data.json'
@@ -26,6 +18,7 @@ export interface LobbyHomeProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
+const screenId = 'LobbyHome'
 
 const getMainCardInfo = () => {
   let showStats = false
@@ -54,10 +47,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
 
   const authDetails = store.AuthStore
-  const { getNotificationsStatus, isNewNotificationsAvailable } = store.UserNotificationsStore
-  const { getCashierData, totalBalance, isBalanceInitiallyFetched } = store.CashierStore
-  const { personalInformation, getProfileDetails } = store.UserStore
-  const { lastTransaction, clearLastTransaction } = store.PaymentStore
+  const { isNewNotificationsAvailable } = store.UserNotificationsStore
+  const { lastTransaction } = store.PaymentStore
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
@@ -65,7 +56,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", translate(`commonMessage.exitPokerbaazi`), [
+        Alert.alert("Hold on!", translate('commonMessages.exitPokerbaazi'), [
           {
             text: "Cancel",
             onPress: () => null,
@@ -87,7 +78,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       await trackScreenView("Home")
-      await getProfileDetails("Home", ['personal_info'])
+      await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()
     return () => {
@@ -97,10 +88,68 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     if (isFocused) {
-      getCashierData('balance-home')
-      getNotificationsStatus('Lobby-home')
+      store.CashierStore.getCashierData('balance-home')
+      Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
+
+  const totalPlayersStats = {
+    'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
+    'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+    'freerolls': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+  }
+
+  const showDialog = useRef(() => {
+    store.ToasterStore.showDialog({
+      id: screenId,
+      status: DIALOG_STATE.FAILURE,
+      header: 'commonMessages.featureLocked',
+      message: 'commonMessages.installAppMessage',
+      // buttons
+    })
+
+  }).current
+
+  const navigateTo = useRef((preset) => {
+    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    InteractionManager.runAfterInteractions(() => {
+      if (Device.isFree) {
+        switch (preset) {
+          case 'freerolls':
+            navigation.navigate('HomePracticeGames')
+            break
+          default:
+            showDialog()
+        }
+      } else {
+        switch (preset) {
+          case 'cash-games':
+            navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+            break
+          case 'tournaments':
+            navigation.navigate('HomeTourney')
+            break
+          case 'freerolls':
+            navigation.navigate('HomePracticeGames')
+            break
+          case 'open-face':
+            Alert.alert('Coming Soon')
+            break
+          case 'private-tables':
+            navigation.navigate('HomePrivateGames')
+            break
+          case 'sit-and-go':
+            navigation.navigate('HomeSitAndGo')
+            break
+          case 'nps':
+            navigation.navigate('SpecialSeries', { specialSeriesId: 2 })
+            break
+          default:
+            break
+        }
+      }
+    })
+  }).current
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
@@ -121,49 +170,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         },
       ]
 
-      const switchTo = useRef((preset) => {
-        store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-        InteractionManager.runAfterInteractions(() => {
-          switch (preset) {
-            case 'cash-games':
-              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
-              break
-            case 'tournaments':
-              navigation.navigate('HomeTourney')
-              break
-            case 'freerolls':
-              navigation.navigate('HomePracticeGames')
-              break
-            case 'open-face':
-              Alert.alert('Coming Soon')
-              break
-            case 'private-tables':
-              navigation.navigate('HomePrivateGames')
-              break
-            case 'sit-and-go':
-              navigation.navigate('HomeSitAndGo')
-              break
-            case 'nps':
-              navigation.navigate('SpecialSeries', { specialSeriesId: 2 })
-              break
-            default:
-              break
-          }
-        })
-      }).current
-
-      const totalPlayersStats = {
-        'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
-        'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
-        'freerolls': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
-      }
-
       return (
         <Animated.View style={{ transform }}>
           <MainCard
             preset={item}
             totalPlayersStats={totalPlayersStats[item]}
-            onViewTapped={switchTo}
+            onViewTapped={navigateTo}
             onSeatTapped={() => {}}
             showEyeButton={true}
             showImage={showImage}
@@ -188,13 +200,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
-      <TouchableOpacity onPress={() => navigateToNotifications()}>
-        <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
-        {isNewNotificationsAvailable &&
-        <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
-          <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
-        </CustomSvg.Svg>}
-      </TouchableOpacity>
+      {
+        !Device.isFree &&
+         <TouchableOpacity onPress={() => navigateToNotifications()}>
+           <IconHeader icon='header-notification' color={colors.palette.white} size={24} style={styles.TableRoundButton} />
+           {isNewNotificationsAvailable &&
+            <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
+              <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
+            </CustomSvg.Svg>}
+         </TouchableOpacity>
+      }
     </View>
   )
   const getCenterComponent = () => null
@@ -214,7 +229,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             <TouchableOpacity onPress={onRetryFailedPayment} style={styles.RetryButtonContainer}>
               <Text style={styles.RetryButtonText}>RETRY NOW</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.CloseIcon} onPress={clearLastTransaction}>
+            <TouchableOpacity style={styles.CloseIcon} onPress={store.PaymentStore.clearLastTransaction}>
               <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
             </TouchableOpacity>
           </View>
@@ -263,7 +278,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
+      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
       {/* {renderTestTables()} */}
     </View>
   )

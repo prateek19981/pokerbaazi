@@ -26,6 +26,7 @@ public class BuildConfigModule extends ReactContextBaseJavaModule {
     constants.put("MODE", BuildConfig.MODE);
     constants.put("BUILD_TYPE", BuildConfig.BUILD_TYPE);
     constants.put("VERSION_NAME", BuildConfig.VERSION_NAME);
+    constants.put("APP_TYPE", BuildConfig.APP_TYPE);
     return constants;
   }
 }

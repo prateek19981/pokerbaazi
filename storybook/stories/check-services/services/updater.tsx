@@ -57,7 +57,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
         if (info) {
           setInfo(info)
         } else {
-          Alert.alert(translate(`commonMessage.noNewUpdate`))
+          Alert.alert(translate(`commonMessages.noNewUpdate`))
         }
       } catch (err) {
         Sentry.log(JSON.stringify({ err }))
@@ -67,7 +67,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
 
       setLoading(false)
     } else {
-      Alert.alert(translate(`commonMessage.doesntWorkInDebugMode`))
+      Alert.alert(translate(`commonMessages.doesntWorkInDebugMode`))
     }
   }
 

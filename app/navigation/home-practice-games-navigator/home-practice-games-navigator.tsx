@@ -6,6 +6,7 @@ import { styles } from './home-practice-games-navigator.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { HomeCashGames as FreerollsGamesList } from '../../screens/home-cash-games/home-cash-games'
 import { GAME_LIST_TYPE } from '@constants'
+import { Device } from '@utils'
 
 export interface HomePracticeGamesTopNavigatorProps {
   route: {
@@ -26,30 +27,35 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
     { name: 'TAB1', component: FreerollsTourneyList, props: { }, initialParams: { } },
     { name: 'TAB2', component: FreerollsGamesList, props: { showBanners: false }, initialParams: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } },
   ]
+  if (Device.isFree) {
 
-  return (
+    return (<FreerollsGamesList route={{ params: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } }}/>)
 
-    <Tab.Navigator
-      initialLayout={styles.InitialLayout}
-      screenOptions={{
-        tabBarStyle: styles.TabBarStyle,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey71,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarIconStyle: styles.NavigatorIconStyle,
-        tabBarPressColor: colors.palette.transparent,
-      }}
-      tabBar={ props => <Tabs {...props} />}
-      initialRouteName={tab}
-    >
+  } else {
 
-      {tabs.map(({ initialParams, name, component: Screen, props: initialProps }) => (
-        <Tab.Screen key={name} name={name} initialParams={initialParams} >
-          {props => <Screen {...props} {...initialProps} />}
-        </Tab.Screen>
-      ))}
+    return (
+      <Tab.Navigator
+        initialLayout={styles.InitialLayout}
+        screenOptions={{
+          tabBarStyle: styles.TabBarStyle,
+          tabBarIndicatorStyle: styles.IndicatorStyle,
+          tabBarActiveTintColor: colors.palette.blue04,
+          tabBarInactiveTintColor: colors.palette.grey71,
+          tabBarLabelStyle: styles.LabelStyle,
+          tabBarIconStyle: styles.NavigatorIconStyle,
+          tabBarPressColor: colors.palette.transparent,
+        }}
+        tabBar={props => <Tabs {...props} />}
+        initialRouteName={tab}
+      >
 
-    </Tab.Navigator>
-  )
+        {tabs.map(({ initialParams, name, component: Screen, props: initialProps }) => (
+          <Tab.Screen key={name} name={name} initialParams={initialParams}>
+            {props => <Screen {...props} {...initialProps} />}
+          </Tab.Screen>
+        ))}
+
+      </Tab.Navigator>
+    )
+  }
 }

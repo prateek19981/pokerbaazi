@@ -81,11 +81,11 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
         navigateToTableNavigator(data.table)
       } else {
         Alert.alert(
-          translate(`commonMessage.maximumTableOpened`),
-          translate(`commonMessage.3TablesAllowed`),
+          translate(`commonMessages.maximumTableOpened`),
+          translate(`commonMessages.3TablesAllowed`),
           [
-            { text: translate(`commonMessage.gotoMyTables`), onPress: () => { navigateToTableNavigator(data.table) } },
-            { text: translate(`commonMessage.continue`), onPress: () => { } },
+            { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator(data.table) } },
+            { text: translate(`commonMessages.continue`), onPress: () => { } },
           ],
         )
       }

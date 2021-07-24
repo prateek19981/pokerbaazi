@@ -1,16 +1,20 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { useStores } from '@models'
-import { AppHaptics, convertNumberToCommasKLC, images } from '@utils'
-import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
-import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import debounce from 'lodash/debounce'
+
 import { CircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
+import { Device, AppHaptics, convertNumberToCommasKLC, images } from '@utils'
+import { useStores } from '@models'
 import { colors } from '@theme'
-import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { GameVariants } from '@constants'
-import debounce from 'lodash/debounce'
+
+import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
+import { styles } from './poker-modal-buy-in.styles'
+
+const screenId = 'PokerModalBuyIn'
 
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
@@ -18,6 +22,7 @@ const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
     const navigation = useNavigation()
+    const store = useStores()
 
     const buyInData = useRef({
       minBuyIn: 0,
@@ -28,7 +33,6 @@ const PokerModalBuyInComponent = memo(
       itemsList: items,
     }).current
 
-    const store = useStores()
     const loaderRef = useRef<View>(null)
     const circularProgressRef = useRef(null)
     const errorTrueRef = useRef<View>(null)
@@ -272,11 +276,15 @@ const PokerModalBuyInComponent = memo(
                     activeOpacity={0.6}
                     style={styles.AddCashButton}
                     onPress={() => {
-                      resetTimer()
-                      buyChips()
+                      if (Device.isFree) {
+                        store.CashierStore.claimPracticeChips(screenId)
+                      } else {
+                        resetTimer()
+                        buyChips()
+                      }
                     }}
                   >
-                    <Text style={styles.SmallText}>ADD CASH</Text>
+                    <Text style={styles.SmallText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ height: 40 }}>
@@ -360,11 +368,16 @@ const PokerModalBuyInComponent = memo(
                   activeOpacity={0.6}
                   onPress={() => {
                     hide()
-                    buyChips()
+                    if (Device.isFree) {
+                      store.CashierStore.claimPracticeChips(screenId)
+                    } else {
+                      buyChips()
+                    }
                   }}
                   style={styles.AddCashErrorButton}
                 >
                   <Text style={styles.AddCashButtonText}>ADD CASH</Text>
+                  <Text style={styles.AddCashButtonText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
                 </TouchableOpacity>
               </View>
               <View ref={closeButtonRef}>

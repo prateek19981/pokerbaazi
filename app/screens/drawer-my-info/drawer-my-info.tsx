@@ -147,8 +147,18 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionCompleted={kycRemainingSteps.kycRemainingStep !== 4}
               actionText={kycRemainingSteps.kycRemainingStep !== 4 ? 'VERIFIED' : (personalInformation.email ? 'VERIFY' : 'ADD EMAIL')}
               onPress={() => { kycRemainingSteps.kycRemainingStep === 4 && navigation.navigate('CashierVerifyAccount') }} />
-            <Field label={'DATE OF BIRTH'}
-              value={personalInformation.dateOfBirth ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '') : ''} />
+            {
+              !Device.isFree &&
+                <Field
+                  label={'DATE OF BIRTH'}
+                  value={
+                    personalInformation.dateOfBirth
+                      ? (personalInformation.dateOfBirth !== '0000-00-00'
+                        ? moment(personalInformation.dateOfBirth).format('ll')
+                        : '')
+                      : ''}
+                />
+            }
             <Text style={styles.Label}>Gender</Text>
             <View style={styles.GenderButtonContainer}>
               {GENDERS.map(({ name, value, SVG, color }) => {
@@ -171,34 +181,45 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               })}
             </View>
           </CardView>
-          <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
-          <CardView style={styles.Form}>
-            { kycRemainingSteps.kycRemainingStep === 0 ? (<View style={styles.AddressBlock}>
-              <Field label={'PAN'}
-                value={panCard.panNumber} />
-              { account.bankName ? <Field label={'Bank'}
-                value={account.bankName} /> : null}
-              <Field label={'Account'}
-                value={account.accountNumber} />
-              <Field label={'IFSC'}
-                value={account.ifscCode} />
-              <Field lowSpace={true}
-                label={'Residential Address'}
-                value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
-              <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-              <Field lowSpace={true}
-                label={'City'}
-                value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-              <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
-            </View>)
-              : (<><View style={styles.VerifyKyc}>
-                <View style={styles.Note}>
-                  <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>So you can make those future poker moves.</Text>
-                  <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>Knock off your KYC now!</Text></TouchableOpacity></View>
-                <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}><Text style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
-              </View></>)
-            }
-          </CardView>
+          {
+            !Device.isFree &&
+              <>
+                <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
+                <CardView style={styles.Form}>
+                  {kycRemainingSteps.kycRemainingStep === 0 ? (<View style={styles.AddressBlock}>
+                    <Field label={'PAN'}
+                      value={panCard.panNumber}/>
+                    {account.bankName ? <Field label={'Bank'}
+                      value={account.bankName}/> : null}
+                    <Field label={'Account'}
+                      value={account.accountNumber}/>
+                    <Field label={'IFSC'}
+                      value={account.ifscCode}/>
+                    <Field lowSpace={true}
+                      label={'Residential Address'}
+                      value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`}/>
+                    <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode}/>
+                    <Field lowSpace={true}
+                      label={'City'}
+                      value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}/>
+                    <Field lowSpace={true} label={'State'} value={addressProof.address.state}/>
+                  </View>)
+                    : (<><View style={styles.VerifyKyc}>
+                      <View style={styles.Note}>
+                        <Text style={[styles.ContactText, {
+                          color: colors.palette.grey9E,
+                          fontFamily: fonts.regular,
+                          fontSize: 12
+                        }]}>So you can make those future poker moves.</Text>
+                        <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>Knock
+                          off your KYC now!</Text></TouchableOpacity></View>
+                      <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}><Text
+                        style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
+                    </View></>)
+                  }
+                </CardView>
+              </>
+          }
           <Text style={styles.NoteText}>
               Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
           </Text>

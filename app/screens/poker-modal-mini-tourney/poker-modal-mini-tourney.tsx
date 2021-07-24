@@ -187,8 +187,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(
-              translate(`commonMessage.maximumTableOpened`),
-              translate(`commonMessage.3TablesAllowed`),
+              translate('commonMessages.maximumTableOpened'),
+              translate('commonMessages.3TablesAllowed'),
               [
                 { text: 'OK', onPress: () => { } },
               ],

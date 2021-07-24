@@ -432,17 +432,6 @@
   "homeCashGame": {
     "thisIsPrivateTable": "This is a private table please try to open some other table."
   },
-  "commonMessage": {
-    "maximumTableOpened": "Maximum Tables Opened",
-    "3TablesAllowed": "You are only allowed to open 3 tables at a time",
-    "gotoMyTables": "Go to my tables",
-    "continue": "Continue",
-    "exitPokerbaazi": "Are you sure you want to exit PokerBaazi?",
-    "enableBiometrics": "Enable Biometrics",
-    "enableBiometricsLogin": "Do you want to enable biometrics to login?",
-    "noNewUpdate": "No new updates",
-    "doesntWorkInDebugMode": "Does not work in Debug mode"
-  },
   "tdsCertificate": {
     "tdsTitle": "Showing TDS certificates for FY YEAR",
     "selectDifferentYear": "SELECT DIFFERENT YEAR",
@@ -552,10 +541,21 @@
     }
   },
   "commonMessages": {
+    "maximumTableOpened": "Maximum Tables Opened",
+    "3TablesAllowed": "You are only allowed to open 3 tables at a time",
+    "gotoMyTables": "Go to my tables",
+    "continue": "Continue",
+    "exitPokerbaazi": "Are you sure you want to exit PokerBaazi?",
+    "enableBiometrics": "Enable Biometrics",
+    "enableBiometricsLogin": "Do you want to enable biometrics to login?",
+    "noNewUpdate": "No new updates",
+    "doesntWorkInDebugMode": "Does not work in Debug mode",
     "permissionDenied": "Required permission denied. Please try again",
     "micPermissionDenied": "Microphone permission required. You can grant access by changing the permission in your phone settings.",
     "storagePermissionDenied": "Storage permission denied. Please try again",
     "downloadSuccess": "Downloaded Successfully",
-    "downloadFailed": "Downloaded Failed"
+    "downloadFailed": "Downloaded Failed",
+    "featureLocked": "This feature is locked",
+    "installAppMessage": "Download PokerBaazi to unlock all features"
   }
 }

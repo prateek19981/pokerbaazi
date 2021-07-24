@@ -228,11 +228,17 @@ export const Device = {
   get isDebug(): boolean {
     return BuildConfig.BUILD_TYPE === 'debug'
   },
+
   get isStaging(): boolean {
     return BuildConfig.BUILD_TYPE === 'staging'
   },
+
   get isRelease(): boolean {
     return BuildConfig.BUILD_TYPE === 'release'
+  },
+
+  get isFree(): boolean {
+    return BuildConfig.APP_TYPE === 'free'
   },
 }
 

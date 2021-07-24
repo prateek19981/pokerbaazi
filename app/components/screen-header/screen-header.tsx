@@ -4,14 +4,16 @@ import { Header } from '../rn-elements/rn-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { colors, commonStyles } from '@theme'
-import { ScreenHeaderProps } from './screen-header.props'
-import { styles } from './screen-header.styles'
-import { IconAvatar } from '../icon-avatar/icon-avatar'
-import { IconHeader } from '../icon-header/icon-header'
 import { Device, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { Hansel } from '@services'
+
+import { IconAvatar } from '../icon-avatar/icon-avatar'
+import { IconHeader } from '../icon-header/icon-header'
+
+import { ScreenHeaderProps } from './screen-header.props'
+import { styles } from './screen-header.styles'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -72,9 +74,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const getCenterComponent = () => (
-    <TouchableOpacity style={styles.CenterContainer} onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
+    <TouchableOpacity disabled={Device.isFree} style={styles.CenterContainer} onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
-      <View style={styles.Triangle}/>
+      {Device.isFree && <View style={styles.Triangle} />}
     </TouchableOpacity>
   )
 

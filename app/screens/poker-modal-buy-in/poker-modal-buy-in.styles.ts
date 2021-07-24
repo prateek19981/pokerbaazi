@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
@@ -15,19 +16,14 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  // AddCashContainer: {
-  //   marginTop: 7,
-  //   alignItems: 'center',
-  // },
-
   AddCashButton: {
     backgroundColor: colors.palette.green4E,
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
     height: 25,
-    width: 85,
-    marginTop: 7
+    width: Device.isFree ? 110 : 85,
+    marginTop: 7,
   } as ViewStyle,
 
   AddCashButtonError: {

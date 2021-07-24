@@ -178,14 +178,16 @@ android {
             keyPassword RELEASE_KEY_PASSWORD
         }
     }
+
     buildTypes {
       debugProd {
         signingConfig signingConfigs.debug
         initWith debug
         matchingFallbacks = ['debug']
         applicationIdSuffix ".pokerbaazi.new"
-        buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         buildConfigField 'String', 'MODE', '"prod"'
+        buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+        buildConfigField 'String', 'APP_TYPE', '"full"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '""'
         resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -208,6 +210,7 @@ android {
         applicationIdSuffix ".pokerbaaziqa.new"
         buildConfigField 'String', 'MODE', '"test"'
         buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+        buildConfigField 'String', 'APP_TYPE', '"full"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '""'
         resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
@@ -236,6 +239,7 @@ android {
         proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         buildConfigField 'String', 'MODE', '"prod"'
         buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+        buildConfigField 'String', 'APP_TYPE', '"full"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
         resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -264,6 +268,7 @@ android {
         applicationIdSuffix ".pokerbaaziqa.new"
         buildConfigField 'String', 'MODE', '"test"'
         buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+        buildConfigField 'String', 'APP_TYPE', '"full"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
         resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
@@ -289,6 +294,7 @@ android {
         applicationIdSuffix ".pokerbaazi.new"
         buildConfigField 'String', 'MODE', '"prod"'
         buildConfigField 'String', 'BUILD_TYPE', '"release"'
+        buildConfigField 'String', 'APP_TYPE', '"full"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
         resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -303,10 +309,55 @@ android {
         resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
         resValue "string", "clevertap_token", '"632-bc6"'
       }
+
+      debugProdFree {
+        initWith debugProd
+        applicationIdSuffix ".pokerbaazi.free"
+        buildConfigField 'String', 'APP_TYPE', '"free"'
+        resValue "string", "app_name", "PokerBaazi Free"
+        resValue "string", "facebook_app_id", '"563504021450944"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      }
+
+      debugTestFree {
+        initWith debugTest
+        applicationIdSuffix ".pokerbaaziqa.free"
+        buildConfigField 'String', 'APP_TYPE', '"free"'
+        resValue "string", "app_name", "PokerBaazi Free"
+        resValue "string", "facebook_app_id", '"184157950400377"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      }
+
+      stagingProdFree {
+        initWith stagingProd
+        applicationIdSuffix ".pokerbaazi.free"
+        buildConfigField 'String', 'APP_TYPE', '"free"'
+        resValue "string", "app_name", "PokerBaazi Free"
+        resValue "string", "facebook_app_id", '"563504021450944"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      }
+
+      stagingTestFree {
+        initWith stagingTest
+        applicationIdSuffix ".pokerbaaziqa.free"
+        buildConfigField 'String', 'APP_TYPE', '"free"'
+        resValue "string", "app_name", "PokerBaazi Free"
+        resValue "string", "facebook_app_id", '"184157950400377"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      }
+
+      releaseFree {
+        initWith release
+        applicationIdSuffix ".pokerbaazi.free"
+        buildConfigField 'String', 'APP_TYPE', '"free"'
+        resValue "string", "app_name", "PokerBaazi Free"
+        resValue "string", "facebook_app_id", '"563504021450944"'
+        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      }
     }
+
     flavorDimensions "version"
-    productFlavors {
-    }
+
     android.variantFilter { variant ->
       if(variant.buildType.name.endsWith('debug')) {
         variant.setIgnore(true)
@@ -366,6 +417,13 @@ dependencies {
         stagingProdImplementation files(hermesPath + "hermes-release.aar")
         stagingTestImplementation files(hermesPath + "hermes-release.aar")
         releaseImplementation files(hermesPath + "hermes-release.aar")
+
+        debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
+        debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
+        stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
+        stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
+        releaseFreeImplementation files(hermesPath + "hermes-release.aar")
+
     } else {
         implementation jscFlavor
     }
