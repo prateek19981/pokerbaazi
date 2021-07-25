@@ -30,7 +30,7 @@ export interface StatusBenefitsProps {
 export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = observer((props) => {
   const { setBalance, setTab, onClaim } = props
 
-  const ScreenID = 'BaaziRewards'
+  const screenId = 'BaaziRewards'
 
   const navigation = useNavigation()
 
@@ -49,8 +49,8 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   const [tournamentDetail, setTournamentDetail] = useState({})
 
   const getStatusBenefitData = async () => {
-    await fetchRewardsStatusBenefitData(ScreenID)
-    await fetchRewardsExclusiveProductData(ScreenID)
+    await fetchRewardsStatusBenefitData(screenId)
+    await fetchRewardsExclusiveProductData(screenId)
   }
 
   const getData = async() => {

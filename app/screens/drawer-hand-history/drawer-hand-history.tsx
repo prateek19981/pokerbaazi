@@ -9,7 +9,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { DrawerHandHistoryTopNavigator } from '../../navigation/drawer-hand-history-navigator'
 
-const ScreenID = 'Drawer.HandHistory'
+const screenId = 'Drawer.HandHistory'
 
 export interface HandHistoryProps {}
 
@@ -18,7 +18,7 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = obse
   const { showDialog } = rootStore.GamingHistoryStore
 
   const openDialog = () => {
-    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')
+    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')
   }
 
   return (

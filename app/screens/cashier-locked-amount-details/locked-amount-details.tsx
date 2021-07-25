@@ -8,17 +8,17 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
 
-const ScreenID = 'Cashier.LockedAmount'
+const screenId = 'Cashier.LockedAmount'
 
 const ITEM_HEIGHT = 221
 
 export interface LockedAmountDetailProps {}
 
-export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(props => {
+export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(() => {
   const rootStore = useStores()
   const { getLockedAmountDetails, deposit, totalCashBal, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
 
-  useEffect(() => { getLockedAmountDetails(ScreenID) }, [])
+  useEffect(() => { getLockedAmountDetails(screenId) }, [])
 
   const data = deposit
   const renderItem = useCallback(({ item, index }) => {

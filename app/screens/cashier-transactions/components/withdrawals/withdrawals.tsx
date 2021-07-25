@@ -13,7 +13,7 @@ import { DIALOG_STATE } from '@constants'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { styles } from './withdrawals.styles'
 
-const ScreenID = 'WithdrawalsMyTransaction'
+const screenId = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
 
 export interface WithdrawalsScreenProps {
@@ -32,7 +32,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     (async () => {
       setIsLoading(true)
       await store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
-      await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+      await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
       setIsLoading(false)
     })()
   }, [])
@@ -40,13 +40,13 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
     setIsRefreshing(false)
   }
 
   const onPendingPress = () => {
     store.WithDrawStore.showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.REQUESTED,
       'accountApi.fraudWithdrawHeader',
       'accountApi.fraudWithdrawMessage',
@@ -87,9 +87,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[ScreenID] > withdrawalTransactions.length) {
+    if (totalPages[screenId] > withdrawalTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await store.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
+      await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal, 1)
       setIsRefreshingFromBottom(false)
     }
   }

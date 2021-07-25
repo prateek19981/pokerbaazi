@@ -12,7 +12,7 @@ import { DIALOG_STATE } from '@constants'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 
-const ScreenID = 'ResponsibleGamingTabs'
+const screenId = 'ResponsibleGamingTabs'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -50,7 +50,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
 
   const openTabInfoModal = () => {
     const { header = '', message = '' } = getModalInfo()
-    showDialog(ScreenID, DIALOG_STATE.NONE, `accountApi.${header}`, `accountApi.${message}`)
+    showDialog(screenId, DIALOG_STATE.NONE, `accountApi.${header}`, `accountApi.${message}`)
   }
 
   return (

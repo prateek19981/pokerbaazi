@@ -26,7 +26,7 @@ export interface StoreProps {
 }
 
 const ITEM_HEIGHT = 94
-const ScreenID = 'MyRewards'
+const screenId = 'MyRewards'
 
 /**
  * Describe your component here
@@ -47,8 +47,8 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
-      await fetchRewardsStoreCategories(ScreenID)
+      await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
+      await fetchRewardsStoreCategories(screenId)
       setIsLoading(false)
     })()
   }, [])
@@ -56,7 +56,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const onRefresh = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return
     setIsRefreshing(true)
-    await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
+    await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
     setIsRefreshing(false)
   }
 
@@ -64,14 +64,14 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
     if (isScrollLoading || isRefreshing || isLoading) return
     if (totalRecords['totalStoreProducts'] > rewardsStoreProducts.length) {
       setIsScrollLoading(true)
-      await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 1)
+      await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 1)
       setIsScrollLoading(false)
     }
   }
 
   const getDataFilter = async (selectedFilter) => {
     setIsLoading(true)
-    await fetchRewardsStoreProducts(ScreenID, selectedFilter, 0)
+    await fetchRewardsStoreProducts(screenId, selectedFilter, 0)
     filterRef.selectedFilter = selectedFilter
     setIsLoading(false)
   }

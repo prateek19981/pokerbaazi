@@ -36,7 +36,7 @@ const ERROR_MODE = {
   INCREASE_MODE: 'increaseMode',
   DECREASE_MODE: 'decreaseMode'
 }
-const ScreenID = 'ResponsibleGaming.DepositLimit'
+const screenId = 'ResponsibleGaming.DepositLimit'
 
 export interface DepositLimitProps {}
 
@@ -113,8 +113,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 
   useEffect(() => {
-    getDespositLimitData(ScreenID)
-    getKycRemainingSteps(ScreenID)
+    getDespositLimitData(screenId)
+    getKycRemainingSteps(screenId)
     return clearErrors
   }, [])
 
@@ -131,7 +131,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     })
     if (!hasError && hasChanges) {
       setEditableBoolean(DEFAULT_EDIT_STATE)
-      postDepositLimitData(ScreenID)
+      postDepositLimitData(screenId)
     }
   }
 
@@ -147,7 +147,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const openTwoTimesIncreaseRequestModal = () => {
     showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.REQUESTED,
       'accountApi.increaseDepositLimitHeader',
       'accountApi.increaseDepositLimitMessage',
@@ -156,7 +156,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         actionText: 'SUBMIT REQUEST',
         action: () => {
           updateDecreaseLimitMode(false)
-          postDepositLimitData(ScreenID)
+          postDepositLimitData(screenId)
         }
       }]
     )
@@ -166,7 +166,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     if (isUserInCooldown) {
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
       showDynamicDialog(
-        ScreenID,
+        screenId,
         DIALOG_STATE.FAILURE,
         'accountApi.coolDownPeriodHeader',
         'accountApi.coolDownPeriodMessage',
@@ -196,7 +196,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const showKycPendingModal = () => {
     showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.FAILURE,
       'accountApi.kycPendingHeader',
       'accountApi.kycPendingIncreaseDepositLimitMessage',

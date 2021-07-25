@@ -16,7 +16,7 @@ import { styles } from './pan.styles'
 
 export interface PanScreenProps {}
 
-const ScreenID = 'PAN_NUMBER'
+const screenId = 'PAN_NUMBER'
 
 const panNumberConstraints = {
   panNumber: {
@@ -39,14 +39,14 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   const { postDocDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, panCard } = rootStore.UserStore
 
   const getDetails = async () => {
-    await getProfileDetails(ScreenID, ['pan_detail'])
+    await getProfileDetails(screenId, ['pan_detail'])
   }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await getKycRemainingSteps(screenId)
         if (kycRemainingStep === 1) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -72,8 +72,8 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
     }
 
     setIsLoading(true)
-    await postDocDetails(ScreenID, payload)
-    await getKycRemainingSteps(ScreenID)
+    await postDocDetails(screenId, payload)
+    await getKycRemainingSteps(screenId)
     setIsLoading(false)
 
   }

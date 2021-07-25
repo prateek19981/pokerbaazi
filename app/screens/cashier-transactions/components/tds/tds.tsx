@@ -13,7 +13,7 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { styles } from './tds.styles'
 
 const ITEM_HEIGHT = 103
-const ScreenID = 'TDS'
+const screenId = 'TDS'
 
 export interface TdsScreenProps {
 }
@@ -29,7 +29,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(() => {
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.tds)
       setIsLoading(false)
     })()
   }, [])
@@ -37,7 +37,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(() => {
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds)
+    await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.tds)
     setIsRefreshing(false)
   }
 
@@ -68,9 +68,9 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(() => {
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[ScreenID] > tdsTransactions.length) {
+    if (totalPages[screenId] > tdsTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.tds, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.tds, 1)
       setIsRefreshingFromBottom(false)
     }
   }

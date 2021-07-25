@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from './components/leaderboard-list/leaderboard-list'
 
-enum ScreenID {
+enum screenId {
   Cash = 'cashLeaderboard',
   Tournament = 'tournamentLeaderboard',
 }
@@ -38,7 +38,7 @@ export const LeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = obs
   const listData = screenName === LeaderboardScreen.Cash ? leaderboardGroup : tournamentData
 
   const fetch = async () => {
-    await fetchHeader(ScreenID[screenName], LeaderboardGameType[screenName])
+    await fetchHeader(screenId[screenName], LeaderboardGameType[screenName])
   }
 
   useEffect(() => {

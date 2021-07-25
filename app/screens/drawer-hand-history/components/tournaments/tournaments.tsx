@@ -17,7 +17,7 @@ import DownArrow from '../../assets/down-arrow.svg'
 
 import { styles } from './tournaments.styles'
 
-const ScreenID = 'HandHistory.Tournament'
+const screenId = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
@@ -45,7 +45,7 @@ export const TournamentHandHistory = observer(() => {
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        await setFilter(ScreenID, FILTER_TYPE.TODAY, GAME_TYPES.TOURNAMENT)
+        await setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.TOURNAMENT)
       })()
     })
     return () => {
@@ -73,7 +73,7 @@ export const TournamentHandHistory = observer(() => {
   const onEndReached = () => {
     if (gameType === GAME_TYPES.TOURNAMENT && totalRecords[GAME_TYPES.TOURNAMENT] > tournamentGameTableHistoryList.length) {
       increaseOffset(GAME_TYPES.TOURNAMENT)
-      getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+      getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
     }
     return false
   }
@@ -81,7 +81,7 @@ export const TournamentHandHistory = observer(() => {
   const onPullToRefresh = () => {
     setIsPullToRefresh(true)
     resetOffset(GAME_TYPES.TOURNAMENT)
-    getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+    getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
   }
 
   const getItemLayout = (data, index) => {
@@ -105,7 +105,7 @@ export const TournamentHandHistory = observer(() => {
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(ScreenID, value?.name || '')}/>
+          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(screenId, value?.name || '')}/>
           <FlatList
             contentContainerStyle={styles.FlatListContainer}
             data={tournamentGameTableHistoryList}

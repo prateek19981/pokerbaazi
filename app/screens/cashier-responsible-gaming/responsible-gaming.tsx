@@ -9,7 +9,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 
-const ScreenID = 'ResponsibleGaming'
+const screenId = 'ResponsibleGaming'
 
 export interface ResponsibleGamingProps {}
 
@@ -19,12 +19,12 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.pokerBreakStore
 
   useEffect(() => {
-    getTableLimitData(ScreenID)
-    getPokerBreakData(ScreenID)
+    getTableLimitData(screenId)
+    getPokerBreakData(screenId)
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.responsibleGamingInfoHeader', 'accountApi.responsibleGamingInfoMessage')
+    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.responsibleGamingInfoHeader', 'accountApi.responsibleGamingInfoMessage')
   }
 
   return (

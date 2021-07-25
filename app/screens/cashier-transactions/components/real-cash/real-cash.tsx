@@ -11,7 +11,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { styles } from './real-cash.styles'
 
 const ANIMATION_DURATION = 250
-const ScreenID = 'RealCashMyTransaction'
+const screenId = 'RealCashMyTransaction'
 
 export interface RealCashScreenProps {}
 
@@ -46,9 +46,9 @@ export const FilterButtons: React.FunctionComponent<any> = props => {
         }
         const handleFilterButtonPress = () => {
           if (!buttons[index].check[0]) {
-            transactionTypeData.setSelectedIndex(ScreenID, index + 1)
+            transactionTypeData.setSelectedIndex(screenId, index + 1)
           } else {
-            transactionTypeData.setSelectedIndex(ScreenID, 0)
+            transactionTypeData.setSelectedIndex(screenId, 0)
           }
           buttons.map((item, i) => {
             if (i === index) {
@@ -112,13 +112,13 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
   useEffect(() => {
     if (isFocused) {
       getProfileDetails("PersonalInfo", ['personal_info'])
-      setSelectedIndex(ScreenID, 0)
+      setSelectedIndex(screenId, 0)
     }
   }, [isFocused])
 
   const otpRequest = () => {
     const payload = { 'send_for': 'revert-withdraw' }
-    requestOtp(ScreenID, payload)
+    requestOtp(screenId, payload)
   }
 
   const onRevert = (transId) => {
@@ -127,8 +127,8 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
   }
 
   const onOTPSubmit = (otp) => {
-    toggleOTPDialog(ScreenID, false)
-    revertTransaction(ScreenID, revertTransId, 'cash', otp)
+    toggleOTPDialog(screenId, false)
+    revertTransaction(screenId, revertTransId, 'cash', otp)
   }
 
   const renderItem = useCallback(({ item }) => {
@@ -176,7 +176,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
         onEndReachedThreshold={0.1}
       />
       <OtpModal
-        enabled={isOTPDialogOpen[ScreenID]}
+        enabled={isOTPDialogOpen[screenId]}
         phoneNo={personalInformation.mobile}
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}

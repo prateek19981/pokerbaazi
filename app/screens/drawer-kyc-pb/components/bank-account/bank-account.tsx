@@ -48,7 +48,7 @@ const accountConstraints = {
   },
 }
 
-const ScreenID = 'BANK_ACCOUNT'
+const screenId = 'BANK_ACCOUNT'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -94,14 +94,14 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   })
 
   const getDetails = async () => {
-    await store.UserStore.getProfileDetails(ScreenID, ['account_detail'])
+    await store.UserStore.getProfileDetails(screenId, ['account_detail'])
   }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps(screenId)
         if (kycRemainingStep === 0) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -129,8 +129,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     }
 
     setIsLoading(true)
-    await store.UserStore.postAccountDetails(ScreenID, payload)
-    await store.UserStore.getKycRemainingSteps(ScreenID)
+    await store.UserStore.postAccountDetails(screenId, payload)
+    await store.UserStore.getKycRemainingSteps(screenId)
     setIsLoading(false)
   }
 

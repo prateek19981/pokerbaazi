@@ -44,7 +44,7 @@ const rewardsStoreAddresses = [
   }
 ]
 
-const ScreenID = 'MyRewards'
+const screenId = 'MyRewards'
 
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
@@ -65,7 +65,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   // useEffect(() => {
   //   (async () => {
   //     setIsScreenLoading(true)
-  //     await fetchRewardsAddressList(ScreenID)
+  //     await fetchRewardsAddressList(screenId)
   //     setIsScreenLoading(false)
   //   })()
   //
@@ -75,7 +75,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   // }, [])
 
   const hideModal = () => {
-    toggleDialog(ScreenID, false)
+    toggleDialog(screenId, false)
   }
 
   const showModal = (modalData, modalType) => {
@@ -88,20 +88,20 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       'reward_id': modalData.productId,
       ...userAddress
     }
-    await postRewardClaimDetails(ScreenID, payload)
-    toggleDialog(ScreenID, true)
+    await postRewardClaimDetails(screenId, payload)
+    toggleDialog(screenId, true)
   }
 
   useEffect(() => {
-    if (successModalMessage[ScreenID]) {
-      showModal(successModalMessage[ScreenID], 'successModal')
+    if (successModalMessage[screenId]) {
+      showModal(successModalMessage[screenId], 'successModal')
     }
-  }, [successModalMessage[ScreenID]])
+  }, [successModalMessage[screenId]])
 
   // useEffect(() => {
   //   (async () => {
   //     setIsScreenLoading(true)
-  //     // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
+  //     // await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
   //     setIsScreenLoading(false)
   //   })()
   // }, [])
@@ -228,7 +228,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   const onRefresh = async () => {
     if (isRefreshing || isScreenLoading) return
     setIsRefreshing(true)
-    // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
+    // await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
     setIsRefreshing(false)
   }
 
@@ -284,7 +284,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         loading={isLoading}
       />
       <RewardsCommonModal
-        visible={isDialogOpen[ScreenID]}
+        visible={isDialogOpen[screenId]}
         onShowModal={showModal}
         onHideModal={hideModal}
         type={modalType}

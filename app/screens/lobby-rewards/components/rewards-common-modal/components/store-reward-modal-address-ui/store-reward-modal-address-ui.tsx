@@ -77,7 +77,7 @@ const addressConstraints = {
   },
 }
 
-const ScreenID = 'ADDRESS'
+const screenId = 'ADDRESS'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -111,7 +111,7 @@ export const StoreRewardModalAddressUI: React.FunctionComponent<StoreRewardModal
   useEffect(() => {
     (async () => {
       setIsStatesLoading(true)
-      await fetchRewardsStoreAddressModalStates(ScreenID)
+      await fetchRewardsStoreAddressModalStates(screenId)
       setIsStatesLoading(false)
     })()
   }, [])

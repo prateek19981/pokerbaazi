@@ -20,7 +20,7 @@ export interface AddressProofScreenProps {
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }
 
-const ScreenID = 'KycPB'
+const screenId = 'KycPB'
 
 const CODE_LENGTH = { min: 10, max: 15 }
 
@@ -109,14 +109,14 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   const pickerItems = kycRemainingSteps.addressDocuments
 
   const getDetails = async () => {
-    await getProfileDetails(ScreenID, ['address_proof'])
+    await getProfileDetails(screenId, ['address_proof'])
   }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await getKycRemainingSteps(screenId)
         if (kycRemainingStep === 2) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -219,7 +219,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     }
 
     setIsLoading(true)
-    await processKycDetails(ScreenID, payload)
+    await processKycDetails(screenId, payload)
     setIsLoading(false)
 
   }

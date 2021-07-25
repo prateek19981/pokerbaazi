@@ -8,10 +8,9 @@ import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
-import { Device, trackCustomEvent } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEvent, trackCustomEventHansel } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { Hansel } from '@services'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -45,7 +44,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    Hansel.trackEvent('profile_menu_press', { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
+    trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
     await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
     if (onUserAvatarPress) {
       onUserAvatarPress()

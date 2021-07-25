@@ -10,7 +10,7 @@ import { Device } from '@utils'
 import { styles } from './cash-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
-const ScreenID = 'ResponsibleGaming.CashLimit'
+const screenId = 'ResponsibleGaming.CashLimit'
 
 interface CashLimitProps {}
 
@@ -33,11 +33,11 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   const items = cashLimitOptionList.map(({ label, value }) => ({ label, value }))
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
-    label && updateSelectedOption(ScreenID, { label, value })
+    label && updateSelectedOption(screenId, { label, value })
   }, [])
 
   const onSetLimit = () => {
-    postCashLimitData(ScreenID)
+    postCashLimitData(screenId)
   }
 
   const isButtonDiabled = defaultOption.value === selectedOption.value

@@ -8,7 +8,7 @@ import { List } from '../'
 
 import { useStores } from '@models'
 
-const ScreenID = 'TabCurrentTickets'
+const screenId = 'TabCurrentTickets'
 
 export interface TabCurrentTicketsProps {}
 
@@ -30,7 +30,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   }, [isLoading])
 
   const fetch = useCallback(async (tab = 'upcoming', offset = 0) => {
-    await getUserTickets(ScreenID, tab, offset)
+    await getUserTickets(screenId, tab, offset)
   }, [])
 
   useEffect(() => {

@@ -17,7 +17,7 @@ export interface UserNotificationsProps { }
 
 const ITEM_HEIGHT = 113
 
-const ScreenID = 'UserNotifications'
+const screenId = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const store = useStores()
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = store.UserNotificationsStore
@@ -27,15 +27,15 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const ref = useRef({ offset: 0 }).current
 
-  const fetchNotifications = async (ScreenID, offset = 0, limit = 10) => {
-    await getNotifications(ScreenID, offset, limit)
+  const fetchNotifications = async (screenId, offset = 0, limit = 10) => {
+    await getNotifications(screenId, offset, limit)
   }
 
   useEffect(() => {
     (async () => {
       setInitialLoader(true)
       setIsMarked(false)
-      await fetchNotifications(ScreenID)
+      await fetchNotifications(screenId)
       setInitialLoader(false)
     })()
   }, [])
@@ -52,7 +52,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
           dataList.push(notificationUserId)
       })
       setIsMarked(true)
-      markNotificationRead(ScreenID, dataList)
+      markNotificationRead(screenId, dataList)
     }
   }, [isLoading])
 
@@ -89,7 +89,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const clearAllNotifications = () => {
     if (notifications.length > 0) {
       showDialog(
-        ScreenID,
+        screenId,
         DIALOG_STATE.REQUESTED,
         'accountApi.clearNotificationHeader',
         'accountApi.clearNotificationConfirmationMessage',
@@ -103,7 +103,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
       )
     } else {
       showDialog(
-        ScreenID,
+        screenId,
         DIALOG_STATE.FAILURE,
         'accountApi.clearNotificationHeader',
         'accountApi.clearNotificationNoNotification',
@@ -125,7 +125,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     setIsRefreshing(true)
     setIsMarked(false)
     ref.offset = 0
-    await fetchNotifications(ScreenID, ref.offset)
+    await fetchNotifications(screenId, ref.offset)
     setIsRefreshing(false)
   }
 
@@ -143,7 +143,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     if (totalRecords > notifications.length) {
       ref.offset = ref.offset + 1
       setIsScrollLoading(true)
-      await fetchNotifications(ScreenID, ref.offset)
+      await fetchNotifications(screenId, ref.offset)
       setIsScrollLoading(false)
     }
   }

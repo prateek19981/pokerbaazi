@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Device } from '../../utils/device'
 
-const ScreenID = 'KYCDetailsModal'
+const screenId = 'KYCDetailsModal'
 
 export interface DrawerKycDetailsModalProps {
 }
@@ -41,7 +41,7 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getProfileDetails(ScreenID, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+        await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
         setIsLoadingProfileDetails(false)
       })()
     })

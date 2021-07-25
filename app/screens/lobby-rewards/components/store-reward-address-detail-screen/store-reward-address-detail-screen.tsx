@@ -3,17 +3,7 @@ import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 're
 import { styles } from './store-reward-address-detail-screen.styles'
 import { colors, Icon } from '@theme'
 
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CheckBox,
-  CustomPicker,
-  LoadProgress,
-  PickerText,
-  ScreenHeader,
-  CustomSafeAreaView
-} from '@components'
+import { BetterInput, Button, CardView, CheckBox, CustomPicker, LoadProgress, PickerText, ScreenHeader } from '@components'
 import { ScrollView, validate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -122,7 +112,7 @@ const addressConstraints = {
   },
 }
 
-const ScreenID = 'ADDRESS'
+const screenId = 'ADDRESS'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -162,7 +152,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
   useEffect(() => {
     (async () => {
       setIsStatesLoading(true)
-      await fetchRewardsStoreAddressModalStates(ScreenID)
+      await fetchRewardsStoreAddressModalStates(screenId)
       setIsStatesLoading(false)
     })()
   }, [])

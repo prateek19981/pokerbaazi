@@ -17,7 +17,7 @@ export interface StoreRewardAddressScreenProps {
   }
 }
 
-const ScreenID = 'StoreRewardAddressScreen'
+const screenId = 'StoreRewardAddressScreen'
 
 export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddressScreenProps> = observer((props) => {
 
@@ -33,7 +33,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
   useEffect(() => {
     (async () => {
       setIsScreenLoading(true)
-      await fetchRewardsAddressList(ScreenID)
+      await fetchRewardsAddressList(screenId)
       setIsScreenLoading(false)
     })()
 
@@ -43,7 +43,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
   }, [])
 
   const hideModal = () => {
-    toggleDialog(ScreenID, false)
+    toggleDialog(screenId, false)
   }
 
   const showModal = (modalData, modalType) => {
@@ -61,15 +61,15 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
       'reward_id': modalData.productId,
       ...userAddress
     }
-    await postRewardClaimDetails(ScreenID, payload)
-    toggleDialog(ScreenID, true)
+    await postRewardClaimDetails(screenId, payload)
+    toggleDialog(screenId, true)
   }
 
   useEffect(() => {
-    if (successModalMessage[ScreenID]) {
-      showModal(successModalMessage[ScreenID], 'successModal')
+    if (successModalMessage[screenId]) {
+      showModal(successModalMessage[screenId], 'successModal')
     }
-  }, [successModalMessage[ScreenID]])
+  }, [successModalMessage[screenId]])
 
   console.log("Default", defaultOrAnyAvailableAddress)
 
@@ -167,7 +167,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
         /></>}
       </View>
       <RewardsCommonModal
-        visible={isDialogOpen[ScreenID]}
+        visible={isDialogOpen[screenId]}
         onShowModal={showModal}
         onHideModal={hideModal}
         type={modalType}

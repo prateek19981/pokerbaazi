@@ -9,6 +9,7 @@ import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
+import { trackCustomEventHansel } from '@utils'
 
 const UserStore = types
   .model('UserDetailsStore', {

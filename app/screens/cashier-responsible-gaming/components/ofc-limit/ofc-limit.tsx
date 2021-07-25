@@ -8,7 +8,7 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
-const ScreenID = 'ResponsibleGaming.OfcLimit'
+const screenId = 'ResponsibleGaming.OfcLimit'
 
 interface OFCLimitProps {}
 
@@ -31,10 +31,10 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
 
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
-    label && updateSelectedOption(ScreenID, { label, value })
+    label && updateSelectedOption(screenId, { label, value })
   }, [])
 
-  const onSetLimit = () => { postOFCLimitData(ScreenID) }
+  const onSetLimit = () => { postOFCLimitData(screenId) }
 
   return (
     <>

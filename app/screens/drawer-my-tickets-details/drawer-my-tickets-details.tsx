@@ -18,7 +18,7 @@ interface DrawerMyTicketsDetailsProps {
   }
 }
 
-const ScreenID = 'DrawerMyTicketsDetails'
+const screenId = 'DrawerMyTicketsDetails'
 
 export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDetailsProps> = observer((props) => {
   // Pull in one of our MST stores
@@ -34,7 +34,7 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
   const [isLoading, setIsLoading] = useState(true)
 
   const fetch = () => {
-    // await getUserTickets(ScreenID, 'upcoming', 0)
+    // await getUserTickets(screenId, 'upcoming', 0)
     const { tickets } = getTicketDataById(tournamentKey)
     setTicketsData(tickets)
   }

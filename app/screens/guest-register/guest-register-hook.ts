@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
-import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType } from '@utils'
+import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 
-import {
-  DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE,
-  USER_ALREADY_EXIST,
-} from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE, USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 
 export const useRegisterHook = () => {
@@ -53,6 +50,7 @@ export const useRegisterHook = () => {
 
   useEffect(() => {
     if (apiError) {
+      trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
       if ('errCode' in apiError && apiError.errCode === USER_ALREADY_EXIST.errCode) {
         if (apiError.data && apiError.data.length !== 0) {
           const error = {}
