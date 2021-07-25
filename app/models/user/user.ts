@@ -9,109 +9,136 @@ import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
-import { trackCustomEventHansel } from '@utils'
+import { updateUserProfileHansel, USER_PROFILE } from '@utils'
+
+const initialState = {
+  personalInformation: {
+    email: '',
+    emailVerified: 0,
+    mobile: 0,
+    firstName: '',
+    lastName: '',
+    dateOfBirth: '',
+    gender: '',
+    docUpdatedDate: '',
+    facebookId: '',
+    googleId: '',
+    avatarImg: 1
+  },
+  addressProof: {
+    documents: {
+      documentType: '',
+      documentNumber: 0,
+      verificationStatus: 0,
+      docUpdatedDate: '',
+    },
+    address: {
+      addressFirst: '',
+      addressSecond: '',
+      city: '',
+      state: '',
+      country: '',
+      pinCode: '',
+      verificationStatus: 0,
+      docUpdatedDate: '',
+    },
+  },
+  panCard: {
+    panNumber: '',
+    verificationStatus: 0,
+    docUpdatedDate: '',
+  },
+  account: {
+    accountHolderName: '',
+    accountType: '',
+    accountNumber: '',
+    verificationStatus: '',
+    bankName: '',
+    branchName: '',
+    ifscCode: '',
+    docUpdatedDate: '',
+  },
+  kycUrl: {
+    url: '',
+    expiredOn: '',
+    message: ''
+  },
+  kycStatus: true,
+  kycRemainingSteps: {
+    kycRemainingStep: 0,
+    kycStepStatus: '',
+    docDetails: {
+      address: {
+        documentNumber: '',
+        documentSubType: '',
+        documentStatus: '',
+        documentComment: ''
+      },
+      pan: {
+        documentNumber: '',
+        documentStatus: '',
+        documentComment: ''
+      },
+      bankDetails: {
+        accountNumber: '',
+        ifscCode: '',
+        documentStatus: '',
+        documentComment: ''
+      }
+    },
+    message: '',
+    invoidFail: false,
+    activeMethod: '',
+    addressDocuments: []
+  },
+  totalCoins: '',
+  supportedDocuments: [],
+  isLoadingProfileDetails: true,
+  isLoadingKYCDetails: false,
+  isUpdatingProfileDetails: false,
+  isLoadingCoinsEnquiry: false,
+  kycSteps: [
+    { title: 'Address', status: 'pending' },
+    { title: 'PAN Card', status: 'pending-next' },
+    { title: 'Bank Account', status: 'pending-next' },
+  ],
+  kycButton: KYC_BUTTON.START,
+}
+
+const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 const UserStore = types
   .model('UserDetailsStore', {
   })
   .extend(withEnvironment)
   .extend(withRootStore)
-  .volatile(() => ({
-    personalInformation: {
-      email: '',
-      emailVerified: 0,
-      mobile: 0,
-      firstName: '',
-      lastName: '',
-      dateOfBirth: '',
-      gender: '',
-      docUpdatedDate: '',
-      facebookId: '',
-      googleId: '',
-      avatarImg: 1
+  .volatile(() => initialState)
+  .actions(self => ({
+    /**
+     *
+     * Updates the model based on the data received in account-api-invokes response
+     */
+    updateUserDetail: (data) => {
+      const { personalInformation, addressProof, panCard, account, supportedDocuments } = data
+
+      if (personalInformation) {
+        self.personalInformation = personalInformation
+      }
+      if (addressProof) {
+        self.addressProof = addressProof
+      }
+      if (panCard) {
+        self.panCard = panCard
+      }
+      if (account) {
+        self.account = account
+      }
+      if (supportedDocuments) {
+        self.supportedDocuments = supportedDocuments
+      }
     },
-    addressProof: {
-      documents: {
-        documentType: '',
-        documentNumber: 0,
-        verificationStatus: 0,
-        docUpdatedDate: '',
-      },
-      address: {
-        addressFirst: '',
-        addressSecond: '',
-        city: '',
-        state: '',
-        country: '',
-        pinCode: '',
-        verificationStatus: 0,
-        docUpdatedDate: '',
-      },
-    },
-    panCard: {
-      panNumber: '',
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
-    account: {
-      accountHolderName: '',
-      accountType: '',
-      accountNumber: '',
-      verificationStatus: '',
-      bankName: '',
-      branchName: '',
-      ifscCode: '',
-      docUpdatedDate: '',
-    },
-    kycUrl: {
-      url: '',
-      expiredOn: '',
-      message: ''
-    },
-    kycStatus: true,
-    kycRemainingSteps: {
-      kycRemainingStep: 0,
-      kycStepStatus: '',
-      docDetails: {
-        address: {
-          documentNumber: '',
-          documentSubType: '',
-          documentStatus: '',
-          documentComment: ''
-        },
-        pan: {
-          documentNumber: '',
-          documentStatus: '',
-          documentComment: ''
-        },
-        bankDetails: {
-          accountNumber: '',
-          ifscCode: '',
-          documentStatus: '',
-          documentComment: ''
-        }
-      },
-      message: '',
-      invoidFail: false,
-      activeMethod: '',
-      addressDocuments: []
-    },
-    totalCoins: '',
-    supportedDocuments: [],
-    isLoadingProfileDetails: true,
-    isLoadingKYCDetails: false,
-    isUpdatingProfileDetails: false,
-    isLoadingCoinsEnquiry: false,
-    kycSteps: [
-      { title: 'Address', status: 'pending' },
-      { title: 'PAN Card', status: 'pending-next' },
-      { title: 'Bank Account', status: 'pending-next' },
-    ],
-    kycButton: KYC_BUTTON.START,
-  }))
-  .actions((self) => {
-    const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
-    const updateKycSteps = (docDetails, kycRemainingStep) => {
+
+    updateKycSteps: (docDetails, kycRemainingStep) => {
       const steps = [...self.kycSteps]
       const { address, pan, bank } = KycStep
       let button = KYC_BUTTON.START
@@ -145,48 +172,36 @@ const UserStore = types
         button = KYC_BUTTON.COMPLETE
       }
       self.kycButton = button
-    }
+    },
 
     /**
-     *
-     * Updates the model based on the data received in account-api-invokes response
-     */
-    const updateUserDetail = (data) => {
-      const {
-        personalInformation,
-        addressProof,
-        panCard,
-        account,
-        supportedDocuments,
-      } = data
-      if (personalInformation) {
-        self.personalInformation = personalInformation
+     * remove url before each fetch request
+     * **/
+    resetUrl: () => {
+      self.kycUrl = {
+        url: '',
+        expiredOn: '',
+        message: ''
       }
-      if (addressProof) {
-        self.addressProof = addressProof
-      }
-      if (panCard) {
-        self.panCard = panCard
-      }
-      if (account) {
-        self.account = account
-      }
-      if (supportedDocuments) {
-        self.supportedDocuments = supportedDocuments
-      }
+    },
+
+    resetData: () => {
+      self.isLoadingProfileDetails = true
     }
 
+  }))
+  .actions(self => ({
     /**
      *  Fetches user personal info along with other profile screen data
      */
-    const getProfileDetails = flow(function* (screenId: string, details: Array<string>) {
+    getProfileDetails: flow(function* (screenId: string, details: Array<string>) {
       try {
         self.isLoadingProfileDetails = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const params = { key: 'info_params', value: details }
         const data = yield Api.getProfileDetails(params)
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
-        updateUserDetail(data.msg)
+        self.updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
         return data.msg
       } catch (error) {
@@ -199,17 +214,21 @@ const UserStore = types
         Sentry.log(`Get user profile details: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    })
+    }),
 
-    const getKycRemainingSteps = flow(function* (screenId: string) {
+    getKycRemainingSteps: flow(function* (screenId: string) {
       try {
         self.isLoadingKYCDetails = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
         const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
+
+        const hanselProfilePayload: any = {}
+        hanselProfilePayload[USER_PROFILE.KYC_STATUS] = kycRemainingStep === 0 ? 'DONE' : 'NOT DONE'
+        updateUserProfileHansel(hanselProfilePayload)
+
         self.kycRemainingSteps = {
           ...self.kycRemainingSteps,
           kycRemainingStep,
@@ -221,7 +240,7 @@ const UserStore = types
           message,
         }
 
-        updateKycSteps(docDetails, kycRemainingStep)
+        self.updateKycSteps(docDetails, kycRemainingStep)
         return self.kycRemainingSteps
 
       } catch (error) {
@@ -237,11 +256,12 @@ const UserStore = types
       }
       return null
     })
-
+  }))
+  .actions(self => ({
     /**
      *  fetches user personal info along with other profile screen data
      */
-    const getKycUrl = flow(function* (screenId: string) {
+    getKycUrl: flow(function* (screenId: string) {
       try {
         self.isLoadingProfileDetails = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
@@ -277,10 +297,10 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
-    })
+    }),
 
     /** account-api-invokes call for withdraw money */
-    const postKycVerifyEmailOtp = flow(function* (screenId: string, otp: number, callback: Function) {
+    postKycVerifyEmailOtp: flow(function* (screenId: string, otp: number, callback: Function) {
       const payload = {
         'otp': otp,
       }
@@ -289,7 +309,7 @@ const UserStore = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
-        yield getKycRemainingSteps(screenId)
+        yield self.getKycRemainingSteps(screenId)
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.successEmailVerified' })
       } catch (err) {
@@ -314,18 +334,18 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
-    })
+    }),
 
     /**
      *  Update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, payload: object, setAvatar?: Function) {
+    updateProfileDetails: flow(function* (screenId: string, payload: object, setAvatar?: Function) {
       try {
         self.isUpdatingProfileDetails = true
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
 
         yield Api.postProfileDetails(payload)
-        const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
+        const profileDetails = yield self.getProfileDetails(screenId, ['personal_info'])
 
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
@@ -363,16 +383,16 @@ const UserStore = types
         Sentry.log(`Updated user profile details: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    })
+    }),
 
     /**
      *  Update user email address
      */
-    const updateEmail = flow(function* (screenId: string, email: string) {
+    updateEmail: flow(function* (screenId: string, email: string) {
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postProfileDetails({ email })
-        yield getProfileDetails(screenId, ['personal_info'])
+        yield self.getProfileDetails(screenId, ['personal_info'])
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
@@ -398,12 +418,12 @@ const UserStore = types
         }
         return false
       }
-    })
+    }),
 
     /**
      *  Update user account info
      */
-    const postAccountDetails = flow(function* (screenId: string, payload: object) {
+    postAccountDetails: flow(function* (screenId: string, payload: object) {
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postAccountDetails(payload)
@@ -434,12 +454,12 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
-    })
+    }),
 
     /**
      *  Update user account info
      */
-    const postDocDetails = flow(function* (screenId: string, payload: object) {
+    postDocDetails: flow(function* (screenId: string, payload: object) {
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postDocDetails(payload)
@@ -470,12 +490,12 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
-    })
+    }),
 
     /**
      *  Update kyc info
      */
-    const processKycDetails = flow(function* (screenId: string, payload: any) {
+    processKycDetails: flow(function* (screenId: string, payload: any) {
       try {
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
 
@@ -496,7 +516,7 @@ const UserStore = types
 
         yield Api.postDocDetails(payload.verifyPayload)
 
-        yield getKycRemainingSteps(screenId)
+        yield self.getKycRemainingSteps(screenId)
       } catch (error) {
         const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422117]
         const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075, 422122]
@@ -524,9 +544,9 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
-    })
+    }),
 
-    const postUserCoinSummary = flow(function* (screenId: string, startDate: string, endDate: string) {
+    postUserCoinSummary: flow(function* (screenId: string, startDate: string, endDate: string) {
       try {
         self.isLoadingCoinsEnquiry = true
         const params = [
@@ -555,39 +575,8 @@ const UserStore = types
             error: 'accountApi.userCoinEnquiry',
           })
         }
-
       }
-    })
-
-    /**
-     * remove url before each fetch request
-     * **/
-    const resetUrl = () => {
-      self.kycUrl = {
-        url: '',
-        expiredOn: '',
-        message: ''
-      }
-    }
-
-    const resetData = () => {
-      self.isLoadingProfileDetails = true
-    }
-
-    return {
-      getProfileDetails,
-      getKycRemainingSteps,
-      getKycUrl,
-      updateProfileDetails,
-      postKycVerifyEmailOtp,
-      postAccountDetails,
-      postDocDetails,
-      postUserCoinSummary,
-      processKycDetails,
-      resetData,
-      resetUrl,
-      updateEmail,
-    }
-  })
+    }),
+  }))
 
 export default UserStore

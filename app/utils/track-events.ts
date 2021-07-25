@@ -22,6 +22,12 @@ export const TRACK_EVENTS = {
   PROFILE_MENU_PRESS: 'profile_menu_press',
 }
 
+export const USER_PROFILE = {
+  USER_ID: 'user_id',
+  USER_NAME: 'user_name',
+  KYC_STATUS: 'kyx_status',
+}
+
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -354,6 +360,10 @@ const trackScreenViewHansel = async (screenView: string) => {
 
 export const trackCustomEventHansel = (eventName: string, eventData: any) => {
   Hansel.trackEvent(eventName, eventData)
+}
+
+export const updateUserProfileHansel = (profilePayload: any) => {
+  Hansel.updateUserProfile(profilePayload)
 }
 
 export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {

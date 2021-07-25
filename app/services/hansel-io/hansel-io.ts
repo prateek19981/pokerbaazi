@@ -9,8 +9,12 @@ export const Hansel = {
     SmartechSDK.login(String(identity))
   },
 
-  logoutAndClearUserIdentity: (isLougoutClearIdentity = true) => {
-    SmartechSDK.logoutAndClearUserIdentity(isLougoutClearIdentity)
+  updateUserProfile: (profilePayload: any) => {
+    SmartechSDK.updateUserProfile(profilePayload)
+  },
+
+  logoutAndClearUserIdentity: (isLogoutClearIdentity = true) => {
+    SmartechSDK.logoutAndClearUserIdentity(isLogoutClearIdentity)
   },
 
   trackEvent: (eventName: string, hanselProperties: any) => {
