@@ -1,15 +1,15 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    justifyContent: 'flex-end'
   } as ViewStyle,
 
   AddressContainer: {
     backgroundColor: colors.palette.white,
-    minHeight: 192,
+    // minHeight: 192,
     marginTop: 16,
     marginHorizontal: 16,
     borderRadius: 6,
@@ -67,7 +67,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MobileContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginBottom: 39
   } as ViewStyle,
 
   MobileText: {
@@ -91,7 +92,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChangeAddressButtonContainer: {
-    marginTop: 39
+    // marginTop: 39
   } as ViewStyle,
 
   ChangeAddressButton: {
@@ -210,9 +211,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    // marginTop: 39,
-    // justifyContent: 'flex-end'
-    marginBottom: 21
+    height: Device.insetBottom ? 76 : 56,
   } as ViewStyle,
 
   ContinueButton: {

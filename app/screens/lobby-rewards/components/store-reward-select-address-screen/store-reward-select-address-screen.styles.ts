@@ -1,10 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    justifyContent: 'flex-end'
   } as ViewStyle,
 
   AddNewAddressButtonContainer: {
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContentContainer: {
-    flex: 1
+    flexGrow: 1
   } as ViewStyle,
 
   ListHeader: {
@@ -196,10 +196,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    // marginTop: 10,
-    // justifyContent: 'flex-end',
+    height: Device.insetBottom ? 76 : 56,
     marginHorizontal: 16,
-    marginBottom: 21
   } as ViewStyle,
 
   ContinueButton: {

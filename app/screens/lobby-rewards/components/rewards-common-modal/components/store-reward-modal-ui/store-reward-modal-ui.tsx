@@ -1,12 +1,10 @@
 import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
 import { colors, Icon } from '@theme'
 import { Button, CustomImage } from '@components'
 import { images } from '@utils'
-import { useStores } from '@models'
 
 import { styles } from './store-reward-modal-ui.styles'
 
@@ -23,13 +21,10 @@ interface StoreRewardModalUIProps {
   isLoading?: boolean
 }
 
-export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps> = observer((props) => {
+export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps> = (props) => {
 
   const { header, subHeader = '', costHeading, rewardPoints, note, tournamentName, tournamentDate, crossIconHandler, isLoading } = props
   const buttons = props.buttons || []
-
-  // const rootStore = useStores()
-  // const { isLoading } = rootStore.MyRewardStore
 
   const closeModal = () => {
     crossIconHandler(false)
@@ -88,4 +83,4 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
       </View>
     </View>
   )
-})
+}

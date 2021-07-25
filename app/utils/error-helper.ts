@@ -39,10 +39,10 @@ const Messages = {
     "message": "You have entered a wrong OTP"
   },
   '422125': {
-    message: 'Referral benefit can not be provided since referrer and referee  are signing up from the same device',
+    message: 'Referral benefit can not be provided since referrer and referee are signing up from the same device',
   },
   '422126': {
-    message: 'Referral benefit will be provided only to the 1st account created in a device',
+    message: 'Referral bonus is already availed on this device',
   },
   '401009': {
     message: 'Only 2 signups allowed in a device every 24 hours',

@@ -3,8 +3,8 @@ import { View, Text, FlatList, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-select-address-screen.styles'
-import { Button, CardView, CheckBox, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { Device, images } from '@utils'
+import { Button, CardView, CheckBox, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { images, isEmpty } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/core'
@@ -49,18 +49,30 @@ const ScreenID = 'MyRewards'
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const [isScreenLoading, setIsScreenLoading] = useState(true)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isScreenLoading, setIsScreenLoading] = useState(false)
   const animatedValue = useRef([]).current
 
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, resetAddress, defaultAddress, defaultOrAnyAvailableAddress, otherAddresses } = rootStore.MyRewardStore
+  const [currentIndex, setCurrentIndex] = useState(defaultOrAnyAvailableAddress.isDefault ? 0 : null)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
 
   const { modalData } = props.route?.params
 
   const navigation = useNavigation()
+
+  // useEffect(() => {
+  //   (async () => {
+  //     setIsScreenLoading(true)
+  //     await fetchRewardsAddressList(ScreenID)
+  //     setIsScreenLoading(false)
+  //   })()
+  //
+  //   return () => {
+  //     resetAddress()
+  //   }
+  // }, [])
 
   const hideModal = () => {
     toggleDialog(ScreenID, false)
@@ -72,7 +84,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   }
 
   const onSubmit = async (userAddress) => {
-
     const payload = {
       'reward_id': modalData.productId,
       ...userAddress
@@ -87,13 +98,13 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     }
   }, [successModalMessage[ScreenID]])
 
-  useEffect(() => {
-    (async () => {
-      setIsScreenLoading(true)
-      // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
-      setIsScreenLoading(false)
-    })()
-  }, [])
+  // useEffect(() => {
+  //   (async () => {
+  //     setIsScreenLoading(true)
+  //     // await fetchRewardsStoreProducts(ScreenID, filterRef.selectedFilter, 0)
+  //     setIsScreenLoading(false)
+  //   })()
+  // }, [])
 
   const renderItem = useCallback(({ item, index }) => {
 
@@ -165,10 +176,23 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       )
     }
 
+    const getCombinedAddress = (addressObj) => {
+      const addressFields = [
+        'addressLine1', 'addressLine2', 'city', 'state', 'pinCode'
+      ]
+      let combinedAddress = ''
+      for (const obj in addressObj) {
+        if (addressFields.includes(obj) && addressObj[obj]) {
+          combinedAddress = combinedAddress.concat(addressObj[obj], ' ')
+        }
+      }
+      return combinedAddress
+    }
+
     return (
       <>
-        {getOtherAddressHeader(index)}
-        <CardView style={[styles.CheckBoxAddressContainer, { marginTop: index <= 1 ? 6 : 16 }]}>
+        {!isEmpty(defaultAddress) ? getOtherAddressHeader(index) : null}
+        <CardView style={[styles.CheckBoxAddressContainer, { marginTop: index <= 1 ? 6 : 16 }]} isTouchable={true} onPress={() => cardToggleHandler(index)}>
           <CheckBox
             checkedIcon={<Icon name={'radio-checked'} size={15} color={colors.palette.green11} />}
             uncheckedIcon={<Icon name={'radio-unchecked'} size={15} color={colors.palette.blackFF} />}
@@ -186,13 +210,13 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
                 {item.addressTag ? <Text style={styles.DefaultText}>{`( ${item.addressTag} )`}</Text> : null}
               </View>
               <View style={styles.AddressTagContainer}>
-                <Text style={styles.AddressTag}>{item.addressType}</Text>
+                <Text style={styles.AddressTag}>{item.addressLabel}</Text>
               </View>
             </View>
-            <Text style={styles.Address}>{item.address}</Text>
+            <Text style={styles.Address}>{getCombinedAddress(item)}</Text>
             <View style={styles.MobileContainer}>
               <Text style={styles.MobileText}>Mobile: </Text>
-              <Text style={styles.MobileNo}>{item.mobileNo}</Text>
+              <Text style={styles.MobileNo}>{item.mobile}</Text>
             </View>
             <AnimatedBox/>
           </View>
@@ -211,7 +235,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   const listHeaderComponent = () => {
     return (
       <View style={styles.ListHeader}>
-        <Text style={styles.ListHeaderText}>DEFAULT ADDRESS</Text>
+        <Text style={styles.ListHeaderText}>{isEmpty(defaultAddress) ? 'ADDRESS' : 'DEFAULT ADDRESS'}</Text>
       </View>
     )
   }
@@ -226,7 +250,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   )
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.Container}>
       <ScreenHeader
         title={'Select Address'}
       />
@@ -239,19 +263,17 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         // @ts-ignore
         onPress={() => navigation.navigate('StoreRewardAddressDetailScreen', {})}
       />
-
       {isScreenLoading ? <LoadProgress visible={true}/> : <FlatList
         style={styles.ListContainer}
         contentContainerStyle={styles.ListContentContainer}
-        keyExtractor={() => Math.random().toString()}
-        data={rewardsStoreAddresses}
+        keyExtractor={(item) => item.addressId}
+        data={[defaultOrAnyAvailableAddress, ...otherAddresses].filter(value => Object.keys(value).length !== 0)}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListHeaderComponent={listHeaderComponent}
         ListEmptyComponent={listEmptyComponent}
       />}
-
       <Button
         title={'CONTINUE'}
         type="solid"
@@ -268,6 +290,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         type={modalType}
         claimData={data}
       />
-    </CustomSafeAreaView>
+    </View>
   )
 })
