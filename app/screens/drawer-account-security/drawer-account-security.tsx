@@ -12,7 +12,7 @@ import { images } from '@utils'
 
 import { useStores } from '@models'
 
-const ScreenID = 'DrawerAccountSecurity'
+const screenId = 'DrawerAccountSecurity'
 
 export interface DrawerAccountSecurityProps {
   route?: {
@@ -47,16 +47,16 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const { passwordStatus } = props.route?.params
 
   useEffect(() => {
-    if (isOTPDialogOpen[ScreenID]) {
-      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    if (isOTPDialogOpen[screenId]) {
+      setIsDialogOpen(isOTPDialogOpen[screenId])
     }
-  }, [isOTPDialogOpen[ScreenID]])
+  }, [isOTPDialogOpen[screenId]])
 
   useEffect(() => {
     (async () => {
       setIsLoadingTwoStepStatus(true)
-      await getProfileDetails(ScreenID, ['personal_info'])
-      await getTwoStepVerificationStatus(ScreenID)
+      await getProfileDetails(screenId, ['personal_info'])
+      await getTwoStepVerificationStatus(screenId)
       setIsLoadingTwoStepStatus(false)
     })()
   }, [])
@@ -64,7 +64,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const onToggleSwitchHandler = async () => {
     setIsLoading(true)
     const payload = { 'send_for': '2fa' }
-    await requestOtp(ScreenID, payload)
+    await requestOtp(screenId, payload)
     setIsLoading(false)
   }
 
@@ -74,8 +74,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
       'otp': otp,
       'status': twoStepStatus !== 2
     }
-    otp && await updateTwoStepVerificationStatus(ScreenID, payload, () => {
-      toggleOTPDialog(ScreenID, false)
+    otp && await updateTwoStepVerificationStatus(screenId, payload, () => {
+      toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })
     setIsLoading(false)
@@ -83,11 +83,11 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const onResendHandler = () => {
     const payload = { 'send_for': '2fa' }
-    requestOtp(ScreenID, payload)
+    requestOtp(screenId, payload)
   }
 
   const onCloseHandler = () => {
-    toggleOTPDialog(ScreenID, false)
+    toggleOTPDialog(screenId, false)
     setIsDialogOpen(false)
   }
 

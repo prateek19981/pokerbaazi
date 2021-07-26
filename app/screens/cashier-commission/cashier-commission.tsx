@@ -15,7 +15,7 @@ import TDSIcon from './assets/tds-icon.svg'
 
 export interface CashierCommissionProps {}
 
-const ScreenID = 'Cashier.Commission'
+const screenId = 'Cashier.Commission'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer(() => {
@@ -64,13 +64,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   } = tdsStore
 
   const updateCashierData = () => {
-    getCashierData(ScreenID)
+    getCashierData(screenId)
   }
 
   const openTransferConfirmDialog = () => {
     toggleTransferConfirmDialog(false)
     showDialog(
-      ScreenID, DIALOG_STATE.FAILURE,
+      screenId, DIALOG_STATE.FAILURE,
       'accountApi.commissionTransferConfirmHeader',
       'accountApi.commissionTransferConfirmMessage',
       null,
@@ -78,7 +78,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         {
           actionText: 'OKAY',
           action: () => {
-            withdrawMoney(ScreenID, '', true, isTransferring.current)
+            withdrawMoney(screenId, '', true, isTransferring.current)
           },
         },
         {
@@ -93,16 +93,16 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     Keyboard.dismiss()
     isTransferring.current = !isWithdraw
     await updateAmountToWithDraw(withdrawalAmount)
-    await postWithdrawAmount(ScreenID, true, isTransferring.current)
+    await postWithdrawAmount(screenId, true, isTransferring.current)
   }
 
   const onOTPSubmit = (otp) => {
-    otp && withdrawMoney(ScreenID, otp, true, isTransferring.current)
+    otp && withdrawMoney(screenId, otp, true, isTransferring.current)
   }
 
   const otpRequest = () => {
     const payload = { 'send_for': 'withdraw' }
-    !sendingOTP && requestOtp(ScreenID, payload)
+    !sendingOTP && requestOtp(screenId, payload)
   }
 
   useEffect(() => {
@@ -127,7 +127,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
-      showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
+      showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
     }
   }, [isAmountTransferred])
 
@@ -223,12 +223,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           </View>
         </ScrollView>}
       <OtpModal
-        enabled={isOTPDialogOpen[ScreenID]}
+        enabled={isOTPDialogOpen[screenId]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => { toggleOTPDialog(ScreenID, false) }}
+        onClose={() => { toggleOTPDialog(screenId, false) }}
         isIncorrectOtp={otpError}
       />
       <TdsDialog

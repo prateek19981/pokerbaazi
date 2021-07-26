@@ -8,7 +8,7 @@ import { INVALID_TOKEN, OTP_VALIDATION, PASSWORD_VALIDATION } from '../../servic
 import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { useChangePassword } from '../../services/firebase-oauth/react-hooks/change-password'
 
-const ScreenID = 'ChangePassword'
+const screenId = 'ChangePassword'
 export const useUpdatePassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const { apiError, apiStatus, setCreds } = useChangePassword()
@@ -22,11 +22,11 @@ export const useUpdatePassword = () => {
       if (apiStatus) {
         if (typeof apiStatus === 'boolean') {
           addSnackbar(translate('accountApi.changePasswordSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM)
-          toggleOTPDialog(ScreenID, false)
+          toggleOTPDialog(screenId, false)
           setTimeout(() => rootStore.AuthStore.logout(), 500)
           if (!unmounted) setLoading(false)
         } else {
-          toggleOTPDialog(ScreenID, false)
+          toggleOTPDialog(screenId, false)
           setLoading(false)
           addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         }
@@ -58,7 +58,7 @@ export const useUpdatePassword = () => {
         return
       } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
         addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        toggleOTPDialog(ScreenID, false)
+        toggleOTPDialog(screenId, false)
         rootStore.AuthStore.logout()
         return
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_VALIDATION.errCode) {
@@ -67,7 +67,7 @@ export const useUpdatePassword = () => {
         addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
-    toggleOTPDialog(ScreenID, false)
+    toggleOTPDialog(screenId, false)
     setLoading(false)
   }, [apiError])
 

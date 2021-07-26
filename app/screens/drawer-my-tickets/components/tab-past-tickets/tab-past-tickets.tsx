@@ -8,11 +8,11 @@ import { FilterButtons, List } from '../'
 
 import { useStores } from '@models'
 
-const ScreenID = 'TabPastTickets'
+const screenId = 'TabPastTickets'
 
 export interface TabPastTicketsProps {}
 
-export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer(props => {
+export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -22,7 +22,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   const [filter, setFilter] = useState('pastTickets')
 
   const fetch = useCallback(async (tab = 'past', offset = 0, ticketType = '') => {
-    await getUserTickets(ScreenID, tab, offset, ticketType)
+    await getUserTickets(screenId, tab, offset, ticketType)
   }, [])
 
   useEffect(() => {

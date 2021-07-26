@@ -29,8 +29,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
 
-  const fetch = async (ScreenID, offset = 0, limit = 10) => {
-    await store.WinnersStore.fetchHeader(ScreenID, offset, limit)
+  const fetch = async (screenId, offset = 0, limit = 10) => {
+    await store.WinnersStore.fetchHeader(screenId, offset, limit)
   }
 
   useEffect(() => {

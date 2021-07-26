@@ -9,7 +9,7 @@ import { colors } from '@theme'
 import { styles } from './cashier-balance-details-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
-const ScreenID = 'Cashier.BalanceDetail'
+const screenId = 'Cashier.BalanceDetail'
 
 export interface BalanceDetailsProps {}
 
@@ -28,7 +28,7 @@ export const CashierBalanceDetailsTopNavigator: React.FunctionComponent<BalanceD
   const rootStore = useStores()
   const { getWithDrawableBalance } = rootStore.LockedAmountStore
 
-  useEffect(() => { getWithDrawableBalance(ScreenID) }, [])
+  useEffect(() => { getWithDrawableBalance(screenId) }, [])
 
   const getTextStyle = (focused) => ({
     opacity: focused ? 1 : 0.5,

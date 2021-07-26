@@ -25,6 +25,7 @@ export const API_PATH = {
   MY_REWARDS_STORE_PRODUCTS: '/store/products',
   MY_REWARDS_STORE_CATEGORIES: '/store/categories',
   MY_REWARDS_STORE_STATES: '/state',
+  MY_REWARDS_STORE_ADDRESS_LIST: '/address/list',
   MY_REWARDS_STORE_CLAIM: '/store/claim',
   MY_REWARDS_HISTORY_TRANSACTIONS: '/store/transactions',
   MY_REWARDS_HISTORY_CATEGORIES: '/store/transaction-types',

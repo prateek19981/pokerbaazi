@@ -3,7 +3,6 @@ import { View } from 'react-native'
 import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
 interface RewardsCommonModalProps {
@@ -16,7 +15,7 @@ interface RewardsCommonModalProps {
   onSubmit?: (val) => void
 }
 
-export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps> = observer((props) => {
+export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps> = (props) => {
 
   const { visible, type, claimData, onHideModal, isLoading, onSubmit } = props
 
@@ -84,4 +83,4 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
       </View>
     </SwipeModal>
   )
-})
+}

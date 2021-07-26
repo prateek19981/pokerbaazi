@@ -18,7 +18,7 @@ import { styles } from './drawer-hand-history-session.styles'
 
 const ITEM_HEIGHT = 127
 
-const ScreenID = 'HandHistory.HandHistorySession'
+const screenId = 'HandHistory.HandHistorySession'
 
 const formatDate = (date) => {
   return moment(date).format("DD MMMM YYYY, h:mm A")
@@ -32,7 +32,7 @@ export const DrawerHandHistorySession = observer(() => {
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
 
   useEffect(() => {
-    getHandHistory(ScreenID)
+    getHandHistory(screenId)
     return () => { resetOffset(OFFSET_KEY) }
   }, [])
 
@@ -48,7 +48,7 @@ export const DrawerHandHistorySession = observer(() => {
   const onEndReached = () => {
     if (totalRecords > hands.length) {
       increaseOffset(OFFSET_KEY)
-      getHandHistory(ScreenID)
+      getHandHistory(screenId)
     }
   }
 

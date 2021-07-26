@@ -20,7 +20,7 @@ import { styles } from './cash-game.styles'
 
 const ITEM_HEIGHT = 113
 
-const ScreenID = 'HandHistory.CashGame'
+const screenId = 'HandHistory.CashGame'
 
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
@@ -47,7 +47,7 @@ export const CashGameHandHistory = observer(() => {
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        await setFilter(ScreenID, FILTER_TYPE.TODAY, GAME_TYPES.CASH)
+        await setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.CASH)
       })()
     })
     return () => {
@@ -75,14 +75,14 @@ export const CashGameHandHistory = observer(() => {
   const onEndReached = () => {
     if (gameType === GAME_TYPES.CASH && totalRecords[GAME_TYPES.CASH] > cashGameTableHistoryList.length) {
       increaseOffset(GAME_TYPES.CASH)
-      getTableHistory(ScreenID, GAME_TYPES.CASH)
+      getTableHistory(screenId, GAME_TYPES.CASH)
     }
   }
 
   const onPullToRefresh = () => {
     setIsPullToRefresh(true)
     resetOffset(GAME_TYPES.CASH)
-    getTableHistory(ScreenID, GAME_TYPES.CASH)
+    getTableHistory(screenId, GAME_TYPES.CASH)
   }
 
   const getItemLayout = (data, index) => {
@@ -106,7 +106,7 @@ export const CashGameHandHistory = observer(() => {
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(ScreenID, value.name)}/>
+          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(screenId, value.name)}/>
           <FlatList
             contentContainerStyle={styles.FlatListContainer}
             data={cashGameTableHistoryList}

@@ -3,9 +3,9 @@ import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-address-screen.styles'
-import { Button, CardView, CustomImage, ScreenHeader, CustomSafeAreaView } from '@components'
+import { Button, CardView, CustomImage, ScreenHeader, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
-import { Device, images, ScrollView } from '@utils'
+import { images, ScrollView, isEmpty } from '@utils'
 
 import { useNavigation } from '@react-navigation/core'
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
@@ -17,21 +17,33 @@ export interface StoreRewardAddressScreenProps {
   }
 }
 
-const ScreenID = 'StoreRewardAddressScreen'
+const screenId = 'StoreRewardAddressScreen'
 
 export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddressScreenProps> = observer((props) => {
 
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultOrAnyAvailableAddress, resetAddress } = rootStore.MyRewardStore
+  const [isScreenLoading, setIsScreenLoading] = useState(true)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
-
   const { modalData } = props.route?.params
 
   const navigation = useNavigation()
 
+  useEffect(() => {
+    (async () => {
+      setIsScreenLoading(true)
+      await fetchRewardsAddressList(screenId)
+      setIsScreenLoading(false)
+    })()
+
+    return () => {
+      resetAddress()
+    }
+  }, [])
+
   const hideModal = () => {
-    toggleDialog(ScreenID, false)
+    toggleDialog(screenId, false)
   }
 
   const showModal = (modalData, modalType) => {
@@ -49,52 +61,73 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
       'reward_id': modalData.productId,
       ...userAddress
     }
-    await postRewardClaimDetails(ScreenID, payload)
-    toggleDialog(ScreenID, true)
+    await postRewardClaimDetails(screenId, payload)
+    toggleDialog(screenId, true)
   }
 
   useEffect(() => {
-    if (successModalMessage[ScreenID]) {
-      showModal(successModalMessage[ScreenID], 'successModal')
+    if (successModalMessage[screenId]) {
+      showModal(successModalMessage[screenId], 'successModal')
     }
-  }, [successModalMessage[ScreenID]])
+  }, [successModalMessage[screenId]])
+
+  console.log("Default", defaultOrAnyAvailableAddress)
+
+  const getCombinedAddress = (address) => {
+    const addressFields = [
+      'addressLine1', 'addressLine2', 'city', 'state', 'pinCode'
+    ]
+    let combinedAddress = ''
+    for (const obj in address) {
+      if (addressFields.includes(obj) && address[obj]) {
+        combinedAddress = combinedAddress.concat(address[obj], ' ')
+      }
+    }
+    return combinedAddress
+  }
 
   return (
     <>
-      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <View style={styles.Container}>
         <ScreenHeader
           title={'Address'}
         />
-        <ScrollView>
+        {isScreenLoading ? <LoadProgress visible={true}/> : <><ScrollView>
           <CardView style={styles.AddressContainer}>
-            <View style={styles.FullNameTagContainer}>
+            {(!isEmpty(defaultOrAnyAvailableAddress)) ? <><View style={styles.FullNameTagContainer}>
               <View style={styles.FullNameContainer}>
-                <Text style={styles.FullNameText}>Full Name </Text>
-                <Text style={styles.DefaultText}>( Default )</Text>
+                <Text style={styles.FullNameText}>{defaultOrAnyAvailableAddress.fullName} </Text>
+                {defaultOrAnyAvailableAddress.isDefault ? <Text style={styles.DefaultText}>( Default )</Text> : null}
               </View>
               <View style={styles.AddressTagContainer}>
-                <Text style={styles.AddressTag}>HOME</Text>
+                {defaultOrAnyAvailableAddress.addressLabel
+                  ? <Text style={styles.AddressTag}>{defaultOrAnyAvailableAddress.addressLabel.toUpperCase()}</Text> : null}
               </View>
             </View>
-            <Text style={styles.Address}>H - R/34 Paradise Garden, Flat no - 2A, Block - B, Delhi, 110088</Text>
+            <Text style={styles.Address}>{getCombinedAddress(defaultOrAnyAvailableAddress)}</Text>
             <View style={styles.MobileContainer}>
               <Text style={styles.MobileText}>Mobile: </Text>
-              <Text style={styles.MobileNo}>9999456778</Text>
-            </View>
+              <Text style={styles.MobileNo}>{defaultOrAnyAvailableAddress.mobile}</Text>
+            </View></> : null}
             <Button
-              title={'CHANGE OR ADD NEW ADDRESS'}
-              type="solid"
+              title={isEmpty(defaultOrAnyAvailableAddress) ? 'ADD NEW ADDRESS' : 'CHANGE OR ADD NEW ADDRESS'}
+              type='solid'
               containerStyle={styles.ChangeAddressButtonContainer}
               buttonStyle={styles.ChangeAddressButton}
               titleStyle={styles.ChangeAddressButtonText}
               onPress={() => {
-              // @ts-ignore
-                navigation.navigate('StoreRewardSelectAddressScreen', { modalData }) }
-              }
+                if (isEmpty(defaultOrAnyAvailableAddress)) {
+                  // @ts-ignore
+                  navigation.navigate('StoreRewardAddressDetailScreen', { modalData })
+                } else {
+                  // @ts-ignore
+                  navigation.navigate('StoreRewardSelectAddressScreen', { modalData })
+                }
+              }}
             />
           </CardView>
           <View style={styles.EstimatedDeliveryTextContainer}>
-            <Text style={styles.EstimatedDeliveryText}>ESTIMATED DELIVERY :  </Text>
+            <Text style={styles.EstimatedDeliveryText}>ESTIMATED DELIVERY : </Text>
             <Text style={styles.EstimatedDeliverySubText}>The item will be delivered in 7 - 10 days.</Text>
           </View>
           <CardView style={styles.ProductContainer}>
@@ -130,10 +163,11 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
           titleStyle={styles.ContinueButtonText}
           onPress={onSubmit}
           loading={isLoading}
-        />
-      </CustomSafeAreaView>
+          disabled={isEmpty(defaultOrAnyAvailableAddress)}
+        /></>}
+      </View>
       <RewardsCommonModal
-        visible={isDialogOpen[ScreenID]}
+        visible={isDialogOpen[screenId]}
         onShowModal={showModal}
         onHideModal={hideModal}
         type={modalType}

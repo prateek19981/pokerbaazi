@@ -5,15 +5,15 @@ import { CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { CashierBalanceDetailsTopNavigator } from '../../navigation/cashier-balance-details-navigator'
 
-const ScreenID = 'Cashier.BalanceDetail'
+const screenId = 'Cashier.BalanceDetail'
 
 export interface BalanceDetailsProps {}
 
-export const CashierBalanceDetails: React.FunctionComponent<BalanceDetailsProps> = (props) => {
+export const CashierBalanceDetails: React.FunctionComponent<BalanceDetailsProps> = () => {
   const rootStore = useStores()
   const { getWithDrawableBalance } = rootStore.LockedAmountStore
 
-  useEffect(() => { getWithDrawableBalance(ScreenID) }, [])
+  useEffect(() => { getWithDrawableBalance(screenId) }, [])
 
   return (
     <CustomSafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>

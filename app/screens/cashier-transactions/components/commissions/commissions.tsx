@@ -15,7 +15,7 @@ import { styles } from './commissions.styles'
 
 export interface CommissionsScreenProps {}
 
-const ScreenID = 'CommissionsMyTransaction'
+const screenId = 'CommissionsMyTransaction'
 const ITEM_HEIGHT = 100
 
 export const Commissions: React.FunctionComponent<CommissionsScreenProps> = observer(() => {
@@ -30,7 +30,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.commission)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.commission)
       setIsLoading(false)
     })()
   }, [])
@@ -38,7 +38,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.commission)
+    await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.commission)
     setIsRefreshing(false)
   }
 
@@ -66,9 +66,9 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[ScreenID] > commissionsTransactions.length) {
+    if (totalPages[screenId] > commissionsTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.commission, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.commission, 1)
       setIsRefreshingFromBottom(false)
     }
   }

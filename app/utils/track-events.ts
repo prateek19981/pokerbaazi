@@ -11,6 +11,23 @@ import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 import { RNBranch } from './rn-branch'
 
+export const TRACK_EVENTS = {
+  USER_REGISTER: 'user_register',
+  USER_REGISTRATION_FAILED: 'user_registration_failed',
+  USER_LOGIN: 'user_login',
+  PAGE_LOAD: 'page_load',
+  HOME_BANNER_CLOSE: 'home_banner_close',
+  HOME_BANNER_PRESS: 'home_banner_press',
+  MORE_TAB_PRESS: 'more_tab_press',
+  PROFILE_MENU_PRESS: 'profile_menu_press',
+}
+
+export const USER_PROFILE = {
+  USER_ID: 'user_id',
+  USER_NAME: 'user_name',
+  KYC_STATUS: 'kyc_status',
+}
+
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -76,7 +93,7 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
 }
 
 const trackEventHanselRegistration = async (userId, username, method, deviceParams) => {
-  Hansel.trackEvent('user_register', { userId, username, method, deviceParams })
+  Hansel.trackEvent(TRACK_EVENTS.USER_REGISTER, { userId, username, method, deviceParams })
 }
 
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
@@ -125,7 +142,7 @@ const trackEventFirebaseLogin = async (userId, username, method, user, devicePar
 }
 
 const trackEventHanselLogin = async (userId, username, method, user, deviceParams) => {
-  Hansel.trackEvent('user_login', { userId, username, method, deviceParams })
+  Hansel.trackEvent(TRACK_EVENTS.USER_LOGIN, { userId, username, method, deviceParams })
 }
 
 const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
@@ -300,13 +317,13 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
 
 export const initFirebaseMessaging = async () => {
 
-  let subscribtionConfig = config.FIREBASE_CONFIG.defaultTopic
-  if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultIOSTopic
-  if (Device.isAndroid) subscribtionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
+  let subscriptionConfig = config.FIREBASE_CONFIG.defaultTopic
+  if (Device.isIOS) subscriptionConfig = config.FIREBASE_CONFIG.defaultIOSTopic
+  if (Device.isAndroid) subscriptionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
 
   const enabled = await requestUserPermission()
   if (enabled) {
-    await subscribeNotificationTopic(subscribtionConfig)
+    await subscribeNotificationTopic(subscriptionConfig)
     await getFirebaseNotificationToken()
     await onFirebaseNotificationOpenedApp()
     await getInitialFirebaseNotification()
@@ -334,10 +351,19 @@ const trackScreenViewFirebase = async (screenView: string) => {
     'screen_class': screenView,
   })
 }
+
 const trackScreenViewHansel = async (screenView: string) => {
   NativeModules.HanselRn.onUnsetScreen()
   NativeModules.HanselRn.onSetScreen(screenView)
-  Hansel.trackEvent('page_load', { pageName: screenView })
+  Hansel.trackEvent(TRACK_EVENTS.PAGE_LOAD, { pageName: screenView })
+}
+
+export const trackCustomEventHansel = (eventName: string, eventData: any) => {
+  Hansel.trackEvent(eventName, eventData)
+}
+
+export const updateUserProfileHansel = (profilePayload: any) => {
+  Hansel.updateUserProfile(profilePayload)
 }
 
 export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {

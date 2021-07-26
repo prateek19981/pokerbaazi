@@ -138,32 +138,32 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const showBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve) => {
-      if (!blockerVisible.current) {
-        blockerVisible.current = true
-        Animated.timing(blocksCommonValues.animatedValues.opacity, {
-          toValue: 1,
-          duration: duration,
-          useNativeDriver: true,
-        }).start(resolve)
-      } else {
-        resolve()
-      }
+      // if (!blockerVisible.current) {
+      blockerVisible.current = true
+      Animated.timing(blocksCommonValues.animatedValues.opacity, {
+        toValue: 1,
+        duration: duration,
+        useNativeDriver: true,
+      }).start(resolve)
+      // } else {
+      //   resolve()
+      // }
     })
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve) => {
       table.setBlocksVisible(false)
-      if (blockerVisible.current) {
-        blockerVisible.current = false
-        Animated.timing(blocksCommonValues.animatedValues.opacity, {
-          toValue: 0,
-          duration: duration,
-          useNativeDriver: true,
-        }).start(resolve)
-      } else {
-        resolve()
-      }
+      // if (blockerVisible.current) {
+      blockerVisible.current = false
+      Animated.timing(blocksCommonValues.animatedValues.opacity, {
+        toValue: 0,
+        duration: duration,
+        useNativeDriver: true,
+      }).start(resolve)
+      // } else {
+      //   resolve()
+      // }
     })
   }
 

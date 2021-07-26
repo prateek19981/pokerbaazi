@@ -74,7 +74,7 @@ const formReducer = (state, action) => {
   }
 }
 
-const ScreenID = 'ChangePassword'
+const screenId = 'ChangePassword'
 
 export interface DrawerChangePasswordProps {}
 
@@ -103,7 +103,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
 
   const otpRequest = () => {
     const payload = { 'send_for': 'change-pwd' }
-    !sendingOTP && requestOtp(ScreenID, payload)
+    !sendingOTP && requestOtp(screenId, payload)
   }
 
   const onOTPSubmit = (otp) => {
@@ -301,12 +301,12 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           </CardView>
         </ScrollView>
         <OtpModal
-          enabled={isOTPDialogOpen[ScreenID]}
+          enabled={isOTPDialogOpen[screenId]}
           phoneNo={String(personalInformation.mobile)}
           email={personalInformation.email}
           onOTPSubmit={onOTPSubmit}
           onResend={otpRequest}
-          onClose={() => { toggleOTPDialog(ScreenID, false) }}
+          onClose={() => { toggleOTPDialog(screenId, false) }}
           isIncorrectOtp={otpError}
           isLoading={isLoading}
         />

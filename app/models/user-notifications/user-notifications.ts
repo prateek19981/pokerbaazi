@@ -62,6 +62,12 @@ const UserNotificationsStore = types
       self.isNewNotificationsAvailable = data.unread_notification_status > 0
     }
 
+    const showNotificationError = (data) => {
+      if (self.rootStore.NavigationState.currentRouteName === 'UserNotifications') {
+        self.rootStore.ToasterStore.showSnackbar(data)
+      }
+    }
+
     const clearNotifications = flow(function* (screenId: string) {
       try {
         self.isLoading = true
@@ -78,7 +84,7 @@ const UserNotificationsStore = types
         }
         Sentry.log(`Clear notifications error: ${{ ErrorOnClearingNotifications: snackbarData }}`)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        showNotificationError(snackbarData)
       }
     })
     const markNotificationRead = flow(function* (screenId, data) {
@@ -96,7 +102,7 @@ const UserNotificationsStore = types
           error: 'accountApi.userNotificationsFailed',
         }
         Sentry.log(`Mark notification read: ${{ ErrorOnMarkingNotifications: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        showNotificationError(snackbarData)
       }
     })
     const getNotificationsStatus = flow(function* (screenId: string) {
@@ -133,7 +139,7 @@ const UserNotificationsStore = types
           const transformedData = getTransformedData(data?.msg?.list) || []
           updateNotifications(transformedData, offset === 0)
         } else {
-          self.rootStore.ToasterStore.showSnackbar({
+          showNotificationError({
             id: screenId,
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.userNotificationsFailed',
@@ -147,7 +153,7 @@ const UserNotificationsStore = types
         }
         self.isLoading = false
         Sentry.log(`Get notifications error: ${{ ErrorOnGettingNotifications: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        showNotificationError(snackbarData)
       }
     })
 

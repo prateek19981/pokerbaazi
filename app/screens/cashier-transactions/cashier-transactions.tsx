@@ -2,7 +2,6 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { styles } from './cashier-transactions.styles'
 import { LoadProgress, OtpModal, ScreenHeader } from '@components'
@@ -10,8 +9,7 @@ import { LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
 
-const ScreenID = 'MyTransaction'
-const Tab = createMaterialTopTabNavigator()
+const screenId = 'MyTransaction'
 
 export interface CashierTransactionsProps {
   route: {
@@ -24,7 +22,6 @@ export interface CashierTransactionsProps {
 export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = observer((props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
-  const { tab } = props.route?.params || {}
   const rootStore = useStores()
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const { isOTPDialogOpen, toggleOTPDialog, requestOtp, sendingOTP, otpError } = rootStore.OtpStore
@@ -37,10 +34,10 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const [revertTransId, setRevertTransId] = useState('')
 
   useEffect(() => {
-    if (isOTPDialogOpen[ScreenID]) {
-      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    if (isOTPDialogOpen[screenId]) {
+      setIsDialogOpen(isOTPDialogOpen[screenId])
     }
-  }, [isOTPDialogOpen[ScreenID]])
+  }, [isOTPDialogOpen[screenId]])
 
   useEffect(() => {
     getProfileDetails('PersonalInfo', ['personal_info'])
@@ -48,7 +45,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
 
   const otpRequest = () => {
     const payload = { 'send_for': 'revert-withdraw' }
-    requestOtp(ScreenID, payload)
+    requestOtp(screenId, payload)
   }
 
   const onRevert = (transId) => {
@@ -57,14 +54,14 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   }
 
   const onOTPSubmit = (otp) => {
-    revertTransaction(ScreenID, revertTransId, 'cash', otp, () => {
-      toggleOTPDialog(ScreenID, false)
+    revertTransaction(screenId, revertTransId, 'cash', otp, () => {
+      toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })
   }
 
   const onCloseHandler = () => {
-    toggleOTPDialog(ScreenID, false)
+    toggleOTPDialog(screenId, false)
     setIsDialogOpen(false)
   }
 

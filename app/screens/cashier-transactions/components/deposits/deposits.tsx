@@ -13,7 +13,7 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 
 import { styles } from './deposits.styles'
 
-const ScreenID = 'DepositsMyTransaction'
+const screenId = 'DepositsMyTransaction'
 const ITEM_HEIGHT = 103
 
 export interface DepositsScreenProps {}
@@ -29,7 +29,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer((
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.deposit)
       setIsLoading(false)
     })()
   }, [])
@@ -37,7 +37,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer((
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+    await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.deposit)
     setIsRefreshing(false)
   }
 
@@ -76,9 +76,9 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer((
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[ScreenID] > depositTransactions.length) {
+    if (totalPages[screenId] > depositTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.deposit, 1)
       setIsRefreshingFromBottom(false)
     }
   }

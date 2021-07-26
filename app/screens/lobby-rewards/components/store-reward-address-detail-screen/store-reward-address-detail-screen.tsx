@@ -3,17 +3,7 @@ import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 're
 import { styles } from './store-reward-address-detail-screen.styles'
 import { colors, Icon } from '@theme'
 
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CheckBox,
-  CustomPicker,
-  LoadProgress,
-  PickerText,
-  ScreenHeader,
-  CustomSafeAreaView
-} from '@components'
+import { BetterInput, Button, CardView, CheckBox, CustomPicker, LoadProgress, PickerText, ScreenHeader } from '@components'
 import { ScrollView, validate, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -122,7 +112,7 @@ const addressConstraints = {
   },
 }
 
-const ScreenID = 'ADDRESS'
+const screenId = 'ADDRESS'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -155,14 +145,14 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
   const [checkboxState, setCheckboxState] = useState(false)
   const [addressType, setAddressType] = useState('')
 
-  const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }]
+  const addressTags = [{ title: 'HOME', name: 'home' }, { title: 'WORK', name: 'work' }, { title: 'OTHER', name: 'other' }]
 
   const { headerText = 'Add New Address', buttonText = 'ADD NEW ADDRESS' } = props.route?.params
 
   useEffect(() => {
     (async () => {
       setIsStatesLoading(true)
-      await fetchRewardsStoreAddressModalStates(ScreenID)
+      await fetchRewardsStoreAddressModalStates(screenId)
       setIsStatesLoading(false)
     })()
   }, [])
@@ -246,7 +236,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
 
   return (
     <>
-      <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <View style={styles.Container}>
         <KeyboardAvoidingView style={styles.ScreenContainer} behavior={Device.isIOS ? 'padding' : null} key={rootStore.isAppMinimized}>
           <ScreenHeader
             title={headerText}
@@ -370,7 +360,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
             onPress={onSubmit}
           />
         </KeyboardAvoidingView>
-      </CustomSafeAreaView>
+      </View>
       <>
         <CustomPicker
           items={stateOptionList || []}

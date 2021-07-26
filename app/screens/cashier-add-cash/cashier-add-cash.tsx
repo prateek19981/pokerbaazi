@@ -55,7 +55,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   useEffect(() => {
     (async () => {
       setLoadingStatus(true)
-      await getAddCashAmountSuggestions(ScreenId)
+      // await getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)
     })()
@@ -282,8 +282,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               </View>
             </View>
             {addCashCardView()}
-            {featuredPromoCards && featuredPromoCards.length > 0 && (
-              <View style={styles.FeaturedOffersContainer}>
+            {featuredPromoCards?.length ? (
+              <>
                 <Text style={styles.CouponSectionText}>Featured Coupons</Text>
                 <RNSnapCarousel.Carousel
                   layout={'stack'}
@@ -291,17 +291,18 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                   sliderWidth={Device.screenWidth}
                   itemWidth={Device.screenWidth}
                   renderItem={renderWelcomeCarousel}
-                  vertical={false}
                   autoplay={true}
                   autoplayDelay={3000}
                   autoplayInterval={3000}
-                  inactiveSlideOpacity={0.5}
-                  inactiveSlideScale={1}
+                  inactiveSlideOpacity={1}
+                  inactiveSlideShift={100}
                   loop={true}
+                  vertical={false}
+                  contentContainerCustomStyle={styles.FeaturedOffersContainer}
                 />
-              </View>
-            )}
-            <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
+              </>
+            ) : null}
+            <CardView style={[styles.MainCardView, { marginBottom: 16 }]}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
                 <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>

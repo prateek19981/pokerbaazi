@@ -129,7 +129,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
     const getTabIcon = (focused) => {
       switch (icon) {
         case 'footer-rewards':
-          return <View>{focused ? <FooterRewardsActive width={25} height={25} /> : <IconFooter icon={icon} active={focused}/>}<RewardsBadge width={16} height={8} style={styles.rewardsTab}/></View>
+          return <View>{focused ? <FooterRewardsActive width={20} height={20} /> : <IconFooter icon={icon} active={focused}/>}<RewardsBadge width={16} height={8} style={styles.rewardsTab}/></View>
         default:
           return <IconFooter icon={icon} active={focused}/>
       }

@@ -6,11 +6,17 @@ import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { IconHeader } from '../icon-header'
 import { CustomImage } from '../custom-image'
 
 const screenId = 'HeaderAddCashButton'
 
-export const HeaderAddCashButton = observer(() => {
+interface HeaderAddCashButtonProps {
+  showBalance?: boolean
+}
+
+export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) => {
+  const { showBalance = false } = props || {}
   const navigation = useNavigation()
   const store = useStores()
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
@@ -26,6 +32,18 @@ export const HeaderAddCashButton = observer(() => {
 
   const addPracticeChips = () => {
     store.CashierStore.claimPracticeChips(screenId)
+  }
+
+  if (!showBalance) {
+    return (
+      <IconHeader
+        icon="header-wallet"
+        color={colors.palette.white}
+        onPress={() => navigation.navigate('Cashier')}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconWallet]}
+      />
+    )
   }
 
   if (Device.isFree) {
@@ -60,5 +78,4 @@ export const HeaderAddCashButton = observer(() => {
       </TouchableOpacity>
     )
   }
-
 })

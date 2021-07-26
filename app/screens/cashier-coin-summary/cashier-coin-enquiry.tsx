@@ -12,7 +12,7 @@ import { translate } from '@translate'
 
 export interface CashierCoinEnquiryProps {}
 
-const ScreenID = 'Cashier.CoinEnquiry'
+const screenId = 'Cashier.CoinEnquiry'
 
 export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps> = observer((props) => {
   const rootStore = useStores()
@@ -23,7 +23,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
 
   useEffect(() => {
-    postUserCoinSummary(ScreenID, startDate, endDate)
+    postUserCoinSummary(screenId, startDate, endDate)
   }, [])
 
   const hideStartDatePicker = () => {
@@ -45,7 +45,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
     const selectedEndDate = selectedStartDate > endDate ? selectedStartDate : endDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
-    postUserCoinSummary(ScreenID, selectedStartDate, selectedEndDate)
+    postUserCoinSummary(screenId, selectedStartDate, selectedEndDate)
   }
 
   const handleEndDateConfirm = (date) => {
@@ -55,7 +55,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
     const selectedStartDate = selectedEndDate < startDate ? selectedEndDate : startDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
-    postUserCoinSummary(ScreenID, selectedStartDate, selectedEndDate)
+    postUserCoinSummary(screenId, selectedStartDate, selectedEndDate)
   }
 
   return (

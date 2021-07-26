@@ -20,7 +20,7 @@ import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { styles } from './cashier-withdraw-funds.styles'
 
-const ScreenID = "Withdraw.main"
+const screenId = "Withdraw.main"
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(() => {
   const store = useStores()
@@ -47,35 +47,35 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [])
 
   useFocusEffect(useCallback(() => {
-    store.LockedAmountStore.getLockedAmountDetails(ScreenID)
-    store.LockedAmountStore.getWithDrawableBalance(ScreenID)
-    getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
+    store.LockedAmountStore.getLockedAmountDetails(screenId)
+    store.LockedAmountStore.getWithDrawableBalance(screenId)
+    getProfileDetails(screenId, ['personal_info', 'account_detail'])
     return onBlur
   }, []))
 
   const onWithdraw = async () => {
     Keyboard.dismiss()
     await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
-    await store.WithDrawStore.postWithdrawAmount(ScreenID)
+    await store.WithDrawStore.postWithdrawAmount(screenId)
   }
 
   const otpRequest = () => {
     const payload = { 'send_for': 'withdraw' }
-    !sendingOTP && requestOtp(ScreenID, payload)
+    !sendingOTP && requestOtp(screenId, payload)
   }
 
   useEffect(() => {
-    if (isOtpRequesting[ScreenID]) {
+    if (isOtpRequesting[screenId]) {
       otpRequest()
     }
     return onUnmount
-  }, [isOtpRequesting[ScreenID]])
+  }, [isOtpRequesting[screenId]])
 
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (isFraud) {
         store.WithDrawStore.showDialog(
-          ScreenID,
+          screenId,
           DIALOG_STATE.REQUESTED,
           'accountApi.fraudWithdrawHeader',
           'accountApi.fraudWithdrawMessage',
@@ -108,7 +108,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [isLockedAmountDetailsLoading, isWithdrawableBalanceLoading, isLoadingProfileDetails])
 
   const onOTPSubmit = (otp) => {
-    otp && store.WithDrawStore.withdrawMoney(ScreenID, otp)
+    otp && store.WithDrawStore.withdrawMoney(screenId, otp)
   }
 
   const onTdsProceed = () => {
@@ -129,7 +129,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const openLockedAmountModal = () => {
-    store.WithDrawStore.showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
+    store.WithDrawStore.showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
   }
 
   const withdrawalCardView = () => {
@@ -289,12 +289,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
           </ScrollView>
           <OtpModal
-            enabled={isOTPDialogOpen[ScreenID]}
+            enabled={isOTPDialogOpen[screenId]}
             phoneNo={String(personalInformation.mobile)}
             email={personalInformation.email}
             onOTPSubmit={onOTPSubmit}
             onResend={otpRequest}
-            onClose={() => { toggleOTPDialog(ScreenID, false) }}
+            onClose={() => { toggleOTPDialog(screenId, false) }}
             isIncorrectOtp={otpError}
           />
         </>

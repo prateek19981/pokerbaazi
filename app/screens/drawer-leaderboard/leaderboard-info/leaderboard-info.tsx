@@ -29,7 +29,7 @@ export interface LeaderboardInfoProps {
   }
 }
 
-const ScreenID = 'leaderboards'
+const screenId = 'leaderboards'
 
 export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer(props => {
   const navigation = useNavigation()
@@ -114,7 +114,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       (async () => {
         setIsLoading(true)
         const filter = initialFilter()
-        await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, filter)
+        await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter)
         setIsLoading(false)
       })()
     })
@@ -228,7 +228,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, { index: itemIndex, date: _date, time })
+      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
     })()
     setShow(false)
@@ -242,7 +242,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(ScreenID, gameType, { date: _date })
+      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { date: _date })
       setIsLoading(false)
     })()
     setShow(false)

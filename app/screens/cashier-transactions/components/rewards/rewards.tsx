@@ -16,7 +16,7 @@ import { styles } from './rewards.styles'
 
 export interface RewardsScreenProps {}
 
-const ScreenID = 'RewardsMyTransaction'
+const screenId = 'RewardsMyTransaction'
 const ITEM_HEIGHT = 100
 
 export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() => {
@@ -31,7 +31,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.reward)
       setIsLoading(false)
     })()
   }, [])
@@ -39,7 +39,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+    await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.reward)
     setIsRefreshing(false)
   }
 
@@ -66,9 +66,9 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[ScreenID] > rewardTransactions.length) {
+    if (totalPages[screenId] > rewardTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await rootStore.WalletTransactionStore.fetchTransactions(ScreenID, WalletTransactionTabs.reward, 1)
+      await rootStore.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.reward, 1)
       setIsRefreshingFromBottom(false)
     }
   }

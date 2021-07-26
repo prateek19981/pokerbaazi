@@ -10,7 +10,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-const ScreenID = 'KYC'
+const screenId = 'KYC'
 
 const StatusIcon = [
   images['image_kyc_pending_next_icon'],
@@ -51,19 +51,20 @@ export interface DrawerKycProps {
  * Describe your component here
  */
 export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() => {
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
-  const { getKycUrl, getKycRemainingSteps, kycRemainingSteps, kycStatus, kycUrl, resetUrl, kycButton } = rootStore.UserStore
+  const { kycRemainingSteps, kycStatus, kycUrl, kycButton } = store.UserStore
 
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
-  const Steps = kycRemainingSteps.kycRemainingStep
+  const remainingSteps = kycRemainingSteps.kycRemainingStep
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingKycDetails(true)
-        await getKycRemainingSteps(ScreenID)
+        await store.UserStore.getKycRemainingSteps(screenId)
         setIsLoadingKycDetails(false)
       })()
     })
@@ -76,7 +77,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
     if (newNavState.url.includes('/user/kyc/return')) {
       navigation.goBack()
       setIsLoadingKycDetails(true)
-      await getKycRemainingSteps(ScreenID)
+      await store.UserStore.getKycRemainingSteps(screenId)
       setIsLoadingKycDetails(false)
     }
   }
@@ -84,7 +85,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   const backPress = async () => {
     navigation.goBack()
     setIsLoadingKycDetails(true)
-    await getKycRemainingSteps(ScreenID)
+    await store.UserStore.getKycRemainingSteps(screenId)
     setIsLoadingKycDetails(false)
   }
 
@@ -100,7 +101,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
       })
     }
     return () => {
-      resetUrl()
+      store.UserStore.resetUrl()
     }
   }, [kycUrl.url])
 
@@ -131,7 +132,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
     if (kycStatus) {
       const copyList = [...kycStatusList]
       let updatedList
-      switch (Steps) {
+      switch (remainingSteps) {
         case 2:
           updatedList = iconStatusHandler({
             copyList,
@@ -178,12 +179,12 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
       }
       setKycStatusList(updatedList)
     }
-  }, [Steps])
+  }, [remainingSteps])
 
   const onNavigationHandler = async () => {
-    if (Steps) {
+    if (remainingSteps) {
       SetIsInitiatingKyc(true)
-      await getKycUrl(ScreenID)
+      await store.UserStore.getKycUrl(screenId)
       SetIsInitiatingKyc(false)
     } else {
       navigation.navigate('DrawerKycDetailsModal')
@@ -250,7 +251,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
             }
           </View>
           <View style={styles.ChangeButtonContainer}>
-            <Text style={styles.KycStatusErrorMessage}>{Steps !== 0 && kycRemainingSteps.message}</Text>
+            <Text style={styles.KycStatusErrorMessage}>{remainingSteps !== 0 && kycRemainingSteps.message}</Text>
             <Button
               title={kycButton.text}
               type='solid'

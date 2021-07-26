@@ -18,7 +18,7 @@ interface LobbyRewardsProps {
   containerStyle: {}
 }
 
-const ScreenID = 'LobbyRewards'
+const screenId = 'LobbyRewards'
 
 export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer((props) => {
   const rootStore = useStores()
@@ -33,27 +33,27 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   const [diamondBalance, setDiamondBalance] = useState(0)
 
   const showModal = (modalData, modalType) => {
-    toggleDialog(ScreenID, true)
+    toggleDialog(screenId, true)
     setData(modalData)
     setModalType(modalType)
   }
 
   const hideModal = () => {
-    toggleDialog(ScreenID, false)
-    openSuccessModal(ScreenID, '')
+    toggleDialog(screenId, false)
+    openSuccessModal(screenId, '')
   }
 
   useEffect(() => {
-    if (successModalMessage[ScreenID]) {
-      showModal(successModalMessage[ScreenID], 'successModal')
+    if (successModalMessage[screenId]) {
+      showModal(successModalMessage[screenId], 'successModal')
     }
-  }, [successModalMessage[ScreenID]])
+  }, [successModalMessage[screenId]])
 
   const onSubmit = async (productId) => {
     const payload = {
       'reward_id': productId,
     }
-    await postRewardClaimDetails(ScreenID, payload)
+    await postRewardClaimDetails(screenId, payload)
   }
 
   const howItWorksModalHandler = (value) => {
@@ -99,7 +99,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         onBackDropPress={howItWorksModalHandler}
       />
       <RewardsCommonModal
-        visible={isDialogOpen[ScreenID]}
+        visible={isDialogOpen[screenId]}
         onShowModal={showModal}
         onHideModal={hideModal}
         type={modalType}

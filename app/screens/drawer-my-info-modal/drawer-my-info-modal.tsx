@@ -10,7 +10,7 @@ import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 
-const ScreenID = 'MyProfileModal'
+const screenId = 'MyProfileModal'
 
 export interface DrawerMyInfoModalProps {
   route?: any
@@ -41,7 +41,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   const updateIcon = async (value) => {
     if (value !== avatarId) {
-      await store.UserStore.updateProfileDetails(ScreenID, { 'avatar_img': value }, (profileDetails) => {
+      await store.UserStore.updateProfileDetails(screenId, { 'avatar_img': value }, (profileDetails) => {
         authDetails.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
       })
       onBackButtonPress()

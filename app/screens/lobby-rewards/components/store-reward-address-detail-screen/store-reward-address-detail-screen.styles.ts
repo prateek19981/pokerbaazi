@@ -194,8 +194,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContinueButtonContainer: {
-    // marginTop: 10,
-    marginBottom: 21
+    height: Device.insetBottom ? 76 : 56,
   } as ViewStyle,
 
   ContinueButton: {

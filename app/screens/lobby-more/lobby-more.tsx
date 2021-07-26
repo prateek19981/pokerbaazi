@@ -5,9 +5,8 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
-import { Hansel } from '@services'
 import { useStores } from '@models'
-import { FlatList } from '@utils'
+import { FlatList, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
 import { config } from '@config'
 
 import { styles } from '../lobby-more/lobby-more.styles'
@@ -64,7 +63,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   useEffect(() => {
     return navigation.addListener('tabPress', () => {
       if (store.NavigationState.currentRouteName !== 'More') {
-        Hansel.trackEvent('more_tab_press', {
+        trackCustomEventHansel(TRACK_EVENTS.MORE_TAB_PRESS, {
           userId: store.AuthStore.userId,
           username: store.AuthStore.userNickname
         })

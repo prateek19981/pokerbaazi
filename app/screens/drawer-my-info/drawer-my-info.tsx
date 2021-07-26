@@ -41,7 +41,7 @@ const GENDERS = [
   },
 ]
 
-const ScreenID = 'MyProfile'
+const screenId = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 export interface DrawerMyInfoProps {
@@ -78,9 +78,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getPasswordStatus(ScreenID)
-        await getProfileDetails(ScreenID, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await getKycRemainingSteps(ScreenID)
+        await getPasswordStatus(screenId)
+        await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+        await getKycRemainingSteps(screenId)
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -92,7 +92,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   const updateGender = async (value) => {
     setIsUpdatingProfileDetails(true)
-    await updateProfileDetails(ScreenID, { gender: value })
+    await updateProfileDetails(screenId, { gender: value })
     setIsUpdatingProfileDetails(false)
   }
 

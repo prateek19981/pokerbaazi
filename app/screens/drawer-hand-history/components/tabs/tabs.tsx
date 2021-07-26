@@ -11,7 +11,7 @@ import { observer } from 'mobx-react-lite'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
-const ScreenID = 'HandHistory.TabFilter'
+const screenId = 'HandHistory.TabFilter'
 
 export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
   const {
@@ -95,7 +95,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
           )
         })}
       </CardView>
-      <Filter selectedFilter={selectedFilter[gameType]?.value} onChange={(value) => setFilter(ScreenID, value)}/>
+      <Filter selectedFilter={selectedFilter[gameType]?.value} onChange={(value) => setFilter(screenId, value)}/>
     </View>
   )
 })

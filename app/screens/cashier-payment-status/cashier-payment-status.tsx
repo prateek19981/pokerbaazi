@@ -15,7 +15,7 @@ import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
 
-const ScreenID = 'Cashier.PaymentStatus'
+const screenId = 'Cashier.PaymentStatus'
 
 enum PAYEMTN_STATUS {
   SUCESS = 'success',
@@ -59,7 +59,7 @@ export const CashierPaymentStatus = observer(() => {
   useEffect(() => {
     preFetchPaymentStatus()
     const fetchInternal = setTimeout(() => {
-      fetchPaymentStatus(ScreenID)
+      fetchPaymentStatus(screenId)
     }, 5000)
 
     return () => {

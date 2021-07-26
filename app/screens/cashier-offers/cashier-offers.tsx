@@ -13,7 +13,7 @@ import { OfferListItem } from './components/offer-list-item/offer-list-item'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const ITEM_HEIGHT = 124
-const ScreenID = 'Offers'
+const screenId = 'Offers'
 
 export interface LobbyOffersProps {}
 
@@ -33,8 +33,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   useEffect(() => {
     (async () => {
       setIsPromoCodesLoading(true)
-      await getPromoCodes(ScreenID, 'all', true)
-      await getProfileDetails(ScreenID, ['personal_info'])
+      await getPromoCodes(screenId, 'all', true)
+      await getProfileDetails(screenId, ['personal_info'])
       setIsPromoCodesLoading(false)
     })()
   }, [])
@@ -42,7 +42,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const onRefresh = async () => {
     if (isPromoCodesLoading) return
     setRefreshing(true)
-    await getPromoCodes(ScreenID, 'all', true)
+    await getPromoCodes(screenId, 'all', true)
     setRefreshing(false)
   }
 

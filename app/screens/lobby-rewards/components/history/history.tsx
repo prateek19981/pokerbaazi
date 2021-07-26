@@ -14,7 +14,7 @@ import Presets from './history.presets'
 import { styles } from '../history/history.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
-const ScreenID = 'RewardsHistory'
+const screenId = 'RewardsHistory'
 
 export interface HistoryProps {
 }
@@ -37,8 +37,8 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
-      await fetchRewardsHistoryCategories(ScreenID)
+      await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
+      await fetchRewardsHistoryCategories(screenId)
       setIsLoading(false)
     })()
   }, [])
@@ -46,7 +46,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
   const onRefresh = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return
     setIsRefreshing(true)
-    await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 0)
+    await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
     setIsRefreshing(false)
   }
 
@@ -54,14 +54,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
     if (isScrollLoading || isRefreshing || isLoading) return
     if (totalRecords['totalHistoryTransactions'] > rewardsHistoryTransactions.length) {
       setIsScrollLoading(true)
-      await fetchRewardsHistoryTransactions(ScreenID, filterRef.selectedFilter, 1)
+      await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 1)
       setIsScrollLoading(false)
     }
   }
 
   const getDataFilter = async (selectedFilter) => {
     setIsLoading(true)
-    await fetchRewardsHistoryTransactions(ScreenID, selectedFilter, 0)
+    await fetchRewardsHistoryTransactions(screenId, selectedFilter, 0)
     filterRef.selectedFilter = selectedFilter
     setIsLoading(false)
   }

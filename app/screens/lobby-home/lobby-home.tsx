@@ -199,7 +199,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton/>
+      <HeaderAddCashButton showBalance/>
       {
         !Device.isFree &&
          <TouchableOpacity onPress={() => navigateToNotifications()}>

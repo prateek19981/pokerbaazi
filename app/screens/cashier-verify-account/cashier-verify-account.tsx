@@ -25,7 +25,7 @@ const emailConstraints = {
   }
 }
 
-const ScreenID = 'VerifyAccount'
+const screenId = 'VerifyAccount'
 const OTP_PAYLOAD = { 'send_to': 'email', 'send_for': 'email-verify' }
 
 export interface CashierVerifyAccountScreenProps {
@@ -63,8 +63,8 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
       (async () => {
         if (String(personalInformation.mobile).length !== 10) {
           setIsLoadingProfileDetails(true)
-          await getKycRemainingSteps(ScreenID)
-          await getProfileDetails(ScreenID, ['personal_info'])
+          await getKycRemainingSteps(screenId)
+          await getProfileDetails(screenId, ['personal_info'])
           setIsLoadingProfileDetails(false)
         }
         setIsLoadingProfileDetails(false)
@@ -78,10 +78,10 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   }, [])
 
   useEffect(() => {
-    if (isOTPDialogOpen[ScreenID]) {
-      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    if (isOTPDialogOpen[screenId]) {
+      setIsDialogOpen(isOTPDialogOpen[screenId])
     }
-  }, [isOTPDialogOpen[ScreenID]])
+  }, [isOTPDialogOpen[screenId]])
 
   const onChangeTextHandler = (text) => {
     setEmail(text)
@@ -93,9 +93,9 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     setIsLoading(true)
     let updateStatus = true
     if (personalInformation.email !== email) {
-      updateStatus = await updateEmail(ScreenID, email)
+      updateStatus = await updateEmail(screenId, email)
     }
-    if (updateStatus) await requestOtp(ScreenID, OTP_PAYLOAD)
+    if (updateStatus) await requestOtp(screenId, OTP_PAYLOAD)
     setIsLoading(false)
   }
 
@@ -125,19 +125,19 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const onOtpSubmitHandler = async (otp) => {
     // API Call
     setIsLoading(true)
-    otp && await postKycVerifyEmailOtp(ScreenID, otp, () => {
-      toggleOTPDialog(ScreenID, false)
+    otp && await postKycVerifyEmailOtp(screenId, otp, () => {
+      toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })
     setIsLoading(false)
   }
 
   const onResendHandler = () => {
-    requestOtp(ScreenID, OTP_PAYLOAD)
+    requestOtp(screenId, OTP_PAYLOAD)
   }
 
   const onCloseHandler = () => {
-    toggleOTPDialog(ScreenID, false)
+    toggleOTPDialog(screenId, false)
     setIsDialogOpen(false)
   }
 

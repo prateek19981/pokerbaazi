@@ -21,7 +21,7 @@ interface SectionCard {
   subText: string
 }
 
-const ScreenID = 'CashierMain'
+const screenId = 'CashierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon, text, subText }) => (
@@ -54,16 +54,16 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const initCashierInfo = async (isPullToRefresh = false) => {
     const loaderSetter = isPullToRefresh ? setPullToRefreshBool : setLoader
     loaderSetter(true)
-    !isPullToRefresh && (await getPasswordStatus(ScreenID))
-    await getCashierData(ScreenID, true)
-    await getKycRemainingSteps(ScreenID)
-    await getProfileDetails(ScreenID, ['personal_info'])
+    !isPullToRefresh && (await getPasswordStatus(screenId))
+    await getCashierData(screenId, true)
+    await getKycRemainingSteps(screenId)
+    await getProfileDetails(screenId, ['personal_info'])
     loaderSetter(false)
   }
 
   const openWithdrawableModal = () => {
     showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.NONE,
       'accountApi.withdrawableBalanceInfoHeader',
       'accountApi.withdrawableBalanceInfoMessage',
@@ -73,7 +73,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const openRealCashBonusModal = () => {
     showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.NONE,
       'accountApi.realCashInfoHeader',
       'accountApi.realCashInfoMessage',
@@ -82,12 +82,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openPracticeChipsModal = () => {
-    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
+    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
   }
   //
   // const openRewardPointsModal = () => {
   //   showDialog(
-  //     ScreenID,
+  //     screenId,
   //     DIALOG_STATE.NONE,
   //     'accountApi.rewardsPointsInfoHeader',
   //     'accountApi.rewardsPointsInfoMessage',
@@ -96,7 +96,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const openLockedAmountModal = () => {
     showDialog(
-      ScreenID,
+      screenId,
       DIALOG_STATE.NONE,
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
@@ -105,7 +105,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openCommissionAmountModal = () => {
-    showDialog(ScreenID, DIALOG_STATE.NONE, 'accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
+    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
   }
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       }
     } else {
       showDialog(
-        ScreenID,
+        screenId,
         DIALOG_STATE.FAILURE,
         'accountApi.kycPendingHeader',
         'accountApi.kycPendingMessage',
@@ -175,7 +175,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onClaimPracticeChips = () => {
-    claimPracticeChips(ScreenID)
+    claimPracticeChips(screenId)
   }
 
   const onAddCash = () => {

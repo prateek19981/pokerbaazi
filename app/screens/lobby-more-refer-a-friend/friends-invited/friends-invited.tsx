@@ -19,7 +19,7 @@ export interface FriendsInvitedProps {
   navigation: any
 }
 
-const ScreenID = 'ReferAndEarn'
+const screenId = 'ReferAndEarn'
 
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer(() => {
   const store = useStores()
@@ -32,7 +32,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchReferralList(ScreenID)
+      await fetchReferralList(screenId)
       setIsLoading(false)
     })()
   }, [])
