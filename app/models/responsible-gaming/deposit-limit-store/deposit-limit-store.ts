@@ -164,7 +164,7 @@ const DepositLimitStore = types
       }
       const payload = self.isDecreaseLimitMode
         ? { 'operation_type': 'decrease', ...updatedData }
-        : self.isWinningPlayer ? { 'operation_type': 'increase', ...updatedData } : { 'operation_type': 'increase' }
+        : { 'operation_type': 'increase', ...updatedData }
       self.isPostDepositLimitDataLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
@@ -235,6 +235,10 @@ const DepositLimitStore = types
           NUMBER_OF_WEEK_IN_MONTH: 4
         },
       }
+      const maxLosingPlayer = {
+        limitPerTransaction: 75000,
+        limitPerDay: 150000
+      }
       const parsedValue = value
       const newValue = parsedValue ? parseInt(parsedValue) : minValue
       updateActiveField(name, id)
@@ -287,7 +291,7 @@ const DepositLimitStore = types
       } else {
         switch (id) {
           case LIMIT_PER_TRANSACTION:
-            if (newValue <= maxValue) {
+            if (newValue <= (self.isWinningPlayer ? maxValue : maxLosingPlayer.limitPerTransaction)) {
               limitPerTransaction[name] = newValue.toString()
               if (newValue > limitPerDay[name]) {
                 limitPerDay[name] = newValue.toString()
@@ -298,7 +302,7 @@ const DepositLimitStore = types
             }
             break
           case LIMIT_PER_DAY:
-            if (newValue <= maxValue) {
+            if (newValue <= (self.isWinningPlayer ? maxValue : maxLosingPlayer.limitPerDay)) {
               limitPerDay[name] = newValue.toString()
               limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
               limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()

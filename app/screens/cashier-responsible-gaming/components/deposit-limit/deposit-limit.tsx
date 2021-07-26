@@ -173,12 +173,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
       )
     } else {
-      if (isWinningPlayer) {
-        updateDecreaseLimitMode(false)
-        setEditableBoolean({ countLimits: false, transactionsLimits: true })
-      } else {
-        openTwoTimesIncreaseRequestModal()
-      }
+      updateDecreaseLimitMode(false)
+      setEditableBoolean({ countLimits: false, transactionsLimits: true })
+      // if (isWinningPlayer) {
+      //   updateDecreaseLimitMode(false)
+      //   setEditableBoolean({ countLimits: false, transactionsLimits: true })
+      // } else {
+      //   openTwoTimesIncreaseRequestModal()
+      // }
     }
   }
 
