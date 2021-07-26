@@ -6,8 +6,14 @@ import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { IconHeader } from '../icon-header'
 
-export const HeaderAddCashButton = observer(() => {
+interface HeaderAddCashButtonProps {
+  showBalance?: boolean
+}
+
+export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) => {
+  const { showBalance = false } = props || {}
   const navigation = useNavigation()
   const store = useStores()
   const { totalBalance, isBalanceInitiallyFetched } = store.CashierStore
@@ -19,6 +25,18 @@ export const HeaderAddCashButton = observer(() => {
     } else {
       navigation.navigate('CashierAddName')
     }
+  }
+
+  if (!showBalance) {
+    return (
+      <IconHeader
+        icon="header-wallet"
+        color={colors.palette.white}
+        onPress={() => navigation.navigate('Cashier')}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconWallet]}
+      />
+    )
   }
 
   return (

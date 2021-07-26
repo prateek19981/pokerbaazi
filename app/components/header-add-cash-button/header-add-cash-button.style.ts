@@ -36,4 +36,16 @@ export const styles = StyleSheet.create({
     minWidth: 60,
     height: 26
   } as ViewStyle,
+
+  TableRoundButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 32,
+    width: 24,
+  },
+
+  IconWallet: {
+    marginRight: 20,
+    marginLeft: 18,
+  },
 })
