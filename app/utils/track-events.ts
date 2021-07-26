@@ -25,7 +25,7 @@ export const TRACK_EVENTS = {
 export const USER_PROFILE = {
   USER_ID: 'user_id',
   USER_NAME: 'user_name',
-  KYC_STATUS: 'kyx_status',
+  KYC_STATUS: 'kyc_status',
 }
 
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
