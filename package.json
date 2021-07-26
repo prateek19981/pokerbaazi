@@ -125,7 +125,7 @@
     "semver": "^7.3.5",
     "sfs2x-api": "^1.7.17-a",
     "simple-plist": "^1.1.1",
-    "smartech-reactnative-module": "^1.0.2",
+    "smartech-reactnative-module": "^1.0.4",
     "smartech-reactnative-nudges": "^1.0.6",
     "socket.io-client": "^2.3.0",
     "tinycolor2": "^1.4.2",

@@ -656,7 +656,7 @@ PODS:
     - Sentry/Core (= 7.0.0)
   - Sentry/Core (7.0.0)
   - Smartech-iOS-SDK (3.1.4)
-  - smartech-reactnative-module (1.0.2):
+  - smartech-reactnative-module (1.0.4):
     - React
     - Smartech-iOS-SDK
   - Smartech-ReactNative-Nudges (1.0.6):
@@ -1143,7 +1143,7 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 89d26e036063b9cb9caa59b6951dd2f8277aa13b
   Smartech-iOS-SDK: 449fc9b3682b455164860acb6fb66086ec183988
-  smartech-reactnative-module: ca08528c03a21826224ad24fcd1693e472325502
+  smartech-reactnative-module: 5643037610c57c95bbd218298867fdb2409eeadc
   Smartech-ReactNative-Nudges: 7dc63caf7bd7c96ff491aeeb7e0841b7f17979fe
   SmartechNudges: beec0b158ae908ed8412fd9d063b7c776957a2a9
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
