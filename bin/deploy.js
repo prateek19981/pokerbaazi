@@ -127,7 +127,7 @@ async function enquireUser() {
     default: () => semver.inc(packageJson.version, VERSION_BUMP),
     validate: (value) => {
       const versionExists = historyJson.findIndex(item => item.version.replace(/\+.+$/, '') === value) >= 0
-      return versionExists ? `Version ${value} has alredy been deployed!` : true
+      return versionExists ? `Version ${value} has already been deployed!` : true
     }
   }, {
     type: 'list',
