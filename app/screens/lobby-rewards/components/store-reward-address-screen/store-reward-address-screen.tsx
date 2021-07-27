@@ -71,8 +71,6 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
     }
   }, [successModalMessage[screenId]])
 
-  console.log("Default", defaultOrAnyAvailableAddress)
-
   const getCombinedAddress = (address) => {
     const addressFields = [
       'addressLine1', 'addressLine2', 'city', 'state', 'pinCode'

@@ -8,7 +8,7 @@ import { useStores } from '@models'
 
 import { styles } from './cashier-offers.styles'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, trackCustomEvent } from '@utils'
 import { OfferListItem } from './components/offer-list-item/offer-list-item'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -29,6 +29,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const { getPromoCodes, allPromoCards } = rootStore.PromoCardStore
   const { appliedDepositCode } = rootStore.PaymentStore
   const { personalInformation, getProfileDetails } = rootStore.UserStore
+  const authDetails = rootStore.AuthStore
 
   useEffect(() => {
     (async () => {
@@ -73,6 +74,10 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     />
   )
 
+  const sendFirebaseEvent = async () => {
+    await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `DEPOSIT_SEARCH_CLICKED`)
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Offers'} />
@@ -89,6 +94,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             ref={couponRef}
             value={couponCode}
             returnKeyType={'done'}
+            onFocus={sendFirebaseEvent}
           />
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}

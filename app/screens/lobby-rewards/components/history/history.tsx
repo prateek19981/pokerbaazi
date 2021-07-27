@@ -216,13 +216,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
+        maxToRenderPerBatch={5}
         listKey={'History'}
         keyExtractor={(item) => item.txnId + Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
         data={
           rewardsHistoryTransactions && rewardsHistoryTransactions.length
-            ? [...rewardsHistoryTransactions.splice(0, 5)]
+            ? rewardsHistoryTransactions
             : []
         }
         renderItem={renderItem}

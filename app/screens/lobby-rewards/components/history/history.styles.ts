@@ -4,9 +4,9 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   BaseContainer: {
-    // flex: 1,
+    flex: 1,
     backgroundColor: colors.palette.grayF9,
-    height: Device.screenHeight
+    minHeight: Device.screenHeight / 2.3
   } as ViewStyle,
 
   FilterButtons: {
