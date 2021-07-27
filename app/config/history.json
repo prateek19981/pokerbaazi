@@ -1,5 +1,21 @@
 [
   {
+    "time": "2021-07-27T10:22:38.900Z",
+    "version": "2.0.429+release.hard.force",
+    "changes": [
+      "We've cleaned up the 🐞 that were hiding in the lobby! Enjoy a faster, smoother lobby experience with the new update 💯",
+      "Easier than dealing with a 🏦! Issues related to deposits and withdrawal commision balance are now fixed ✔️",
+      "No more confusion with the Flop cards🔊!",
+      "🃏 deck changes reflect immediately thanks to our new deck UI.",
+      "Play the way you want to! Custom poker break options are back live ✔️",
+      "Sort through the games according to your preference! Bugs 🐞 related to sorting orders for Sit & Go and Cash table games are now fixed 💯",
+      "Registrations from a unique device ID are restricted to 2 accounts ✌️",
+      "Keep a track of your 💰! Be alerted 🚨 to failed and pending transactions in the app."
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.429.apk"
+  },
+  {
     "time": "2021-07-26T09:06:48.791Z",
     "version": "2.0.428+staging-prod.soft",
     "changes": [
