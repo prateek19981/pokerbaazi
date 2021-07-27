@@ -1,5 +1,6 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Share, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from "mobx-react-lite"
 
 import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
 import { colors, Icon } from '@theme'
@@ -22,11 +23,14 @@ export interface LobbyRewardsHeaderProps {
       tab?: string
     }
   }
+  setActiveTab: (tab) => void
+  headerCarouselBenefits: any,
+  setActiveOffsetCard: (offset) => void
 }
 
-export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps> = (props) => {
+export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps> = observer((props) => {
 
-  const { balance } = props
+  const { balance, setActiveTab, headerCarouselBenefits, setActiveOffsetCard } = props
   const navigation = useNavigation()
   const store = useStores()
   const isFocused = useIsFocused()
@@ -35,33 +39,36 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
 
   const width = Device.screenWidth
 
+  const [carouselData, setCarouselData] = useState([])
+
   const navigatingScreens = {
     browser: 'BrowserView',
     store: 'Store'
   }
 
-  const tinyCarouselData = [
-    {
-      id: 1,
-      icon: 'image_bonus_reward_image',
-      iconName: 'Monthly Bonus',
-    },
-    {
-      id: 2,
-      icon: 'image_cashback_reward_image',
-      iconName: 'Monthly Cashbacks',
-    },
-    {
-      id: 3,
-      icon: 'image_diamond_reward_icon',
-      iconName: 'Monthly Stars',
-    },
-  ]
+  const formatCarouselData = () => {
+    const tempCarouselData = headerCarouselBenefits.map((item, index) => {
+      return (
+        {
+          id: index + 1,
+          icon: item.image3x,
+          iconName: item.title,
+        }
+      )
+    })
+    setCarouselData(tempCarouselData)
+  }
+
+  useEffect(() => {
+    if (headerCarouselBenefits) {
+      formatCarouselData()
+    }
+  }, [headerCarouselBenefits])
 
   const renderTinyItem = ({ item }) => {
-    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => {}}>
+    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => setActiveOffsetCard(3)}>
       <View style={styles.IconContainer}>
-        <CustomImage source={images[item.icon]} style={item.icon === 'image_diamond_reward_icon' ? styles.CarouselImage1 : styles.CarouselImage2} />
+        <CustomImage source={{ uri: item.icon }} style={item.title === 'Monthly Diamonds' ? styles.CarouselImage1 : styles.CarouselImage2} />
       </View>
       <Text style={styles.CarouselLabel}>{item.iconName}</Text>
     </CardView>
@@ -103,12 +110,11 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       <View style={CommonStyles.Center}>
         <View style={CommonStyles.RowCenter}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.DiamondValue}>{`${balance ? (balance / 1000).toFixed(0) : 0}k`}</Text>
+          <Text style={styles.DiamondValue}>{`${balance ? (balance / 1000).toFixed(0) : 0}K`}</Text>
         </View>
         <TouchableOpacity activeOpacity={0.6}
           style={CommonStyles.RowCenter}
-          onPress={() => navigation.navigate('Store')}
-          // onPress={() => navigation.navigate(navigatingScreens.store)}
+          onPress={() => setActiveTab('store')}
         >
           <Text style={styles.TotalDiamondsText}>Total Diamonds</Text>
           <Icon name={'lobby-drawer-arrow'} size={14} color={colors.palette.white} />
@@ -161,18 +167,22 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
     <View
       style={styles.Card}
     >
-      <Carousel
-        width={width}
-        itemWidth={width * 0.26}
-        initialIndex={0}
-        loop
-        interval={5000}
-        autoplay={isFocused}
-        data={tinyCarouselData}
-        renderItem={renderTinyItem}
-        renderPagination={renderTinyPagination}
-        inactiveClickable={true}
-      />
+      {
+        carouselData && carouselData.length
+          ? <Carousel
+            width={width}
+            itemWidth={width * 0.26}
+            initialIndex={0}
+            loop
+            interval={5000}
+            autoplay={isFocused}
+            data={carouselData}
+            renderItem={renderTinyItem}
+            renderPagination={renderTinyPagination}
+            inactiveClickable={true}
+          />
+          : null
+      }
     </View>
   </View>
-}
+})

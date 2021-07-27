@@ -114,7 +114,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Card: {
-    // backgroundColor: colors.palette.green59,
     paddingTop: 10,
     paddingBottom: 14,
     paddingLeft: 16
@@ -123,21 +122,10 @@ export const styles = StyleSheet.create({
   CardContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    // backgroundColor: colors.palette.red,
-    // paddingTop: 13,
-    // paddingBottom: 20,
     height: 95,
     width: 95,
     marginBottom: 18,
   } as ViewStyle,
-
-  // CarouselItem: {
-  //   backgroundColor: colors.palette.white,
-  //   // marginRight: 10,
-  //   borderRadius: 5,
-  //   alignItems: 'center',
-  //   justifyContent: 'center',
-  // } as ViewStyle,
 
   IconContainer: {
     justifyContent: 'center',

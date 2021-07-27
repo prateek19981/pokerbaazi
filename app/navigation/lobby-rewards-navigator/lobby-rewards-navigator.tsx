@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   AllTiers,
-  CongratulationsScreen,
   Faqs,
   History,
   StatusBenefits,
@@ -10,9 +9,8 @@ import {
 } from '../../screens/lobby-rewards/components'
 import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
 import { colors } from '@theme'
-import { LogBox, Animated, Dimensions } from 'react-native'
+import { LogBox, Animated, Dimensions, FlatList, View, Text, TouchableOpacity } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Dimension } from 'recyclerlistview'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -33,12 +31,16 @@ interface LobbyRewardsTopNavigatorProps {
     params: {
       tab?: string
     }
-  }
+  },
+  setActiveTab: (tab) => void,
+  activeTab: string
 }
 
 export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNavigatorProps> = (props) => {
-  const { route, onClaim, setDiamondBalance, scrollY } = props
+  const { route, onClaim, setDiamondBalance, scrollY, setActiveTab, activeTab } = props
   const { tab } = route?.params || {}
+
+  const [viewHeight, setViewHeight] = useState(Dimensions.get('window').height)
 
   useEffect(() => {
     LogBox.ignoreLogs([
@@ -46,10 +48,14 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
     ])
   }, [])
 
-  const getComponent = (tab) => {
+  const getComponent = ({ item: tab }) => {
     switch (tab.name) {
       case 'Status & Benefits':
-        return () => <tab.component setBalance={(balance) => setDiamondBalance(balance)} onClaim={onClaim}/>
+        return () => <tab.component
+          setBalance={(balance) => setDiamondBalance(balance)}
+          onClaim={onClaim}
+          setHeight={(height) => setViewHeight(height)}
+        />
       case 'Store':
         return () => <tab.component onClaim={onClaim} />
       default:
@@ -57,31 +63,63 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
     }
   }
 
+  const tabs = {
+    status: {
+      name: 'Status & Benefits',
+    },
+    store: { name: 'Store' },
+    history: { name: 'History' },
+    tiers: { name: 'All Tiers' },
+    conditions: { name: 'Terms & Conditions' },
+    faq: { name: 'FAQ\'s' }
+  }
+
+  const renderTab = ({ item }) => {
+    return (
+      <TouchableOpacity
+        onPress={() => setActiveTab(item)}
+        style={[styles.TabBarContentContainerStyle, activeTab === item ? styles.ActiveTabContainerStyle : {}]}
+      >
+        <Text style={[styles.LabelStyle, activeTab === item ? styles.ActiveLabelStyle : {}]}>
+          {tabs[item].name}
+        </Text>
+      </TouchableOpacity>
+    )
+  }
+
   return (
-    <Tab.Navigator
-      style={{
-        height: Dimensions.get('screen').height - 140
-        // flex: 1
-      }}
-      swipeEnabled={false}
-      initialRouteName={tab}
-      screenOptions={{
-        lazy: true,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey9E,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressColor: colors.palette.transparent,
-        tabBarBounces: true,
-        tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle,
-      }}
-    >
-      {tabs.map((tab) => (
-        <Tab.Screen key={tab.name} name={tab.name}>
-          {getComponent(tab)}
-        </Tab.Screen>
-      ))}
-    </Tab.Navigator>
+    // <Tab.Navigator
+    //   style={{
+    //     // borderWidth: 1,
+    //     // height: viewHeight
+    //     flex: 1
+    //   }}
+    //   swipeEnabled={false}
+    //   initialRouteName={tab}
+    //   screenOptions={{
+    //     lazy: true,
+    //     tabBarIndicatorStyle: styles.IndicatorStyle,
+    //     tabBarActiveTintColor: colors.palette.blue04,
+    //     tabBarInactiveTintColor: colors.palette.grey9E,
+    //     tabBarLabelStyle: styles.LabelStyle,
+    //     tabBarPressColor: colors.palette.transparent,
+    //     tabBarBounces: true,
+    //     tabBarScrollEnabled: true,
+    //     tabBarItemStyle: styles.TabBarContentContainerStyle,
+    //   }}
+    // >
+    //   {tabs.map((tab) => (
+    //     <Tab.Screen key={tab.name} name={tab.name}>
+    //       {getComponent(tab)}
+    //     </Tab.Screen>
+    //   ))}
+    // </Tab.Navigator>
+    <FlatList
+      data={Object.keys(tabs)}
+      renderItem={renderTab}
+      horizontal={true}
+      style={styles.TabContainerStyle}
+      showsHorizontalScrollIndicator={false}
+    />
   )
 }

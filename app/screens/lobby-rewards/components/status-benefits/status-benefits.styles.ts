@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -49,5 +49,10 @@ export const styles = StyleSheet.create({
 
   Spacer: {
     height: 20
+  },
+
+  ContainerStyle: {
+    minHeight: Dimensions.get('screen').height / 2.3,
+    flex: 1,
   }
 })
