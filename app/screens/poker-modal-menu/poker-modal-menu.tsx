@@ -137,18 +137,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       cardBackEnabled: true
     }
     requestAnimationFrame(() => {
-      if (!themeRef?.current) {
+      if (themeRef?.current) {
+        themeRef.current.show(themeConfig)
+      } else {
         Sentry.log(`Screen: poker-modal-menu, method: onThemeSettingsPress, ref: themeRef, refValue: ${themeRef}`)
       }
-      themeRef.current && themeRef.current.show(themeConfig)
     })
   }
 
   const hideCommonModal = () => {
-    if (!commonModalRef?.current) {
+    if (commonModalRef?.current) {
+      commonModalRef.current.hide()
+    } else {
       Sentry.log(`Screen: poker-modal-menu, method: hideCommonModal, ref: commonModalRef, refValue: ${commonModalRef}`)
     }
-    commonModalRef.current && commonModalRef.current.hide()
   }
 
   const leaveSeatHandler = async () => {
@@ -167,23 +169,26 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onLeaveSeatPress = async () => {
     hide()
     requestAnimationFrame(async () => {
-      if (!commonModalRef?.current) {
+      if (commonModalRef?.current) {
+        commonModalRef.current.show({
+          message: translate('tableErrorMessages.leaveSeatInfoMessage'),
+          buttons: [{ label: 'Okay', handler: leaveSeatHandler }, { label: 'Cancel', handler: hideCommonModal }]
+        })
+      } else {
         Sentry.log(`Screen: poker-modal-menu, method: onLeaveSeatPress, ref: commonModalRef, refValue: ${commonModalRef}`)
       }
-      commonModalRef.current && commonModalRef.current.show({
-        message: translate('tableErrorMessages.leaveSeatInfoMessage'),
-        buttons: [{ label: 'Okay', handler: leaveSeatHandler }, { label: 'Cancel', handler: hideCommonModal }]
-      })
+
     })
   }
 
   const onTableSettingsPress = () => {
     hide()
     requestAnimationFrame(() => {
-      if (!settingsRef?.current) {
+      if (settingsRef?.current) {
+        settingsRef.current.show()
+      } else {
         Sentry.log(`Screen: poker-modal-menu, method: onTableSettingsPress, ref: settingsRef, refValue: ${settingsRef}`)
       }
-      settingsRef.current && settingsRef.current.show()
     })
 
   }
@@ -191,10 +196,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onTopUpPress = () => {
     hide()
     requestAnimationFrame(() => {
-      if (!topUpRef?.current) {
+      if (topUpRef?.current) {
+        topUpRef.current.show(gameState)
+      } else {
         Sentry.log(`Screen: poker-modal-menu, method: onTopUpPress, ref: topUpRef, refValue: ${topUpRef}`)
       }
-      topUpRef.current && topUpRef.current.show(gameState)
     })
   }
 
@@ -205,19 +211,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const exitTableHandler = debounce(() => {
     const userSeated = gameState?.state?.userSeated
-    if (!commonModalRef?.current) {
+    if (commonModalRef?.current) {
+      commonModalRef.current.hide()
+    } else {
       Sentry.log(`Screen: poker-modal-menu, method: exitTableHandler, ref: commonModalRef, refValue: ${commonModalRef}`)
     }
-    commonModalRef.current && commonModalRef.current.hide()
 
-    if (!store?.PokerTables?.activeTable) {
+    if (store.PokerTables.activeTable) {
+      store.PokerTables.activeTable.setExitInProgress(true)
+      !userSeated && hide() // it has already been hidden in case of user seated
+      userSeated && exitTable() // Removing table manually from MST instead of onModalHide
+      if (store.PokerTables.openTables.length === 1) {
+        goBack()
+      }
+    } else {
       Sentry.log(`Screen: poker-modal-menu, store.PokerTables.activeTable value: ${store?.PokerTables?.openTables}`)
-    }
-    store.PokerTables.activeTable.setExitInProgress(true)
-    !userSeated && hide() // it has already been hidden in case of user seated
-    userSeated && exitTable() // Removing table manually from MST instead of onModalHide
-    if (store.PokerTables.openTables.length === 1) {
-      goBack()
     }
   }, 500)
 
@@ -225,13 +233,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const userSeated = gameState?.state?.userSeated
     if (userSeated) {
       hide()
-      if (!commonModalRef?.current) {
+      if (commonModalRef?.current) {
+        commonModalRef.current.show({
+          message: translate('tableErrorMessages.exitTableInfoMessage'),
+          buttons: [{ label: 'Okay', handler: exitTableHandler }, { label: 'Cancel', handler: hideCommonModal }]
+        })
+      } else {
         Sentry.log(`Screen: poker-modal-menu, method: onExitTablePress, ref: commonModalRef, refValue: ${commonModalRef}`)
       }
-      commonModalRef.current && commonModalRef.current.show({
-        message: translate('tableErrorMessages.exitTableInfoMessage'),
-        buttons: [{ label: 'Okay', handler: exitTableHandler }, { label: 'Cancel', handler: hideCommonModal }]
-      })
     } else {
       exitTableHandler()
     }
@@ -552,17 +561,19 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const show = useRef((currGameState) => {
     setGameState(currGameState)
-    if (!gameMenuModalRef?.current) {
+    if (gameMenuModalRef?.current) {
+      gameMenuModalRef.current.show()
+    } else {
       Sentry.log(`Screen: poker-modal-menu, method: show, ref: gameMenuModalRef, refValue: ${gameMenuModalRef}`)
     }
-    gameMenuModalRef.current && gameMenuModalRef.current.show()
   }).current
 
   const hide = useRef(() => {
-    if (!gameMenuModalRef?.current) {
+    if (gameMenuModalRef?.current) {
+      gameMenuModalRef.current.hide()
+    } else {
       Sentry.log(`Screen: poker-modal-menu, method: hide, ref: gameMenuModalRef, refValue: ${gameMenuModalRef}`)
     }
-    gameMenuModalRef.current && gameMenuModalRef.current.hide()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
