@@ -41,3 +41,14 @@ allprojects {
         maven { url 'https://artifacts.netcore.co.in/artifactory/android' }
     }
 }
+
+subprojects {
+  afterEvaluate {project ->
+    if (project.hasProperty("android")) {
+      android {
+        compileSdkVersion 30
+        buildToolsVersion "30.0.0"
+      }
+    }
+  }
+}

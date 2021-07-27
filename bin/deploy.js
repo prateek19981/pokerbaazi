@@ -10,7 +10,7 @@ const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
 
 const VERSION_BUMP = 'patch'
-const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
+// const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
 const COMMIT_MSG = 'Deploying $VERSION$'
 const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
@@ -49,7 +49,7 @@ const execCommand = function(command) {
         return
       }
       if (stderr) {
-        if (stderr === 'Everything up-to-date\n')
+        if (stderr === 'Everything up-to-date\n' || stderr.includes('new tag'))
         {
           resolve(stdout)
           return
