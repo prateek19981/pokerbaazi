@@ -4,8 +4,18 @@ import Device from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
+const getSplashImage = () => {
+  if (Device.isFree) {
+    return getSource(require('../screens/app-starter/assets/splash-screen-free.jpg'))
+
+  } else if (Device.isSchool) {
+    return getSource(require('../screens/app-starter/assets/splash-screen-school.jpg'))
+
+  }
+  return getSource(require('../screens/app-starter/assets/splash-screen.jpg'))
+}
 export const images = {
-  'image_splash': getSource(require('../screens/app-starter/assets/splash-screen.jpg')),
+  'image_splash': getSplashImage(),
   // 'image_tourney_details': getSource(require('../screens/app-starter/assets/tourney-details.png')),
   'image_stub': getSource(require('../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../components/check-button-glow/assets/button-glow.png')),

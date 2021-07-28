@@ -1,4 +1,4 @@
-export const env = {
+export const coreEnv = {
 
   // Authentication environment
   AUTH_ENV: 'prod',

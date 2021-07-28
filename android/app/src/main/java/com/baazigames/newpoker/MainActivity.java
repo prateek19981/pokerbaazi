@@ -2,7 +2,6 @@ package com.baazigames.newpoker;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 
@@ -14,15 +13,27 @@ import com.netcore.reactnative.SmartechReactNativeModule;
 import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
-import java.io.File;
-
 import io.branch.rnbranch.RNBranchModule;
 
 public class MainActivity extends ReactActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    RNBootSplash.init(R.drawable.bootsplash, MainActivity.this);
+    switch (BuildConfig.APP_TYPE) {
+
+      case "free" :
+        RNBootSplash.init(R.drawable.bootsplash_free, MainActivity.this);
+        break;
+
+      case "school" :
+        RNBootSplash.init(R.drawable.bootsplash_school, MainActivity.this);
+        break;
+
+      default:
+        RNBootSplash.init(R.drawable.bootsplash, MainActivity.this);
+
+    }
+
     SmartechReactNativeModule.init(getIntent());
     CleverTapAPI.getDefaultInstance(getApplicationContext());
     hideNavigationBar();

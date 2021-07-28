@@ -1,10 +1,38 @@
 import { NativeModules } from 'react-native'
-import baseEnv from './env'
+
 import packageJson from '../../package.json'
 
-const { env } = NativeModules.BuildConfig.MODE === 'prod' ? require('./env.prod') : require('./env.test')
-export const config = {
-  ...baseEnv,
-  ...env,
+import baseEnvCore from './env'
+import baseEnvFree from './env.free'
+import baseEnvSchool from './env.school'
+
+const isFree = NativeModules.BuildConfig.APP_TYPE === 'free'
+const isSchool = NativeModules.BuildConfig.APP_TYPE === 'school'
+
+const isProd = NativeModules.BuildConfig.MODE === 'prod'
+
+const { coreEnv } = isProd ? require('./env.prod') : require('./env.test')
+const { envFree } = isProd ? require('./env.prod') : require('./env.test')
+const { envSchool } = isProd ? require('./env.prod') : require('./env.test')
+
+let appConfig = {
+  ...baseEnvCore,
+  ...coreEnv,
   VERSION_ROW: packageJson.version,
 }
+
+if (isFree) {
+  appConfig = {
+    ...appConfig,
+    ...baseEnvFree,
+    ...envFree
+  }
+} else if (isSchool) {
+  appConfig = {
+    ...appConfig,
+    ...baseEnvSchool,
+    ...envSchool
+  }
+}
+
+export const config = appConfig
