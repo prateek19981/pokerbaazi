@@ -25,9 +25,9 @@ import { PokerModalDeal } from '../../poker-modal-deal/poker-modal-deal'
 import { PokerModalDealMessage } from '../../poker-modal-deal-message/poker-modal-deal-message'
 
 interface Blocks {
-  show: (arg1?) => void
-  hide: () => void
-  setData: (arg1) => void
+  show: (...args) => void
+  hide: (...args) => void
+  setData: (...args) => void
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {

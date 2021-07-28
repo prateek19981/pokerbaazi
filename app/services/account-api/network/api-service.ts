@@ -8,7 +8,7 @@ import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 import { TOKEN_ERROR_CODES } from './api-constants'
-import { Sentry } from '@services'
+import { Sentry } from '../../sentry'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
