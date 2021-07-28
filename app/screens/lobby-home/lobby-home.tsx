@@ -12,6 +12,7 @@ import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import CardsData from './components/main-card/main-card-data.json'
+import CardsDataFree from './components/main-card/main-card-data-free-money.json'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 
 export interface LobbyHomeProps {
@@ -270,7 +271,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
         initialIndex={0}
-        data={Object.keys(CardsData)}
+        data={Device.isFree ? Object.keys(CardsDataFree) : Object.keys(CardsData)}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
         autoplay={isFocused}

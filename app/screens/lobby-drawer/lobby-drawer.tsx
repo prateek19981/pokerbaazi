@@ -49,15 +49,19 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <ScrollView {...props}>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.navigate('Cashier') }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
-          style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
-          style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
-        {config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.navigate('Cashier') }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
+            style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
+            style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
           <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
-        ) : (
+        ) : !Device.isFree && (
           <TouchableOpacity activeOpacity={0.6} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
             <View style={styles.ComingSoonContainer}>
@@ -65,16 +69,50 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             </View>
           </TouchableOpacity>
         )}
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
-          style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierTransactions')} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
-          style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
-          style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
-          style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerHandHistory')} style={styles.Button}><HandHistoryIcon/><Text
-          style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
+            style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierTransactions')} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
+            style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
+            style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
+            style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
+        )}
+        {!Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerHandHistory')} style={styles.Button}><HandHistoryIcon/><Text
+            style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER, title: 'How To Play Poker' })} style={styles.Button}><Icon name={'table-hands'} size={20}/><Text
+            style={styles.MenuItemText}>How To Play Poker</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.SECURITY_PP, title: 'Security & Privacy Policy' })} style={styles.Button}><Icon name={'more-security'} size={20}/><Text
+            style={styles.MenuItemText}>Security & Privacy Policy</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.RNG_CERTIFICATIONS, title: 'RNG Certification' })} style={styles.Button}><Icon name={'more-certification'} size={20}/><Text
+            style={styles.MenuItemText}>RNG Certification</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.JOBS, title: 'Jobs' })} style={styles.Button}><Icon name={'more-jobs'} size={20}/><Text
+            style={styles.MenuItemText}>Careers</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.ABOUT_US, title: 'About Us (Baazi Games)' })} style={styles.Button}><Icon name={'more-about'} size={20}/><Text
+            style={styles.MenuItemText}>About Us (Baazi Games)</Text></TouchableOpacity>
+        )}
+        {Device.isFree && (
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.TERMS_OF_USE, title: 'Terms of Use' })} style={styles.Button}><Icon name={'more-terms'} size={20}/><Text
+            style={styles.MenuItemText}>Terms of Use</Text></TouchableOpacity>
+        )}
         <TouchableOpacity activeOpacity={0.6} onPress={onPressLogout} style={styles.Button}><Icon name={'table-drawer-exit'} size={20}/><Text
           style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
       </ScrollView>

@@ -5,6 +5,7 @@ import { CommonActions, useNavigation } from '@react-navigation/native'
 import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton } from '@components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
+import { Device } from '@utils'
 
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 import { LOBBY_TYPE } from '@constants'
@@ -22,9 +23,9 @@ export interface HomePracticeGamesProps {
 }
 
 const customProps = {
-  title: 'Freerolls & Practice',
-  dropDownHeight: 180,
-  dropDownWidth: 230,
+  title: Device.isFree ? 'Free Games' : 'Freerolls & Practice',
+  dropDownHeight: Device.isFree ? 90 : 180,
+  dropDownWidth: Device.isFree ? 180 : 230,
 }
 
 const dropDownData = [
@@ -54,13 +55,30 @@ const dropDownData = [
   },
 ]
 
+const dropDownDataFree = [
+  {
+    title: 'How to play poker',
+    IconName: 'more-about',
+    navigateTo: 'BrowserView',
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER, title: 'How To Play Poker' }
+  },
+  {
+    title: 'My Profile',
+    IconName: 'lobby-drawer-my-profile',
+    navigateTo: 'DrawerMyInfo',
+    navigationParams: { goBackRoute: null, goBackRouteParams: null }
+  },
+]
+
+const finalDropDownData = Device.isFree ? dropDownDataFree : dropDownData
+
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
+      {finalDropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity
           key={`key-${index}`}
           activeOpacity={buttonActiveOpacity}
@@ -76,7 +94,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton/>
+      {!Device.isFree && <HeaderAddCashButton/>}
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
