@@ -7,6 +7,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  Loader: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 10,
+    elevation: 10
+  } as ViewStyle,
+
   AddNewAddressButtonContainer: {
     marginTop: 17,
     marginHorizontal: 16,
@@ -85,7 +91,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FullNameContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 0.8
   } as ViewStyle,
 
   FullNameText: {

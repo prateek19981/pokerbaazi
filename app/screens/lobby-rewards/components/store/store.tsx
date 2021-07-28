@@ -116,7 +116,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
                 <CustomImage source={images['image_diamond_reward_icon']} style={styles.RewardDiamondIcon} />
                 <Text style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</Text>
               </View>
-              <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : item.claimBtnBgColor }]} onPress={() => onClaim(item, item.rewardDeliveryType)} isTouchable={true} disabled={claimButtonState}>
+              <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : item.claimBtnBgColor }]} onPress={() => onClaim(item, item.rewardDeliveryType.toLowerCase())} isTouchable={true} disabled={claimButtonState}>
                 <Text style={[styles.ClaimButtonText, { color: item.claimBtnTextColor }]}>Claim</Text>
               </CardView>
             </View>
@@ -171,7 +171,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         keyExtractor={(item) => `feature-products-${item.productId}`}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={rewardsStoreProducts.length ? rewardsStoreProducts : []}
+        data={rewardsStoreProducts}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

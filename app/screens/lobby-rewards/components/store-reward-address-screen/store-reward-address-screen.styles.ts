@@ -23,7 +23,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FullNameContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 0.8
   } as ViewStyle,
 
   FullNameText: {
@@ -37,7 +38,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.grey9E,
-    lineHeight: 14
+    lineHeight: 14,
+    marginLeft: 5
   } as TextStyle,
 
   AddressTagContainer: {

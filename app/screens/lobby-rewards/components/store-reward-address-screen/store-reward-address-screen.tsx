@@ -22,7 +22,7 @@ const screenId = 'StoreRewardAddressScreen'
 export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddressScreenProps> = observer((props) => {
 
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultOrAnyAvailableAddress, resetAddress } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultOrAnyAvailableAddress, resetAddress, fetchRewardsStoreAddressModalStates } = rootStore.MyRewardStore
   const [isScreenLoading, setIsScreenLoading] = useState(true)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
@@ -34,6 +34,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
     (async () => {
       setIsScreenLoading(true)
       await fetchRewardsAddressList(screenId)
+      await fetchRewardsStoreAddressModalStates(screenId)
       setIsScreenLoading(false)
     })()
 
@@ -71,14 +72,14 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
     }
   }, [successModalMessage[screenId]])
 
-  const getCombinedAddress = (address) => {
+  const getCombinedAddress = (addressObj) => {
     const addressFields = [
       'addressLine1', 'addressLine2', 'city', 'state', 'pinCode'
     ]
     let combinedAddress = ''
-    for (const obj in address) {
-      if (addressFields.includes(obj) && address[obj]) {
-        combinedAddress = combinedAddress.concat(address[obj], ' ')
+    for (const obj of addressFields) {
+      if (addressObj[obj]) {
+        combinedAddress = combinedAddress.concat(addressObj[obj], obj !== 'pinCode' ? ', ' : '')
       }
     }
     return combinedAddress

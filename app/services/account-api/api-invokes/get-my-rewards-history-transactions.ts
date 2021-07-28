@@ -12,7 +12,7 @@ export class GetMyRewardsHistoryTransactions implements BaseApiHandler {
   async invoke(params: []): Promise<DefaultResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_HISTORY_TRANSACTIONS}?${queryString}`, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

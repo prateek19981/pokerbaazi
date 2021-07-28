@@ -223,6 +223,7 @@
     "addCashExpiryOfferCode": "Offer Code has been expired",
     "addCashOfferCodeNotStarted": "Offer Code not started yet",
     "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times",
+    "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
     "getStoreDetailsFailed":  "Unable to fetch details. Please try again or contact support",
     "getHistoryDetailsFailed":  "Unable to fetch details. Please try again or contact support",
     "cashierTdsCertificateDownload": "TDS Certificate Download",

@@ -4,11 +4,10 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ScreenContainer: {
-    flexGrow: 1,
+    flex: 1,
   } as ViewStyle,
 
   Container: {
-    flexGrow: 1,
   } as ViewStyle,
 
   AddressDetailHeader: {
@@ -111,13 +110,12 @@ export const styles = StyleSheet.create({
     marginBottom: 38,
   } as ViewStyle,
 
-  InputContainer: {
+  InputTopContainer: {
     marginHorizontal: 16,
     marginTop: 8,
-    // paddingLeft: 16
   } as ViewStyle,
 
-  LoginPosition: {
+  InputContainer: {
     marginTop: 25,
     marginHorizontal: 16,
   },
@@ -140,6 +138,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
   } as TextStyle,
 
+  CheckBoxContainer: {
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
   CheckBoxContainerStyle: {
     padding: 0,
     marginHorizontal: 16,
@@ -148,9 +150,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     margin: 0,
     borderWidth: 0,
-    // position: 'absolute',
-    // top: 14,
-    // left: -2
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   CheckBoxTextStyle: {
@@ -168,10 +168,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TagsContainer: {
-    flexDirection: 'row',
     marginHorizontal: 16,
     paddingVertical: 8,
     marginBottom: 10
+  } as ViewStyle,
+
+  AddressTagView: {
+    flexDirection: 'row'
   } as ViewStyle,
 
   AddressTagContainer: {
@@ -193,8 +196,16 @@ export const styles = StyleSheet.create({
     lineHeight: 17
   } as TextStyle,
 
+  AddressTypeErrorText: {
+    fontSize: 10,
+    color: colors.palette.redFF,
+    paddingTop: 2,
+    marginLeft: 12
+  } as TextStyle,
+
   ContinueButtonContainer: {
     height: Device.insetBottom ? 76 : 56,
+    marginTop: 20,
   } as ViewStyle,
 
   ContinueButton: {
@@ -203,7 +214,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.grayB7,
-    marginHorizontal: 16
+    marginHorizontal: 16,
   } as ViewStyle,
 
   ContinueButtonText: {

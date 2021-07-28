@@ -9,7 +9,7 @@ export class GetMyRewardsStoreCategories implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(API_PATH.MY_REWARDS_STORE_CATEGORIES, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

@@ -34,7 +34,9 @@ export const MyRewardsModel = types
     rewardAddressList: [],
     defaultAddress: {},
     defaultOrAnyAvailableAddress: {},
-    otherAddresses: []
+    otherAddresses: [],
+    allAddresses: [],
+    isRemoveLoader: false
   }))
   .actions((self) => ({
     openSuccessModal: (screenId: string, message: string) => {
@@ -42,6 +44,8 @@ export const MyRewardsModel = types
     },
 
     getAddress: (addressList) => {
+      self.defaultAddress = {}
+      self.otherAddresses = []
       addressList.forEach((item) => {
         if (item.isDefault === 1) {
           self.defaultAddress = item
@@ -54,6 +58,7 @@ export const MyRewardsModel = types
         self.defaultOrAnyAvailableAddress = self.otherAddresses[0] || {}
         self.otherAddresses.splice(0, 1)
       }
+      self.allAddresses = [self.defaultOrAnyAvailableAddress, ...self.otherAddresses].filter(value => Object.keys(value).length !== 0)
     },
   }))
   .actions((self) => ({
@@ -150,7 +155,7 @@ export const MyRewardsModel = types
           status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
-        Sentry.log(`Fetch rewards store categories: ${err}`)
+        Sentry.log(`Post rewards claim details: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
@@ -169,7 +174,7 @@ export const MyRewardsModel = types
           status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.getStoreDetailsFailed',
         }
-        Sentry.log(`Fetch rewards store states: ${err}`)
+        Sentry.log(`Fetch rewards address list: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
@@ -178,6 +183,54 @@ export const MyRewardsModel = types
       // self.defaultAddress = {}
       // self.otherAddresses = []
     },
+
+    postRewardAddressAdd: flow(function*(screenId: string, payload: object, callback: () => {}) {
+      try {
+        const resp = yield Api.postMyRewardsAddressAdd(payload)
+        callback()
+      } catch (err) {
+        const snackbarData = {
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.failedToUpdateDetails',
+        }
+        Sentry.log(`Post rewards address details: ${err}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      }
+    }),
+
+    postRewardAddressUpdate: flow(function*(screenId: string, payload: object) {
+      try {
+        const resp = yield Api.postMyRewardsAddressUpdate(payload)
+        const response = resp.msg
+      } catch (err) {
+        const snackbarData = {
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.failedToUpdateDetails',
+        }
+        Sentry.log(`Post rewards address updates: ${err}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      }
+    }),
+
+    postRewardAddressDelete: flow(function*(screenId: string, payload: object, callback: () => {}) {
+      try {
+        self.isRemoveLoader = true
+        const resp = yield Api.postMyRewardsAddressDelete(payload)
+        callback()
+        self.isRemoveLoader = false
+      } catch (err) {
+        self.isRemoveLoader = false
+        const snackbarData = {
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.failedToUpdateDetails',
+        }
+        Sentry.log(`Post rewards address removed: ${err}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      }
+    }),
 
     fetchRewardsStoreAddressModalStates: flow(function*(screenId: string) {
       try {
@@ -190,7 +243,7 @@ export const MyRewardsModel = types
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStoreDetailsFailed',
+          error: 'accountApi.failedToUpdateDetails',
         }
         Sentry.log(`Fetch rewards store states: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)

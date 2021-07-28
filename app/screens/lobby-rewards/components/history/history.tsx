@@ -108,6 +108,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
   const upperRightComponent = (item) => {
     const userLevel = item.newLevel?.toLowerCase() || item.currentLevel?.toLowerCase()
     switch (item.txnType) {
+      case 'prizes_claimed1':
       case 'prizes_claimed':
         return <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
       default:
@@ -221,11 +222,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         keyExtractor={(item) => item.txnId + Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={
-          rewardsHistoryTransactions && rewardsHistoryTransactions.length
-            ? rewardsHistoryTransactions
-            : []
-        }
+        data={rewardsHistoryTransactions}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

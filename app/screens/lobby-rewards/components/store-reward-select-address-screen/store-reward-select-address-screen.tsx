@@ -17,43 +17,13 @@ export interface StoreRewardSelectAddressScreenProps {
   }
 }
 
-const rewardsStoreAddresses = [
-  {
-    addressId: 1,
-    fullName: 'Full Name',
-    addressTag: 'Default',
-    address: 'H - R/34 Paradise Garden, Flat no - 2A, Block - B, Delhi, 110088 ',
-    addressType: 'Home',
-    mobileNo: '9999456778'
-  },
-  {
-    addressId: 2,
-    fullName: 'Full Name',
-    addressTag: '',
-    address: 'H - R/34 Paradise Garden, Flat no - 2A, Block - B, Delhi, 110088',
-    addressType: 'Home',
-    mobileNo: '9999456778'
-  },
-  {
-    addressId: 3,
-    fullName: 'Full Name',
-    addressTag: '',
-    address: 'H - R/34 Paradise Garden, Flat no - 2A, Block - B, Delhi, 110088',
-    addressType: 'Home',
-    mobileNo: '9999456778'
-  }
-]
-
 const screenId = 'MyRewards'
 
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
-  const [isRefreshing, setIsRefreshing] = useState(false)
-  const [isScreenLoading, setIsScreenLoading] = useState(false)
-  const animatedValue = useRef([]).current
-
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, resetAddress, defaultAddress, defaultOrAnyAvailableAddress, otherAddresses } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, resetAddress, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
+  const animatedValue = useRef([]).current
   const [currentIndex, setCurrentIndex] = useState(defaultOrAnyAvailableAddress.isDefault ? 0 : null)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
@@ -61,18 +31,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   const { modalData } = props.route?.params
 
   const navigation = useNavigation()
-
-  // useEffect(() => {
-  //   (async () => {
-  //     setIsScreenLoading(true)
-  //     await fetchRewardsAddressList(screenId)
-  //     setIsScreenLoading(false)
-  //   })()
-  //
-  //   return () => {
-  //     resetAddress()
-  //   }
-  // }, [])
 
   const hideModal = () => {
     toggleDialog(screenId, false)
@@ -98,14 +56,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     }
   }, [successModalMessage[screenId]])
 
-  // useEffect(() => {
-  //   (async () => {
-  //     setIsScreenLoading(true)
-  //     // await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
-  //     setIsScreenLoading(false)
-  //   })()
-  // }, [])
-
   const renderItem = useCallback(({ item, index }) => {
 
     const AnimatedBox = () => {
@@ -122,15 +72,21 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         }).start()
       }, [currentIndex])
 
-      const removeHandler = () => {
-        console.log("Remove")
+      const removeHandler = async (addressId: number) => {
+        const payload = {
+          'address_id': addressId
+        }
+        await postRewardAddressDelete(screenId, payload, async () => {
+          await fetchRewardsAddressList(screenId)
+        })
       }
 
-      const editHandler = () => {
+      const editHandler = (addressItem: any) => {
         // @ts-ignore
         navigation.navigate('StoreRewardAddressDetailScreen', {
           headerText: 'Edit Address',
-          buttonText: 'SAVE ADDRESS'
+          buttonText: 'SAVE ADDRESS',
+          addressObj: addressItem
         })
       }
 
@@ -148,7 +104,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
             containerStyle={styles.RemoveButtonContainer}
             buttonStyle={styles.RemoveButton}
             titleStyle={styles.RemoveButtonText}
-            onPress={removeHandler}
+            onPress={() => removeHandler(item.addressId)}
           />
           <Button
             title={'EDIT'}
@@ -156,7 +112,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
             containerStyle={styles.EditButtonContainer}
             buttonStyle={styles.EditButton}
             titleStyle={styles.EditButtonText}
-            onPress={editHandler}
+            onPress={() => editHandler(item)}
           />
         </Animated.View>
       )
@@ -181,9 +137,9 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         'addressLine1', 'addressLine2', 'city', 'state', 'pinCode'
       ]
       let combinedAddress = ''
-      for (const obj in addressObj) {
-        if (addressFields.includes(obj) && addressObj[obj]) {
-          combinedAddress = combinedAddress.concat(addressObj[obj], ' ')
+      for (const obj of addressFields) {
+        if (addressObj[obj]) {
+          combinedAddress = combinedAddress.concat(addressObj[obj], obj !== 'pinCode' ? ', ' : '')
         }
       }
       return combinedAddress
@@ -207,7 +163,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
             <View style={styles.FullNameTagContainer}>
               <View style={styles.FullNameContainer}>
                 <Text style={styles.FullNameText}>{item.fullName} </Text>
-                {item.addressTag ? <Text style={styles.DefaultText}>{`( ${item.addressTag} )`}</Text> : null}
               </View>
               <View style={styles.AddressTagContainer}>
                 <Text style={styles.AddressTag}>{item.addressLabel}</Text>
@@ -223,20 +178,13 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         </CardView>
       </>
     )
-  }, [currentIndex])
-
-  const onRefresh = async () => {
-    if (isRefreshing || isScreenLoading) return
-    setIsRefreshing(true)
-    // await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
-    setIsRefreshing(false)
-  }
+  }, [currentIndex, isRemoveLoader, defaultAddress])
 
   const listHeaderComponent = () => {
     return (
-      <View style={styles.ListHeader}>
+      <>{allAddresses.length !== 0 ? <View style={styles.ListHeader}>
         <Text style={styles.ListHeaderText}>{isEmpty(defaultAddress) ? 'ADDRESS' : 'DEFAULT ADDRESS'}</Text>
-      </View>
+      </View> : null}</>
     )
   }
 
@@ -254,7 +202,8 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       <ScreenHeader
         title={'Select Address'}
       />
-      <Button
+      {isRemoveLoader ? <View style={styles.Loader}><LoadProgress visible={true}/></View> : null}
+      {<><Button
         title={'ADD NEW ADDRESS'}
         type="solid"
         containerStyle={styles.AddNewAddressButtonContainer}
@@ -263,17 +212,15 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         // @ts-ignore
         onPress={() => navigation.navigate('StoreRewardAddressDetailScreen', {})}
       />
-      {isScreenLoading ? <LoadProgress visible={true}/> : <FlatList
+      <FlatList
         style={styles.ListContainer}
         contentContainerStyle={styles.ListContentContainer}
         keyExtractor={(item) => item.addressId}
-        data={[defaultOrAnyAvailableAddress, ...otherAddresses].filter(value => Object.keys(value).length !== 0)}
+        data={allAddresses}
         renderItem={renderItem}
-        onRefresh={onRefresh}
-        refreshing={isRefreshing}
         ListHeaderComponent={listHeaderComponent}
         ListEmptyComponent={listEmptyComponent}
-      />}
+      />
       <Button
         title={'CONTINUE'}
         type="solid"
@@ -281,8 +228,9 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
         onPress={onSubmit}
+        disabled={allAddresses.length === 0}
         loading={isLoading}
-      />
+      /></>}
       <RewardsCommonModal
         visible={isDialogOpen[screenId]}
         onShowModal={showModal}

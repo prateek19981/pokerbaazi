@@ -35,9 +35,11 @@ export class GetMyRewardsStoreAddressModalStates implements BaseApiHandler {
     }
 
     // sort by value
-    statesList.sort(function (a, b) {
-      return a.value - b.value
-    })
+    statesList.sort((a, b) => (a.label > b.label) ? 1 : -1)
+
+    // statesList.sort(function (a, b) {
+    //   return a.value - b.value
+    // })
     return { statesList }
   }
 }

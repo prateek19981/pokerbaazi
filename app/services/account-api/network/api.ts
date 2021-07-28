@@ -84,6 +84,9 @@ import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewar
 import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
 import { GetMyRewardsAddressList } from '../api-invokes/get-my-rewards-address-list'
 import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
+import { PostMyRewardsAddressAdd } from '../api-invokes/post-my-rewards-address-add'
+import { PostMyRewardsAddressDelete } from '../api-invokes/post-my-rewards-address-delete'
+import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-address-update'
 
 /**
  * Manages all requests to the API.
@@ -272,6 +275,27 @@ export class Api {
    */
   static async getMyRewardsStoreAddressModalStates(params) {
     return new GetMyRewardsStoreAddressModalStates().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async postMyRewardsAddressAdd(params) {
+    return new PostMyRewardsAddressAdd().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async postMyRewardsAddressUpdate(params) {
+    return new PostMyRewardsAddressUpdate().invoke(params)
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async postMyRewardsAddressDelete(params) {
+    return new PostMyRewardsAddressDelete().invoke(params)
   }
 
   /**

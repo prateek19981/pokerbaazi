@@ -9,7 +9,7 @@ export class PostRewardClaimDetails implements BaseApiHandler {
    */
   async invoke(payload): Promise<DefaultResult> {
     const result = await ApiService.getInstance().post(API_PATH.MY_REWARDS_STORE_CLAIM, payload, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br/reward',
+      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

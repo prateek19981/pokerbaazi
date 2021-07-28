@@ -115,6 +115,7 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
     //   ))}
     // </Tab.Navigator>
     <FlatList
+      keyExtractor={(item) => item}
       data={Object.keys(tabs)}
       renderItem={renderTab}
       horizontal={true}
