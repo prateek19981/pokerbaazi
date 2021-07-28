@@ -29,7 +29,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
       console.error('Cannot play sound: ', sound, err)
     }
-  }, [table, store.isAppMinimized])
+  }, [table])
 
   const vibrate = useCallback(() => {
     try {
@@ -40,7 +40,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
       console.error('Cannot vibrate: ', err)
     }
-  }, [table, store.isAppMinimized])
+  }, [table])
 
   useEffect(() => {
     const usersBalance = gameState.state?.userSeats.map(user => {
@@ -764,7 +764,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
     }
 
-  }, [table.isReady, table?.roomId, gameState])
+  }, [table, gameState])
 
   return {
     handleMain
