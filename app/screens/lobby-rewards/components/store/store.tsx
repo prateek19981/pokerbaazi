@@ -167,10 +167,11 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         <FilterButtons filters={rewardsStoreCategories} setDataFilter={getDataFilter} />
       </View> : null}
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
-        keyExtractor={(item) => item.productId}
+        maxToRenderPerBatch={3}
+        keyExtractor={(item) => `feature-products-${item.productId}`}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={rewardsStoreProducts.length ? [rewardsStoreProducts[0]] : []}
+        data={rewardsStoreProducts.length ? rewardsStoreProducts : []}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

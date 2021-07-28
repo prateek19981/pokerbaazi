@@ -9,8 +9,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabBarContentContainerStyle: {
-    padding: 2,
-    width: 130
+    paddingVertical: 10,
+    marginHorizontal: 15,
+    paddingHorizontal: 5
   } as ViewStyle,
 
   LabelStyle: {
@@ -18,6 +19,21 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     justifyContent: 'center',
     alignItems: 'center',
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
+    color: colors.palette.grey9E
   } as TextStyle,
+
+  ActiveLabelStyle: {
+    color: colors.palette.blue04
+  } as TextStyle,
+
+  ActiveTabContainerStyle: {
+    borderBottomWidth: 2,
+    borderColor: colors.palette.blue04
+  } as ViewStyle,
+
+  TabContainerStyle: {
+    marginBottom: 5,
+    backgroundColor: colors.palette.white
+  } as ViewStyle
 })
