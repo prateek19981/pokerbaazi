@@ -10,8 +10,8 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 
-import SmallCupIcon from '../../../assets/small-cup-icon.svg'
-import { LeaderboardGameType } from '../../../../../models/leaderboard/constant'
+import SmallCupIcon from '../../assets/small-cup-icon.svg'
+import { LeaderboardGameType } from '../../../../models/leaderboard/constant'
 import { styles } from './leaderboard-list.styles'
 
 const ITEM_HEIGHT = 274

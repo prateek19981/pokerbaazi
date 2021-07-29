@@ -633,7 +633,8 @@ export const images = {
   'image_kyc_pending_next_icon': getSource(require('../screens/drawer-kyc/assets/pending-next-step.png')),
   'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
   'image_payment_nudge_icon': getSource(require('../screens/lobby-home/assets/transaction-icon/transaction-icon.png')),
-  'image_exclusive_ribbon_icon': getSource(require('../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png'))
+  'image_exclusive_ribbon_icon': getSource(require('../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
+  'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png'))
 }
 
 export const initImages = () => {

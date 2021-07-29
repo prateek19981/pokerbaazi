@@ -9,6 +9,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
 import TotalPoints from './assets/points-icon.svg'
+import Score from './assets/score.svg'
 import Prize from './assets/prize-icon.svg'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
@@ -29,7 +30,7 @@ export interface DrawerLeaderboardUserProps {
 
 export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUserProps> = observer((props) => {
   const store = useStores()
-  const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium } = store.LeaderboardStore
+  const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium, cashPromotionType } = store.LeaderboardStore
   const { gameType = '' } = props.route.params || {}
   let dataName
 
@@ -55,7 +56,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       {
         value: dataName.points ?? '-',
         title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`,
-        svg: TotalPoints,
+        svg: cashPromotionType === 'lic' ? Score : TotalPoints,
       },
       {
         value: dataName.prize || '0',

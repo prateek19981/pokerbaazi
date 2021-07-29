@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { config } from '@config'
 
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
@@ -70,9 +70,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
   )
 
   const prizeData = () => (
-    <CardView
-      style={[styles.CardContainer, styles.PrizeCardContainer]}
-    >
+    <CardView style={[styles.CardContainer, styles.PrizeCardContainer]}>
       <View>
         {badgesIndex.includes(index) ? (
           <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
@@ -112,13 +110,17 @@ const UserListComponent = forwardRef(
       isPodium,
       isDummyList,
       isErrorUserList,
+      cashPromotionType,
     } = store.LeaderboardStore
     const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
     const promotionUri =
       leaderboardTypeDetails.promotionLink ||
-      (gameType === 'cash' ? config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS)
+      (gameType === 'cash'
+        ? config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS
+        : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS)
 
     const data = [
+      ...(cashPromotionType === 'lic' && leaderboardUserList.length > 0 ? [{ section: 'licComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
@@ -142,7 +144,8 @@ const UserListComponent = forwardRef(
               : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
           }
           actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
-          onPress={() => { navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
+          onPress={() => {
+            navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
           }}
         />
       </View>
@@ -171,7 +174,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+              }}
             >
               <LeaderboardTwo style={styles.Badge} />
               {topUsers['rank2'].prize === '' ? (
@@ -203,7 +208,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+              }}
             >
               <LeaderboardOne style={styles.Badge} />
               {topUsers['rank1'].prize === '' ? (
@@ -235,7 +242,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+              }}
             >
               <LeaderboardThree style={styles.Badge} />
               {topUsers['rank3'].prize === '' ? (
@@ -274,7 +283,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+              }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_silver_icon']} />
               {topUsers['rank2'].prize === '' ? (
@@ -300,7 +311,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+              }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_gold_icon']} />
               {topUsers['rank1'].prize === '' ? (
@@ -326,7 +339,9 @@ const UserListComponent = forwardRef(
             <TouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType }) }}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+              }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_bronze_icon']} />
               {topUsers['rank3'].prize === '' ? (
@@ -358,9 +373,18 @@ const UserListComponent = forwardRef(
           <Text style={styles.TextCaption}>Player</Text>
         </View>
         <View style={[styles.RankContainer, styles.ML20]}>
-          <Text style={styles.TextCaption}>
-            {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
-          </Text>
+          {cashPromotionType === 'lic' ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 8 }}>
+              <Text style={[styles.TextCaption, { marginRight: 2 }]}>Score</Text>
+              <View style={styles.QuestionBlock}>
+                <Text style={styles.QuestionText}>?</Text>
+              </View>
+            </View>
+          ) : (
+            <Text style={styles.TextCaption}>
+              {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
+            </Text>
+          )}
         </View>
         <View style={styles.RankContainer}>
           <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
@@ -374,9 +398,21 @@ const UserListComponent = forwardRef(
         <Text style={styles.PrizeListTitle}>Prize</Text>
       </View>
     )
+    const licComponent = () => (
+      <TouchableOpacity style={styles.LICContainer}>
+        <CustomImage source={images['image_insurance']} style={styles.InsuranceImage} />
+        <View>
+          <Text style={styles.LICText}>Loose more to win more points!</Text>
+          <Text style={styles.LICSubText}>The all new Baazi LIC is now live. Losers are winners here.</Text>
+        </View>
+        <Icon name={'ios-arrow-forward'} size={18} color={colors.palette.grey989} />
+      </TouchableOpacity>
+    )
 
     const renderItem = useCallback(({ item, index }) => {
-      if (item.section === 'emptyComponent') {
+      if (item.section === 'licComponent') {
+        return licComponent()
+      } else if (item.section === 'emptyComponent') {
         return listEmptyComponent()
       } else if (item.section === 'rank' && !isPodium) {
         return winnersDefault()
@@ -407,6 +443,7 @@ const UserListComponent = forwardRef(
 
     return (
       <>
+        {data.length === 2 && cashPromotionType === 'lic' && <>{licComponent()}</>}
         {data.length === 2 && gameType === 'cash' && <>{listEmptyComponent()}</>}
         {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
           <FlatList
@@ -417,7 +454,7 @@ const UserListComponent = forwardRef(
             renderItem={renderItem}
             keyExtractor={item => `${item.section || item.rank}`}
             contentContainerStyle={styles.FlatListContentContainer}
-            stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}
+            stickyHeaderIndices={showEmptyComponentInList || cashPromotionType === 'lic' ? [2] : [1]}
           />
         )}
       </>

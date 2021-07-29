@@ -12,7 +12,9 @@ export class GetLeaderboard implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`, {
+    // @ts-ignore
+    const apiPath = params?.[0].value === 'cash' ? API_PATH.RETRIEVE_LEADERBOARD_V2 : API_PATH.RETRIEVE_LEADERBOARD
+    const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {
       // s baseURL: 'https://nxtgenapi.pokerbaazi.com/msc', // use this url to test leaderboardlist and similar process for leaderboard user list
       transformResponse: this.transformResponse,
     })
@@ -24,52 +26,71 @@ export class GetLeaderboard implements BaseApiHandler {
     }
   }
 
+   formatLeaderGroupData = (leaderGroup) => {
+     return leaderGroup.map(item => {
+       const filterTypeCondition = {
+         id: item.id,
+         name: item.name,
+         description: item.desc,
+         startDate: item.start_date,
+         endDate: item.end_date,
+         filterType: item.filter_type,
+         paidPlaces: item.paid_places,
+         prizePool: item.prize_pool,
+         pointCriteria: item.point_criteria,
+         gameType: item.game_type || null,
+         isActive: item.is_active,
+         startTime: item.start_time,
+         endTime: item.end_time,
+         isPodium: item.is_podium,
+         promotionLink: item.promotion_link,
+         updatedLbDate: item.update_leaderboard_start_date,
+       }
+       let leaderboards = []
+       if (item.leaderboards) {
+         leaderboards = item.leaderboards.map(leaderboardsItem => {
+           return {
+             id: leaderboardsItem.id,
+             name: leaderboardsItem.name,
+             startDate: leaderboardsItem.start_date,
+             endDate: leaderboardsItem.end_date,
+           }
+         })
+       }
+       let intervals = []
+       if (item.intervals) {
+         intervals = item.intervals.map(intervalsItem => {
+           return {
+             startTime: intervalsItem.start_time,
+             endTime: intervalsItem.end_time,
+           }
+         })
+       }
+
+       return { ...filterTypeCondition, leaderboards, intervals }
+     })
+   }
+
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
     const { data = {} } = result?.response
-
-    const leaderboardList = data.leaderboard_group.map(item => {
-      const filterTypeCondition = {
-        id: item.id,
-        name: item.name,
-        description: item.desc,
-        startDate: item.start_date,
-        endDate: item.end_date,
-        filterType: item.filter_type,
-        paidPlaces: item.paid_places,
-        prizePool: item.prize_pool,
-        pointCriteria: item.point_criteria,
-        gameType: item.game_type || null,
-        isActive: item.is_active,
-        startTime: item.start_time,
-        endTime: item.end_time,
-        isPodium: item.is_podium,
-        promotionLink: item.promotion_link,
-        updatedLbDate: item.update_leaderboard_start_date
-      }
-      let leaderboards = []
-      if (item.leaderboards) {
-        leaderboards = item.leaderboards.map(leaderboardsItem => {
-          return {
-            id: leaderboardsItem.id,
-            name: leaderboardsItem.name,
-            startDate: leaderboardsItem.start_date,
-            endDate: leaderboardsItem.end_date,
-          }
-        }) }
-      let intervals = []
-      if (item.intervals) {
-        intervals = item.intervals.map(intervalsItem => {
-          return {
-            startTime: intervalsItem.start_time,
-            endTime: intervalsItem.end_time,
-          }
-        })
-      }
-
-      return { ...filterTypeCondition, leaderboards, intervals }
-    })
-
-    return { leaderboardList }
+    if (data.type === 'tournament') {
+      const leaderboardList = this.formatLeaderGroupData(data.leaderboard_group)
+      return { leaderboardList }
+    } else {
+      const leaderboardList = data.promotions.map(item => ({
+        promotionName: item.promotion_name,
+        promotionType: item.promotion_type,
+        promotionStartDate: item.promotion_start_date,
+        promotionEndDate: item.promotion_end_date,
+        promotionInfo: item.promotion_info,
+        promotionDesc: item.promotion_desc,
+        promotionPrizePool: item.promotion_prize_pool,
+        promotionIcon: item.promotion_icons['1x'],
+        promotionUrls: item.promotion_urls.app,
+        leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group)
+      }))
+      return { leaderboardList }
+    }
   }
 }

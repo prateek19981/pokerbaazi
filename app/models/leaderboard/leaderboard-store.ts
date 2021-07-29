@@ -53,6 +53,8 @@ const LeaderboardHeader = types
     isHeaderFetched: false,
     leaderboardHeader: [],
     cashData: [],
+    cashListData: [],
+    cashPromotionType: '',
     tournamentData: [],
     leaderboardTypeDetails: {},
     lastFilter: {},
@@ -119,9 +121,17 @@ const LeaderboardHeader = types
       self.selectedLeaderboardListIndex = index
     }
 
+    const updateCashListData = (data) => {
+      self.cashListData = data
+    }
+
+    const updateCashPromotionType = (type) => {
+      self.cashPromotionType = type
+    }
+
     const updateLeaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
-        const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
+        const cashGame = self.cashListData.filter(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -242,7 +252,7 @@ const LeaderboardHeader = types
         let params: any[]
 
         if (gameType === "cash") {
-          const cashGame = self.cashData.filter(game => game.id === self.selectedIndex)
+          const cashGame = self.cashListData.filter(game => game.id === self.selectedIndex)
           params = getFilterUserParams(cashGame[0] || {}, filter)
         } else {
           const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
@@ -270,28 +280,6 @@ const LeaderboardHeader = types
         self.isErrorUserList = true
         Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         updateLeaderboardUsers([])
-        // switch (e.code) {
-        //   case 422080 :
-        //     self.rootStore.ToasterStore.showSnackbar({
-        //       id: screenId,
-        //       status: SNACKBAR_STATUS.ERROR,
-        //       error: 'accountApi.noLeaderboardFound',
-        //     })
-        //     break
-        //   case 422110 :
-        //     self.rootStore.ToasterStore.showSnackbar({
-        //       id: screenId,
-        //       status: SNACKBAR_STATUS.ERROR,
-        //       error: 'accountApi.noLeaderboardFound',
-        //     })
-        //     break
-        //   default :
-        //     self.rootStore.ToasterStore.showSnackbar({
-        //       id: screenId,
-        //       status: SNACKBAR_STATUS.ERROR,
-        //       error: 'accountApi.noLeaderboardFound',
-        //     })
-        // }
       }
     })
 
@@ -305,6 +293,8 @@ const LeaderboardHeader = types
       showDialog,
       resetLeaderboardUser,
       updateLeaderboardTypeDetails,
+      updateCashListData,
+      updateCashPromotionType
     }
 
   })

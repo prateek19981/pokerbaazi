@@ -2,20 +2,20 @@ import * as React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './drawer-leaderboard-navigator.styles'
 import { colors } from '@theme'
-import { LeaderboardTab } from '../../screens/drawer-leaderboard/leaderboard-tab/leaderboard-tab'
+import { CashLeaderboardTab } from '../../screens/drawer-leaderboard/cash-leaderboard-tab/cash-leaderboard-tab'
+import { TournamentLeaderboardTab } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab/tournament-leaderboard-tab'
 
 const Tab = createMaterialTopTabNavigator()
 
-// Using same component for showing cash and tournament listing
 const tabs: any = [
-  { name: 'Cash', component: LeaderboardTab },
-  { name: 'Tournament', component: LeaderboardTab },
+  { name: 'Cash', component: CashLeaderboardTab },
+  { name: 'Tournament', component: TournamentLeaderboardTab },
 ]
 
 export interface LeaderboardsTopNavigatorProps {
 }
 
-export const LeaderboardsTopNavigator: React.FunctionComponent<LeaderboardsTopNavigatorProps> = (props) => {
+export const LeaderboardsTopNavigator: React.FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
 
   return (
     <Tab.Navigator
