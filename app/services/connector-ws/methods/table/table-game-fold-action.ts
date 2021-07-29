@@ -13,7 +13,7 @@ function getUserStatusInfo(this: TableConnector, response: any) {
   result.status = this.parseString(source.actionPerformed).toLowerCase()
 
   if (this.parseInt(source.userId) === session.USER_ID) {
-    result.isFolded = 'fold'
+    result.isFolded = true
   }
 
   result.timestamp = source.timestamp
@@ -59,7 +59,7 @@ async function gameFoldAction(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
+  await this.emitAsync(
     'FoldRequest', {
       roomId: this.roomId,
       gameType: this.gameType,

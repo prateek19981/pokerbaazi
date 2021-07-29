@@ -337,10 +337,7 @@ function processStartGame(this: TableConnector, response: any) {
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
 
-  const {
-    isFolded,
-    isSitOut
-  } = getUserState.call(this, response)
+  const { isFolded, isSitOut } = getUserState.call(this, response)
 
   const {
     userSeated,
