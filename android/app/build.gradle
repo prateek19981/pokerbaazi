@@ -82,12 +82,21 @@ import com.android.build.OutputFile
 
 project.ext.react = [
     enableHermes: true, // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
+
     bundleInStagingProd: true,
     bundleInStagingTest: true,
     bundleInRelease: true,
+    bundleInStagingProdFree: true,
+    bundleInStagingTestFree: true,
+    bundleInReleaseFree: true,
+
     devDisabledInStagingProd: false,
     devDisabledInStagingTest: false,
     devDisabledInRelease: true,
+
+    devDisabledInStagingProdFree: false,
+    devDisabledInStagingTestFree: false,
+    devDisabledInReleaseFree: true,
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
@@ -310,50 +319,55 @@ android {
         resValue "string", "clevertap_token", '"632-bc6"'
       }
 
-//      debugProdFree {
-//        initWith debugProd
-//        applicationIdSuffix ".pokerbaazi.free"
-//        buildConfigField 'String', 'APP_TYPE', '"free"'
-//        resValue "string", "app_name", "PokerBaazi Free"
-//        resValue "string", "facebook_app_id", '"563504021450944"'
-//        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-//      }
-//
-//      debugTestFree {
-//        initWith debugTest
-//        applicationIdSuffix ".pokerbaaziqa.free"
-//        buildConfigField 'String', 'APP_TYPE', '"free"'
-//        resValue "string", "app_name", "PokerBaazi Free"
-//        resValue "string", "facebook_app_id", '"184157950400377"'
-//        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-//      }
-//
-//      stagingProdFree {
-//        initWith stagingProd
-//        applicationIdSuffix ".pokerbaazi.free"
-//        buildConfigField 'String', 'APP_TYPE', '"free"'
-//        resValue "string", "app_name", "PokerBaazi Free"
-//        resValue "string", "facebook_app_id", '"563504021450944"'
-//        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-//      }
-//
-//      stagingTestFree {
-//        initWith stagingTest
-//        applicationIdSuffix ".pokerbaaziqa.free"
-//        buildConfigField 'String', 'APP_TYPE', '"free"'
-//        resValue "string", "app_name", "PokerBaazi Free"
-//        resValue "string", "facebook_app_id", '"184157950400377"'
-//        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-//      }
-//
-//      releaseFree {
-//        initWith release
-//        applicationIdSuffix ".pokerbaazi.free"
-//        buildConfigField 'String', 'APP_TYPE', '"free"'
-//        resValue "string", "app_name", "PokerBaazi Free"
-//        resValue "string", "facebook_app_id", '"563504021450944"'
-//        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-//      }
+     debugProdFree {
+       initWith debugProd
+       matchingFallbacks = ['debug']
+       applicationIdSuffix ".pokerbaazi.free"
+       buildConfigField 'String', 'APP_TYPE', '"free"'
+       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
+
+     debugTestFree {
+       initWith debugTest
+       matchingFallbacks = ['debug']
+       applicationIdSuffix ".pokerbaaziqa.free"
+       buildConfigField 'String', 'APP_TYPE', '"free"'
+       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "facebook_app_id", '"184157950400377"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+     }
+
+     stagingProdFree {
+       initWith stagingProd
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaazi.free"
+       buildConfigField 'String', 'APP_TYPE', '"free"'
+       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
+
+     stagingTestFree {
+       initWith stagingTest
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaaziqa.free"
+       buildConfigField 'String', 'APP_TYPE', '"free"'
+       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "facebook_app_id", '"184157950400377"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+     }
+
+     releaseFree {
+       initWith release
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaazi.free"
+       buildConfigField 'String', 'APP_TYPE', '"free"'
+       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
     }
 
     flavorDimensions "version"
@@ -409,20 +423,20 @@ dependencies {
     addUnimodulesDependencies()
 
     if (enableHermes) {
-        def hermesPath = "../../node_modules/hermes-engine/android/"
-        debugImplementation files(hermesPath + "hermes-debug.aar")
-        debugProdImplementation files(hermesPath + "hermes-debug.aar")
-        debugTestImplementation files(hermesPath + "hermes-debug.aar")
+      def hermesPath = "../../node_modules/hermes-engine/android/"
+      debugImplementation files(hermesPath + "hermes-debug.aar")
+      debugProdImplementation files(hermesPath + "hermes-debug.aar")
+      debugTestImplementation files(hermesPath + "hermes-debug.aar")
 
-        stagingProdImplementation files(hermesPath + "hermes-release.aar")
-        stagingTestImplementation files(hermesPath + "hermes-release.aar")
-        releaseImplementation files(hermesPath + "hermes-release.aar")
+      stagingProdImplementation files(hermesPath + "hermes-release.aar")
+      stagingTestImplementation files(hermesPath + "hermes-release.aar")
+      releaseImplementation files(hermesPath + "hermes-release.aar")
 
-//        debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
-//        debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
-//        stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
-//        stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
-//        releaseFreeImplementation files(hermesPath + "hermes-release.aar")
+      debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
+      debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
+      stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
+      stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
+      releaseFreeImplementation files(hermesPath + "hermes-release.aar")
 
     } else {
         implementation jscFlavor
