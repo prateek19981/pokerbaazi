@@ -222,7 +222,11 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         keyExtractor={(item) => item.txnId + Math.random().toString()}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={rewardsHistoryTransactions}
+        data={
+          rewardsHistoryTransactions && rewardsHistoryTransactions.length
+            ? rewardsHistoryTransactions
+            : []
+        }
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

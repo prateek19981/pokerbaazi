@@ -88,32 +88,6 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
   }
 
   return (
-    // <Tab.Navigator
-    //   style={{
-    //     // borderWidth: 1,
-    //     // height: viewHeight
-    //     flex: 1
-    //   }}
-    //   swipeEnabled={false}
-    //   initialRouteName={tab}
-    //   screenOptions={{
-    //     lazy: true,
-    //     tabBarIndicatorStyle: styles.IndicatorStyle,
-    //     tabBarActiveTintColor: colors.palette.blue04,
-    //     tabBarInactiveTintColor: colors.palette.grey9E,
-    //     tabBarLabelStyle: styles.LabelStyle,
-    //     tabBarPressColor: colors.palette.transparent,
-    //     tabBarBounces: true,
-    //     tabBarScrollEnabled: true,
-    //     tabBarItemStyle: styles.TabBarContentContainerStyle,
-    //   }}
-    // >
-    //   {tabs.map((tab) => (
-    //     <Tab.Screen key={tab.name} name={tab.name}>
-    //       {getComponent(tab)}
-    //     </Tab.Screen>
-    //   ))}
-    // </Tab.Navigator>
     <FlatList
       keyExtractor={(item) => item}
       data={Object.keys(tabs)}
