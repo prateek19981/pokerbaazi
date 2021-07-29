@@ -11,6 +11,7 @@ const orientations = {
 
 const isAndroid = Platform.OS === 'android'
 const isIOS = Platform.OS === 'ios'
+const BuildConfig = NativeModules.BuildConfig
 
 let isTablet: boolean
 let statusBarHeight: number
@@ -84,13 +85,33 @@ const getUniqueId = (): string => {
 
 const getAppType = (): number => {
   try {
-    switch (Platform.OS) {
-      case "ios":
-        return 12
-      case "android":
-        return 13
-      default:
-        return 14
+    if (BuildConfig.APP_TYPE === 'free') {
+      switch (Platform.OS) {
+        case "ios":
+          return 16
+        case "android":
+          return 17
+        default:
+          return 15
+      }
+    } else if (BuildConfig.APP_TYPE === 'school') {
+      switch (Platform.OS) {
+        case "ios":
+          return 12
+        case "android":
+          return 13
+        default:
+          return 14
+      }
+    } else {
+      switch (Platform.OS) {
+        case "ios":
+          return 12
+        case "android":
+          return 13
+        default:
+          return 14
+      }
     }
   } catch (e) {
     return 14
@@ -144,7 +165,6 @@ function setAccessibility() {
     accessibility.isScreenReaderEnabled = isScreenReaderEnabled
   })
 }
-const BuildConfig = NativeModules.BuildConfig
 
 export const Device = {
   orientations,
@@ -238,7 +258,8 @@ export const Device = {
   },
 
   get isFree(): boolean {
-    return BuildConfig.APP_TYPE === 'free'
+    // return BuildConfig.APP_TYPE === 'free'
+    return true
   },
 
   get isSchool(): boolean {

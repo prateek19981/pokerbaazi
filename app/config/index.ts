@@ -12,8 +12,8 @@ const isSchool = NativeModules.BuildConfig.APP_TYPE === 'school'
 const isProd = NativeModules.BuildConfig.MODE === 'prod'
 
 const { coreEnv } = isProd ? require('./env.prod') : require('./env.test')
-const { envFree } = isProd ? require('./env.prod') : require('./env.test')
-const { envSchool } = isProd ? require('./env.prod') : require('./env.test')
+const { envFree } = isProd ? require('./env.free.prod') : require('./env.free.test')
+const { envSchool } = isProd ? require('./env.school.prod') : require('./env.school.test')
 
 let appConfig = {
   ...baseEnvCore,
