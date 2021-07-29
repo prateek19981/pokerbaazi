@@ -1,0 +1,107 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flexGrow: 1,
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+  FlatListContainer: {
+    flex: 1,
+    paddingTop: 16,
+  } as ViewStyle,
+
+  CardContainer: {
+    paddingTop: 16,
+    paddingHorizontal: 0,
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: 8,
+  } as ViewStyle,
+
+  CashItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  InfoBlock: {
+    height: 96,
+    marginLeft: 16,
+    justifyContent: 'space-between',
+  },
+
+  Heading: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+  },
+
+  SubText: {
+    fontSize: 10,
+    color: colors.palette.grey777,
+  },
+
+  ValueText: {
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    marginLeft: 5,
+  } as TextStyle,
+
+  CashValueContainer: {
+    flexDirection: 'row',
+    height: 32,
+    marginTop: 14,
+    alignItems: 'center',
+    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 8,
+    backgroundColor: colors.palette.greyF5,
+  } as ViewStyle,
+
+  ActiveTextContainer: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    borderTopLeftRadius: 8,
+    borderBottomRightRadius: 8,
+    paddingHorizontal: 10,
+    width: 120,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    height: 32,
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue67,
+  } as ViewStyle,
+
+  ActiveText: {
+    fontSize: 14,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  Arrow: {
+    borderColor: colors.palette.white,
+    borderTopWidth: 0,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderLeftWidth: 0,
+    padding: 3,
+    transform: [{ rotate: '-45deg' }],
+  } as TextStyle,
+
+  ArrowWrapper: {
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ArrowPosition: {
+    top: 2,
+    bottom: 5,
+    left: 5,
+    right: 5,
+  },
+
+  PromotionIcon: {
+    width: 104,
+    height: 96,
+    marginLeft: 16,
+  },
+
+  Row: { flexDirection: 'row' }
+})

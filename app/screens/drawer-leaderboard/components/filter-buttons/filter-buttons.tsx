@@ -1,7 +1,7 @@
 import React, { memo, useRef } from 'react'
 import { Animated, ScrollView } from 'react-native'
 import { styles } from './filter-buttons.styles'
-import { AnimatedButton } from '../../../../home-tourney/components/filter-buttons/animated-button'
+import { AnimatedButton } from '../../../home-tourney/components/filter-buttons/animated-button'
 
 const ANIMATION_DURATION = 150
 

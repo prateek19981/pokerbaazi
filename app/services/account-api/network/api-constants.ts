@@ -56,6 +56,7 @@ export const API_PATH = {
   RETRIEVE_WALLET_TRANSACTION: '/user/wallet/transaction',
   RETRIEVE_WITHDRAWABLE_BREAKUP: '/user/withdrawable-breakup',
   RETRIEVE_LEADERBOARD: '/leaderboard',
+  RETRIEVE_LEADERBOARD_V2: '/v2/leaderboard',
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',
