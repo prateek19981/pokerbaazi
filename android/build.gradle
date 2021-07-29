@@ -2,7 +2,7 @@
 
 buildscript {
     ext {
-        buildToolsVersion = "30.0.0"
+        buildToolsVersion = "30.0.3"
         minSdkVersion = 24
         compileSdkVersion = 30
         targetSdkVersion = 30
@@ -47,7 +47,7 @@ subprojects {
     if (project.hasProperty("android")) {
       android {
         compileSdkVersion 30
-        buildToolsVersion "30.0.0"
+        buildToolsVersion "30.0.3"
       }
     }
   }
