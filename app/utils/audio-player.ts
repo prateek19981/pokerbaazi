@@ -128,7 +128,7 @@ class Sound {
     }
   }
 
-  release(adapter: RNSound) {
+  release(adapter?: RNSound) {
     try {
       if (adapter) {
         adapter.release()
@@ -159,20 +159,10 @@ const loadSound = async (id: SoundType, source?: string | number, title?: string
   return assets[id]
 }
 
-const unloadSounds = async () => {
-  const ids = Object.keys(assets)
-  ids.map(id => {
-    if (assets[id]) {
-      delete assets[id]
-    } else {
-      console.error('Audio was not found: ', id)
-    }
-  })
-}
-
-const loadSounds = async (sounds) => {
+export const initSounds = async () => {
   const keys = Object.keys(sounds)
   await Promise.all(keys.map((id: SoundType) => loadSound(id, sounds[id].file, sounds[id].title, sounds[id].icon, sounds[id].count)))
+
 }
 
 export const playSound = async (id: SoundType, force = false): Promise<Sound | void> => {
@@ -196,14 +186,21 @@ export const getAudioManager = (id: SoundType): Sound => {
   return assets[id] as Sound
 }
 
-export const initSounds = async () => {
-  await loadSounds(sounds)
+export const releaseSounds = async () => {
+  Object.keys(assets).forEach(id => {
+    const sound = assets[id] as Sound
+    if (sound) {
+      sound.release()
+      delete assets[id]
+    } else {
+      console.error('Audio was not found: ', id)
+    }
+  })
 }
 
 export const AudioPlayer = {
-  loadSound,
-  unloadSounds,
-  loadSounds,
+  initSounds,
   playSound,
   getAudioManager,
+  releaseSounds,
 }

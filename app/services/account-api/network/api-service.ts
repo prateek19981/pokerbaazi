@@ -7,6 +7,8 @@ import { SnackbarDuration, SnackbarStatus } from '@constants'
 import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
+import { TOKEN_ERROR_CODES } from './api-constants'
+import { Sentry } from '../../sentry'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
@@ -33,7 +35,8 @@ const responseTransformer = (res, transformResponse) => {
 
 const MAX_RETRY = 2
 // This time is in ms and decides how many ms before expiration token should be refreshed
-const REFRESH_TOKEN_TIME = 60 * 1000
+// Keeping 59 minutes instead of 60 to handle few edge cases where token might expire just before reaching the server
+const REFRESH_TOKEN_TIME = 59 * 1000
 
 interface Options {
   transformRequest?: Function,
@@ -80,7 +83,7 @@ class ApiService {
       this.setTokenExpirationTime().then(() => {})
     }
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
-    this.tokenExpirationTime = +new Date()
+    this.tokenExpirationTime = new Date().getTime()
     this.unAuthApiCount = {}
     this.configureInterceptors()
   }
@@ -111,8 +114,8 @@ class ApiService {
    */
   setTokenExpirationTime = async () => {
     const { issuedAtTime, expirationTime } = await getDecodedToken()
-    const expiryTime = +new Date(expirationTime || '') - +new Date(issuedAtTime || '')
-    this.tokenExpirationTime = +new Date() + expiryTime
+    const expiryTime = new Date(expirationTime || '').getTime() - new Date(issuedAtTime || '').getTime()
+    this.tokenExpirationTime = new Date().getTime() + expiryTime
   }
 
   /**
@@ -185,7 +188,7 @@ class ApiService {
    */
   configureInterceptors = () => {
     this.axiosClient.interceptors.request.use(async (request) => {
-      if (this.tokenExpirationTime - +new Date() < REFRESH_TOKEN_TIME) {
+      if (request.headers.common.Authorization && this.tokenExpirationTime - new Date().getTime() < REFRESH_TOKEN_TIME) {
         try {
           const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
           request.headers.common.Authorization = 'Bearer ' + idToken
@@ -193,8 +196,11 @@ class ApiService {
         } catch (error) {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
+            Sentry.log(`Axios API interceptor: ${request.url}: user logged out due to token expiry`)
             ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             ApiService.rootStore.AuthStore.logout()
+          } else {
+            Sentry.log(`Axios API interceptor: ${request.url}: unknown error: ${error}`)
           }
         }
       }
@@ -212,12 +218,18 @@ class ApiService {
    * re-run the api call
    * */
   handleUnauthorizedError = (response: any) => {
-    if (!getFirebaseInstance()?.auth()?.currentUser) return Promise.reject(response.error)
+    if (!getFirebaseInstance()?.auth()?.currentUser) {
+      Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: current user not found`)
+      return Promise.reject(response.error)
+    }
+
+    Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: refreshing token for ${this.unAuthApiCount[response.request.responseURL] || 1} times`)
 
     // Checking the count of unauthorised api call to prevent infinite call to the function
     if (this.unAuthApiCount[response.request.responseURL]) {
       if (this.unAuthApiCount[response.request.responseURL] >= MAX_RETRY) {
         delete this.unAuthApiCount[response.request.responseURL]
+        Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: max refresh reached ${this.unAuthApiCount[response.request.responseURL]} times`)
         return Promise.reject(response.error)
       } else {
         this.unAuthApiCount[response.request.responseURL] += 1
@@ -243,19 +255,26 @@ class ApiService {
           originalRequest.headers.Authorization = 'Bearer ' + idToken
 
           const finalResponse = await this.axiosClient.request(originalRequest)
+          delete this.unAuthApiCount[response.request.responseURL]
           resolve(finalResponse)
         } catch (error) {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
+            Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: user logged out due to token expiry`)
             ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             ApiService.rootStore.AuthStore.logout()
           } else {
+            Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: unknown error: ${error}`)
             reject(error)
           }
         }
       })()
     })
   }
+
+  isUnauthorizedResponse = (res) => {
+    return res.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
+  };
 
   /**
    *
@@ -277,6 +296,9 @@ class ApiService {
           },
         ],
         transformResponse: (res) => {
+          if (this.isUnauthorizedResponse(res)) {
+            return res
+          }
           // Do your own parsing here if needed ie JSON.parse(res);
           if (options?.transformResponse) {
             const transformedResponse = options.transformResponse(res)
@@ -339,7 +361,12 @@ class ApiService {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
-        transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),
+        transformResponse: (res) => {
+          if (this.isUnauthorizedResponse(res)) {
+            return res
+          }
+          return responseTransformer(res, options?.transformResponse)
+        },
         /*
             validateStatus returns the response in case of error
         */
@@ -377,7 +404,12 @@ class ApiService {
         baseURL: options?.baseURL,
         cancelToken: source.token,
         headers: this.axiosClient.defaults.headers.common,
-        transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),
+        transformResponse: (res) => {
+          if (this.isUnauthorizedResponse(res)) {
+            return res
+          }
+          return responseTransformer(res, options?.transformResponse)
+        },
         /*
          validateStatus returns the response in case of error
         */

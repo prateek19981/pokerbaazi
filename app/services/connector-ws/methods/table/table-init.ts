@@ -716,10 +716,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const extraTimeSeat = getExtraTimer.call(this, response)
   const sngDetail = getSitAndGoDetails.call(this, response)
 
-  const {
-    isFolded,
-    isSitOut
-  } = getUserStateInfo.call(this, response)
+  const { isFolded, isSitOut } = getUserStateInfo.call(this, response)
 
   const {
     availableExtraTime,

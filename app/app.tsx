@@ -55,6 +55,45 @@ const App: React.FunctionComponent = observer(() => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
+  const onScreenshot = useRef(() => {
+    screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
+  }).current
+
+  const attachScreenshotListener = useRef(async () => {
+    if (screenshotListenerRef.current === null) {
+      screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
+    }
+  }).current
+
+  const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
+    if (!store) return
+
+    const appState = appStateRef.current
+
+    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+
+      await store.setAppMinimized(false)
+
+      // We don't know for how long our app was minimized,
+      // so need to make sure our session is still valid.
+      // await rootStore.AuthStore.check()
+
+      attachScreenshotListener()
+    }
+
+    else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+
+      // await rootStore.AuthStore.reset()
+      await store.setAppMinimized(true)
+      if (screenshotListenerRef.current) {
+        ScreenshotDetector.removeScreenshotListener(screenshotListenerRef.current)
+      }
+    }
+
+    appStateRef.current = nextAppState
+
+  }).current
+
   const appInitialize = async () => {
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY, Device.isRelease)
@@ -85,6 +124,12 @@ const App: React.FunctionComponent = observer(() => {
     appTrackingTransparency()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
+
+    AppState.addEventListener('change', appStateListener)
+    CleverTap.createNotificationChannel()
+    CleverTap.registerForPush()
+    await attachScreenshotListener()
+
     return true
 
   }
@@ -113,46 +158,6 @@ const App: React.FunctionComponent = observer(() => {
 
   }
 
-  const onScreenshot = useRef(() => {
-    screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
-  }).current
-
-  const attachScreenshotListener = useRef(async () => {
-    if (screenshotListenerRef.current === null) {
-      screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
-    }
-  }).current
-
-  const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
-    if (!store) return
-
-    const appState = appStateRef.current
-
-    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
-
-      await store.setAppMinimized(false)
-
-      // We don't know for how long our app was minimized,
-      // so need to make sure our session is still valid.
-      // await rootStore.AuthStore.check()
-
-      attachScreenshotListener()
-    }
-
-    else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
-
-      // await rootStore.AuthStore.reset()
-      await store.setAppMinimized(true)
-      if (screenshotListenerRef.current) {
-        ScreenshotDetector.removeScreenshotListener(screenshotListenerRef.current)
-      }
-
-    }
-
-    appStateRef.current = nextAppState
-
-  }, [])
-
   const handleStarterRendered = useCallback(() => {
     setStarterReady(true)
   }, [])
@@ -165,29 +170,6 @@ const App: React.FunctionComponent = observer(() => {
       })
     }
   }, [])
-
-  useEffect(() => {
-
-    (async () => {
-      setSentryUserData(isLoggedIn)
-      // STEP #1 - Do basic app initialisation.
-      // After initializing the app, we check whether
-      // our session (from AsyncStorage) is valid.
-      if (!canRenderApp) {
-
-        // Very basic app initialization, preloads fonts, icons, sounds, images
-        await appInitialize()
-
-        // After a basic app initialization we should render our init screen and
-        // replace native splash screen with a custom one that we control. If we
-        // don't do this, we won't be able to update initialization status label.
-        setCanRenderApp(true)
-
-      }
-
-    })()
-
-  }, [isLoggedIn])
 
   const startApp = async () => {
     try {
@@ -248,14 +230,17 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     (async () => {
-      AppState.addEventListener('change', appStateListener)
-      CleverTap.createNotificationChannel()
-      CleverTap.registerForPush()
-      await attachScreenshotListener()
+      setSentryUserData(isLoggedIn)
+
+      // Very basic app initialization, preloads fonts, icons, sounds, images and services
+      await appInitialize()
+
+      // After a basic app initialization we should render our init screen and
+      // replace native splash screen with a custom one that we control. If we
+      // don't do this, we won't be able to update initialization status label.
+      setCanRenderApp(true)
+
     })()
-    return () => { // Hmm, is this ever getting called?!
-      // AppState.removeEventListener('change', appStateListener)
-    }
   }, [])
 
   return useMemo(() => {
