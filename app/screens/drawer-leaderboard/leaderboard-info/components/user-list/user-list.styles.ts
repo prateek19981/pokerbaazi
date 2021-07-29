@@ -272,4 +272,39 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 20,
   } as TextStyle,
+
+  LICContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    backgroundColor: colors.palette.white,
+    height: 55
+  },
+  InsuranceImage: {
+    width: 24,
+    height: 24
+  },
+  QuestionBlock: {
+    width: 12,
+    height: 12,
+    backgroundColor: colors.palette.grey989,
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  QuestionText: {
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.bold
+  },
+  LICText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.greyD4D
+  },
+  LICSubText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey777
+  }
 })
