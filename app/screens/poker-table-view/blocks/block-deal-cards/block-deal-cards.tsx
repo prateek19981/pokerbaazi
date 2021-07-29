@@ -204,7 +204,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const visibleCount = useRef(new Animated.Value(1)).current
     const openAllCards = useRef(new Animated.Value(0)).current
     const showAllPercentages = useRef(new Animated.Value(0)).current
-    const dealingStatus = useRef<number>(0)
+    // const dealingStatus = useRef<number>(0)
     const showCardDetails = useRef({})
     const animations = useRef({
       open: null,
@@ -302,7 +302,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const openCards = (time, userSeats = [], userCurrentSeatId = -1, frontDeckType: string, isDealing = false, onDealAnimationFinished) => {
-      if (dealingStatus.current < 2) return null
+      // if (dealingStatus.current < 2) return null
 
       const durationCards = duration.DEAL_CARDS_OPEN + (duration.DEAL_CARDS_OPEN - time)
       const openSeats = userSeats.reduce((total, info) => {
@@ -401,9 +401,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const removeCards = (time: number, seatId: number) => {
       const seat = seats[seatId]
-      if (dealingStatus.current < 2) {
-        return null
-      }
+      // if (dealingStatus.current < 2) {
+      //   return null
+      // }
       if (!seats[seatId]) {
         return null
       }
@@ -430,7 +430,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const resetCards = (time: number | null) => {
-      dealingStatus.current = 0
+      // dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       cleanCards()
 
@@ -452,10 +452,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDecktype: string, isDealing: boolean, onDealAnimationFinished) => {
       cleanCards()
-
-      if (dealingStatus.current !== 0) {
-        return null
-      }
+      //
+      // if (dealingStatus.current !== 0) {
+      //   return null
+      // }
 
       if (animations.reset) {
         animations.reset.stop()
@@ -471,7 +471,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
       const cardsCount = seatIndices.length * points.numberOfCards
       const durationCards = duration.DEAL_CARDS_DEALING * (seatIndices.length + points.numberOfCards)
-      dealingStatus.current = 1
+      // dealingStatus.current = 1
       visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)
       visibleToggle.setValue(1)
 
@@ -507,22 +507,22 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           onDealAnimationEnd && onDealAnimationEnd()
           animations.deal = null
           if (finished) {
-            dealingStatus.current = 2
+            // dealingStatus.current = 2
             const start = time > durationCards ? time - durationCards : 0
             openCards(start, userSeats, userCurrentSeatId, frontDeckType, isDealing, onDealAnimationFinished)
           }
         })
       } else {
-        dealingStatus.current = 2
+        // dealingStatus.current = 2
         dealing.setValue(1)
         openCards(null, userSeats, userCurrentSeatId, frontDeckType, isDealing, onDealAnimationFinished)
       }
     }
 
     const dimCards = (time, seatID) => {
-      if (dealingStatus.current < 2) {
-        return null
-      }
+      // if (dealingStatus.current < 2) {
+      //   return null
+      // }
       if (!seats[seatID]) {
         return null
       }
