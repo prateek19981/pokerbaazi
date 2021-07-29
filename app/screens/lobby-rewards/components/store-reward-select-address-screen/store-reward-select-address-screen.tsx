@@ -10,6 +10,7 @@ import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/core'
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { useStores } from '@models'
+import { AnimatedCard } from './components/animated-card'
 
 export interface StoreRewardSelectAddressScreenProps {
   route: {
@@ -22,7 +23,7 @@ const screenId = 'MyRewards'
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, resetAddress, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
   const animatedValue = useRef([]).current
   const [currentIndex, setCurrentIndex] = useState(defaultOrAnyAvailableAddress.isDefault ? 0 : null)
   const [data, setData] = useState(null)
@@ -41,13 +42,12 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     setModalType(modalType)
   }
 
-  const onSubmit = async (userAddress) => {
+  const onSubmit = async () => {
     const payload = {
       'reward_id': modalData.productId,
-      ...userAddress
+      'address_id': defaultOrAnyAvailableAddress.addressId
     }
     await postRewardClaimDetails(screenId, payload)
-    toggleDialog(screenId, true)
   }
 
   useEffect(() => {
@@ -57,6 +57,15 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   }, [successModalMessage[screenId]])
 
   const renderItem = useCallback(({ item, index }) => {
+
+    // const removeHandler = async (addressId: number) => {
+    //   const payload = {
+    //     'address_id': addressId
+    //   }
+    //   await postRewardAddressDelete(screenId, payload, async () => {
+    //     await fetchRewardsAddressList(screenId)
+    //   })
+    // }
 
     const AnimatedBox = () => {
       if (!animatedValue[index]) {
@@ -174,6 +183,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
               <Text style={styles.MobileNo}>{item.mobile}</Text>
             </View>
             <AnimatedBox/>
+            {/*<AnimatedCard removeAddress={removeHandler} addressItem={item} currentIndex={currentIndex} index={index}/>*/}
           </View>
         </CardView>
       </>
@@ -203,7 +213,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         title={'Select Address'}
       />
       {isRemoveLoader ? <View style={styles.Loader}><LoadProgress visible={true}/></View> : null}
-      {<><Button
+      <Button
         title={'ADD NEW ADDRESS'}
         type="solid"
         containerStyle={styles.AddNewAddressButtonContainer}
@@ -228,9 +238,9 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
         onPress={onSubmit}
-        disabled={allAddresses.length === 0}
+        disabled={allAddresses.length === 0 || !(currentIndex >= 0)}
         loading={isLoading}
-      /></>}
+      />
       <RewardsCommonModal
         visible={isDialogOpen[screenId]}
         onShowModal={showModal}

@@ -101,14 +101,13 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
           <Text style={styles.DateText}>{moment(item.weekEnd, 'DD/MM/yyyy').format('MMM DD, YYYY')}</Text>
         </View>
       default:
-        return <Text style={styles.DateText}>{moment(item.dateTime, 'DD/MM/yyyy hh:mm').format('MMMM D, yyyy hh:mmA')}</Text>
+        return <Text style={styles.DateText}>{moment(item.dateTime).format('MMMM D, yyyy hh:mmA')}</Text>
     }
   }
 
   const upperRightComponent = (item) => {
     const userLevel = item.newLevel?.toLowerCase() || item.currentLevel?.toLowerCase()
     switch (item.txnType) {
-      case 'prizes_claimed1':
       case 'prizes_claimed':
         return <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
       default:
@@ -213,13 +212,13 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
 
   return (
     <View style={styles.BaseContainer}>
-      {rewardsHistoryTransactions.length > 0 ? <View style={styles.FilterButtons}>
+      <View style={styles.FilterButtons}>
         <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
-      </View> : null}
+      </View>
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
         maxToRenderPerBatch={5}
         listKey={'History'}
-        keyExtractor={(item) => item.txnId + Math.random().toString()}
+        keyExtractor={(item) => item.txnId}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
         data={

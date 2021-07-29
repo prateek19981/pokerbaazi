@@ -124,7 +124,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         </CardView>
       </CaptureShot.ViewShot>
     )
-  }, [])
+  }, [statusBenefitData.data?.diamondBalance])
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -163,9 +163,9 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
           <Text style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenefitData.data ? statusBenefitData.data?.diamondBalance : 0)}</Text>
         </View>
       </View>
-      {rewardsStoreProducts.length > 0 ? <View style={styles.FilterButtons}>
+      <View style={styles.FilterButtons}>
         <FilterButtons filters={rewardsStoreCategories} setDataFilter={getDataFilter} />
-      </View> : null}
+      </View>
       {isLoading ? <LoadProgress visible={true}/> : <FlatList
         maxToRenderPerBatch={3}
         keyExtractor={(item) => `feature-products-${item.productId}`}

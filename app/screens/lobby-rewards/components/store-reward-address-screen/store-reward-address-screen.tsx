@@ -56,14 +56,12 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
     return null
   }
 
-  const onSubmit = async (userAddress) => {
-
+  const onSubmit = async () => {
     const payload = {
       'reward_id': modalData.productId,
-      ...userAddress
+      'address_id': defaultOrAnyAvailableAddress.addressId
     }
     await postRewardClaimDetails(screenId, payload)
-    toggleDialog(screenId, true)
   }
 
   useEffect(() => {

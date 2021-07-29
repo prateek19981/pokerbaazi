@@ -60,6 +60,11 @@ export const MyRewardsModel = types
       }
       self.allAddresses = [self.defaultOrAnyAvailableAddress, ...self.otherAddresses].filter(value => Object.keys(value).length !== 0)
     },
+
+    toggleDialog: (screenId: string, status = false): void => {
+      self.isDialogOpen = { ...self.isDialogOpen, [screenId]: status }
+    },
+
   }))
   .actions((self) => ({
     fetchRewardsStatusBenefitData: flow(function*(screenId: string) {
@@ -117,7 +122,7 @@ export const MyRewardsModel = types
           self.offset['storeProducts'] = self.offset['storeProducts'] + offset
         }
         const params = [
-          { key: 'category_id', value: filter },
+          { key: 'category_key', value: filter },
           { key: 'offset', value: self.offset['storeProducts'] },
           { key: 'limit', value: 10 },
         ]
@@ -135,20 +140,22 @@ export const MyRewardsModel = types
       }
     }),
 
-    postRewardClaimDetails: flow(function*(screenId: string, payload: object) {
+    postRewardClaimDetails: flow(function*(screenId: string, payload: object, callback: () => {}) {
       try {
         self.isLoading = true
         const resp = yield Api.postRewardClaimDetails(payload)
         const response = resp.msg
         if (response.txnType === 'commission_balance') {
           self.openSuccessModal(screenId, 'The amount has been successfully credited in your balance')
-        } else if (response.txnType === 'ticket_cackback') {
+        } else if (response.txnType === 'ticket_cashback') {
           self.openSuccessModal(screenId, 'The ticket has been successfully credited in your my tickets section.')
         } else if (response.txnType === 'prizes_claimed') {
+          self.toggleDialog(screenId, true)
           self.openSuccessModal(screenId, 'Please write to us at support@pokerbaazi.com in case of any queries.')
         }
         self.isLoading = false
       } catch (err) {
+        self.toggleDialog(screenId, false)
         self.isLoading = false
         const snackbarData = {
           id: screenId,
@@ -159,10 +166,6 @@ export const MyRewardsModel = types
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
-
-    toggleDialog: (screenId: string, status = false): void => {
-      self.isDialogOpen = { ...self.isDialogOpen, [screenId]: status }
-    },
 
     fetchRewardsAddressList: flow(function*(screenId: string) {
       try {
@@ -258,7 +261,7 @@ export const MyRewardsModel = types
           self.offset['historyTransactions'] = self.offset['historyTransactions'] + offset
         }
         const params = [
-          { key: 'category_id', value: filter },
+          { key: 'txn_type', value: filter },
           { key: 'offset', value: self.offset['historyTransactions'] },
           { key: 'limit', value: 10 },
         ]
