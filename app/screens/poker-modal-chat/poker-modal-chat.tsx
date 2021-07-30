@@ -406,11 +406,7 @@ const PokerModalChatComponent = memo(
       }
       actionSheetRef.current && actionSheetRef.current.show()
       Keyboard.dismiss()
-      trackCustomEvent(
-        authDetails,
-        translate(`trackingEventNames.buttonClick`),
-        `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`,
-      )
+      trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`)
     }
 
     const closeOptionSheet = () => {
