@@ -323,6 +323,7 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (

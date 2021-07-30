@@ -500,12 +500,16 @@ const UserListComponent = forwardRef(
       >
         <CustomImage source={images['image_insurance']} style={styles.InsuranceImage} />
         <View style={styles.Flex}>
-          <Text style={styles.LICText} numberOfLines={1}>
-            {cashBannerText}
-          </Text>
-          <Text style={styles.LICSubText} numberOfLines={1}>
-            {cashBannerSubText}
-          </Text>
+          {!!cashBannerText && (
+            <Text style={styles.LICText} numberOfLines={1}>
+              {cashBannerText}
+            </Text>
+          )}
+          {!!cashBannerSubText && (
+            <Text style={styles.LICSubText} numberOfLines={1}>
+              {cashBannerSubText}
+            </Text>
+          )}
         </View>
         <Icon name={'ios-arrow-forward'} size={18} color={colors.palette.grey989} />
       </TouchableOpacity>

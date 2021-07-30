@@ -9,10 +9,13 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 export const CashLeaderboardListing = props => {
   const rootStore = useStores()
   const [filter, setFilter] = useState('all')
-  const { cashListData, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
+  const { cashListData, updateCashListData, updateCashPromotion, selectedCashPromotion } = rootStore.LeaderboardStore
   const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
   const { title } = props.route.params
-  const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
+  const banners =
+    selectedCashPromotion?.promotionType === 'lic'
+      ? rootStore?.AppConfigStore?.licBanners
+      : rootStore?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
     return () => {
@@ -39,11 +42,13 @@ export const CashLeaderboardListing = props => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} />}
-      <View style={[styles.FilterContainer, leaderboardCashListBanners && styles.FilterContainerBanners]}>
+      {banners && <TinyCarousel tournamentBanners={banners} />}
+      <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
         <FilterButtons setFilter={setFilter} filter={filter} />
       </View>
-      <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+      <View style={styles.FlatListContainer}>
+        <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+      </View>
     </View>
   )
 }
