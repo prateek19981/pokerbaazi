@@ -3,7 +3,6 @@ import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { styles } from './cash-leaderboard-tab.styles'
-import SmallCupIcon from '../assets/small-cup-icon.svg'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import moment from 'moment'
@@ -61,7 +60,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       <View style={styles.CashValueContainer}>
         <CustomImage source={images['image_calendar']} style={styles.CalendarImage}/>
         <Text style={{ fontSize: 11 }}>
-          {moment(item.promotionStartDate).format('LL')} - {moment(item.promotionEndDate).format('LL')}
+          {moment(item.promotionStartDate).format('ll')} - {moment(item.promotionEndDate).format('ll')}
         </Text>
         <View style={styles.ActiveTextContainer}>
           <Text style={styles.ActiveText}>View All</Text>

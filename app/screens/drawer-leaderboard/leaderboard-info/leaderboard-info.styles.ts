@@ -2,8 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const width = Device.screenWidth
-
 export const styles = StyleSheet.create({
 
   Container: {
@@ -170,6 +168,18 @@ export const styles = StyleSheet.create({
   ErrorMessageImageSize: {
     height: 72,
     width: 72
-  } as ViewStyle
+  } as ViewStyle,
+
+  PickerStyle: {
+    width: 230
+  },
+
+  PromptStyle: {
+    fontSize: 14
+  },
+
+  PickerItemStyle: {
+    fontSize: 16
+  }
 
 })
