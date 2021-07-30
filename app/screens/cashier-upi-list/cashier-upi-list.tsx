@@ -21,12 +21,10 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
   const {
     amount,
     paymentMethods,
-    updateSelectedUpi,
   } = rootStore.PaymentStore
   const { upiStore } = paymentMethods
 
   const onItemPress = (item, index) => {
-    updateSelectedUpi(item.code)
     navigation.navigate('CashierAddUpi', { onDeposit })
   }
 

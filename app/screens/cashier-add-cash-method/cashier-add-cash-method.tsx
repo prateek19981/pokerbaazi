@@ -472,7 +472,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
   const animatedValue = useRef(new Animated.Value(0)).current
   const [cvv, setCvv] = useState('')
   const rootStore = useStores()
-  const { showInvalidCvvSnackbar } = rootStore.PaymentStore
+  const { showSnackbar } = rootStore.ToasterStore
 
   useEffect(() => {
     Animated.timing(animatedValue, {
@@ -487,7 +487,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
     if (/^[0-9]{3,4}$/.test(cvv)) {
       onPayPress(cvv)
     } else {
-      showInvalidCvvSnackbar(ScreenId)
+      showSnackbar({ id: ScreenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
     }
   }
 

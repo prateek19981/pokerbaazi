@@ -29,7 +29,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const {
     appliedDepositCode,
     isValidateDepositAmountLoading,
-    isDepositValid,
     minDepositForAppliedCode,
     lastTransaction,
     getAddCashAmountSuggestions,
@@ -71,13 +70,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }, [couponApplied])
 
-  useEffect(() => {
-    if (isDepositValid) {
-      navigation.navigate('CashierAddCashMethod')
-      store.PaymentStore.updateIsDepositValid(false)
-    }
-  }, [isDepositValid])
-
   const onBackButtonPress = () => {
     if (goBackRoute) {
       if (goBackRoute === 'Cashier') {
@@ -91,7 +83,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     navigation.goBack()
   }
 
-  const onAddCash = () => {
+  const onAddCash = async () => {
     Keyboard.dismiss()
     store.PaymentStore.updateDepositAmount(parseInt(value))
     if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
@@ -102,7 +94,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         dynamicValues: { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) }
       })
     } else {
-      store.PaymentStore.validateDepositAmount(ScreenId)
+      const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
+      if (isValid) {
+        navigation.navigate('CashierAddCashMethod')
+      }
     }
   }
 

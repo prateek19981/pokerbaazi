@@ -68,11 +68,9 @@ const PaymentStore = types
       Object.values(PaymentMethods),
     ),
     paymentStatusInfo: PaymentStatusInfo,
-    selectedPaymentMethodId: types.string,
     amount: types.number,
     minDepositForAppliedCode: types.number,
     newCard: card,
-    selectedCardCvv: types.string,
     paymentUrl: types.string,
     newUPI: types.string,
     juspayCustomerId: types.maybeNull(types.string),
@@ -82,20 +80,11 @@ const PaymentStore = types
   .volatile(() => ({
     isPaymentGatewayLoading: false,
     isValidateDepositAmountLoading: false,
-    isDepositValid: false,
-    isDepositingCash: false,
-    isHyperSdkInitiating: false,
-    isHyperSdkInitiateFailed: false,
-    isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '', code: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
     isGettingPaymentStatus: true,
-    isNewUpiAdded: false,
     selectedWallet: { name: '', code: '' },
-    selectedUpi: '',
     paymentStatusRetryCount: 0,
-    selectedCardDetail: {},
-    saveCard: true,
     availableApps: null,
     lastTransaction: {},
     appliedDepositCode: null,
@@ -110,18 +99,6 @@ const PaymentStore = types
     const updateAvailableApps = (apps = []) => {
       self.availableApps = apps
       setGatewayLoadingStatus(false)
-    }
-
-    const setSaveCard = (status: boolean) => {
-      self.saveCard = status
-    }
-
-    const updateIsDepositValid = (value) => {
-      self.isDepositValid = value
-    }
-
-    const updateSelectedCardCVV = (cvv) => {
-      self.selectedCardCvv = cvv
     }
 
     const updateDepositAmount = (amount) => {
@@ -145,20 +122,8 @@ const PaymentStore = types
       self.selectedWallet = value
     }
 
-    const updateSelectedUpi = (value) => {
-      self.selectedUpi = value
-    }
-
     const updateSelectedPaymentMethod = (selectedPaymentMethod) => {
       self.selectedPaymentMethod = selectedPaymentMethod
-    }
-
-    const updateSelectedPaymentMethodId = (selectedPaymentMethodId) => {
-      self.selectedPaymentMethodId = selectedPaymentMethodId
-    }
-
-    const updatePaymentModes = (paymentModes) => {
-      self.paymentModes = paymentModes
     }
 
     const updateCardStore = (cardList) => {
@@ -195,28 +160,12 @@ const PaymentStore = types
       self.newUPI = vpa
     }
 
-    const updateNewUpiStatus = (status: boolean) => {
-      self.isNewUpiAdded = status
-    }
-
     const updatePaymentUrl = (url: string) => {
       self.paymentUrl = url
     }
 
-    const updateNewCardStatus = (status: boolean) => {
-      self.isNewCardAdded = status
-    }
-
-    const showInvalidCvvSnackbar = (screenId: string) => {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
-    }
-
     const updateJuspayOrderInfo = (info) => {
       self.juspayOrderInfo = info
-    }
-
-    const updateSelectedCardDetail = (card) => {
-      self.selectedCardDetail = card
     }
 
     const updateTransactionId = (txnid) => {
@@ -305,7 +254,6 @@ const PaymentStore = types
             payload['vpa'] = self.newUPI
           }
         }
-        self.isDepositingCash = true
         const { msg } = yield Api.postAddCash(payload)
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           if (self.selectedPaymentMethod === PaymentMethods.CARD) {
@@ -313,16 +261,13 @@ const PaymentStore = types
           } else {
             self.paymentParameters = msg.paymentParams
           }
-          // ccvv: self.selectedCardCvv
           updatePaymentUrl(msg.paymentUrl)
         } else {
           updateJuspayOrderInfo(msg)
         }
-        self.isDepositingCash = self.selectedPaymentMode === PaymentModes.JUSPAY
         return self.juspayOrderInfo
       } catch (error) {
         Sentry.log(`Deposit cash error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
-        self.isDepositingCash = false
         if (error.code === 422099) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCardsDetails' })
         } else if (error.code === 422039) {
@@ -352,7 +297,7 @@ const PaymentStore = types
         const response = yield Api.getPaymentGateway()
         const { msg } = response
         const { paymentModes, bankStore, cardList, UPIList, walletList, cardIconList } = msg
-        updatePaymentModes(paymentModes)
+        self.paymentModes = paymentModes
         if (paymentModes.includes(PaymentModes.JUSPAY)) {
           updateSelectedPaymentMode(PaymentModes.JUSPAY)
         } else if (paymentModes.includes(PaymentModes.PAYU)) {
@@ -378,11 +323,10 @@ const PaymentStore = types
       try {
         const { msg } = yield Api.validateDepositAmount(payload)
         self.juspayCustomerId = msg.juspayCustomerId
-        updateIsDepositValid(true)
         self.isValidateDepositAmountLoading = false
+        return true
       } catch (error) {
         Sentry.log(`Validate deposit amount error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
-        updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
         if (error.code === 422028) {
           const amount = error.message.split(':')[1]
@@ -408,6 +352,7 @@ const PaymentStore = types
             error: errorMessage
           })
         }
+        return false
       }
     })
 
@@ -422,8 +367,6 @@ const PaymentStore = types
       }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
-      self.isNewUpiAdded = false
-      self.isNewCardAdded = false
       self.selectedWallet = { name: '', code: '' }
       self.juspayOrderInfo.clientTokenExpiry = 0
       if (isDetailsSubmitted) {
@@ -465,19 +408,11 @@ const PaymentStore = types
       }
     })
 
-    const updateMessage = (data) => {
-      return data
-    }
-
     const fetchPaymentStatus = flow(function* (screenId: string) {
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
       yield getPaymentStatus(screenId)
     })
-
-    const setPaymentStatusLoader = (status: boolean) => {
-      self.isGettingPaymentStatus = status
-    }
 
     const preFetchPaymentStatus = () => {
       self.paymentStatusInfo.paymentStatus = ''
@@ -485,36 +420,22 @@ const PaymentStore = types
     }
 
     return {
-      updateSelectedCardCVV,
       updateDepositAmount,
       updateAppliedDepositCode,
-      updateSelectedPaymentMode,
       updateSelectedPaymentMethod,
-      updateSelectedPaymentMethodId,
-      updatePaymentModes,
-      updatepaymentMethods,
       addNewCard,
       getPaymentStoreData,
       validateDepositAmount,
-      updateIsDepositValid,
-      updateNewCardStatus,
       depositCash,
       updatePaymentUrl,
       getPaymentStatus,
       updateSelectedNetBankingOption,
       clearPaymentState,
       addNewUpi,
-      updateNewUpiStatus,
-      showInvalidCvvSnackbar,
       updateSelectedWallet,
-      updateSelectedUpi,
-      updateMessage,
       fetchPaymentStatus,
-      setPaymentStatusLoader,
       preFetchPaymentStatus,
-      updateSelectedCardDetail,
       updateTransactionId,
-      setSaveCard,
       updateAvailableApps,
       clearLastTransaction,
       getAddCashAmountSuggestions
