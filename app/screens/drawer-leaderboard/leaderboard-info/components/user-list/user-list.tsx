@@ -110,8 +110,10 @@ const UserListComponent = forwardRef(
       isPodium,
       isDummyList,
       isErrorUserList,
-      cashPromotionType,
+      selectedCashPromotion,
     } = store.LeaderboardStore
+    const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
+    const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
     const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
     const promotionUri =
       leaderboardTypeDetails.promotionLink ||
@@ -120,7 +122,7 @@ const UserListComponent = forwardRef(
         : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS)
 
     const data = [
-      ...(cashPromotionType === 'lic' && leaderboardUserList.length > 0 ? [{ section: 'licComponent' }] : []),
+      ...(!!cashPromotionType && leaderboardUserList.length > 0 ? [{ section: 'licComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
@@ -273,6 +275,94 @@ const UserListComponent = forwardRef(
       </View>
     )
 
+    const winnersLic = () => (
+      <View style={styles.WinnerTopContainer}>
+        <View style={[styles.TopWinnerView, { justifyContent: 'space-around' }]}>
+          <View style={styles.LICWinnerSide}>
+            <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+              {topUsers['rank2'].username}
+            </Text>
+            <TouchableOpacity
+              style={[styles.BadgeView, { alignItems: 'center' }]}
+              activeOpacity={0.9}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
+              }}
+            >
+              <CustomImage source={images['image_lic_2']} style={{ width: 96, height: 96 }} />
+              {topUsers['rank2'].prize === '' ? (
+                <Text style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>{'\u20B9'} 0</Text>
+              ) : (
+                <Text style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>
+                  {'\u20B9'}
+                  {isPodium
+                    ? topUsers['rank2'].prize
+                    : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
+                </Text>
+              )}
+              <Text style={styles.LICScoreText}>
+                Score - {convertNumberToCommasKLC(topUsers['rank2'].points, true, false) ?? '-'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <View>
+            <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+              {topUsers['rank1'].username}
+            </Text>
+            <TouchableOpacity
+              style={[styles.BadgeView, { alignItems: 'center' }]}
+              activeOpacity={0.9}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
+              }}
+            >
+              <CustomImage source={images['image_lic_1']} style={{ width: 112, height: 112 }} />
+              {topUsers['rank1'].prize === '' ? (
+                <Text style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>{'\u20B9'} 0</Text>
+              ) : (
+                <Text style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>
+                  {'\u20B9'}
+                  {isPodium
+                    ? topUsers['rank1'].prize
+                    : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+                </Text>
+              )}
+              <Text style={styles.LICScoreText}>
+                Score - {convertNumberToCommasKLC(topUsers['rank1'].points, true, false) ?? '-'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.LICWinnerSide}>
+            <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+              {topUsers['rank3'].username}
+            </Text>
+            <TouchableOpacity
+              style={[styles.BadgeView, { alignItems: 'center' }]}
+              activeOpacity={0.9}
+              onPress={() => {
+                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
+              }}
+            >
+              <CustomImage source={images['image_lic_3']} style={{ width: 96, height: 96 }} />
+              {topUsers['rank3'].prize === '' ? (
+                <Text style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>{'\u20B9'} 0</Text>
+              ) : (
+                <Text style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>
+                  {'\u20B9'}
+                  {isPodium
+                    ? topUsers['rank3'].prize
+                    : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+                </Text>
+              )}
+              <Text style={styles.LICScoreText}>
+                Score - {convertNumberToCommasKLC(topUsers['rank3'].points, true, false) ?? '-'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    )
+
     const winnersPodium = () => (
       <ImageBackground source={images['image_nps_bg']} resizeMode={'cover'} style={styles.PodiumBackground}>
         <View style={styles.PodiumContainer}>
@@ -399,11 +489,23 @@ const UserListComponent = forwardRef(
       </View>
     )
     const licComponent = () => (
-      <TouchableOpacity style={styles.LICContainer}>
+      <TouchableOpacity
+        style={styles.LICContainer}
+        onPress={() => {
+          navigation.navigate('BrowserView', {
+            uri: selectedCashPromotion?.promotionUrls,
+            title: selectedCashPromotion?.promotionName,
+          })
+        }}
+      >
         <CustomImage source={images['image_insurance']} style={styles.InsuranceImage} />
-        <View>
-          <Text style={styles.LICText}>Loose more to win more points!</Text>
-          <Text style={styles.LICSubText}>The all new Baazi LIC is now live. Losers are winners here.</Text>
+        <View style={styles.Flex}>
+          <Text style={styles.LICText} numberOfLines={1}>
+            {cashBannerText}
+          </Text>
+          <Text style={styles.LICSubText} numberOfLines={1}>
+            {cashBannerSubText}
+          </Text>
         </View>
         <Icon name={'ios-arrow-forward'} size={18} color={colors.palette.grey989} />
       </TouchableOpacity>
@@ -415,7 +517,7 @@ const UserListComponent = forwardRef(
       } else if (item.section === 'emptyComponent') {
         return listEmptyComponent()
       } else if (item.section === 'rank' && !isPodium) {
-        return winnersDefault()
+        return cashPromotionType === 'lic' ? winnersLic() : winnersDefault()
       } else if (item.section === 'rank' && isPodium) {
         return winnersPodium()
       } else if (item.section === 'prizeStructure') {
@@ -443,7 +545,7 @@ const UserListComponent = forwardRef(
 
     return (
       <>
-        {data.length === 2 && cashPromotionType === 'lic' && <>{licComponent()}</>}
+        {data.length === 2 && !!cashPromotionType && <>{licComponent()}</>}
         {data.length === 2 && gameType === 'cash' && <>{listEmptyComponent()}</>}
         {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
           <FlatList
@@ -454,7 +556,7 @@ const UserListComponent = forwardRef(
             renderItem={renderItem}
             keyExtractor={item => `${item.section || item.rank}`}
             contentContainerStyle={styles.FlatListContentContainer}
-            stickyHeaderIndices={showEmptyComponentInList || cashPromotionType === 'lic' ? [2] : [1]}
+            stickyHeaderIndices={showEmptyComponentInList || !!cashPromotionType ? [2] : [1]}
           />
         )}
       </>

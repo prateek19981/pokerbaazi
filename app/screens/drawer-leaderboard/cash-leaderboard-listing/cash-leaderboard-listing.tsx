@@ -9,7 +9,7 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 export const CashLeaderboardListing = props => {
   const rootStore = useStores()
   const [filter, setFilter] = useState('all')
-  const { cashListData, updateCashListData, updateCashPromotionType } = rootStore.LeaderboardStore
+  const { cashListData, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
   const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
   const { title } = props.route.params
   const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
@@ -17,7 +17,7 @@ export const CashLeaderboardListing = props => {
   useEffect(() => {
     return () => {
       updateCashListData([])
-      updateCashPromotionType('')
+      updateCashPromotion(null)
     }
   }, [])
 

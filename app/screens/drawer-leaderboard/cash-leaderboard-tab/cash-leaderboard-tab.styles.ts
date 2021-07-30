@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -28,6 +29,8 @@ export const styles = StyleSheet.create({
     height: 96,
     marginLeft: 16,
     justifyContent: 'space-between',
+    // width calculation -> margin of card and width of main image container
+    width: Device.screenWidth - 168,
   },
 
   Heading: {
@@ -38,12 +41,14 @@ export const styles = StyleSheet.create({
   SubText: {
     fontSize: 10,
     color: colors.palette.grey777,
+    marginBottom: 15,
   },
 
   ValueText: {
     fontFamily: fonts.medium,
     fontSize: 20,
     marginLeft: 5,
+    includeFontPadding: false,
   } as TextStyle,
 
   CashValueContainer: {
@@ -103,5 +108,9 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
   },
 
-  Row: { flexDirection: 'row' }
+  Row: { flexDirection: 'row' },
+
+  SmallCup: { height: 19, width: 19 },
+
+  CalendarImage: { width: 12, height: 14, marginLeft: 16, marginRight: 10 },
 })
