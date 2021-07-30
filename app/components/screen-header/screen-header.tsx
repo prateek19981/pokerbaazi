@@ -47,7 +47,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
 
   const onAvatarPress = async () => {
     trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
-    await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
+    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {

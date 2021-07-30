@@ -345,14 +345,14 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
   }
 }
 
-const trackScreenViewFirebase = async (screenView: string) => {
-  await analytics().logScreenView({
+const trackScreenViewFirebase = (screenView: string) => {
+  analytics().logScreenView({
     'screen_name': screenView,
     'screen_class': screenView,
-  })
+  }).then(() => {})
 }
 
-const trackScreenViewHansel = async (screenView: string) => {
+const trackScreenViewHansel = (screenView: string) => {
   NativeModules.HanselRn.onUnsetScreen()
   NativeModules.HanselRn.onSetScreen(screenView)
   Hansel.trackEvent(TRACK_EVENTS.PAGE_LOAD, { pageName: screenView })
@@ -366,11 +366,11 @@ export const updateUserProfileHansel = (profilePayload: any) => {
   Hansel.updateUserProfile(profilePayload)
 }
 
-export const trackCustomEvent = async (authDetails: any, eventName: string, eventData: any) => {
-  trackCustomEventFirebase(authDetails, eventName, eventData)
+export const trackCustomEvent = (authDetails: any, eventName: string, eventData: any) => {
+  trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
 }
 
-export const trackScreenView = async (screenView: string) => {
+export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
 }

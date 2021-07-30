@@ -74,8 +74,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     />
   )
 
-  const sendFirebaseEvent = async () => {
-    await trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `DEPOSIT_SEARCH_CLICKED`)
+  const sendFirebaseEvent = () => {
+    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `DEPOSIT_SEARCH_CLICKED`)
   }
 
   return (
