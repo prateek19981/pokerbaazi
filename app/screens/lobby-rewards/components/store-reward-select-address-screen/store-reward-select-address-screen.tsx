@@ -10,7 +10,7 @@ import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/core'
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { useStores } from '@models'
-import { AnimatedCard } from './components/animated-card'
+// import { AnimatedCard } from './components/animated-card'
 
 export interface StoreRewardSelectAddressScreenProps {
   route: {
@@ -183,7 +183,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
               <Text style={styles.MobileNo}>{item.mobile}</Text>
             </View>
             <AnimatedBox/>
-            {/*<AnimatedCard removeAddress={removeHandler} addressItem={item} currentIndex={currentIndex} index={index}/>*/}
+            {/* <AnimatedCard removeAddress={removeHandler} addressItem={item} currentIndex={currentIndex} index={index}/> */}
           </View>
         </CardView>
       </>

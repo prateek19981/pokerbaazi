@@ -258,17 +258,13 @@ export const Device = {
   },
 
   get isFree(): boolean {
-    // return BuildConfig.APP_TYPE === 'free'
-    return true
+    return BuildConfig.APP_TYPE === 'free'
   },
 
   get isSchool(): boolean {
     return BuildConfig.APP_TYPE === 'school'
   },
 
-  get isSchool(): boolean {
-    return BuildConfig.APP_TYPE === 'school'
-  },
 }
 
 setAccessibility()
