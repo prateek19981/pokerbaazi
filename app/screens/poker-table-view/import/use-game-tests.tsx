@@ -53,6 +53,7 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
       ticketTournamentName: '',
       ticketTournamentStartTime: ''
     }
+    modals.bounty.current.setTournamentName('Child Satty to Parent Satty August Tournament')
     if (type === 'normal') {
       gameTourneyWinnerDetails.prize = '10000'
 
