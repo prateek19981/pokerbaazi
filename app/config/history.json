@@ -1,5 +1,17 @@
 [
   {
+    "time": "2021-07-30T17:20:44.818Z",
+    "version": "2.0.439+release.hard.force",
+    "changes": [
+      "Fixed a bug, where your session would get timed-out while opening the app",
+      "Fixed inconsistencies with game sounds",
+      "We rolled out sleeves up and worked through the night to make sure your weekend gameplay at the felts goes off without a hitch 💯",
+      "Snatching victory from the jaws of defeat 🦈. A true Baazigar always knows how to have the last laugh at the felts. Stay tuned for the biggest monsoon promotion ever"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.439.apk"
+  },
+  {
     "time": "2021-07-30T16:33:45.175Z",
     "version": "2.0.438+staging-test.soft",
     "changes": [
