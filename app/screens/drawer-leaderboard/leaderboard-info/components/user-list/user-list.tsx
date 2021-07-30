@@ -112,6 +112,7 @@ const UserListComponent = forwardRef(
       isDummyList,
       isErrorUserList,
       selectedCashPromotion,
+      howItWorks
     } = store.LeaderboardStore
     const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
     const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
@@ -464,11 +465,22 @@ const UserListComponent = forwardRef(
         </View>
         <View style={[styles.RankContainer, styles.ML20]}>
           {cashPromotionType === 'lic' ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 8 }}>
+            <View style={styles.ScoreBlock}>
               <Text style={[styles.TextCaption, { marginRight: 2 }]}>Score</Text>
-              <View style={styles.QuestionBlock}>
-                <Text style={styles.QuestionText}>?</Text>
-              </View>
+              {howItWorks && (
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation.navigate('SpecialSeriesLeaderboardDetails', {
+                      name: leaderboardTypeDetails?.name,
+                      description: howItWorks,
+                      title: 'How it Works?',
+                    })
+                  }}
+                  hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+                >
+                  <CustomImage source={images['image_question_circle']} style={styles.QuestionImage} />
+                </TouchableOpacity>
+              )}
             </View>
           ) : (
             <Text style={styles.TextCaption}>
