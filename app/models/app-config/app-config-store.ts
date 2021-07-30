@@ -38,7 +38,7 @@ export const AppConfigModel = types
     fetchAppConfig: flow(function* () {
       try {
         const response = yield Api.getAppConfig()
-        console.log(response, 'resp')
+        // console.log(response, 'resp')
         self.tournamentList = response?.msg?.tournamentList
         self.sitAndGoList = response?.msg?.sitAndGoList
         self.freerRollList = response?.msg?.freerollList

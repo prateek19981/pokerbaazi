@@ -4,7 +4,7 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 
 import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader } from '@components'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, images } from '@utils'
+import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, images, deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -14,6 +14,7 @@ import { MainCard, TinyCard } from './components'
 import CardsData from './components/main-card/main-card-data.json'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { config } from '@config'
+import { CleverTap } from '@services'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -81,9 +82,23 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
+
+      CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
+        try {
+          if (event?.data) {
+            const item = JSON.parse(event.data)
+            if (item) {
+              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+            }
+          }
+        } catch (e) {
+          console.log('Error CleverTapPushNotificationClicked', e)
+        }
+      })
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
+      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
     }
   }, [])
 
