@@ -363,4 +363,6 @@ export interface PokerTableState {
   isDealMaking: boolean
 
   isSng: boolean
+
+  isFreeRollTourney: boolean
 }

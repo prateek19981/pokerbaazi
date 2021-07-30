@@ -288,6 +288,14 @@ function getFinalTableDetails(this: TableConnector, response: any) {
   return result
 }
 
+function getFreeRollTourneyDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  return {
+    timestamp: null,
+    isFreeRollTourney: this.parseBool(source.freeRollTournament)
+  }
+}
+
 function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
@@ -303,6 +311,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const bountyDetails = getBountyInfo.call(this, response)
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
+  const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
 
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
@@ -321,6 +330,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
   gameState.isDealMaking = dealMakingInfo.isDealMaking
+  gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

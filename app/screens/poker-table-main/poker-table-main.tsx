@@ -78,7 +78,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
     if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-      if (gameState.state?.isSng) {
+      if (gameState.state?.isFreeRollTourney) {
+        navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
+      } else if (gameState.state?.isSng) {
         navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
       } else if (gameState.state?.isTourney) {
         navigation.navigate('HomeTourney', { from: 'PokerTable' })
@@ -199,7 +201,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
 
       const hardwareBackAction = () => {
-        if (gameState.state?.isSng) {
+        if (gameState.state?.isFreeRollTourney) {
+          navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
+        } else if (gameState.state?.isSng) {
           navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
         } else if (gameState.state?.isTourney) {
           navigation.navigate('HomeTourney', { from: 'PokerTable' })

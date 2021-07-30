@@ -641,6 +641,14 @@ function getSitAndGoDetails(this: TableConnector, response: any) {
   }
 }
 
+function getFreeRollTourneyDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  return {
+    timestamp: null,
+    isFreeRollTourney: this.parseBool(source.freeRollTournament)
+  }
+}
+
 function getTimerTournamentDetails(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -715,6 +723,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const tableThemeInfo = getTourneyThemeInfo.call(this, response)
   const extraTimeSeat = getExtraTimer.call(this, response)
   const sngDetail = getSitAndGoDetails.call(this, response)
+  const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
 
   const { isFolded, isSitOut } = getUserStateInfo.call(this, response)
 
@@ -812,6 +821,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isSng = sngDetail.isSng
+  gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed

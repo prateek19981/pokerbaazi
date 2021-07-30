@@ -121,7 +121,9 @@ const state: PokerTableState = {
 
   isDealMaking: false,
 
-  isSng: false
+  isSng: false,
+
+  isFreeRollTourney: false
 }
 
 const gameState: PokerTableState | { } = { }
