@@ -6,7 +6,7 @@ import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { deeplinkNavigate, Device } from '@utils'
 import { IconFooter, ScreenBlocker, ActiveTableBadge } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
@@ -106,6 +106,8 @@ import {
   StoreRewardAddressDetailScreen, CashLeaderboardListing,
 } from '@screens'
 import * as styles from './app-navigator.styles'
+import { useNavigation } from '@react-navigation/core'
+import { CleverTap } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -323,6 +325,21 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+  const navigation = useNavigation()
+
+  useEffect(() => {
+    CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
+      try {
+        const item = JSON.parse(event.data)
+        deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+      } catch (e) {
+        console.log('Error CleverTapPushNotificationClicked', e)
+      }
+    })
+    return () => {
+      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
+    }
+  }, [])
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (
