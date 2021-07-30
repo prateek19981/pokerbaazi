@@ -149,15 +149,15 @@ export const styles = StyleSheet.create({
     marginTop: 50,
   } as ViewStyle,
 
-  TournamentNameContainer: {
-    flex: 0.30,
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start'
+  RankContainer: {
+    marginTop: 70,
+    justifyContent: 'center'
   } as ViewStyle,
 
-  RankContainer: {
-    flex: 0.70,
-    justifyContent: 'center'
+  TournamentNameContainer: {
+    marginTop: 40,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   BountyTextContainer: {

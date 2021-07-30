@@ -265,6 +265,10 @@ export const Device = {
   get isSchool(): boolean {
     return BuildConfig.APP_TYPE === 'school'
   },
+
+  get isSchool(): boolean {
+    return BuildConfig.APP_TYPE === 'school'
+  },
 }
 
 setAccessibility()

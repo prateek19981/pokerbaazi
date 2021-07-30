@@ -30,7 +30,8 @@ export interface DrawerLeaderboardUserProps {
 
 export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUserProps> = observer((props) => {
   const store = useStores()
-  const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium, cashPromotionType } = store.LeaderboardStore
+  const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium, selectedCashPromotion } = store.LeaderboardStore
+  const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
   const { gameType = '' } = props.route.params || {}
   let dataName
 

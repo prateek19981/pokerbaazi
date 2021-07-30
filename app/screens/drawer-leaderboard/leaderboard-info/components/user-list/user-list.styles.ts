@@ -273,16 +273,19 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
   } as TextStyle,
 
+  Flex: { flex: 1 },
+
   LICContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-around',
     backgroundColor: colors.palette.white,
-    height: 55
+    height: 55,
+    paddingHorizontal: 16
   },
   InsuranceImage: {
     width: 24,
-    height: 24
+    height: 24,
+    marginRight: 16
   },
   QuestionBlock: {
     width: 12,
@@ -306,5 +309,27 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.grey777
+  },
+  LICWinnerSide: {
+    top: 50
+  },
+  LICPrizeText: {
+    fontSize: 14,
+    fontFamily: fonts.bold
+  },
+  LICFirstPlacePrizeText: {
+    color: colors.palette.yellowA6
+  },
+  LICSecondPlacePrizeText: {
+    marginTop: 9,
+    color: colors.palette.grey58
+  },
+  LICThirdPlacePrizeText: {
+    marginTop: 9,
+    color: colors.palette.brown99
+  },
+  LICScoreText: {
+    fontSize: 10,
+    color: colors.palette.grey57
   }
 })

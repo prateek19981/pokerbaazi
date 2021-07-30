@@ -11,8 +11,13 @@ export class GetLeaderboardUsers implements BaseApiHandler {
    */
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
+    const isLic = params[params.length - 1] === 'lic'
+    if (isLic) {
+      params.pop()
+    }
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`, {
+    const apiPath = isLic ? API_PATH.RETRIEVE_LEADERBOARD_USERS_V2 : API_PATH.RETRIEVE_LEADERBOARD_USERS
+    const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {
       // baseURL: 'https://nxtgenapi.pokerbaazi.com/msc',
       transformResponse: this.transformResponse
     })

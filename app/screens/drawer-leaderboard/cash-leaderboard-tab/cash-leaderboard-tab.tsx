@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { styles } from './cash-leaderboard-tab.styles'
 import SmallCupIcon from '../assets/small-cup-icon.svg'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
@@ -14,7 +14,7 @@ interface CashLeaderboardInterface {}
 export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterface> = observer(() => {
   const rootStore = useStores()
   const [isLoading, setIsLoading] = useState(true)
-  const { fetchHeader, cashData, updateCashListData, updateCashPromotionType } = rootStore.LeaderboardStore
+  const { fetchHeader, cashData, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
   const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
   const navigation = useNavigation()
   const fetch = async () => {
@@ -38,7 +38,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       style={styles.CardContainer}
       isTouchable={true}
       onPress={() => {
-        updateCashPromotionType(item.promotionType)
+        updateCashPromotion(item)
         updateCashListData(item.leaderboardGroup)
         navigation.navigate('CashLeaderboardListing', {
           title: item.promotionName,
@@ -48,10 +48,10 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       <View style={styles.Row}>
         <CustomImage source={{ uri: item.promotionIcon }} style={styles.PromotionIcon} />
         <View style={styles.InfoBlock}>
-          <Text style={styles.Heading}>{item.promotionName}</Text>
-          <Text style={styles.SubText}>{item.promotionDesc}</Text>
+          <Text style={styles.Heading} numberOfLines={1}>{item.promotionName}</Text>
+          <Text style={styles.SubText} numberOfLines={2}>{item.promotionDesc}</Text>
           <View style={styles.CashItemContainer}>
-            <SmallCupIcon />
+            <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCup} resizeMode={'contain'} />
             <Text style={styles.ValueText}>
               {'\u20B9'} {convertNumberToCommasKLC(item.promotionPrizePool, true, false)}
             </Text>
@@ -59,7 +59,8 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
         </View>
       </View>
       <View style={styles.CashValueContainer}>
-        <Text style={{ fontSize: 11, marginLeft: 16 }}>
+        <CustomImage source={images['image_calendar']} style={styles.CalendarImage}/>
+        <Text style={{ fontSize: 11 }}>
           {moment(item.promotionStartDate).format('LL')} - {moment(item.promotionEndDate).format('LL')}
         </Text>
         <View style={styles.ActiveTextContainer}>

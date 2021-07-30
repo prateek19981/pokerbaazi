@@ -544,6 +544,9 @@ export const images = {
   'image_nps_gold_icon': getSource(require('../screens/drawer-leaderboard/assets/gold-medal.png')),
   'image_nps_silver_icon': getSource(require('../screens/drawer-leaderboard/assets/silver-medal.png')),
   'image_nps_bronze_icon': getSource(require('../screens/drawer-leaderboard/assets/bronze-medal.png')),
+  'image_lic_1': getSource(require('../screens/drawer-leaderboard/assets/lic_1.png')),
+  'image_lic_2': getSource(require('../screens/drawer-leaderboard/assets/lic_2.png')),
+  'image_lic_3': getSource(require('../screens/drawer-leaderboard/assets/lic_3.png')),
 
   'image_diamond_reward_icon': getSource(require('../screens/lobby-rewards/assets/diamond.png')),
   'image_ellipse_reward_icon': getSource(require('../screens/lobby-rewards/assets/ellipse-bg-image.png')),
@@ -634,7 +637,8 @@ export const images = {
   'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
   'image_payment_nudge_icon': getSource(require('../screens/lobby-home/assets/transaction-icon/transaction-icon.png')),
   'image_exclusive_ribbon_icon': getSource(require('../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
-  'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png'))
+  'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png')),
+  'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png'))
 }
 
 export const initImages = () => {
