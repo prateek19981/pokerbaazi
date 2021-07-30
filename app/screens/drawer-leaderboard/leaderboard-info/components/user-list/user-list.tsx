@@ -24,12 +24,13 @@ const badgesIndexImages = {
 const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
   const store = useStores()
-  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = store.LeaderboardStore
+  const { currentUser, setSelectedLeaderboardListIndex, isPodium, selectedCashPromotion } = store.LeaderboardStore
   const currentUserName = store.AuthStore?.userNickname
+  const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
   const navigation = useNavigation()
   const onPressSelected = () => {
     // To correctly map the data from leaderboardUserList as Rank section and header are added in the FlatList
-    const _index = showEmptyComponentInList ? index - 3 : index - 2
+    const _index = showEmptyComponentInList || !!cashPromotionType ? index - 3 : index - 2
     setSelectedLeaderboardListIndex(_index)
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }

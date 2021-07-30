@@ -56,7 +56,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     [
       {
         value: dataName.points ?? '-',
-        title: `${leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}`,
+        title: leaderboardTypeDetails.pointCriteria.slice(0, 1).toUpperCase() + leaderboardTypeDetails.pointCriteria.slice(1),
         svg: cashPromotionType === 'lic' ? Score : TotalPoints,
       },
       {
