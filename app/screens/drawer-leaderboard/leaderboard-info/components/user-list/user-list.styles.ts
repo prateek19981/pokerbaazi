@@ -287,19 +287,11 @@ export const styles = StyleSheet.create({
     height: 24,
     marginRight: 16
   },
-  QuestionBlock: {
+  QuestionImage: {
     width: 12,
     height: 12,
-    backgroundColor: colors.palette.grey989,
-    borderRadius: 6,
-    justifyContent: 'center',
-    alignItems: 'center'
   },
-  QuestionText: {
-    color: colors.palette.white,
-    fontSize: 10,
-    fontFamily: fonts.bold
-  },
+
   LICText: {
     fontFamily: fonts.medium,
     fontSize: 12,
@@ -331,5 +323,10 @@ export const styles = StyleSheet.create({
   LICScoreText: {
     fontSize: 10,
     color: colors.palette.grey57
+  },
+  ScoreBlock: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 8
   }
 })
