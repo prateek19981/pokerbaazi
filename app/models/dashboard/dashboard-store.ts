@@ -59,12 +59,10 @@ const DashboardStore = types
 
     const getDashboardData = flow(function* (screenId: string) {
       self.isLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const data = yield Api.getDashboardData()
         const { msg = {} } = data
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         updateDashboardData(msg)
       } catch (error) {
         self.isLoading = false

@@ -26,12 +26,10 @@ const PokerInsuranceStore = types
 
     const getPokerInsurance = flow(function* (screenId: string) {
       self.isLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const data = yield Api.getPokerInsurance()
         self.isLoading = false
         updatePokerInsurance(data.msg)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         self.isLoading = false
         Sentry.log(`Poker insurance error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)

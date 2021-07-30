@@ -49,11 +49,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     tdsStore,
     toggleTransferSuccessModal,
     isAmountTransferred,
-    showDialog,
     toggleTransferConfirmDialog,
     isTransferConfirmDialogOpen
   } = store.WithDrawStore
-
+  const { showDialog } = store.ToasterStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
   const {
@@ -69,12 +68,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const openTransferConfirmDialog = () => {
     toggleTransferConfirmDialog(false)
-    showDialog(
-      screenId, DIALOG_STATE.FAILURE,
-      'accountApi.commissionTransferConfirmHeader',
-      'accountApi.commissionTransferConfirmMessage',
-      null,
-      [
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.FAILURE,
+      header: 'accountApi.commissionTransferConfirmHeader',
+      message: 'accountApi.commissionTransferConfirmMessage',
+      note: null,
+      buttons: [
         {
           actionText: 'OKAY',
           action: () => {
@@ -86,7 +86,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           action: () => {},
           style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
         },
-      ])
+      ]
+    })
   }
 
   const onTransaction = async (isWithdraw = false) => {
@@ -127,7 +128,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       updateCashierData()
       setWithdrawalAmount('')
       toggleTransferSuccessModal(false, true)
-      showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.transferAmountSuccessHeader', 'accountApi.transferAmountSuccessMessage')
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.NONE,
+        header: 'accountApi.transferAmountSuccessHeader',
+        message: 'accountApi.transferAmountSuccessMessage',
+      })
     }
   }, [isAmountTransferred])
 

@@ -127,7 +127,7 @@ const PokerModalTopupComponent = memo(
         } else {
           if (topUpData.errorCode === 105) {
             closeModal()
-            store.ToasterStore.addSnackbar(translate('tableErrorMessages.topUpNotSitting'), SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.REQUESTED, error: 'tableErrorMessages.topUpNotSitting' })
           } else {
             errorTrueRef.current.setNativeProps({ display: 'flex' })
             errorFalseRef.current.setNativeProps({ display: 'none' })

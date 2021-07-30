@@ -13,7 +13,7 @@ export const useUpdatePassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const { apiError, apiStatus, setCreds } = useChangePassword()
   const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const { showSnackbar } = rootStore.ToasterStore
   const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
 
   useEffect(() => {
@@ -21,14 +21,14 @@ export const useUpdatePassword = () => {
     ;(async () => {
       if (apiStatus) {
         if (typeof apiStatus === 'boolean') {
-          addSnackbar(translate('accountApi.changePasswordSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM)
+          showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'accountApi.changePasswordSuccess' })
           toggleOTPDialog(screenId, false)
           setTimeout(() => rootStore.AuthStore.logout(), 500)
           if (!unmounted) setLoading(false)
         } else {
           toggleOTPDialog(screenId, false)
           setLoading(false)
-          addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+          showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordFailed' })
         }
       }
     })()
@@ -38,33 +38,33 @@ export const useUpdatePassword = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === 422036) {
-        addSnackbar(translate('accountApi.changePasswordInvalidCurrentPassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordInvalidCurrentPassword' })
       } else if ('errCode' in apiError && apiError.errCode === 422037) {
-        addSnackbar(translate('accountApi.samePassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.samePassword' })
       } else if ('errCode' in apiError && apiError.errCode === OTP_VALIDATION.errCode) {
-        addSnackbar(translate('accountApi.forgotPasswordWrongOtp'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.forgotPasswordWrongOtp' })
         setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
         setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
         setLoading(false)
         setOtpError(true)
         return
       } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
-        addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' })
         toggleOTPDialog(screenId, false)
         rootStore.AuthStore.logout()
         return
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_VALIDATION.errCode) {
-        addSnackbar(translate('accountApi.invalidNewPassword'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.invalidNewPassword' })
       } else {
-        addSnackbar(translate('accountApi.changePasswordFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordFailed' })
       }
     }
     toggleOTPDialog(screenId, false)

@@ -43,10 +43,6 @@ const WithDrawStore = types
       self.withdrawDone = status
     }
 
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any, style?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons, style })
-    }
-
     const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
       self.isAmountTransferred = status
       if (clearAmount) {
@@ -69,10 +65,8 @@ const WithDrawStore = types
       self.rootStore.OtpStore.setOtpError(false)
       try {
         self.isWithdrawAmountLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const result = yield Api.withdrawAmount(payload)
         self.isWithdrawAmountLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { msg } = result
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         /**
@@ -81,11 +75,9 @@ const WithDrawStore = types
          */
         const { response } = msg
         // to open appropriate dialog on success
-        if (response.data.status === 'approved') {
-          showDialog(screenId, DIALOG_STATE.UPDATED)
-        } else if (response.data.status === 'pending') {
-          showDialog(screenId, DIALOG_STATE.REQUESTED)
-        }
+        // if (response.data.status === 'approved') {
+        // } else if (response.data.status === 'pending') {
+        // }
         self.isFraud = !!(response.data && response.data.is_fraud)
         if (isCommission && isTransfer) {
           toggleTransferSuccessModal(true)
@@ -124,7 +116,6 @@ const WithDrawStore = types
           self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        showDialog(screenId, DIALOG_STATE.FAILURE)
       }
     })
 
@@ -152,7 +143,6 @@ const WithDrawStore = types
       } else {
         try {
           self.isPostWithdrawAmountLoading = true
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
           if (isCommission && isTransfer) {
@@ -171,20 +161,19 @@ const WithDrawStore = types
           self.amount = ''
           // remove loader
           self.isPostWithdrawAmountLoading = false
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } catch (error) {
           Sentry.log(`Post withdraw amount error:${error}`)
           // remove loader
           self.isPostWithdrawAmountLoading = false
           // Show error dialog
-          // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
           if (error.code === 422104) {
             const state = error.message
             self.rootStore.ToasterStore.showSnackbar({
               id: screenId,
               status: SNACKBAR_STATUS.FAILURE,
-              error: 'accountApi.belongToBannedState'
-            }, { 'STATE_NAME': state })
+              error: 'accountApi.belongToBannedState',
+              dynamicValues: { 'STATE_NAME': state }
+            })
           } else if (error.code === 422046) {
             if (error.message.includes('The amount may not be greater than 999999')) {
               self.rootStore.ToasterStore.showSnackbar({
@@ -234,7 +223,6 @@ const WithDrawStore = types
       toggleTDSDialog,
       updateAmountToWithDraw,
       withdrawMoney,
-      showDialog,
       toggleWithdrawDoneStatus,
       toggleTransferSuccessModal,
       toggleTransferConfirmDialog

@@ -82,7 +82,6 @@ const TransactionSubTypes = types
       self.offset = self.offset + offset
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const params = [
         { key: 'offset', value: self.offset },
         { key: 'limit', value: self.limit },
@@ -93,7 +92,6 @@ const TransactionSubTypes = types
         const { msg } = yield Api.getWalletTransaction(params)
         const { response } = msg
         const { data } = response
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
         updateTransactionData(newData)
@@ -115,12 +113,10 @@ const TransactionSubTypes = types
         'type': 'cash',
       }
       self.isRevertWalletTransactionLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.revertWalletTransaction(payload)
         self.isRevertWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: 'Successfully reverted the transaction' })
-        // showDialog(screenId, DIALOG_STATE.UPDATED)
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
@@ -143,7 +139,6 @@ const TransactionSubTypes = types
           self.isRevertWalletTransactionLoading = false
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
       }
     })
     return { fetchData, revertTransaction, reset, resetOffset }

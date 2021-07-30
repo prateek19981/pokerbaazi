@@ -207,10 +207,6 @@ const PaymentStore = types
       self.isNewCardAdded = status
     }
 
-    const showDialog = (screenId: string, status, header?: string, message?: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
-    }
-
     const showInvalidCvvSnackbar = (screenId: string) => {
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
     }
@@ -352,7 +348,6 @@ const PaymentStore = types
 
     const getPaymentStoreData = flow(function* (screenId: string) {
       setGatewayLoadingStatus(true)
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const response = yield Api.getPaymentGateway()
         const { msg } = response
@@ -380,13 +375,11 @@ const PaymentStore = types
     const validateDepositAmount = flow(function* (screenId: string) {
       const payload = { 'amount': self.amount, 'deposit_code': self.appliedDepositCode }
       self.isValidateDepositAmountLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const { msg } = yield Api.validateDepositAmount(payload)
         self.juspayCustomerId = msg.juspayCustomerId
         updateIsDepositValid(true)
         self.isValidateDepositAmountLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         Sentry.log(`Validate deposit amount error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         updateIsDepositValid(false)
@@ -396,15 +389,17 @@ const PaymentStore = types
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.addCashMinimumDepositValidation'
-          }, { 'AMOUNT': amount || 25 })
+            error: 'accountApi.addCashMinimumDepositValidation',
+            dynamicValues: { 'AMOUNT': amount || 25 }
+          })
         } else if (error.code === 422104) {
           const state = error.message
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SNACKBAR_STATUS.FAILURE,
-            error: 'accountApi.belongToBannedState'
-          }, { 'STATE_NAME': state })
+            error: 'accountApi.belongToBannedState',
+            dynamicValues: { 'STATE_NAME': state }
+          })
         } else {
           const errorMessage = getErrorMessage(error.code, error.message)
           self.rootStore.ToasterStore.showSnackbar({
@@ -470,10 +465,6 @@ const PaymentStore = types
       }
     })
 
-    const setError = (screenId: string, error: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error }, dynamicValues)
-    }
-
     const updateMessage = (data) => {
       return data
     }
@@ -503,7 +494,6 @@ const PaymentStore = types
       updatePaymentModes,
       updatepaymentMethods,
       addNewCard,
-      showDialog,
       getPaymentStoreData,
       validateDepositAmount,
       updateIsDepositValid,
@@ -518,7 +508,6 @@ const PaymentStore = types
       showInvalidCvvSnackbar,
       updateSelectedWallet,
       updateSelectedUpi,
-      setError,
       updateMessage,
       fetchPaymentStatus,
       setPaymentStatusLoader,

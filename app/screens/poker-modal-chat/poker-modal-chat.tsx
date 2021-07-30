@@ -840,12 +840,7 @@ const PokerModalChatComponent = memo(
         if (result === RESULTS.GRANTED) {
           await onLongPressAudioRecord()
         } else {
-          store.ToasterStore.addSnackbar(
-            'Microphone Permission denied',
-            SnackbarStatus.FAILURE,
-            true,
-            SnackbarDuration.MEDIUM,
-          )
+          store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false })
         }
       })
     }
@@ -855,11 +850,9 @@ const PokerModalChatComponent = memo(
         check(PERMISSIONS.IOS.MICROPHONE).then(async result => {
           switch (result) {
             case RESULTS.UNAVAILABLE:
-              store.ToasterStore.addSnackbar(
-                'Microphone Permission not available on this device',
-                SnackbarStatus.FAILURE,
-                true,
-                SnackbarDuration.MEDIUM,
+              store.ToasterStore.showSnackbar(
+                { status: SnackbarStatus.FAILURE, error: 'Microphone Permission not available on this device' },
+                { translate: false }
               )
               break
             case RESULTS.DENIED:
@@ -872,12 +865,7 @@ const PokerModalChatComponent = memo(
               await onLongPressAudioRecord()
               break
             case RESULTS.BLOCKED:
-              store.ToasterStore.addSnackbar(
-                'Microphone Permission denied',
-                SnackbarStatus.FAILURE,
-                true,
-                SnackbarDuration.MEDIUM,
-              )
+              store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false })
               break
           }
         })
@@ -888,14 +876,7 @@ const PokerModalChatComponent = memo(
           ) {
             await onLongPressAudioRecord()
           } else {
-
-            store.ToasterStore.addSnackbar(
-              translate('commonMessages.micPermissionDenied'),
-              SnackbarStatus.FAILURE,
-              true,
-              SnackbarDuration.MEDIUM,
-            )
-
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.micPermissionDenied' })
           }
 
         } catch (err) {

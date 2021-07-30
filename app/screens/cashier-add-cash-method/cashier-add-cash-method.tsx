@@ -14,6 +14,7 @@ import { Juspay } from '../../services/juspay-payment'
 import { config } from '@config'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
 import { payLogoImageName } from './constants'
+import { SNACKBAR_STATUS } from '@constants'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS' },
@@ -79,7 +80,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     clearPaymentState,
     selectedPaymentMode,
     updateAppliedDepositCode,
-    setError,
     juspayCustomerId,
     availableApps,
     updateAvailableApps,
@@ -87,6 +87,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedNetBankingOption,
     updateSelectedWallet
   } = rootStore.PaymentStore
+  const { showSnackbar } = rootStore.ToasterStore
 
   const { cardStore, netBankingStore, walletStore } = paymentMethods
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -102,7 +103,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const juspayErrorListner = useCallback(({ juspayError, isAborted }) => {
     clearPaymentState(false, isAborted)
-    setError(ScreenId, 'accountApi.juspayError', { juspayError })
+    showSnackbar({
+      id: ScreenId,
+      status: SNACKBAR_STATUS.ERROR,
+      error: 'accountApi.juspayError',
+      dynamicValues: { juspayError }
+    })
   }, [])
 
   const juspaySuccessListner = useCallback((payload) => {
@@ -214,7 +220,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onPayUWebBackPress = () => {
     clearPaymentState()
-    setError(ScreenId, 'accountApi.youAbortedTransaction')
+    showSnackbar({ id: ScreenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.youAbortedTransaction' })
     navigation.goBack()
   }
 

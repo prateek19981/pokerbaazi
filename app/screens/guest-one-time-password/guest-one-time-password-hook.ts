@@ -60,7 +60,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const { showSnackbar } = rootStore.ToasterStore
 
   const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP, update } = useOauthHook(flowType)
 
@@ -111,16 +111,16 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
     if (apiError) {
       if (apiError?.errCode && apiError.errCode === MFA_FAILED.errCode) {
         // Invalid OTP entered
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
       } else if (apiError?.errCode && apiError.errCode === 422124) {
         // Otp expired
-        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
       } else if (apiError?.errCode && apiError.errCode === 422123) {
         // Otp verification exceeded
-        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
       } else {
         // Show error message and redirect back user to parent screen
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
         navigation.goBack()
       }
     }

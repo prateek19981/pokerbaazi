@@ -11,10 +11,6 @@ const ChangePasswordStore = types
     isPasswordStatusLoading: true,
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
     const getPasswordStatus = flow(function* (screenId: string) {
       try {
         self.isPasswordStatusLoading = true
@@ -36,6 +32,6 @@ const ChangePasswordStore = types
       self.isPasswordStatusLoading = true
     }
 
-    return { getPasswordStatus, showDialog, resetData }
+    return { getPasswordStatus, resetData }
   })
 export default ChangePasswordStore

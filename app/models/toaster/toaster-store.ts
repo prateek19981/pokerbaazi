@@ -25,10 +25,10 @@ const getTranslation = (key = '') => {
 }
 
 interface SnackbarData {
-  id: string,
+  id?: string,
   status: string,
   error: string,
-  autoHide?: boolean
+  dynamicValues?: any
 }
 
 interface DialogData {
@@ -38,7 +38,20 @@ interface DialogData {
   message: string,
   note?: string,
   buttons?: any,
-  style?: any
+  style?: any,
+  dynamicValues?: any
+}
+
+interface DialogOptions {
+  translate?: boolean,
+  priority?: string
+}
+
+interface SnackbarOptions {
+  translate?: boolean,
+  autoHide?: boolean,
+  duration?: number,
+  priority?: string
 }
 
 const ToasterStore = types
@@ -77,30 +90,37 @@ const ToasterStore = types
       self.dialogs = self.dialogs.filter(d => d.id !== id)
     }
 
-    const showSnackbar = (data: SnackbarData, dynamicValues = {}) => {
-      const { status, error, autoHide = true } = data
+    const showSnackbar = (data: SnackbarData, option: SnackbarOptions = {}) => {
+      let { status, error, dynamicValues = {} } = data
+      const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
       if (error) {
-        const errorMessage = translate(error) || error
-        const updatedMessage = updateDynamicValues(errorMessage, dynamicValues)
-        addSnackbar(updatedMessage, status, autoHide, SnackbarDuration.MEDIUM)
+        if (translate) {
+          error = getTranslation(error)
+        }
+        const updatedMessage = updateDynamicValues(error, dynamicValues)
+        addSnackbar(updatedMessage, status, autoHide, duration)
       }
     }
 
-    const showDialog = (data: DialogData, dynamicValues = {}) => {
-      const { header, message, status, note, buttons, style = {} } = data
+    const showDialog = (data: DialogData, option: DialogOptions = {}) => {
+      let { header, message, status, note, buttons, style = {}, dynamicValues = {} } = data || {}
+      const { translate = true, priority = '' } = option || {}
       if (message) {
-        const headerText = updateDynamicValues(getTranslation(header), dynamicValues['header'])
-        const messageText = updateDynamicValues(getTranslation(message), dynamicValues['message'])
-        const noteText = updateDynamicValues(getTranslation(note), dynamicValues['note'])
+        if (translate) {
+          header = getTranslation(header)
+          message = getTranslation(message)
+          note = getTranslation(note)
+        }
+        const headerText = updateDynamicValues(header, dynamicValues['header'])
+        const messageText = updateDynamicValues(message, dynamicValues['message'])
+        const noteText = updateDynamicValues(note, dynamicValues['note'])
         addDialog(headerText, messageText, status, noteText, buttons, style)
       }
     }
 
     return {
-      addSnackbar,
       showSnackbar,
       removeSnackbar,
-      addDialog,
       removeDialog,
       showDialog
     }

@@ -13,6 +13,7 @@ import Coin from './assets/coin.svg'
 import Ticket from './assets/ticket.svg'
 
 import { styles } from './cashier-add-cash.styles'
+import { SNACKBAR_STATUS } from '@constants'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -37,6 +38,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { allPromoCards } = store.PromoCardStore
+  const { showSnackbar } = store.ToasterStore
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
   const {
@@ -93,7 +95,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     Keyboard.dismiss()
     store.PaymentStore.updateDepositAmount(parseInt(value))
     if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
-      store.PaymentStore.setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) })
+      showSnackbar({
+        id: ScreenId,
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.addCashMinimumDepositValidation',
+        dynamicValues: { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) }
+      })
     } else {
       store.PaymentStore.validateDepositAmount(ScreenId)
     }

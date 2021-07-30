@@ -45,12 +45,12 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
 
   const {
     amount,
-    showDialog,
     depositCash,
     selectedPaymentMode,
     updateSelectedPaymentMethod,
     addNewCard
   } = rootStore.PaymentStore
+  const { showDialog } = rootStore.ToasterStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
@@ -160,12 +160,12 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   }
 
   const openCvvInfoDialog = () => {
-    showDialog(
-      ScreenId,
-      DIALOG_STATE.NONE,
-      'accountApi.cvvInfoHeader',
-      'accountApi.cvvInfoMessage'
-    )
+    showDialog({
+      id: ScreenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.cvvInfoHeader',
+      message: 'accountApi.cvvInfoMessage',
+    })
   }
 
   return (

@@ -41,12 +41,10 @@ const BalanceStore = types
     const getBalanceDetails = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const storeData = yield Api.getBalances()
         self.isLoading = false
         if (storeData.kind === ApiConstants.API_OK) {
           updateBalanceStore(storeData.msg)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBalanceDetailFailed' })
         }

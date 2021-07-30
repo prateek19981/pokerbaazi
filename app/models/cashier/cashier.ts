@@ -25,10 +25,6 @@ const CashierStore = types
     isBalanceInitiallyFetched: false
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
     const updateLoadingStatus = (status: boolean) => {
       self.isLoading = status
     }
@@ -50,7 +46,6 @@ const CashierStore = types
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const payload = [
           { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
         ]
@@ -59,7 +54,6 @@ const CashierStore = types
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           updateCashierBalance(data.msg.response.data)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         }
@@ -75,24 +69,24 @@ const CashierStore = types
       try {
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
-        showDialog(
-          screenId,
-          DIALOG_STATE.SUCCESS,
-          'accountApi.practiceChipsClaimedHeader',
-          'accountApi.practiceChipsClaimedMessage'
-        )
+        self.rootStore.ToasterStore.showDialog({
+          id: screenId,
+          status: DIALOG_STATE.SUCCESS,
+          header: 'accountApi.practiceChipsClaimedHeader',
+          message: 'accountApi.practiceChipsClaimedMessage'
+        })
         yield getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
         Sentry.log(`Claim practice chips: ${error}`)
         if (error.code === 422095) {
-          showDialog(
-            screenId,
-            DIALOG_STATE.FAILURE,
-            'accountApi.practiceChipsAlreadyClaimedHeader',
-            'accountApi.practiceChipsAlreadyClaimedMessage',
-            'accountApi.practiceChipsAlreadyClaimedNote'
-          )
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            header: 'accountApi.practiceChipsAlreadyClaimedHeader',
+            message: 'accountApi.practiceChipsClaimedMessage',
+            note: 'accountApi.practiceChipsAlreadyClaimedMessage'
+          })
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
         }
@@ -100,6 +94,6 @@ const CashierStore = types
       }
     })
 
-    return { getCashierData, showDialog, claimPracticeChips, updateLoadingStatus }
+    return { getCashierData, claimPracticeChips, updateLoadingStatus }
   })
 export default CashierStore

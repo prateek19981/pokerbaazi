@@ -22,12 +22,10 @@ const staticStore = types
     const getStaticData = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         // To load static content like iframe link
         const { msg } = yield Api.getStaticContent()
         self.isLoading = false
         const allCodes = msg.response.data
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         allCodes.forEach((code) => {
           const codeData: any = Object.values(code)[0]
           self.codes.put({

@@ -15,10 +15,15 @@ export interface HandHistoryProps {}
 
 export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = observer(() => {
   const rootStore = useStores()
-  const { showDialog } = rootStore.GamingHistoryStore
+  const { showDialog } = rootStore.ToasterStore
 
   const openDialog = () => {
-    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.gamingHistoryHeader', 'accountApi.gamingHistoryMessage')
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.gamingHistoryHeader',
+      message: 'accountApi.gamingHistoryMessage'
+    })
   }
 
   return (

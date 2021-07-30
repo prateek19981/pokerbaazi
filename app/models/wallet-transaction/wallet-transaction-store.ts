@@ -125,7 +125,6 @@ const WalletTransactionModel = types
       }
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const params = [
         { key: 'offset', value: self.offset[screenId] },
         { key: 'limit', value: self.limit },
@@ -136,7 +135,6 @@ const WalletTransactionModel = types
         const { msg } = yield Api.getWalletTransaction(params)
         const { response } = msg
         const { data } = response
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
         updateTransData(newData, type, subType, screenId)
@@ -173,7 +171,6 @@ const WalletTransactionModel = types
           status: SNACKBAR_STATUS.SUCCESS,
           error: 'accountApi.revertedSuccessfully',
         })
-        // showDialog(screenId, DIALOG_STATE.UPDATED)
         toggleRevertStatus(false)
       } catch (error) {
         const snackbarData = {

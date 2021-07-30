@@ -27,9 +27,6 @@ const OFCLimitStore = types
     isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
-    }
 
     const updateOFCLimitData = (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
@@ -70,18 +67,17 @@ const OFCLimitStore = types
       if (self.isCoolDown) {
         onCancelClick()
         const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
-        showDialog(
-          screenId,
-          DIALOG_STATE.FAILURE,
-          'accountApi.coolDownPeriodHeader',
-          'accountApi.coolDownPeriodMessage',
-          { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
-        )
+        self.rootStore.ToasterStore.showDialog({
+          id: screenId,
+          status: DIALOG_STATE.FAILURE,
+          header: 'accountApi.coolDownPeriodHeader',
+          message: 'accountApi.coolDownPeriodMessage',
+          dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+        })
         return
       }
       const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
       self.isLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
@@ -93,7 +89,12 @@ const OFCLimitStore = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
-          showDialog(screenId, DIALOG_STATE.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            header: 'accountApi.coolDownPeriodHeader',
+            message: 'accountApi.pendingRequestToIncreaseDepositLimit',
+          })
         } else {
           let errorMsg = 'accountApi.postOfcLimitUpdateFailed'
           if (error.code === 422026) {
@@ -113,7 +114,6 @@ const OFCLimitStore = types
       updateOFCLimitData,
       updateSelectedOption,
       onCancelClick,
-      showDialog,
       getFilteredOptionsList
     }
   })

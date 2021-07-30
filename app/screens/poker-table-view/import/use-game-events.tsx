@@ -1,7 +1,7 @@
 import { useCallback, useRef, useEffect } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -456,15 +456,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-top-up-show-status') {
-      store.ToasterStore.addSnackbar(`${params.topUpMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${params.topUpMessage}` }, { translate: false })
     }
 
     else if (event === 'table-rebuy-status') {
-      store.ToasterStore.addSnackbar(`${params.reBuyMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${params.reBuyMessage}` }, { translate: false })
     }
 
     else if (event === 'table-add-on-status') {
-      store.ToasterStore.addSnackbar(`${params.addOnMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${params.addOnMessage}` }, { translate: false })
     }
 
     else if (event === 'table-user-update-player-notes') {

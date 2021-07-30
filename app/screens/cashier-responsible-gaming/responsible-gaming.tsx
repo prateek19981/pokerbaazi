@@ -15,8 +15,9 @@ export interface ResponsibleGamingProps {}
 
 export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(() => {
   const rootStore = useStores()
-  const { getTableLimitData, showDialog } = rootStore.ResponsibleGamingStore.tableLimitStore
+  const { getTableLimitData } = rootStore.ResponsibleGamingStore.tableLimitStore
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.pokerBreakStore
+  const { showDialog } = rootStore.ToasterStore
 
   useEffect(() => {
     getTableLimitData(screenId)
@@ -24,7 +25,12 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.responsibleGamingInfoHeader', 'accountApi.responsibleGamingInfoMessage')
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.FAILURE,
+      header: 'accountApi.responsibleGamingInfoHeader',
+      message: 'accountApi.responsibleGamingInfoMessage',
+    })
   }
 
   return (

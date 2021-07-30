@@ -20,11 +20,13 @@ const filters = [
 
 export const CashGames = observer(() => {
   const rootStore = useStores()
-  const { getMyCareerStats, isStatsLoading, showDialog, data, setFilter, filter } = rootStore.MyCareerStore
+  const { getMyCareerStats, isStatsLoading, data, setFilter, filter } = rootStore.MyCareerStore
   const { userId } = rootStore.AuthStore
+  const { showDialog } = rootStore.ToasterStore
+
   const payload = {
     gameType: 'cash',
-    userId: [userId],
+    userId: ['2053596'],
     miniGameType: ['0', '1', '2', '17']
   }
   const {
@@ -45,44 +47,48 @@ export const CashGames = observer(() => {
     getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType)
   }, [])
 
+  const openDialog = (header, message) => {
+    showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
+  }
+
   const openVPIPModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
+    openDialog('accountApi.voluntarilyPutInPotHeader', 'accountApi.voluntarilyPutInPotMessages')
   }
 
   const openPFRModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
+    openDialog('accountApi.preFlopRaiseHeader', 'accountApi.preFlopRaiseMessage')
   }
 
   const openWSDModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
+    openDialog('accountApi.wonShowdownHeader', 'accountApi.wonShowdownMessage')
   }
 
   const openWTSDModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
+    openDialog('accountApi.wentToShowdownHeader', 'accountApi.wentToShowdownMessage')
   }
 
   const openStealModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.stealHeader', 'accountApi.stealMessage')
+    openDialog('accountApi.stealHeader', 'accountApi.stealMessage')
   }
 
   const openCheckRaiseModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
+    openDialog('accountApi.checkRaiseHeader', 'accountApi.checkRaiseMessage')
   }
 
   const openThreeBetModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.threeBetHeader', 'accountApi.threeBetMessage')
+    openDialog('accountApi.threeBetHeader', 'accountApi.threeBetMessage')
   }
 
   const openFoldToThreeBetModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
+    openDialog('accountApi.foldToThreeBetHeader', 'accountApi.foldToThreeBetMessage')
   }
 
   const openCBetModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.cBetHeader', 'accountApi.cBetMessage')
+    openDialog('accountApi.cBetHeader', 'accountApi.cBetMessage')
   }
 
   const openFoldToCModal = () => {
-    showDialog(ScreenId, DIALOG_STATE.NONE, 'accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
+    openDialog('accountApi.foldTocBetHeader', 'accountApi.foldTocBetMessage')
   }
 
   const BetInfo = [

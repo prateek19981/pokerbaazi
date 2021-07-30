@@ -32,10 +32,6 @@ const PokerBreakStore = types
       self.selectedOption = value
     }
 
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
-    }
-
     const updateSelfExclusionStatus = (status: boolean) => {
       self.isSelfExcluded = status
     }
@@ -47,20 +43,17 @@ const PokerBreakStore = types
 
     const getPokerBreakData = flow(function* (screenId: string) {
       self.isPokerBreakDataLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const data = yield Api.getPokerBreakData()
         const { msg = {} } = data
         const { pokerBreakOptionList } = msg
         self.isPokerBreakDataLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         updatePokerBreakData(pokerBreakOptionList)
       } catch (error) {
         const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPokerBreakDataFailed' }
         self.isPokerBreakDataLoading = false
         Sentry.log(`Get poker break data error:${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        showDialog(screenId, DIALOG_STATE.FAILURE)
       }
     })
 
@@ -73,7 +66,6 @@ const PokerBreakStore = types
         self.isPostPokerBreakDataLoading = true
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isPostPokerBreakDataLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         updateSelfExclusionStatus(true)
       } catch (error) {
         let errorMessage = 'accountApi.selfExclusionFailed'
@@ -84,7 +76,6 @@ const PokerBreakStore = types
         self.isPostPokerBreakDataLoading = false
         Sentry.log(`Post poker break data error:${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        showDialog(screenId, DIALOG_STATE.FAILURE)
         // TODO: Logout user
         // rootStore.userStore.logout()
       }
@@ -93,7 +84,6 @@ const PokerBreakStore = types
     return {
       updatePokerBreakData,
       updateSelectedOption,
-      showDialog,
       getPokerBreakData,
       postPokerBreakData,
       onCancelClick,

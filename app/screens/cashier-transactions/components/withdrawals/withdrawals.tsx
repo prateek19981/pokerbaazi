@@ -27,6 +27,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isLoading, setIsLoading] = useState(true)
 
   const { totalPages, withdrawalTransactions } = store.WalletTransactionStore
+  const { showDialog } = store.ToasterStore
 
   useEffect(() => {
     (async () => {
@@ -45,15 +46,13 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }
 
   const onPendingPress = () => {
-    store.WithDrawStore.showDialog(
-      screenId,
-      DIALOG_STATE.REQUESTED,
-      'accountApi.fraudWithdrawHeader',
-      'accountApi.fraudWithdrawMessage',
-      null,
-      null,
-      styles.SupportMailText
-    )
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.REQUESTED,
+      header: 'accountApi.fraudWithdrawHeader',
+      message: 'accountApi.fraudWithdrawMessage',
+      style: styles.SupportMailText
+    })
   }
 
   const renderItem = useCallback(({ item }) => {

@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
 
 import { DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE, USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
@@ -14,7 +14,7 @@ export const useRegisterHook = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const [validationErrors, setValidationErrors] = useState({})
   const store = useStores()
-  const { addSnackbar } = store.ToasterStore
+  const { showSnackbar } = store.ToasterStore
 
   useEffect(() => {
     let unmounted = false
@@ -60,22 +60,22 @@ export const useRegisterHook = () => {
             } else if (field === 'phno') {
               error['phno'] = 'Mobile no. already registered. Please try to log in'
             } else {
-              addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+              showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false })
             }
           })
           setValidationErrors(error)
         } else {
-          addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+          showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false })
         }
       } else if (
         'errCode' in apiError && (apiError.errCode === DEVICE_ALREADY_GOT_REFER_BENEFITS.errCode ||
         apiError.errCode === REFER_FROM_SAME_DEVICE.errCode)
       ) {
-        addSnackbar(getMessage(apiError), SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: getMessage(apiError) }, { translate: false })
         creds?.extras['sign_up_code'] && delete creds.extras.sign_up_code
         setCreds({ ...creds })
       } else {
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false })
       }
     }
     setLoading(false)

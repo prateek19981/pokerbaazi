@@ -12,9 +12,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
 
   const getTwoStepVerificationStatus = flow(function* (screenId: string) {
     try {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
       const data = yield Api.getTwoStepVerificationStatus()
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
       self.twoStepStatus = data.status
     } catch (error) {
       const snackbarData = {
@@ -36,7 +34,6 @@ const TwoFactorStore = types.model('TwoFactorModel', {
 
   const updateTwoStepVerificationStatus = flow(function* (screenId: string, payload, callback: Function) {
     try {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const reqParams = {
         ...payload
       }
