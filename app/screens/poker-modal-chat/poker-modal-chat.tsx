@@ -406,7 +406,7 @@ const PokerModalChatComponent = memo(
       }
       actionSheetRef.current && actionSheetRef.current.show()
       Keyboard.dismiss()
-      await trackCustomEvent(
+      trackCustomEvent(
         authDetails,
         translate(`trackingEventNames.buttonClick`),
         `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`,
@@ -560,7 +560,7 @@ const PokerModalChatComponent = memo(
       onSendPress(data).then()
       closeActionSheet()
       replyInfo.current = null
-      await trackCustomEvent(authDetails, translate(`trackingEventNames.templateChatMsg`), `TEMPLATE_MESSAGE - ${item}`)
+      trackCustomEvent(authDetails, translate(`trackingEventNames.templateChatMsg`), `TEMPLATE_MESSAGE - ${item}`)
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {

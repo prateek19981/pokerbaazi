@@ -79,7 +79,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
-      await trackScreenView("Home")
+      trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
     })()
@@ -144,7 +144,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             navigation.navigate('HomeSitAndGo')
             break
           case 'nps':
-            navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.APT_SPECIAL_SERIES, title: 'APT India', headerColor: '#000' })
+            navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.APT_SPECIAL_SERIES, title: 'APT India', headerColor: '#000', showHeader: false })
             break
           default:
             break

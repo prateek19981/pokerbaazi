@@ -152,7 +152,7 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
-        trackScreenView(currentRouteName).then(() => {})
+        trackScreenView(currentRouteName)
         Device.isDebug && console.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName
