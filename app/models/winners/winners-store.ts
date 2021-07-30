@@ -41,7 +41,6 @@ const WinnersHeader = types
 
     fetchHeader: flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
           { key: 'limit', value: limit },
@@ -75,7 +74,6 @@ const WinnersHeader = types
       ]
       try {
         self.isUserDetailLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const { msg } = yield Api.getWinnersUser(params)
         const { winnerUserData } = msg
         if (msg) {

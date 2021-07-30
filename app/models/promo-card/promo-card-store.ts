@@ -39,11 +39,9 @@ const PromoCardStore = types
           withAuth: withAuth,
         }
         self.isPromoCodesLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getPromoCards(payload)
         updatePromoCards(data.msg?.cardsList || [], codeType)
         self.isPromoCodesLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false

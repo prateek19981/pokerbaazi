@@ -53,7 +53,6 @@ const UserTicketsStore = types
 
     const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, ticketType = '') {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         if (offset === 0) {
           self.offset[screenId] = offset
         } else {

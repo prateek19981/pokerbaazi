@@ -17,7 +17,7 @@ export const useActivateLegacyUserHook = (creds) => {
   const [userInfo, setUserInfo] = useState<ActivateLegacyReponse>()
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const { showSnackbar } = rootStore.ToasterStore
 
   const submitDetails = (phoneNumber) => {
     setLoading(true)
@@ -38,7 +38,7 @@ export const useActivateLegacyUserHook = (creds) => {
         setInitFailed(true)
         init(initCreds)
       } else {
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
         setLoading(false)
       }
     }

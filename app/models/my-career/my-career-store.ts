@@ -18,11 +18,6 @@ const myCareerStore = types
     noStatisticFound: false
   }))
   .actions((self) => {
-
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
     const setFilter = (screenId: string, miniGameType: number) => {
       self.filter = { ...self.filter, [screenId]: miniGameType }
     }
@@ -42,7 +37,12 @@ const myCareerStore = types
         self.noStatisticFound = [121, 103].includes(error.code)
         if (!noToaster) {
           if (error.code === 121) {
-            showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
+            self.rootStore.ToasterStore.showDialog({
+              id: screenId,
+              status: DIALOG_STATE.NONE,
+              header: 'accountApi.noCareerStatisticsFoundHeader',
+              message: 'accountApi.noCareerStatisticsFoundMessage'
+            })
           } else {
             Sentry.log(`Get my career stats: ${error}`)
             self.rootStore.ToasterStore.showSnackbar({
@@ -59,7 +59,6 @@ const myCareerStore = types
 
     return {
       getMyCareerStats,
-      showDialog,
       setFilter
     }
   })

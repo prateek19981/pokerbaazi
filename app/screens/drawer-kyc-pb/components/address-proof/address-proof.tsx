@@ -143,7 +143,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       setFrontFileSize((response.fileSize * 0.000001).toFixed(2))
       textChangeHandler('frontImageName', 'front')
     } else if (!frontImageSource) {
-      rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
     }
   }
 
@@ -153,7 +153,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       setbackFileSize((response.fileSize * 0.000001).toFixed(2))
       textChangeHandler('backImageName', 'back')
     } else if (!backImageSource) {
-      rootStore.ToasterStore.addSnackbar(translate('accountApi.completeYourKyc'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
     }
   }
 

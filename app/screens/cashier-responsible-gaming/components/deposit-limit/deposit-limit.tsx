@@ -94,7 +94,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     postDepositLimitData,
     editStore,
     handleValueChange,
-    showDialog,
     isPostDepositLimitDataLoading,
     isUserInCooldown,
     errors,
@@ -104,10 +103,10 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     resetEditStore,
     daysForCooldown,
     updatedDate,
-    showDynamicDialog,
     originalStore
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
+  const { showDialog } = rootStore.ToasterStore
 
   const fomData = editStore
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
@@ -146,32 +145,32 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const openTwoTimesIncreaseRequestModal = () => {
-    showDialog(
-      screenId,
-      DIALOG_STATE.REQUESTED,
-      'accountApi.increaseDepositLimitHeader',
-      'accountApi.increaseDepositLimitMessage',
-      'accountApi.increaseDepositLimitNote',
-      [{
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.REQUESTED,
+      header: 'accountApi.increaseDepositLimitHeader',
+      message: 'accountApi.increaseDepositLimitMessage',
+      note: 'accountApi.increaseDepositLimitNote',
+      buttons: [{
         actionText: 'SUBMIT REQUEST',
         action: () => {
           updateDecreaseLimitMode(false)
           postDepositLimitData(screenId)
         }
       }]
-    )
+    })
   }
 
   const openIncreasedModal = () => {
     if (isUserInCooldown) {
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
-      showDynamicDialog(
-        screenId,
-        DIALOG_STATE.FAILURE,
-        'accountApi.coolDownPeriodHeader',
-        'accountApi.coolDownPeriodMessage',
-        { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
-      )
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.FAILURE,
+        header: 'accountApi.coolDownPeriodHeader',
+        message: 'accountApi.coolDownPeriodMessage',
+        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+      })
     } else {
       updateDecreaseLimitMode(false)
       setEditableBoolean({ countLimits: false, transactionsLimits: true })
@@ -197,13 +196,13 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const showKycPendingModal = () => {
-    showDialog(
-      screenId,
-      DIALOG_STATE.FAILURE,
-      'accountApi.kycPendingHeader',
-      'accountApi.kycPendingIncreaseDepositLimitMessage',
-      null,
-      [
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.FAILURE,
+      header: 'accountApi.kycPendingHeader',
+      message: 'accountApi.kycPendingIncreaseDepositLimitMessage',
+      note: null,
+      buttons: [
         {
           actionText: 'PROCEED',
           action: onNavigation,
@@ -214,7 +213,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
         },
       ]
-    )
+    })
   }
 
   const onDecreaseLimit = () => {

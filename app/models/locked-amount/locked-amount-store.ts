@@ -68,7 +68,6 @@ const LockedAmountStore = types
 
     const getLockedAmountDetails = flow(function* (screenId: string) {
       self.isLockedAmountDetailsLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const payload = [
         { key: 'limit', value: 10 },
         { key: 'offset', value: 0 }
@@ -78,7 +77,6 @@ const LockedAmountStore = types
         const { msg = {} } = data
         updateLockedAmountStore(msg)
         self.isLockedAmountDetailsLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,
@@ -93,13 +91,11 @@ const LockedAmountStore = types
 
     const getWithDrawableBalance = flow(function* (screenId: string) {
       self.isWithdrawableBalanceLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const data = yield Api.getWithDrawableBalance()
         const { msg = {} } = data
         updateWithdrawableAmountStore(msg)
         self.isWithdrawableBalanceLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = {
           id: screenId,

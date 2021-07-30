@@ -2,7 +2,7 @@ import axios from 'axios'
 
 import { config } from '@config'
 import { translate } from '@translate'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
 
 import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
@@ -197,7 +197,7 @@ class ApiService {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
             Sentry.log(`Axios API interceptor: ${request.url}: user logged out due to token expiry`)
-            ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            ApiService.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' })
             ApiService.rootStore.AuthStore.logout()
           } else {
             Sentry.log(`Axios API interceptor: ${request.url}: unknown error: ${error}`)
@@ -261,7 +261,7 @@ class ApiService {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
             Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: user logged out due to token expiry`)
-            ApiService.rootStore.ToasterStore.addSnackbar(translate('authApi.authTokenExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            ApiService.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'authApi.authTokenExpired' })
             ApiService.rootStore.AuthStore.logout()
           } else {
             Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: unknown error: ${error}`)

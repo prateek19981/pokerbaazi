@@ -36,10 +36,6 @@ const OtpStore = types
       self.isOtpRequesting = { ...self.isOtpRequesting, [screenId]: status }
     }
 
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
     /**
      * to request otp on mobile & email
      */
@@ -79,7 +75,6 @@ const OtpStore = types
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.requestOtpFailed',
           })
-          showDialog(screenId, DIALOG_STATE.FAILURE)
         }
         toggleOTPDialog(screenId, false)
         self.sendingOTP = false
@@ -92,7 +87,6 @@ const OtpStore = types
       toggleOTPDialog,
       setOtpError,
       requestOtp,
-      showDialog,
       setListenForOtp
     }
   })

@@ -27,10 +27,6 @@ const CashLimitStore = types
     isCoolDown: false,
     isLoading: false,
   })).actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
-    }
-
     const updateCashLimitData = (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
       const selectedOption = (defaultOption && +defaultOption > 0)
@@ -70,20 +66,19 @@ const CashLimitStore = types
       if (self.isCoolDown) {
         const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
         onCancelClick()
-        showDialog(
-          screenId,
-          DIALOG_STATE.FAILURE,
-          'accountApi.coolDownPeriodHeader',
-          'accountApi.coolDownPeriodMessage',
-          { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
-        )
+        self.rootStore.ToasterStore.showDialog({
+          id: screenId,
+          status: DIALOG_STATE.FAILURE,
+          header: 'accountApi.coolDownPeriodHeader',
+          message: 'accountApi.coolDownPeriodMessage',
+          dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+        })
         return
       }
       const updatedSelectedValue = {
         'cash_table_limit': self.selectedOption.value,
       }
       self.isLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
@@ -95,7 +90,12 @@ const CashLimitStore = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
-          showDialog(screenId, DIALOG_STATE.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            header: 'accountApi.coolDownPeriodHeader',
+            message: 'accountApi.pendingRequestToIncreaseDepositLimit',
+          })
         } else {
           let errorMsg = 'accountApi.postCashLimitUpdateFailed'
           if (error.code === 422026) {
@@ -106,7 +106,6 @@ const CashLimitStore = types
           self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
         self.isLoading = false
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
     })
@@ -115,7 +114,6 @@ const CashLimitStore = types
       updateSelectedOption,
       onCancelClick,
       postCashLimitData,
-      showDialog,
       getFilteredOptionsList
     }
   })

@@ -11,7 +11,7 @@ export const useLoginCredentials = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const { apiError, apiStatus, creds, setCreds } = useSignInCred()
   const store = useStores()
-  const { addSnackbar } = store.ToasterStore
+  const { showSnackbar } = store.ToasterStore
   const navigation = useNavigation()
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export const useLoginCredentials = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
-        addSnackbar("Phone number is not verified, Please verify once.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please verify once." }, { translate: false })
         const activateCreds: ActivateLegacy = {
           'key_type': creds.key_type,
           'userKey': creds.userKey,
@@ -61,10 +61,10 @@ export const useLoginCredentials = () => {
         }
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
-        addSnackbar("Password is expired, Please change your password.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Password is expired, Please change your password." }, { translate: false })
         navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
       } else {
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
       }
     }
     setLoading(false)

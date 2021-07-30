@@ -197,10 +197,8 @@ const UserStore = types
     getProfileDetails: flow(function* (screenId: string, details: Array<string>) {
       try {
         self.isLoadingProfileDetails = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const params = { key: 'info_params', value: details }
         const data = yield Api.getProfileDetails(params)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
         self.updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
         return data.msg
@@ -219,10 +217,8 @@ const UserStore = types
     getKycRemainingSteps: flow(function* (screenId: string) {
       try {
         self.isLoadingKYCDetails = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
         const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
 
         const hanselProfilePayload: any = {}
@@ -264,9 +260,7 @@ const UserStore = types
     getKycUrl: flow(function* (screenId: string) {
       try {
         self.isLoadingProfileDetails = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const data = yield Api.getKycUrl()
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: '' })
         self.isLoadingProfileDetails = false
         self.kycUrl = data.msg
       } catch (error) {
@@ -306,11 +300,9 @@ const UserStore = types
       }
       self.rootStore.OtpStore.setOtpError(false)
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
         yield self.getKycRemainingSteps(screenId)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.successEmailVerified' })
       } catch (err) {
         const snackbarData = {
@@ -342,7 +334,6 @@ const UserStore = types
     updateProfileDetails: flow(function* (screenId: string, payload: object, setAvatar?: Function) {
       try {
         self.isUpdatingProfileDetails = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
 
         yield Api.postProfileDetails(payload)
         const profileDetails = yield self.getProfileDetails(screenId, ['personal_info'])
@@ -390,7 +381,6 @@ const UserStore = types
      */
     updateEmail: flow(function* (screenId: string, email: string) {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postProfileDetails({ email })
         yield self.getProfileDetails(screenId, ['personal_info'])
         self.rootStore.ToasterStore.showSnackbar({
@@ -405,8 +395,9 @@ const UserStore = types
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
             status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.dynamicError'
-          }, { 'ERROR': message })
+            error: 'accountApi.dynamicError',
+            dynamicValues: { 'ERROR': message }
+          })
           Sentry.log(`Update user email error: ${{ error: { message } }}`)
         } else {
           const snackbarData = {
@@ -425,7 +416,6 @@ const UserStore = types
      */
     postAccountDetails: flow(function* (screenId: string, payload: object) {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postAccountDetails(payload)
       } catch (error) {
         const errorCodesOneToOne = [422100, 422073, 422119, 422120]
@@ -461,7 +451,6 @@ const UserStore = types
      */
     postDocDetails: flow(function* (screenId: string, payload: object) {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         yield Api.postDocDetails(payload)
       } catch (error) {
         const errorCodesOneToOne = [422100, 422073, 422074, 422076, 422118]
@@ -497,8 +486,6 @@ const UserStore = types
      */
     processKycDetails: flow(function* (screenId: string, payload: any) {
       try {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
-
         const uploadUrls = yield Api.postUploadDetails(payload.urlPayload)
 
         const frontImagePayload = {
@@ -553,7 +540,6 @@ const UserStore = types
           { key: 'from_date', value: startDate },
           { key: 'to_date', value: endDate },
         ]
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.REQUESTED, error: '' })
         const data = yield Api.postUserCoinsEnquiry(params)
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false

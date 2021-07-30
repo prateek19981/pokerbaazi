@@ -105,10 +105,8 @@ const TicketOffersStore = types
       try {
         fetchMenuItems()
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const result = yield Api.getTicketOffers(filter)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { msg } = result
         const { response } = msg
         const { data } = response

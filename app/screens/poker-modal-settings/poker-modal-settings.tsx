@@ -33,7 +33,6 @@ interface PokerModalSettingsProps {
 
 export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
-  const { addSnackbar } = store.ToasterStore
   const tableSettingsRef = useRef(null)
   const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
@@ -238,7 +237,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const showPloMessage = useRef(() => {
-    addSnackbar(translate(`tableErrorMessages.ploGameMessage`), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `tableErrorMessages.ploGameMessage` })
   }).current
 
   return (

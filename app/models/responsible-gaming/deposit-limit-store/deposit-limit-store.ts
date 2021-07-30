@@ -58,14 +58,6 @@ const DepositLimitStore = types
     },
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
-    const showDynamicDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message }, dynamicValues)
-    }
-
     const updateUpdatedDate = (value) => {
       self.updatedDate = value
     }
@@ -132,7 +124,6 @@ const DepositLimitStore = types
 
     const getDespositLimitData = flow(function*(screenId: string) {
       self.isDepositLimitDataLoading = true
-      // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const response = yield Api.getDespositLimitData()
         const { msg } = response
@@ -142,7 +133,6 @@ const DepositLimitStore = types
         updateOriginalStore(msg)
         updateEditStore(msg)
         self.isDepositLimitDataLoading = false
-        // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
       } catch (error) {
         const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getDespositLimitDataFailed' }
         self.isDepositLimitDataLoading = false
@@ -166,7 +156,6 @@ const DepositLimitStore = types
         ? { 'operation_type': 'decrease', ...updatedData }
         : { 'operation_type': 'increase', ...updatedData }
       self.isPostDepositLimitDataLoading = true
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.putDepositLimitData(payload)
         self.isPostDepositLimitDataLoading = false
@@ -194,7 +183,12 @@ const DepositLimitStore = types
         if (error.code === 422026) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.putDepositLimitDataAlreadyMaximumLimit' })
         } else if (error.code === 422025) {
-          showDialog(screenId, DIALOG_STATE.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            header: 'accountApi.coolDownPeriodHeader',
+            message: 'accountApi.pendingRequestToIncreaseDepositLimit'
+          })
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
@@ -342,11 +336,9 @@ const DepositLimitStore = types
       getDespositLimitData,
       postDepositLimitData,
       handleValueChange,
-      showDialog,
       updateEditStore,
       clearErrors,
       resetEditStore,
-      showDynamicDialog
     }
   })
 

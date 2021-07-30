@@ -24,12 +24,10 @@ const BaaziRewardsStore = types
     const getBaaziRewards = flow(function* (screenId: string) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const data = yield Api.getBaaziRewards()
         self.isLoading = false
         if (data.msg) {
           updateBaaziRewards(data.msg)
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
         }

@@ -46,10 +46,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const navigation = useNavigation()
   const store = useStores()
   const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
-  const { getCashierData, showDialog, claimPracticeChips, isPracticeChipsClaimed } = store.CashierStore
+  const { getCashierData, claimPracticeChips, isPracticeChipsClaimed } = store.CashierStore
   const { isLoggedIn, avatarImage } = store.AuthStore
   const { getPasswordStatus, passwordStatus } = store.ChangePasswordStore
   const { personalInformation, getProfileDetails } = store.UserStore
+  const { showDialog } = store.ToasterStore
 
   const initCashierInfo = async (isPullToRefresh = false) => {
     const loaderSetter = isPullToRefresh ? setPullToRefreshBool : setLoader
@@ -61,10 +62,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     loaderSetter(false)
   }
 
+  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+    showDialog({ id: screenId, status, header, message, note, buttons })
+  }
+
   const openWithdrawableModal = () => {
-    showDialog(
-      screenId,
-      DIALOG_STATE.NONE,
+    openDialog(
       'accountApi.withdrawableBalanceInfoHeader',
       'accountApi.withdrawableBalanceInfoMessage',
       // 'accountApi.withdrawableBalanceInfoNote',
@@ -72,9 +75,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openRealCashBonusModal = () => {
-    showDialog(
-      screenId,
-      DIALOG_STATE.NONE,
+    openDialog(
       'accountApi.realCashInfoHeader',
       'accountApi.realCashInfoMessage',
       // 'accountApi.realCashInfoNote',
@@ -82,22 +83,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openPracticeChipsModal = () => {
-    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
+    openDialog('accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
   }
-  //
+
   // const openRewardPointsModal = () => {
-  //   showDialog(
-  //     screenId,
-  //     DIALOG_STATE.NONE,
-  //     'accountApi.rewardsPointsInfoHeader',
-  //     'accountApi.rewardsPointsInfoMessage',
-  //   )
+  //   openDialog('accountApi.rewardsPointsInfoHeader', 'accountApi.rewardsPointsInfoMessage',)
   // }
 
   const openLockedAmountModal = () => {
-    showDialog(
-      screenId,
-      DIALOG_STATE.NONE,
+    openDialog(
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
       // 'accountApi.lockedAmountInfoNote'
@@ -105,7 +99,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openCommissionAmountModal = () => {
-    showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
+    openDialog('accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
   }
 
   useEffect(() => {
@@ -153,12 +147,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         navigation.navigate('CashierWithdrawFunds')
       }
     } else {
-      showDialog(
-        screenId,
-        DIALOG_STATE.FAILURE,
+      openDialog(
         'accountApi.kycPendingHeader',
         'accountApi.kycPendingMessage',
         null,
+        DIALOG_STATE.FAILURE,
         [
           {
             actionText: 'PROCEED',

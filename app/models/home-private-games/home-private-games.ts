@@ -62,7 +62,7 @@ export const HomePrivateGamesModel = types
             self.list = [...self.list, response.tables]
             return response
           } else {
-            self.rootStore.ToasterStore.addSnackbar(response.message, SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: response.message }, { translate: false })
             console.warn('Error:', response.message)
             return null
           }

@@ -11,7 +11,7 @@ export const useResetPassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const { apiError, apiStatus, setCreds } = useForgetPassword()
   const store = useStores()
-  const { addSnackbar } = store.ToasterStore
+  const { showSnackbar } = store.ToasterStore
   const navigation = useNavigation()
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export const useResetPassword = () => {
           navigation.navigate('GuestResetPasswordSuccess')
           if (!unmounted) setLoading(false)
         } else {
-          addSnackbar('Password reset failed, Server error', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+          showSnackbar({ status: SnackbarStatus.ERROR, error: 'Password reset failed, Server error' }, { translate: false })
         }
       }
     })()
@@ -33,13 +33,13 @@ export const useResetPassword = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === INVALID_CREDENTIALS.errCode) {
-        addSnackbar('Invalid current password', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'Invalid current password' }, { translate: false })
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        addSnackbar(translate('accountApi.otpVerificationExceeded'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        addSnackbar(translate('accountApi.otpExpired'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
       } else {
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
       }
     }
     setLoading(false)

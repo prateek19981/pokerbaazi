@@ -16,10 +16,6 @@ const TableLimitStore = types
     isLoading: false,
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message })
-    }
-
     const getTableLimitData = flow(function* (screenId: string) {
       self.isLoading = true
       try {
@@ -34,14 +30,10 @@ const TableLimitStore = types
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
         self.isLoading = false
         Sentry.log(`Get table limit data error: ${{ error: snackbarData }}`)
-        showDialog(screenId, DIALOG_STATE.FAILURE)
       }
     })
 
-    return {
-      getTableLimitData,
-      showDialog
-    }
+    return { getTableLimitData }
   })
 
 export default TableLimitStore

@@ -30,6 +30,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
+  const { showDialog } = store.ToasterStore
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
@@ -74,15 +75,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdrawDone = () => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (isFraud) {
-        store.WithDrawStore.showDialog(
-          screenId,
-          DIALOG_STATE.REQUESTED,
-          'accountApi.fraudWithdrawHeader',
-          'accountApi.fraudWithdrawMessage',
-          null,
-          null,
-          styles.SupportMailText
-        )
+        showDialog({
+          id: screenId,
+          status: DIALOG_STATE.REQUESTED,
+          header: 'accountApi.fraudWithdrawHeader',
+          message: 'accountApi.fraudWithdrawMessage',
+          style: styles.SupportMailText
+        })
       }
       setWithdrawalAmount('')
       navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
@@ -129,7 +128,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const openLockedAmountModal = () => {
-    store.WithDrawStore.showDialog(screenId, DIALOG_STATE.NONE, 'accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
+    showDialog({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.lockedAmountInfoHeader',
+      message: 'accountApi.lockedAmountInfoMessage',
+    })
   }
 
   const withdrawalCardView = () => {

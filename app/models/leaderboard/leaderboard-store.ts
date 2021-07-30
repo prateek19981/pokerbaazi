@@ -63,10 +63,6 @@ const LeaderboardHeader = types
   }))
   .actions((self) => {
 
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note })
-    }
-
     const updateLoaderStatus = (status) => {
       self.isLoading = status
     }
@@ -259,7 +255,6 @@ const LeaderboardHeader = types
           params = getFilterUserParams(tournamentGame[0] || {}, filter)
         }
 
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         self.isErrorUserList = false
         self.lastFilter = filter
         if (self.selectedCashPromotion?.promotionType === 'lic') {
@@ -293,7 +288,6 @@ const LeaderboardHeader = types
       setSelectedLeaderboardListIndex,
       updateLoaderStatus,
       updateLoaderUserStatus,
-      showDialog,
       resetLeaderboardUser,
       updateLeaderboardTypeDetails,
       updateCashListData,

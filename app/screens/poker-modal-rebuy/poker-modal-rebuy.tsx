@@ -4,7 +4,7 @@ import { CircularProgress, SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
@@ -109,7 +109,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       reBuyRef.current && reBuyRef.current.show()
     } else {
       hide()
-      store.ToasterStore.addSnackbar(`${data.message}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false })
     }
   }
 

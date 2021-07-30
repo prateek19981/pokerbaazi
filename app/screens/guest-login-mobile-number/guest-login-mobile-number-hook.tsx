@@ -12,15 +12,15 @@ export const useLoginMobile = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { addSnackbar } = rootStore.ToasterStore
+  const { showSnackbar } = rootStore.ToasterStore
 
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
-        addSnackbar("Phone number is not verified, Please login with credential once", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please login with credential once" }, { translate: false })
         navigation.navigate('GuestLoginCredentials')
       } else {
-        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
       }
     }
     setLoading(false)

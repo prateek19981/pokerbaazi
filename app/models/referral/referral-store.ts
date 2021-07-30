@@ -72,13 +72,11 @@ const Referral = types
     })
 
     const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       const params = [
         { key: 'txn_period', value: tranxPeriod },
       ]
       try {
         const { msg } = yield Api.getReferralTransactions(params)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
@@ -93,10 +91,8 @@ const Referral = types
     })
 
     const fetchReferralList = flow(function* (screenId: string) {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         const { msg } = yield Api.getReferralList()
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {

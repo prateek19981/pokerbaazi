@@ -117,9 +117,6 @@ const GamingHistoryStore = types
     selectedFilter: {}
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
     const setGameType = (gameType: string) => { self.gameType = gameType }
     const setSelectedInternalRef = (handRefId: string) => { self.selectedInternalRef = handRefId }
     const setSelectedHandIndex = (index: number) => { self.selectedHandIndex = index }
@@ -283,7 +280,6 @@ const GamingHistoryStore = types
       getHandHistoryDetail,
       increaseOffset,
       resetOffset,
-      showDialog,
     }
   })
 

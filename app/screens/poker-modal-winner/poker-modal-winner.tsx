@@ -124,7 +124,7 @@ export const PokerModalWinner = memo(
 
     const downloadPrizeImg = useRef(async () => {
       if (Device.isAndroid && !(await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE))) {
-        store.ToasterStore.addSnackbar(translate('commonMessages.storagePermissionDenied'), SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+        store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.storagePermissionDenied' })
         return
       }
       footerRef.current.setNativeProps({ opacity: 0 })
@@ -133,10 +133,10 @@ export const PokerModalWinner = memo(
         const tag = Device.isAndroid ? 'file://' + uri : uri
         Camera.save(tag)
           .then(() => {
-            store.ToasterStore.addSnackbar(translate('commonMessages.downloadSuccess'), SnackbarStatus.SUCCESS, true, SnackbarDuration.MEDIUM,)
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'commonMessages.downloadSuccess' })
           })
           .catch((e) => {
-            store.ToasterStore.addSnackbar(e.message || translate('commonMessages.downloadFailed'), SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: e.message || translate('commonMessages.downloadFailed') }, { translate: false })
           })
       })
     }).current

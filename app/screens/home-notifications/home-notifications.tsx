@@ -20,7 +20,8 @@ const ITEM_HEIGHT = 113
 const screenId = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const store = useStores()
-  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = store.UserNotificationsStore
+  const { getNotifications, notifications, isLoading, clearNotifications, markNotificationRead, totalRecords } = store.UserNotificationsStore
+  const { showDialog } = store.ToasterStore
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [initialLoader, setInitialLoader] = useState(true)
@@ -88,26 +89,26 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
 
   const clearAllNotifications = () => {
     if (notifications.length > 0) {
-      showDialog(
-        screenId,
-        DIALOG_STATE.REQUESTED,
-        'accountApi.clearNotificationHeader',
-        'accountApi.clearNotificationConfirmationMessage',
-        'accountApi.clearNotificationDisclaimer',
-        [{
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.REQUESTED,
+        header: 'accountApi.clearNotificationHeader',
+        message: 'accountApi.clearNotificationConfirmationMessage',
+        note: 'accountApi.clearNotificationDisclaimer',
+        buttons: [{
           actionText: 'YES',
           action: () => {
             clearNotifications('')
           },
-        }],
-      )
+        }]
+      })
     } else {
-      showDialog(
-        screenId,
-        DIALOG_STATE.FAILURE,
-        'accountApi.clearNotificationHeader',
-        'accountApi.clearNotificationNoNotification',
-      )
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.FAILURE,
+        header: 'accountApi.clearNotificationHeader',
+        message: 'accountApi.clearNotificationNoNotification',
+      })
     }
   }
   const getRightComponent = () => (

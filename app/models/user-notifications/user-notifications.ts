@@ -16,10 +16,6 @@ const UserNotificationsStore = types
     totalRecords: 0
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: DIALOG_STATE, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-    }
-
     // formats the account-api-invokes response
     const getTransformedData = (list = []) => {
       if (list) {
@@ -127,7 +123,6 @@ const UserNotificationsStore = types
     const getNotifications = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
         self.isLoading = true
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
           { key: 'limit', value: limit }
@@ -162,7 +157,6 @@ const UserNotificationsStore = types
       clearNotifications,
       getNotificationsStatus,
       markNotificationRead,
-      showDialog,
     }
   })
 export default UserNotificationsStore
