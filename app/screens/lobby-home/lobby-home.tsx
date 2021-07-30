@@ -14,6 +14,7 @@ import { MainCard, TinyCard } from './components'
 import CardsData from './components/main-card/main-card-data.json'
 import CardsDataFree from './components/main-card/main-card-data-free-money.json'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
+import { config } from '@config'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -143,7 +144,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             navigation.navigate('HomeSitAndGo')
             break
           case 'nps':
-            navigation.navigate('SpecialSeries', { specialSeriesId: 2 })
+            navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.APT_SPECIAL_SERIES, title: 'APT India', headerColor: '#000' })
             break
           default:
             break

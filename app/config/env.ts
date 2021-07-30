@@ -133,7 +133,8 @@ export default {
     LEGALITY: "https://www.pokerbaazi.com/legality",
     NEED_HELP: "https://www.pokerbaazi.com/faq",
     SUPPORT: "https://www.pokerbaazi.com/support",
-    COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission"
+    COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission",
+    APT_SPECIAL_SERIES: "https://mobile.pokerbaazi.com/static-web/apt-india.html",
   }
 
 }
