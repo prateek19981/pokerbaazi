@@ -54,7 +54,7 @@ const LeaderboardHeader = types
     leaderboardHeader: [],
     cashData: [],
     cashListData: [],
-    cashPromotionType: '',
+    selectedCashPromotion: null,
     tournamentData: [],
     leaderboardTypeDetails: {},
     lastFilter: {},
@@ -125,8 +125,8 @@ const LeaderboardHeader = types
       self.cashListData = data
     }
 
-    const updateCashPromotionType = (type) => {
-      self.cashPromotionType = type
+    const updateCashPromotion = (data) => {
+      self.selectedCashPromotion = data
     }
 
     const updateLeaderboardTypeDetails = (gameType) => {
@@ -262,6 +262,9 @@ const LeaderboardHeader = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         self.isErrorUserList = false
         self.lastFilter = filter
+        if (self.selectedCashPromotion?.promotionType === 'lic') {
+          params.push('lic')
+        }
         const { msg } = yield Api.getLeaderboardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
         self.isDummyList = isDummyList
@@ -294,7 +297,7 @@ const LeaderboardHeader = types
       resetLeaderboardUser,
       updateLeaderboardTypeDetails,
       updateCashListData,
-      updateCashPromotionType
+      updateCashPromotion
     }
 
   })
