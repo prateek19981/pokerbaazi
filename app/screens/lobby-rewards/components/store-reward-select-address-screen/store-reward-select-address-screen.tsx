@@ -25,10 +25,10 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   const rootStore = useStores()
   const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
   const animatedValue = useRef([]).current
-  const [currentIndex, setCurrentIndex] = useState(defaultOrAnyAvailableAddress.isDefault ? 0 : null)
+  const [currentIndex, setCurrentIndex] = useState(null)
+  const [addressId, setAddressId] = useState(defaultOrAnyAvailableAddress.isDefault ? defaultOrAnyAvailableAddress.addressId : '')
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
-
   const { modalData } = props.route?.params
 
   const navigation = useNavigation()
@@ -42,10 +42,14 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     setModalType(modalType)
   }
 
+  useEffect(() => {
+    setCurrentIndex(isEmpty(defaultAddress) ? null : 0)
+  }, [defaultAddress])
+
   const onSubmit = async () => {
     const payload = {
       'reward_id': modalData.productId,
-      'address_id': defaultOrAnyAvailableAddress.addressId
+      'address_id': addressId
     }
     await postRewardClaimDetails(screenId, payload)
   }
@@ -127,7 +131,8 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       )
     }
 
-    const cardToggleHandler = (index) => {
+    const cardToggleHandler = (index, selectedAddressId) => {
+      setAddressId(selectedAddressId)
       setCurrentIndex(index)
     }
 
@@ -157,7 +162,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     return (
       <>
         {!isEmpty(defaultAddress) ? getOtherAddressHeader(index) : null}
-        <CardView style={[styles.CheckBoxAddressContainer, { marginTop: index <= 1 ? 6 : 16 }]} isTouchable={true} onPress={() => cardToggleHandler(index)}>
+        <CardView style={[styles.CheckBoxAddressContainer, { marginTop: index <= 1 ? 6 : 16 }]} isTouchable={true} onPress={() => cardToggleHandler(index, item.addressId)}>
           <CheckBox
             checkedIcon={<Icon name={'radio-checked'} size={15} color={colors.palette.green11} />}
             uncheckedIcon={<Icon name={'radio-unchecked'} size={15} color={colors.palette.blackFF} />}
@@ -165,7 +170,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
             uncheckedColor={colors.palette.blackFF}
             checked={currentIndex === index}
             containerStyle={styles.CheckBoxContainerStyle}
-            onPress={() => cardToggleHandler(index)}
+            onPress={() => cardToggleHandler(index, item.addressId)}
           />
 
           <View style={styles.AddressContainer}>
@@ -238,7 +243,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
         onPress={onSubmit}
-        disabled={allAddresses.length === 0 || !(currentIndex >= 0)}
+        disabled={isEmpty(defaultOrAnyAvailableAddress)}
         loading={isLoading}
       />
       <RewardsCommonModal

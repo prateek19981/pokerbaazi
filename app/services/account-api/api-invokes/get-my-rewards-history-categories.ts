@@ -21,8 +21,8 @@ export class GetMyRewardsHistoryCategories implements BaseApiHandler {
     const categoriesList = []
     for (const obj of response.data.list) {
       const {
-        title,
-        txn_type: txnType
+        title = '',
+        txn_type: txnType = ''
       } = obj
       categoriesList.push({ title, name: txnType })
     }

@@ -45,6 +45,7 @@ export const MyRewardsModel = types
 
     getAddress: (addressList) => {
       self.defaultAddress = {}
+      self.defaultOrAnyAvailableAddress = {}
       self.otherAddresses = []
       addressList.forEach((item) => {
         if (item.isDefault === 1) {
@@ -202,10 +203,10 @@ export const MyRewardsModel = types
       }
     }),
 
-    postRewardAddressUpdate: flow(function*(screenId: string, payload: object) {
+    postRewardAddressUpdate: flow(function*(screenId: string, payload: object, callback: () => {}) {
       try {
         const resp = yield Api.postMyRewardsAddressUpdate(payload)
-        const response = resp.msg
+        callback()
       } catch (err) {
         const snackbarData = {
           id: screenId,

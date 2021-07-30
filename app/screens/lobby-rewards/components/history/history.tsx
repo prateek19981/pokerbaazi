@@ -141,7 +141,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
     switch (item.txnType) {
       case 'prizes_claimed':
         return (
-          item.redemptionType.toLowerCase().includes('commission') ? (<View style={styles.RightComponent}>
+          item.redemptionType && item.redemptionType.toLowerCase().includes('commission') ? (<View style={styles.RightComponent}>
             <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
               <CustomImage source={images[getIcon(item.title).iconName]}
                 style={getIcon(item.title).iconStyle} />
@@ -171,7 +171,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         <View style={styles.HistoryHeader}>
           {upperLeftComponent(item)}
           <View style={styles.StatusHeader}>
-            {item.levelChangeStatus && <Text style={[styles.StatusToText, getStatusToColor(item.levelChangeStatus)]}>{item.levelChangeStatus}</Text>}
+            {item.levelChangeStatus ? <Text style={[styles.StatusToText, getStatusToColor(item.levelChangeStatus)]}>{item.levelChangeStatus}</Text> : null}
             {upperRightComponent(item)}
           </View>
         </View>
@@ -221,11 +221,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
         keyExtractor={(item) => item.txnId}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={
-          rewardsHistoryTransactions && rewardsHistoryTransactions.length
-            ? rewardsHistoryTransactions
-            : []
-        }
+        data={rewardsHistoryTransactions}
         renderItem={renderItem}
         onRefresh={onRefresh}
         refreshing={isRefreshing}

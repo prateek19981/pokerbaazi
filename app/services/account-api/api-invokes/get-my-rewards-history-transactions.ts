@@ -24,20 +24,20 @@ export class GetMyRewardsHistoryTransactions implements BaseApiHandler {
     const transactionsList = []
     for (const obj of response.data.list) {
       const {
-        diamond,
-        level_change_status: levelChangeStatus,
-        month,
-        new_level: newLevel,
-        title,
-        txn_id: txnId,
-        txn_type: txnType,
-        current_level: currentLevel,
-        week_end: weekEnd,
-        week_start: weekStart,
-        reward_type: rewardType,
-        date_time: dateTime,
-        diamond_consumed: diamondConsumed,
-        redemption_type: redemptionType,
+        diamond = null,
+        level_change_status: levelChangeStatus = '',
+        month = '',
+        new_level: newLevel = '',
+        title = '',
+        txn_id: txnId = '',
+        txn_type: txnType = '',
+        current_level: currentLevel = '',
+        week_end: weekEnd = '',
+        week_start: weekStart = '',
+        reward_type: rewardType = '',
+        date_time: dateTime = '',
+        diamond_consumed: diamondConsumed = null,
+        redemption_type: redemptionType = '',
       } = obj
       transactionsList.push({ diamond, levelChangeStatus, month, newLevel, title, txnId, txnType, currentLevel, weekEnd, weekStart, rewardType, dateTime, diamondConsumed, redemptionType })
     }

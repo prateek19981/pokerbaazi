@@ -21,8 +21,8 @@ export class GetMyRewardsStoreCategories implements BaseApiHandler {
     const categoriesList = []
     for (const obj of response.data.list) {
       const {
-        title,
-        category_slug: categorySlug,
+        title = '',
+        category_slug: categorySlug = '',
       } = obj
       categoriesList.push({ title, name: categorySlug })
     }
