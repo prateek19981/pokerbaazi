@@ -40,8 +40,8 @@ export const env = {
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBanner/',
-    configFileName: 'miniBanner.json?V=10',
+    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
+    configFileName: 'miniBanner.json',
     timeout: 5000,
   },
 

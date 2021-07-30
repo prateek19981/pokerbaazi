@@ -31,11 +31,14 @@ export const AppConfigModel = types
     tournamentTabs: types.maybe(types.frozen()),
     referFriendBanner: types.maybe(types.frozen()),
     referFriendBannerHowItWorks: types.maybe(types.frozen()),
+    cashSmashBanners: types.maybe(types.frozen()),
+    licBanners: types.maybe(types.frozen())
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
       try {
         const response = yield Api.getAppConfig()
+        console.log(response, 'resp')
         self.tournamentList = response?.msg?.tournamentList
         self.sitAndGoList = response?.msg?.sitAndGoList
         self.freerRollList = response?.msg?.freerollList
@@ -45,6 +48,8 @@ export const AppConfigModel = types
         self.leaderboardCashList = response?.msg?.leaderboardCashList
         self.tinyCarousel = response?.msg?.tinyCarousel
         self.tournamentTabs = response?.msg?.tournamentTabs
+        self.cashSmashBanners = response?.msg?.cashSmash
+        self.licBanners = response?.msg?.lic
         self.referFriendBanner = (response?.msg?.referFriendBannermastHead && response?.msg?.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks = (response?.msg?.referFriendBannerhowItWorks && response?.msg?.referFriendBannerhowItWorks[0]) || {}
       } catch (err) {
