@@ -52,6 +52,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
         title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
         showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
         headerColor: (item.redirectionParams.headerColor ? item.redirectionParams.headerColor : colors.palette.blue04),
+        ...item.redirectionParams.extraParams
       })
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()

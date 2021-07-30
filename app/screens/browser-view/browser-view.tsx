@@ -31,6 +31,13 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   } = route.params || {}
   const store = useStores()
 
+  const parseBool = (value): boolean => {
+    if (typeof value === 'string') {
+      return value !== 'false'
+    }
+    return value
+  }
+
   useEffect(() => {
     LogBox.ignoreLogs([
       'Non-serializable values were found in the navigation state'
@@ -60,7 +67,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   return uri ? (
     <ContainerCmp behavior={'padding'} style={styles.Container}>
-      {!!showHeader && (
+      {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
           onBackButtonPress={onBackButtonPress}
