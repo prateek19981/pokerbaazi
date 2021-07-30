@@ -9,8 +9,6 @@ export const styles = StyleSheet.create({
 
   FlatListContainer: {
     flex: 1,
-    paddingTop: 16,
   } as ViewStyle,
 
-  TournamentFlatListContainer: { paddingTop: 0 },
 })

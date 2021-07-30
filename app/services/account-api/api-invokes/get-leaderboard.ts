@@ -86,7 +86,7 @@ export class GetLeaderboard implements BaseApiHandler {
         promotionInfo: item.promotion_info,
         promotionDesc: item.promotion_desc,
         promotionPrizePool: item.promotion_prize_pool,
-        promotionIcon: item.promotion_icons['1x'],
+        promotionIcon: item.promotion_icons['3x'],
         promotionUrls: item.promotion_urls.app,
         leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group)
       }))

@@ -49,13 +49,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
   return (
     <View style={styles.Container}>
       {banners && <TinyCarousel tournamentBanners={banners} />}
-
-      <View
-        style={[
-          styles.FlatListContainer,
-          styles.TournamentFlatListContainer,
-        ]}
-      >
+      <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (

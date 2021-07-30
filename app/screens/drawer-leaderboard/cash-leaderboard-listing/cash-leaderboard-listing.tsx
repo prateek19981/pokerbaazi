@@ -12,7 +12,10 @@ export const CashLeaderboardListing = props => {
   const { cashListData, updateCashListData, updateCashPromotion, selectedCashPromotion } = rootStore.LeaderboardStore
   const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
   const { title } = props.route.params
-  const banners = selectedCashPromotion?.promotionType === 'lic' ? rootStore?.AppConfigStore?.licBanners : rootStore?.AppConfigStore?.cashSmashBanners
+  const banners =
+    selectedCashPromotion?.promotionType === 'lic'
+      ? rootStore?.AppConfigStore?.licBanners
+      : rootStore?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
     return () => {
@@ -43,7 +46,9 @@ export const CashLeaderboardListing = props => {
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
         <FilterButtons setFilter={setFilter} filter={filter} />
       </View>
-      <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+      <View style={styles.FlatListContainer}>
+        <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+      </View>
     </View>
   )
 }
