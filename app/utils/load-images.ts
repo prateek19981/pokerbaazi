@@ -547,6 +547,7 @@ export const images = {
   'image_lic_1': getSource(require('../screens/drawer-leaderboard/assets/lic_1.png')),
   'image_lic_2': getSource(require('../screens/drawer-leaderboard/assets/lic_2.png')),
   'image_lic_3': getSource(require('../screens/drawer-leaderboard/assets/lic_3.png')),
+  'image_question_circle': getSource(require('../screens/drawer-leaderboard/assets/question-circle.png')),
 
   'image_diamond_reward_icon': getSource(require('../screens/lobby-rewards/assets/diamond.png')),
   'image_ellipse_reward_icon': getSource(require('../screens/lobby-rewards/assets/ellipse-bg-image.png')),

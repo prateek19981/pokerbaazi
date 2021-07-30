@@ -24,12 +24,13 @@ const badgesIndexImages = {
 const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
   const store = useStores()
-  const { currentUser, setSelectedLeaderboardListIndex, isPodium } = store.LeaderboardStore
+  const { currentUser, setSelectedLeaderboardListIndex, isPodium, selectedCashPromotion } = store.LeaderboardStore
   const currentUserName = store.AuthStore?.userNickname
+  const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
   const navigation = useNavigation()
   const onPressSelected = () => {
     // To correctly map the data from leaderboardUserList as Rank section and header are added in the FlatList
-    const _index = showEmptyComponentInList ? index - 3 : index - 2
+    const _index = showEmptyComponentInList || !!cashPromotionType ? index - 3 : index - 2
     setSelectedLeaderboardListIndex(_index)
     navigation.navigate('LeaderboardUserModal', { gameType: gameType })
   }
@@ -111,6 +112,7 @@ const UserListComponent = forwardRef(
       isDummyList,
       isErrorUserList,
       selectedCashPromotion,
+      howItWorks
     } = store.LeaderboardStore
     const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
     const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
@@ -120,9 +122,8 @@ const UserListComponent = forwardRef(
       (gameType === 'cash'
         ? config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS
         : config.STATIC_SCREENS.TOURNAMENT_PROMOTIONS_OFFERS)
-
     const data = [
-      ...(!!cashPromotionType && leaderboardUserList.length > 0 ? [{ section: 'licComponent' }] : []),
+      ...(!!cashPromotionType && (leaderboardUserList.length > 0 || !!topUsers['rank1'].username) ? [{ section: 'licComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
@@ -464,11 +465,22 @@ const UserListComponent = forwardRef(
         </View>
         <View style={[styles.RankContainer, styles.ML20]}>
           {cashPromotionType === 'lic' ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 8 }}>
+            <View style={styles.ScoreBlock}>
               <Text style={[styles.TextCaption, { marginRight: 2 }]}>Score</Text>
-              <View style={styles.QuestionBlock}>
-                <Text style={styles.QuestionText}>?</Text>
-              </View>
+              {howItWorks && (
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation.navigate('SpecialSeriesLeaderboardDetails', {
+                      name: leaderboardTypeDetails?.name,
+                      description: howItWorks,
+                      title: 'How it Works?',
+                    })
+                  }}
+                  hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+                >
+                  <CustomImage source={images['image_question_circle']} style={styles.QuestionImage} />
+                </TouchableOpacity>
+              )}
             </View>
           ) : (
             <Text style={styles.TextCaption}>

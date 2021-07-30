@@ -59,7 +59,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   } = store.LeaderboardStore
 
   const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
-
   const initialFilter = () => {
     const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
     const today = gameType === 'tournament' && updatedLbDate ? moment(updatedLbDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD')
@@ -74,7 +73,22 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     let time = get(intervals, '[0].startTime', '')
     switch (filterType) {
       case 'custom': {
-        return { index: 0 }
+        let index = 0
+        if (leaderboardTypeDetails.leaderboards) {
+          leaderboardTypeDetails.leaderboards.forEach((item, i) => {
+            if (item.startDate && item.endDate) {
+              const startTime = item.startTime ?? '12:00:00'
+              const endTime = item.endTime ?? '23:59:59'
+              const currentDate = moment(new Date()).utc(true)
+              const startDate = moment(new Date(`${item.startDate} ${startTime}`))
+              const endDate = moment(new Date(`${item.endDate} ${endTime}`))
+              if (currentDate.isBetween(startDate, endDate)) {
+                index = i
+              }
+            }
+          })
+        }
+        return { index }
       }
       case 'date_time':
         intervals.forEach(({ startTime, endTime }) => {
@@ -399,7 +413,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           {show && Device.isAndroid && (
             <CustomPicker
               items={leaderBoardPickerItems || []}
-              prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+              prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Different Leaderboard' : 'Select Time'}
               isVisible={show}
               selectedValue={selectedTime}
               onValueChange={(value, itemIndex) => {
@@ -409,6 +423,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 setShow(false)
               }}
               onBackdropPress={() => setShow(false)}
+              pickerStyles={styles.PickerStyle}
+              promptStyles={styles.PromptStyle}
+              pickerItemsStyle={styles.PickerItemStyle}
             />
           )}
           <SwipeModal

@@ -9,7 +9,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   FlatListContainer: {
     flex: 1,
-    paddingTop: 16,
   } as ViewStyle,
 
   CardContainer: {

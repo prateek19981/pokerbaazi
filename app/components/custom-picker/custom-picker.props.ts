@@ -15,5 +15,7 @@ export interface CustomPickerProps extends PickerProps{
   prompt?: string,
   selectedValue?: string
   done?: string
-  onValueChange?: (value: any, index: number) => void
+  onValueChange?: (value: any, index: number) => void,
+  promptStyles?: any,
+  pickerItemsStyle?: any
 }

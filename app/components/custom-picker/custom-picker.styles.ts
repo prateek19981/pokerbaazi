@@ -20,12 +20,12 @@ export const styles = StyleSheet.create({
   },
 
   ItemContainerAndroid: {
-    paddingLeft: 18,
+    paddingHorizontal: 18,
     paddingVertical: 14
   },
 
   SelectedItemContainerAndroid: {
-    paddingLeft: 18,
+    paddingHorizontal: 18,
     paddingVertical: 14
   },
 
