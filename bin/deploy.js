@@ -8,6 +8,7 @@ const semver = require('semver')
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
+const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 
 const VERSION_BUMP = 'patch'
 // const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
@@ -62,6 +63,12 @@ const execCommand = function(command) {
       resolve(stdout)
     })
   })
+}
+
+async function updateAndroidBuildVersionCode() {
+  const versionCodeString = await execCommand(`grep -n "versionCode.toInteger()"  ${buildGradleFile}`)
+  const currentVersionCode = +versionCodeString.split(':').reverse()[0]
+  await execCommand(`sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`)
 }
 
 function welcomeUser() {
@@ -193,6 +200,8 @@ async function saveChanges() {
     const packageLockJson = JSON.parse(fs.readFileSync(packageLock))
     const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
 
+    const isRelease = config.type === 'release'
+
     const deployedVersion =
       (config.version + '+') +
       (config.type + '.') +
@@ -220,12 +229,14 @@ async function saveChanges() {
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
 
+    if (isRelease) await updateAndroidBuildVersionCode()
+
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`)
+    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${buildGradleFile}"`)
     await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
-    if (deployedVersion.includes('release')) {
+    if (isRelease) {
       await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
       await execCommand(`git push origin ${deployedVersion}`)
     }
@@ -246,6 +257,7 @@ ensureFiles({
   [packageFile]: null,
   [packageLock]: null,
   [historyFile]: '[]',
+  [buildGradleFile]: null,
 }).then(async () => {
   await explainUser()
   await enquireUser()
