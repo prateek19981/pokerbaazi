@@ -13,10 +13,12 @@ import { colors } from '@theme'
 import Presets from './history.presets'
 import { styles } from '../history/history.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
+import { TabNames } from '@constants'
 
 const screenId = 'RewardsHistory'
 
 export interface HistoryProps {
+  activeTab: string
 }
 
 const ITEM_HEIGHT = 406
@@ -24,7 +26,7 @@ const ITEM_HEIGHT = 406
 /**
  * Describe your component here
  */
-export const History: React.FunctionComponent<HistoryProps> = observer(() => {
+export const History: React.FunctionComponent<HistoryProps> = observer((props) => {
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
@@ -32,16 +34,19 @@ export const History: React.FunctionComponent<HistoryProps> = observer(() => {
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const rootStore = useStores()
 
+  const { activeTab } = props
   const { fetchRewardsHistoryCategories, rewardsHistoryCategories, fetchRewardsHistoryTransactions, rewardsHistoryTransactions, totalRecords } = rootStore.MyRewardStore
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
-      await fetchRewardsHistoryCategories(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (activeTab === TabNames.HISTORY && isLoading) {
+      (async () => {
+        setIsLoading(true)
+        await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
+        await fetchRewardsHistoryCategories(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [activeTab])
 
   const onRefresh = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return

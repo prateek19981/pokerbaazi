@@ -11,6 +11,7 @@ import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.style
 import { colors } from '@theme'
 import { LogBox, Animated, Dimensions, FlatList, View, Text, TouchableOpacity } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { TabNames } from '@constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -64,14 +65,14 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
   }
 
   const tabs = {
-    status: {
+    [TabNames.STATUS]: {
       name: 'Status & Benefits',
     },
-    store: { name: 'Store' },
-    history: { name: 'History' },
-    tiers: { name: 'All Tiers' },
-    conditions: { name: 'Terms & Conditions' },
-    faq: { name: 'FAQ\'s' }
+    [TabNames.STORE]: { name: 'Store' },
+    [TabNames.HISTORY]: { name: 'History' },
+    [TabNames.TIERS]: { name: 'All Tiers' },
+    [TabNames.CONDITIONS]: { name: 'Terms & Conditions' },
+    [TabNames.FAQ]: { name: 'FAQ\'s' }
   }
 
   const renderTab = ({ item }) => {

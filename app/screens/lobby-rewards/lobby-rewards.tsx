@@ -90,8 +90,8 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         activeOffsetCard = {activeOffsetCard}
       />
     },
-    store: { name: 'Store', component: <Store onClaim={showModal} /> },
-    history: { name: 'History', component: <History /> },
+    store: { name: 'Store', component: <Store onClaim={showModal} activeTab={activeTab}/> },
+    history: { name: 'History', component: <History activeTab={activeTab} /> },
     tiers: { name: 'All Tiers', component: <AllTiers /> },
     conditions: { name: 'Terms & Conditions', component: <TermsConditions /> },
     faq: { name: 'FAQ\'s', component: <Faqs /> }
@@ -147,6 +147,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         keyExtractor={(item, index) => `${item.toString()}-lobby-rewards-${index}`}
         renderItem={renderItem}
         stickyHeaderIndices={[1]}
+        bounces={false}
         nestedScrollEnabled={true}
       />
       <HowItWorksModal

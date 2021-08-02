@@ -50,7 +50,6 @@ export class GetMyRewardsStoreProducts implements BaseApiHandler {
       } = obj
       productsList.push({ productId, title, titleTextColor: `#${titleTextColor}`, subTitle, subTitleTextColor: `#${subTitleTextColor}`, desc, image, image2x, image3x, backgroundImage, backgroundImage2x, backgroundImage3x, shareableImage3x, shareableMessage, categoryKey, rewardDeliveryType, diamondsRequired, diamondBtnTextColor: `#${diamondBtnTextColor}`, diamondBtnBgColor: `#${diamondBtnBgColor}`, claimBtnTextColor: `#${claimBtnTextColor}`, claimBtnBgColor: `#${claimBtnBgColor}`, tournamentName, tournamentStartDate })
     }
-
-    return { productsList, totalRecords: response.data.total_Records }
+    return { productsList, totalRecords: response.data.total_records }
   }
 }

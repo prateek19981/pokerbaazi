@@ -2,7 +2,6 @@ import * as React from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomGradient, ProgressBar } from '@components'
-import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { styles } from './level-upgrade-maintenance-card.styles'
@@ -11,17 +10,18 @@ import Alert from '../../assets/alert.svg'
 import MonthlyCoins from '../../assets/monthlycoins.svg'
 import Dollar from '../../assets/dollar.svg'
 import moment from 'moment'
+import { Device } from '@utils'
 
 export interface LevelUpgradeDetailsContainerProps {
   nextLevelInfo: object,
-  maintainanceInfo: object,
+  maintenanceInfo: object,
   membershipInfo: object
 }
 
-export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeDetailsContainerProps> = (props: any) => {
-  const { nextLevelInfo, maintainanceInfo, membershipInfo } = props
+export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDetailsContainerProps> = (props: any) => {
+  const { nextLevelInfo, maintenanceInfo, membershipInfo } = props
   const { currentLevel } = membershipInfo
-  const { requiredRake: maintainanceRequiredRake, maintenanceLevelName } = maintainanceInfo
+  const { requiredRake: maintenanceRequiredRake, maintenanceLevelName } = maintenanceInfo
   const { requiredRake: nextLevelRequiredRake, nextLevelName } = nextLevelInfo
 
   return (
@@ -43,7 +43,7 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
         <View style={styles.LevelBoxContainer}>
           <CardView style={styles.LevelInitialBox}>
             <Text style={styles.LevelDate}>
-              {maintainanceInfo && maintainanceInfo.date ? moment(maintainanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+              {maintenanceInfo && maintenanceInfo.date ? moment(maintenanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
             </Text>
             <Text style={styles.LevelHeading1}>Monthly Coins</Text>
             <View style={styles.RowCenter}><Text style={styles.LevelCoinsValue1}>
@@ -56,7 +56,7 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
               - - - - - - - - -</Text>
           </View>
           {
-            maintainanceInfo
+            maintenanceInfo
               ? <>
                 <CardView style={styles.LevelInitialBox}>
                   <Icon name={'tick-icon'}
@@ -64,7 +64,7 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
                     color={colors.palette.grey3E3}
                     style={styles.TickIcon} />
                   <Text style={styles.LevelDate}>
-                    {maintainanceInfo && maintainanceInfo.date ? moment(maintainanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+                    {maintenanceInfo && maintenanceInfo.date ? moment(maintenanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
                   </Text>
                   <Text style={styles.LevelHeading2}>Maintain</Text>
                   <View style={styles.LevelGradientContainer}>
@@ -79,7 +79,7 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
                   </View>
                   <View style={styles.RowCenter}>
                     <Text style={styles.LevelCoinsValue2}>
-                      {`${maintainanceRequiredRake && currentLevel ? (maintainanceRequiredRake) / 1000 : 0}k`}
+                      {`${maintenanceRequiredRake && currentLevel ? (maintenanceRequiredRake) / 1000 : 0}k`}
                     </Text>
                     <Dollar />
                   </View>
@@ -124,8 +124,8 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
             progressStyle={{ backgroundColor: colors.palette.green4D }}
             progress={
               nextLevelRequiredRake && currentLevel
-                ? maintainanceRequiredRake
-                  ? (100 * (currentLevel.coins - 100000)) / (maintainanceRequiredRake + currentLevel.coins)
+                ? maintenanceRequiredRake
+                  ? (100 * (currentLevel.coins - 100000)) / (maintenanceRequiredRake + currentLevel.coins)
                   : 0
                 : currentLevel && currentLevel.coins
                   ? (100 * currentLevel.coins) / nextLevelRequiredRake
@@ -137,14 +137,14 @@ export const LevelUpgradeMaintainanceCard: React.FunctionComponent<LevelUpgradeD
           <Text style={styles.UnlockMilestoneText1}>Unlock Milestone: </Text>
           <Text style={styles.UnlockMilestoneText2}>
             {
-              maintainanceRequiredRake
-                ? `${(maintainanceRequiredRake && currentLevel ? 100 * ((currentLevel.coins + maintainanceRequiredRake) - currentLevel.coins) / maintainanceRequiredRake : 0).toFixed(0)}% `
+              maintenanceRequiredRake
+                ? `${(maintenanceRequiredRake && currentLevel ? 100 * ((currentLevel.coins + maintenanceRequiredRake) - currentLevel.coins) / maintenanceRequiredRake : 0).toFixed(0)}% `
                 : `${(100 - (nextLevelRequiredRake && currentLevel ? (100 * currentLevel.coins) / nextLevelRequiredRake : 0)).toFixed(0)}% `
             }
           </Text>
           <Text style={styles.UnlockMilestoneText3}>
             {
-              maintainanceRequiredRake
+              maintenanceRequiredRake
                 ? `away from maintaining to ${currentLevel?.levelName}.`
                 : `away from upgrading to ${nextLevelInfo?.nextLevelName}.`
             }

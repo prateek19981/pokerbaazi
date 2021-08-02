@@ -42,6 +42,6 @@ export class GetMyRewardsHistoryTransactions implements BaseApiHandler {
       transactionsList.push({ diamond, levelChangeStatus, month, newLevel, title, txnId, txnType, currentLevel, weekEnd, weekStart, rewardType, dateTime, diamondConsumed, redemptionType })
     }
 
-    return { transactionsList, totalRecords: response.data.total_Records }
+    return { transactionsList, totalRecords: response.data.total_records }
   }
 }

@@ -26,7 +26,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
   const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
   const animatedValue = useRef([]).current
   const [currentIndex, setCurrentIndex] = useState(null)
-  const [addressId, setAddressId] = useState(defaultOrAnyAvailableAddress.isDefault ? defaultOrAnyAvailableAddress.addressId : '')
+  const [addressId, setAddressId] = useState(defaultAddress.isDefault ? defaultAddress.addressId : '')
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
   const { modalData } = props.route?.params
@@ -44,6 +44,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
 
   useEffect(() => {
     setCurrentIndex(isEmpty(defaultAddress) ? null : 0)
+    setAddressId(isEmpty(defaultAddress) ? '' : defaultAddress.addressId)
   }, [defaultAddress])
 
   const onSubmit = async () => {
@@ -179,7 +180,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
                 <Text style={styles.FullNameText}>{item.fullName} </Text>
               </View>
               <View style={styles.AddressTagContainer}>
-                <Text style={styles.AddressTag}>{item.addressLabel}</Text>
+                <Text style={styles.AddressTag}>{item.addressLabel.toUpperCase()}</Text>
               </View>
             </View>
             <Text style={styles.Address}>{getCombinedAddress(item)}</Text>
@@ -243,7 +244,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         buttonStyle={styles.ContinueButton}
         titleStyle={styles.ContinueButtonText}
         onPress={onSubmit}
-        disabled={isEmpty(defaultOrAnyAvailableAddress)}
+        disabled={addressId?.length === 0}
         loading={isLoading}
       />
       <RewardsCommonModal
