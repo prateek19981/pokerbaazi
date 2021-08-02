@@ -1,45 +1,32 @@
-import React, { memo, useEffect, useRef } from 'react'
+import React, { memo, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
-import { styles } from '../store-reward-select-address-screen.styles'
+import { styles } from './animated-card.styles'
 import { Button } from '@components'
 
 interface AnimatedCardProps {
-  removeAddress: (val) => {}
-  addressItem: any
-  currentIndex: number
-  index: number
+  removeAddress: () => void
+  editAddress: () => void
+  cardToAnimate: boolean
 }
 
 export const AnimatedCard: React.FunctionComponent<AnimatedCardProps> = memo((props) => {
 
-  console.log("Props", props)
-  const { removeAddress, addressItem, currentIndex, index } = props
-  const animatedValue = new Animated.Value(0)
+  const { removeAddress, editAddress, cardToAnimate } = props
+  const animatedValue = useRef(new Animated.Value(0)).current
 
   Animated.timing(animatedValue, {
-    toValue: 1,
+    toValue: cardToAnimate ? 1 : 0,
     duration: 250,
     easing: Easing.linear,
     useNativeDriver: false,
   }).start()
 
-  const removeHandler = (addressId: number) => {
-    removeAddress(addressId)
-    // const payload = {
-    //   'address_id': addressId
-    // }
-    // await postRewardAddressDelete(screenId, payload, async () => {
-    //   await fetchRewardsAddressList(screenId)
-    // })
+  const removeHandler = () => {
+    removeAddress()
   }
 
-  const editHandler = (addressItem: any) => {
-    // @ts-ignore
-    navigation.navigate('StoreRewardAddressDetailScreen', {
-      headerText: 'Edit Address',
-      buttonText: 'SAVE ADDRESS',
-      addressObj: addressItem
-    })
+  const editHandler = () => {
+    editAddress()
   }
 
   return (
@@ -56,7 +43,7 @@ export const AnimatedCard: React.FunctionComponent<AnimatedCardProps> = memo((pr
         containerStyle={styles.RemoveButtonContainer}
         buttonStyle={styles.RemoveButton}
         titleStyle={styles.RemoveButtonText}
-        onPress={() => removeHandler(addressItem.addressId)}
+        onPress={() => removeHandler()}
       />
       <Button
         title={'EDIT'}
@@ -64,7 +51,7 @@ export const AnimatedCard: React.FunctionComponent<AnimatedCardProps> = memo((pr
         containerStyle={styles.EditButtonContainer}
         buttonStyle={styles.EditButton}
         titleStyle={styles.EditButtonText}
-        onPress={() => editHandler(addressItem)}
+        onPress={() => editHandler()}
       />
     </Animated.View>
   )

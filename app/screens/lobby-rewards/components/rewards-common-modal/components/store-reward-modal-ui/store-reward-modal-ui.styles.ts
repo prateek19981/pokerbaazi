@@ -4,7 +4,6 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    // marginBottom: 500
   } as ViewStyle,
 
   CrossIconContainer: {
@@ -98,15 +97,6 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     color: colors.palette.blue04,
     paddingTop: 15
-  } as TextStyle,
-
-  InfoText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.black00,
-    fontSize: 14,
-    lineHeight: 19,
-    marginBottom: 11,
-    textAlign: 'center'
   } as TextStyle,
 
   NoteText: {

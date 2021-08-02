@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-address-screen.styles'
 import { Button, CardView, CustomImage, ScreenHeader, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { images, ScrollView, isEmpty } from '@utils'
-
-import { useNavigation } from '@react-navigation/core'
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { useStores } from '@models'
 
@@ -17,7 +16,7 @@ export interface StoreRewardAddressScreenProps {
   }
 }
 
-const screenId = 'StoreRewardAddressScreen'
+const screenId = 'StoreRewardAddress'
 
 export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddressScreenProps> = observer((props) => {
 

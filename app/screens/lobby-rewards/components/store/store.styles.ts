@@ -34,7 +34,6 @@ export const styles = StyleSheet.create({
   RewardsPointsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    // justifyContent: 'center',
     borderRadius: 21,
     width: 80,
     height: 34,

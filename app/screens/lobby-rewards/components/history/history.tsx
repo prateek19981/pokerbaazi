@@ -216,7 +216,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
   }
 
   return (
-    <View style={styles.BaseContainer}>
+    <View style={styles.Container}>
       <View style={styles.FilterButtons}>
         <FilterButtons filters={rewardsHistoryCategories} setDataFilter={getDataFilter}/>
       </View>

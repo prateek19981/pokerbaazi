@@ -1,13 +1,13 @@
 import React, { useReducer, useState } from 'react'
 import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
 import { styles } from './store-reward-address-detail-screen.styles'
 import { colors, Icon } from '@theme'
-
 import { BetterInput, Button, CardView, CheckBox, CustomPicker, PickerText, ScreenHeader } from '@components'
 import { ScrollView, validate, Device } from '@utils'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/core'
 
 interface StoreRewardAddressDetailScreenProps {
   route?: {
@@ -135,7 +135,7 @@ const addressConstraints = {
   },
 }
 
-const screenId = 'ADDRESS'
+const screenId = 'StoreRewardAddressDetail'
 
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
@@ -256,6 +256,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
     setAddressLoading(false)
   }
 
+  // Need to use this once validation changed at back-end
   // else if (inputIdentifier === 'address1' || inputIdentifier === 'address2') {
   //   if (!/[^a-zA-Z0-9\s,./'-]/.test(text)) {
   //     dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
@@ -283,11 +284,11 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
 
   return (
     <>
-      <KeyboardAvoidingView style={styles.ScreenContainer} behavior={Device.isIOS ? 'padding' : null} key={rootStore.isAppMinimized}>
+      <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} key={rootStore.isAppMinimized}>
         <ScreenHeader
           title={headerText}
         />
-        <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.Container}>
+        <ScrollView keyboardShouldPersistTaps={'handled'}>
           <View style={styles.AddressDetailHeader}><Text style={styles.AddressDetailHeaderText}>ADDRESS DETAIL</Text></View>
           <CardView style={styles.InputTopContainer}>
             <BetterInput

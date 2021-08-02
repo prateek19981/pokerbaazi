@@ -3,7 +3,6 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    // marginBottom: 500
   } as ViewStyle,
 
   CrossIconContainer: {

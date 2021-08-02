@@ -10,6 +10,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
+import { TabNames } from '@constants'
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
 import { useStores } from '@models'
@@ -20,7 +21,6 @@ import { styles } from '../store/store.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import TopArrow from '../status-benefits/assets/top-arrow.svg'
 import { Sentry } from '@services'
-import { TabNames } from '@constants'
 
 export interface StoreProps {
   onClaim: (modalData, modalType) => void
@@ -28,7 +28,7 @@ export interface StoreProps {
 }
 
 const ITEM_HEIGHT = 94
-const screenId = 'MyRewards'
+const screenId = 'RewardsStore'
 
 /**
  * Describe your component here

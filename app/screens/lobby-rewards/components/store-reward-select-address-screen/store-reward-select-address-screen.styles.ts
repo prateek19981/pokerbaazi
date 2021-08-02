@@ -55,12 +55,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.blackFF
   } as TextStyle,
 
-  OtherHeader: {
-    marginTop: 20,
-    marginLeft: 16,
-    marginBottom: -10
-  } as ViewStyle,
-
   CheckBoxAddressContainer: {
     flexDirection: 'row',
     minHeight: 112,
@@ -99,13 +93,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.palette.black00,
-    lineHeight: 14
-  } as TextStyle,
-
-  DefaultText: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.palette.grey9E,
     lineHeight: 14
   } as TextStyle,
 
@@ -152,54 +139,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.black00,
     lineHeight: 17,
-  } as TextStyle,
-
-  RemoveEditButtonContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  RemoveButtonContainer: {
-
-  } as ViewStyle,
-
-  RemoveButton: {
-    height: 42,
-    width: 100,
-    borderRadius: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.blue04,
-    borderWidth: 0.7,
-  } as ViewStyle,
-
-  RemoveButtonText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.blue04,
-    fontSize: 14,
-    lineHeight: 17
-  } as TextStyle,
-
-  EditButtonContainer: {
-    marginLeft: 6,
-  } as ViewStyle,
-
-  EditButton: {
-    height: 42,
-    width: 74,
-    borderRadius: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.blue04,
-    borderWidth: 0.7,
-  } as ViewStyle,
-
-  EditButtonText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.blue04,
-    fontSize: 14,
-    lineHeight: 17
   } as TextStyle,
 
   ContinueButtonContainer: {

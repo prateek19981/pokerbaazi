@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  BaseContainer: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.grayF9,
     minHeight: Device.screenHeight / 2.3
@@ -23,7 +23,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    // flex: 1
     marginTop: 10,
     paddingBottom: 20,
     paddingHorizontal: 16,

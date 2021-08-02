@@ -1,16 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, FlatList, Animated, Easing } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { View, Text, FlatList } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
+import { AnimatedCard } from './components/animated-card'
 import { styles } from './store-reward-select-address-screen.styles'
 import { Button, CardView, CheckBox, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images, isEmpty } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
-import { useNavigation } from '@react-navigation/core'
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { useStores } from '@models'
-// import { AnimatedCard } from './components/animated-card'
 
 export interface StoreRewardSelectAddressScreenProps {
   route: {
@@ -18,13 +18,12 @@ export interface StoreRewardSelectAddressScreenProps {
   }
 }
 
-const screenId = 'MyRewards'
+const screenId = 'StoreRewardSelectAddress'
 
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
   const rootStore = useStores()
   const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
-  const animatedValue = useRef([]).current
   const [currentIndex, setCurrentIndex] = useState(null)
   const [addressId, setAddressId] = useState(defaultAddress.isDefault ? defaultAddress.addressId : '')
   const [data, setData] = useState(null)
@@ -63,73 +62,22 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
 
   const renderItem = useCallback(({ item, index }) => {
 
-    // const removeHandler = async (addressId: number) => {
-    //   const payload = {
-    //     'address_id': addressId
-    //   }
-    //   await postRewardAddressDelete(screenId, payload, async () => {
-    //     await fetchRewardsAddressList(screenId)
-    //   })
-    // }
-
-    const AnimatedBox = () => {
-      if (!animatedValue[index]) {
-        animatedValue[index] = new Animated.Value(0)
+    const removeHandler = async (addressId: number) => {
+      const payload = {
+        'address_id': addressId
       }
+      await postRewardAddressDelete(screenId, payload, async () => {
+        await fetchRewardsAddressList(screenId)
+      })
+    }
 
-      useEffect(() => {
-        Animated.timing(animatedValue[index], {
-          toValue: currentIndex === index ? 1 : 0,
-          duration: 250,
-          easing: Easing.linear,
-          useNativeDriver: false,
-        }).start()
-      }, [currentIndex])
-
-      const removeHandler = async (addressId: number) => {
-        const payload = {
-          'address_id': addressId
-        }
-        await postRewardAddressDelete(screenId, payload, async () => {
-          await fetchRewardsAddressList(screenId)
-        })
-      }
-
-      const editHandler = (addressItem: any) => {
-        // @ts-ignore
-        navigation.navigate('StoreRewardAddressDetailScreen', {
-          headerText: 'Edit Address',
-          buttonText: 'SAVE ADDRESS',
-          addressObj: addressItem
-        })
-      }
-
-      return (
-        <Animated.View style={[
-          styles.RemoveEditButtonContainer,
-          {
-            height: Animated.multiply(animatedValue[index], 72)
-          },
-          { opacity: animatedValue[index] },
-        ]}>
-          <Button
-            title={'REMOVE'}
-            type="solid"
-            containerStyle={styles.RemoveButtonContainer}
-            buttonStyle={styles.RemoveButton}
-            titleStyle={styles.RemoveButtonText}
-            onPress={() => removeHandler(item.addressId)}
-          />
-          <Button
-            title={'EDIT'}
-            type="solid"
-            containerStyle={styles.EditButtonContainer}
-            buttonStyle={styles.EditButton}
-            titleStyle={styles.EditButtonText}
-            onPress={() => editHandler(item)}
-          />
-        </Animated.View>
-      )
+    const editHandler = (addressItem: any) => {
+      // @ts-ignore
+      navigation.navigate('StoreRewardAddressDetailScreen', {
+        headerText: 'Edit Address',
+        buttonText: 'SAVE ADDRESS',
+        addressObj: addressItem
+      })
     }
 
     const cardToggleHandler = (index, selectedAddressId) => {
@@ -188,8 +136,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
               <Text style={styles.MobileText}>Mobile: </Text>
               <Text style={styles.MobileNo}>{item.mobile}</Text>
             </View>
-            <AnimatedBox/>
-            {/* <AnimatedCard removeAddress={removeHandler} addressItem={item} currentIndex={currentIndex} index={index}/> */}
+            <AnimatedCard removeAddress={() => removeHandler(item.addressId)} editAddress = {() => editHandler(item)} cardToAnimate={currentIndex === index} />
           </View>
         </CardView>
       </>

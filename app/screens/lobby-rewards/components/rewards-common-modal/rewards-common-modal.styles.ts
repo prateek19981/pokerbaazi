@@ -13,7 +13,6 @@ export const styles = StyleSheet.create({
   Container: {
     borderRadius: 21,
     backgroundColor: colors.palette.white,
-    // height: 350,
     marginHorizontal: 17
   } as ViewStyle,
 

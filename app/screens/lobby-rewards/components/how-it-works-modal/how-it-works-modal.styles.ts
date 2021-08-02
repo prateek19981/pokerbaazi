@@ -3,7 +3,6 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   SwipeContentStyle: {
-    // paddingTop: 40,
     justifyContent: 'flex-end'
   },
 

@@ -1,9 +1,8 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Animated, TouchableOpacity, View, ScrollView } from 'react-native'
 import { styles } from './filter-button.styles'
 import { colors } from '@theme'
-import { observer } from 'mobx-react-lite'
 
 export interface FilterButtonsProps {
   filters: Array<{title, name}>
@@ -12,10 +11,8 @@ export interface FilterButtonsProps {
 
 const ANIMATION_DURATION = 250
 
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer((props) => {
+export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) => {
   const { filters = [], setDataFilter } = props
-  // const _filterButton = filters.map(() => useRef(null))
-  // const buttons = useRef(filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))).current
   const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
   const [filter, setFilter] = useState('all')
 
@@ -80,7 +77,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
               key={'button-' + index}
               style={styles.ButtonContainer}
               activeOpacity={0.75}
-              // ref={_filterButton[index]}
               onPress={() => {
                 setTimeout(() => {
                   handleFilterButtonPress(index)

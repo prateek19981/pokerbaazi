@@ -9,7 +9,6 @@ export const styles = StyleSheet.create({
 
   AddressContainer: {
     backgroundColor: colors.palette.white,
-    // minHeight: 192,
     marginTop: 16,
     marginHorizontal: 16,
     borderRadius: 6,
@@ -87,14 +86,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
   } as TextStyle,
 
-  VerificationButtonContainer: {
-    marginTop: 22,
-    marginHorizontal: 15,
-    flex: 1
-  } as ViewStyle,
-
   ChangeAddressButtonContainer: {
-    // marginTop: 39
   } as ViewStyle,
 
   ChangeAddressButton: {
@@ -145,11 +137,6 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   } as ImageStyle,
-
-  CardViewGradient: {
-    ...StyleSheet.absoluteFillObject,
-    overflow: 'hidden'
-  } as ViewStyle,
 
   CrossIconContainer: {
     alignItems: 'flex-end',

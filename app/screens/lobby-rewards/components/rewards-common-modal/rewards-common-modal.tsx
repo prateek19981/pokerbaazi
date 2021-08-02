@@ -1,9 +1,10 @@
 import React from 'react'
 import { View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+
 import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
-import { useNavigation } from '@react-navigation/core'
 
 interface RewardsCommonModalProps {
   visible: boolean
