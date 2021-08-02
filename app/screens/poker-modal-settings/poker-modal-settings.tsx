@@ -6,8 +6,7 @@ import { colors } from '@theme'
 import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
-import { translate } from '@translate'
+import { GameVariants, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
 
 const ITEM_HEIGHT = 44
@@ -237,7 +236,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const showPloMessage = useRef(() => {
-    store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `tableErrorMessages.ploGameMessage` })
+    store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `pokerTable.ploGameMessage` })
   }).current
 
   return (

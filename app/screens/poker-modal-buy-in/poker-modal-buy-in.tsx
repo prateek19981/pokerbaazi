@@ -102,15 +102,15 @@ const PokerModalBuyInComponent = memo(
           if (messageCode.current === 101) {
             addCashButtonRef.current.setNativeProps({ display: 'flex' })
             closeButtonRef.current.setNativeProps({ display: 'none' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInInsufficient') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
           } else if (messageCode.current === 102) {
             addCashButtonRef.current.setNativeProps({ display: 'none' })
             closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInSeatReserved') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
           } else if (messageCode.current === 103) {
             addCashButtonRef.current.setNativeProps({ display: 'none' })
             closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('tableErrorMessages.buyInTableLimitExceeded') })
+            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
           }
         }
       }
@@ -177,11 +177,6 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
     }
 
-    const onPressBuyIn = debounce(async () => {
-      validateBuyInAmount()
-      await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
-    }, 500)
-
     const closeModal = async () => {
       loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
       onModalHide()
@@ -215,6 +210,29 @@ const PokerModalBuyInComponent = memo(
         navigation.navigate('CashierAddName', params)
       }
     }
+
+    const onPressBuyIn = debounce(async () => {
+      validateBuyInAmount()
+      await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
+    }, 500)
+
+    const onPressAddCash = debounce(async () => {
+      if (Device.isFree) {
+        store.CashierStore.claimPracticeChips(screenId)
+      } else {
+        resetTimer()
+        buyChips()
+      }
+    }, 300)
+
+    const onPressAddCashError = debounce(async () => {
+      hide()
+      if (Device.isFree) {
+        store.CashierStore.claimPracticeChips(screenId)
+      } else {
+        buyChips()
+      }
+    }, 300)
 
     useImperativeHandle(ref, () => ({
       show,
@@ -263,7 +281,7 @@ const PokerModalBuyInComponent = memo(
               <View style={styles.AddCashProgressContainer}>
                 <View>
                   <View style={styles.BalanceContainer}>
-                    <Text style={styles.Balance}>Balance: </Text>
+                    <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
                     <TextInput
                       ref={balanceTextRef}
                       style={[styles.Balance, styles.FS17]}
@@ -272,19 +290,10 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <TouchableOpacity
-                    activeOpacity={0.6}
-                    style={styles.AddCashButton}
-                    onPress={() => {
-                      if (Device.isFree) {
-                        store.CashierStore.claimPracticeChips(screenId)
-                      } else {
-                        resetTimer()
-                        buyChips()
-                      }
-                    }}
-                  >
-                    <Text style={styles.SmallText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
+                  <TouchableOpacity activeOpacity={0.6} style={styles.AddCashButton} onPress={onPressAddCashError}>
+                    <Text style={styles.SmallText}>
+                      {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    </Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ height: 40 }}>
@@ -307,7 +316,7 @@ const PokerModalBuyInComponent = memo(
                   />
                 </View>
               </View>
-              <Text style={styles.BuyInText}>Buy-in</Text>
+              <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
               <TextInput
                 ref={inputRef}
                 style={styles.BuyInInput}
@@ -339,14 +348,14 @@ const PokerModalBuyInComponent = memo(
                 <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
               </View>
               <TouchableOpacity activeOpacity={0.6} style={styles.BuyInButton} onPress={onPressBuyIn}>
-                <Text style={styles.BuyInButtonText}>Buy-in</Text>
+                <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
               </TouchableOpacity>
 
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.BuyinErrorMessageContainer}>
             <View style={styles.ErrorBalanceContainer}>
-              <Text style={styles.Balance}>Balance:    </Text>
+              <Text style={styles.Balance}>{translate('pokerTable.balance')}:    </Text>
               <TextInput
                 ref={balanceTextErrorRef}
                 style={[styles.Balance, styles.FS17]}
@@ -364,29 +373,15 @@ const PokerModalBuyInComponent = memo(
             />
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
-                <TouchableOpacity
-                  activeOpacity={0.6}
-                  onPress={() => {
-                    hide()
-                    if (Device.isFree) {
-                      store.CashierStore.claimPracticeChips(screenId)
-                    } else {
-                      buyChips()
-                    }
-                  }}
-                  style={styles.AddCashErrorButton}
-                >
-                  <Text style={styles.AddCashButtonText}>ADD CASH</Text>
-                  <Text style={styles.AddCashButtonText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
+                <TouchableOpacity activeOpacity={0.6} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
+                  <Text style={styles.AddCashButtonText}>
+                    {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                  </Text>
                 </TouchableOpacity>
               </View>
               <View ref={closeButtonRef}>
-                <TouchableOpacity
-                  activeOpacity={0.6}
-                  style={styles.CloseErrorButton}
-                  onPress={() => { hide() } }
-                >
-                  <Text style={styles.BuyInButtonText}>Close</Text>
+                <TouchableOpacity activeOpacity={0.6} style={styles.CloseErrorButton} onPress={hide}>
+                  <Text style={styles.BuyInButtonText}>{translate('pokerTable.close')}</Text>
                 </TouchableOpacity>
               </View>
             </View>

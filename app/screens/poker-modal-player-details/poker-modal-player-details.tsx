@@ -165,7 +165,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     store.ToasterStore.showSnackbar({
       id: screenId,
       status: SNACKBAR_STATUS.ERROR,
-      error: 'tableErrorMessages.playerNotesUpdateFail'
+      error: 'pokerTable.playerNotesUpdateFail'
     })
     return false
 

@@ -7,7 +7,7 @@ function processTopUpDetails(this: TableConnector, response: any) {
   const result = { topUpMessage: null, timestamp: 0 }
 
   if (!topUpResponseReceived) {
-    result.topUpMessage = translate('tableErrorMessages.topUpPending')
+    result.topUpMessage = translate('pokerTable.topUpPending')
     result.timestamp = null
 
     // Animation Event

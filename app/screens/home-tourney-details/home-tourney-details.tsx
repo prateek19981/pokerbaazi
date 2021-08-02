@@ -298,7 +298,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             <LoadProgress />
           ))
           : <GenericErrorLottie
-            title={translate(`tableErrorMessages.miniTourneyFailed`)}
+            title={translate(`pokerTable.miniTourneyFailed`)}
             lottieSource={images['image_no_results']}
             actionText={'Retry'}
             onPress={getTourneyDetails}

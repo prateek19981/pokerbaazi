@@ -27,7 +27,7 @@ export const TableStub: React.FunctionComponent = () => {
         resizeMode={'contain'}
       />
       <View style={styles.TableContentContainer}>
-        <Text style={styles.TableText}>{translate('tableErrorMessages.noTableToShow')}</Text>
+        <Text style={styles.TableText}>{translate('pokerTable.noTableToShow')}</Text>
         <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={0.6}>
           <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
         </TouchableOpacity>

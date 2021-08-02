@@ -74,7 +74,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           Sentry.log(`Screen: poker-modal-player-action, method: onFoldPress, ref: commonModalRef, refValue: ${commonModalRef}`)
         }
         commonModalRef.current && commonModalRef.current.show({
-          message: translate('tableErrorMessages.cardFoldingInfoMessage'),
+          message: translate('pokerTable.cardFoldingInfoMessage'),
           buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: hideCommonModal }]
         })
         return

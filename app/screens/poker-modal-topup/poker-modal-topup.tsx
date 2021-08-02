@@ -8,7 +8,7 @@ import { styles } from './poker-modal-topup.styles'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
-import { GameVariants, SnackbarDuration, SnackbarStatus } from '@constants'
+import { GameVariants, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
 import debounce from 'lodash/debounce'
 
@@ -127,7 +127,7 @@ const PokerModalTopupComponent = memo(
         } else {
           if (topUpData.errorCode === 105) {
             closeModal()
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.REQUESTED, error: 'tableErrorMessages.topUpNotSitting' })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' })
           } else {
             errorTrueRef.current.setNativeProps({ display: 'flex' })
             errorFalseRef.current.setNativeProps({ display: 'none' })
@@ -135,25 +135,25 @@ const PokerModalTopupComponent = memo(
               addCashButtonRef.current.setNativeProps({ display: 'flex' })
               emoticonRef.current.setNativeProps({ display: 'none' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMinBalance') })
+              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMinBalance') })
             }
             else if (topUpData.errorCode === 104) {
               addCashButtonRef.current.setNativeProps({ display: 'flex' })
               emoticonRef.current.setNativeProps({ display: 'none' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpInsufficientFunds') })
+              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpInsufficientFunds') })
             }
             else if (topUpData.errorCode === 102) {
               addCashButtonRef.current.setNativeProps({ display: 'none' })
               emoticonRef.current.setNativeProps({ display: 'flex' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpMaxBuyIn') })
+              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMaxBuyIn') })
             }
             else if (topUpData.override) {
               addCashButtonRef.current.setNativeProps({ display: 'none' })
               emoticonRef.current.setNativeProps({ display: 'none' })
               overrideTopupRef.current.setNativeProps({ display: 'flex' })
-              topUpMessageRef.current.setNativeProps({ text: translate('tableErrorMessages.topUpOverride') })
+              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpOverride') })
             }
           }
         }

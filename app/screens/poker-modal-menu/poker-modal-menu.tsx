@@ -172,7 +172,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     requestAnimationFrame(async () => {
       if (commonModalRef?.current) {
         commonModalRef.current.show({
-          message: translate('tableErrorMessages.leaveSeatInfoMessage'),
+          message: translate('pokerTable.leaveSeatInfoMessage'),
           buttons: [{ label: 'Okay', handler: leaveSeatHandler }, { label: 'Cancel', handler: hideCommonModal }]
         })
       } else {
@@ -236,7 +236,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       hide()
       if (commonModalRef?.current) {
         commonModalRef.current.show({
-          message: translate('tableErrorMessages.exitTableInfoMessage'),
+          message: translate('pokerTable.exitTableInfoMessage'),
           buttons: [{ label: 'Okay', handler: exitTableHandler }, { label: 'Cancel', handler: hideCommonModal }]
         })
       } else {
@@ -509,7 +509,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </ScrollView>
       <Divider style={styles.Divider} />
       {
-        Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
+        !Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>

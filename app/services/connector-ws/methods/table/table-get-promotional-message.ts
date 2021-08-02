@@ -6,7 +6,6 @@ const AUTO_HIDE_MESSAGE_TIME = 3000
 function processPromotionalMessage(this: TableConnector, response: any) {
   const source = response.classObj
   const messageId = this.parseInt(source.messageId)
-  const message = this.parseString(source.messageDesc)
   const gameState: any = { }
 
   gameState.gameTableMessagesDetails = {
@@ -18,8 +17,8 @@ function processPromotionalMessage(this: TableConnector, response: any) {
   if (messageId === 1) {
     gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
     gameState.gameTableMessagesDetails.hideMessage = true
-    gameState.gameTableMessagesDetails.headerLabel = translate(`tableErrorMessages.serverMaintenanceHeader`)
-    gameState.gameTableMessagesDetails.message = translate(`tableErrorMessages.serverMaintenanceMessage`)
+    gameState.gameTableMessagesDetails.headerLabel = translate(`pokerTable.serverMaintenanceHeader`)
+    gameState.gameTableMessagesDetails.message = translate(`pokerTable.serverMaintenanceMessage`)
     gameState.showTableMessages = true
 
     this.fireAnimationEvent('table-tourney-message-show', gameState)

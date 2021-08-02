@@ -116,7 +116,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
         </View>
         : <GenericErrorLottie
           containerStyle={styles.LottieError}
-          detail={translate(`tableErrorMessages.miniTourneyFailed`)}
+          detail={translate(`pokerTable.miniTourneyFailed`)}
           lottieSource={images['image_no_results']}
           isLottie={false}
           isImage={true}
