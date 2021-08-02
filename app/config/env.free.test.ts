@@ -5,4 +5,10 @@ export const envFree = {
     maintenanceFileName: 'app-maintenance-free.json',
     timeout: 5000,
   },
+
+  APP_REMOTE_CONFIG: {
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/miniBannerFree/',
+    configFileName: 'miniBanner.json?V=10',
+    timeout: 5000,
+  },
 }
