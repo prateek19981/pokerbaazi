@@ -132,7 +132,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     InteractionManager.runAfterInteractions(() => {
       if (Device.isFree) {
         switch (preset) {
-          case 'freerolls':
+          case 'practice-games':
             navigation.navigate('HomePracticeGames')
             break
           default:
@@ -190,7 +190,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       return (
         <Animated.View style={{ transform }}>
           <MainCard
-            preset={item}
+            preset={item}x
             totalPlayersStats={totalPlayersStats[item]}
             onViewTapped={navigateTo}
             onSeatTapped={() => {}}

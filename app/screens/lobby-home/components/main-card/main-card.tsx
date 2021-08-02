@@ -1,7 +1,7 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { CardView } from '../../../../components'
-import { Device, formatDecimal } from '@utils'
+import { Device, formatDecimal, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
@@ -81,6 +81,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           break
         case 'nps':
           imageSrc = assets.nps
+          break
+        case 'PracticeGames':
+          imageSrc = assets.practiceGames
           break
         default:
           break
@@ -183,6 +186,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             ]}
           >
             <View style={styles.QuickSeatButtonInner}>
+              {Device.isFree && customProps.locked && <CustomImage style={styles.LockImage} source={images['image_padlock']} />}
               <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
                 {`${customProps.buttonText} `}
               </Text>

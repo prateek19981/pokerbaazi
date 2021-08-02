@@ -8,6 +8,7 @@ const assets = {
   sitAndGo: images['image_sit_and_go'],
   nps: images['image_nps'],
   privatTables: images['image_private_tables'],
+  practiceGames: images['image_practice_games'],
 }
 
 export default assets

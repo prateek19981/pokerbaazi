@@ -419,6 +419,8 @@ export const images = {
   'image_winner_top_glow': getSource(require('../screens/poker-table-view/blocks/block-winner/assets/winner-top-glow.png')),
   'image_cash_games': getSource(require('../screens/lobby-home/components/main-card/assets/cash-games/cash-games.png')),
   'image_private_tables': getSource(require('../screens/lobby-home/components/main-card/assets/private-tables/private-tables-friends.png')),
+  'image_practice_games': getSource(require('../screens/lobby-home/components/main-card/assets/practice-games/practice-games.png')),
+  'image_padlock': getSource(require('../screens/lobby-home/components/main-card/assets/padlock/padlock.png')),
   'image_flare_image': getSource(require('../screens/lobby-home/components/main-card/assets/icons/flare-image.png')),
   'image_freerolls': getSource(require('../screens/lobby-home/components/main-card/assets/freerolls/freerolls.png')),
   'image_open_face': getSource(require('../screens/lobby-home/components/main-card/assets/open-face/open-face.png')),

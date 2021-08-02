@@ -239,4 +239,11 @@ export const styles = StyleSheet.create({
   SvgIconWhite: {
     color: colors.palette.white,
   } as ViewStyle,
+
+  LockImage: {
+    width: 16,
+    height: 16,
+    resizeMode: 'cover',
+    marginRight: 10,
+  } as ImageStyle,
 })
