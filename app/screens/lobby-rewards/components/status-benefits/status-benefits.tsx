@@ -9,7 +9,7 @@ import {
   EarnDiamondWinRewardCard,
   ExclusiveBenefitsCard,
   ExclusiveWeeklyBonusCard,
-  LevelUpgradeMaintainanceCard,
+  LevelUpgradeMaintenanceCard,
   MemberShipStatusCard,
   PowerUpsCard,
   TournamentFeeWaiverCard,
@@ -39,13 +39,13 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
 
   const [powerUpData, setPowerUpData] = useState({})
   const [membershipInfo, setMembershipInfo] = useState({})
-  const [maintainanceInfo, setMaintainanceInfo] = useState({})
+  const [maintenanceInfo, setMaintenanceInfo] = useState({})
   const [nextLevelInfo, setNextLevelInfo] = useState({})
-  const [exclusiveBenifits, setExclusiveBenifits] = useState([])
+  const [exclusiveBenefits, setExclusiveBenefits] = useState([])
   const [isLoading, setIsLoading] = useState(false)
   const [rewardsFeatureProduct, setRewardsFeatureProduct] = useState([])
   const [weeklyBonus, setWeeklyBonus] = useState({})
-  const [tournamentDetail, setTournamentDetail] = useState({})
+  const [tournamentDetail, setTournamentDetail] = useState(null)
 
   const getStatusBenefitData = async () => {
     await fetchRewardsStatusBenefitData(screenId)
@@ -53,7 +53,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }
 
   const getData = async() => {
-    await setIsLoading(true)
+    setIsLoading(true)
     await getStatusBenefitData()
     setIsLoading(false)
   }
@@ -83,9 +83,9 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
       />
     </View>,
     4: <Spacer />,
-    5: <LevelUpgradeMaintainanceCard
+    5: <LevelUpgradeMaintenanceCard
       nextLevelInfo={nextLevelInfo}
-      maintainanceInfo={maintainanceInfo}
+      maintenanceInfo={maintenanceInfo}
       membershipInfo={membershipInfo || {} }
     />,
     6: <Spacer />,
@@ -96,9 +96,9 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     11: <PowerUpsCard data={powerUpData} />,
     12: <Spacer />,
     13: <TournamentFeeWaiverCard
-      tournamentBenefitsEligibility={tournamentDetail.tournamentBenefitsEligibility ? tournamentDetail.tournamentBenefitsEligibility : {} }
-      tournamentBenefits={tournamentDetail.tournamentBenefits ? tournamentDetail.tournamentBenefits : {}}
-      tournamentFeesCashbackEarned={tournamentDetail.tournamentFeesCashbackEarned ? tournamentDetail.tournamentFeesCashbackEarned : 0}
+      tournamentBenefitsEligibility={tournamentDetail?.tournamentBenefitsEligibility ? tournamentDetail?.tournamentBenefitsEligibility : {} }
+      tournamentBenefits={tournamentDetail?.tournamentBenefits ? tournamentDetail?.tournamentBenefits : {}}
+      tournamentFeesCashbackEarned={tournamentDetail?.tournamentFeesCashbackEarned ? tournamentDetail?.tournamentFeesCashbackEarned : 0}
     />,
     14: <Spacer />,
     15: <View style={styles.AllTearBenefitsButtonContainer}>
@@ -111,7 +111,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
       />
     </View>,
     16: <Spacer />,
-    17: <ExclusiveBenefitsCard benefits={exclusiveBenifits} />,
+    17: <ExclusiveBenefitsCard benefits={exclusiveBenefits} />,
     18: <Spacer />,
     19: <View style={styles.AllTearBenefitsButtonContainer}>
       <Button
@@ -124,7 +124,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     </View>
   }
 
-  const renderItem = ({ item, index }) => renderComponent[item]
+  const renderItem = ({ item }) => renderComponent[item]
 
   const formatData = (data) => {
     const {
@@ -143,9 +143,9 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     } = data
     setPowerUpData(powerUps)
     setMembershipInfo({ currentLevel, name: `${firstName} ${lastName}` })
-    setMaintainanceInfo(maintenance || {})
+    setMaintenanceInfo(maintenance || {})
     setNextLevelInfo(nextLevel || {})
-    setExclusiveBenifits(exclusiveBenefitsBottom || [])
+    setExclusiveBenefits(exclusiveBenefitsBottom || [])
     setBalance(diamondBalance)
     setWeeklyBonus(weeklyTarget)
     setTournamentDetail({ tournamentBenefitsEligibility, tournamentBenefits, tournamentFeesCashbackEarned })

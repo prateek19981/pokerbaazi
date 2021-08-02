@@ -20,9 +20,11 @@ import { styles } from '../store/store.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import TopArrow from '../status-benefits/assets/top-arrow.svg'
 import { Sentry } from '@services'
+import { TabNames } from '@constants'
 
 export interface StoreProps {
   onClaim: (modalData, modalType) => void
+  activeTab: string
 }
 
 const ITEM_HEIGHT = 94
@@ -39,19 +41,21 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const viewShotRef = useRef(null)
   const filterRef = useRef({ selectedFilter: 'all' }).current
 
-  const { onClaim } = props
+  const { onClaim, activeTab } = props
   const rootStore = useStores()
 
   const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenefitData } = rootStore.MyRewardStore
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
-      await fetchRewardsStoreCategories(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (activeTab === TabNames.STORE && isLoading) {
+      (async () => {
+        setIsLoading(true)
+        await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
+        await fetchRewardsStoreCategories(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [activeTab])
 
   const onRefresh = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return
