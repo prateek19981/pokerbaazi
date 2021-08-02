@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
 import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams, addLoginEvent, getAvatarIcon } from '@utils'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 
@@ -106,7 +106,7 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
-                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenNotPresent' })
+                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenNotPresent' }, { priority: ToasterPriority.HIGH })
               }
             }
 
@@ -162,7 +162,7 @@ const authSessionActions = (self) => ({
                 yield signOutFirebase()
                 yield self.clearUserSession()
 
-                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.lobbyConnectionFailed' })
+                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.lobbyConnectionFailed' }, { priority: ToasterPriority.HIGH })
                 return false
               }
 
@@ -182,7 +182,7 @@ const authSessionActions = (self) => ({
                 yield self.reset(true, false)
                 yield signOutFirebase()
                 yield self.clearUserSession()
-                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getUserInfoFailed' })
+                self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getUserInfoFailed' }, { priority: ToasterPriority.HIGH })
                 return false
               }
 
@@ -204,11 +204,11 @@ const authSessionActions = (self) => ({
             Sentry.log(`Get game token failed :${error}`)
             if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
-              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' })
+              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' }, { priority: ToasterPriority.HIGH })
             } else if (!Device.isRelease && error.message) {
-              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error.message }, { translate: false, duration: SnackbarDuration.LONG })
+              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error.message }, { translate: false, duration: SnackbarDuration.LONG, priority: ToasterPriority.HIGH })
             } else {
-              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenFailed' })
+              self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenFailed' }, { priority: ToasterPriority.HIGH })
             }
             yield self.clearUserSession()
             yield self.reset(true, false)
@@ -287,7 +287,7 @@ const authSessionActions = (self) => ({
       Sentry.log(`get firebase idToken failed :${error}`)
       if (error?.code === 'auth/user-token-expired') {
         // Token expired/invalidated from backend, showing custom message
-        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' })
+        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' }, { priority: ToasterPriority.HIGH })
         yield self.clearUserSession()
         yield self.reset(true, false)
         yield signOutFirebase()

@@ -3,7 +3,7 @@ import { PHONE_NOT_VERIFIED } from '../../services/firebase-oauth/oauth-errors/e
 import { useSignInOTP } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { countryCode, FlowType, getMessage, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
@@ -17,10 +17,10 @@ export const useLoginMobile = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please login with credential once" }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please login with credential once" }, { translate: false, priority: ToasterPriority.HIGH })
         navigation.navigate('GuestLoginCredentials')
       } else {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
       }
     }
     setLoading(false)

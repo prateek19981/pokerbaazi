@@ -1,6 +1,8 @@
 import { types } from 'mobx-state-tree'
 import { translate } from '@translate'
-import { SnackbarDuration } from '@constants'
+import { SnackbarDuration, ToasterPriority } from '@constants'
+import { withRootStore } from '@models'
+import { Device } from '@utils'
 
 function generateID() {
   let first: any = (Math.random() * 46656) | 0
@@ -55,7 +57,9 @@ interface SnackbarOptions {
 }
 
 const ToasterStore = types
-  .model('ToasterStore').volatile(self => ({
+  .model('ToasterStore')
+  .extend(withRootStore)
+  .volatile(self => ({
     snackbars: [],
     dialogs: []
   }))
@@ -93,6 +97,10 @@ const ToasterStore = types
     const showSnackbar = (data: SnackbarData, option: SnackbarOptions = {}) => {
       let { status, error, dynamicValues = {} } = data
       const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
+      const stack = self.rootStore.NavigationState?.state?.routeNames
+      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+        return null
+      }
       if (error) {
         if (translate) {
           error = getTranslation(error)
@@ -105,6 +113,10 @@ const ToasterStore = types
     const showDialog = (data: DialogData, option: DialogOptions = {}) => {
       let { header, message, status, note, buttons, style = {}, dynamicValues = {} } = data || {}
       const { translate = true, priority = '' } = option || {}
+      const stack = self.rootStore.NavigationState?.state?.routeNames
+      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+        return null
+      }
       if (message) {
         if (translate) {
           header = getTranslation(header)

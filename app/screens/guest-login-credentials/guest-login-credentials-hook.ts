@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { addLoginEvent, FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
 import { PASSWORD_EXPIRED, PHONE_NOT_VERIFIED } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
@@ -53,7 +53,7 @@ export const useLoginCredentials = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please verify once." }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Phone number is not verified, Please verify once." }, { translate: false, priority: ToasterPriority.HIGH })
         const activateCreds: ActivateLegacy = {
           'key_type': creds.key_type,
           'userKey': creds.userKey,
@@ -61,10 +61,10 @@ export const useLoginCredentials = () => {
         }
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
       } else if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: "Password is expired, Please change your password." }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: "Password is expired, Please change your password." }, { translate: false, priority: ToasterPriority.HIGH })
         navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
       } else {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
       }
     }
     setLoading(false)

@@ -16,7 +16,7 @@ import {
   MfaType,
 } from '@utils'
 import { useEffect, useState } from 'react'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
@@ -111,16 +111,16 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
     if (apiError) {
       if (apiError?.errCode && apiError.errCode === MFA_FAILED.errCode) {
         // Invalid OTP entered
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (apiError?.errCode && apiError.errCode === 422124) {
         // Otp expired
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' }, { priority: ToasterPriority.HIGH })
       } else if (apiError?.errCode && apiError.errCode === 422123) {
         // Otp verification exceeded
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' }, { priority: ToasterPriority.HIGH })
       } else {
         // Show error message and redirect back user to parent screen
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
         navigation.goBack()
       }
     }

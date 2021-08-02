@@ -3,7 +3,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { getMessage } from '@utils'
 import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { useUpdatePassword } from '../../services/firebase-oauth/react-hooks/update-password'
 
 export const useUpdateExpiredPassword = () => {
@@ -22,7 +22,7 @@ export const useUpdateExpiredPassword = () => {
           navigation.navigate('GuestResetPasswordSuccess')
           if (!unmounted) setLoading(false)
         } else {
-          showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'Password update failed, Server error' }, { translate: false })
+          showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'Password update failed, Server error' }, { translate: false, priority: ToasterPriority.HIGH })
         }
       }
     })()
@@ -32,9 +32,9 @@ export const useUpdateExpiredPassword = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === INVALID_CREDENTIALS.errCode) {
-        showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'Invalid current password' }, { translate: false })
+        showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'Invalid current password' }, { translate: false, priority: ToasterPriority.HIGH })
       } else {
-        showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
       }
     }
     setLoading(false)

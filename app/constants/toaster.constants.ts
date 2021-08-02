@@ -21,6 +21,12 @@ export enum SnackbarStatus {
   FAILURE = 'failure',
 }
 
+export enum ToasterPriority {
+  HIGH = 'high',
+  LOW = 'low',
+  MEDIUM = 'medium'
+}
+
 /**
  * Different dialog variants
  * */

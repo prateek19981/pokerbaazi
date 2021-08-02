@@ -3,7 +3,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { getMessage, getSignInParams } from '@utils'
 import { INVALID_CREDENTIALS } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { useForgetPassword } from '../../services/firebase-oauth/react-hooks/forget-password'
 import { translate } from '@translate'
 
@@ -23,7 +23,7 @@ export const useResetPassword = () => {
           navigation.navigate('GuestResetPasswordSuccess')
           if (!unmounted) setLoading(false)
         } else {
-          showSnackbar({ status: SnackbarStatus.ERROR, error: 'Password reset failed, Server error' }, { translate: false })
+          showSnackbar({ status: SnackbarStatus.ERROR, error: 'Password reset failed, Server error' }, { translate: false, priority: ToasterPriority.HIGH })
         }
       }
     })()
@@ -33,13 +33,13 @@ export const useResetPassword = () => {
   useEffect(() => {
     if (apiError) {
       if ('errCode' in apiError && apiError.errCode === INVALID_CREDENTIALS.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'Invalid current password' }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'Invalid current password' }, { translate: false, priority: ToasterPriority.HIGH })
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' }, { priority: ToasterPriority.HIGH })
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' }, { priority: ToasterPriority.HIGH })
       } else {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false })
+        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
       }
     }
     setLoading(false)
