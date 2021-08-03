@@ -315,7 +315,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 />
               </>
             ) : null}
-            <CardView style={[styles.MainCardView, { marginBottom: 16 }]}>
+            <CardView style={[styles.MainCardView, { marginBottom: 16, marginTop: featuredPromoCards?.length ? 0 : 16 }]}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
                 <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
