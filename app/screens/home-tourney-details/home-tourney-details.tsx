@@ -89,13 +89,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, []))
 
-  useEffect(() => {
-    // For immediately showing loader on tourney listing page when going back
-    if (!store.HomeTourneysListStore.showTourneyLoader && tourneyStatus !== null) {
-      store.HomeTourneysListStore.setShowTourneyLoader(true)
-    }
-  }, [tourneyStatus])
-
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
     commonModal.current && commonModal.current.hide()

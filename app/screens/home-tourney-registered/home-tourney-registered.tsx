@@ -31,7 +31,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const lobbyType = props.route.params.lobbyType
   const store = useStores()
   const isSng = lobbyType === LOBBY_TYPE.SNG
-  const { isRegisteredTourneyLoading, registeredTourneyList, showTourneyLoader } = store.HomeTourneysListStore
+  const { isRegisteredTourneyLoading, registeredTourneyList } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -46,13 +46,6 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
     await fetchRegisteredTourneyList()
     setRefreshing(false)
   }
-
-  useEffect(() => {
-    // For immediately showing loader on tourney listing page when going back
-    if (!showTourneyLoader && isMount) {
-      store.HomeTourneysListStore.setShowTourneyLoader(true)
-    }
-  }, [isMount])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
