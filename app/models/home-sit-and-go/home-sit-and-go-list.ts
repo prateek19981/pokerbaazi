@@ -10,9 +10,7 @@ export const HomeSitAndGoListModel = types
   .extend(withEnvironment)
   .volatile(() => ({
     list: [],
-    isLoading: true,
     isFailed: false,
-    showSngLoader: true,
   }))
   .views(self => ({
     get filteredList() {
@@ -22,25 +20,18 @@ export const HomeSitAndGoListModel = types
   .actions(self => ({
     setList: list => {
       self.list = list
-      self.isLoading = false
     },
 
     clearList: () => {
       self.list = []
     },
-
-    setShowSngLoader: (value: boolean) => {
-      if (self.showSngLoader !== value) self.showSngLoader = value
-    },
   }))
   .actions(self => ({
     fetchSngList: flow(function*(lobbyType: number) {
-      self.isLoading = true
       self.isFailed = false
       try {
         const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
         if (response && response.success) {
-          self.isLoading = false
           self.setList(response.list)
         } else {
           self.isFailed = true

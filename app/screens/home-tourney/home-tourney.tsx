@@ -69,14 +69,17 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList, showTourneyLoader } = store.HomeTourneysListStore
+  const { isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const unsubscribeVibration = useRef(null)
 
   const fetchTourneyList = useRef(async() => {
+    if (!isRefreshing) setIsLoading(true)
     await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
+    if (isLoading) setIsLoading(false)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -108,7 +111,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
         await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
-        store.HomeTourneysListStore.setShowTourneyLoader(false)
+        setIsLoading(false)
         unsubscribeVibration.current = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
         })
@@ -117,7 +120,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (!showTourneyLoader && store.isLobbyConnected) { await getTourneyList() } })()
+    (async () => { if (store.isLobbyConnected) { await getTourneyList() } })()
   }, [store.isLobbyConnected])
 
   useEffect(() => {
@@ -219,7 +222,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                   tourneyList={tab.list}
                   onRefresh={getTourneyList}
                   isRefreshing={isRefreshing}
-                  isPlaceholderVisible={showTourneyLoader || isLoading}
+                  isPlaceholderVisible={isLoading}
                 />
             }
           </>

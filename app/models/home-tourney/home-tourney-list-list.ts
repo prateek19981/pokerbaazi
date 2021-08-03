@@ -15,11 +15,9 @@ export const HomeTourneyListModel = types
   .volatile(() => ({
     list: [],
     registeredTourneyList: [],
-    isLoading: false,
     isFailed: false,
     isRegisteredTourneyLoading: false,
     isRegisteredTourneyTimeout: false,
-    showTourneyLoader: true,
   }))
   .views(self => ({
     get rtList() {
@@ -72,18 +70,12 @@ export const HomeTourneyListModel = types
       self.registeredTourneyList = []
     },
 
-    setShowTourneyLoader: (value: boolean) => {
-      if (self.showTourneyLoader !== value) self.showTourneyLoader = value
-    },
-
   }))
   .actions(self => ({
     fetchTourneys: flow(function*(lobbyType: number) {
-      self.isLoading = true
       self.isFailed = false
       const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
       if (response && response.success) {
-        self.isLoading = false
         self.setList(response.list)
       } else {
         self.isFailed = true

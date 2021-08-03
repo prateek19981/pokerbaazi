@@ -64,22 +64,20 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, filteredList, setShowSngLoader, showSngLoader, filterDetails } = store.HomeSitAndGoListStore
+  const { isFailed, filteredList, filterDetails } = store.HomeSitAndGoListStore
   const sngBanners = store?.AppConfigStore?.sitAndGoList
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const self = useRef({
-    isLoading,
-    isRefreshing,
     unsubscribeVibration: null,
   }).current
 
-  self.isLoading = isLoading
-  self.isRefreshing = isRefreshing
-
   const fetchData = useRef(async() => {
+    if (!isRefreshing) setIsLoading(true)
     await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
+    if (isLoading) setIsLoading(false)
   }).current
 
   const getTourneyList = useRef(async () => {
@@ -111,7 +109,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
         await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
-        setShowSngLoader(false)
+        setIsLoading(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', () => {
           store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
         })
@@ -120,7 +118,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (!showSngLoader && store.isLobbyConnected) { await getTourneyList() } })()
+    (async () => { if (store.isLobbyConnected) { await getTourneyList() } })()
   }, [store.isLobbyConnected])
 
   useEffect(() => {
@@ -203,7 +201,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
             list={filteredList}
             onRefresh={getTourneyList}
             isRefreshing={isRefreshing}
-            isPlaceholderVisible={showSngLoader || isLoading}
+            isPlaceholderVisible={isLoading}
           />}
       </>
     </View>
