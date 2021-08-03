@@ -88,7 +88,8 @@ const PaymentStore = types
     availableApps: null,
     lastTransaction: {},
     appliedDepositCode: null,
-    amountSuggestions: [{ "amount": 1000 }, { "amount": 3000 }, { "amount": 5000 }]
+    amountSuggestions: [{ "amount": 1000 }, { "amount": 3000 }, { "amount": 5000 }],
+    bannedStates: ''
   }))
   .actions((self) => {
 
@@ -408,6 +409,30 @@ const PaymentStore = types
       }
     })
 
+    const setError = (screenId: string, error: string, dynamicValues = {}) => {
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error }, dynamicValues)
+    }
+
+    const updateMessage = (data) => {
+      return data
+    }
+    const getBannedStates = flow(function* (screenId: string) {
+      try {
+        const result = yield Api.getBannedStates()
+        const { banned_states: bannedStates = [] } = result?.msg?.response?.data || {}
+        let states = (bannedStates || []).map((item) => (item.name))
+        const length = states.length
+        if (states.length > 1) {
+          states[length - 2] = states[length - 2] + ' or ' + states[length - 1]
+          states.pop()
+        }
+        states = states.join(", ")
+        self.bannedStates = states
+      } catch (e) {
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.fetchAddCashAmountSuggestionsFailed' })
+      }
+    })
+
     const fetchPaymentStatus = flow(function* (screenId: string) {
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
@@ -438,7 +463,8 @@ const PaymentStore = types
       updateTransactionId,
       updateAvailableApps,
       clearLastTransaction,
-      getAddCashAmountSuggestions
+      getAddCashAmountSuggestions,
+      getBannedStates
     }
   })
 

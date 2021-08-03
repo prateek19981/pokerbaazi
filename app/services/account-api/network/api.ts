@@ -87,6 +87,7 @@ import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
 import { PostMyRewardsAddressAdd } from '../api-invokes/post-my-rewards-address-add'
 import { PostMyRewardsAddressDelete } from '../api-invokes/post-my-rewards-address-delete'
 import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-address-update'
+import { GetBannedStates } from '../api-invokes/get-banned-states'
 
 /**
  * Manages all requests to the API.
@@ -718,5 +719,12 @@ export class Api {
    */
   static async getAddCashAmountSuggestions() {
     return new GetAmountSuggestions().invoke()
+  }
+
+  /**
+   * get banned states
+   */
+  static async getBannedStates() {
+    return new GetBannedStates().invoke()
   }
 }
