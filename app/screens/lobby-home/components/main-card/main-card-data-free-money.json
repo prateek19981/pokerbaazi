@@ -1,7 +1,7 @@
 {
   "practice-games": {
     "titleOne": "Free",
-    "titleTwo": " Games",
+    "titleTwo": " Poker Games",
     "imageSrc": "PracticeGames",
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
@@ -12,13 +12,13 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Freerolls: Poker games that test your skills with zero buy-in tournaments with a guaranteed real money prize-pool credited as RCB. \n\nPractice Zone: Use your practice chips to play at a practice table and try out new strategies.",
-    "helperText": "Tournaments running",
-    "helperText2": "84"
+    "tooolTipText": "Select your game format, stakes and buy-in.\n\nSit at the table with your chip stack and start playing virtual poker with players around the country.",
+    "helperText": "Select your stakes",
+    "helperText2": "& start playing"
   },
   "cash-games": {
-    "titleOne": "Cash",
-    "titleTwo": " Games",
+    "titleOne": "Real",
+    "titleTwo": " Cash Tables",
     "imageSrc": "CashGames",
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
@@ -29,9 +29,9 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Poker games played with a minimum buy-in but not a pre-determined fixed amount. Players start with a chip stack equal to their buy-in amount. Players compete to win other players' chips.",
-    "helperText": "Now playing",
-    "helperText2": "652"
+    "tooolTipText": "Head to tables that are the real deal. Win real cash that you can withdraw straight to your account. \n\n Visit www.pokerbaazi.com to download our full version.",
+    "helperText": "Select your stakes",
+    "helperText2": "& start playing"
   },
   "tournaments": {
     "titleOne": "Tour",
