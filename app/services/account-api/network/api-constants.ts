@@ -96,7 +96,6 @@ export const API_PATH = {
   DEPOSIT_PAYMENT: '/user/payment/deposit',
   CHANGE_WITHDRAW_CHECK: '/user/payment/withdraw-check',
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
-  RETRIEVE_BANNED_STATES: '/state',
 }
 
 // Axios config

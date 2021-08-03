@@ -84,7 +84,6 @@ import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewar
 import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
 import { GetMyRewardsAddressList } from '../api-invokes/get-my-rewards-address-list'
 import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
-import { GetBannedStates } from '../api-invokes/get-banned-states'
 
 /**
  * Manages all requests to the API.
@@ -695,12 +694,5 @@ export class Api {
    */
   static async getAddCashAmountSuggestions() {
     return new GetAmountSuggestions().invoke()
-  }
-
-  /**
-   * get banned states
-   */
-  static async getBannedStates() {
-    return new GetBannedStates().invoke()
   }
 }
