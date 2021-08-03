@@ -376,7 +376,6 @@ const PokerModalBuyInComponent = memo(
                   }}
                   style={styles.AddCashErrorButton}
                 >
-                  <Text style={styles.AddCashButtonText}>ADD CASH</Text>
                   <Text style={styles.AddCashButtonText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
                 </TouchableOpacity>
               </View>

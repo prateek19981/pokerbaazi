@@ -508,7 +508,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </ScrollView>
       <Divider style={styles.Divider} />
       {
-        Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
+        !Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>
