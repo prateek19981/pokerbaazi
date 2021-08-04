@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-08-04T04:22:19.247Z",
+    "version": "2.0.447+release.soft.force",
+    "changes": [
+      "UI fixes for lobby and game table menus"
+    ]
+  },
+  {
     "time": "2021-08-03T16:21:11.665Z",
     "version": "2.0.446+staging-prod.soft.force",
     "changes": [
