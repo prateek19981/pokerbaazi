@@ -35,10 +35,10 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
   if (Device.isFree) {
     const practiceGamesFreeBanners = store?.AppConfigStore?.freerRollList
     return (
-      <View>
+      <>
         {practiceGamesFreeBanners && <TinyCarousel tournamentBanners={practiceGamesFreeBanners} />}
-        <FreerollsGamesList route={{ params: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from, showBanners: false } }}/>
-      </View>
+        <FreerollsGamesList showBanners={false} route={{ params: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } }}/>
+      </>
     )
 
   } else {
