@@ -1,7 +1,7 @@
 import { useCallback, useRef, useEffect } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'

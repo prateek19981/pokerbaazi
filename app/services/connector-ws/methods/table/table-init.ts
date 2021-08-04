@@ -169,7 +169,23 @@ function getUserNotesInfo(this: TableConnector, response: any) {
       })
     }
   }
+  return result
+}
 
+function getUserNotes(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = {}
+
+  if (source.players) {
+    const players: any = Object.values(source.players)
+    for (const player of players) {
+      result[this.parseInt(player.userId)] = {
+        userId: this.parseInt(player.userId),
+        color: this.decodeBase64(this.parseString(player.color)),
+        message: this.decodeBase64(this.parseString(player.message))
+      }
+    }
+  }
   return result
 }
 
@@ -705,6 +721,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const gamePotsRit = getSplitPotsRitInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
+  const allUserNotes = getUserNotes.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
@@ -724,7 +741,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const extraTimeSeat = getExtraTimer.call(this, response)
   const sngDetail = getSitAndGoDetails.call(this, response)
   const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
-
   const { isFolded, isSitOut } = getUserStateInfo.call(this, response)
 
   const {
@@ -859,6 +875,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   timerDetails.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
+  this.fireDataEvent('table-update-user-notes', allUserNotes)
 
   // Animation events
   this.fireAnimationEvent('table-init', gameState)

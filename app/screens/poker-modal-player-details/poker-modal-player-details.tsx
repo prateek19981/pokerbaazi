@@ -11,6 +11,7 @@ import Preset from './poker-modal-player-details.presets'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 import { convertNumberToCommasKLC } from '@utils'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const colorLiterals = [
   colors.palette.white,
@@ -95,6 +96,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const editNotesEnabled = useRef(true)
   const lottiesRef = useRef([]).current
   const commonModal = useRef(null)
+  const { playerUserNotes } = useGameState()
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -191,19 +193,25 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }).current
 
   const getPlayerNote = useCallback(() => {
-    const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: [] }
-    const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
-    const { userId } = userInfo
+    // const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: [] }
+    // const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
+    // const { userId } = userInfo
+    //
+    // if (userNotes && userNotes.length && userId) {
+    //   const playerNote = userNotes.find(playerNote => playerNote.userId === userId)
+    //   const { message = '', color = colorLiterals[0] } = playerNote || { }
+    //   initialPlayerNote.current = message || ''
+    //   setPlayerNote(message)
+    //   setColorActive(color ? colorLiterals.findIndex(cl => color === cl) : 0)
+    // } else {
+    //   setPlayerNote('')
+    // }
+    const note = playerUserNotes[currentUserId.current]
+    const { message = '', color = colorLiterals[0] } = note || {}
+    initialPlayerNote.current = message || ''
+    setPlayerNote(message)
+    setColorActive(color ? colorLiterals.findIndex(cl => color === cl) : 0)
 
-    if (userNotes && userNotes.length && userId) {
-      const playerNote = userNotes.find(playerNote => playerNote.userId === userId)
-      const { message = '', color = colorLiterals[0] } = playerNote || { }
-      initialPlayerNote.current = message || ''
-      setPlayerNote(message)
-      setColorActive(color ? colorLiterals.findIndex(cl => color === cl) : 0)
-    } else {
-      setPlayerNote('')
-    }
   }, [])
 
   const emojiHandler = useCallback(async (emojiId) => {
