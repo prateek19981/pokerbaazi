@@ -82,6 +82,7 @@ import { GetTdsCertificate } from '../api-invokes/tds-certificate'
 import { GetMyRewardStatusBenefitData } from '../api-invokes/get-my-reward-status-benifit-data'
 import { GetMyRewardsStoreAddressModalStates } from '../api-invokes/get-my-rewards-store-address-modal-states'
 import { GetMyRewardExclusiveProductsData } from '../api-invokes/get-my-reward-exclusive-products'
+import { RedeemGiftCard } from '../api-invokes/redeem-gift-card'
 import { GetMyRewardsAddressList } from '../api-invokes/get-my-rewards-address-list'
 import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
 import { PostMyRewardsAddressAdd } from '../api-invokes/post-my-rewards-address-add'
@@ -718,5 +719,12 @@ export class Api {
    */
   static async getAddCashAmountSuggestions() {
     return new GetAmountSuggestions().invoke()
+  }
+
+  /**
+   * Redeem Gift Card
+   */
+  static async redeemGiftCard(payload) {
+    return new RedeemGiftCard().invoke(payload)
   }
 }

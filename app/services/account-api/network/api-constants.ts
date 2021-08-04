@@ -86,6 +86,7 @@ export const API_PATH = {
   RETRIEVE_COINS_SUMMARY: '/user/coin',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
+  REDEEM_GIFT_CARD: '/user/voucher/redeem',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',

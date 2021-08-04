@@ -81,6 +81,8 @@ export * from './cashier-upi-list/cashier-upi-list'
 export * from './cashier-coin-summary/cashier-coin-enquiry'
 export * from './cashier-commission/cashier-commission'
 export * from './cashier-tds-certificate/cashier-tds-certificate'
+export * from './cashier-gift-card/cashier-gift-card'
+export * from './cashier-gift-card-status/cashier-gift-card-status'
 
 export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'
