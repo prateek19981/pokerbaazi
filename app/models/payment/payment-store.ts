@@ -88,7 +88,7 @@ const PaymentStore = types
     availableApps: null,
     lastTransaction: {},
     appliedDepositCode: null,
-    amountSuggestions: [{ "amount": 1000 }, { "amount": 3000 }, { "amount": 5000 }]
+    amountSuggestions: null
   }))
   .actions((self) => {
 
@@ -408,6 +408,14 @@ const PaymentStore = types
       }
     })
 
+    const setError = (screenId: string, error: string, dynamicValues = {}) => {
+      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error }, dynamicValues)
+    }
+
+    const updateMessage = (data) => {
+      return data
+    }
+
     const fetchPaymentStatus = flow(function* (screenId: string) {
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
@@ -438,7 +446,7 @@ const PaymentStore = types
       updateTransactionId,
       updateAvailableApps,
       clearLastTransaction,
-      getAddCashAmountSuggestions
+      getAddCashAmountSuggestions,
     }
   })
 

@@ -32,8 +32,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     minDepositForAppliedCode,
     lastTransaction,
     getAddCashAmountSuggestions,
-    amountSuggestions
+    amountSuggestions,
   } = store.PaymentStore
+  const { bannedState, suggestedAddCashAmounts } = store.AppStaticConfigStore
   const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { allPromoCards } = store.PromoCardStore
@@ -69,6 +70,16 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       store.PaymentStore.updateAppliedDepositCode(null)
     }
   }, [couponApplied])
+
+  const getBannedStateText = () => {
+    const states = [...bannedState]
+    const length = states.length
+    if (states.length > 1) {
+      states[length - 2] = states[length - 2] + ' or ' + states[length - 1]
+      states.pop()
+    }
+    return states.join(", ")
+  }
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
@@ -141,16 +152,16 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         <View style={styles.SeparatorView} />
 
         <View style={styles.AddDefaultMoneyContainer}>
-          {amountSuggestions.map((item, index) => {
+          {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => {
             return (
               <TouchableOpacity
                 key={index}
                 activeOpacity={0.6}
-                onPress={() => pushDefaultValue(String(item.amount))}
+                onPress={() => pushDefaultValue(String(item.amount || item))}
                 style={styles.AddDefaultMoneyView}
               >
                 <Text style={styles.AddDefaultMoneyText}>
-                  {'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}
+                  {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
                 </Text>
               </TouchableOpacity>
             )
@@ -167,7 +178,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
         <Text style={styles.DescriptiveText}>
           To play In PokerBaazi, you need to be 18 years or above, and not a resident of
-          <Text style={styles.DescriptiveRedText}> Odisha, Tamilnadu, Andhra Pradesh, Telangana, Assam or Gujarat</Text>
+          <Text style={styles.DescriptiveRedText}> {getBannedStateText()}</Text>
         </Text>
       </CardView>
     )
@@ -304,7 +315,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 />
               </>
             ) : null}
-            <CardView style={[styles.MainCardView, { marginBottom: 16 }]}>
+            <CardView style={[styles.MainCardView, { marginBottom: 16, marginTop: featuredPromoCards?.length ? 0 : 16 }]}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
                 <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>

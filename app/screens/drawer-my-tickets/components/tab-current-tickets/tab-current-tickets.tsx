@@ -20,14 +20,6 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   const { tournaments, totalCurrentRecords, getUserTickets, resetData, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
-  const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysListStore
-
-  useEffect(() => {
-    // For immediately showing loader on tourney listing page when going back
-    if (!showTourneyLoader && !isLoading) {
-      setShowTourneyLoader(true)
-    }
-  }, [isLoading])
 
   const fetch = useCallback(async (tab = 'upcoming', offset = 0) => {
     await getUserTickets(screenId, tab, offset)

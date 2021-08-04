@@ -1,5 +1,56 @@
 [
   {
+    "time": "2021-08-04T04:22:19.247Z",
+    "version": "2.0.447+release.soft.force",
+    "changes": [
+      "UI fixes for lobby and game table menus"
+    ]
+  },
+  {
+    "time": "2021-08-03T16:21:11.665Z",
+    "version": "2.0.446+staging-prod.soft.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-03T16:02:45.401Z",
+    "version": "2.0.445+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-03T12:37:18.124Z",
+    "version": "2.0.444+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-03T12:26:49.648Z",
+    "version": "2.0.443+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-03T11:49:14.042Z",
+    "version": "2.0.442+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-03T08:47:59.416Z",
+    "version": "2.0.441+staging-test.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.441.apk"
+  },
+  {
     "time": "2021-08-03T04:16:32.782Z",
     "version": "2.0.440+staging-test.hard",
     "changes": [

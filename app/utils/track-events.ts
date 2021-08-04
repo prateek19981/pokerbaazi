@@ -229,8 +229,9 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     // eslint-disable-next-line @typescript-eslint/camelcase
     $desktop_url: desktopUrl
   }
-  branchUniversalObject.generateShortUrl(linkProperties, controlParams)
-  return { branchUniversalObject }
+  // generateShortUrl is defined as void but it is returning URL object
+  const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
+  return { branchUniversalObject, url }
 }
 
 export const initBranch = async (navigation, isLoggedIn) => {
