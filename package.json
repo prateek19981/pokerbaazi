@@ -22,7 +22,7 @@
     "lint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
     "patch": "patch-package",
     "postinstall": "npm-run-all -s solidarity patch hack:* pods jetify",
-    "pods": "npx pod-install",
+    "pods": "cd ios && pod repo update && pod install && cd ..",
     "solidarity": "solidarity",
     "storybook": "start-storybook -p 9001 -c ./storybook",
     "test": "jest --config=./jest.config.js",

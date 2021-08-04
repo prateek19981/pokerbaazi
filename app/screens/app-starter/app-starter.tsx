@@ -60,13 +60,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }), [config])
 
-  // FIXME: Only use ONE animated variable to control all animations:
-  //  - Splash screen logo fade out
-  //  - App update animation
-
-  // App update animation.
-  // const appUpdateMovieValue = useRef(new Animated.Value(0)).current
-
   const [loaded, setLoaded] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [showMaintenanceModal, setShowMaintenanceModal] = useState(true)
