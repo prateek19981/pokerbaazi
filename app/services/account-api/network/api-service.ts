@@ -1,8 +1,7 @@
 import axios from 'axios'
 
 import { config } from '@config'
-import { translate } from '@translate'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 
 import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
@@ -273,7 +272,7 @@ class ApiService {
   }
 
   isUnauthorizedResponse = (res) => {
-    return res.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
+    return res?.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
   };
 
   /**
