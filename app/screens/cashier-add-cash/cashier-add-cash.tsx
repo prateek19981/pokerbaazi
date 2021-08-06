@@ -57,7 +57,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   useEffect(() => {
     (async () => {
       setLoadingStatus(true)
-      // await getAddCashAmountSuggestions(ScreenId)
+      await getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)
     })()
