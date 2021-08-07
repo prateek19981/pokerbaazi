@@ -112,7 +112,8 @@ const UserListComponent = forwardRef(
       isDummyList,
       isErrorUserList,
       selectedCashPromotion,
-      howItWorks
+      howItWorks,
+      updateNote
     } = store.LeaderboardStore
     const cashPromotionType = selectedCashPromotion?.promotionType ?? ''
     const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
@@ -141,9 +142,9 @@ const UserListComponent = forwardRef(
           isImage={true}
           info={
             isActive
-              ? gameType !== 'cash'
+              ? updateNote || (gameType !== 'cash'
                 ? 'Rankings will be updated at 7 AM daily'
-                : 'Rankings will be updated within 20 minutes'
+                : 'Rankings will be updated within 20 minutes')
               : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
           }
           actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
