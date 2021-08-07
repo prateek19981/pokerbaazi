@@ -65,10 +65,14 @@ const execCommand = function(command) {
   })
 }
 
-async function updateAndroidBuildVersionCode() {
+async function updateAndroidBuildVersionCode(newVersion) {
   const versionCodeString = await execCommand(`grep -n "versionCode.toInteger()"  ${buildGradleFile}`)
   const currentVersionCode = +versionCodeString.split(':').reverse()[0]
   await execCommand(`sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`)
+
+  const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
+  const currentVersionName = versionNameString.split(':').reverse()[0].trim()
+  await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
 }
 
 function welcomeUser() {
@@ -201,6 +205,7 @@ async function saveChanges() {
     const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
 
     const isRelease = config.type === 'release'
+    const isHard = config.mode === 'hard'
 
     const deployedVersion =
       (config.version + '+') +
@@ -217,10 +222,12 @@ async function saveChanges() {
       changes: config.changes,
     }
 
-    if (config.mode === 'hard') {
-      const APK_URL = config.type === 'release' ? APK_RELEASE_URL : APK_STAGING_URL
+    if (isHard) {
+      const APK_URL = isRelease ? APK_RELEASE_URL : APK_STAGING_URL
       update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
       update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
+
+      if (isRelease) await updateAndroidBuildVersionCode()
     }
 
     historyFileJson.unshift(update)
@@ -228,8 +235,6 @@ async function saveChanges() {
     await refreshFile(historyFile, historyFileJson)
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
-
-    if (isRelease) await updateAndroidBuildVersionCode()
 
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
