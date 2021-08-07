@@ -28,7 +28,8 @@
     "test": "jest --config=./jest.config.js",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "reset": "./bin/reset.sh",
-    "deploy": "node ./bin/deploy.js"
+    "deploy": "node ./bin/deploy.js",
+    "clean": "./bin/clean.sh"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.15.5",
