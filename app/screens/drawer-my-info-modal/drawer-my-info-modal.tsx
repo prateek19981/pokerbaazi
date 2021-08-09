@@ -26,7 +26,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const authDetails = store.AuthStore
 
   const onBackButtonPress = () => {
-    // goBackRoute && navigation.goBack()
+    goBackRoute && navigation.goBack()
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }
 
