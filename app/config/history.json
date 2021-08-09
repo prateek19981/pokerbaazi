@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-08-09T13:10:42.471Z",
+    "version": "2.0.450+staging-prod.hard",
+    "changes": [
+      "Splash screen updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.450.apk"
+  },
+  {
     "time": "2021-08-09T12:51:37.588Z",
     "version": "2.0.250+staging-prod.hard",
     "changes": [
