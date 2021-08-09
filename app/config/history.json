@@ -1,5 +1,18 @@
 [
   {
+    "time": "2021-08-09T15:41:04.993Z",
+    "version": "2.0.451+release.hard.force",
+    "changes": [
+      "Thank you for making Asian Poker Tournament a great success.\n",
+      "Performance improvements:",
+      "Updates for payment processes to make it more robust and secure.",
+      "App navigation fixes\n",
+      "Don't miss our one of a kind leaderboard LIC where you can win even if you lose"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.451.apk"
+  },
+  {
     "time": "2021-08-09T13:10:42.471Z",
     "version": "2.0.450+staging-prod.hard",
     "changes": [
@@ -7,15 +20,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.450.apk"
-  },
-  {
-    "time": "2021-08-09T12:51:37.588Z",
-    "version": "2.0.250+staging-prod.hard",
-    "changes": [
-      "Splash screen updated"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.250.apk"
   },
   {
     "time": "2021-08-04T04:22:19.247Z",
