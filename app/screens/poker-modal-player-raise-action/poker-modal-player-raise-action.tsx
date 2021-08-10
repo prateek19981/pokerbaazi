@@ -18,7 +18,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const store = useStores()
 
     const isPLO = () => {
-      return (table?.gameId === 2 || table?.gameId === 17)
+      return (table?.gameId === 2 || table?.gameId === 17 || table?.gameId === 20)
     }
 
     const getStatusText = () => {

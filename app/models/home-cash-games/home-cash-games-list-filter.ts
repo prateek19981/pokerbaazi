@@ -91,7 +91,7 @@ export const HomeCashGamesListFilterModel = types
       return (
         (!self.gameTypePlo && !self.gameTypeTexas) ||
         (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
-        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 2))
+        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2))
       )
     },
 
