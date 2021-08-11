@@ -551,7 +551,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         status(time, user.seatId, user.state)
         meta.setName(user.username)
         meta.setBalance(user.stake)
-        meta.setBorderColor(user.userId, userNotes)
+        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
         meta.setAvatar(user.avatarId)
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
@@ -639,7 +639,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (meta) {
           meta.setName(user.username)
           meta.setBalance(user.stake)
-          meta.setBorderColor(user.userId, userNotes)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
           meta.setAvatar(user.avatarId)
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
@@ -664,7 +664,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     const updateBorder = (seatId, params) => {
       const { userId, userNotes } = params
       const meta = metadata[seatId]
-      meta && meta.setBorderColor(userId, userNotes)
+      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes)
     }
 
     useImperativeHandle(ref, () => ({ init, show, hide, status, clean, updateAvatar, balance, updateBorder }))

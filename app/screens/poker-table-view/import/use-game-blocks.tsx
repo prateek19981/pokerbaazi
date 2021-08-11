@@ -31,6 +31,7 @@ export interface BlocksCommonValues{
   values: {
   isTourney: boolean
   currentUserSeated: boolean
+  isAnonymousTable: boolean
   seatsTaken: any[]
   },
   animatedValues: {
@@ -52,7 +53,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     values: {
       isTourney: false,
       currentUserSeated: false,
-      seatsTaken: []
+      seatsTaken: [],
+      isAnonymousTable: false
     },
     animatedValues: {
       isTourney: new Animated.Value(0),
@@ -80,6 +82,12 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     }
   }).current
 
+  const setAnonymousTable = useRef((isAnonymous: boolean) => {
+    if (isAnonymous !== blocksCommonValues.values.isAnonymousTable) {
+      blocksCommonValues.values.isAnonymousTable = isAnonymous
+    }
+  }).current
+
   const blocks = {
     dealCards: useRef(null),
     moveChips: useRef(null),
@@ -99,6 +107,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       current: {
         setCurrentUserSeated,
         setTourney,
+        setAnonymousTable
       }
     },
     bountyChips: useRef(null)
