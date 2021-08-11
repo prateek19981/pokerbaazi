@@ -101,8 +101,6 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
-  console.log(" flatListRef --------------> ", flatListRef)
-
   const Spacer = () => <View style={styles.Spacer} />
 
   const renderComponent = {

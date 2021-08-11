@@ -34,6 +34,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
       return
     }
     onSubmit(modalData.productId)
+    onHideModal()
   }
 
   const getComponent = () => {
