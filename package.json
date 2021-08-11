@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.453+staging-prod.soft",
+  "version": "2.0.454+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npx react-native start --reset-cache",
