@@ -27,7 +27,6 @@ const tabs: any[] = [
 interface LobbyRewardsTopNavigatorProps {
   setDiamondBalance: (balance) => void,
   onClaim: (modalData, modalType) => void,
-  scrollY: Animated.Value,
   route: {
     params: {
       tab?: string
@@ -38,8 +37,7 @@ interface LobbyRewardsTopNavigatorProps {
 }
 
 export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNavigatorProps> = (props) => {
-  const { route, onClaim, setDiamondBalance, scrollY, setActiveTab, activeTab } = props
-  const { tab } = route?.params || {}
+  const { route, onClaim, setDiamondBalance, setActiveTab, activeTab } = props
 
   const [viewHeight, setViewHeight] = useState(Dimensions.get('window').height)
 
@@ -55,7 +53,6 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
         return () => <tab.component
           setBalance={(balance) => setDiamondBalance(balance)}
           onClaim={onClaim}
-          setHeight={(height) => setViewHeight(height)}
         />
       case 'Store':
         return () => <tab.component onClaim={onClaim} />

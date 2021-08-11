@@ -4,7 +4,7 @@ import { observer } from "mobx-react-lite"
 
 import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
 import { colors, Icon } from '@theme'
-import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
+import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
 
 import { CommonStyles, styles } from './lobby-rewards-header.styles'
 import ShareIcon from '../../assets/share.svg'
@@ -46,6 +46,15 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
     store: 'Store'
   }
 
+  const tabsIndexMapping = {
+    "Diamond Rewards": 0,
+    "Claim Prizes": 2,
+    "Weekly Bonus": 3,
+    "Diamond Powerups": 4,
+    "Exclusive Benefits": 5,
+    "Tournament Fee Waiver": 6,
+  }
+
   const formatCarouselData = () => {
     const tempCarouselData = headerCarouselBenefits.map((item, index) => {
       return (
@@ -66,7 +75,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   }, [headerCarouselBenefits])
 
   const renderTinyItem = ({ item }) => {
-    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => setActiveOffsetCard(3)}>
+    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => setActiveOffsetCard(Object.prototype.hasOwnProperty.call(tabsIndexMapping, item.iconName) ? tabsIndexMapping[item.iconName] : 0)}>
       <View style={styles.IconContainer}>
         <CustomImage source={{ uri: item.icon }} style={item.title === 'Monthly Diamonds' ? styles.CarouselImage1 : styles.CarouselImage2} />
       </View>
@@ -110,7 +119,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       <View style={CommonStyles.Center}>
         <View style={CommonStyles.RowCenter}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.DiamondValue}>{`${balance ? (balance / 1000).toFixed(0) : 0}K`}</Text>
+          <Text style={styles.DiamondValue}>{`${balance ? convertNumberToCommasKLC(balance) : 0}`}</Text>
         </View>
         <TouchableOpacity activeOpacity={0.6}
           style={CommonStyles.RowCenter}

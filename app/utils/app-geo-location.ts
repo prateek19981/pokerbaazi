@@ -45,7 +45,6 @@ const geoCodePosition = async (lat, long) => {
   Geocoder.from(lat, long)
     .then(json => {
       const results = json.results[1]
-      console.log(JSON.stringify(results))
     })
     .catch(error =>
       console.warn(error)

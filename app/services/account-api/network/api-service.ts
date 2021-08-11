@@ -142,7 +142,6 @@ class ApiService {
    * @memberof ApiService
    */
   errorHandler = (error) => {
-    console.log(" error  ", error)
     return getGeneralApiProblem(error)
   }
 
@@ -157,7 +156,6 @@ class ApiService {
     /**
      * data is coming as a string so used JSON.parse
      */
-
     if (typeof data === 'string' || data instanceof String) {
       data = JSON.parse(`${data}`)
     }

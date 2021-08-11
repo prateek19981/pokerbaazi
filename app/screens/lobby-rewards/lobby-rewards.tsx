@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, Animated, FlatList, Dimensions, SectionList } from 'react-native'
+import { Text, TouchableOpacity, View, Animated, FlatList } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -38,18 +38,18 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     toggleDialog,
     isDialogOpen,
     successModalMessage,
-    openSuccessModal
+    openSuccessModal,
   } = rootStore.MyRewardStore
 
   // Pull in navigation via hook
-  const scrollY = useRef(new Animated.Value(0)).current
   const [worksModal, setWorksModal] = useState(false)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
   const [diamondBalance, setDiamondBalance] = useState(0)
   const [activeTab, setActiveTab] = useState('status')
   const [headerCarouselBenefits, setHeaderCarouselBenefit] = useState([])
-  const [activeOffsetCard, setActiveOffsetCard] = useState('')
+  const [activeOffsetCard, setActiveOffsetCard] = useState(0)
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
   const showModal = (modalData, modalType) => {
     toggleDialog(screenId, true)
@@ -79,6 +79,17 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     setWorksModal(value)
   }
 
+  const onRefresh = async(triggerfunc) => {
+    if (triggerfunc) {
+      await triggerfunc()
+    }
+    setIsRefreshing(false)
+  }
+
+  const onScreenPull = () => {
+    setIsRefreshing(true)
+  }
+
   const tabs = {
     status: {
       name: 'Status & Benefits',
@@ -88,10 +99,29 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         setActiveTab={(tab) => setActiveTab(tab)}
         setHeaderCarouselBenefit={(data) => setHeaderCarouselBenefit(data)}
         activeOffsetCard = {activeOffsetCard}
+        activeTab={activeTab}
+        onRefresh={(triggerFunc) => onRefresh(triggerFunc)}
+        isRefreshing={isRefreshing}
       />
     },
-    store: { name: 'Store', component: <Store onClaim={showModal} activeTab={activeTab}/> },
-    history: { name: 'History', component: <History activeTab={activeTab} /> },
+    store: {
+      name: 'Store',
+      component: <Store
+        onClaim={showModal}
+        activeTab={activeTab}
+        onRefresh={(triggerFunc) => onRefresh(triggerFunc)}
+        isRefreshing={isRefreshing}
+      />
+    },
+    history:
+      {
+        name: 'History',
+        component: <History
+          activeTab={activeTab}
+          onRefresh={(triggerFunc) => onRefresh(triggerFunc)}
+          isRefreshing={isRefreshing}
+        />
+      },
     tiers: { name: 'All Tiers', component: <AllTiers /> },
     conditions: { name: 'Terms & Conditions', component: <TermsConditions /> },
     faq: { name: 'FAQ\'s', component: <Faqs /> }
@@ -120,7 +150,6 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
       <LobbyRewardsTopNavigator {...props}
         onClaim={showModal}
         setDiamondBalance={(balance) => setDiamondBalance(balance)}
-        scrollY={scrollY}
         setActiveTab={(tab) => setActiveTab(tab)}
         activeTab={activeTab}
       />
@@ -149,6 +178,8 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         stickyHeaderIndices={[1]}
         bounces={false}
         nestedScrollEnabled={true}
+        onRefresh={onScreenPull}
+        refreshing={isRefreshing}
       />
       <HowItWorksModal
         visible={worksModal}

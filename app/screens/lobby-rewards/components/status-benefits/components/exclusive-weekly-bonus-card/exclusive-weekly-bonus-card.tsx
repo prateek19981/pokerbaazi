@@ -25,7 +25,9 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
         <View style={styles.WeeklyBonusHeadingContainer}>
           <Text style={styles.WeeklyBonusText1}>EXCLUSIVE WEEKLY BONUS</Text>
           <View style={styles.WeeklyBonusClaimedInfo}>
-            <Text style={styles.WeeklyBonusText2}>Claimed Benefit - 0 times</Text>
+            <Text style={styles.WeeklyBonusText2}>
+              {`Claimed Benefit - ${weeklyBonus && weeklyBonus.timesCredited ? weeklyBonus.timesCredited : 0} times`}
+            </Text>
             <View style={styles.WeeklyBonusClaimedInfoOverlay} />
           </View>
         </View>
@@ -59,7 +61,7 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
             <View style={styles.ExclusiveWeeklyBonusImageContainer}>
               <CustomImage source={images['image_exclusive_weekly_bonus_reward_icon']} style={styles.ExclusiveWeeklyBonusImage}/>
               {
-                !weeklyBonus
+                !weeklyBonus || !weeklyBonus.weeklyCommissionBalanceEarned
                   ? <View style={styles.ExclusiveWeeklyBonusLockImageContainer}>
                     <TournamentLockIcon/>
                   </View>
@@ -88,7 +90,7 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
             </View>
           </View>
           {
-            !weeklyBonus
+            !weeklyBonus || !weeklyBonus.weeklyCommissionBalanceEarned
               ? <View style={styles.WeeklyBonusOverlay} />
               : null
           }
@@ -100,9 +102,7 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
   return (
     <>
       {
-        weeklyBonus
-          ? renderLockedComp()
-          : null
+        renderLockedComp()
       }
     </>
   )

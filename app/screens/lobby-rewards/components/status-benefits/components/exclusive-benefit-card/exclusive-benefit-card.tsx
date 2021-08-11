@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 
 import { styles } from './exclusive-benefit-card.styles'
@@ -23,12 +23,18 @@ export interface ExclusiveBenifitProps {
 export const ExclusiveBenefitsCard: React.FunctionComponent<ExclusiveBenifitProps> = (props) => {
   const { benefits } = props
 
+  const [exclusiveBenefits, setExclusiveBenefits] = useState([])
+
   useEffect(() => {
     if (benefits) {
-      // , props && props.exclusiveBenifits ? props.exclusiveBenifits.map(item => {return {imgSrc: item.image_2x}}): []
-      // console.log(" ======> ", exclusiveBenifits.map(item => { return { "imgSrc": item.image_2x } }))
-      // console.log(" blackStatusBenefits ==>  ", blackStatusBenefits)
-
+      const tempExclusiveBenefits = benefits.map(item => {
+        return {
+          "imgSrc": {
+            uri: item.image2x
+          }
+        }
+      })
+      setExclusiveBenefits(tempExclusiveBenefits)
     }
   }, [benefits])
 
@@ -37,7 +43,7 @@ export const ExclusiveBenefitsCard: React.FunctionComponent<ExclusiveBenifitProp
       <Text style={styles.ExclusiveBenefitsText1}>EXCLUSIVE BENEFITS</Text>
       <Text style={styles.ExclusiveBenefitsText2}>The best in class benefits.</Text>
       <View style={styles.BenefitsCaruselContainer}>
-        <BenefitsCarousel carouselData={ blackStatusBenefits} />
+        <BenefitsCarousel carouselData={ exclusiveBenefits && exclusiveBenefits.length ? exclusiveBenefits : blackStatusBenefits} />
       </View>
     </View>
   )
