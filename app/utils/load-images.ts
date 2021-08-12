@@ -61,6 +61,7 @@ export const images = {
   'image_guest_auto_logout': getSource(require('../screens/guest-auto-logout/assets/guest-auto-logout.png')),
   'image_welcome_background': getSource(require('../screens/guest-welcome/assets/guest-welcome-background.png')),
   'image_pokerbaazi_logo': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo.png')),
+  'image_pokerbaazi_logo_free': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo-full-white.png')),
   'image_blocker_game_type_cash': getSource(require('../components/screen-blocker/assets/cash-game.png')),
   'image_blocker_game_type_tourney': getSource(require('../components/screen-blocker/assets/tourney.png')),
   'image_blocker_game_type_sng': getSource(require('../components/screen-blocker/assets/sng.png')),

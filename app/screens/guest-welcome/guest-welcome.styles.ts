@@ -57,6 +57,11 @@ export const styles = StyleSheet.create({
     width: 72,
   } as ImageStyle,
 
+  PokerBaaziFreeImage: {
+    height: 63,
+    width: 225,
+  } as ImageStyle,
+
   PokerBaaziText: {
     color: colors.palette.grey47,
     fontSize: 21,

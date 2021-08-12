@@ -89,10 +89,16 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
         <StatusBar barStyle={'light-content'} translucent={true}/>
         <View style={styles.Container}>
           <View style={styles.TopContainer}>
-            <View style={styles.LogoContainer}>
-              <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
-              <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.white} />
-            </View>
+            {Device.isFree ? (
+              <View style={styles.LogoContainer}>
+                <CustomImage style={styles.PokerBaaziFreeImage} source={images['image_pokerbaazi_logo_free']}/>
+              </View>
+            ) : (
+              <View style={styles.LogoContainer}>
+                <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
+                <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.white} />
+              </View>
+            )}
             <Text style={styles.IndiaKhelgaText}>India's Biggest Poker Platform</Text>
           </View>
           <View style={styles.MiddleContainer}>
