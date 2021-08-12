@@ -146,6 +146,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
       if (currentTimerValue.current) {
         currentTimerValue.current = currentTimerValue.current - 1000 * (1 + Math.floor(_startTime / 1000))
+        if (currentTimerValue.current < 1000) {
+          clearInterval(_timerRef.current)
+        }
       }
     }).current
 
@@ -167,8 +170,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
 
         selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
-
-        time > 0 && progress.setValue(time / metadata.durationShow)
+        // time > 0 && progress.setValue(time / metadata.durationShow)
+        spin(time, metadata.durationShow, true, selfTimer, play)
         _timerRef.current = setInterval(
           () => spin(time, metadata.durationShow, true, selfTimer, play), 1000
         )
@@ -178,7 +181,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             duration: 1000,
             useNativeDriver: true,
             easing: Easing.linear,
-          }))
+          }), {
+            iterations: metadata.timerValue
+          })
           rotateAnim.current.start()
         }
 
