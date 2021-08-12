@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-
 import { styles } from './guest-register-invite.styles'
-
 import WalletIcon from './assets/wallet-icon.svg'
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from '../guest-register/guest-register-hook'
+import { config } from '@config'
 
 export interface GuestRegisterInviteProps {
   route?: any
@@ -108,14 +106,14 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const handleTNCBtn = () => {
     navigation.navigate('BrowserView', {
       headerTitle: 'Terms & Conditions',
-      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
+      uri: Device.isFree ? config.STATIC_SCREENS.TERMS_OF_USE_FREE : config.STATIC_SCREENS.TERMS_OF_USE,
       title: 'Terms and Conditions',
     })
   }
 
   const handleContactUsBtn = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }

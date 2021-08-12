@@ -75,7 +75,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   const handleContactUsButton = () => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.SUPPORT,
+      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }

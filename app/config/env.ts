@@ -130,9 +130,11 @@ export default {
     JOBS: "https://www.pokerbaazi.com/careers",
     ABOUT_US: "https://www.pokerbaazi.com/aboutus",
     TERMS_OF_USE: "https://www.pokerbaazi.com/terms-and-conditions",
+    TERMS_OF_USE_FREE: "https://www.pokerbaazi.net/terms-of-use/",
     LEGALITY: "https://www.pokerbaazi.com/legality",
     NEED_HELP: "https://www.pokerbaazi.com/faq",
     SUPPORT: "https://www.pokerbaazi.com/support",
+    SUPPORT_FREE: "https://www.pokerbaazi.net/contact-us",
     COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission",
     APT_SPECIAL_SERIES: "https://mobile.pokerbaazi.com/static-web/apt-india.html",
   }

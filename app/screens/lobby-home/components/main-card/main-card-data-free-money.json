@@ -16,23 +16,6 @@
     "helperText": "Select your stakes",
     "helperText2": "& start playing"
   },
-  "cash-games": {
-    "titleOne": "Real",
-    "titleTwo": " Cash Tables",
-    "imageSrc": "CashGames",
-    "imageType": "image",
-    "contentTextColor": "#FFFFFF",
-    "backgroundColor": "#0E4335",
-    "buttonText": "LOCKED",
-    "locked": true,
-    "buttonBackgroundColor": "#0E4335",
-    "buttonBorderColor": "#FFFFFF",
-    "buttonTextColor": "#FFFFFF",
-    "showEyeButton": false,
-    "tooolTipText": "Head to tables that are the real deal. Win real cash that you can withdraw straight to your account. \n\n Visit www.pokerbaazi.com to download our full version.",
-    "helperText": "Select your stakes",
-    "helperText2": "& start playing"
-  },
   "tournaments": {
     "titleOne": "Free",
     "titleTwo": " Tournaments",
@@ -40,15 +23,15 @@
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
     "backgroundColor": "#7D75BA",
-    "buttonText": "LOCKED",
+    "buttonText": "COMING SOON",
     "locked": true,
     "buttonBackgroundColor": "#7D75BA",
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Zero buy-in poker tournaments running every 30 minutes that let you win from a pool of ₹30LAC every month. Perfect for beginners.",
-    "helperText": "Play for free",
-    "helperText2": "Win for real"
+    "tooolTipText": "Free poker tournaments running which start at a predefined time. Perfect for beginners.",
+    "helperText": "Play exciting formats",
+    "helperText2": ""
   },
   "private-tables": {
     "titleOne": "Private",
@@ -57,7 +40,7 @@
     "imageType": "image",
     "contentTextColor": "#FFFFFF",
     "backgroundColor": "#AA0202",
-    "buttonText": "LOCKED",
+    "buttonText": "COMING SOON",
     "locked": true,
     "buttonBackgroundColor": "#AA0202",
     "buttonBorderColor": "#FFFFFF",

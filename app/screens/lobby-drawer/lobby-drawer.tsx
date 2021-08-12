@@ -94,23 +94,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             style={styles.MenuItemText}>How To Play Poker</Text></TouchableOpacity>
         )}
         {Device.isFree && (
-          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.SECURITY_PP, title: 'Security & Privacy Policy' })} style={styles.Button}><Icon name={'more-security'} size={20}/><Text
-            style={styles.MenuItemText}>Security & Privacy Policy</Text></TouchableOpacity>
-        )}
-        {Device.isFree && (
-          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.RNG_CERTIFICATIONS, title: 'RNG Certification' })} style={styles.Button}><Icon name={'more-certification'} size={20}/><Text
-            style={styles.MenuItemText}>RNG Certification</Text></TouchableOpacity>
-        )}
-        {Device.isFree && (
-          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.JOBS, title: 'Jobs' })} style={styles.Button}><Icon name={'more-jobs'} size={20}/><Text
-            style={styles.MenuItemText}>Careers</Text></TouchableOpacity>
-        )}
-        {Device.isFree && (
-          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.ABOUT_US, title: 'About Us (Baazi Games)' })} style={styles.Button}><Icon name={'more-about'} size={20}/><Text
-            style={styles.MenuItemText}>About Us (Baazi Games)</Text></TouchableOpacity>
-        )}
-        {Device.isFree && (
-          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.TERMS_OF_USE, title: 'Terms of Use' })} style={styles.Button}><Icon name={'more-terms'} size={20}/><Text
+          <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.TERMS_OF_USE_FREE, title: 'Terms of Use' })} style={styles.Button}><Icon name={'more-terms'} size={20}/><Text
             style={styles.MenuItemText}>Terms of Use</Text></TouchableOpacity>
         )}
         <TouchableOpacity activeOpacity={0.6} onPress={onPressLogout} style={styles.Button}><Icon name={'table-drawer-exit'} size={20}/><Text
@@ -120,7 +104,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={0.6}
-        onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
+        onPress={() => {navigation.navigate('BrowserView', { uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
       >
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20}/>

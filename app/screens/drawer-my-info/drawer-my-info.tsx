@@ -218,15 +218,15 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     </View></>)
                   }
                 </CardView>
+                <Text style={styles.NoteText}>
+                  Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
+                </Text>
+                <TouchableOpacity style={styles.Link}
+                  onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'Helpdesk' }) }}>
+                  <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
+                </TouchableOpacity>
               </>
           }
-          <Text style={styles.NoteText}>
-              Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
-          </Text>
-          <TouchableOpacity style={styles.Link}
-            onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'Helpdesk' }) }}>
-            <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
-          </TouchableOpacity>
         </ScrollView>}
     </CustomSafeAreaView>
   )

@@ -1,12 +1,11 @@
 import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { countryCode, Device, validate } from '@utils'
-
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 import { styles } from './guest-login-mobile-number.styles'
+import { config } from '@config'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -51,7 +50,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
 
   const goToContactUs = () => {
     props.navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }
