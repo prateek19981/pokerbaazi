@@ -401,10 +401,24 @@ const PaymentStore = types
     const getAddCashAmountSuggestions = flow(function* (screenId: string) {
       try {
         const result = yield Api.getAddCashAmountSuggestions()
-        const { suggestions } = result?.msg?.response?.data || {}
+        const { suggestions } = result?.msg || {}
         self.amountSuggestions = suggestions
-      } catch (e) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.fetchAddCashAmountSuggestionsFailed' })
+      } catch (error) {
+        if (error.code === 422104) {
+          const state = error.message
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.FAILURE,
+            error: 'accountApi.belongToBannedState',
+            dynamicValues: { 'STATE_NAME': state }
+          })
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.fetchAddCashAmountSuggestionsFailed'
+          })
+        }
       }
     })
 

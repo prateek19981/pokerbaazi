@@ -18,7 +18,9 @@ import { TabNames } from '@constants'
 const screenId = 'RewardsHistory'
 
 export interface HistoryProps {
-  activeTab: string
+  activeTab: string,
+  onRefresh: (triggerFunc) => void,
+  isRefreshing: boolean
 }
 
 const ITEM_HEIGHT = 406
@@ -28,13 +30,12 @@ const ITEM_HEIGHT = 406
  */
 export const History: React.FunctionComponent<HistoryProps> = observer((props) => {
 
-  const [isRefreshing, setIsRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const rootStore = useStores()
 
-  const { activeTab } = props
+  const { activeTab, isRefreshing, onRefresh } = props
   const { fetchRewardsHistoryCategories, rewardsHistoryCategories, fetchRewardsHistoryTransactions, rewardsHistoryTransactions, totalRecords } = rootStore.MyRewardStore
 
   useEffect(() => {
@@ -48,12 +49,11 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     }
   }, [activeTab])
 
-  const onRefresh = async () => {
-    if (isScrollLoading || isRefreshing || isLoading) return
-    setIsRefreshing(true)
-    await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
-    setIsRefreshing(false)
-  }
+  useEffect(() => {
+    if (activeTab === TabNames.HISTORY && isRefreshing) {
+      onRefresh(() => fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0))
+    }
+  }, [isRefreshing])
 
   const onEndReached = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return
@@ -226,10 +226,12 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
         keyExtractor={(item) => item.txnId}
         contentContainerStyle={styles.ListContentContainer}
         style={styles.ListContainer}
-        data={rewardsHistoryTransactions}
+        data={
+          rewardsHistoryTransactions && rewardsHistoryTransactions.length
+            ? rewardsHistoryTransactions
+            : []
+        }
         renderItem={renderItem}
-        onRefresh={onRefresh}
-        refreshing={isRefreshing}
         getItemLayout={getItemLayout}
         ListEmptyComponent={listEmptyComponent}
         ListFooterComponent={listFooterComponent}

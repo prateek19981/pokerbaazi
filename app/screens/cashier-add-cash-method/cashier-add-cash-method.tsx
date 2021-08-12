@@ -321,7 +321,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {/* {Device.isAndroid && (recommendedSection())} */}
+            {Device.isAndroid && (recommendedSection())}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>
             {availableApps && availableApps.length > 0 ? (

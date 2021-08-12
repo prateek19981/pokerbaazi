@@ -24,7 +24,9 @@ import { Sentry } from '@services'
 
 export interface StoreProps {
   onClaim: (modalData, modalType) => void
-  activeTab: string
+  activeTab: string,
+  onRefresh: (triggerFunc) => void,
+  isRefreshing: boolean
 }
 
 const ITEM_HEIGHT = 94
@@ -34,14 +36,13 @@ const screenId = 'RewardsStore'
  * Describe your component here
  */
 export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
-  const [isRefreshing, setIsRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const claimButtonRef = useRef<View>(null)
   const viewShotRef = useRef(null)
   const filterRef = useRef({ selectedFilter: 'all' }).current
 
-  const { onClaim, activeTab } = props
+  const { onClaim, activeTab, onRefresh, isRefreshing } = props
   const rootStore = useStores()
 
   const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenefitData } = rootStore.MyRewardStore
@@ -57,12 +58,11 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
     }
   }, [activeTab])
 
-  const onRefresh = async () => {
-    if (isScrollLoading || isRefreshing || isLoading) return
-    setIsRefreshing(true)
-    await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
-    setIsRefreshing(false)
-  }
+  useEffect(() => {
+    if (activeTab === TabNames.STORE && isRefreshing) {
+      onRefresh(() => fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0))
+    }
+  }, [isRefreshing])
 
   const onEndReached = async () => {
     if (isScrollLoading || isRefreshing || isLoading) return
@@ -177,8 +177,6 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         style={styles.ListContainer}
         data={rewardsStoreProducts}
         renderItem={renderItem}
-        onRefresh={onRefresh}
-        refreshing={isRefreshing}
         getItemLayout={getItemLayout}
         ListEmptyComponent={listEmptyComponent}
         ListFooterComponent={listFooterComponent}

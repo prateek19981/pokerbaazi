@@ -76,9 +76,9 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
 
   return (
     <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
-      {[2, 17].includes(gameId) && (
+      {[2, 17, 20].includes(gameId) && (
         <View style={styles.GameTypeBadge}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</Text>
         </View>
       )}
       <View style={styles.UserInfoContainer}>

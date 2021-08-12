@@ -48,7 +48,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   return (
     <Carousel
       loop
-      autoplay={isFocused}
+      autoplay={isFocused && props.tournamentBanners?.length > 1}
       interval={5000}
       width={width}
       itemWidth={width}

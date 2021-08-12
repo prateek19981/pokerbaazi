@@ -33,7 +33,7 @@ const BenefitsCarouselComponent: React.FunctionComponent<BenefitsCarouselProps> 
   return (
     <Carousel
       width={width}
-      itemWidth={width * 0.75}
+      itemWidth={width * 0.8}
       loop
       data={props.carouselData}
       renderItem={renderTinyItem}

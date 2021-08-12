@@ -1,7 +1,7 @@
 import { useCallback, useRef, useEffect } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -157,6 +157,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       // Setting seats with no player to cross or empty icon
       blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current && blocks.commonValues.current.setTourney(gameState.state?.isTourney)
+      blocks.commonValues.current && blocks.commonValues.current.setAnonymousTable(gameState.state?.gameAnonymous)
 
       if (gameState.state?.isTourney) {
         blocks.bountyChips.current && blocks.bountyChips.current.hide()

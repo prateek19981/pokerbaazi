@@ -109,20 +109,24 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    // marginHorizontal: 14
+    // marginHorizontal: 14,
   } as ViewStyle,
+
+  TournamentFeeDetailOpacity: {
+    opacity: 0.5
+  },
 
   TournamentFeeDetail: {
     width: 74,
     height: 74,
     borderRadius: 40,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   TournamentFeeDetailIcon: {
     width: 80,
-    height: 80
+    height: 80,
   } as ImageStyle,
 
   TournamentFeeDetailLockIconContainer: {

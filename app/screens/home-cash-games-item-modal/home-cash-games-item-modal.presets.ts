@@ -17,4 +17,8 @@ export default {
   '18': {
     backgroundColor: colors.palette.green00,
   },
+  // 20 - PLO 6
+  '20': {
+    backgroundColor: colors.palette.green00,
+  },
 }

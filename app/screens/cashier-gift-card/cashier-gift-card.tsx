@@ -1,0 +1,84 @@
+import * as React from 'react'
+import { useEffect, useState } from 'react'
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+import { styles } from './cashier-gift-card.styles'
+import { Device } from '../../utils/device'
+import { BetterInput, CardView, CustomImage, CustomSafeAreaView, ScreenHeader } from '@components'
+import { images } from '@utils'
+import { useNavigation } from '@react-navigation/core'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
+import { colors } from '@theme'
+
+const screenId = 'CashierGiftCard'
+
+interface CashierGiftCardInterface {}
+export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> = observer(() => {
+  const store = useStores()
+  const {
+    isLoading,
+    isCodeVerified,
+    verifyCodeErrorMsg,
+    verifyGiftCardCode,
+    redeemGiftCard,
+    redeemedGiftCard,
+    redeemCardErrorMsg,
+    reset
+  } = store.RedeemGiftCardStore
+  const [cardNo, setCardNo] = useState('')
+  const navigation = useNavigation()
+  useEffect(() => {
+    if (redeemedGiftCard) {
+      navigation.navigate('CashierGiftCardStatus', {
+        msg: `Your wallet has been credited with ${redeemedGiftCard.bonusAmount} RCB. Check your Cashier page for more info`,
+        status: 'success',
+      })
+    }
+    if (redeemCardErrorMsg) {
+      navigation.navigate('CashierGiftCardStatus', {
+        msg: redeemCardErrorMsg,
+        status: 'failed',
+      })
+    }
+    return () => {
+      reset()
+    }
+  }, [redeemedGiftCard, redeemCardErrorMsg])
+  const verifyCard = () => (
+    <TouchableOpacity disabled={isCodeVerified} onPress={() => verifyGiftCardCode(cardNo)}>
+      <Text style={[styles.VerifyText, isCodeVerified && styles.VerifiedText]}>
+        {isCodeVerified ? 'VERIFIED' : 'VERIFY'}
+      </Text>
+    </TouchableOpacity>
+  )
+  return (
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={'Redeem Gift Card'} />
+      <CardView style={styles.Form}>
+        <View style={styles.CardInput}>
+          <BetterInput
+            placeholder={'Enter Gift Card Code'}
+            keyboardType={'number-pad'}
+            value={cardNo}
+            onChangeText={text => {
+              setCardNo(text)
+            }}
+            rightIcon={verifyCard()}
+            isError={verifyCodeErrorMsg}
+            errorText={verifyCodeErrorMsg}
+          />
+        </View>
+      </CardView>
+      <CustomImage source={images['image_gift_card']} style={styles.GiftCardImg} />
+      <View style={styles.Footer}>
+        <TouchableOpacity
+          disabled={!isCodeVerified || isLoading}
+          style={[styles.RedeemButton, isCodeVerified && styles.RedeemButtonSuccess]}
+          onPress={() => redeemGiftCard(screenId, cardNo)}
+        >
+          {isLoading ? <ActivityIndicator color={colors.palette.white} /> : <Text style={styles.RedeemText}>REDEEM</Text>}
+        </TouchableOpacity>
+      </View>
+    </CustomSafeAreaView>
+  )
+})

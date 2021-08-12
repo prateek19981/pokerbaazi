@@ -24,7 +24,23 @@ function getUserNotesInfo(this: TableConnector, response: any) {
       })
     }
   }
+  return result
+}
 
+function getUserNotes(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = {}
+
+  if (source.players) {
+    const players: any = Object.values(source.players)
+    for (const player of players) {
+      result[this.parseInt(player.userId)] = {
+        userId: this.parseInt(player.userId),
+        color: this.decodeBase64(this.parseString(player.color)),
+        message: this.decodeBase64(this.parseString(player.message))
+      }
+    }
+  }
   return result
 }
 
@@ -73,6 +89,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
     const joinSeat = getJoinSeatInfo.call(this, response)
     const postBlinds = getPostBlindInfo.call(this, response)
     const { userSeatId, userSeated } = getGameStateInfo.call(this, response)
+    const userNotes = getUserNotes.call(this, response)
 
     joinSeat.userSeated = userSeated
 
@@ -89,6 +106,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     this.fireDataEvent('table-join-game-update', gameState)
     this.fireDataEvent('table-join-seat', joinSeat)
+    this.fireDataEvent('table-update-user-notes', userNotes)
 
     // Animation events
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
@@ -117,6 +135,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   const handStrengthMeterState: any = { }
 
   const joinSeatDetails = getJoinSeatInfo.call(this, response)
+  const userNotes = getUserNotes.call(this, response)
 
   shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
   shiftSeats.timestamp = source.timestamp
@@ -126,6 +145,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 
   // Data event
   this.fireDataEvent('table-join-seat', joinSeatDetails)
+  this.fireDataEvent('table-update-user-notes', userNotes)
 
   // Animation events
   this.fireAnimationEvent('table-player-show', joinSeatDetails)

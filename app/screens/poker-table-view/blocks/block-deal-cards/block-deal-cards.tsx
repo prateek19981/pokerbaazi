@@ -80,7 +80,6 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       }),
       Animated.multiply(Animated.multiply(notCurrentUser, isOpen), 1 - 0.85),
     )
-
     const cardTranslateX = Animated.subtract(
       Animated.multiply(move, position.x),
       Animated.multiply(isOpen, Animated.subtract(
@@ -148,7 +147,6 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       }
     }
   }, [id, visibleCount, dealing, seat, position, center, cardNumber])
-
   return (
     <>
       {showPercentage

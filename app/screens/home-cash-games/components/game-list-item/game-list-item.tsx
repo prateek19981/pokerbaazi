@@ -71,7 +71,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId].toUpperCase()}</Text>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
         </View>
       )}
     </View>

@@ -125,6 +125,7 @@ export const styles = StyleSheet.create({
     height: 95,
     width: 95,
     marginBottom: 18,
+    padding: 5
   } as ViewStyle,
 
   IconContainer: {

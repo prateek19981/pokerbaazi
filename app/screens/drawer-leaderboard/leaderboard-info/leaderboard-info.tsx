@@ -324,9 +324,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 activeOpacity={0.6}
               >
                 <Text style={styles.LeaderboardUpdateText}>
-                  {gameType !== 'cash'
-                    ? 'Rankings will be updated at 7 AM daily'
-                    : 'Rankings will be updated every 20 minutes'}
+                  {updateNote ||
+                    (gameType !== 'cash'
+                      ? 'Rankings will be updated at 7 AM daily'
+                      : 'Rankings will be updated within 20 minutes')}
                 </Text>
                 <Icon name="info-icon-big" color={colors.palette.black5F} size={10} />
               </TouchableOpacity>
@@ -392,23 +393,26 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             onConfirm={handleConfirm}
             onCancel={hideDatePicker}
           />
-          {show && Device.isIOS && <>
-            <CustomPicker
-              items={leaderBoardPickerItems || []}
-              done={'Done'}
-              prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
-              isVisible={show}
-              selectedValue={selectedTime}
-              onValueChange={(value, itemIndex) => {
-                setSelectedTime(value)
-                setSelectedIndexPicker(itemIndex)
-              }}
-              showPickerText={true}
-              onBackdropPress={() => setShow(false)}
-              onPress={() => {
-                selectionDone(selectedIndexPicker) }}
-            />
-          </>}
+          {show && Device.isIOS && (
+            <>
+              <CustomPicker
+                items={leaderBoardPickerItems || []}
+                done={'Done'}
+                prompt={leaderboardTypeDetails?.leaderboards?.length ? 'Select Leaderboard' : 'Select Time'}
+                isVisible={show}
+                selectedValue={selectedTime}
+                onValueChange={(value, itemIndex) => {
+                  setSelectedTime(value)
+                  setSelectedIndexPicker(itemIndex)
+                }}
+                showPickerText={true}
+                onBackdropPress={() => setShow(false)}
+                onPress={() => {
+                  selectionDone(selectedIndexPicker)
+                }}
+              />
+            </>
+          )}
 
           {show && Device.isAndroid && (
             <CustomPicker

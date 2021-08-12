@@ -40,6 +40,24 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  // For new flip animation
+  CardContainerShadow: {
+    height: cardHeight,
+    width: cardWidth,
+    aspectRatio: cardWidth / cardHeight,
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 5 * Device.tableScale,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 7,
+    },
+    shadowOpacity: 0.43,
+    shadowRadius: 9.51,
+    elevation: 15,
+    justifyContent: 'center'
+  } as ViewStyle,
+
   Input: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.PERCENTAGE,

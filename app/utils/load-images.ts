@@ -640,6 +640,8 @@ export const images = {
   'image_kyc_done_icon': getSource(require('../screens/drawer-kyc/assets/green-tick.png')),
   'image_payment_nudge_icon': getSource(require('../screens/lobby-home/assets/transaction-icon/transaction-icon.png')),
   'image_exclusive_ribbon_icon': getSource(require('../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
+  'image_gift_card': getSource(require('../screens/cashier-gift-card/assets/gift-card.png')),
+  'image_redeem_gift_card': getSource(require('../screens/cashier-main/assets/redeem-gift-card.png')),
   'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png')),
   'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png'))
 }

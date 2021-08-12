@@ -26,7 +26,6 @@ export const styles = StyleSheet.create({
     marginTop: 14,
     borderRadius: 18,
     height: 180,
-    backgroundColor: colors.palette.black1A,
     overflow: 'hidden',
   } as ViewStyle,
 
@@ -135,5 +134,24 @@ export const styles = StyleSheet.create({
   MemberShipStatusCardImage: {
     flex: 1,
   } as ViewStyle,
+
+  BaseCardTextStyle: {
+    color: colors.palette.royalBlue
+  },
+
+  SilverCardTextStyle: {
+    color: colors.palette.silver
+  },
+  GoldCardTextStyle: {
+    color: colors.palette.golden
+  },
+
+  BlackCardTextStyle: {
+    color: colors.palette.white
+  },
+
+  PlatinumCardStyle: {
+    color: colors.palette.platinum
+  }
 
 })

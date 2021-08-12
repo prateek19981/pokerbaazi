@@ -377,4 +377,9 @@ export const palette = {
 
   brownAD: '#AD6D00',
   brown99: '#995541',
+
+  royalBlue: '#003775',
+  silver: '#5D5D5D',
+  golden: '#766300',
+  platinum: '#3F3F3F',
 }

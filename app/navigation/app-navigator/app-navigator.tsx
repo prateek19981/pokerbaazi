@@ -103,7 +103,10 @@ import {
   HomeSitAndGo,
   StoreRewardAddressScreen,
   StoreRewardSelectAddressScreen,
-  StoreRewardAddressDetailScreen, CashLeaderboardListing,
+  StoreRewardAddressDetailScreen,
+  CashLeaderboardListing,
+  CashierGiftCard,
+  CashierGiftCardStatus
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -271,6 +274,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="StoreRewardAddressScreen" component={StoreRewardAddressScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="StoreRewardSelectAddressScreen" component={StoreRewardSelectAddressScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="StoreRewardAddressDetailScreen" component={StoreRewardAddressDetailScreen} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierGiftCard" component={CashierGiftCard} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="CashierGiftCardStatus" component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
@@ -323,7 +328,6 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
-
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (

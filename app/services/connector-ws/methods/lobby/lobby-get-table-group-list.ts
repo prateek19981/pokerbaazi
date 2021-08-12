@@ -252,7 +252,6 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     else if (lobbyId === 3) return parseSitAndGoGroupListData.call(this, response)
     // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
   } catch (error) {
-    console.log('error ', error)
     return { success: false }
   }
 }

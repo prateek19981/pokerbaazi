@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomGradient, ProgressBar } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { styles } from './level-upgrade-maintenance-card.styles'
@@ -10,7 +11,7 @@ import Alert from '../../assets/alert.svg'
 import MonthlyCoins from '../../assets/monthlycoins.svg'
 import Dollar from '../../assets/dollar.svg'
 import moment from 'moment'
-import { Device } from '@utils'
+import { cardColorStyles } from '../../constants'
 
 export interface LevelUpgradeDetailsContainerProps {
   nextLevelInfo: object,
@@ -24,6 +25,20 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
   const { requiredRake: maintenanceRequiredRake, maintenanceLevelName } = maintenanceInfo
   const { requiredRake: nextLevelRequiredRake, nextLevelName } = nextLevelInfo
 
+  const getProgress = () => {
+    const progressType = maintenanceRequiredRake ? 'maintenance' : 'normal'
+    let progress = 0
+    if (nextLevelRequiredRake && currentLevel && currentLevel.coins) {
+      switch (progressType) {
+        case 'maintenance': progress = (100 * (currentLevel.coins - 100000)) / (maintenanceRequiredRake + currentLevel.coins)
+          break
+        default : progress = (100 * currentLevel.coins) / nextLevelRequiredRake
+          break
+      }
+    }
+    return progress
+  }
+
   return (
     <CardView style={styles.LeverUpgradeContainer}>
       <View style={styles.LevelUpgradeMaintainContainer}>
@@ -34,8 +49,8 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
         <View style={styles.ExtraBenefitsTextContainer}>
           <View style={styles.ExtraBenefitsAlert}><Alert /></View>
           <View style={styles.ExtraBenefitsAlertText}>
-            <Text style={styles.ExtraBenefitsText1}>Earn extra benefits by maintaining to </Text>
-            <Text style={styles.ExtraBenefitsText2}>Platinum.</Text>
+            <Text style={styles.ExtraBenefitsText1}>{membershipInfo && membershipInfo.achievementMessage ? membershipInfo.achievementMessage : ''}</Text>
+            {/* <Text style={styles.ExtraBenefitsText2}>Platinum.</Text> */}
           </View>
         </View>
       </View>
@@ -47,7 +62,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
             </Text>
             <Text style={styles.LevelHeading1}>Monthly Coins</Text>
             <View style={styles.RowCenter}><Text style={styles.LevelCoinsValue1}>
-              {`${currentLevel && currentLevel.coins ? (currentLevel.coins / 1000) : 0}K`}
+              {`${currentLevel && currentLevel.coins ? convertNumberToCommasKLC(currentLevel.coins) : 0}`}
             </Text><MonthlyCoins />
             </View>
           </CardView>
@@ -105,14 +120,22 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 locations={[0, 0.3, 0.9]}
-                colors={[colors.palette.black00, colors.palette.black0E, colors.palette.black03]}
+                colors={
+                  [colors.palette.goldFF, colors.palette.white, colors.palette.goldFF]}
                 style={styles.LevelGradient}
               />
-              <Text style={styles.LevelText}>{nextLevelName || ''}</Text>
+              <Text style={[
+                styles.LevelText,
+                nextLevelName && cardColorStyles[nextLevelName]
+                  ? cardColorStyles[nextLevelName]
+                  : {}
+              ]}>
+                {nextLevelName || ''}
+              </Text>
             </View>
             <View style={styles.RowCenter}>
               <Text style={styles.LevelCoinsValue2}>
-                {`${nextLevelRequiredRake ? (nextLevelRequiredRake / 1000) : 0}k`}
+                {`${nextLevelRequiredRake ? convertNumberToCommasKLC(nextLevelRequiredRake) : 0}`}
               </Text>
               <Dollar />
             </View>
@@ -122,15 +145,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
           <ProgressBar style={styles.LevelProgress}
             width={Device.windowWidth * 0.85}
             progressStyle={{ backgroundColor: colors.palette.green4D }}
-            progress={
-              nextLevelRequiredRake && currentLevel
-                ? maintenanceRequiredRake
-                  ? (100 * (currentLevel.coins - 100000)) / (maintenanceRequiredRake + currentLevel.coins)
-                  : 0
-                : currentLevel && currentLevel.coins
-                  ? (100 * currentLevel.coins) / nextLevelRequiredRake
-                  : 0
-            }
+            progress={getProgress()}
           />
         </View>
         <View style={styles.UnlockMilestoneContainer}>

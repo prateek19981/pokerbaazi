@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { createRef, useEffect, useRef, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from "mobx-react-lite"
 
@@ -15,25 +15,38 @@ import {
   TournamentFeeWaiverCard,
 } from './components'
 import { useStores } from "@models"
+import { TabNames } from '@constants'
 
 export interface StatusBenefitsProps {
   setBalance: (balance) => void,
   onClaim: (modalData, modalType) => void,
   setActiveTab: (tab) => void,
   setHeaderCarouselBenefit: (tab) => void,
-  activeOffsetCard: string
+  activeOffsetCard: number,
+  activeTab: string,
+  onRefresh: (triggerFunc) => void,
+  isRefreshing: boolean
 }
 
 /**
  * Describe your component here
  */
 export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = observer((props) => {
-  const { setBalance, onClaim, setActiveTab, setHeaderCarouselBenefit, activeOffsetCard } = props
+  const {
+    setBalance,
+    onClaim,
+    setActiveTab,
+    setHeaderCarouselBenefit,
+    activeOffsetCard,
+    activeTab,
+    onRefresh,
+    isRefreshing
+  } = props
 
   const screenId = 'BaaziRewards'
-
   const store = useStores()
-  const flatListRef = useRef()
+  const flatListRef = useRef<FlatList>()
+  const ITEM_HEIGHT = 274
 
   const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts } = store.MyRewardStore
 
@@ -42,10 +55,10 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   const [maintenanceInfo, setMaintenanceInfo] = useState({})
   const [nextLevelInfo, setNextLevelInfo] = useState({})
   const [exclusiveBenefits, setExclusiveBenefits] = useState([])
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [rewardsFeatureProduct, setRewardsFeatureProduct] = useState([])
   const [weeklyBonus, setWeeklyBonus] = useState({})
-  const [tournamentDetail, setTournamentDetail] = useState(null)
+  const [tournamentDetail, setTournamentDetail] = useState({})
 
   const getStatusBenefitData = async () => {
     await fetchRewardsStatusBenefitData(screenId)
@@ -53,20 +66,40 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }
 
   const getData = async() => {
-    setIsLoading(true)
+    await setIsLoading(true)
     await getStatusBenefitData()
     setIsLoading(false)
   }
 
   useEffect(() => {
-    (async() => await getData())()
-  }, [])
+    if (activeTab === TabNames.STATUS && isLoading) {
+      (async () => {
+        await getData()
+      })()
+    }
+  }, [activeTab])
 
-  // useEffect(() => {
-  //   if (activeOffsetCard && flatListRef && flatListRef.current && flatListRef.current.scrollToIndex) {
-  //     flatListRef.current.scrollToIndex({ animated: true, index: 8 })
-  //   }
-  // }, [activeOffsetCard, flatListRef])
+  useEffect(() => {
+    if (activeTab === TabNames.STATUS && isRefreshing) {
+      onRefresh(() => getData())
+    }
+  }, [isRefreshing])
+
+  useEffect(() => {
+    if (activeOffsetCard && flatListRef && flatListRef.current) {
+      // && flatListRef.current.scrollToIndex) {
+      // flatListRef.current.scrollToIndex({ animated: true, index: 8 })
+      // console.log(" flatl ==================> ", flatListRef.current.scrollToIndex)
+
+    }
+  }, [activeOffsetCard])
+
+  // console.log(" activeOffsetCard ------------> ", activeOffsetCard)
+  // console.log(" flatlist ref ", flatListRef)
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
 
   const Spacer = () => <View style={styles.Spacer} />
 
@@ -96,9 +129,9 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     11: <PowerUpsCard data={powerUpData} />,
     12: <Spacer />,
     13: <TournamentFeeWaiverCard
-      tournamentBenefitsEligibility={tournamentDetail?.tournamentBenefitsEligibility ? tournamentDetail?.tournamentBenefitsEligibility : {} }
-      tournamentBenefits={tournamentDetail?.tournamentBenefits ? tournamentDetail?.tournamentBenefits : {}}
-      tournamentFeesCashbackEarned={tournamentDetail?.tournamentFeesCashbackEarned ? tournamentDetail?.tournamentFeesCashbackEarned : 0}
+      tournamentBenefitsEligibility={tournamentDetail.tournamentBenefitsEligibility ? tournamentDetail.tournamentBenefitsEligibility : false }
+      tournamentBenefits={tournamentDetail.tournamentBenefits ? tournamentDetail.tournamentBenefits : []}
+      tournamentFeesCashbackEarned={tournamentDetail.tournamentFeesCashbackEarned ? tournamentDetail.tournamentFeesCashbackEarned : 0}
     />,
     14: <Spacer />,
     15: <View style={styles.AllTearBenefitsButtonContainer}>
@@ -124,7 +157,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     </View>
   }
 
-  const renderItem = ({ item }) => renderComponent[item]
+  const renderItem = ({ item, index }) => renderComponent[item]
 
   const formatData = (data) => {
     const {
@@ -135,17 +168,16 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
       diamondBalance,
       maintenance,
       nextLevel,
-      exclusiveBenefitsBottom,
       weeklyTarget,
       tournamentBenefitsEligibility,
       tournamentBenefits,
-      tournamentFeesCashbackEarned
+      tournamentFeesCashbackEarned,
+      achievementMessage,
     } = data
     setPowerUpData(powerUps)
-    setMembershipInfo({ currentLevel, name: `${firstName} ${lastName}` })
+    setMembershipInfo({ currentLevel, name: `${firstName} ${lastName}`, achievementMessage })
     setMaintenanceInfo(maintenance || {})
     setNextLevelInfo(nextLevel || {})
-    setExclusiveBenefits(exclusiveBenefitsBottom || [])
     setBalance(diamondBalance)
     setWeeklyBonus(weeklyTarget)
     setTournamentDetail({ tournamentBenefitsEligibility, tournamentBenefits, tournamentFeesCashbackEarned })
@@ -159,12 +191,13 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
 
   const formatExclusiveProductData = (data) => {
     const {
-      featuredProduct,
+      featuredProducts,
       exclusiveBenefitsBottom,
       exclusiveBenefits
     } = data
     setHeaderCarouselBenefit(exclusiveBenefits)
-    setRewardsFeatureProduct(featuredProduct)
+    setRewardsFeatureProduct(featuredProducts)
+    setExclusiveBenefits(exclusiveBenefitsBottom || [])
   }
 
   useEffect(() => {
@@ -173,7 +206,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     }
   }, [exclusiveProducts])
 
-  if (isLoading) {
+  if (isLoading && !isRefreshing) {
     return <LoadProgress visible={true} />
   }
 
@@ -186,6 +219,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
         keyExtractor={(item, index) => `${item.toString()}-${index}`}
         style={[styles.TopContainer, styles.TopContainerContent]}
         maxToRenderPerBatch={5}
+        getItemLayout={getItemLayout}
       />
     </View>
   )

@@ -14,7 +14,7 @@ export interface PowerUpsCardProps {
 }
 
 export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) => {
-  const { powerUpUsed, powerUpEligible, claimedForCurrentWeek } = props.data
+  const { powerUpUsed, powerUpEligible, claimedForCurrentWeek } = props.data || {}
 
   return (
     <View style={styles.PowerUPSContainer}>
@@ -29,10 +29,16 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
       <View style={styles.PowerUPSDetailContainer}>
         <View style={styles.PowerUPSAlertTextContainer}>
           <View style={styles.PowerUPSAlert}><Alert /></View>
-          <View style={styles.PowerUPSAlertText}>
-            {/* <Text style={styles.PowerUPSAlertText1}>Upgrade </Text> */}
-            <Text style={styles.PowerUPSAlertText2}>Use this week Power Up to earn diamonds.</Text>
-          </View>
+          {
+            powerUpEligible
+              ? <View style={styles.PowerUPSAlertText}>
+                <Text style={styles.PowerUPSAlertText2}>Use this week Power Up to earn diamonds.</Text>
+              </View>
+              : <View style={styles.PowerUPSAlertText}>
+                <Text style={styles.PowerUPSAlertText1}>Upgrade </Text>
+                <Text style={styles.PowerUPSAlertText2}>to start getting Power Ups.</Text>
+              </View>
+          }
         </View>
         <View style={styles.PowerUPSCardContainer}>
           <View style={styles.PowerUpIconContainer}>

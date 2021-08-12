@@ -128,6 +128,14 @@ const state: PokerTableState = {
 
 const gameState: PokerTableState | { } = { }
 
+const playerUserNotes = { }
+
+function updatePlayerUserNotes(params) {
+  Object.keys(params).forEach(key => {
+    playerUserNotes[key] = params[key]
+  })
+}
+
 function setState (roomId: number, params: any) {
 
   if (params) {
@@ -221,6 +229,10 @@ export function useGameState (roomId?: number) {
       gameState[roomId].isFinalGame = true
     }
 
+    else if (event === 'table-update-user-notes') {
+      updatePlayerUserNotes(params)
+    }
+
   }
 
   if (roomId && !gameState[roomId]) {
@@ -232,6 +244,7 @@ export function useGameState (roomId?: number) {
     state: gameState[roomId],
     updateGameState,
     setState,
-    resetGameState
+    resetGameState,
+    playerUserNotes,
   }
 }

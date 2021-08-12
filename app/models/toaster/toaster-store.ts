@@ -1,7 +1,8 @@
 import { types } from 'mobx-state-tree'
 import { translate } from '@translate'
 import { SnackbarDuration, ToasterPriority } from '@constants'
-import { withRootStore } from '@models'
+import { withRootStore } from '../../models/extensions/with-root-store'
+
 import { Device } from '@utils'
 
 function generateID() {
@@ -59,7 +60,7 @@ interface SnackbarOptions {
 const ToasterStore = types
   .model('ToasterStore')
   .extend(withRootStore)
-  .volatile(self => ({
+  .volatile(() => ({
     snackbars: [],
     dialogs: []
   }))

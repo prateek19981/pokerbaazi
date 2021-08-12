@@ -13,7 +13,7 @@ import { images } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 
 interface TournamentFeeWaiverCardProps {
-  tournamentBenefitsEligibility: object,
+  tournamentBenefitsEligibility: boolean,
   tournamentBenefits: [],
   tournamentFeesCashbackEarned: number
 }
@@ -67,13 +67,19 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
             {
               tournamentBenefits && tournamentBenefits.length
                 ? tournamentBenefits.map((item, index) =>
-                  <CardView style={styles.TournamentFeeDetail} key={`tournament-fee-weaver-${index}`}>
+                  <CardView
+                    style={styles.TournamentFeeDetail}
+                    key={`tournament-fee-weaver-${index}`}
+                  >
                     <CustomImage
                       source={
                         item.image2x
                           ? { uri: item.image2x }
                           : images['image_grinders_reward_icon']}
-                      style={styles.TournamentFeeDetailIcon}
+                      style={[
+                        styles.TournamentFeeDetailIcon,
+                        !tournamentBenefitsEligibility ? styles.TournamentFeeDetailOpacity : {}
+                      ]}br
                     />
                     {
                       !tournamentBenefitsEligibility

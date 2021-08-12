@@ -216,6 +216,8 @@
     "cashierAccountSecuritySubText": "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
     "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
+    "cashierGiftCardTitle": "Redeem Gift Card",
+    "cashierGiftCardSubText": "Enter a Gift Card or Promocode",
     "bankDetailFound": "Bank account details not found",
     "withdrawBalanceMismatch": "We are currently facing some issues. Please try after some time.",
     "getPromoCodesFailed": "Failed to refresh all offers.",

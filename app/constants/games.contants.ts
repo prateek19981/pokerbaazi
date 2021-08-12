@@ -5,6 +5,7 @@ export const GameVariants = {
   '2': '4 PLO',
   '17': '5 PLO',
   '18': 'Texas 6+',
+  '20': '6 PLO',
 }
 
 export enum GAME_LIST_TYPE {

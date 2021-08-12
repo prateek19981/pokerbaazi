@@ -131,7 +131,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{item.gameTitle}</Text>
+      <Text style={styles.TitleText}>{gameTitle}</Text>
     </View>
   )
 

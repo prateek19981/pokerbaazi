@@ -13,6 +13,7 @@ import Twitter from '../../assets/twitter.svg'
 import Whatsapp from '../../assets/whatsapp.svg'
 
 import { styles } from './member-ship-status-card.styles'
+import { cardColorStyles } from '../../constants'
 
 export interface MemberShipStatusCardProps {
   membershipInfo: object
@@ -86,16 +87,53 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
         <View style={styles.MemberShipStatusCard}>
           <View>
             <View style={styles.MemberShipStatusValidity}>
-              <Text style={styles.UserMemberShipStatusText}>{membershipInfo?. currentLevel?. levelName}</Text>
-              <Text style={styles.MemberShipValidity}>{`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? moment(membershipInfo.currentLevel.levelExpiry).format('MMM DD, YYYY') : moment().format('MMM DD, YYYY')}`}</Text>
+              <Text
+                style={[
+                  styles.UserMemberShipStatusText,
+                  membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                    ? cardColorStyles[membershipInfo.currentLevel.levelName]
+                    : {}
+                ]}>
+                {membershipInfo?. currentLevel?. levelName}
+              </Text>
+              <Text
+                style={[
+                  styles.MemberShipValidity,
+                  membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                    ? cardColorStyles[membershipInfo.currentLevel.levelName]
+                    : {}
+                ]}>
+                {`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? moment(membershipInfo.currentLevel.levelExpiry).format('MMM DD, YYYY') : moment().format('MMM DD, YYYY')}`}
+              </Text>
             </View>
             <View style={styles.MemberShipSeparator} />
-            <Text style={styles.MemberName}>{membershipInfo?. name}</Text>
+            <Text style={[
+              styles.MemberName,
+              membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                ? cardColorStyles[membershipInfo.currentLevel.levelName]
+                : {}
+            ]}>
+              {membershipInfo?. name}
+            </Text>
           </View>
           <View style={styles.MemberShipShareContainer}>
             <View style={styles.ShareTextContainer}>
-              <Text style={styles.ShareText1}>Share w</Text>
-              <Text style={styles.ShareText2}>ith Your Friends</Text>
+              <Text style={[
+                styles.ShareText1,
+                membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                  ? cardColorStyles[membershipInfo.currentLevel.levelName]
+                  : {}
+              ]}>
+                Share w
+              </Text>
+              <Text style={[
+                styles.ShareText2,
+                membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                  ? cardColorStyles[membershipInfo.currentLevel.levelName]
+                  : {}
+              ]}>
+                ith Your Friends
+              </Text>
             </View>
             <View style={styles.SocialIconContainer}>
               <View style={styles.SocialIcons}>
