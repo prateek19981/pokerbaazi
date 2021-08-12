@@ -63,6 +63,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 24,
+    paddingBottom: 10,
   } as ViewStyle,
 
   KeyboardAvoidingViewStyle: {
@@ -137,7 +138,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TNCButton: {
-    paddingVertical: 16,
+    paddingVertical: 8,
     marginVertical: 9,
     alignSelf: 'center',
     paddingHorizontal: 16,

@@ -6,7 +6,7 @@ import { styles } from './guest-register.styles'
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '../../components'
 import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from './guest-register-hook'
-
+import { config } from '@config'
 // import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 export interface GuestRegisterProps {}
@@ -75,7 +75,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   const handleContactUsButton = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }
@@ -143,15 +143,17 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 loading={isLoading}
               />
             </View>
-            <TouchableOpacity
-              activeOpacity={buttonActiveOpacity}
-              style={styles.TNCButton}
-              onPress={handleTermsAndConditionsButton}
-            >
-              <Text style={styles.TermsTextOne}>
-                By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
-              </Text>
-            </TouchableOpacity>
+            {!Device.isFree && (
+              <TouchableOpacity
+                activeOpacity={buttonActiveOpacity}
+                style={styles.TNCButton}
+                onPress={handleTermsAndConditionsButton}
+              >
+                <Text style={styles.TermsTextOne}>
+                  By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
+                </Text>
+              </TouchableOpacity>
+            )}
           </CardView>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}

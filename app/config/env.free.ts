@@ -14,4 +14,8 @@ export default {
   UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/free/staging-test-history.json',
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.free.provider',
 
+  STATIC_SCREENS: {
+    SUPPORT: "https://www.pokerbaazi.net/contact-us",
+  }
+
 }

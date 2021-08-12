@@ -31,6 +31,20 @@ const carouselItems = [
   }
 ]
 
+const freeCarouselItems = [
+  {
+    image: images['welcome_carousel_banner_1'],
+  },
+  {
+    image: images['welcome_carousel_banner_2'],
+  },
+  {
+    image: images['welcome_carousel_banner_3'],
+  }
+]
+
+const finalCarouselItems = Device.isFree ? freeCarouselItems : carouselItems
+
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
   const [activeSlide, setActiveSlide] = useState(0)
@@ -53,7 +67,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   const displayPagination = () => (
     <Pagination
-      dotsLength={carouselItems.length}
+      dotsLength={finalCarouselItems.length}
       activeDotIndex={activeSlide}
       containerStyle={styles.PaginationContainer}
       dotStyle={styles.PaginationDotActive}
@@ -85,7 +99,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
             <View style={styles.CarouselOuterContainer}>
               <Carousel
                 layout={'default'}
-                data={carouselItems}
+                data={finalCarouselItems}
                 sliderWidth={Device.screenWidth}
                 itemWidth={Device.screenWidth}
                 renderItem={renderWelcomeCarousel}
