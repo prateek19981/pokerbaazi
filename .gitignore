@@ -34,3 +34,6 @@ xcuserdata
 local.properties
 *.iml
 .gradle
+*.keystore
+*.aab
+*.apk

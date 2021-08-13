@@ -74,6 +74,7 @@ export const coreEnv = {
     defaultAndroidTopic: 'pokerbaazi-mobile-android',
     notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
   },
+
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi'

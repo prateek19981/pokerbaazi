@@ -11,4 +11,8 @@ export const envFree = {
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
+
+  NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_FREE_TEST',
+  NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Free Test',
+  NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Free Test'
 }

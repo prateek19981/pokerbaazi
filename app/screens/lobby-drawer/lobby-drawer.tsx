@@ -104,7 +104,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={0.6}
-        onPress={() => {navigation.navigate('BrowserView', { uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
+        onPress={() => { navigation.navigate('BrowserView', { uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
       >
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20}/>
