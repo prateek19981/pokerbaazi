@@ -1,21 +1,17 @@
 import * as React from 'react'
+import { View } from 'react-native'
 import ProgressWebView from 'react-native-progress-webview'
-import {
-  View,
-} from 'react-native'
-import { URL } from '../../../static-screen-urls'
+
+import { config } from '@config'
+
 import { styles } from './faqs.styles'
 
-const ITEM_HEIGHT = 75
-export interface FaqsProps {
-}
+export interface FaqsProps {}
 
-export const Faqs: React.FunctionComponent<FaqsProps> = props => {
+export const Faqs: React.FunctionComponent<FaqsProps> = () => {
   return (
     <View style={styles.Container}>
-      <ProgressWebView
-        source={{ uri: URL.REWARDS_FAQ }}
-      />
+      <ProgressWebView source={{ uri: config.STATIC_SCREENS.REWARDS_FAQ }} />
     </View>
   )
 }

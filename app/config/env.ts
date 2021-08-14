@@ -133,10 +133,14 @@ export default {
     TERMS_OF_USE_FREE: "https://www.pokerbaazi.net/terms-of-use/",
     LEGALITY: "https://www.pokerbaazi.com/legality",
     NEED_HELP: "https://www.pokerbaazi.com/faq",
+    REWARDS_FAQ: "https://www.pokerbaazi.com/faq",
     SUPPORT: "https://www.pokerbaazi.com/support",
     SUPPORT_FREE: "https://www.pokerbaazi.net/contact-us",
     COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission",
     APT_SPECIAL_SERIES: "https://mobile.pokerbaazi.com/static-web/apt-india.html",
+    HOW_TO_PLAY_SNG: "https://pokerbaazi.app.link/e/sit-go-mobile",
+    REWARDS_TERMS_CONDITIONS: "https://www.pokerbaazi.com/terms-of-use"
+
   }
 
 }

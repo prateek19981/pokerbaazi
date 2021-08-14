@@ -563,5 +563,25 @@
     "downloadFailed": "Downloaded Failed",
     "featureLocked": "Coming Soon",
     "installAppMessage": "We are glad you are interested in this feature. This feature will be coming soon in our future updates"
+  },
+  "auth": {
+    "register": "Register",
+    "mobileNo": "Mobile No.",
+    "userName": "Username",
+    "otpMessage": "You’ll receive an OTP for verification",
+    "userNameMessage": "Cannot be changed later. Choose wisely!",
+    "registerButton": "REGISTER",
+    "needHelp": "Need Help?",
+    "contactUs": "Contact Us",
+    "invitedByFriend": "Invited by a friend?",
+    "enterCode": "Enter Code",
+    "alreadyUser": "Already a user?",
+    "login": "Login",
+    "termsAndCondition": "Terms and Conditions",
+    "signUpCode": "Signup Code (Optional)",
+    "signUpCodeMessage": "Enter your signup code to earn bonus",
+    "haveSignUpCode": "Have a Signup Code?",
+    "signUpAndEarnBonus": "Signup and Earn Bonus",
+    "claimYourBonusOnRegistration": "Claim your bonus on registration"
   }
 }

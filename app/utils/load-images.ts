@@ -644,7 +644,8 @@ export const images = {
   'image_gift_card': getSource(require('../screens/cashier-gift-card/assets/gift-card.png')),
   'image_redeem_gift_card': getSource(require('../screens/cashier-main/assets/redeem-gift-card.png')),
   'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png')),
-  'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png'))
+  'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png')),
+  'image_register_wallet': getSource(require('../screens/guest-register/assets/register-wallet.png'))
 }
 
 export const initImages = () => {

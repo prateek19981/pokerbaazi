@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Share, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
 
 import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
-
-import { CommonStyles, styles } from './lobby-rewards-header.styles'
-import ShareIcon from '../../assets/share.svg'
-
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { useNavigation } from '@react-navigation/core'
-import { URL } from '../../../static-screen-urls'
-import { useIsFocused } from '@react-navigation/native'
+
+import ShareIcon from '../../assets/share.svg'
+
+import { CommonStyles, styles } from './lobby-rewards-header.styles'
+import { config } from '@config'
 
 export interface LobbyRewardsHeaderProps {
   balance?: any
@@ -166,7 +166,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       </View>
       <TouchableOpacity activeOpacity={0.6} onPress={() => {
         navigation.navigate(navigatingScreens.browser, {
-          uri: URL.NEED_HELP,
+          uri: config.STATIC_SCREENS.NEED_HELP,
           title: 'View All',
         })
       }}>
