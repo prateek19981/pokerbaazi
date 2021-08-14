@@ -31,6 +31,7 @@ import {
   CashierVerifyAccount,
   DrawerKyc,
   DrawerKycPb,
+  DrawerKycStepwise,
   DrawerKycDetailsModal,
   DrawerMyInfo,
   DrawerMyInfoModal,
@@ -235,6 +236,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerKyc" component={DrawerKyc} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerKycPb" component={DrawerKycPb} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerKycStepwise" component={DrawerKycStepwise} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerKycDetailsModal" component={DrawerKycDetailsModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>

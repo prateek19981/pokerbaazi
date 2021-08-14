@@ -1,0 +1,156 @@
+import React, { useReducer, useRef, useState } from 'react'
+import { Keyboard, Platform, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { styles } from './bank-account.styles'
+import { BetterInput, Button, CardView } from '@components'
+import { bankAccountConstraints, bankAccountDefaultForm, formReducer } from '../../kyc-constants'
+import BankCard from '../../../drawer-kyc-pb/components/bank-account/assets/bank-card.svg'
+import { colors } from '@theme'
+import { validate } from '@utils'
+import { useStores } from '@models'
+import { SuccessInfo } from '../success-info/success-info'
+
+const screenId = 'KycBankAccount'
+interface BankAccountProps {}
+
+export const BankAccount: React.FunctionComponent<BankAccountProps> = observer(() => {
+  const rootStore = useStores()
+  const { initKyc } = rootStore.UserStore
+
+  const ifscNumberRef = useRef(null)
+  const bankNameRef = useRef(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const [formState, dispatch] = useReducer(formReducer, bankAccountDefaultForm)
+
+  const hasValidValues = () => {
+    let isValid = true
+    const errors = validate(
+      bankAccountConstraints,
+      {
+        accountNumber: formState.inputValues.accountNumber,
+        ifscNumber: formState.inputValues.ifscNumber,
+        bankName: formState.inputValues.bankName
+      }
+    )
+
+    if (errors && (errors.accountNumber || errors.ifscNumber || errors.bankName)) {
+      for (const error in errors) {
+        dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
+      }
+      isValid = false
+    }
+    return isValid
+  }
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    if (!hasValidValues()) return null
+
+    const payload = {
+      'doc_type': 'bank',
+      'acc_no': formState.inputValues.accountNumber,
+      'ifsc_code': formState.inputValues.ifscNumber,
+      'bank_name': formState.inputValues.bankName
+    }
+
+    setIsLoading(true)
+    await initKyc(screenId, payload)
+    setIsLoading(false)
+  }
+
+  const textChangeHandler = (inputIdentifier, text) => {
+    if (!/[^a-z0-9]/gi.test(text)) {
+      dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+    }
+  }
+
+  const successScreen = () => {
+    return (
+      <SuccessInfo
+        title={'PAN Card Details'}
+        data={[
+          { label: 'Account Number', value: '2355265' },
+          { label: 'IFSC Code', value: 'ICIC000TR' },
+          { label: 'Bank Name', value: 'ICICI' },
+        ]}
+      />
+    )
+  }
+
+  return (
+    <View style={styles.Container}>
+      <CardView style={styles.CardViewContainer}>
+        <View style={styles.CardTextContainer}>
+          <BankCard style={styles.BankLogo}/>
+          <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
+        </View>
+        <View style={styles.InputContainer}>
+          <BetterInput
+            placeholder={'Account Number'}
+            value={formState.inputValues.accountNumber}
+            returnKeyType={'next'}
+            onChangeText={textChangeHandler.bind(null, 'accountNumber')}
+            isError={formState.inputValidities.accountNumber}
+            errorText={formState.inputValidities.accountNumber}
+            onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
+            editable={!isLoading}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            maxLength={20}
+            // autoFocus={true}
+          />
+
+          <BetterInput
+            placeholder={'IFSC Number'}
+            value={formState.inputValues.ifscNumber}
+            returnKeyType={'next'}
+            onChangeText={textChangeHandler.bind(null, 'ifscNumber')}
+            isError={formState.inputValidities.ifscNumber}
+            errorText={formState.inputValidities.ifscNumber}
+            ref={ifscNumberRef}
+            onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
+            editable={!isLoading}
+            maxLength={11}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+          />
+
+          <BetterInput
+            placeholder={'Bank Name'}
+            value={formState.inputValues.bankName}
+            returnKeyType={'next'}
+            onChangeText={textChangeHandler.bind(null, 'bankName')}
+            isError={formState.inputValidities.bankName}
+            errorText={formState.inputValidities.bankName}
+            ref={bankNameRef}
+            onSubmitEditing={() => Keyboard.dismiss()}
+            editable={!isLoading}
+            maxLength={40}
+            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+          />
+        </View>
+
+        <View style={styles.NoteTextView}>
+          <Text style={styles.NoteText}>
+            Note:{' '}
+            <Text style={{ ...styles.NoteText, color: colors.palette.grey989 }}>
+              Account holder name of the bank and the name mentioned in your profile should be the same
+            </Text>{' '}
+          </Text>
+        </View>
+
+        <View style={styles.SubmitButtonContainer}>
+          <Button
+            title='SUBMIT'
+            type='solid'
+            raised={true}
+            disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}
+            buttonStyle={styles.NextButtonContainer}
+            titleStyle={styles.SubmitText}
+            onPress={onSubmit}
+            loading={isLoading}
+          />
+        </View>
+
+      </CardView>
+    </View>
+  )
+})

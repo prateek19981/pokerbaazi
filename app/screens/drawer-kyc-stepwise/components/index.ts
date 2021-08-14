@@ -1,0 +1,5 @@
+export * from './kyc-header/kyc-header'
+export * from './address-proof/address-proof'
+export * from './success-info/success-info'
+export * from './pan-card/pan-card'
+export * from './bank-account/bank-account'

@@ -88,6 +88,7 @@ import { GetAmountSuggestions } from '../api-invokes/get-add-amount-suggestions'
 import { PostMyRewardsAddressAdd } from '../api-invokes/post-my-rewards-address-add'
 import { PostMyRewardsAddressDelete } from '../api-invokes/post-my-rewards-address-delete'
 import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-address-update'
+import { PostInitKyc } from '../api-invokes/post-kyc-init'
 
 /**
  * Manages all requests to the API.
@@ -726,5 +727,12 @@ export class Api {
    */
   static async redeemGiftCard(payload) {
     return new RedeemGiftCard().invoke(payload)
+  }
+
+  /**
+   * Post initiate kyc
+   */
+  static async initiateKyc(payload) {
+    return new PostInitKyc().invoke(payload)
   }
 }

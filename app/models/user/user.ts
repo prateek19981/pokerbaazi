@@ -10,6 +10,7 @@ import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { updateUserProfileHansel, USER_PROFILE } from '@utils'
+import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 const initialState = {
   personalInformation: {
@@ -102,6 +103,20 @@ const initialState = {
     { title: 'PAN Card', status: 'pending-next' },
     { title: 'Bank Account', status: 'pending-next' },
   ],
+  kycStepwiseHeaderConfig: {
+    [KycScreenComponentKey.PAN]: {
+      isDisabled: false,
+      status: 'verified'
+    },
+    [KycScreenComponentKey.ADDRESS]: {
+      isDisabled: false,
+      status: 'failed'
+    },
+    [KycScreenComponentKey.BANK]: {
+      isDisabled: true,
+      status: 'pending'
+    },
+  },
   kycButton: KYC_BUTTON.START,
 }
 
@@ -138,7 +153,12 @@ const UserStore = types
       }
     },
 
-    updateKycSteps: (docDetails, kycRemainingStep) => {
+    updateKycHeaderCardConfig: function (screen, data) {
+      const updatedConfig = { [screen]: { ...self.kycStepwiseHeaderConfig[screen], ...data } }
+      self.kycStepwiseHeaderConfig = { ...self.kycStepwiseHeaderConfig, ...updatedConfig }
+    },
+
+    updateKycSteps: function (docDetails, kycRemainingStep) {
       const steps = [...self.kycSteps]
       const { address, pan, bank } = KycStep
       let button = KYC_BUTTON.START
@@ -160,6 +180,7 @@ const UserStore = types
         } else if (docDetails.pan.documentStatus === KYC_STEP_STATUS.FAILED) {
         }
       } else if (kycRemainingStep === 1) {
+        this.updateKycHeaderCardConfig(KycScreenComponentKey.BANK, { isDisabled: false })
         steps[address].status = docDetails.address.documentStatus
         steps[pan].status = docDetails.pan.documentStatus
         steps[bank].status = docDetails.bankDetails.documentStatus
@@ -169,6 +190,7 @@ const UserStore = types
         } else if (docDetails.bankDetails.documentStatus === KYC_STEP_STATUS.PENDING) {
         }
       } else if (kycRemainingStep === 0) {
+        this.updateKycHeaderCardConfig(KycScreenComponentKey.BANK, { isDisabled: false })
         button = KYC_BUTTON.COMPLETE
       }
       self.kycButton = button
@@ -533,6 +555,59 @@ const UserStore = types
       }
     }),
 
+    /**
+     *  Update kyc info
+     */
+    uploadDocImage: flow(function* (screenId: string, payload: any) {
+      try {
+        const uploadUrls = yield Api.postUploadDetails(payload.names)
+
+        const frontImagePayload = {
+          uri: payload.uri.frontImage,
+          uploadUrl: uploadUrls.msg.frontUrl
+        }
+
+        yield Api.putUploadDocs(frontImagePayload)
+
+        if (uploadUrls.msg.backUrl) {
+          const backImagePayload = {
+            uri: payload.uri.backImage,
+            uploadUrl: uploadUrls.msg.backUrl
+          }
+          yield Api.putUploadDocs(backImagePayload)
+        }
+
+        return true
+      } catch (error) {
+        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422117]
+        const errorCodesOneToMultiple = [422068, 422069, 422070, 422071, 422072, 422075, 422122]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(`Upload KYC document image error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
+          })
+          Sentry.log(`Upload KYC document image error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
+        } else {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.updateKycDetailsFailed',
+          }
+          Sentry.log(`Upload KYC document image failed error: ${{ error: snackbarData }}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        }
+        return false
+      }
+    }),
+
     postUserCoinSummary: flow(function* (screenId: string, startDate: string, endDate: string) {
       try {
         self.isLoadingCoinsEnquiry = true
@@ -563,6 +638,25 @@ const UserStore = types
         }
       }
     }),
+
+    initKyc: flow(function* (screenId: string, payload: any) {
+      try {
+        const result = yield Api.initiateKyc(payload)
+        const data = result?.msg?.response?.data || []
+        return data[0] || {}
+      } catch (e) {
+        let error = 'accountApi.unableToInitiateKyc'
+        if (e?.code === 422075) {
+          error = 'accountApi.addressAlreadyVerified'
+        } else if (e?.code === 422071) {
+          error = 'accountApi.invalidKycDocSubType'
+        } else if (e?.code === 422101) {
+          error = 'accountApi.bankAlreadyVerified'
+        }
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error })
+        return {}
+      }
+    })
   }))
 
 export default UserStore

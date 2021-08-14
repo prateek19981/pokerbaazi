@@ -100,6 +100,7 @@ export const API_PATH = {
   DEPOSIT_PAYMENT: '/user/payment/deposit',
   CHANGE_WITHDRAW_CHECK: '/user/payment/withdraw-check',
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
+  INITIATE_KYC: '/user/kyc/invoid-init',
 }
 
 // Axios config

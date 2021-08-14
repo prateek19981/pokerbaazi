@@ -1,0 +1,86 @@
+import React from 'react'
+import { Text, View } from 'react-native'
+import { styles } from './kyc-header.styles'
+import { CardView, CustomImage } from '@components'
+import { images } from '@utils'
+import { KycScreenOrder, KycScreenComponentKey } from '../../kyc-constants'
+import { colors } from '@theme'
+
+interface KycHeaderProps {
+  activeIndex: number
+  onPress: (headerInfo: any) => void
+  config: any
+}
+
+const HeaderStaticData = {
+  [KycScreenComponentKey.PAN]: { icon: 'image_kyc_header_pan_icon', text: ['PAN', 'Card'] },
+  [KycScreenComponentKey.ADDRESS]: { icon: 'image_kyc_header_address_icon', text: ['Address', 'Proof'] },
+  [KycScreenComponentKey.BANK]: { icon: 'image_kyc_header_bank_icon', text: ['Bank', 'Account'] }
+}
+
+const statusInfo = {
+  verified: {
+    backgroundColor: colors.palette.green22,
+    text: 'verified'
+  },
+  failed: {
+    backgroundColor: colors.palette.redC5,
+    text: 'failed'
+  },
+  notStarted: {
+    backgroundColor: colors.palette.greyC9,
+    text: 'pending'
+  },
+  pending: {
+    backgroundColor: colors.palette.goldFB,
+    text: 'pending'
+  },
+}
+
+const getCards = (props) => {
+  const { activeIndex = 0, onPress, config } = props
+  const headerData = []
+  Object.entries(KycScreenOrder).map(([key, index]) => {
+    headerData[index] = { ...HeaderStaticData[key], ...config[key] }
+  })
+  const cards = []
+  headerData.map((headerCard, index) => {
+    if (index > 0) cards.push(<Text key={`space-card-${index}`} numberOfLines={1} style={styles.Divider} >--</Text>)
+    const { backgroundColor, text } = statusInfo[headerCard.status || 'notStarted']
+    cards.push(
+      <View key={`header-card-${index}`} style={styles.CardContainer}>
+        <CardView
+          style={[
+            styles.Card, {
+              shadowOpacity: index === activeIndex ? 0.2 : 0.0,
+              elevation: index === activeIndex ? 4 : 2,
+              opacity: headerCard.isDisabled ? 0.5 : 1
+            }
+          ]}
+          onPress={() => onPress({ index })}
+          isTouchable={true}
+        >
+          <View style={styles.IconContainer}>
+            <CustomImage style={styles.Icon} source={images[headerCard.icon]}/>
+            <View>
+              <Text style={styles.TabTextMedium}>{headerCard.text[0]}</Text>
+              <Text style={styles.TabTextLight}>{headerCard.text[1]}</Text>
+            </View>
+          </View>
+          <View style={[styles.StatusTextContainer, { backgroundColor }]}>
+            <Text style={styles.StatusText}>{text}</Text>
+          </View>
+        </CardView>
+      </View>
+    )
+  })
+  return cards
+}
+
+export const KycHeader: React.FunctionComponent<KycHeaderProps> = (props) => {
+  return (
+    <View style={styles.Container}>
+      {getCards(props)}
+    </View>
+  )
+}

@@ -1,0 +1,403 @@
+import React, { useEffect, useReducer, useRef, useState } from 'react'
+import { Animated, Easing, Keyboard, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { ImagePicker } from '../image-picker/image-picker'
+import { SnackbarStatus } from '@constants'
+import { useStores } from '@models'
+import { styles } from './address-proof.styles'
+import { BetterInput, Button, CardView, CustomPicker, PickerText, RNDateTimePickerModal } from '@components'
+import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
+import { Device, validate } from '@utils'
+import {
+  addressDefaultForm,
+  addressValidationConstraints,
+  formErrors,
+  formReducer,
+  uploadDocConstraints,
+} from '../../kyc-constants'
+import { useNavigation } from '@react-navigation/native'
+import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
+import moment from 'moment'
+import { SuccessInfo } from '../success-info/success-info'
+
+interface AddressProofProps {}
+
+const DEFAULT_OPTION = { label: 'Select', value: '' }
+const screenId = 'KycAddressProof'
+
+export const AddressProof: React.FunctionComponent<AddressProofProps> = observer(() => {
+  const rootStore = useStores()
+  const navigation = useNavigation()
+  const { kycRemainingSteps, initKyc, uploadDocImage } = rootStore.UserStore
+  const { userNickname } = rootStore.AuthStore
+  const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
+
+  const pickerItems = kycRemainingSteps.addressDocuments
+
+  const [backImage, setBackImage] = useState({ uri: '', size: 0 })
+  const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
+  const [show, setShow] = useState(false)
+  const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
+  const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
+  const animatedValue = useRef(new Animated.Value(0)).current
+  const isDobRequired = useRef(new Animated.Value(0)).current
+
+  const [formState, dispatch] = useReducer(formReducer, addressDefaultForm)
+
+  const isAadhaarSelected = formState.inputValues.documentType === 'aadhaar'
+  const isDlSelected = formState.inputValues.documentType === 'dl'
+
+  useEffect(() => {
+    const docType = formState.inputValues.documentType
+    if (docType && !show) {
+      Animated.timing(isDobRequired, {
+        toValue: docType === 'dl' ? 1 : 0,
+        duration: 175,
+        easing: Easing.linear,
+        useNativeDriver: false,
+      }).start()
+      Animated.timing(animatedValue, {
+        toValue: docType === 'aadhaar' ? 0 : 1,
+        duration: 175,
+        easing: Easing.linear,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [formState.inputValues.documentType, show])
+
+  const onDobChange = (date) => {
+    date = moment(date).format('DD-MM-YYYY')
+    dispatch({ value: date, input: 'dob', errorMsg: '' })
+    setDatePickerVisibility(false)
+  }
+
+  const hasValidValues = () => {
+    let isValid = true
+    const dobValidation = {}
+    if (formState.inputValues.documentType === 'dl') {
+      dobValidation['dob'] = formState.inputValues.dob
+    }
+    const errors = validate(
+      addressValidationConstraints,
+      {
+        documentType: formState.inputValues.documentType,
+        documentNumber: formState.inputValues.documentNumber,
+        frontImageName: formState.inputValues.frontImageName,
+        backImageName: formState.inputValues.backImageName,
+        ...dobValidation
+      }
+    )
+
+    if (errors && (errors.documentType || errors.documentNumber || errors.frontImageName || errors.backImageName)) {
+      for (const error in errors) {
+        dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
+      }
+      isValid = false
+    }
+    return isValid
+  }
+
+  const isValidImageSize = () => {
+    let isValid = true
+    if (frontImage.size > uploadDocConstraints.maxSize) {
+      dispatch({ value: formState.inputValues['frontImageName'], errorMsg: formErrors.biggerSizeImage, input: 'frontImageName' })
+      isValid = false
+    }
+    if (backImage.size > uploadDocConstraints.maxSize) {
+      dispatch({ value: formState.inputValues['backImageName'], errorMsg: formErrors.biggerSizeImage, input: 'backImageName' })
+      isValid = false
+    }
+    return isValid
+  }
+
+  const isValidImageFormat = () => {
+    let isValid = true
+    const frontImageType = frontImage.uri.split('.').pop().toLowerCase()
+    const backImageType = backImage.uri.split('.').pop().toLowerCase()
+    if (!uploadDocConstraints.validFormats.includes(frontImageType)) {
+      dispatch({ value: formState.inputValues['frontImageName'], errorMsg: formErrors.invalidFileType, input: 'frontImageName' })
+      isValid = false
+    }
+    if (!uploadDocConstraints.validFormats.includes(backImageType)) {
+      dispatch({ value: formState.inputValues['backImageName'], errorMsg: formErrors.invalidFileType, input: 'backImageName' })
+      isValid = false
+    }
+    return isValid
+  }
+
+  const getInitPayload = ({ frontImageName, backImageName }) => {
+    const payload = {
+      'doc_type': 'address',
+      'doc_sub_type': formState.inputValues.documentType
+    }
+    if (!isAadhaarSelected) {
+      payload['doc_no'] = formState.inputValues.documentNumber
+      payload['front_file_name'] = frontImageName
+      payload['back_file_name'] = backImageName
+    }
+    if (isDlSelected) {
+      payload['dob'] = formState.inputValues.dob
+    }
+    return payload
+  }
+
+  const onDigiLockerWebViewStateChange = (webViewState) => {
+    const { url: currentWebViewUrl } = webViewState
+    if ('https://nxtgenapiqa.alphabetabox.com/msc/user/kyc/return'.includes(currentWebViewUrl)) {
+      navigation.goBack()
+    }
+  }
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+
+    if (!isAadhaarSelected) {
+      if (!hasValidValues()) return null
+      if (!isValidImageSize()) return null
+      if (!isValidImageFormat()) return null
+    }
+
+    setIsLoading(true)
+
+    let frontImageName = ''
+    let backImageName = ''
+    if (frontImage.uri && backImage.uri) {
+      frontImageName = replacedName + '_front_' + formState.inputValues.documentType + '_' + (+new Date()) + '.' + frontImage.uri.split('.').pop()
+      backImageName = replacedName + '_back_' + formState.inputValues.documentType + '_' + (+new Date()) + '.' + backImage.uri.split('.').pop()
+
+      const uploadPayload = {
+        names: {
+          'front_file_name': frontImageName,
+          'back_file_name': backImageName
+        },
+        uri: {
+          frontImage: frontImage.uri,
+          backImage: backImage.uri
+        }
+      }
+
+      const isImagesUploaded = await uploadDocImage(screenId, uploadPayload)
+      if (!isImagesUploaded) {
+        setIsLoading(false)
+        return null
+      }
+    }
+
+    const { url } = await initKyc(screenId, getInitPayload({ frontImageName, backImageName }))
+    if (url && isAadhaarSelected) {
+      navigation.navigate('BrowserView', {
+        uri: url,
+        title: 'DigiLocker',
+        onNavigationStateChange: onDigiLockerWebViewStateChange
+      })
+    }
+    setIsLoading(false)
+  }
+
+  const onCancelImagePicker = () => {
+    rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
+  }
+
+  const textChangeHandler = (inputIdentifier, text) => {
+    if (inputIdentifier === 'documentType') {
+      const pickValue = pickerItems[text]
+      dispatch({ value: pickValue.value, input: inputIdentifier, errorMsg: '' })
+    } else {
+      if (!/[^a-z0-9]/gi.test(text)) {
+        dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
+      }
+    }
+  }
+
+  const pickerText = pickerItems.filter((item) => item?.value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
+
+  const getImageSupportedNote = () => {
+    const validFormats = [...uploadDocConstraints.validFormats]
+    const validFormatsLength = validFormats.length
+    if (validFormatsLength > 1) {
+      validFormats[validFormatsLength - 2] = validFormats[validFormatsLength - 2] + ' & ' + validFormats[validFormatsLength - 1]
+      validFormats.pop()
+    }
+    const validFormatsText = validFormats.join(', ').toUpperCase()
+    return (
+      <View style={styles.ImageValidationNoteContainer}>
+        <Text style={styles.ImageValidationNoteNote}>
+          Note:{' '}
+          <Text style={styles.ImageValidationNoteDescription}>
+            {`Image formats supported are ${validFormatsText}. Maximum size supported is ${uploadDocConstraints.maxSize}MB`}
+          </Text>
+        </Text>
+      </View>
+    )
+  }
+
+  const successScreen = () => {
+    return (
+      <SuccessInfo
+        title={'Address Details'}
+        data={[
+          { label: 'Full Name', value: 'Kamal Hasan' },
+          { label: 'City', value: 'New Delhi' },
+          { label: 'Address proof Document Type', value: 'Adhaar Card' },
+          { label: 'Address proof Document Number', value: 'CFGT36245E' },
+        ]}
+      />
+    )
+  }
+
+  return (
+    <View style={styles.Container}>
+      <CardView style={styles.CardViewContainer}>
+        <View style={styles.AddressProofContainer}>
+          <IdCard style={styles.AddressProofLogo} />
+          <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+        </View>
+
+        <View style={styles.DocumentTypeContainer}>
+          <Text style={styles.DocumentTypeText}>Document Type</Text>
+          <View>
+            <PickerText
+              text={pickerText || DEFAULT_OPTION.label}
+              style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
+              onPress={() => setShow(true)}
+            />
+          </View>
+          {formState.inputValidities.documentType ? (
+            <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
+          ) : (
+            <Text style={styles.DocumentTypeText}>Select a document type</Text>
+          )}
+        </View>
+
+        <Animated.View style={{
+          height: animatedValue.interpolate({
+            inputRange: [0, 1],
+            outputRange: [10, isDlSelected ? 310 : 230]
+          }),
+          overflow: 'hidden'
+        }}>
+          <BetterInput
+            placeholder={'Document Number'}
+            placeholderStyle={styles.Placeholder}
+            descriptiveText={'Unique Document Number'}
+            isError={formState.inputValidities.documentNumber}
+            errorText={formState.inputValidities.documentNumber}
+            maxLength={18}
+            returnKeyType={'done'}
+            value={formState.inputValues.documentNumber}
+            onChangeText={textChangeHandler.bind(null, 'documentNumber')}
+            editable={!isLoading}
+            onSubmitEditing={() => {
+              Keyboard.dismiss()
+            }}
+            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
+          />
+          <Animated.View style={{
+            height: isDobRequired.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 80]
+            }),
+            overflow: 'hidden'
+          }}>
+            <TouchableOpacity activeOpacity={0.6} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
+              <DateRangeIcon height={18} width={18} />
+              <View style={styles.DobTextContainer}>
+                {formState.inputValues.dob ? (
+                  <Text style={styles.DobText}>{formState.inputValues.dob}</Text>
+                ) : (
+                  <Text style={styles.Placeholder}>DOB</Text>
+                )}
+              </View>
+            </TouchableOpacity>
+            {formState.inputValidities.dob ? (
+              <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
+            ) : (
+              <Text style={styles.DescriptiveText}>Please select your DOB</Text>
+            )}
+          </Animated.View>
+          <View style={styles.ImagePickerContainer}>
+            <ImagePicker
+              onCancel={onCancelImagePicker}
+              onSelect={(imageInfo) => {
+                setFrontImage(imageInfo)
+                textChangeHandler('frontImageName', 'front')
+              }}
+              selectedImage={frontImage}
+              isDisabled={isLoading}
+              titleText={'Front Side'}
+              descriptionText={formState.inputValidities.frontImageName}
+            />
+            <View style={styles.Divider}/>
+            <ImagePicker
+              onCancel={onCancelImagePicker}
+              onSelect={(imageInfo) => {
+                setBackImage(imageInfo)
+                textChangeHandler('backImageName', 'back')
+              }}
+              selectedImage={backImage}
+              isDisabled={isLoading}
+              titleText={'Back Side'}
+              descriptionText={formState.inputValidities.backImageName}
+            />
+          </View>
+          {getImageSupportedNote()}
+        </Animated.View>
+        <View style={styles.VerificationButtonContainer}>
+          <Button
+            title="SUBMIT"
+            type="solid"
+            raised={true}
+            disabled={
+              isAadhaarSelected ? (
+                !isAadhaarSelected
+              ) : (
+                !formState.inputValues.documentType ||
+                !formState.inputValues.documentNumber ||
+                !formState.inputValues.frontImageName ||
+                !formState.inputValues.backImageName ||
+                isLoading
+              )
+            }
+            buttonStyle={styles.NextButtonContainer}
+            titleStyle={styles.VerificationButtonTitle}
+            onPress={onSubmit}
+            loading={isLoading}
+          />
+        </View>
+      </CardView>
+      <CustomPicker
+        items={pickerItems || []}
+        done={'Done'}
+        prompt={DEFAULT_OPTION.label}
+        isVisible={show}
+        selectedValue={formState.inputValues.documentType}
+        onValueChange={(value, itemIndex) => {
+          textChangeHandler('documentType', itemIndex)
+          setSelectedIndexPicker(itemIndex)
+          Device.isAndroid && setShow(false)
+        }}
+        onBackdropPress={() => setShow(false)}
+        showPickerText={true}
+        onPress={() => {
+          textChangeHandler('documentType', selectedIndexPicker)
+          setShow(false)
+        }}
+        text={pickerText}
+      />
+      <RNDateTimePickerModal
+        date={new Date()}
+        customCancelButtonIOS={() => null}
+        pickerContainerStyleIOS={styles.DatePickerIosContainer}
+        modalStyleIOS={{ justifyContent: 'center' }}
+        isVisible={isDatePickerVisible}
+        mode='date'
+        headerTextIOS={'Select Date Of Birth'}
+        display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+        maximumDate={new Date()}
+        onConfirm={onDobChange}
+        onCancel={() => { setDatePickerVisibility(false) }}
+      />
+    </View>
+  )
+})

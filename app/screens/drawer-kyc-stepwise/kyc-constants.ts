@@ -1,0 +1,166 @@
+export enum KycStatus {
+  KYC_COMPLETED = 0,
+  ONLY_BANK_NOT_VERIFIED = 1,
+  BANK_AND_PAN_NOT_VERIFIED = 2,
+  ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 3,
+  EMAIL_ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 4,
+}
+
+export enum KycScreenOrder {
+  PAN = 0,
+  ADDRESS = 1,
+  BANK = 2
+}
+
+export enum KycScreenComponentKey {
+  PAN = 'PAN',
+  ADDRESS = 'ADDRESS',
+  BANK = 'BANK'
+}
+
+export const addressDefaultForm = {
+  inputValues: {
+    documentType: '',
+    documentNumber: '',
+    frontImageName: '',
+    backImageName: '',
+    dob: '',
+  },
+  inputValidities: {
+    documentType: '',
+    documentNumber: '',
+    frontImageName: '',
+    backImageName: '',
+    dob: '',
+  },
+}
+
+export const panCardDefaultForm = {
+  inputValues: {
+    panNumber: '',
+    frontImageName: '',
+  },
+  inputValidities: {
+    panNumber: '',
+    frontImageName: '',
+  },
+}
+
+export const bankAccountDefaultForm = {
+  inputValues: {
+    accountNumber: '',
+    ifscNumber: '',
+    bankName: '',
+  },
+  inputValidities: {
+    accountNumber: '',
+    ifscNumber: '',
+    bankName: '',
+  },
+}
+
+export const formReducer = (state, action) => {
+  const updatedValues = {
+    ...state.inputValues,
+    [action.input]: action.value,
+  }
+  const updatedValidities = {
+    ...state.inputValidities,
+    [action.input]: action.errorMsg,
+  }
+  return {
+    ...state,
+    inputValues: updatedValues,
+    inputValidities: updatedValidities,
+  }
+}
+
+export const addressValidationConstraints = {
+  documentType: {
+    presence: {
+      allowEmpty: false,
+      message: '^Invalid document type',
+    },
+  },
+  documentNumber: {
+    length: {
+      minimum: 10,
+      maximum: 15,
+      message: '^Invalid document number',
+    },
+  },
+  frontImageName: {
+    length: {
+      minimum: 1,
+      message: '^No front image loaded!',
+    },
+  },
+  backImageName: {
+    length: {
+      minimum: 1,
+      message: '^No back image loaded!',
+    },
+  },
+  dob: {
+    length: {
+      minimum: 8,
+      message: '^Invalid date of birth',
+    },
+  }
+}
+
+export const panNumberConstraints = {
+  panNumber: {
+    format: {
+      pattern: "([A-Z]){5}([0-9]){4}([A-Z]){1}$",
+      message: "^Invalid pan number"
+    }
+  },
+  frontImageName: {
+    length: {
+      minimum: 1,
+      message: '^No front image loaded!',
+    },
+  }
+}
+
+export const bankAccountConstraints = {
+  accountNumber: {
+    length: {
+      minimum: 9,
+      maximum: 20,
+      message: '^Invalid account number',
+    },
+    format: {
+      pattern: "^\\d+$",
+      message: "^Invalid account number"
+    }
+  },
+  ifscNumber: {
+    format: {
+      pattern: "^[A-Z]{4}[0][A-Z0-9]{6}$",
+      message: "^Invalid IFSC number"
+    }
+  },
+  bankName: {
+    length: {
+      minimum: 3,
+      maximum: 50,
+      message: '^Invalid bank name',
+    },
+    format: {
+      pattern: "^[a-zA-Z]+$",
+      message: "^Invalid bank name"
+    }
+  },
+}
+
+export const uploadDocConstraints = {
+  maxSize: 5, // in Mb
+  validFormats: ['jpg', 'jpeg', 'png']
+}
+
+export const formErrors = {
+  biggerSizeImage: `File size is greater than ${uploadDocConstraints.maxSize} MB`,
+  invalidFileType: 'File type is not supported'
+}
