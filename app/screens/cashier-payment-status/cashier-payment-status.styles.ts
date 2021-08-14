@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
@@ -169,4 +169,81 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.palette.blue67
   } as TextStyle,
+
+  FtdImageContainer: {
+    height: Device.horizontalScale(160),
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginBottom: 24
+  } as ViewStyle,
+
+  FdtTextContainer: {
+    justifyContent: 'center',
+    marginLeft: 8,
+    width: Device.horizontalScale(170),
+  } as ViewStyle,
+
+  FtdImage: {
+    height: Device.horizontalScale(160),
+    width: Device.horizontalScale(160)
+  } as ImageStyle,
+
+  FtdButtonContainer: {
+    marginBottom: 34,
+    flexDirection: 'row',
+    marginHorizontal: 16,
+  } as ViewStyle,
+
+  FtdCashierButtonText: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.palette.blue67
+  } as TextStyle,
+
+  FtdCashierButton: {
+    height: 40,
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 1,
+    borderColor: colors.palette.blue67,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.horizontalScale(128)
+  } as ViewStyle,
+
+  FtdPanButtonText: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.palette.white
+  } as TextStyle,
+
+  FtdPanButton: {
+    height: 40,
+    backgroundColor: colors.palette.green22,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.horizontalScale(200),
+    marginLeft: Device.horizontalScale(8),
+  } as ViewStyle,
+
+  VerifyPanTitleText: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.palette.black00,
+    lineHeight: 24
+  } as TextStyle,
+
+  VerifyPanDescText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey777,
+    lineHeight: 15
+  } as TextStyle,
+
+  CashIcon: {
+    height: 20,
+    width: 20,
+    marginTop: 2
+  } as ImageStyle
 })

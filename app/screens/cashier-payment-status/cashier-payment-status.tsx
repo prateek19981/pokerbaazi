@@ -3,8 +3,8 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, LottieView, ScreenHeader, CardView } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -55,16 +55,11 @@ export const CashierPaymentStatus = observer(() => {
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
+  const isFtd = false
 
   useEffect(() => {
     preFetchPaymentStatus()
-    const fetchInternal = setTimeout(() => {
-      fetchPaymentStatus(screenId)
-    }, 5000)
-
-    return () => {
-      clearInterval(fetchInternal)
-    }
+    fetchPaymentStatus(screenId)
   }, [])
 
   const onTryAgain = () => {
@@ -73,6 +68,10 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToCashier = () => {
+    navigation.navigate('Cashier')
+  }
+
+  const onToPanVerfication = () => {
     navigation.navigate('Cashier')
   }
 
@@ -153,27 +152,57 @@ export const CashierPaymentStatus = observer(() => {
               )}
             </View>
           )}
-          <View style={styles.ButtonWrapper}>
-            {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
-              <TouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
-                <Text style={styles.LobbyButtonText}>CASHIER</Text>
-              </TouchableOpacity>
-            ) : (
-              <>
-                <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
-                  <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'NEED HELP ?'}</Text>
-                </TouchableOpacity>
-                <View style={{ flexDirection: 'row', marginTop: 15 }}>
-                  <TouchableOpacity onPress={goToFaq} style={[styles.LobbyButton, styles.FullFlex]}>
-                    <Text style={styles.LobbyButtonText}>View FAQs</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={[styles.LobbyButton, styles.LeftSpace, styles.FullFlex]}>
-                    <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Need Help ?' : 'Cashier'}</Text>
-                  </TouchableOpacity>
+          {isFtd ? (
+            <View>
+              <View style={styles.FtdImageContainer}>
+                <CustomImage source={images['image_money']} style={styles.FtdImage}/>
+                <View style={styles.FdtTextContainer}>
+                  <Text style={styles.VerifyPanTitleText}>Verify PAN card to</Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={styles.VerifyPanTitleText}>earn </Text>
+                    <CustomImage
+                      style={styles.CashIcon}
+                      source={images['image_cash_games_buyIn_icon']}
+                    />
+                    <Text style={styles.VerifyPanTitleText}> 100 RCB</Text>
+                  </View>
+                  <Text style={styles.VerifyPanDescText}>
+                    100 Real Cash Bonus will be credited to your PokerBaazi wallet on completion of KYC.
+                  </Text>
                 </View>
-              </>
-            )}
-          </View>
+              </View>
+              <View style={styles.FtdButtonContainer}>
+                <TouchableOpacity onPress={onToCashier} style={styles.FtdCashierButton}>
+                  <Text style={styles.FtdCashierButtonText}>CASHIER</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={onToPanVerfication} style={styles.FtdPanButton}>
+                  <Text style={styles.FtdPanButtonText}>VERIFY PAN TO CLAIM</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          ) : (
+            <View style={styles.ButtonWrapper}>
+              {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
+                <TouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
+                  <Text style={styles.LobbyButtonText}>CASHIER</Text>
+                </TouchableOpacity>
+              ) : (
+                <>
+                  <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
+                    <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'NEED HELP ?'}</Text>
+                  </TouchableOpacity>
+                  <View style={{ flexDirection: 'row', marginTop: 15 }}>
+                    <TouchableOpacity onPress={goToFaq} style={[styles.LobbyButton, styles.FullFlex]}>
+                      <Text style={styles.LobbyButtonText}>View FAQs</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={[styles.LobbyButton, styles.LeftSpace, styles.FullFlex]}>
+                      <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Need Help ?' : 'Cashier'}</Text>
+                    </TouchableOpacity>
+                  </View>
+                </>
+              )}
+            </View>
+          )}
         </View>
       )}
     </View>
