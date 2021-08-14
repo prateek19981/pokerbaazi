@@ -58,7 +58,7 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
         <View style={styles.CardInput}>
           <BetterInput
             placeholder={'Enter Gift Card Code'}
-            keyboardType={'number-pad'}
+            maxLength={10}
             value={cardNo}
             onChangeText={text => {
               setCardNo(text)
