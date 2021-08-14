@@ -404,21 +404,7 @@ const PaymentStore = types
         const { suggestions } = result?.msg || {}
         self.amountSuggestions = suggestions
       } catch (error) {
-        if (error.code === 422104) {
-          const state = error.message
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.FAILURE,
-            error: 'accountApi.belongToBannedState',
-            dynamicValues: { 'STATE_NAME': state }
-          })
-        } else {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.fetchAddCashAmountSuggestionsFailed'
-          })
-        }
+        // no need to show error as we are getting default value form static config
       }
     })
 
