@@ -2,11 +2,15 @@ import React, { FunctionComponent, useRef, useState } from 'react'
 import { TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, SwipeModal } from '@components'
+
 import { deeplinkNavigate, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
 import { useStores } from '@models'
-import { styles } from './banner-modal.styles'
 import { colors, Icon } from '@theme'
+
+import { CustomImage } from '../custom-image'
+import { SwipeModal } from '../swipe-modal'
+
+import { styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {
 

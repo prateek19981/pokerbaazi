@@ -1,0 +1,81 @@
+import React, { FunctionComponent, useRef } from 'react'
+import { Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { images, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { useStores } from '@models'
+
+import { CustomImage } from '../custom-image'
+import { SwipeModal } from '../swipe-modal'
+import { Button, CheckBox } from '../rn-elements'
+
+import { styles } from './bonus-modal.styles'
+import { translate } from '@translate'
+
+export const BonusModal: FunctionComponent = observer(() => {
+
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const { showBonusModal, neverShowBonusModal, pendingBonus } = store.CashierStore
+
+  const closeBannerModal = useRef(() => {
+    store.CashierStore.setShowBonusModal(false)
+    trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
+  }).current
+
+  const onButtonPress = useRef(() => {
+    closeBannerModal()
+    navigation.navigate('DrawerKyc')
+    trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
+  }).current
+
+  return (
+    <SwipeModal
+      onBackdropPress={closeBannerModal}
+      onModalHide={closeBannerModal}
+      showHeader={false}
+      animationOffset={-350}
+      containerStyle={styles.Modal}
+      isVisible={showBonusModal}
+    >
+      <View style={styles.Container}>
+        <View style={styles.DragButton}/>
+        <View style={styles.ContentContainer}>
+          <CustomImage source={images['image_bonus_kyc']} style={styles.KycImage}/>
+          <View style={styles.DetailsContainer}>
+
+            <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle')}
+              <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
+              {translate('bonusModal.bonus').replace('__BONUS__', pendingBonus)}
+            </Text>
+
+            <Text style={styles.DescriptionText}>
+              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', pendingBonus)}</Text>
+              {translate('bonusModal.willBeCredited')}
+            </Text>
+
+            <CheckBox
+              checked={neverShowBonusModal}
+              title={translate('bonusModal.neverShow')}
+              textStyle={styles.CheckBoxText}
+              containerStyle={styles.CheckBoxContainer}
+              onPress={store.CashierStore.toggleNeverShowBonusModal}
+            />
+
+          </View>
+        </View>
+        <Button
+          title={translate('bonusModal.verifyPan')}
+          type="solid"
+          raised={true}
+          containerStyle={styles.VerifyButtonContainer}
+          buttonStyle={styles.VerifyButton}
+          titleStyle={styles.VerifyButtonText}
+          onPress={onButtonPress}
+        />
+      </View>
+    </SwipeModal>
+  )
+})

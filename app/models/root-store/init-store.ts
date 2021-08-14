@@ -46,7 +46,8 @@ export async function initStore() {
         AppConfigStore: snapshot.AppConfigStore,
         HomeTourneysListStore: snapshot.HomeTourneysListStore,
         HomeCashGamesGroupsStore: snapshot.HomeCashGamesGroupsStore,
-        HomeSitAndGoListStore: snapshot.HomeSitAndGoListStore
+        HomeSitAndGoListStore: snapshot.HomeSitAndGoListStore,
+        CashierStore: snapshot.CashierStore
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })

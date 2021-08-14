@@ -1,24 +1,17 @@
 import * as React from 'react'
+import { View } from 'react-native'
 import ProgressWebView from 'react-native-progress-webview'
-import {
-  View,
-} from 'react-native'
-import { URL } from '../../../static-screen-urls'
+
+import { config } from '@config'
+
 import { styles } from './all-tiers.styles'
 
-const ITEM_HEIGHT = 700
-export interface AllTiersProps {
-}
+export interface AllTiersProps {}
 
-export const AllTiers: React.FunctionComponent<AllTiersProps> = props => {
+export const AllTiers: React.FunctionComponent<AllTiersProps> = () => {
   return (
     <View style={styles.Container}>
-      <ProgressWebView
-        source={{ uri: URL.NEED_HELP }}
-        style={{
-          height: ITEM_HEIGHT,
-        }}
-      />
+      <ProgressWebView source={{ uri: config.STATIC_SCREENS.NEED_HELP }} style={styles.ProgressWebView} />
     </View>
   )
 }

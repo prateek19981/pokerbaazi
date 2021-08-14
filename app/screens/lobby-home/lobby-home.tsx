@@ -80,6 +80,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
+      store.CashierStore.getBonusData()
+
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
@@ -105,7 +107,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     if (isFocused) {
-      store.CashierStore.getCashierData('balance-home')
+      store.CashierStore.getCashierData('balance-home', false)
       Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
@@ -190,7 +192,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       return (
         <Animated.View style={{ transform }}>
           <MainCard
-            preset={item}x
+            preset={item}
             totalPlayersStats={totalPlayersStats[item]}
             onViewTapped={navigateTo}
             onSeatTapped={() => {}}

@@ -6,30 +6,30 @@ import { Sentry } from '@services'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const CashierStore = types
-  .model('CashierStore', {
-    bonus: types.number,
-    totalBalance: types.number,
-    lockedAmount: types.number,
-    rewardPoints: types.number,
-    practiceChips: types.number,
-    availableLimit: types.number,
-    minimumDeposit: types.number,
-    isPracticeChipsClaimed: types.boolean,
-    withdrawableAmount: types.number,
-    commission: types.number,
-  }).extend(withRootStore)
+const CashierStore = types.model('CashierStore')
+  .extend(withRootStore)
+  .props({
+    neverShowBonusModal: types.optional(types.boolean, false)
+  })
   .volatile(() => ({
+    bonus: 0,
+    totalBalance: 0,
+    lockedAmount: 0,
+    rewardPoints: 0,
+    practiceChips: 0,
+    availableLimit: 0,
+    minimumDeposit: 0,
+    isPracticeChipsClaimed: false,
+    withdrawableAmount: 0,
+    commission: 0,
     isLoading: false,
     isClaimingPracticeChips: false,
-    isBalanceInitiallyFetched: false
+    isBalanceInitiallyFetched: false,
+    showBonusModal: false,
+    pendingBonus: 0
   }))
-  .actions((self) => {
-    const updateLoadingStatus = (status: boolean) => {
-      self.isLoading = status
-    }
-
-    const updateCashierBalance = (balances) => {
+  .actions((self) => ({
+    updateCashierDetails: (balances) => {
       self.bonus = balances.real.bonus
       self.totalBalance = balances.real.total
       self.lockedAmount = balances.real.locked
@@ -40,9 +40,21 @@ const CashierStore = types
       self.minimumDeposit = +balances.real.minimum_deposit
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
+    },
+
+    setShowBonusModal: (value: boolean) => {
+      if (self.showBonusModal !== value) {
+        self.showBonusModal = value && !self.neverShowBonusModal
+      }
+    },
+
+    toggleNeverShowBonusModal: () => {
+      self.neverShowBonusModal = !self.neverShowBonusModal
     }
 
-    const getCashierData = flow(function* (screenId: string, recalculateCoinCriteria = false) {
+  }))
+  .actions((self) => ({
+    getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false) {
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
@@ -53,7 +65,7 @@ const CashierStore = types
         self.isLoading = false
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
-          updateCashierBalance(data.msg.response.data)
+          self.updateCashierDetails(data.msg.response.data)
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         }
@@ -63,9 +75,21 @@ const CashierStore = types
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
         Sentry.log(`Get cashier balances failed: ${error}`)
       }
+    }),
+
+    getBonusData: flow(function*() {
+      try {
+      // TODO : Need to integrate bonus API once deployed from BE
+        self.setShowBonusModal(true)
+      } catch (error) {
+        Sentry.log(`Get bonus data failed: ${error}`)
+      }
     })
 
-    const claimPracticeChips = flow(function* (screenId: string) {
+  }))
+  .actions((self) => ({
+
+    claimPracticeChips: flow(function* (screenId: string) {
       try {
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
@@ -75,7 +99,7 @@ const CashierStore = types
           header: 'accountApi.practiceChipsClaimedHeader',
           message: 'accountApi.practiceChipsClaimedMessage'
         })
-        yield getCashierData(screenId)
+        yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
         Sentry.log(`Claim practice chips: ${error}`)
@@ -94,6 +118,5 @@ const CashierStore = types
       }
     })
 
-    return { getCashierData, claimPracticeChips, updateLoadingStatus }
-  })
+  }))
 export default CashierStore

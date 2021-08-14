@@ -9,8 +9,8 @@ import { useStores } from '@models'
 import { LOBBY_TYPE } from '@constants'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
+import { config } from '@config'
 
-import { URL } from '../static-screen-urls'
 import { SngList } from './components/sng-list/sng-list'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
 
@@ -48,13 +48,13 @@ const dropDownData = [
     title: 'What is a Sit & Go?',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: URL.HOW_TO_PLAY_SNG },
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_SNG },
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: URL.HOW_TO_PLAY_POKER },
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER },
   }
 ]
 

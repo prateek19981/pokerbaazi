@@ -36,6 +36,19 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue01,
   } as TextStyle,
 
+  SignUpCodeButton: {
+    marginTop: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    alignSelf: 'center'
+  } as TextStyle,
+
+  SignUpCode: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue01,
+  } as TextStyle,
+
   ErrorText: {
     paddingLeft: 2,
     fontSize: 10,
@@ -77,7 +90,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    paddingBottom: 14,
+    paddingVertical: 14,
   } as ViewStyle,
 
   LoginHeaderStyle: {
@@ -158,6 +171,32 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     flexGrow: 1,
+  },
+
+  TitleContainer: {
+    flexDirection: 'row',
+    paddingTop: 22,
+    paddingHorizontal: 26
+  },
+
+  TitleImage: {
+    height: 40,
+    width: 40,
+  },
+
+  TitleTextContainer: {
+    marginLeft: 12,
+    justifyContent: 'space-between'
+  },
+
+  TitleText: {
+    color: colors.palette.black00,
+    fontSize: 18
+  },
+
+  SubTitleText: {
+    color: colors.palette.grey90,
+    fontSize: 10
   },
 
   ErrorTextForTextInput: {

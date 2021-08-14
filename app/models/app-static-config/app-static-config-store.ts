@@ -1,7 +1,9 @@
 import { types, flow } from 'mobx-state-tree'
+
 import { Sentry } from '@services'
+import { translate } from '@translate'
+
 import { Api } from '../../services/account-api/network/api'
-import { string } from 'react-native-redash'
 
 export const AppStaticConfigData = {
   chatPhrases: [
@@ -19,7 +21,11 @@ export const AppStaticConfigData = {
     "Odisha",
     "Telangana"
   ],
-  suggestedAddCashAmounts: [1000, 3000, 5000]
+  suggestedAddCashAmounts: [1000, 3000, 5000],
+  registerScreen: {
+    title: translate('auth.signUpAndEarnBonus'),
+    subTitle: translate('auth.claimYourBonusOnRegistration')
+  }
 }
 
 export const AppStaticConfigModel = types
@@ -28,6 +34,7 @@ export const AppStaticConfigModel = types
     voiceMaxDuration: types.frozen<number>(AppStaticConfigData.voiceMaxDuration),
     bannedState: types.frozen<string[]>(AppStaticConfigData.bannedState),
     suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
+    registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
   })
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
@@ -37,6 +44,7 @@ export const AppStaticConfigModel = types
         self.voiceMaxDuration = response?.msg?.chatConfig?.voiceMaxDuration
         self.bannedState = response?.msg?.cashierConfig?.bannedStates
         self.suggestedAddCashAmounts = response?.msg?.cashierConfig?.suggestedAddCashAmounts
+        self.registerScreen = response?.msg?.registerScreenConfig
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
       }

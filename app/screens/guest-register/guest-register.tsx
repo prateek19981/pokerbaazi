@@ -1,18 +1,21 @@
-import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-
+import React, { useRef, useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './guest-register.styles'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '../../components'
-import { countryCode, Device, validate } from '@utils'
-import { useRegisterHook } from './guest-register-hook'
+import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomImage } from '@components'
+import { countryCode, Device, validate, images } from '@utils'
 import { config } from '@config'
-// import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
+import { translate } from '@translate'
+import { useStores } from '@models'
+
+import { useRegisterHook } from './guest-register-hook'
+import { styles } from './guest-register.styles'
 
 export interface GuestRegisterProps {}
 
 const CODE_LENGTH = { min: 5, max: 15 }
-const buttonActiveOpacity = 0.6
+const activeOpacity = 0.6
 const PHONE_LENGTH = { min: 10, max: 10 }
 
 const registrationConstraints = {
@@ -39,13 +42,70 @@ const registrationConstraints = {
   },
 }
 
-export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => {
+export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observer(() => {
   const navigation = useNavigation()
+  const store = useStores()
+
+  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
+
+  const { registerScreen } = store.AppStaticConfigStore
+
   const [mobile, setMobile] = useState('')
   const [username, setUsername] = useState('')
+  const [signUpCode, setSignUpCode] = useState('')
+
+  const [signUpCodeEnabled, setSignUpCodeEnabled] = useState(false)
+
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
+  const [errorMsgForSignUpCode, setErrorMsgForSignUpCode] = useState('')
+
+  const onChangeMobile = useRef(mobile => {
+    if (/^\d*$/.test(mobile)) {
+      setMobile(mobile)
+    }
+    setErrorMsgForMobile('')
+  }).current
+
+  const onChangeUsername = useRef(username => {
+    if (username.match(/^[a-zA-Z0-9]*$/)) {
+      setUsername(username)
+      setErrorMsgForUsername('')
+    }
+  }).current
+
+  const onChangeSignUpCode = useRef(signUpCode => {
+    if (signUpCode.match(/^[a-zA-Z0-9]*$/)) {
+      setSignUpCode(signUpCode)
+      setErrorMsgForSignUpCode('')
+    }
+  }).current
+
+  const onPressSignUpCode = useRef(() => {
+    setSignUpCodeEnabled(true)
+  }).current
+
+  const onPressContactUs = useRef(() => {
+    navigation.navigate('BrowserView', {
+      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
+      title: translate("auth.contactUs"),
+    })
+  }).current
+
+  const onPressTermsAndConditions = useRef(() => {
+    navigation.navigate('BrowserView', {
+      uri: config.STATIC_SCREENS.TERMS_OF_USE,
+      title: translate("auth.termsAndCondition"),
+    })
+  }).current
+
+  const onPressInvitedByFriend = useRef(() => {
+    navigation.navigate('GuestRegisterInvite')
+  }).current
+
+  const onPressLogin = useRef(() => {
+    navigation.navigate('GuestLoginCredentials')
+  }).current
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -55,85 +115,73 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
       error.username && setErrorMsgForUsername(error.username[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, username.toLowerCase())
+      submitDetails(mobile, username.toLowerCase(), signUpCode)
     }
-  }
-
-  const handleMobileTextChange = text => {
-    if (/^\d*$/.test(text)) {
-      setMobile(text)
-    }
-    setErrorMsgForMobile('')
-  }
-
-  const handleUsernameChanges = text => {
-    if (text.match(/^[a-zA-Z0-9]*$/)) {
-      setUsername(text)
-      setErrorMsgForUsername('')
-    }
-  }
-
-  const handleContactUsButton = () => {
-    navigation.navigate('BrowserView', {
-      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
-      title: 'Contact Us',
-    })
-  }
-
-  const handleTermsAndConditionsButton = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
-      title: 'Terms and Conditions',
-    })
   }
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'} />
-      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
-        style={styles.KeyboardView}
-      >
+      <ScreenHeader title={translate('auth.register')} />
+      <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+
+          <View style={styles.TitleContainer}>
+            <CustomImage source={images['image_register_wallet']} style={styles.TitleImage}/>
+            <View style={styles.TitleTextContainer}>
+              <Text style={styles.TitleText}>{registerScreen.title}</Text>
+              <Text style={styles.SubTitleText}>{registerScreen.subTitle}</Text>
+            </View>
+          </View>
+
           <CardView style={styles.Form}>
-            {/* {(!Device.isRelease || !Device.isIOS) && */}
-            {/*  <View> */}
-            {/*    <GuestLoginProvider /> */}
-            {/*    <Text style={styles.OptionDivider}>or</Text> */}
-            {/*  </View> */}
-            {/* } */}
+
             <View style={styles.Input}>
               <BetterInput
-                placeholder={'Mobile No.'}
+                placeholder={translate('auth.mobileNo')}
                 keyboardType={'number-pad'}
                 leftIcon={countryCode}
                 maxLength={PHONE_LENGTH.max}
-                returnKeyType={'done'}
-                descriptiveText="You’ll receive an OTP for verification"
+                returnKeyType={'next'}
+                descriptiveText={translate('auth.otpMessage')}
                 isError={errorMsgForMobile || validationErrors['phno']}
                 errorText={errorMsgForMobile || validationErrors['phno']}
                 value={mobile}
-                onChangeText={handleMobileTextChange}
+                onChangeText={onChangeMobile}
               />
             </View>
+
             <View style={styles.Input}>
               <BetterInput
-                placeholder={'Username'}
+                placeholder={translate('auth.userName')}
                 value={username}
-                returnKeyType={'done'}
-                descriptiveText="Cannot be changed later. Choose wisely!"
+                returnKeyType={signUpCodeEnabled ? 'next' : 'done'}
+                descriptiveText={translate('auth.userNameMessage')}
                 isError={errorMsgForUsername || validationErrors['username']}
                 errorText={errorMsgForUsername || validationErrors['username']}
-                onChangeText={handleUsernameChanges}
-                onSubmitEditing={() => {}}
+                onChangeText={onChangeUsername}
                 maxLength={CODE_LENGTH.max}
               />
             </View>
+
+            {
+              signUpCodeEnabled &&
+              <View style={styles.Input}>
+                <BetterInput
+                  placeholder={translate('auth.signUpCode')}
+                  value={signUpCode}
+                  returnKeyType={'done'}
+                  descriptiveText={translate('auth.signUpCodeMessage')}
+                  isError={errorMsgForSignUpCode || validationErrors['signUpCode']}
+                  errorText={errorMsgForSignUpCode || validationErrors['signUpCode']}
+                  onChangeText={onChangeSignUpCode}
+                  maxLength={CODE_LENGTH.max}
+                />
+              </View>
+            }
+
             <View style={styles.RegistrationButton}>
               <Button
-                title="REGISTER"
+                title={translate('auth.registerButton')}
                 type="solid"
                 raised={true}
                 disabled={!mobile || !username || isLoading}
@@ -143,46 +191,44 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 loading={isLoading}
               />
             </View>
+
+            {
+              !signUpCodeEnabled &&
+              <TouchableOpacity activeOpacity={activeOpacity} style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
+                <Text style={styles.SignUpCode}>{translate('auth.haveSignUpCode')}</Text>
+              </TouchableOpacity>
+            }
+
             {!Device.isFree && (
-              <TouchableOpacity
-                activeOpacity={buttonActiveOpacity}
-                style={styles.TNCButton}
-                onPress={handleTermsAndConditionsButton}
-              >
+              <TouchableOpacity activeOpacity={activeOpacity} style={styles.TNCButton} onPress={onPressTermsAndConditions}>
                 <Text style={styles.TermsTextOne}>
                   By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
                 </Text>
               </TouchableOpacity>
             )}
+
           </CardView>
-          <TouchableOpacity
-            activeOpacity={buttonActiveOpacity}
-            style={styles.ContactTextContainer}
-            onPress={handleContactUsButton}
-          >
-            <Text style={styles.ContactTextOne}>Need Help?</Text>
-            <Text style={styles.ContactTextTwo}>Contact Us</Text>
+
+          <TouchableOpacity activeOpacity={activeOpacity} style={styles.ContactTextContainer} onPress={onPressContactUs}>
+            <Text style={styles.ContactTextOne}>{translate('auth.needHelp')}</Text>
+            <Text style={styles.ContactTextTwo}>{translate('auth.contactUs')}</Text>
           </TouchableOpacity>
+
           <View style={styles.LoginContainer}>
-            <TouchableOpacity
-              hitSlop={styles.HitSlop}
-              activeOpacity={buttonActiveOpacity}
-              onPress={() => navigation.navigate('GuestRegisterInvite')}
-            >
-              <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
-              <Text style={styles.LoginTextTwo}>Enter Code</Text>
+
+            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={activeOpacity} onPress={onPressInvitedByFriend}>
+              <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
+              <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              hitSlop={styles.HitSlop}
-              activeOpacity={buttonActiveOpacity}
-              onPress={() => navigation.navigate('GuestLoginCredentials')}
-            >
-              <Text style={styles.LoginTextOne}>Already a user?</Text>
-              <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>
+
+            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={activeOpacity} onPress={onPressLogin}>
+              <Text style={styles.LoginTextOne}>{translate('auth.alreadyUser')}</Text>
+              <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>{translate('auth.login')}</Text>
             </TouchableOpacity>
+
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </CustomSafeAreaView>
   )
-}
+})

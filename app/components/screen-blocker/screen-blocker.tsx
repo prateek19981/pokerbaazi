@@ -6,15 +6,9 @@ import { images } from '@utils'
 
 import { CustomImage } from '../custom-image'
 
-import { BlockerType, ScreenBlockerProps } from './screen-blocker.props'
+import { ScreenBlockerProps } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
 
-const blockerImages = {
-  cash: images['image_blocker_game_type_cash'],
-  tourney: images['image_blocker_game_type_tourney'],
-  sng: images['image_blocker_game_type_sng'],
-
-}
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
@@ -24,7 +18,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     backgroundColor = colors.palette.black35,
     timeout,
     buttonText = 'Close',
-    type,
     onOpen,
     onClose,
     onTimeout,
@@ -54,17 +47,13 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     buttonRef.current && buttonRef.current.setNativeProps({ display: 'none' })
   }).current
 
-  const show = useRef((duration = FADE_DURATION, message = 'Initializing...', type?: BlockerType) => {
+  const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
 
     return new Promise((resolve) => {
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       loaderRef.current.setNativeProps({ animating: true })
-
-      // if (type) {
-      //   gameTypeImageRef.current.setNativeProps({ source: blockerImages[type], display: 'flex' })
-      // }
 
       if (!timeoutRef.current && timeout && onTimeout) {
         timeoutRef.current = setTimeout(onTimeout, timeout)
@@ -117,7 +106,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           visibilityState.current = false
           blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           loaderRef.current.setNativeProps({ animating: false })
-          // gameTypeImageRef.current.setNativeProps({ source: null, display: 'none' })
           hideButton()
           resolve()
 
@@ -138,10 +126,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   }).current
 
-  const setType = useRef((type: BlockerType) => {
-    // gameTypeImageRef.current.setNativeProps({ source: blockerImages[type], display: 'flex' })
-  })
-
   useEffect(() => {
     return () => {
       clearTimeout(timeoutRef.current)
@@ -149,7 +133,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     }
   }, [])
 
-  useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton, setType }))
+  useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
 
   return (
     <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor, opacity: 1 }]}>
@@ -158,8 +142,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
-
-      {/* <CustomImage style={styles.GameTypeImage} ref={gameTypeImageRef} source={blockerImages[type]} /> */}
 
       <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={true} />
 
