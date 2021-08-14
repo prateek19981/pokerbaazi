@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge } from '@components'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
@@ -17,7 +17,7 @@ import { config } from '@config'
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { BannerModal } from '../../screens/lobby-home/components/banner-modal/banner-modal'
+
 import {
   AppDebug,
   BrowserView,
@@ -279,6 +279,7 @@ const LobbyStackNavigator = observer((props) => {
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
+      <BonusModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
     </>

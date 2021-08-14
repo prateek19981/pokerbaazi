@@ -583,5 +583,13 @@
     "haveSignUpCode": "Have a Signup Code?",
     "signUpAndEarnBonus": "Signup and Earn Bonus",
     "claimYourBonusOnRegistration": "Claim your bonus on registration"
+  },
+  "bonusModal": {
+    "verifyPanTitle":"Verify PAN Card to earn ",
+    "bonus":" __BONUS__ Bonus",
+    "cashBonus":"__BONUS__ Real Cash Bonus ",
+    "verifyPan":"VERIFY PAN CARD AND EARN BONUS",
+    "willBeCredited":"will be credited to your PokerBaazi wallet on completion of PAN verification.",
+    "neverShow":"Never Show me again"
   }
 }

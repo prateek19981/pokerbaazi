@@ -62,9 +62,6 @@ export const images = {
   'image_welcome_background': getSource(require('../screens/guest-welcome/assets/guest-welcome-background.png')),
   'image_pokerbaazi_logo': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo.png')),
   'image_pokerbaazi_logo_free': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo-full-white.png')),
-  'image_blocker_game_type_cash': getSource(require('../components/screen-blocker/assets/cash-game.png')),
-  'image_blocker_game_type_tourney': getSource(require('../components/screen-blocker/assets/tourney.png')),
-  'image_blocker_game_type_sng': getSource(require('../components/screen-blocker/assets/sng.png')),
   'image_alarm_clock': getSource(require('../screens/home-tourney-details/assets/alarm-clock.png')),
   'image_game_cards': getSource(require('../screens/home-tourney-details/assets/game-cards.png')),
   'image_games_chip': getSource(require('../screens/home-tourney-details/assets/games-chip.png')),
@@ -365,6 +362,11 @@ export const images = {
   'image_back_2': getSource(require('../components/icon-card/assets/back/back-2.png')),
   'image_back_3': getSource(require('../components/icon-card/assets/back/back-3.png')),
   'image_back_4': getSource(require('../components/icon-card/assets/back/back-4.png')),
+  'image_bonus_kyc': getSource(require('../components/bonus-modal/assets/bonus-kyc.png')),
+  'image_bonus_cash': getSource(require('../components/bonus-modal/assets/bonus-cash.png')),
+  'image_checkbox_checked': getSource(require('../components/rn-elements/assets/checked.png')),
+  'image_checkbox_unchecked': getSource(require('../components/rn-elements/assets/unchecked.png')),
+
   'image_big_paytm': getSource(require('../screens/cashier-add-cash-method/assets/Paytm-big/paytm.png')),
   'image_rupay_logo': getSource(require('../screens/cashier-add-cash-method/assets/Rupay-Logo/Rupay-Logo.png')),
   'image_amax': getSource(require('../screens/cashier-add-cash-method/assets/amax/amax.png')),
@@ -645,7 +647,7 @@ export const images = {
   'image_redeem_gift_card': getSource(require('../screens/cashier-main/assets/redeem-gift-card.png')),
   'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png')),
   'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png')),
-  'image_register_wallet': getSource(require('../screens/guest-register/assets/register-wallet.png'))
+  'image_register_wallet': getSource(require('../screens/guest-register/assets/register-wallet.png')),
 }
 
 export const initImages = () => {

@@ -20,6 +20,7 @@ export const TRACK_EVENTS = {
   HOME_BANNER_PRESS: 'home_banner_press',
   MORE_TAB_PRESS: 'more_tab_press',
   PROFILE_MENU_PRESS: 'profile_menu_press',
+  KYC_BANNER_PRESS: 'kyc_banner_press',
 }
 
 export const USER_PROFILE = {

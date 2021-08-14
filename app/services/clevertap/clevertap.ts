@@ -1,7 +1,7 @@
 import CleverTapService from 'clevertap-react-native'
 import { config } from '@config'
 
-export const CleverTap = {
+export const CleverTap: any = {
 
   ...CleverTapService,
 

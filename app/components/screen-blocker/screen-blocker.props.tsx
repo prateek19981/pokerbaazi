@@ -6,7 +6,7 @@ export interface ScreenBlockerProps {
   buttonText?: string
   timeout?: number
   type?: BlockerType
-  backgroundColor: string
+  backgroundColor?: string
   onOpen?: () => void
   onClose?: () => void
   onTimeout?: () => void
