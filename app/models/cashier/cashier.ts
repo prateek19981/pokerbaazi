@@ -84,8 +84,8 @@ const CashierStore = types.model('CashierStore')
         self.setShowBonusModal(true)
         self.pendingBonusAmount = 10000
         self.pendingBonuses = [
-          { title: 'Signup Bonus', amount: '100 RCB' },
-          { title: 'First Deposit', amount: '100 RCB' },
+          { title: 'Signup Bonus', amount: '100 RCB', expiryDays: 10 },
+          { title: 'First Deposit', amount: '100 RCB', expiryDays: 20 },
         ]
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)

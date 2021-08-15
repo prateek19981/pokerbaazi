@@ -222,11 +222,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage')
   }
   const onBonusItemClaimPress = () => {
-    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('DrawerKycPb')
-    } else {
-      navigation.navigate('DrawerKycPb')
-    }
+    navigation.navigate('DrawerKycStepwise', { kycType: 'PAN' })
   }
 
   const RightHeaderComponent = () => (
@@ -413,6 +409,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 isRealMoney={false}
                 onInfoIconPress={onPendingBonusInfoIconPress}
                 onActionButtonPress={onBonusItemClaimPress}
+                note={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
               />
             </CardView>
           )

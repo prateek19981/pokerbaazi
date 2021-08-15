@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './drawer-kyc-stepwise.styles'
 import { LoadProgress, ScreenHeader } from '@components'
-import { KycHeader, AddressProof, SuccessInfo, PanCard, BankAccount } from './components'
+import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenOrder, KycScreenComponentKey, KycStatus } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
@@ -17,15 +17,19 @@ const ScreenComponent = {
 }
 
 const screenId = 'DrawerKycStepwise'
-interface DrawerKycStepwiseProps {}
+interface DrawerKycStepwiseProps {
+  route: any
+}
 
-export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer(() => {
-  const screen = null
-  const rootStore = useStores()
+export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
+  const store = useStores()
   const navigation = useNavigation()
-  const { getKycRemainingSteps, getProfileDetails, kycStepwiseHeaderConfig } = rootStore.UserStore
+
+  const { getKycRemainingSteps, getProfileDetails, kycStepwiseHeaderConfig } = store.UserStore
+
+  const { kycType } = props.route.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
-  const [currentIndex, setCurrentIndex] = useState(screen ? KycScreenOrder[screen] : 0)
+  const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -52,7 +56,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const onChangeHeader = (headerInfo) => {
     const { index } = headerInfo
     if (index === KycScreenOrder.BANK && kycStepwiseHeaderConfig[KycScreenComponentKey.BANK].isDisabled) {
-      rootStore.ToasterStore.showSnackbar(
+      store.ToasterStore.showSnackbar(
         { status: SnackbarStatus.ERROR, error: 'Verify your PAN and Address proof first' },
         { translate: false }
       )
@@ -76,7 +80,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
         </View>
       ) : (
         <View style={styles.Container}>
-          {!screen && (
+          {!kycType && (
             <KycHeader
               activeIndex={+currentIndex}
               onPress={onChangeHeader}
