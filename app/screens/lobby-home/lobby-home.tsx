@@ -262,7 +262,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
         <CustomSvg.Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </CustomSvg.Svg>
-      <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
+      <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} avatarImage={authDetails.avatarImage} />
       <CardView
         style={[
           styles.Card,

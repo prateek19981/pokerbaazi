@@ -1,0 +1,63 @@
+import React from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
+
+import { CustomImage, InfoButton } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { translate } from '@translate'
+
+import { CashierBalanceItemProps } from './cashier-balance-item.props'
+import { styles } from './cashier-balance-item.styles'
+
+export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps> = (props) => {
+  const {
+    title,
+    value,
+    isRealMoney,
+    actionButtonLabel,
+    isActionButtonDisabled,
+    TitleSvg,
+    note,
+    containerStyle,
+    onActionButtonPress,
+    onInfoIconPress
+  } = props
+
+  return (
+    <View style={[styles.Container, containerStyle]}>
+      <View style={styles.SubContainer}>
+
+        <View style={styles.TitleContainer}>
+          <TouchableOpacity style={styles.Title} onPress={onInfoIconPress} activeOpacity={0.6}>
+            {
+              TitleSvg
+                ? <TitleSvg style={styles.TitleIcon} />
+                : <CustomImage style={styles.TitleIcon} source={images['image_chip']} />
+            }
+            <Text numberOfLines={1} style={styles.TitleText}>{title}</Text>
+            <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+          </TouchableOpacity>
+
+          {
+            !!actionButtonLabel && (
+              <InfoButton
+                style={isActionButtonDisabled && styles.DisabledButton}
+                onPress={onActionButtonPress}
+                label={actionButtonLabel}
+              />
+            )
+          }
+        </View>
+        <Text style={styles.ValueText}>
+          {`${isRealMoney ? '\u20B9' : ''}${convertNumberToCommasKLC(value, false, true)}`}
+        </Text>
+      </View>
+      {
+        !!note &&
+        <View style={styles.NoteContainer}>
+          <Text style={styles.NoteBold}>{translate('cashier.note')}</Text>
+          <Text style={styles.Note}>{note}</Text>
+        </View>
+      }
+    </View>
+  )
+}

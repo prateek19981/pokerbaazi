@@ -31,7 +31,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     ) {
       // console.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
-      await Storage.save(config.DEEPLINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
+      await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
     }
   }
   if (!canNavigate) {

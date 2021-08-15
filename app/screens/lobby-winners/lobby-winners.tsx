@@ -161,11 +161,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={'Winners'}
-        showUserAvatar={authDetails.isLoggedIn}
-        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
-      />
+      <ScreenHeader title={'Winners'} avatarImage={authDetails.avatarImage} />
       <View style={styles.FF}>
         <Text style={styles.HeadingText}>
           Recent Big Tournament Winners

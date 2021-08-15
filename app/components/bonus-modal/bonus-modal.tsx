@@ -18,7 +18,7 @@ export const BonusModal: FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { showBonusModal, neverShowBonusModal, pendingBonus } = store.CashierStore
+  const { showBonusModal, neverShowBonusModal, pendingBonusAmount } = store.CashierStore
 
   const closeBannerModal = useRef(() => {
     store.CashierStore.setShowBonusModal(false)
@@ -48,11 +48,11 @@ export const BonusModal: FunctionComponent = observer(() => {
 
             <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle')}
               <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
-              {translate('bonusModal.bonus').replace('__BONUS__', pendingBonus)}
+              {translate('bonusModal.bonus').replace('__BONUS__', pendingBonusAmount)}
             </Text>
 
             <Text style={styles.DescriptionText}>
-              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', pendingBonus)}</Text>
+              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', pendingBonusAmount)}</Text>
               {translate('bonusModal.willBeCredited')}
             </Text>
 

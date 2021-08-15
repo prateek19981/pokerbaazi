@@ -3,8 +3,11 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  BalanceFieldWrapper: {
+  BalanceFieldContainer: {
     marginTop: 20,
+  } as ViewStyle,
+
+  BalanceFieldSubContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
@@ -22,6 +25,15 @@ export const styles = StyleSheet.create({
     paddingBottom: 20
   } as ViewStyle,
 
+  BonusCardView: {
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+    paddingBottom: 20,
+    marginVertical: 8
+  } as ViewStyle,
+
   ContentText: {
     color: colors.palette.greyFC,
     fontSize: 12,
@@ -30,7 +42,12 @@ export const styles = StyleSheet.create({
     marginRight: 6,
   },
 
-  FieldLabelContainer: {
+  FieldLabel: {
+    color: colors.palette.greyFC,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    textAlign: 'justify',
+    marginRight: 6,
     maxWidth: Device.isSmallScreen ? Device.horizontalScale(80) : 150
   },
 
@@ -136,7 +153,7 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
-  ContentContainer: {} as ViewStyle,
+
   PaddingBottom: {
     height: 20,
   } as ViewStyle,
@@ -165,8 +182,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   OthersTitleWrapper: {
-    marginHorizontal: 15,
-    marginBottom: 8
+    flex: 0.5,
+    alignItems: 'flex-start',
+    // marginHorizontal: 15,
+    // marginBottom: 8
   } as ViewStyle,
 
   CashBalanceValue: {
@@ -181,7 +200,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  CashBalanceHeader: {
+  SectionHeader: {
     flexDirection: 'row',
     height: 22,
     marginTop: 24,
@@ -281,10 +300,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FirstColumnCustom: {
+    width: '100%',
     marginBottom: 30,
   },
 
   SecondColumnCustom: {
+    width: '100%',
     paddingBottom: 16,
     borderBottomColor: colors.palette.greyF0,
     borderBottomWidth: 1,

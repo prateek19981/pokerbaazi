@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, Animated, FlatList } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { Text, TouchableOpacity, View, FlatList } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -127,7 +127,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     faq: { name: 'FAQ\'s', component: <Faqs /> }
   }
 
-  const renderTabsComp = ({ item, index }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }}>
+  const renderTabsComp = ({ item }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }}>
     {tabs[item].component}
   </View>
 
@@ -163,7 +163,6 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     <View style={styles.Container}>
       <ScreenHeader
         title={'My Rewards'}
-        showUserAvatar={authDetails.isLoggedIn}
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
         rightComponent={
           <TouchableOpacity activeOpacity={0.6} onPress={() => howItWorksModalHandler(true)}>

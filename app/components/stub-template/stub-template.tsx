@@ -48,12 +48,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        title={headerTitle}
-        showUserAvatar={true}
-        avatarImage={authDetails.avatarImage}
-      />
+      <ScreenHeader rightComponent={getRightComponent()} title={headerTitle} avatarImage={authDetails.avatarImage} />
       <StatusBar barStyle={'light-content'} translucent={true}/>
 
       <View style={styles.Contents}>

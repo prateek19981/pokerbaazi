@@ -1,69 +1,108 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, InfoButton, LoadProgress, CustomImage, ScreenHeader } from '@components'
+import { CardView, LoadProgress, CustomImage, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import * as React from 'react'
-import { styles } from './cashier-add-cash.styles'
 import { translate } from '@translate'
-
 import { DIALOG_STATE } from '@constants'
 
-export interface CashierMain {}
+import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
-interface SectionCard {
-  onPress: () => void
-  icon: any
-  text: string
-  subText: string
-}
+import { styles } from './cashier-add-cash.styles'
+
+export interface CashierMain {}
 
 const screenId = 'CashierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-const SectionCard: React.FunctionComponent<SectionCard> = ({ onPress, icon, text, subText }) => (
-  <CardView isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
-    <View style={styles.Row}>
-      <CustomImage source={images[icon]} style={styles.CardIconOffset} />
-      <View style={styles.ButtonTextContainer}>
-        <Text style={styles.OtherGreyStaticText}>{text}</Text>
-        <Text style={styles.OtherGreySubText}>{subText}</Text>
-      </View>
-    </View>
-    <View style={styles.ArrowContainer}>
-      <View style={styles.Arrow} />
-    </View>
-  </CardView>
-)
+const otherSectionItems = [
+  {
+    title: translate('accountApi.cashierMyTransactionsTitle'),
+    description: translate('accountApi.cashierMyTransactionsSubText'),
+    icon: 'image_transactions',
+    navigateTo: 'CashierTransactions'
+  },
+  {
+    title: translate('accountApi.cashierOffersTitle'),
+    description: translate('accountApi.cashierOffersSubText'),
+    icon: 'image_offers',
+    navigateTo: 'CashierOffers'
+  },
+  {
+    title: translate('accountApi.cashierCoinsEnquiryTitle'),
+    description: translate('accountApi.cashierCoinsEnquirySubText'),
+    icon: 'image_coins_summary',
+    navigateTo: 'CashierCoinEnquiry'
+  },
+  {
+    title: translate('accountApi.cashierAccountSecurity'),
+    description: translate('accountApi.cashierAccountSecuritySubText'),
+    icon: 'image_account_security',
+    navigateTo: 'DrawerAccountSecurity'
+  },
+  {
+    title: translate('accountApi.cashierResponsibleGamingTitle'),
+    description: translate('accountApi.cashierResponsibleGamingSubText'),
+    icon: 'image_lock',
+    navigateTo: 'ResponsibleGaming'
+  },
+  {
+    title: translate('accountApi.cashierTdsCertificateDownload'),
+    description: translate('accountApi.cashierTdsCertificateDownloadSubtext'),
+    icon: 'image_tds_certificate',
+    navigateTo: 'CashierTdsCertificate'
+  },
+  {
+    title: translate('accountApi.cashierGiftCardTitle'),
+    description: translate('accountApi.cashierGiftCardSubText'),
+    icon: 'image_redeem_gift_card',
+    navigateTo: 'CashierGiftCard'
+  }
+]
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
-  const [loader, setLoader] = useState(true)
-  const [isPullToRefresh, setPullToRefreshBool] = useState(false)
-  const isMounted = useRef(false)
+
   const navigation = useNavigation()
   const store = useStores()
-  const { getKycRemainingSteps, kycRemainingSteps } = store.UserStore
-  const { getCashierData, claimPracticeChips, isPracticeChipsClaimed } = store.CashierStore
-  const { isLoggedIn, avatarImage } = store.AuthStore
-  const { getPasswordStatus, passwordStatus } = store.ChangePasswordStore
-  const { personalInformation, getProfileDetails } = store.UserStore
-  const { showDialog } = store.ToasterStore
 
-  const initCashierInfo = async (isPullToRefresh = false) => {
-    const loaderSetter = isPullToRefresh ? setPullToRefreshBool : setLoader
+  const [isLoading, setLoading] = useState(true)
+  const [isRefreshing, setRefreshing] = useState(false)
+
+  const isMounted = useRef(false)
+
+  const { avatarImage } = store.AuthStore
+  const { passwordStatus } = store.ChangePasswordStore
+  const { personalInformation, kycRemainingSteps } = store.UserStore
+
+  const {
+    isPracticeChipsClaimed,
+    totalBalance,
+    withdrawableAmount,
+    bonus,
+    lockedAmount,
+    commission,
+    practiceChips,
+    pendingBonuses,
+    /* rewardPoints */
+  } = store.CashierStore
+
+  const initCashierInfo = async (isRefreshing = false) => {
+    const loaderSetter = isRefreshing ? setRefreshing : setLoading
     loaderSetter(true)
-    !isPullToRefresh && (await getPasswordStatus(screenId))
-    await getCashierData(screenId, true)
-    await getKycRemainingSteps(screenId)
-    await getProfileDetails(screenId, ['personal_info'])
+
+    !isRefreshing && (await store.ChangePasswordStore.getPasswordStatus(screenId))
+    await store.CashierStore.getCashierData(screenId, true)
+    await store.UserStore.getKycRemainingSteps(screenId)
+    await store.UserStore.getProfileDetails(screenId, ['personal_info'])
+
     loaderSetter(false)
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    showDialog({ id: screenId, status, header, message, note, buttons })
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
   }
 
   const openWithdrawableModal = () => {
@@ -116,7 +155,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       })()
       return () => {
         const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoader(true)
+          isMounted.current && setLoading(true)
           task.cancel()
         })
       }
@@ -139,7 +178,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const onWithdraw = (isCommission = false) => {
+  const onWithdrawPress = (isCommission = false) => {
     if (!kycRemainingSteps.kycRemainingStep) {
       if (isCommission) {
         navigation.navigate('CashierCommission')
@@ -167,11 +206,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const onClaimPracticeChips = () => {
-    claimPracticeChips(screenId)
+  const onClaimPracticeChipsPress = () => {
+    store.CashierStore.claimPracticeChips(screenId)
   }
 
-  const onAddCash = () => {
+  const onAddCashPress = () => {
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
       navigation.navigate('CashierAddCash')
     } else {
@@ -179,98 +218,101 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const cashBalanceCard = () => {
-    const { CashierStore } = store
+  const onPendingBonusInfoIconPress = () => {
+    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage')
+  }
+  const onBonusItemClaimPress = () => {
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      navigation.navigate('DrawerKycPb')
+    } else {
+      navigation.navigate('DrawerKycPb')
+    }
+  }
+
+  const RightHeaderComponent = () => (
+    <TouchableOpacity disabled={isLoading || isRefreshing} onPress={onAddCashPress} style={styles.RightComponent}>
+      <Text style={styles.RightComponentText}>{translate('cashier.addCash')}</Text>
+    </TouchableOpacity>
+  )
+
+  const CashBalanceSection = () => {
     return (
       <>
-        <View style={styles.CashBalanceHeader}>
-          <View style={styles.CashBalanceTitle}>
-            <Text style={styles.StaticText}>Cash Balance</Text>
-          </View>
-          <View style={styles.CashBalanceValue}>
-            <Text style={styles.BalanceText}>
-              {'\u20B9'}
-              {convertNumberToCommasKLC(CashierStore.totalBalance, false, true)}
-            </Text>
-          </View>
-        </View>
+        <CashierSectionHeader title={translate('cashier.cashBalance')} amount={totalBalance}/>
         <CardView style={styles.CardView}>
-          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
+          <View style={styles.FirstColumnCustom}>
             <View style={styles.CardViewContent}>
+
               <View style={styles.FieldTextContainer}>
                 <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={styles.ContentText}>
-                    Withdrawable
-                  </Text>
+                  <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</Text>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </TouchableOpacity>
-                {!!kycRemainingSteps.kycRemainingStep && (
-                  <TouchableOpacity
-                    onPress={onNavigation}
-                    activeOpacity={BUTTON_ACTIVE_OPACITY}
-                    style={styles.VerifyButton}
-                  >
-                    <Text style={styles.VerifyNowText}>VERIFY</Text>
-                  </TouchableOpacity>
-                )}
+                {
+                  !!kycRemainingSteps.kycRemainingStep &&
+                    <TouchableOpacity onPress={onNavigation} activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.VerifyButton}>
+                      <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
+                    </TouchableOpacity>
+                }
               </View>
-              <View>
-                <Text style={styles.AmountText}>
-                  {'\u20B9'}
-                  {convertNumberToCommasKLC(CashierStore.withdrawableAmount, false, true)}
-                </Text>
-              </View>
+
+              <Text style={styles.AmountText}>
+                {`\u20B9${convertNumberToCommasKLC(withdrawableAmount, false, true)}`}
+              </Text>
+
             </View>
           </View>
-          <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
+
+          <View style={styles.SecondColumnCustom}>
             <View style={styles.CardViewContent}>
+
               <TouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                <Text numberOfLines={1} style={styles.ContentText}>
-                  Real Cash Bonus
-                </Text>
+                <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</Text>
                 <CustomImage style={styles.InfoIcon} source={images['image_info']} />
               </TouchableOpacity>
-              <View>
-                <Text style={styles.AmountText}>
-                  {'\u20B9'}
-                  {convertNumberToCommasKLC(CashierStore.bonus, false, true)}
-                </Text>
-              </View>
+
+              <Text style={styles.AmountText}>
+                {`\u20B9${convertNumberToCommasKLC(bonus, false, true)}`}
+              </Text>
+
             </View>
           </View>
           <View style={styles.TableTopButtons}>
+
             <TouchableOpacity
-              onPress={onAddCash}
+              onPress={onAddCashPress}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >
-              <Text style={styles.ButtonText}>ADD CASH</Text>
+              <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
             </TouchableOpacity>
+
             <TouchableOpacity
-              onPress={() => {
-                onWithdraw()
-              }}
+              onPress={() => onWithdrawPress(false)}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.RightButton]}
             >
-              <Text style={styles.ButtonText}>WITHDRAW</Text>
+              <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
             </TouchableOpacity>
+
           </View>
-          {!!kycRemainingSteps.kycRemainingStep && (
+
+          {
+            !!kycRemainingSteps.kycRemainingStep &&
             <View style={styles.VerifyTextContainer}>
-              <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
+              <Text style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</Text>
             </View>
-          )}
+          }
+
         </CardView>
       </>
     )
   }
 
-  const commissionBalanceCard = () => {
-    const { CashierStore } = store
-    return !CashierStore.commission || CashierStore.commission <= 0 ? null : (
+  const CommissionBalanceSection = () => {
+    return !commission || commission <= 0 ? null : (
       <>
         <CardView style={styles.CardViewCommission}>
           <View style={styles.CardViewContentContainer}>
@@ -278,25 +320,22 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <View style={styles.FieldTextContainer}>
                 <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={[styles.ContentText, styles.FieldLabelContainer]}>
-                    Commission Balance
+                  <Text numberOfLines={1} style={styles.FieldLabel}>
+                    {translate('cashier.commissionBalance')}
                   </Text>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </TouchableOpacity>
                 <TouchableOpacity
-                  onPress={() => {
-                    onWithdraw(true)
-                  }}
+                  onPress={() => onWithdrawPress(true)}
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
                   style={styles.VerifyButton}
                 >
-                  <Text style={styles.VerifyNowText}>WITHDRAW</Text>
+                  <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>
                 </TouchableOpacity>
               </View>
               <View>
                 <Text style={styles.AmountText}>
-                  {'\u20B9'}
-                  {convertNumberToCommasKLC(CashierStore.commission, false, true)}
+                  {`\u20B9${convertNumberToCommasKLC(commission, false, true)}`}
                 </Text>
               </View>
             </View>
@@ -318,182 +357,107 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
-  const balancesField = ({
-    title,
-    infoButtonText,
-    value,
-    isRealMoney,
-    onInfoIconPress,
-    onFieldAction,
-    isGreyedOutAction = false,
-    IconSvg = undefined,
-    style = {}
-  }) => {
-    return (
-      <View style={[styles.BalanceFieldWrapper, style]}>
-        <View style={styles.FieldTextContainer}>
-          <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
-            {IconSvg ? (
-              <IconSvg style={styles.ChipIcon} />
-            ) : (
-              <CustomImage style={styles.ChipIcon} source={images['image_chip']} />
-            )}
-            <Text numberOfLines={1} style={styles.ContentText}>
-              {title}
-            </Text>
-            <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-          </TouchableOpacity>
-          {!!infoButtonText && (
-            <InfoButton
-              style={isGreyedOutAction && styles.GreyedOutButton}
-              onPress={onFieldAction}
-              label={infoButtonText}
-            />
-          )}
-        </View>
-        <Text style={styles.AmountText}>
-          {isRealMoney ? '\u20B9' : ''}
-          {convertNumberToCommasKLC(value, false, true)}
-        </Text>
-      </View>
-    )
-  }
-
-  const otherBalancesCard = () => {
-    const { CashierStore } = store
-    let shouldShowLockedAmount = true
-    if (!CashierStore.lockedAmount) shouldShowLockedAmount = false
+  const OtherBalanceSection = () => {
     return (
       <>
-        <View style={styles.CashBalanceHeader}>
-          <View style={styles.CashBalanceTitle}>
-            <Text style={styles.StaticText}>Other Balances</Text>
-          </View>
-        </View>
+        <CashierSectionHeader title={translate('cashier.otherBalances')} />
         <CardView style={styles.OtherBalanceCardView}>
-          {balancesField({
-            title: 'Practice Chips',
-            infoButtonText: 'CLAIM',
-            value: CashierStore.practiceChips,
-            isRealMoney: false,
-            onInfoIconPress: openPracticeChipsModal,
-            onFieldAction: onClaimPracticeChips,
-            isGreyedOutAction: isPracticeChipsClaimed,
-          })}
-          {/* {balancesField({ */}
-          {/*  title: "Reward Points", */}
-          {/*  infoButtonText: 'STORE', */}
-          {/*  value: CashierStore.rewardPoints, */}
-          {/*  isRealMoney: false, */}
-          {/*  onInfoIconPress: openRewardPointsModal, */}
-          {/*  onFieldAction: () => {}, */}
-          {/*  isGreyedOutAction: true, */}
-          {/*  IconSvg: StarIcon */}
-          {/* })} */}
-          {shouldShowLockedAmount &&
-            balancesField({
-              title: 'Locked Amount',
-              infoButtonText: 'DETAIL',
-              value: CashierStore.lockedAmount,
-              isRealMoney: true,
-              onInfoIconPress: openLockedAmountModal,
-              onFieldAction: () => {
-                navigation.navigate('LockedAmountDetail')
-              },
-              style: { marginTop: 30 }
-            })}
+          <CashierBalanceItem
+            title={translate('cashier.practiceChips')}
+            actionButtonLabel={translate('cashier.claim')}
+            value={practiceChips}
+            isRealMoney={false}
+            onInfoIconPress={openPracticeChipsModal}
+            onActionButtonPress={onClaimPracticeChipsPress}
+            isActionButtonDisabled={isPracticeChipsClaimed}
+          />
+
+          {/* <CashierBalanceItem */}
+          {/*  title={ translate('cashier.rewardPoints')} */}
+          {/*  actionButtonLabel={ translate('cashier.store')} */}
+          {/*  value={ rewardPoints} */}
+          {/*  isRealMoney={ false} */}
+          {/*  onInfoIconPress={ openRewardPointsModal} */}
+          {/*  onActionButtonPress={ () => {}} */}
+          {/*  isActionButtonDisabled={ true} */}
+          {/*  TitleSvg={StarIcon} */}
+          {/* /> */}
+
+          {
+            !!lockedAmount &&
+              <CashierBalanceItem
+                title={translate('cashier.lockedAmount')}
+                actionButtonLabel={translate('cashier.detail')}
+                value={lockedAmount}
+                isRealMoney={true}
+                onInfoIconPress={openLockedAmountModal}
+                onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
+              />
+          }
         </CardView>
       </>
     )
   }
 
-  const goToOffers = () => {
-    navigation.navigate('CashierOffers', { goBackRoute: 'Cashier' })
+  const PendingBonusSection = () => {
+    return (
+      <>
+        <CashierSectionHeader title={translate('cashier.bonus')}/>
+        {
+          pendingBonuses.map((bonusItem, index) =>
+            <CardView style={styles.BonusCardView} key={`${bonusItem.title}-${index}`}>
+              <CashierBalanceItem
+                title={bonusItem.title}
+                actionButtonLabel={translate('cashier.claim')}
+                value={bonusItem.amount}
+                isRealMoney={false}
+                onInfoIconPress={onPendingBonusInfoIconPress}
+                onActionButtonPress={onBonusItemClaimPress}
+              />
+            </CardView>
+          )
+        }
+      </>
+    )
   }
 
-  const renderRightHeaderComponent = () => (
-    <TouchableOpacity disabled={loader || isPullToRefresh} onPress={onAddCash} style={styles.RightComponent}>
-      <Text style={styles.RightComponentText}>ADD CASH</Text>
-    </TouchableOpacity>
-  )
-
-  const otherSections = () => (
+  const OthersSection = () => (
     <>
-      <SectionCard
-        onPress={() => navigation.navigate('CashierTransactions')}
-        icon={'image_transactions'}
-        text={translate('accountApi.cashierMyTransactionsTitle')}
-        subText={translate('accountApi.cashierMyTransactionsSubText')}
-      />
-      <SectionCard
-        onPress={goToOffers}
-        icon={'image_offers'}
-        text={translate('accountApi.cashierOffersTitle')}
-        subText={translate('accountApi.cashierOffersSubText')}
-      />
-
-      <SectionCard
-        onPress={() => navigation.navigate('CashierCoinEnquiry')}
-        icon={'image_coins_summary'}
-        text={translate('accountApi.cashierCoinsEnquiryTitle')}
-        subText={translate('accountApi.cashierCoinsEnquirySubText')}
-      />
-      {!!passwordStatus && (
-        <SectionCard
-          onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}
-          icon={'image_account_security'}
-          text={translate('accountApi.cashierAccountSecurity')}
-          subText={translate('accountApi.cashierAccountSecuritySubText')}
-        />
-      )}
-      <SectionCard
-        onPress={() => navigation.navigate('ResponsibleGaming')}
-        icon={'image_lock'}
-        text={translate('accountApi.cashierResponsibleGamingTitle')}
-        subText={translate('accountApi.cashierResponsibleGamingSubText')}
-      />
-      <SectionCard
-        onPress={() => navigation.navigate('CashierTdsCertificate')}
-        icon={'image_tds_certificate'}
-        text={translate('accountApi.cashierTdsCertificateDownload')}
-        subText={translate('accountApi.cashierTdsCertificateDownloadSubtext')}
-      />
-      <SectionCard
-        onPress={() => { navigation.navigate('CashierGiftCard') }}
-        icon={'image_redeem_gift_card'}
-        text={translate('accountApi.cashierGiftCardTitle')}
-        subText={translate('accountApi.cashierGiftCardSubText')}
-      />
+      <CashierSectionHeader title={translate('cashier.others')}/>
+      {
+        otherSectionItems
+          .filter(item => item.navigateTo !== 'DrawerAccountSecurity' || !!passwordStatus)
+          .map((item, index) => (
+            <CashierOtherItem
+              key={`${item.title}-${index}`}
+              title={item.title}
+              description={item.description}
+              icon={item.icon}
+              navigateTo={item.navigateTo}
+            />
+          ))
+      }
     </>
   )
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        showUserAvatar={isLoggedIn}
-        avatarImage={avatarImage}
-        rightComponent={renderRightHeaderComponent()}
-        title={'Cashier'}
-      />
-      {loader && !isPullToRefresh ? (
-        <LoadProgress visible={true} />
-      ) : (
-        <ScrollView
-          refreshControl={<RefreshControl refreshing={isPullToRefresh} onRefresh={onRefresh} />}
-          style={styles.ContentContainer}
-        >
-          {cashBalanceCard()}
-          {commissionBalanceCard()}
-          {otherBalancesCard()}
-          <View style={styles.CardsContainer}>
-            <View style={[styles.CashBalanceTitle, styles.OthersTitleWrapper]}>
-              <Text style={styles.StaticText}>Others</Text>
-            </View>
-            {otherSections()}
-          </View>
-          <View style={styles.PaddingBottom} />
-        </ScrollView>
-      )}
+      <ScreenHeader avatarImage={avatarImage} rightComponent={<RightHeaderComponent/>} title={translate('cashier.title')} />
+
+      {
+        isLoading && !isRefreshing
+          ? <LoadProgress visible={true} />
+          : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
+
+            <CashBalanceSection/>
+            <PendingBonusSection/>
+            <CommissionBalanceSection/>
+            <OtherBalanceSection/>
+            <OthersSection/>
+
+            <View style={styles.PaddingBottom} />
+          </ScrollView>
+      }
     </View>
   )
 })

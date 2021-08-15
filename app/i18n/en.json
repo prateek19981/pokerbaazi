@@ -595,5 +595,27 @@
     "verifyPan":"VERIFY PAN CARD AND EARN BONUS",
     "willBeCredited":"will be credited to your PokerBaazi wallet on completion of PAN verification.",
     "neverShow":"Never Show me again"
+  },
+  "cashier": {
+    "title": "Cashier",
+    "cashBalance": "Cash Balance",
+    "withdrawable": "Withdrawable",
+    "verify": "VERIFY",
+    "realCashBonus": "Real Cash Bonus",
+    "addCash": "ADD CASH",
+    "withdraw": "WITHDRAW",
+    "verifyAccountMessage": "Verify your account before making a withdrawal",
+    "commissionBalance": "Commission Balance",
+    "otherBalances": "Other Balances",
+    "practiceChips": "Practice Chips",
+    "claim": "CLAIM",
+    "rewardPoints": "Reward Points",
+    "store": "STORE",
+    "lockedAmount": "Locked Amount",
+    "detail": "DETAIL",
+    "bonus": "Bonus",
+    "others": "Others",
+    "note": "Note:",
+    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days."
   }
 }

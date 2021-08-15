@@ -48,8 +48,8 @@ export default {
   UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-history.json',
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
-  DEEPLINKING_CONFIG: {
-    deepLinkItemStorageKey: 'DEEPLINKING_ITEM'
+  DEEP_LINKING_CONFIG: {
+    deepLinkItemStorageKey: 'DEEP_LINKING_ITEM'
   },
 
   BIOMETRICS_CONFIG: {
@@ -142,5 +142,4 @@ export default {
     REWARDS_TERMS_CONDITIONS: "https://www.pokerbaazi.com/terms-of-use"
 
   }
-
 }

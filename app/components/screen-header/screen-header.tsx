@@ -23,7 +23,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     rightComponent,
     showBackButton = true,
     onBackButtonPress,
-    showUserAvatar,
     showTitleDropDown,
     avatarImage,
     onUserAvatarPress,
@@ -83,7 +82,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     <Header
       barStyle={'light-content'}
       containerStyle={[styles.Container, Device.isAndroid && { paddingTop: StatusBar.currentHeight, height: 50 + StatusBar.currentHeight }, containerStyle]}
-      leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor)) }
+      leftComponent={ leftComponent || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor)) }
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />

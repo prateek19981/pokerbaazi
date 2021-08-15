@@ -1,0 +1,31 @@
+import React, { useRef } from 'react'
+import { Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { CardView, CustomImage } from '@components'
+
+import { images } from '@utils'
+import { styles } from './cashier-other-item.styles'
+import { SectionCardProps } from './cashier-other-item.props'
+
+export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
+  const navigation = useNavigation()
+  const { navigateTo, icon, title, description } = props
+
+  const onPress = useRef(() => navigation.navigate(navigateTo)).current
+
+  return (
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
+      <View style={styles.Row}>
+        <CustomImage source={images[icon]} style={styles.CardIconOffset} />
+        <View style={styles.ButtonTextContainer}>
+          <Text style={styles.OtherGreyStaticText}>{title}</Text>
+          <Text style={styles.OtherGreySubText}>{description}</Text>
+        </View>
+      </View>
+      <View style={styles.ArrowContainer}>
+        <View style={styles.Arrow} />
+      </View>
+    </CardView>
+  )
+}

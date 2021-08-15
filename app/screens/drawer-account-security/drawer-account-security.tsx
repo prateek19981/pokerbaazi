@@ -22,29 +22,22 @@ export interface DrawerAccountSecurityProps {
   }
 }
 
-export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurityProps> = observer((props) => {
+export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurityProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
-  const rootStore = useStores()
+  const store = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
 
-  const {
-    personalInformation,
-    getProfileDetails
-  } = rootStore.UserStore
-
-  const { requestOtp, toggleOTPDialog, isOTPDialogOpen } = rootStore.OtpStore
-
-  const {
-    getTwoStepVerificationStatus, updateTwoStepVerificationStatus, twoStepStatus, otpError
-  } = rootStore.TwoStepStatusStore
+  const { personalInformation } = store.UserStore
+  const { isOTPDialogOpen } = store.OtpStore
+  const { twoStepStatus, otpError } = store.TwoStepStatusStore
+  const { passwordStatus } = store.ChangePasswordStore
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
-  const { passwordStatus } = props.route?.params
 
   useEffect(() => {
     if (isOTPDialogOpen[screenId]) {
@@ -55,8 +48,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   useEffect(() => {
     (async () => {
       setIsLoadingTwoStepStatus(true)
-      await getProfileDetails(screenId, ['personal_info'])
-      await getTwoStepVerificationStatus(screenId)
+      await store.UserStore.getProfileDetails(screenId, ['personal_info'])
+      await store.TwoStepStatusStore.getTwoStepVerificationStatus(screenId)
       setIsLoadingTwoStepStatus(false)
     })()
   }, [])
@@ -64,7 +57,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const onToggleSwitchHandler = async () => {
     setIsLoading(true)
     const payload = { 'send_for': '2fa' }
-    await requestOtp(screenId, payload)
+    await store.OtpStore.requestOtp(screenId, payload)
     setIsLoading(false)
   }
 
@@ -74,8 +67,8 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
       'otp': otp,
       'status': twoStepStatus !== 2
     }
-    otp && await updateTwoStepVerificationStatus(screenId, payload, () => {
-      toggleOTPDialog(screenId, false)
+    otp && await store.TwoStepStatusStore.updateTwoStepVerificationStatus(screenId, payload, () => {
+      store.OtpStore.toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })
     setIsLoading(false)
@@ -83,11 +76,11 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const onResendHandler = () => {
     const payload = { 'send_for': '2fa' }
-    requestOtp(screenId, payload)
+    store.OtpStore.requestOtp(screenId, payload)
   }
 
   const onCloseHandler = () => {
-    toggleOTPDialog(screenId, false)
+    store.OtpStore.toggleOTPDialog(screenId, false)
     setIsDialogOpen(false)
   }
 
