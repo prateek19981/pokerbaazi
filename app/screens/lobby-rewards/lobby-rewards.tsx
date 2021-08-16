@@ -16,6 +16,7 @@ import {
 import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
 import { styles } from './lobby-rewards.styles'
 import { observer } from 'mobx-react-lite'
+import BannedUser from './components/banned-user'
 
 interface LobbyRewardsProps {
   route: {
@@ -40,7 +41,8 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     isDialogOpen,
     successModalMessage,
     openSuccessModal,
-    rewardDiamondBalance
+    rewardDiamondBalance,
+    isUserEligible
   } = rootStore.MyRewardStore
 
   // Pull in navigation via hook
@@ -158,24 +160,6 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     )
   }
 
-  const mainPageData = {
-    1: <LobbyRewardsHeader
-      balance={diamondBalance || 0}
-      setActiveTab={(tab) => setActiveTab(tab)}
-      headerCarouselBenefits={headerCarouselBenefits}
-      setActiveOffsetCard ={(offset) => setActiveOffsetCard(offset)}
-    />,
-    2: <View style={styles.NavigationContainer}>
-      <LobbyRewardsTopNavigator {...props}
-        onClaim={showModal}
-        setDiamondBalance={(balance) => setDiamondBalance(balance)}
-        setActiveTab={(tab) => setActiveTab(tab)}
-        activeTab={activeTab}
-      />
-    </View>,
-    3: renderTabComponents()
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -188,32 +172,36 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         }
       />
       {/* /> */}
-      <ScrollView
-        stickyHeaderIndices={[1]}
-        ref={scrollViewRef}
-        refreshControl={<RefreshControl
-          onRefresh={onScreenPull}
-          refreshing={isRefreshing}
-        />}
-      >
-        <LobbyRewardsHeader
-          balance={diamondBalance || 0}
-          setActiveTab={(tab) => setActiveTab(tab)}
-          headerCarouselBenefits={headerCarouselBenefits}
-          setActiveOffsetCard ={(offset) => setActiveOffsetCard(offset)}
-        />
-        <View style={styles.NavigationContainer}>
-          <LobbyRewardsTopNavigator {...props}
-            onClaim={showModal}
-            setDiamondBalance={(balance) => setDiamondBalance(balance)}
-            setActiveTab={(tab) => setActiveTab(tab)}
-            activeTab={activeTab}
-          />
-        </View>
-        {
-          renderTabComponents()
-        }
-      </ScrollView>
+      {
+        !isUserEligible
+          ? <BannedUser />
+          : <ScrollView
+            stickyHeaderIndices={[1]}
+            ref={scrollViewRef}
+            refreshControl={<RefreshControl
+              onRefresh={onScreenPull}
+              refreshing={isRefreshing}
+            />}
+          >
+            <LobbyRewardsHeader
+              balance={diamondBalance || 0}
+              setActiveTab={(tab) => setActiveTab(tab)}
+              headerCarouselBenefits={headerCarouselBenefits}
+              setActiveOffsetCard ={(offset) => setActiveOffsetCard(offset)}
+            />
+            <View style={styles.NavigationContainer}>
+              <LobbyRewardsTopNavigator {...props}
+                onClaim={showModal}
+                setDiamondBalance={(balance) => setDiamondBalance(balance)}
+                setActiveTab={(tab) => setActiveTab(tab)}
+                activeTab={activeTab}
+              />
+            </View>
+            {
+              renderTabComponents()
+            }
+          </ScrollView>
+      }
       <HowItWorksModal
         visible={worksModal}
         onBackDropPress={howItWorksModalHandler}

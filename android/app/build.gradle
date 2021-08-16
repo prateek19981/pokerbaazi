@@ -91,7 +91,7 @@ project.ext.react = [
     bundleInReleaseFree: true,
 
     devDisabledInStagingProd: false,
-    devDisabledInStagingTest: false,
+    devDisabledInStagingTest: true,
     devDisabledInRelease: true,
 
     devDisabledInStagingProdFree: false,
