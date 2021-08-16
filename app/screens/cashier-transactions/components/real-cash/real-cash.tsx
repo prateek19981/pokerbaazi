@@ -3,7 +3,7 @@ import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, InfoButton, LoadProgress, OtpModal } from '@components'
+import { CardView, CustomButton, LoadProgress, OtpModal } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
@@ -144,7 +144,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
             <Text style={styles.leftText}>{item.subType}</Text>
             <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          <InfoButton onPress={() => { onRevert(item.transId) }} label={'Revert'}/>
+          <CustomButton onPress={() => { onRevert(item.transId) }} label={'Revert'}/>
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>

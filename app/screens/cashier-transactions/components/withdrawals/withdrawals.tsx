@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Text, View, TouchableOpacity } from 'react
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, CustomImage, GenericErrorLottie, InfoButton, LoadProgress } from '@components'
+import { CardView, CustomImage, GenericErrorLottie, CustomButton, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -75,7 +75,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
             </TouchableOpacity>
           </View>
           {(isPending && !item.isFraud) &&
-          <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
+          <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>

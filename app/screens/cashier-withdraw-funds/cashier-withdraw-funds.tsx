@@ -3,7 +3,7 @@ import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View 
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, InfoButton, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomButton, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -208,7 +208,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.TotalCashText}>{title}</Text>
             {onInfo && <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14} />}
           </TouchableOpacity>
-          {onDetail && <InfoButton onPress={onDetail} label={'Details'} />}
+          {onDetail && <CustomButton onPress={onDetail} label={'Details'} />}
         </View>
         <Text style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
       </View>

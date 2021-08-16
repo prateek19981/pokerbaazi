@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  RevertButton: {
+  CustomButtonContainer: {
     height: 21,
     width: 72,
     borderWidth: 1,
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  RevertText: {
+  CustomButtonLabel: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.blue67
