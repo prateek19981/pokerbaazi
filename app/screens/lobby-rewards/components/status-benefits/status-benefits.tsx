@@ -73,6 +73,10 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }
 
   useEffect(() => {
+    return () => setIsLoading(false)
+  }, [])
+
+  useEffect(() => {
     if (activeTab === TabNames.STATUS && isLoading) {
       (async () => {
         await getData()
@@ -210,7 +214,9 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }, [exclusiveProducts])
 
   if (isLoading && !isRefreshing) {
-    return <LoadProgress visible={true} />
+    return <View style={styles.ContainerStyle}>
+      <LoadProgress visible={true} />
+    </View>
   }
 
   return (

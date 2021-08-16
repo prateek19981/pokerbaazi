@@ -89,6 +89,7 @@ import { PostMyRewardsAddressAdd } from '../api-invokes/post-my-rewards-address-
 import { PostMyRewardsAddressDelete } from '../api-invokes/post-my-rewards-address-delete'
 import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-address-update'
 import { PostInitKyc } from '../api-invokes/post-kyc-init'
+import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
 
 /**
  * Manages all requests to the API.
@@ -305,6 +306,13 @@ export class Api {
    */
   static async getMyRewardStatusBenefitData() {
     return new GetMyRewardStatusBenefitData().invoke()
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async postActivatePowerUps() {
+    return new PostActivatePowerUps().invoke()
   }
 
   /**

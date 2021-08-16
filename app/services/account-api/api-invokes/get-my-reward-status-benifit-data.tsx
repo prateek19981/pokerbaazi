@@ -1,8 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH } from '../network/api-constants'
-import { getDeepClone } from '../../../utils/helper'
+import { API_OK, API_PATH } from '../network/api-constants'
 
 export class GetMyRewardStatusBenefitData implements BaseApiHandler {
   /**
@@ -11,15 +10,14 @@ export class GetMyRewardStatusBenefitData implements BaseApiHandler {
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_STATUS_BENEFITS}`, {
       baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
-      transformResponse: this.transformResponse
     })
-
     const { data = {}, kind = '' } = result
-    return { kind, msg: data }
-  }
-
-  /** func to transform account-api-invokes response */
-  transformResponse = ({ response }) => {
-    return getDeepClone(response)
+    console.log("kind  ", kind)
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    }
+    else {
+      throw new Error(result)
+    }
   }
 }

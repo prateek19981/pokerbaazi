@@ -5,6 +5,7 @@ import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 import { isEmpty } from '@utils'
+import { getDeepClone } from '../../utils/helper'
 
 export const MyRewardsModel = types
   .model('MyRewardsModel')
@@ -37,7 +38,9 @@ export const MyRewardsModel = types
     defaultOrAnyAvailableAddress: {},
     otherAddresses: [],
     allAddresses: [],
-    isRemoveLoader: false
+    isRemoveLoader: false,
+    powerUpData: {},
+    isUserEligible: true
   }))
   .actions((self) => ({
     openSuccessModal: (screenId: string, message: string) => {
@@ -72,18 +75,41 @@ export const MyRewardsModel = types
     fetchRewardsStatusBenefitData: flow(function*(screenId: string) {
       try {
         const resp = yield Api.getMyRewardStatusBenefitData()
-        self.statusBenefitData = resp.msg
-        const { diamondBalance } = resp.msg.data
+        const data = getDeepClone(resp.msg.response)
+        self.statusBenefitData = data
+        const { diamondBalance } = data.data
         self.rewardDiamondBalance = diamondBalance
+        self.isUserEligible = true
+      }
+      catch (error) {
+        Sentry.log(`Fetch rewards status benefits data: ${error}`)
+        if (error.code === 422137) {
+          self.isUserEligible = false
+        }
+        else {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getStatusBenefitsDataFailed',
+          }
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        }
+      }
+    }),
+
+    postActivatePowerUp: flow(function*(screenId: string) {
+      try {
+        const resp = yield Api.postActivatePowerUps()
+        self.powerUpData = resp.msg
       }
       catch (err) {
         console.log(" status benefit error  ", JSON.stringify(err))
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStatusBenefitsDataFailed',
+          error: 'accountApi.activatePowerUpFailed',
         }
-        Sentry.log(`Fetch rewards status benefits data: ${err}`)
+        Sentry.log(`Activate Powerups: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
@@ -91,16 +117,23 @@ export const MyRewardsModel = types
     fetchRewardsExclusiveProductData: flow(function*(screenId: string) {
       try {
         const resp = yield Api.getMyRewardsExclusiveProducts()
-        self.exclusiveProducts = resp.msg
+        const data = getDeepClone(resp.msg.response)
+        self.exclusiveProducts = data
+        self.isUserEligible = true
       }
-      catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStatusBenefitsDataFailed',
+      catch (error) {
+        Sentry.log(`Fetch rewards exclusive product data: ${error}`)
+        if (error.code === 422137) {
+          self.isUserEligible = false
         }
-        Sentry.log(`Fetch rewards exclusive product data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        else {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getStatusBenefitsDataFailed',
+          }
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        }
       }
     }),
 

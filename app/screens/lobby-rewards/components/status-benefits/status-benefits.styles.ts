@@ -53,6 +53,5 @@ export const styles = StyleSheet.create({
 
   ContainerStyle: {
     minHeight: Dimensions.get('screen').height / 2.3,
-    flex: 1,
   }
 })
