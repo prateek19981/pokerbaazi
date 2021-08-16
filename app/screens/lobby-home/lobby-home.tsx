@@ -1,20 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, InteractionManager, TouchableOpacity, View, BackHandler, Text } from 'react-native'
+import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader } from '@components'
-import { AppHaptics, Device, initBranch, trackScreenView, CustomSvg, images, deeplinkNavigate } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
-import CardsData from './components/main-card/main-card-data.json'
-import CardsDataFree from './components/main-card/main-card-data-free-money.json'
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
-import { config } from '@config'
 import { CleverTap } from '@services'
 
 export interface LobbyHomeProps {
@@ -48,7 +45,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const store = useStores()
 
   const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
-
+  const CardsData = Device.isFree ? store.AppStaticConfigStore.mainBanners.filter(item => item.free) : store.AppStaticConfigStore.mainBanners.filter(item => !item.free)
   const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
@@ -129,44 +126,20 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   }).current
 
-  const navigateTo = useRef((preset) => {
+  const navigateTo = useRef((data, locked) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     InteractionManager.runAfterInteractions(() => {
-      if (Device.isFree) {
-        switch (preset) {
-          case 'practice-games':
-            navigation.navigate('HomePracticeGames')
-            break
-          default:
-            showDialog()
-        }
+      if (Device.isFree && locked) {
+        showDialog()
       } else {
-        switch (preset) {
-          case 'cash-games':
-            navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
-            break
-          case 'tournaments':
-            navigation.navigate('HomeTourney')
-            break
-          case 'freerolls':
-            navigation.navigate('HomePracticeGames')
-            break
-          case 'open-face':
-            Alert.alert('Coming Soon')
-            break
-          case 'private-tables':
-            navigation.navigate('HomePrivateGames')
-            break
-          case 'sit-and-go':
-            navigation.navigate('HomeSitAndGo')
-            break
-          case 'nps':
-            navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.APT_SPECIAL_SERIES, title: 'APT India', headerColor: '#000', showHeader: false })
-            break
-          default:
-            break
+        const { type } = data
+        if (type === 'navigation') {
+          navigation.navigate(data.screen, data.params)
+        } else if (type === 'alert') {
+          Alert.alert(data.params)
         }
       }
+
     })
   }).current
 
@@ -188,12 +161,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           }),
         },
       ]
-
+      const { type, ...customProps } = item
       return (
         <Animated.View style={{ transform }}>
           <MainCard
-            preset={item}
-            totalPlayersStats={totalPlayersStats[item]}
+            customProps={customProps}
+            preset={type}
+            totalPlayersStats={totalPlayersStats[type]}
             onViewTapped={navigateTo}
             onSeatTapped={() => {}}
             showEyeButton={true}
@@ -289,7 +263,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
         initialIndex={0}
-        data={Device.isFree ? Object.keys(CardsDataFree) : Object.keys(CardsData)}
+        data={CardsData}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
         autoplay={isFocused}
