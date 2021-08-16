@@ -37,15 +37,17 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
             <CustomImage style={styles.InfoIcon} source={images['image_info']} />
           </TouchableOpacity>
 
-          {
-            !!actionButtonLabel && (
-              <InfoButton
-                style={isActionButtonDisabled && styles.DisabledButton}
-                onPress={onActionButtonPress}
-                label={actionButtonLabel}
-              />
-            )
-          }
+          <View style={styles.ActionButtonContainer}>
+            {
+              !!actionButtonLabel && (
+                <InfoButton
+                  style={isActionButtonDisabled && styles.DisabledButton}
+                  onPress={onActionButtonPress}
+                  label={actionButtonLabel}
+                />
+              )
+            }
+          </View>
         </View>
         <Text style={styles.ValueText}>
           {`${isRealMoney ? '\u20B9' : ''}${convertNumberToCommasKLC(value, false, true)}`}

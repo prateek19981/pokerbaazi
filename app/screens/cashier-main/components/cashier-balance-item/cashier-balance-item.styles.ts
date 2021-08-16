@@ -21,7 +21,9 @@ export const styles = StyleSheet.create({
 
   Title: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flex: 1
   } as ViewStyle,
 
   TitleIcon: {
@@ -31,11 +33,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TitleText: {
+    flex: 1,
     color: colors.palette.greyFC,
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
-    marginRight: 6,
   } as TextStyle,
 
   InfoIcon: {
@@ -43,6 +45,10 @@ export const styles = StyleSheet.create({
     height: 14,
     marginRight: 11,
   } as ViewStyle,
+
+  ActionButtonContainer: {
+    width: 72,
+  },
 
   DisabledButton: {
     opacity: 0.6

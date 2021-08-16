@@ -368,6 +368,57 @@ android {
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
      }
+
+
+     debugProdSchool {
+       initWith debugProd
+       matchingFallbacks = ['debug']
+       applicationIdSuffix ".pokerbaazi.school"
+       buildConfigField 'String', 'APP_TYPE', '"school"'
+       resValue "string", "app_name", "PokerBaazi School"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
+
+     debugTestSchool {
+       initWith debugTest
+       matchingFallbacks = ['debug']
+       applicationIdSuffix ".pokerbaaziqa.school"
+       buildConfigField 'String', 'APP_TYPE', '"school"'
+       resValue "string", "app_name", "PokerBaazi School"
+       resValue "string", "facebook_app_id", '"184157950400377"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+     }
+
+     stagingProdSchool {
+       initWith stagingProd
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaazi.school"
+       buildConfigField 'String', 'APP_TYPE', '"school"'
+       resValue "string", "app_name", "PokerBaazi School"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
+
+     stagingTestSchool {
+       initWith stagingTest
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaaziqa.school"
+       buildConfigField 'String', 'APP_TYPE', '"school"'
+       resValue "string", "app_name", "PokerBaazi School"
+       resValue "string", "facebook_app_id", '"184157950400377"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+     }
+
+     releaseSchool {
+       initWith release
+       matchingFallbacks = ['release']
+       applicationIdSuffix ".pokerbaazi.school"
+       buildConfigField 'String', 'APP_TYPE', '"school"'
+       resValue "string", "app_name", "PokerBaazi School"
+       resValue "string", "facebook_app_id", '"563504021450944"'
+       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+     }
     }
 
     flavorDimensions "version"
@@ -437,6 +488,12 @@ dependencies {
       stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
       stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
       releaseFreeImplementation files(hermesPath + "hermes-release.aar")
+
+      debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
+      debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
+      stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
+      stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
+      releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
 
     } else {
         implementation jscFlavor
