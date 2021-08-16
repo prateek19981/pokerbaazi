@@ -5,8 +5,6 @@ import { Device, formatDecimal, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
-import Presets from './main-card-data.json'
-import PresetsFree from './main-card-data-free-money.json'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '@components'
@@ -15,8 +13,7 @@ const activeOpacityBtn = 0.6
 
 export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
-    const { preset = 'cash-games', totalPlayersStats = { }, onViewTapped, showImage, showStats } = props
-    const customProps = Device.isFree ? PresetsFree[preset] : Presets[preset]
+    const { preset = 'cash-games', totalPlayersStats = { }, onViewTapped, showImage, showStats, customProps } = props
     const [enabled, setEnabled] = useState(true)
 
     const [info, showInfo] = useState(false)
@@ -42,7 +39,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       if (info) {
         showInfo(false)
       }
-      !!onViewTapped && onViewTapped(preset)
+      !!onViewTapped && onViewTapped(customProps.onTap, customProps.locked)
     }, [onViewTapped, preset, info])
 
     const getToolTipIcon = (preset, showImage) => {
@@ -100,7 +97,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       >
         {info && enabled && (
           <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]} onPress={setInfo} isTouchable={true}>
-            <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
+            <Text style={styles.ToolTipText}>{customProps.toolTipText}</Text>
             <View style={styles.TriangleWrapper} >
               <View style={styles.Triangle} />
             </View>
@@ -115,12 +112,12 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         >
           {getToolTipIcon(preset, showImage)}
         </TouchableOpacity>
-        {showImage && customProps.imageType === 'image' && (
+        {showImage && (
           <View style={[
             styles.ImageContainer,
-            (preset === 'freerolls' && styles.ImageContainerBackground),
+            (preset === 'freerolls' && !customProps.free && styles.ImageContainerBackground),
           ]}>
-            <CustomImage style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
+            <CustomImage style={styles.ScreenMainImage} fadeDuration={0} source={customProps.imageUri ? { uri: customProps.imageUri } : getImageSource(customProps.imageSrc)} />
           </View>
         )}
 
