@@ -188,7 +188,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     return table.pointsReady && (
       <Animated.View
         ref={blocksRef}
-        style={{ position: 'absolute', width: '100%', height: '100%', opacity: blocksCommonValues.animatedValues.opacity }}
+        style={{ position: 'absolute', width: '100%', height: '100%', /* opacity: blocksCommonValues.animatedValues.opacity */ }}
         onLayout={onBlocksLayout}
       >
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
