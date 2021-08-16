@@ -33,7 +33,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabContainerStyle: {
-    marginBottom: 5,
-    backgroundColor: colors.palette.white
-  } as ViewStyle
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
 })

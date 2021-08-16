@@ -1,5 +1,5 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
+import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity, Dimensions } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -39,11 +39,11 @@ const addressConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid fullName',
+      message: '^Full name should be between 5 to 250 characters.\n',
     },
     format: {
       pattern: "^[a-zA-Z0-9\\s,./\\'-]*$",
-      message: "^Invalid address1"
+      message: "^Only alphabets and spaces are allowed in full name."
     },
     presence: {
       allowEmpty: false,
@@ -54,11 +54,11 @@ const addressConstraints = {
     length: {
       minimum: 10,
       maximum: 10,
-      message: '^Invalid mobileNo',
+      message: '^Check mobile number.',
     },
     format: {
       pattern: "^\\d*$",
-      message: "^Invalid mobileNo"
+      message: "^Check mobile number."
     },
     presence: {
       allowEmpty: false,
@@ -69,11 +69,11 @@ const addressConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid address1',
+      message: '^Address line 1 should be between 5 to 250 characters.\n',
     },
     format: {
       pattern: "^[a-zA-Z0-9\\s,./\\'-]*$",
-      message: "^Invalid address1"
+      message: "^Only alphabets, numbers, and spaces are allowed Address line 1.\n"
     },
     presence: {
       allowEmpty: false,
@@ -83,22 +83,22 @@ const addressConstraints = {
   address2: {
     length: {
       maximum: CODE_LENGTH.max,
-      message: '^Invalid address2',
+      message: '^Address line 2 should be between 5 to 250 characters.\n',
     },
     format: {
       pattern: "^[a-zA-Z0-9\\s,./\\'-]*$",
-      message: "^Invalid address2"
+      message: "^Only alphabets, numbers, and spaces are allowed Address line 2."
     }
   },
   city: {
     length: {
       minimum: 2,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid city',
+      message: '^City should be between 2 to 100 characters',
     },
     format: {
       pattern: "^[a-zA-Z\\s]+$",
-      message: "^Invalid city"
+      message: "^Only alphabets and spaces are allowed in city.\n"
     },
     presence: {
       allowEmpty: false,
@@ -109,17 +109,17 @@ const addressConstraints = {
     length: {
       minimum: 6,
       maximum: 6,
-      message: '^Invalid pincode',
+      message: '^Check pin code.',
     },
     format: {
       pattern: "^\\d+$",
-      message: "^Invalid pincode"
+      message: "^Check pin code."
     }
   },
   state: {
     presence: {
       allowEmpty: false,
-      message: '^Invalid state',
+      message: '^Check state.',
     },
   },
   addressDefault: {
@@ -400,7 +400,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           title={buttonText}
           type="solid"
           containerStyle={styles.ContinueButtonContainer}
-          buttonStyle={[styles.ContinueButton, { backgroundColor: isFormValid() ? colors.palette.blue04 : colors.palette.grayB7 }]}
+          buttonStyle={[styles.ContinueButton, { backgroundColor: colors.palette.blue04 }]}
           titleStyle={styles.ContinueButtonText}
           onPress={onSubmit}
           loading={addressLoading}
@@ -423,7 +423,9 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           textChangeHandler('state', selectedPickerValue)
           setShow(false)
         }}
+        variableHeight={true}
         text={pickerText}
+        pickerStyles={styles.PickerStyle}
       />
     </>
   )

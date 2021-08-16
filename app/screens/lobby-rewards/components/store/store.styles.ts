@@ -34,9 +34,11 @@ export const styles = StyleSheet.create({
   RewardsPointsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 21,
-    width: 80,
+    minWidth: 80,
     height: 34,
+    paddingRight: 3,
     backgroundColor: colors.palette.blueEB,
   } as ViewStyle,
 
@@ -67,7 +69,7 @@ export const styles = StyleSheet.create({
 
   ListContainer: {
     marginTop: 7,
-    paddingHorizontal: 17,
+    // paddingHorizontal: 17,
   } as ViewStyle,
 
   CardViewContainer: {

@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '../../../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -38,5 +39,25 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 37,
     marginHorizontal: 20
-  } as TextStyle
+  } as TextStyle,
+
+  ContinueButtonContainer: {
+    height: Device.insetBottom ? 76 : 56,
+  } as ViewStyle,
+
+  ContinueButton: {
+    height: 40,
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue04,
+    marginHorizontal: 16
+  } as ViewStyle,
+
+  ContinueButtonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 14,
+    lineHeight: 17
+  } as TextStyle,
 })

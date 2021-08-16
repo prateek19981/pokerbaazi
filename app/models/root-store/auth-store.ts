@@ -3,7 +3,6 @@ import includes from 'lodash/includes'
 
 import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams, addLoginEvent, getAvatarIcon } from '@utils'
 import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { translate } from '@translate'
 import { Sentry } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
@@ -61,7 +60,6 @@ const authSessionActions = (self) => ({
       yield signOutFirebase()
       return false
     }
-
     return true
   }),
 
@@ -239,6 +237,7 @@ const authSessionActions = (self) => ({
 
   logout: flow(function* () {
     self.rootStore.PaymentStore.clearLastTransaction()
+    self.rootStore.MyRewardStore.clearStatusBenefitData()
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
     ApiService.getInstance().updateAuthToken('')

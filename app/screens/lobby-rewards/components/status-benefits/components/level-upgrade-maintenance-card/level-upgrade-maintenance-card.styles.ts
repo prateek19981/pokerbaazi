@@ -10,6 +10,8 @@ export const styles = StyleSheet.create({
 
   LeverUpgradeContainer: {
     paddingBottom: 14,
+    // borderWidth: 1,
+    marginBottom: 5
   } as ViewStyle,
 
   LevelUpgradeMaintainContainer: {
@@ -90,7 +92,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  LevelFinallBox: {
+  LevelFinalBox: {
     width: 99,
     height: 93,
     borderRadius: 4,

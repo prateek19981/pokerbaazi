@@ -106,7 +106,12 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                 {`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? moment(membershipInfo.currentLevel.levelExpiry).format('MMM DD, YYYY') : moment().format('MMM DD, YYYY')}`}
               </Text>
             </View>
-            <View style={styles.MemberShipSeparator} />
+            <View style={[
+              styles.MemberShipSeparator,
+              membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
+                ? { backgroundColor: cardColorStyles[membershipInfo.currentLevel.levelName].color }
+                : {}
+            ]} />
             <Text style={[
               styles.MemberName,
               membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]

@@ -2,8 +2,8 @@ import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './store-reward-modal-success-ui.styles'
 import { colors, Icon } from '@theme'
-import { CustomImage } from '@components'
-import { images } from '@utils'
+import { Button, CustomImage } from '@components'
+import { images, isEmpty } from '@utils'
 
 interface StoreRewardModalSuccessUIProps {
   successMessage?: string
@@ -30,6 +30,14 @@ export const StoreRewardModalSuccessUI: React.FunctionComponent<StoreRewardModal
       </View>
       <Text style={styles.SuccessText}>SUCCESS</Text>
       <Text style={styles.SuccessSubText}>{successMessage}</Text>
+      <Button
+        title={'Back to Store'}
+        type="solid"
+        containerStyle={styles.ContinueButtonContainer}
+        buttonStyle={styles.ContinueButton}
+        titleStyle={styles.ContinueButtonText}
+        onPress={closeModal}
+      />
     </View>
   )
 })

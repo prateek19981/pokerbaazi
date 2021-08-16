@@ -1,5 +1,5 @@
-import React, { createRef, useEffect, useRef, useState } from 'react'
-import { FlatList, View } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View } from 'react-native'
 import { observer } from "mobx-react-lite"
 
 import { styles } from './status-benefits.styles'
@@ -25,7 +25,9 @@ export interface StatusBenefitsProps {
   activeOffsetCard: number,
   activeTab: string,
   onRefresh: (triggerFunc) => void,
-  isRefreshing: boolean
+  isRefreshing: boolean,
+  cardData: any,
+  setCardData: (data) => void
 }
 
 /**
@@ -37,18 +39,17 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
     onClaim,
     setActiveTab,
     setHeaderCarouselBenefit,
-    activeOffsetCard,
     activeTab,
     onRefresh,
-    isRefreshing
+    isRefreshing,
+    setCardData,
+    cardData
   } = props
 
   const screenId = 'BaaziRewards'
   const store = useStores()
-  const flatListRef = useRef<FlatList>()
-  const ITEM_HEIGHT = 274
 
-  const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts } = store.MyRewardStore
+  const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts, rewardDiamondBalance } = store.MyRewardStore
 
   const [powerUpData, setPowerUpData] = useState({})
   const [membershipInfo, setMembershipInfo] = useState({})
@@ -80,84 +81,86 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }, [activeTab])
 
   useEffect(() => {
+    setBalance(rewardDiamondBalance)
+  }, [rewardDiamondBalance])
+
+  useEffect(() => {
     if (activeTab === TabNames.STATUS && isRefreshing) {
       onRefresh(() => getData())
     }
   }, [isRefreshing])
 
-  useEffect(() => {
-    if (activeOffsetCard && flatListRef && flatListRef.current) {
-      // && flatListRef.current.scrollToIndex) {
-      // flatListRef.current.scrollToIndex({ animated: true, index: 8 })
-      // console.log(" flatl ==================> ", flatListRef.current.scrollToIndex)
-
-    }
-  }, [activeOffsetCard])
-
-  // console.log(" activeOffsetCard ------------> ", activeOffsetCard)
-  // console.log(" flatlist ref ", flatListRef)
-
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
   const Spacer = () => <View style={styles.Spacer} />
 
   const renderComponent = {
-    1: <MemberShipStatusCard membershipInfo={membershipInfo} />,
-    2: <Spacer />,
-    3: <View style={styles.AllTearBenefitsButtonContainer}>
-      <Button
-        title={'View all tiers and benefits'}
-        titleStyle={styles.BenefitsButtonTitle}
-        buttonStyle={styles.BenefitsButton}
-        containerStyle={styles.BenefitsButtonContainer}
-        onPress={() => setActiveTab('tiers')}
+    1: <>
+      <MemberShipStatusCard membershipInfo={membershipInfo} />
+      <Spacer />
+      <View style={styles.AllTearBenefitsButtonContainer}>
+        <Button
+          title={'View all tiers and benefits'}
+          titleStyle={styles.BenefitsButtonTitle}
+          buttonStyle={styles.BenefitsButton}
+          containerStyle={styles.BenefitsButtonContainer}
+          onPress={() => setActiveTab('tiers')}
+        />
+      </View>
+      <Spacer />
+    </>,
+    5: <>
+      <LevelUpgradeMaintenanceCard
+        nextLevelInfo={nextLevelInfo}
+        maintenanceInfo={maintenanceInfo}
+        membershipInfo={membershipInfo || {} }
       />
-    </View>,
-    4: <Spacer />,
-    5: <LevelUpgradeMaintenanceCard
-      nextLevelInfo={nextLevelInfo}
-      maintenanceInfo={maintenanceInfo}
-      membershipInfo={membershipInfo || {} }
-    />,
-    6: <Spacer />,
-    7: <EarnDiamondWinRewardCard featureProducts={rewardsFeatureProduct || []} onClaim={onClaim}/>,
-    8: <Spacer />,
-    9: <ExclusiveWeeklyBonusCard weeklyBonus={weeklyBonus} />,
-    10: <Spacer />,
-    11: <PowerUpsCard data={powerUpData} />,
-    12: <Spacer />,
-    13: <TournamentFeeWaiverCard
-      tournamentBenefitsEligibility={tournamentDetail.tournamentBenefitsEligibility ? tournamentDetail.tournamentBenefitsEligibility : false }
-      tournamentBenefits={tournamentDetail.tournamentBenefits ? tournamentDetail.tournamentBenefits : []}
-      tournamentFeesCashbackEarned={tournamentDetail.tournamentFeesCashbackEarned ? tournamentDetail.tournamentFeesCashbackEarned : 0}
-    />,
-    14: <Spacer />,
-    15: <View style={styles.AllTearBenefitsButtonContainer}>
-      <Button
-        title={'View all tiers and benefits'}
-        titleStyle={styles.BenefitsButtonTitle}
-        buttonStyle={styles.BenefitsButton}
-        containerStyle={styles.BenefitsButtonContainer}
-        onPress={() => setActiveTab('tiers')}
+      <Spacer />
+    </>,
+    7: <>
+      <EarnDiamondWinRewardCard featureProducts={rewardsFeatureProduct || []} onClaim={onClaim}/>
+      <Spacer />
+    </>,
+    9: <>
+      <ExclusiveWeeklyBonusCard weeklyBonus={weeklyBonus} />
+      <Spacer />
+    </>,
+    11: <>
+      <PowerUpsCard data={powerUpData} />
+      <Spacer />
+    </>,
+    13: <>
+      <TournamentFeeWaiverCard
+        tournamentBenefitsEligibility={tournamentDetail.tournamentBenefitsEligibility ? tournamentDetail.tournamentBenefitsEligibility : false }
+        tournamentBenefits={tournamentDetail.tournamentBenefits ? tournamentDetail.tournamentBenefits : []}
+        tournamentFeesCashbackEarned={tournamentDetail.tournamentFeesCashbackEarned ? tournamentDetail.tournamentFeesCashbackEarned : 0}
       />
-    </View>,
-    16: <Spacer />,
-    17: <ExclusiveBenefitsCard benefits={exclusiveBenefits} />,
-    18: <Spacer />,
-    19: <View style={styles.AllTearBenefitsButtonContainer}>
-      <Button
-        title={'Terms & Condition'}
-        titleStyle={styles.BenefitsButtonTitle}
-        buttonStyle={styles.BenefitsButton}
-        containerStyle={styles.BenefitsButtonContainer}
-        onPress={() => setActiveTab('conditions')}
-      />
-    </View>
+      <Spacer />
+      <View style={styles.AllTearBenefitsButtonContainer}>
+        <Button
+          title={'View all tiers and benefits'}
+          titleStyle={styles.BenefitsButtonTitle}
+          buttonStyle={styles.BenefitsButton}
+          containerStyle={styles.BenefitsButtonContainer}
+          onPress={() => setActiveTab('tiers')}
+        />
+      </View>
+      <Spacer />
+    </>,
+    17: <>
+      <ExclusiveBenefitsCard benefits={exclusiveBenefits} />
+      <Spacer />
+      <View style={styles.AllTearBenefitsButtonContainer}>
+        <Button
+          title={'Terms & Condition'}
+          titleStyle={styles.BenefitsButtonTitle}
+          buttonStyle={styles.BenefitsButton}
+          containerStyle={styles.BenefitsButtonContainer}
+          onPress={() => setActiveTab('conditions')}
+        />
+      </View>
+    </>,
   }
 
-  const renderItem = ({ item, index }) => renderComponent[item]
+  const renderItem = ({ item }) => renderComponent[item]
 
   const formatData = (data) => {
     const {
@@ -212,15 +215,24 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
 
   return (
     <View style={styles.ContainerStyle}>
-      <FlatList
-        ref={flatListRef}
-        data={Object.keys(renderComponent)}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${item.toString()}-${index}`}
-        style={[styles.TopContainer, styles.TopContainerContent]}
-        maxToRenderPerBatch={5}
-        getItemLayout={getItemLayout}
-      />
+      {
+        Object.keys(renderComponent).map((item, index) =>
+          <View
+            key={`top-tabs-${index}`}
+            style={[styles.TopContainer, styles.TopContainerContent]}
+            onLayout={(event) => {
+              const layout = event.nativeEvent.layout
+              const tempCardData = { ...cardData }
+              if (activeTab === TabNames.STATUS && Object.keys(tempCardData).length !== 10) {
+                tempCardData[item] = layout.y
+                setCardData(tempCardData)
+              }
+            }}
+          >
+            {renderItem({ item })}
+          </View>
+        )
+      }
     </View>
   )
 })

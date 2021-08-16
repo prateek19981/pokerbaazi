@@ -22,7 +22,7 @@ export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText
   </TouchableWithoutFeedback>
 )
 const AndroidPicker = (props: CustomPickerProps) => {
-  const { items, selectedValue, prompt, onValueChange, onBackdropPress, isVisible, pickerStyles, promptStyles, pickerItemsStyle } = props
+  const { items, selectedValue, prompt, onValueChange, onBackdropPress, isVisible, pickerStyles, promptStyles, pickerItemsStyle, variableHeight } = props
   const renderPickerItem = ({ item, index }) => {
     const isSelected = selectedValue === item.value
     return (
@@ -40,7 +40,12 @@ const AndroidPicker = (props: CustomPickerProps) => {
   return (
     <>
       <ReactNativeModal isVisible={isVisible} onBackdropPress={onBackdropPress} statusBarTranslucent={true} >
-        <View style={[styles.ContainerAndroid, pickerStyles]}>
+        <View
+          style={[
+            styles.ContainerAndroid,
+            pickerStyles,
+            variableHeight ? styles.HeightContainerAndroid : {}
+          ]}>
           <Text style={[styles.PromptAndroid, promptStyles]}>{prompt}</Text>
           <FlatList data={items} renderItem={renderPickerItem} keyExtractor={keyExtractor}/>
         </View>

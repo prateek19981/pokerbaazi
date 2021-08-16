@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View, FlatList } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Text, TouchableOpacity, View, ScrollView, RefreshControl } from 'react-native'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -31,6 +31,7 @@ const screenId = 'LobbyRewards'
 export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer((props) => {
   const rootStore = useStores()
   const authDetails = rootStore.AuthStore
+  const scrollViewRef = useRef<ScrollView>()
 
   const {
     postRewardClaimDetails,
@@ -39,6 +40,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     isDialogOpen,
     successModalMessage,
     openSuccessModal,
+    rewardDiamondBalance
   } = rootStore.MyRewardStore
 
   // Pull in navigation via hook
@@ -50,6 +52,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   const [headerCarouselBenefits, setHeaderCarouselBenefit] = useState([])
   const [activeOffsetCard, setActiveOffsetCard] = useState(0)
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [cardData, setCardData] = useState({})
 
   const showModal = (modalData, modalType) => {
     toggleDialog(screenId, true)
@@ -67,6 +70,10 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
       showModal(successModalMessage[screenId], 'successModal')
     }
   }, [successModalMessage[screenId]])
+
+  useEffect(() => {
+    setDiamondBalance(rewardDiamondBalance)
+  }, [rewardDiamondBalance])
 
   const onSubmit = async (productId) => {
     const payload = {
@@ -86,6 +93,18 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     setIsRefreshing(false)
   }
 
+  const scrollToItem = (index) => {
+    if (scrollViewRef && scrollViewRef.current && cardData[index]) {
+      scrollViewRef.current.scrollTo({ x: 0, y: cardData[index], animated: true })
+    }
+  }
+
+  useEffect(() => {
+    if (activeOffsetCard) {
+      scrollToItem(activeOffsetCard)
+    }
+  }, [activeOffsetCard])
+
   const onScreenPull = () => {
     setIsRefreshing(true)
   }
@@ -102,6 +121,8 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         activeTab={activeTab}
         onRefresh={(triggerFunc) => onRefresh(triggerFunc)}
         isRefreshing={isRefreshing}
+        cardData={cardData}
+        setCardData={(data) => setCardData(data)}
       />
     },
     store: {
@@ -127,16 +148,14 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     faq: { name: 'FAQ\'s', component: <Faqs /> }
   }
 
-  const renderTabsComp = ({ item }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }}>
+  const renderTabsComp = ({ item, index }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }} key={`rewards-tabs-${index}`}>
     {tabs[item].component}
   </View>
 
   function renderTabComponents() {
-    return <FlatList
-      keyExtractor={(item, index) => `${item.toString()}-tabs-${index}` }
-      data={Object.keys(tabs)}
-      renderItem={renderTabsComp}
-    />
+    return Object.keys(tabs).map((item, index) =>
+    { return renderTabsComp({ item, index }) }
+    )
   }
 
   const mainPageData = {
@@ -157,8 +176,6 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     3: renderTabComponents()
   }
 
-  const renderItem = ({ item }) => mainPageData[item]
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -170,16 +187,33 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
           </TouchableOpacity>
         }
       />
-      <FlatList
-        data={[1, 2, 3]}
-        keyExtractor={(item, index) => `${item.toString()}-lobby-rewards-${index}`}
-        renderItem={renderItem}
+      {/* /> */}
+      <ScrollView
         stickyHeaderIndices={[1]}
-        bounces={false}
-        nestedScrollEnabled={true}
-        onRefresh={onScreenPull}
-        refreshing={isRefreshing}
-      />
+        ref={scrollViewRef}
+        refreshControl={<RefreshControl
+          onRefresh={onScreenPull}
+          refreshing={isRefreshing}
+        />}
+      >
+        <LobbyRewardsHeader
+          balance={diamondBalance || 0}
+          setActiveTab={(tab) => setActiveTab(tab)}
+          headerCarouselBenefits={headerCarouselBenefits}
+          setActiveOffsetCard ={(offset) => setActiveOffsetCard(offset)}
+        />
+        <View style={styles.NavigationContainer}>
+          <LobbyRewardsTopNavigator {...props}
+            onClaim={showModal}
+            setDiamondBalance={(balance) => setDiamondBalance(balance)}
+            setActiveTab={(tab) => setActiveTab(tab)}
+            activeTab={activeTab}
+          />
+        </View>
+        {
+          renderTabComponents()
+        }
+      </ScrollView>
       <HowItWorksModal
         visible={worksModal}
         onBackDropPress={howItWorksModalHandler}

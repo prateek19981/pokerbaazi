@@ -44,6 +44,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
 
   const hideModal = () => {
     toggleDialog(screenId, false)
+    navigation.goBack()
   }
 
   const showModal = (modalData, modalType) => {
@@ -152,7 +153,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
           </CardView>
         </ScrollView>
         <Button
-          title={'CONTINUE'}
+          title={isEmpty(defaultOrAnyAvailableAddress) ? 'CONTINUE' : 'SUBMIT ORDER'}
           type="solid"
           containerStyle={styles.ContinueButtonContainer}
           buttonStyle={styles.ContinueButton}

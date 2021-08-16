@@ -19,6 +19,7 @@ export const MyRewardsModel = types
     rewardsHistoryCategories: [],
     rewardsHistoryTransactions: [],
     statusBenefitData: {},
+    rewardDiamondBalance: 0,
     totalRecords: {
       totalStoreProducts: 0,
       totalHistoryTransactions: 0
@@ -72,8 +73,11 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.getMyRewardStatusBenefitData()
         self.statusBenefitData = resp.msg
+        const { diamondBalance } = resp.msg.data
+        self.rewardDiamondBalance = diamondBalance
       }
       catch (err) {
+        console.log(" status benefit error  ", JSON.stringify(err))
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
@@ -98,6 +102,14 @@ export const MyRewardsModel = types
         Sentry.log(`Fetch rewards exclusive product data: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
+    }),
+
+    updateRewardDiamondBalance: flow(function*(balance: number) {
+      self.rewardDiamondBalance = balance
+    }),
+
+    clearStatusBenefitData: flow(function*() {
+      self.statusBenefitData = {}
     }),
 
     fetchRewardsStoreCategories: flow(function*(screenId: string) {
@@ -146,6 +158,7 @@ export const MyRewardsModel = types
         self.isLoading = true
         const resp = yield Api.postRewardClaimDetails(payload)
         const response = resp.msg
+        self.rewardDiamondBalance = response.remainingDiamonds || 0
         if (response.txnType === 'commission_balance') {
           self.openSuccessModal(screenId, 'The amount has been successfully credited in your balance')
         } else if (response.txnType === 'ticket_cashback') {

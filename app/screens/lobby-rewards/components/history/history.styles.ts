@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
   ListContainer: {
     marginTop: 10,
     paddingBottom: 20,
-    paddingHorizontal: 16,
+    // paddingHorizontal: 16,
   } as ViewStyle,
 
   HistoryContainer: {

@@ -26,7 +26,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
   const { requiredRake: nextLevelRequiredRake, nextLevelName } = nextLevelInfo
 
   const getProgress = () => {
-    const progressType = maintenanceRequiredRake ? 'maintenance' : 'normal'
+    const progressType = maintenanceRequiredRake && maintenanceRequiredRake !== "0" ? 'maintenance' : 'normal'
     let progress = 0
     if (nextLevelRequiredRake && currentLevel && currentLevel.coins) {
       switch (progressType) {
@@ -71,9 +71,9 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
               - - - - - - - - -</Text>
           </View>
           {
-            maintenanceInfo
+            maintenanceInfo && maintenanceRequiredRake && maintenanceRequiredRake !== "0"
               ? <>
-                <CardView style={styles.LevelInitialBox}>
+                <CardView style={nextLevelRequiredRake ? styles.LevelInitialBox : styles.LevelFinalBox}>
                   <Icon name={'tick-icon'}
                     size={16}
                     color={colors.palette.grey3E3}
@@ -99,47 +99,55 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                     <Dollar />
                   </View>
                 </CardView>
-                <View style={styles.Dashed}>
-                  <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
-                  - - - - - - - - -</Text>
-                </View>
+                {
+                  nextLevelRequiredRake
+                    ? <View style={styles.Dashed}>
+                      <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
+                        - - - - - - - - -</Text>
+                    </View>
+                    : null
+                }
               </>
               : null
           }
-          <CardView style={styles.LevelFinallBox}>
-            <Icon name={'tick-icon'}
-              size={16}
-              color={colors.palette.grey3E3}
-              style={styles.TickIcon} />
-            <Text style={styles.LevelDate}>
-              {nextLevelInfo && nextLevelInfo.date ? moment(nextLevelInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
-            </Text>
-            <Text style={styles.LevelHeading2}>Upgrade</Text>
-            <View style={styles.LevelGradientContainer}>
-              <CustomGradient
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                locations={[0, 0.3, 0.9]}
-                colors={
-                  [colors.palette.goldFF, colors.palette.white, colors.palette.goldFF]}
-                style={styles.LevelGradient}
-              />
-              <Text style={[
-                styles.LevelText,
-                nextLevelName && cardColorStyles[nextLevelName]
-                  ? cardColorStyles[nextLevelName]
-                  : {}
-              ]}>
-                {nextLevelName || ''}
-              </Text>
-            </View>
-            <View style={styles.RowCenter}>
-              <Text style={styles.LevelCoinsValue2}>
-                {`${nextLevelRequiredRake ? convertNumberToCommasKLC(nextLevelRequiredRake) : 0}`}
-              </Text>
-              <Dollar />
-            </View>
-          </CardView>
+          {
+            nextLevelRequiredRake
+              ? <CardView style={styles.LevelFinalBox}>
+                <Icon name={'tick-icon'}
+                  size={16}
+                  color={colors.palette.grey3E3}
+                  style={styles.TickIcon} />
+                <Text style={styles.LevelDate}>
+                  {nextLevelInfo && nextLevelInfo.date ? moment(nextLevelInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+                </Text>
+                <Text style={styles.LevelHeading2}>Upgrade</Text>
+                <View style={styles.LevelGradientContainer}>
+                  <CustomGradient
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    locations={[0, 0.3, 0.9]}
+                    colors={
+                      [colors.palette.goldFF, colors.palette.white, colors.palette.goldFF]}
+                    style={styles.LevelGradient}
+                  />
+                  <Text style={[
+                    styles.LevelText,
+                    nextLevelName && cardColorStyles[nextLevelName]
+                      ? cardColorStyles[nextLevelName]
+                      : {}
+                  ]}>
+                    {nextLevelName || ''}
+                  </Text>
+                </View>
+                <View style={styles.RowCenter}>
+                  <Text style={styles.LevelCoinsValue2}>
+                    {`${nextLevelRequiredRake ? convertNumberToCommasKLC(nextLevelRequiredRake) : 0}`}
+                  </Text>
+                  <Dollar />
+                </View>
+              </CardView>
+              : null
+          }
         </View>
         <View style={styles.ProgressBarContainer}>
           <ProgressBar style={styles.LevelProgress}

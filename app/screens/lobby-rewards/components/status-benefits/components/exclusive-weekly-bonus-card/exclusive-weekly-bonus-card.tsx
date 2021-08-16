@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { Button } from 'react-native-elements'
 
 import { CustomImage } from '@components'
-import { images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
 import Alert from '../../assets/alert.svg'
@@ -42,7 +42,7 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
                     <CustomImage source={images['image_commission_balance_reward_icon']} style={styles.ClaimBenefitsIcon}/>
                     <View style={styles.WeeklyCommissionEarnedTextContainer}>
                       <Text style={styles.WeeklyCommissionEarnedText}>
-                        {weeklyBonus.weeklyCommissionBalanceEarned ? weeklyBonus.weeklyCommissionBalanceEarned : 0}
+                        {weeklyBonus.weeklyCommissionBalanceEarned ? convertNumberToCommasKLC(weeklyBonus.weeklyCommissionBalanceEarned) : 0}
                       </Text>
                     </View>
                   </View>

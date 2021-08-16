@@ -189,7 +189,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const { status } = await juspay.isAppReady()
       if (status) {
         const response = await juspay.paytmAllInOne(orderId, clientAuthToken, true)
-        // console.log('response ', response)
       } else {
         // console.log('App is not ready')
       }

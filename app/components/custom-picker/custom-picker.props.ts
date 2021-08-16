@@ -18,4 +18,5 @@ export interface CustomPickerProps extends PickerProps{
   onValueChange?: (value: any, index: number) => void,
   promptStyles?: any,
   pickerItemsStyle?: any
+  variableHeight?: any
 }

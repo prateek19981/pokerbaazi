@@ -10,6 +10,11 @@ export const styles = StyleSheet.create({
     maxHeight: 230
     // padding: 20,
   },
+
+  HeightContainerAndroid: {
+    maxHeight: Device.screenHeight - 150
+  },
+
   PromptAndroid: {
     paddingLeft: 18,
     paddingVertical: 14,

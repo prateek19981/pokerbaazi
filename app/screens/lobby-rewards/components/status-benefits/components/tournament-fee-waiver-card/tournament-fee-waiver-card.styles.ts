@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: colors.palette.white,
     marginTop: 14,
+    marginBottom: 10
   } as ViewStyle,
 
   TournamentFeeAlertTextContainer: {

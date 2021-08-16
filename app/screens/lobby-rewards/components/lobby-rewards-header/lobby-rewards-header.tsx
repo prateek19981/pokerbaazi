@@ -25,7 +25,7 @@ export interface LobbyRewardsHeaderProps {
   }
   setActiveTab: (tab) => void
   headerCarouselBenefits: any,
-  setActiveOffsetCard: (offset) => void
+  setActiveOffsetCard: (offset) => void,
 }
 
 export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps> = observer((props) => {
@@ -47,12 +47,12 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   }
 
   const tabsIndexMapping = {
-    "Diamond Rewards": 0,
-    "Claim Prizes": 2,
-    "Weekly Bonus": 3,
-    "Diamond Powerups": 4,
-    "Exclusive Benefits": 5,
-    "Tournament Fee Waiver": 6,
+    "Diamond Rewards": 1,
+    "Claim Prizes": 5,
+    "Weekly Bonus": 9,
+    "Diamond Powerups": 11,
+    "Exclusive Benefits": 17,
+    "Tournament Fee Waiver": 13,
   }
 
   const formatCarouselData = () => {

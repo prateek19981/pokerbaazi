@@ -12,6 +12,7 @@ import { colors } from '@theme'
 import { LogBox, Animated, Dimensions, FlatList, View, Text, TouchableOpacity } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { TabNames } from '@constants'
+import { CardView } from '@components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -86,13 +87,15 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
   }
 
   return (
-    <FlatList
-      keyExtractor={(item) => item}
-      data={Object.keys(tabs)}
-      renderItem={renderTab}
-      horizontal={true}
-      style={styles.TabContainerStyle}
-      showsHorizontalScrollIndicator={false}
-    />
+    <CardView>
+      <FlatList
+        keyExtractor={(item) => item}
+        data={Object.keys(tabs)}
+        renderItem={renderTab}
+        horizontal={true}
+        style={styles.TabContainerStyle}
+        showsHorizontalScrollIndicator={false}
+      />
+    </CardView>
   )
 }

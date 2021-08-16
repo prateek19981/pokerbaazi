@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     marginLeft: 16
   } as ViewStyle,
 
+  PickerStyle: {
+    width: Device.screenWidth - 50
+  },
+
   AddressDetailHeaderText: {
     fontSize: 12,
     fontFamily: fonts.regular,

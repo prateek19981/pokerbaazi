@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/core'
 import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
+import moment from 'moment'
 
 interface RewardsCommonModalProps {
   visible: boolean
@@ -30,8 +31,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
     if (modalType.includes('physical')) {
       onHideModal()
       // @ts-ignore
-      navigation.navigate('StoreRewardAddressScreen', { modalData })
-      return
+      return navigation.navigate('StoreRewardAddressScreen', { modalData })
     }
     onSubmit(modalData.productId)
     onHideModal()
@@ -51,7 +51,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
       costHeading={'Cost'}
       rewardPoints={claimData?.diamondsRequired}
       tournamentName={claimData?.tournamentName}
-      tournamentDate={claimData?.tournamentStartDate}
+      tournamentDate={claimData && claimData.tournamentStartDate ? claimData.tournamentStartDate : moment()}
       note={'Do you want to continue ?'}
       buttons={[
         {

@@ -20,8 +20,9 @@ export class PostRewardClaimDetails implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const {
       txn_id: txnId,
-      txn_type: txnType
+      txn_type: txnType,
+      remaining_diamonds: remainingDiamonds
     } = response.data
-    return { txnId, txnType }
+    return { txnId, txnType, remainingDiamonds }
   }
 }

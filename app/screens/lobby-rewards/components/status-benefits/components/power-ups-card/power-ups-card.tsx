@@ -56,10 +56,10 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
               ? <View style={styles.PowerUPSCardProgressButtonContainer}>
                 <View style={styles.PowerUPSCardHeadings}>
                   <Text style={styles.PowerUPSTotalDetailText1}>Total Powerups</Text>
-                  <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible && powerUpUsed ? powerUpEligible + powerUpUsed : 0}`}</Text>
+                  <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
                 </View>
                 <View style={styles.PowerUPSCardProgressContainer}>
-                  {new Array(powerUpEligible + powerUpUsed).fill(1).map((progress, index) =>
+                  {new Array(powerUpEligible).fill(1).map((progress, index) =>
                     <View key={`${progress}-${index}`}
                       style={[styles.PowerUPSProgressBar, index === 0 && styles.PowerUPSProgressLeftBorder, index === 4 && styles.PowerUPSProgressRightBorder, { backgroundColor: index < powerUpUsed ? colors.palette.blueFF : colors.palette.blueFF40 }]} />)}
                 </View>

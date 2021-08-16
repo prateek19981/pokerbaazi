@@ -99,8 +99,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   }).current
 
   const renderItem = useCallback(({ item }) => {
-    const claimButtonState = statusBenefitData.data && statusBenefitData.data?.diamondBalance < item.diamondsRequired
-
+    const claimButtonState = !(statusBenefitData && statusBenefitData.data && statusBenefitData.data.diamondBalance) ? item.diamondsRequired <= statusBenefitData.data.diamondBalance : false
     return (
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
         <CardView style={styles.CardViewContainer}>
