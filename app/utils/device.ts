@@ -92,16 +92,16 @@ const getAppType = (): number => {
         case "android":
           return 17
         default:
-          return 15
+          return 20
       }
     } else if (BuildConfig.APP_TYPE === 'school') {
       switch (Platform.OS) {
         case "ios":
-          return 12
+          return 27
         case "android":
-          return 13
+          return 28
         default:
-          return 14
+          return 29
       }
     } else {
       switch (Platform.OS) {
