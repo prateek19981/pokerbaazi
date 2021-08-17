@@ -2,6 +2,7 @@ import React, { FunctionComponent, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { colors } from '@theme'
+import { config } from '@config'
 
 import { TabsProps } from './tab.props'
 import { styles } from './tab.style'
@@ -41,7 +42,7 @@ export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, on
               key={route.name}
               onPress={() => { onPress(index) }}
               style={styles.TabBar}
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             >
               <View style={styles.TabLabelContainer}>
                 <Text style={styles.TabLabelText}>

@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import CountDown from './components/countdown'
 
@@ -42,7 +43,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
         <ScrollView>
           {info.mainBanner?.uri && (
             <TouchableOpacity
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => deeplinkNavigate(navigation, info.mainBanner?.deeplinkParams, true)}
             >
               <CustomImage
@@ -64,7 +65,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
           {info.primaryCTA?.primaryCTAAvailable && (
             <TouchableOpacity
               style={styles.PrimaryCTAButton}
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
             >
               <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
@@ -79,7 +80,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
                   {bannerGroup.banners.map(banner => (
                     <TouchableOpacity
                       key={banner.imageUri}
-                      activeOpacity={0.6}
+                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                       onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
                     >
                       <CustomImage

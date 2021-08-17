@@ -3,12 +3,14 @@ import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './store-reward-address-screen.styles'
 import { Button, CardView, CustomImage, ScreenHeader, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { images, ScrollView, isEmpty } from '@utils'
-import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { useStores } from '@models'
+import { config } from '@config'
+
+import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
+import { styles } from './store-reward-address-screen.styles'
 
 export interface StoreRewardAddressScreenProps {
   route: {
@@ -132,7 +134,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
               source={{ uri: modalData.backgroundImage3x }}
               style={styles.BackgroundImage}>
               <View style={styles.CrossIconContainer}>
-                <TouchableOpacity activeOpacity={0.6} onPress={closeModal}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={closeModal}>
                   <Icon name={'header-cross'} size={30} color={colors.palette.transparent} />
                 </TouchableOpacity>
               </View>

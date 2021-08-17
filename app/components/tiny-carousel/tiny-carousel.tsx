@@ -4,6 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
 import { deeplinkNavigate } from '@utils'
+import { config } from '@config'
 
 import { Carousel, Pagination } from '../carousel'
 import { CustomGradient } from '../custom-gradient'
@@ -28,7 +29,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
           style={styles.CardViewGradient}
         />
         {item && !!item?.imageUri && (
-          <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={0.6} style={styles.CardViewImage}>
+          <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CardViewImage}>
             <CustomImage resizeMode={'cover'} source={{ uri: item.imageUri }} style={styles.CardViewImage}/>
           </TouchableOpacity>
         )}

@@ -16,7 +16,6 @@ import TDSIcon from './assets/tds-icon.svg'
 export interface CashierCommissionProps {}
 
 const screenId = 'Cashier.Commission'
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer(() => {
   const store = useStores()
@@ -192,14 +191,14 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               <View style={styles.CommissionButtonContainer}>
                 <TouchableOpacity
                   onPress={async () => await onTransaction()}
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={{ ...styles.Button, ...styles.TransferButton }}
                 >
                   <Text style={styles.ButtonText}>TRANSFER</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={async () => await onTransaction(true)}
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={[styles.Button, styles.WithdrawButton]}
                 >
                   <Text style={styles.ButtonText}>WITHDRAW</Text>

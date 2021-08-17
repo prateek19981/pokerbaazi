@@ -1,9 +1,13 @@
 import * as React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './generic-error-lottie.styles'
+
+import { config } from '@config'
+
 import { CustomImage } from '../custom-image'
 import { LottieView } from '../lottie-view/lottie-view'
+
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
+import { styles } from './generic-error-lottie.styles'
 
 export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (
   props,
@@ -37,7 +41,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
       <Text style={styles.ErrorInfo}>{info}</Text>
       }
       {actionText &&
-      <TouchableOpacity style={styles.ButtonContainer} onPress={onPress} activeOpacity={0.6}>
+      <TouchableOpacity style={styles.ButtonContainer} onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
         <Text style={styles.ButtonText}>{actionText}</Text>
       </TouchableOpacity>
       }

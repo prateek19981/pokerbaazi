@@ -9,6 +9,7 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { TourneyType } from '@constants'
+import { config } from '@config'
 
 import { styles } from './details.styles'
 
@@ -275,7 +276,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.ContentContainer}>
             {renderTime()}
             <CardView style={styles.FirstCardContainer}>
-              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6} disabled={isEntryTicket}>
+              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={isEntryTicket}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
                   <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
@@ -374,7 +375,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               <TouchableOpacity
                 key={tourney.tourneyId}
                 onPress={() => onTourneyPress(tourney)}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.FirstBottomButton}
               >
                 <View style={styles.FirstBottomButtonContentContainer}>
@@ -384,7 +385,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               </TouchableOpacity>
             ))}
 
-            <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>
                 <Icon name={'healp'} size={19} color={colors.palette.lightblue} />

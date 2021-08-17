@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage, CustomButton } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
+import { config } from '@config'
 
 import { CashierBalanceItemProps } from './cashier-balance-item.props'
 import { styles } from './cashier-balance-item.styles'
@@ -27,7 +28,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
       <View style={styles.SubContainer}>
 
         <View style={styles.TitleContainer}>
-          <TouchableOpacity style={styles.Title} onPress={onInfoIconPress} activeOpacity={0.6}>
+          <TouchableOpacity style={styles.Title} onPress={onInfoIconPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             {
               TitleSvg
                 ? <TitleSvg style={styles.TitleIcon} />

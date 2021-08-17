@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 import { isEventEnd, TapGestureHandler, State, TouchableOpacity, RNRedash } from '@utils'
+import { config } from '@config'
 
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
@@ -72,7 +73,7 @@ const renderCardViewWithTouchable = (children, style, disabled, onPress) => {
         style,
       ]}
       disabled={disabled || !onPress}
-      activeOpacity={0.6}
+      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
       onPress={(onPress)}
     >
       {children}

@@ -8,6 +8,7 @@ import { Device, images, deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
+import { config } from '@config'
 
 import { styles } from './offers.style'
 
@@ -160,7 +161,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
         <>
           {offers?.mainBanner?.uri && (
             <TouchableOpacity
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, true)}
             >
               <CustomImage

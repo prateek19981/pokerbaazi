@@ -1,23 +1,16 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
-import {
-  Clipboard,
-  InteractionManager,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { styles } from './guest-one-time-password.styles'
+import React, { useEffect, useState } from 'react'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+
+import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
-import { CardView, LoadProgress, ScreenHeader } from '../../components'
+import { config } from '@config'
 import { FlowType, MfaType, OTPReader } from '@utils'
+
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
+
+import { styles } from './guest-one-time-password.styles'
 
 export interface LoginOneTimePasswordScreenProps {
   route: {
@@ -214,12 +207,12 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
                   </View>
                 </>
               ) : (
-                <TouchableOpacity activeOpacity={0.6} onPress={onResendOtpPress}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
                   <Text style={styles.ResendOtpText}>Resend OTP</Text>
                 </TouchableOpacity>
               )}
             </View>
-            <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.BottomContainerView} onPress={goToContactUs}>
               <Text style={styles.NeedHelpText}>Need Help?</Text>
               <Text style={styles.ContactUsText}>Contact us</Text>
             </TouchableOpacity>

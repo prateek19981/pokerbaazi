@@ -10,8 +10,8 @@ import { styles } from './cashier-offers.styles'
 import { translate } from '@translate'
 import { images, trackCustomEvent } from '@utils'
 import { OfferListItem } from './components/offer-list-item/offer-list-item'
+import { config } from '@config'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
 const ITEM_HEIGHT = 124
 const screenId = 'Offers'
 
@@ -97,7 +97,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             onFocus={sendFirebaseEvent}
           />
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.ForgotPasswordView}
             onPress={() => applyForCoupon({ code: couponCode })}
           >
@@ -113,7 +113,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             onRefresh={onRefresh}
             refreshing={refreshing}
             data={allPromoCards}
-            renderItem={({ item, index }) => {
+            renderItem={({ item }) => {
               return (
                 <OfferListItem
                   isApplied={item.isApplied}

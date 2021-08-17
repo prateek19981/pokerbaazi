@@ -1,13 +1,17 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react'
-import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
 import { Animated, FlatList, Text, View, TouchableOpacity } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { styles } from './leaderboard.style'
 import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
+import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
+import { CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
+import { config } from '@config'
+
 import { AnimatedButton } from './components/animated-button/animated-button'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
+
+import { styles } from './leaderboard.style'
 
 const badegesIndexImages = {
   0: images['image_leaderboard_badge_one'],
@@ -26,7 +30,7 @@ export interface SpecialSeriesLeaderboardProps { }
 export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const leaderboard = tabsInfo?.leaderboard
   const segments = leaderboard?.leaderboards?.segments
   const initialFilter = segments?.[0].filterTitle
@@ -120,7 +124,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
         <>
           {leaderboard?.mainBanner?.uri && (
             <TouchableOpacity
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, true)}
             >
               <CustomImage

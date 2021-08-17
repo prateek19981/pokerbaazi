@@ -4,10 +4,9 @@ import { Animated, TouchableOpacity } from 'react-native'
 import { CustomImage } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
+import { config } from '@config'
 
 import { styles } from './animated-button.style'
-
-const buttonActiveOpacity = 0.6
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -54,7 +53,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
     <TouchableOpacity
       key={'button-' + index}
       style={styles.ButtonContainer}
-      activeOpacity={buttonActiveOpacity}
+      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
       onPress={() => !!onPress && onPress(index)}
     >
       <Animated.View style={styles.ButtonBackground}>

@@ -1,13 +1,12 @@
-import * as React from 'react'
+import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './guest-auto-logout.styles'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { StatusBar, CustomImage } from '@components'
 
+import { StatusBar, CustomImage } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { styles } from './guest-auto-logout.styles'
 
 export interface GuestAutoLogoutProps { }
 
@@ -36,7 +35,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
       <View style={styles.TableTopButtons}>
         <TouchableOpacity
           onPress={() => { navigation.navigate('GuestLoginCredentials') }}
-          activeOpacity={BUTTON_ACTIVE_OPACITY}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.Button}
         >
           <Text style={styles.ButtonText}>LOGIN AGAIN</Text>

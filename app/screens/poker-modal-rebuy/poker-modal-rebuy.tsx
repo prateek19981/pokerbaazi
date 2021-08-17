@@ -1,14 +1,18 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import debounce from 'lodash/debounce'
+
 import { CircularProgress, SwipeModal } from '@components'
-import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
-import debounce from 'lodash/debounce'
+import { config } from '@config'
+
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+
+import { styles } from './poker-modal-rebuy.styles'
 
 interface PokerModalRebuyProps {
   table: PokerTableView
@@ -211,7 +215,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>
             <TouchableOpacity
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={styles.TopUpButton}
               onPress={() => reBuy(false) }>
               <Text style={styles.TopUpButtonText}>Rebuy</Text>
@@ -219,7 +223,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
           </View>
           <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
             <TouchableOpacity
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={styles.TopUpButton}
               onPress={() => reBuy(true) }>
               <Text style={styles.TopUpButtonText}>Double Rebuy</Text>

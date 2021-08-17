@@ -1,17 +1,17 @@
 import React, { useEffect, useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, Otp, ProgressBar, ScreenHeader } from '@components'
-import { colors } from '@theme'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
-import { styles } from './guest-reset-password.styles'
-
+import { colors } from '@theme'
 import { useStores } from '@models'
+import { config } from '@config'
+
 import { useResetPassword } from './guest-reset-password-hook'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { styles } from './guest-reset-password.styles'
+
 const CODE_LENGTH = { min: 8, max: 16 }
 
 const passwordConstraints = {
@@ -83,7 +83,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const { requestOtp } = rootStore.OtpStore
   const { userId } = props.route.params
-  const navigation = useNavigation()
   const [timerValue, setTimerValue] = useState(25)
   const [otp, setOtp] = useState('')
   const [isLoadingOtp, setIsLoadingOtp] = useState<boolean>(false)
@@ -174,7 +173,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const onResendOtpPress = async () => {
     setIsLoadingOtp(true)
     setTimerValue(25)
-    const otpSent = await requestOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
+    await requestOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
     setIsLoadingOtp(false)
   }
 
@@ -281,7 +280,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                     </View>
                   </>
                 ) : (
-                  <TouchableOpacity activeOpacity={0.6} onPress={onResendOtpPress}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
                     <Text style={styles.ResendOtpText}>Resend OTP</Text>
                   </TouchableOpacity>
                 )}

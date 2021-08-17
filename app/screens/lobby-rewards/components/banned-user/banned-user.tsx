@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Linking } from 'react-native'
 import { CardView } from '@components'
 import { styles } from './style'
 
-function BannedUser() {
+export const BannedUser = () => {
   return (
     <View style={styles.Container}>
       <CardView style={styles.CardContainer}>
@@ -22,5 +22,3 @@ function BannedUser() {
     </View>
   )
 }
-
-export default BannedUser

@@ -9,6 +9,7 @@ import { CustomPicker, LoadProgress, ScreenHeader, SwipeModal, RNDateTimePickerM
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
@@ -203,7 +204,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           title: 'How it Works?'
         })
       }}
-      activeOpacity={0.6}
+      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
     >
       <Icon name="header-question" color={colors.palette.white} size={24} />
     </TouchableOpacity>
@@ -321,7 +322,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 onPress={() => {
                   openInfoModal()
                 }}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               >
                 <Text style={styles.LeaderboardUpdateText}>
                   {updateNote ||
@@ -332,7 +333,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <Icon name="info-icon-big" color={colors.palette.black5F} size={10} />
               </TouchableOpacity>
               {!!filterHeaderText && (
-                <TouchableOpacity onPress={filterTypeDate} activeOpacity={0.6}>
+                <TouchableOpacity onPress={filterTypeDate} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
                   <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
                 </TouchableOpacity>
               )}
@@ -359,7 +360,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   }
                 }}
                 style={styles.floatView}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               >
                 <UserRank
                   rank={currentUser.rank}

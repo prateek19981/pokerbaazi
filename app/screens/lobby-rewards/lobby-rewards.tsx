@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View, ScrollView, RefreshControl } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { ScreenHeader } from '@components'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import {
   AllTiers, Faqs,
@@ -12,11 +14,11 @@ import {
   RewardsCommonModal,
   StatusBenefits,
   Store, TermsConditions,
+  BannedUser
 } from './components'
 import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
+
 import { styles } from './lobby-rewards.styles'
-import { observer } from 'mobx-react-lite'
-import BannedUser from './components/banned-user'
 
 interface LobbyRewardsProps {
   route: {
@@ -166,7 +168,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         title={'My Rewards'}
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
         rightComponent={
-          <TouchableOpacity activeOpacity={0.6} onPress={() => howItWorksModalHandler(true)}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => howItWorksModalHandler(true)}>
             <Text style={styles.RightComponentText}>How it works?</Text>
           </TouchableOpacity>
         }

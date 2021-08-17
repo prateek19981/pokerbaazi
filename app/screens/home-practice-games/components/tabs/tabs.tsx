@@ -4,12 +4,12 @@ import { Animated, TouchableOpacity, View } from 'react-native'
 import { CardView, TinyCarousel } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 
 const windowWidth = Device.screenWidth
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 const getPracticeTabLabel = (index) => {
   switch (index) {
@@ -78,7 +78,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           return (
             <TouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               // Commented out since TypeScript was complaining.
               // accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}

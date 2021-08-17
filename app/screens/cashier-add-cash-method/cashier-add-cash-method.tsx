@@ -1,20 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
-import { styles } from './cashier-add-cash-method.styles'
+import { observer } from 'mobx-react-lite'
+
 import { LoadProgress, ScreenHeader, CustomImage } from '@components'
 import { Device, AppHaptics, convertNumberToCommasKLC, CreditCard, images } from '@utils'
 import { colors, Icon } from '@theme'
+import { SNACKBAR_STATUS } from '@constants'
+import { useStores } from '@models'
+import { config } from '@config'
+import { Juspay } from '@services'
+
+import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
 import AddCardIcon from './assets/add-card.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-
-import { Juspay } from '../../services/juspay-payment'
-import { config } from '@config'
-import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from './assets/cards'
 import { payLogoImageName } from './constants'
-import { SNACKBAR_STATUS } from '@constants'
+
+import { styles } from './cashier-add-cash-method.styles'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS' },
@@ -188,7 +190,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     await onDeposit(async (clientAuthToken, orderId) => {
       const { status } = await juspay.isAppReady()
       if (status) {
-        const response = await juspay.paytmAllInOne(orderId, clientAuthToken, true)
+        await juspay.paytmAllInOne(orderId, clientAuthToken, true)
       } else {
         // console.log('App is not ready')
       }
@@ -254,7 +256,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <ScreenHeader title={'Add Cash'} />
         <View style={styles.SdkInitateFailedContainer}>
           <Text>Failed to initiate payment. Please retry</Text>
-          <TouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} activeOpacity={0.6}>
+          <TouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             <Text style={styles.ButtonText}>RETRY</Text>
           </TouchableOpacity>
         </View>

@@ -30,7 +30,7 @@ export const HowItWorksModal: React.FunctionComponent<HowItWorksModalProps> = (p
     >
       <View style={styles.Container}>
         <View style={styles.CrossIconContainer}>
-          <TouchableOpacity activeOpacity={0.6} onPress={onModalClose}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onModalClose}>
             <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} />
           </TouchableOpacity>
         </View>

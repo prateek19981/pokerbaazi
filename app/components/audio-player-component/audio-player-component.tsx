@@ -5,10 +5,11 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
+import { config } from '@config'
 
 import { CircularProgress } from '../animated-circular-progress'
-
 import { CustomImage } from '../custom-image'
+
 import { styles } from './audio-player-component.style'
 
 interface NpsMusicPlaceholderProps {
@@ -150,7 +151,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   } else if (isMiniPlayer) {
     return (
       <View style={styles.ContainerMini}>
-        <TouchableOpacity activeOpacity={0.6} onPress={togglePlayingStatus} style={styles.CircularWrapper}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={togglePlayingStatus} style={styles.CircularWrapper}>
           <View style={styles.MusicControlButton}>
             <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
           </View>
@@ -165,7 +166,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
             backgroundColor={colors.palette.whiteO1}
           />
         </TouchableOpacity>
-        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={0.6} onPress={onPress} >
+        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress} >
           <Text style={styles.TitleTextMini}>{title}</Text>
         </TouchableOpacity>
       </View>

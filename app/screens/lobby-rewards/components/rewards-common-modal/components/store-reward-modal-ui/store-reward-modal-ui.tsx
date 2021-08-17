@@ -5,6 +5,7 @@ import moment from 'moment'
 import { colors, Icon } from '@theme'
 import { Button, CustomImage } from '@components'
 import { images } from '@utils'
+import { config } from '@config'
 
 import { styles } from './store-reward-modal-ui.styles'
 
@@ -37,7 +38,7 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
   return (
     <View style={styles.Container}>
       <View style={styles.CrossIconContainer}>
-        <TouchableOpacity activeOpacity={0.6} onPress={closeModal}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={closeModal}>
           <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} />
         </TouchableOpacity>
       </View>

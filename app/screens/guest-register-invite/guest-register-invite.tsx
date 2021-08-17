@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { styles } from './guest-register-invite.styles'
-import WalletIcon from './assets/wallet-icon.svg'
 import { countryCode, Device, validate } from '@utils'
-import { useRegisterHook } from '../guest-register/guest-register-hook'
 import { config } from '@config'
+
+import WalletIcon from './assets/wallet-icon.svg'
+import { useRegisterHook } from '../guest-register/guest-register-hook'
+
+import { styles } from './guest-register-invite.styles'
 
 export interface GuestRegisterInviteProps {
   route?: any
 }
 
-const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 5, max: 15 }
 const INVITE_CODE_LENGTH = { min: 4, max: 20 }
 const PHONE_LENGTH = { min: 10, max: 10 }
@@ -197,7 +199,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
               />
             </View>
             <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={styles.TNCBtnContainer}
               onPress={handleTNCBtn}
             >
@@ -208,7 +210,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
             </TouchableOpacity>
           </CardView>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.ContactTextContainer}
             onPress={handleContactUsBtn}
           >
@@ -218,7 +220,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           <View style={styles.LoginContainer}>
             <TouchableOpacity
               hitSlop={styles.HitSlop}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => navigation.navigate('GuestLoginCredentials')}
             >
               <Text style={styles.LoginTextOne}>Already a user?</Text>

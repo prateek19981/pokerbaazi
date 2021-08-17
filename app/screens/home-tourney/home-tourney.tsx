@@ -63,8 +63,6 @@ const dropDownData = [
   }
 ]
 
-const buttonActiveOpacity = 0.6
-
 export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
@@ -162,7 +160,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity key={`key-${index}`}
-          activeOpacity={buttonActiveOpacity}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}
         >

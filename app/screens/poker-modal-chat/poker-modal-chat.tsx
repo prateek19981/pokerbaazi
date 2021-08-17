@@ -1,16 +1,5 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  StatusBar,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Animated, Easing, Keyboard, KeyboardAvoidingView, Platform, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
@@ -22,7 +11,8 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarStatus } from '@constants'
+import { config } from '@config'
 
 import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
 
@@ -50,7 +40,7 @@ interface ChatItemProps {
 const CancelButton = props => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
-      <TouchableOpacity activeOpacity={0.6} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
+      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
         <Text style={styles.ChatPhrasesFooterText}>Cancel</Text>
       </TouchableOpacity>
     </View>
@@ -306,7 +296,7 @@ const ChatItem = memo((props: ChatItemProps) => {
               {!path && <Text style={[styles.ChatText, isSelf && styles.AudioText]}>{message}</Text>}
               {!!path && (
                 <View style={styles.RowCentred}>
-                  <TouchableOpacity activeOpacity={0.6} onPress={onAudioClick} style={styles.CircularWrapper}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAudioClick} style={styles.CircularWrapper}>
                     <View style={styles.MusicControlButton}>
                       <CustomImage
                         source={playing ? images['image_pause_icon'] : images['image_play_icon']}
@@ -562,7 +552,7 @@ const PokerModalChatComponent = memo(
     const chatPhrasesItems = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={[
             styles.ChatPhrasesContainer,
             index === chatPhrasesFromConfig.length - 1 && styles.ChatOptionsBottomRadius,
@@ -639,7 +629,7 @@ const PokerModalChatComponent = memo(
     const chatOptions = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={[
             styles.ChatPhrasesContainer,
             index === 2 && styles.ChatOptionsBottomRadius,
@@ -665,7 +655,7 @@ const PokerModalChatComponent = memo(
 
     const renderUsers = useRef(({ item, index }) => (
       <TouchableOpacity
-        activeOpacity={0.6}
+        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         style={[
           styles.ChatPhrasesContainer,
           styles.UserListContainer,
@@ -933,7 +923,7 @@ const PokerModalChatComponent = memo(
                 editable={false}
               />
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={closeReplyBox}
                 hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}
               >
@@ -945,14 +935,14 @@ const PokerModalChatComponent = memo(
         </View>
         <View style={styles.ChatActionContainer}>
           <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
-            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={0.6} onPress={onClickReplyOption}>
+            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onClickReplyOption}>
               <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
               <Text style={styles.MessageOptionText}>Reply</Text>
             </TouchableOpacity>
             <TouchableOpacity
               ref={copyRef}
               style={[styles.MessageOptionBlock, styles.CopyOption]}
-              activeOpacity={0.6}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={onClickCopyOption}
             >
               <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
@@ -968,7 +958,7 @@ const PokerModalChatComponent = memo(
               style={styles.InputContainerGradient}
             >
               <View style={styles.AudioContainer} ref={audioContainerRef}>
-                <TouchableOpacity activeOpacity={0.6} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
                   <CustomImage source={images['image_bin']} style={styles.BinImage} />
                 </TouchableOpacity>
                 <RecordingAnimation ref={recordingAnimationRef} />
@@ -980,7 +970,7 @@ const PokerModalChatComponent = memo(
                   defaultValue={'00:00'}
                 />
                 <View ref={sendAudioRef} style={styles.SendAudioImage}>
-                  <TouchableOpacity activeOpacity={0.6} onPress={onSendAudio}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onSendAudio}>
                     <AnimatedFastImage
                       source={images['image_send_button']}
                       style={styles.SendButton}
@@ -992,7 +982,7 @@ const PokerModalChatComponent = memo(
               <View style={styles.RowCentred} ref={textContainerRef}>
                 <TouchableOpacity
                   style={styles.TagUserContainer}
-                  activeOpacity={0.6}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   onPress={openUserList}
                   disabled={users.length === 0}
                 >
@@ -1011,7 +1001,7 @@ const PokerModalChatComponent = memo(
                 />
                 <View style={styles.SendMsgIconContainer}>
                   <TouchableOpacity
-                    activeOpacity={0.6}
+                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                     style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
                     onPress={checkPermissionAudio}
                   >
@@ -1022,7 +1012,7 @@ const PokerModalChatComponent = memo(
                     />
                   </TouchableOpacity>
                   <TouchableOpacity
-                    activeOpacity={0.6}
+                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                     onPress={submitText}
                     style={[styles.SendButtonContainer, {
                       zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),

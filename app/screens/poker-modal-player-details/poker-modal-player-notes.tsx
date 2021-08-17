@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, Vie
 import { CardView, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { Sentry } from '@services'
+import { config } from '@config'
 
 import { styles } from './poker-modal-player-details.styles'
 
@@ -95,14 +96,14 @@ export const NotesInput = memo(
               <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
 
               <View style={styles.ButtonContainer}>
-                <TouchableOpacity activeOpacity={0.6} onPress={closeModal}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={closeModal}>
                   <CardView style={styles.CancelButton}>
                     <Text style={styles.ButtonText}>Cancel</Text>
                   </CardView>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  activeOpacity={0.6}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={styles.SaveContainer}
                   onPress={() => {
                     playerNoteRef.current.blur()

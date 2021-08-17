@@ -11,8 +11,6 @@ import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-ga
 import { LOBBY_TYPE } from '@constants'
 import { styles } from './home-practice-games.styles'
 
-const buttonActiveOpacity = 0.6
-
 export interface HomePracticeGamesProps {
   route: {
     params: {
@@ -81,7 +79,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
       {finalDropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity
           key={`key-${index}`}
-          activeOpacity={buttonActiveOpacity}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => { navigateTo && navigation.navigate(navigateTo, navigationParams); tooltipRef.current.toggleTooltip() } }
         >

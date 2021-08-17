@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal } from '@components'
 import { Device, images } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { styles } from './cashier-coin-enquiry.styles'
-import DateRangeIcon from './assets/date-range-icon.svg'
 import moment from 'moment'
 import { useStores } from '@models'
-import CoinsAccumulated from './assets/coins-accumulated.svg'
 import { translate } from '@translate'
+import { config } from '@config'
+
+import DateRangeIcon from './assets/date-range-icon.svg'
+import CoinsAccumulated from './assets/coins-accumulated.svg'
+
+import { styles } from './cashier-coin-enquiry.styles'
 
 export interface CashierCoinEnquiryProps {}
 
 const screenId = 'Cashier.CoinEnquiry'
 
-export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps> = observer((props) => {
+export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps> = observer(() => {
   const rootStore = useStores()
   const [startDate, setStartDate] = useState(moment().subtract(30, 'day').format('YYYY-MM-DD'))
   const [endDate, setEndDate] = useState(moment().format('YYYY-MM-DD'))
@@ -67,7 +71,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(startDate).format('MMM DD YYYY')}</Text>
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.IconContainer}
                 onPress={() => setStartDatePickerVisibility(true)}
               >
@@ -78,7 +82,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.IconContainer}
                 onPress={() => setEndDatePickerVisibility(true)}
               >
@@ -119,7 +123,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
       <RNDateTimePickerModal
         date={new Date(startDate)}
-        customCancelButtonIOS={props1 => null}
+        customCancelButtonIOS={() => null}
         pickerContainerStyleIOS={styles.PickerContainer}
         modalStyleIOS={{ justifyContent: 'center' }}
         isVisible={isStartDatePickerVisible}
@@ -133,7 +137,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
       <RNDateTimePickerModal
         date={new Date(endDate)}
-        customCancelButtonIOS={props1 => null}
+        customCancelButtonIOS={() => null}
         pickerContainerStyleIOS={styles.PickerContainer}
         modalStyleIOS={{ justifyContent: 'center' }}
         isVisible={isEndDatePickerVisible}

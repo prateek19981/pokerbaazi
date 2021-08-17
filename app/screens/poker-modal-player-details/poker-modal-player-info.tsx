@@ -7,6 +7,7 @@ import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 
 import { useNavigation } from '@react-navigation/native'
 import { Sentry } from '@services'
+import { config } from '@config'
 
 const ITEM_HEIGHT = 72
 
@@ -132,7 +133,7 @@ export const PlayerInfo = memo(
     ), [])
 
     const infoField = useRef((fieldName) => (
-      <TouchableOpacity style={styles.RowAlignedText} activeOpacity={0.6} onPress={() => { onInfoIconPress(fieldName) }}>
+      <TouchableOpacity style={styles.RowAlignedText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { onInfoIconPress(fieldName) }}>
         <Text style={styles.CategoryText}>{fieldName}</Text>
         <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
       </TouchableOpacity>
@@ -317,12 +318,12 @@ export const PlayerInfo = memo(
 
     const showDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
           <Text style={styles.OrangeProgressBarText}>WTSD</Text>
         </TouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
           <Text style={styles.BlueProgressBarText}>WSD</Text>
           <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
         </TouchableOpacity>
@@ -357,7 +358,7 @@ export const PlayerInfo = memo(
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={images['image_sun_flare']} />
-              <TouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo} activeOpacity={0.6}>
+              <TouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
                 <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar}/>
               </TouchableOpacity>
             </View>

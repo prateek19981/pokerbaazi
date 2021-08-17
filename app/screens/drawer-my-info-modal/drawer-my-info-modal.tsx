@@ -1,14 +1,14 @@
-import * as React from 'react'
-import { useCallback, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { ScrollView, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { styles } from './drawer-my-info-modal.styles'
 import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, Button } from '@components'
 import { colors, Icon } from '@theme'
-
 import { useStores } from '@models'
+import { config } from '@config'
+
+import { styles } from './drawer-my-info-modal.styles'
 
 const screenId = 'MyProfileModal'
 
@@ -34,7 +34,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState(avatarId)
 
   const getLeftComponent = useCallback(() => (
-    <TouchableOpacity activeOpacity={0.6} onPress={onBackButtonPress}>
+    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onBackButtonPress}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   ), [])
@@ -86,7 +86,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
         {Object.keys(icons).map((icon) => (
-          <TouchableOpacity activeOpacity={0.6}
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             key={icon}
             style={styles.Icon}
             onPress={selectedIconHandler.bind(null, Number(icon.split('-')[1]))}>

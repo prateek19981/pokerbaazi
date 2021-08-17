@@ -3,9 +3,9 @@ const enableMainModals = true
 const enableViewModals = true
 
 export default {
-  API_TIMEOUT: 5000,
+  API_TIMEOUT: 15000,
   AUTH_API_TIMEOUT: 15000,
-  ACTIVE_OPACITY: 0.6,
+  BUTTON_ACTIVE_OPACITY: 0.6,
   // Lobby socket
   LOBBY_SOCKET_CONFIG: {
     transports: ['websocket'],

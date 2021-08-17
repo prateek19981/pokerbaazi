@@ -1,15 +1,19 @@
 import React from 'react'
 import { Linking, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './congratulations-screen.styles'
+import { ShareDialog } from 'react-native-fbsdk-next'
+
 import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
 import { Button, CustomImage, ProgressBar } from '@components'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { colors, Icon } from '@theme'
+import { config } from '@config'
+
 import Facebook from '../status-benefits/assets/facebook.svg'
 import Whatsapp from '../status-benefits/assets/whatsapp.svg'
 import Twitter from '../status-benefits/assets/twitter.svg'
-import { useStores } from '@models'
-import { translate } from '@translate'
-import { ShareDialog } from 'react-native-fbsdk-next'
-import { colors, Icon } from '@theme'
+
+import { styles } from './congratulations-screen.styles'
 
 export const CongratulationsScreen: React.FunctionComponent = () => {
 
@@ -96,7 +100,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
           progress={60} />
       </View>
       <View style={styles.CrossIconContainer}>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => {}}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => {}}>
           <Icon name={'header-cross'} size={22} color={colors.palette.gray62} />
         </TouchableOpacity>
       </View>

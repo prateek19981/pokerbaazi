@@ -1,26 +1,20 @@
-import * as React from 'react'
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  FlatList,
-  TouchableOpacity,
-  ImageBackground,
-} from 'react-native'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { View, Text, ActivityIndicator, FlatList, TouchableOpacity, ImageBackground } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { TabNames } from '@constants'
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
+import { TabNames } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
+import { Sentry } from '@services'
 import { translate } from '@translate'
+import { config } from '@config'
 
-import { styles } from '../store/store.styles'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import TopArrow from '../status-benefits/assets/top-arrow.svg'
-import { Sentry } from '@services'
+
+import { styles } from '../store/store.styles'
 
 export interface StoreProps {
   onClaim: (modalData, modalType) => void
@@ -91,7 +85,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         message: item.shareableMessage
       }
       RNShare.open(options)
-        .then(res => {})
+        .then(() => {})
         .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
       console.log("Error", err)
@@ -104,7 +98,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
         <CardView style={styles.CardViewContainer}>
           <ImageBackground resizeMode={'stretch'} source={{ uri: item.backgroundImage3x }} style={styles.BackgroundImage}>
-            <TouchableOpacity activeOpacity={0.6} style={styles.TopArrow} onPress={() => onShare(item)}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TopArrow} onPress={() => onShare(item)}>
               <TopArrow width={18} height={16} />
             </TouchableOpacity>
             <View style={styles.RewardsDetailsContainer}>

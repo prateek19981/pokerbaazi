@@ -1,17 +1,16 @@
-import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
-import { CardView, LoadProgress } from '@components'
-// FIXME: Use own buttons panel
-import { LobbyOfcList } from './components'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './home-open-face.styles'
+
+import { CardView, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
+import { config } from '@config'
+
+import { LobbyOfcList } from './components'
+
+import { styles } from './home-open-face.styles'
 
 export interface LobbyOfcScreenProps { }
-
-const BUTTON_ACTIVE_OPACITY = 0.6
-const tournamentFilter = ['Regular', 'Progressive', 'Ultimate', 'Low']
 
 const customProps = {
   title: 'OFC',
@@ -34,13 +33,13 @@ const customProps = {
 }
 
 export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => {
-  const [navigationScreen, setNavigationScreen] = useState(false)
-  const [showTooltip, setTooltip] = useState(false)
+  // const [navigationScreen, setNavigationScreen] = useState(false)
+  // const [showTooltip, setTooltip] = useState(false)
   let contentOffsetY = 0
   const pageOffsetY = 0
   const flatListRef = useRef(null)
   const navigation = useNavigation()
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading] = useState(false)
 
   let DATA_ARR: any = [
     { title: 'Home', key: 'home' },
@@ -58,10 +57,10 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   ]
 
   const blurModalToggle = () => {
-    setNavigationScreen(true)
+    // setNavigationScreen(true)
   }
   const infoActionMethod = () => {
-    setTooltip(true)
+    // setTooltip(true)
   }
 
   useEffect(() => {
@@ -79,14 +78,14 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
       headerRight: () => (
         <View style={styles.ActionsContainer}>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.IconStyle}
             hitSlop={styles.HitSlop}
           >
             <Icon name={customProps.headerIcon2} />
           </TouchableOpacity>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={infoActionMethod}
             style={styles.IconStyle}
             hitSlop={styles.HitSlop}
@@ -180,11 +179,11 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
         />
       </View>
       <TouchableOpacity
-        activeOpacity={BUTTON_ACTIVE_OPACITY}
+        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         hitSlop={styles.HitSlop}
         onPress={() => {
           DATA_ARR = []
-          setNavigationScreen(v => !v)
+          // setNavigationScreen(v => !v)
         }}
       >
         <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
@@ -208,24 +207,24 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
               },
             ]}
           >
-            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon1} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon2} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon3} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon4} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon5} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>

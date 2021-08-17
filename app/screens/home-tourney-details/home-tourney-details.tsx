@@ -9,6 +9,7 @@ import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants } from '@constants'
+import { config } from '@config'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
@@ -20,8 +21,6 @@ const customProps = {
   dropDownHeight: 112,
   dropDownWidth: 226,
 }
-
-const buttonActiveOpacity = 0.6
 
 export interface CashGamesModalProps {
   route: {
@@ -194,7 +193,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       <CardView style={styles.Footer}>
         <View style={styles.FooterContentContainer}>
           <TouchableOpacity
-            activeOpacity={buttonActiveOpacity}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.SatellitesButton}
             disabled={!satelliteTourneyCount}
             onPress={() => navigation.navigate('TourneySatelliteListing') }
@@ -210,7 +209,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 disabled={buttonDisabled}
-                activeOpacity={buttonActiveOpacity}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.ButtonTriggerTable}
                 onPress={onButtonPress}
               >

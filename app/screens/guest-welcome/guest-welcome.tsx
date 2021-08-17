@@ -1,11 +1,13 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './guest-welcome.styles'
+
+import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel } from '@components'
 import { Device, images, initBranch } from '@utils'
 import { colors, Icon } from '@theme'
-import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel } from '@components'
+import { config } from '@config'
+
+import { styles } from './guest-welcome.styles'
 
 const { Carousel, Pagination } = RNSnapCarousel
 
@@ -13,8 +15,6 @@ export interface LoginWelcomeScreenProps {
 }
 
 const testID = 'StartScreen'
-
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 const carouselItems = [
   {
@@ -123,7 +123,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
           </View>
           <View style={styles.BottomContainer}>
             <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={styles.ButtonStyle}
               onPress={() => navigation.navigate('GuestRegister')}
             >
@@ -132,7 +132,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
             <View style={styles.LoginContainer}>
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
-                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => navigation.navigate('GuestRegisterInvite')}
               >
                 <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
@@ -140,7 +140,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               </TouchableOpacity>
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
-                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => navigation.navigate('GuestLoginCredentials')}
               >
                 <Text style={styles.LoginTextOne}>Already a user?</Text>

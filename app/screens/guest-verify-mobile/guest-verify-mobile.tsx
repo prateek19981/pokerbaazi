@@ -1,15 +1,14 @@
-import * as React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { styles } from './guest-verify-mobile.styles'
-import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 import { countryCode } from '@utils'
+import { config } from '@config'
 
-export interface LoginVerifyMobileScreenProps {
-}
+import { styles } from './guest-verify-mobile.styles'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
+export interface LoginVerifyMobileScreenProps {}
+
 const MAX_LENGTH = 10
 
 export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenProps> = () => {
@@ -61,7 +60,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
                 />
               </View>
               <TouchableOpacity
-                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.NextButtonContainer}
                 onPress={onSubmit}
               >

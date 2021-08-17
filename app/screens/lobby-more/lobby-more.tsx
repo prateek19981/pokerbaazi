@@ -44,7 +44,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
 
   const renderItem = ({ item }) => {
     return (
-      <TouchableOpacity activeOpacity={0.6}
+      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         style={styles.Content}
         onPress={() => handleNavigate(item)}>
         <View style={styles.LabelContainer}>

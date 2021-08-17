@@ -1,13 +1,17 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { useStores } from '@models'
-import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../models/poker-tables/poker-table-main'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { colors } from '@theme'
-import { styles } from './poker-modal-settings.styles'
+
 import { RangeSlider, SwipeModal, Switch } from '@components'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { GameVariants, SnackbarStatus } from '@constants'
+import { useStores } from '@models'
+import { colors } from '@theme'
 import { Sentry } from '@services'
+import { GameVariants, SnackbarStatus } from '@constants'
+import { config } from '@config'
+
+import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../models/poker-tables/poker-table-main'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+
+import { styles } from './poker-modal-settings.styles'
 
 const ITEM_HEIGHT = 44
 
@@ -277,7 +281,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                   preFlop[index] = ref
                 }}
                 disabled={(isPLO.current && preFlopList.current.length - 1 === index)}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
@@ -330,7 +334,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                 ref={ref => {
                   betOptions[index] = ref
                 }}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,

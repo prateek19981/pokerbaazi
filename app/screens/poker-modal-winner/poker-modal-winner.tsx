@@ -7,7 +7,8 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarStatus } from '@constants'
+import { config } from '@config'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
 
@@ -227,14 +228,14 @@ export const PokerModalWinner = memo(
 
         {/* Footer */}
         <View style={styles.FooterContainer} ref={footerRef}>
-          <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={0.6}>
+          <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             <Text style={styles.ShareButtonText}>SHARE</Text>
           </TouchableOpacity>
           <View style={styles.IconsContainer}>
-            <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+            <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
               <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
+            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
               <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
             </TouchableOpacity>
           </View>

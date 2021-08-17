@@ -1,13 +1,14 @@
 import React, { memo } from 'react'
 import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
-import { Header } from '../rn-elements/rn-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { colors, commonStyles } from '@theme'
 import { Device, TRACK_EVENTS, trackCustomEvent, trackCustomEventHansel } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
+import { config } from '@config'
 
+import { Header } from '../rn-elements/rn-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 
@@ -55,7 +56,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   }
 
   const getUserAvatarComponent = () => (
-    <TouchableOpacity activeOpacity={0.6} onPress={onAvatarPress}>
+    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
     </TouchableOpacity>
   )

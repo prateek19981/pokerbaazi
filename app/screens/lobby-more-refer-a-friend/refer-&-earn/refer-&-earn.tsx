@@ -9,6 +9,7 @@ import { Sentry } from '@services'
 import { useStores } from '@models'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'
+import { config } from '@config'
 
 import Facebook from './assets/facebook-icon.svg'
 import Whatsapp from './assets/whatsapp-icon.svg'
@@ -105,7 +106,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         <>
           <ScrollView style={styles.Container}>
             {referFriendBanner?.imageUri &&
-              <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.navigate('How It Works?')} >
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigation.navigate('How It Works?')} >
                 <CustomImageBackground
                   style={{
                     width: IMAGE_WIDTH,

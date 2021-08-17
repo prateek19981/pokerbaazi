@@ -1,14 +1,15 @@
 import React from 'react'
 import { Animated, TouchableOpacity, View } from 'react-native'
-import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
+
+import { CardView, CustomImage, TinyCarousel } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
+
 import { FilterButtons } from '../filter-buttons/filter-buttons'
-import { CardView, CustomImage, TinyCarousel } from '@components'
+import { TabsProps } from './tabs.props'
+import { styles } from './tabs.styles'
 
 const windowWidth = Device.screenWidth
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   const store = useStores()
@@ -139,7 +140,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           return (
             <TouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}

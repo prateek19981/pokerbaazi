@@ -10,6 +10,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { GameVariants } from '@constants'
+import { config } from '@config'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
@@ -290,7 +291,7 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <TouchableOpacity activeOpacity={0.6} style={styles.AddCashButton} onPress={onPressAddCashError}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.AddCashButton} onPress={onPressAddCashError}>
                     <Text style={styles.SmallText}>
                       {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </Text>
@@ -347,7 +348,7 @@ const PokerModalBuyInComponent = memo(
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
                 <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
               </View>
-              <TouchableOpacity activeOpacity={0.6} style={styles.BuyInButton} onPress={onPressBuyIn}>
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
               </TouchableOpacity>
 
@@ -373,14 +374,14 @@ const PokerModalBuyInComponent = memo(
             />
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
-                <TouchableOpacity activeOpacity={0.6} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
                   <Text style={styles.AddCashButtonText}>
                     {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </Text>
                 </TouchableOpacity>
               </View>
               <View ref={closeButtonRef}>
-                <TouchableOpacity activeOpacity={0.6} style={styles.CloseErrorButton} onPress={hide}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CloseErrorButton} onPress={hide}>
                   <Text style={styles.BuyInButtonText}>{translate('pokerTable.close')}</Text>
                 </TouchableOpacity>
               </View>

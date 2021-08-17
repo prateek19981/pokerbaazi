@@ -15,7 +15,7 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
   } = props
 
   return (
-    <TouchableOpacity style={[styles.CustomButtonContainer, style]} activeOpacity={config.ACTIVE_OPACITY} {...restProps}>
+    <TouchableOpacity style={[styles.CustomButtonContainer, style]} activeOpacity={config.BUTTON_ACTIVE_OPACITY} {...restProps}>
       <Text style={styles.CustomButtonLabel}>{label}</Text>
     </TouchableOpacity>
   )

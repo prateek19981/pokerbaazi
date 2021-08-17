@@ -1,13 +1,17 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-addon.styles'
+import debounce from 'lodash/debounce'
+
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus } from '@constants'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
-import debounce from 'lodash/debounce'
+import { config } from '@config'
+
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+
+import { styles } from './poker-modal-addon.styles'
 
 interface PokerModalAddonProps {
   table: PokerTableView
@@ -93,11 +97,7 @@ export const PokerModalAddon = memo(
             />
           </View>
 
-          <TouchableOpacity
-            activeOpacity={0.6}
-            style={styles.AddOnButton}
-            onPress={addOn}
-          >
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.AddOnButton} onPress={addOn}>
             <Text style={styles.AddOnButtonText}>Add on</Text>
           </TouchableOpacity>
 

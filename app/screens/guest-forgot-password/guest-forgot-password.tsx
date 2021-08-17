@@ -1,16 +1,14 @@
-import * as React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-
-import { styles } from './guest-forgot-password.styles'
-import { Device, validate } from '@utils'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
-const CODE_LENGTH = { min: 4, max: 16 }
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { Device, validate } from '@utils'
+import { useStores } from '@models'
+
+import { styles } from './guest-forgot-password.styles'
+
 const usernamePasswordConstraints = {
   emailUsername: {
     presence: true,
@@ -95,7 +93,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
           <View style={styles.RegisterContainer}>
             <TouchableOpacity
               hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => navigation.navigate('GuestRegister')}
             >
               <Text style={styles.NotMemberText}>Not a member?</Text>

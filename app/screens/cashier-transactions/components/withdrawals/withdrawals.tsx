@@ -9,6 +9,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
+import { config } from '@config'
 
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { styles } from './withdrawals.styles'
@@ -67,7 +68,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         <View style={styles.CardContent}>
           <View style={{ }}>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
-            <TouchableOpacity activeOpacity={0.6} disabled={!(isPending && item.isFraud)} style={styles.StatusContainer} onPress={onPendingPress}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={!(isPending && item.isFraud)} style={styles.StatusContainer} onPress={onPendingPress}>
               <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
                 <Text style={styles.LeftTextStatus}>{item.status}</Text>
               </View>

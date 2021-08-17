@@ -1,15 +1,17 @@
 import React, { memo, useCallback, useRef } from 'react'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { View, ViewStyle, TouchableOpacity, Text, ImageBackground } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 
 import { CardView, Carousel, Pagination, CustomImage } from '@components'
 import { images, Device, CaptureShot, RNShare } from '@utils'
-
-import { styles } from './rewards-carousel.styles'
-import TopArrow from '../../../../assets/top-arrow.svg'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { Sentry } from '@services'
+import { config } from '@config'
+
+import TopArrow from '../../../../assets/top-arrow.svg'
+
+import { styles } from './rewards-carousel.styles'
 
 export interface RewardsCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
@@ -40,7 +42,7 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
         message: item.shareableMessage
       }
       RNShare.open(options)
-        .then(res => {})
+        .then(() => {})
         .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
       console.log("Error", err)
@@ -56,7 +58,7 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
           source={{ uri: item.backgroundImage3x }}
           style={styles.CardViewGradient}
         >
-          <TouchableOpacity activeOpacity={0.6} style={styles.TopArrow} onPress={() => onShare(item)}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TopArrow} onPress={() => onShare(item)}>
             <TopArrow />
           </TouchableOpacity>
           <View style={styles.ProductImageContainer}>

@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { translate } from '@translate'
+import { config } from '@config'
 
 import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
@@ -115,7 +116,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       <CardView
         style={styles.CardView}
       >
-        <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow} activeOpacity={0.6}>
+        <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
           <>
             <View style={styles.TopContent}>
               <Text style={styles.ContentValue}>{item.referralName}</Text>

@@ -1,10 +1,13 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated, TouchableOpacity, View } from 'react-native'
-import { styles } from './block-hand-strength-meter.styles'
-import { BlockHandStrengthMeterProps, BlockHandStrengthMeterRef } from './block-hand-strength-meter.props'
+
 import { Device, images } from '@utils'
 import { CustomImage } from '@components'
 import { colors } from '@theme'
+import { config } from '@config'
+
+import { BlockHandStrengthMeterProps, BlockHandStrengthMeterRef } from './block-hand-strength-meter.props'
+import { styles } from './block-hand-strength-meter.styles'
 
 export const handStrengthDetails = [
   {
@@ -127,7 +130,7 @@ export const BlockHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <TouchableOpacity ref={barContainerRef} activeOpacity={0.6} style={styles.Container} onPress={toggleRankModal}>
+        <TouchableOpacity ref={barContainerRef} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container} onPress={toggleRankModal}>
           {
             handStrengthDetails.map((handStrength, index) =>
               <View

@@ -1,11 +1,15 @@
 import React, { useRef } from 'react'
-import { useStores } from '@models'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CustomImage, CustomImageBackground } from '@components'
-import { assets } from '../../../poker-table-view/poker-table-view.assets'
-import { styles } from '../../poker-table-main.styles'
 import { useNavigation } from '@react-navigation/core'
+
+import { CustomImage, CustomImageBackground } from '@components'
+import { useStores } from '@models'
 import { translate } from '@translate'
+import { config } from '@config'
+
+import { assets } from '../../../poker-table-view/poker-table-view.assets'
+
+import { styles } from '../../poker-table-main.styles'
 
 export const TableStub: React.FunctionComponent = () => {
   const store = useStores()
@@ -28,7 +32,7 @@ export const TableStub: React.FunctionComponent = () => {
       />
       <View style={styles.TableContentContainer}>
         <Text style={styles.TableText}>{translate('pokerTable.noTableToShow')}</Text>
-        <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={0.6}>
+        <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
           <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
         </TouchableOpacity>
       </View>

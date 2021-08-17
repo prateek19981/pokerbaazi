@@ -1,15 +1,18 @@
 import React, { useRef, useState } from 'react'
-import { deeplinkNavigate, Device } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
-import { styles } from './schedule.style'
-import { useStores } from '@models'
 import { Animated, SectionList, Text, TouchableOpacity, View } from 'react-native'
-import { ScheduleListItem } from './components/list-item'
-import { colors, Icon } from '@theme'
-import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
+import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
+
+import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { deeplinkNavigate, Device } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+
+import { AnimatedButton } from '../../home-tourney/components/filter-buttons/animated-button'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
+import { ScheduleListItem } from './components/list-item'
+
+import { styles } from './schedule.style'
 
 const filters = [
   { title: 'schedule', name: 'Schedule' },
@@ -23,7 +26,7 @@ export interface SpecialSeriesScheduleProps {}
 export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { tabsInfo, isLoading, isNPS } = store.PokerSpecialSeriesStore
+  const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const schedule = tabsInfo?.schedule
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'schedule' ? 1 : 0))).current
   const [filterSelected, setFilter] = useState('schedule')
@@ -32,7 +35,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   const MAIN_BANNER_WIDTH = Device.screenWidth
   const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
 
-  const renderListItem = ({ item, index }) => {
+  const renderListItem = ({ item }) => {
     return (
       <ScheduleListItem
         gameCardTitle={item.name}
@@ -97,7 +100,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
       ) : (
         <>
           <TouchableOpacity
-            activeOpacity={0.6}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, true)}
           >
             <CustomImage

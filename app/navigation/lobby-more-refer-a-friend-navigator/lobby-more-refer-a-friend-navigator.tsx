@@ -1,6 +1,9 @@
-import * as React from 'react'
+import React from 'react'
 import { Text } from 'react-native'
+
 import { colors } from '@theme'
+import { config } from '@config'
+
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { ReferAndEarn } from '../../screens/lobby-more-refer-a-friend/refer-&-earn/refer-&-earn'
 import { Transactions } from '../../screens/lobby-more-refer-a-friend/transaction-raf/transaction-raf'
@@ -45,7 +48,7 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
         tabBarInactiveTintColor: colors.palette.grey9E,
         tabBarLabelStyle: styles.LabelStyle,
         tabBarPressColor: colors.palette.transparent,
-        tabBarPressOpacity: 0.6,
+        tabBarPressOpacity: config.BUTTON_ACTIVE_OPACITY,
       }}
     >
       {tabs.map(route => (

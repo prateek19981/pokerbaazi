@@ -115,13 +115,13 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         colors={[colors.palette.blue40, colors.palette.blue04, colors.palette.blue40]}
         style={styles.EllipseGradient}
       />
-      <View style={styles.ShareIcon}><TouchableOpacity activeOpacity={0.6} onPress={onShare}><ShareIcon /></TouchableOpacity></View>
+      <View style={styles.ShareIcon}><TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onShare}><ShareIcon /></TouchableOpacity></View>
       <View style={CommonStyles.Center}>
         <View style={CommonStyles.RowCenter}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
           <Text style={styles.DiamondValue}>{`${balance ? convertNumberToCommasKLC(balance) : 0}`}</Text>
         </View>
-        <TouchableOpacity activeOpacity={0.6}
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={CommonStyles.RowCenter}
           onPress={() => setActiveTab('store')}
         >
@@ -164,7 +164,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
           <Text style={styles.ExclusiveBenefitsText}>EXCLUSIVE BENEFITS</Text>
         </View>
       </View>
-      <TouchableOpacity activeOpacity={0.6} onPress={() => {
+      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => {
         navigation.navigate(navigatingScreens.browser, {
           uri: config.STATIC_SCREENS.NEED_HELP,
           title: 'View All',

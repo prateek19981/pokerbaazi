@@ -2,6 +2,9 @@ import React, { memo } from 'react'
 import { launchImageLibrary } from 'react-native-image-picker'
 import { TouchableOpacity } from 'react-native'
 import debounce from 'lodash/debounce'
+
+import { config } from '@config'
+
 import { CustomImagePickerProps } from './custom-image-picker.props'
 
 export const CustomImagePicker = memo((props: CustomImagePickerProps) => {
@@ -21,7 +24,7 @@ export const CustomImagePicker = memo((props: CustomImagePickerProps) => {
     onPress={throttlePickerImageHandler}
     style={props.style}
     disabled={props.isEnabled}
-    activeOpacity={0.6}
+    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
   >
     {props.children}
   </TouchableOpacity>

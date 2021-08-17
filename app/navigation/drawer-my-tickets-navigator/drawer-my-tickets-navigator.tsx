@@ -1,11 +1,15 @@
-import * as React from 'react'
+import React from 'react'
 import { Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { styles } from './drawer-my-tickets-navigator.styles'
+
 import { Device } from '@utils'
+import { colors, fonts } from '@theme'
+import { config } from '@config'
+
 import { TabCurrentTickets } from '../../screens/drawer-my-tickets/components/tab-current-tickets/tab-current-tickets'
 import { TabPastTickets } from '../../screens/drawer-my-tickets/components/tab-past-tickets/tab-past-tickets'
-import { colors, fonts } from '@theme'
+
+import { styles } from './drawer-my-tickets-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -17,7 +21,7 @@ const tabs: any[] = [
   { name: 'PAST TICKETS', component: TabPastTickets }
 ]
 
-export const DrawerMyTicketsTopNavigator: React.FunctionComponent<DrawerMyTicketsTopNavigatorProps> = props => {
+export const DrawerMyTicketsTopNavigator: React.FunctionComponent<DrawerMyTicketsTopNavigatorProps> = () => {
   const width = Device.screenWidth
 
   const getTextStyle = (focused) => ({
@@ -35,7 +39,7 @@ export const DrawerMyTicketsTopNavigator: React.FunctionComponent<DrawerMyTicket
         tabBarInactiveTintColor: colors.palette.grey71,
         tabBarLabelStyle: styles.TextStyle,
         tabBarPressColor: colors.palette.transparent,
-        tabBarPressOpacity: 0.6,
+        tabBarPressOpacity: config.BUTTON_ACTIVE_OPACITY,
       }}
       initialLayout={{ width: width, height: 100 }}
     >

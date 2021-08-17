@@ -11,10 +11,11 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { Sentry } from '@services'
-
 import { SNACKBAR_STATUS } from '@constants'
-import { styles } from './cashier-tds-cetificate.style'
+import { config } from '@config'
+
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
+import { styles } from './cashier-tds-cetificate.style'
 
 const screenId = 'CashierTdsCertificate'
 
@@ -201,7 +202,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
             </View>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
           <Text style={styles.DownloadText} >{translate(`tdsCertificate.download`)}</Text>
         </TouchableOpacity>
       </CardView>
@@ -266,7 +267,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           height={customProps.dropDownHeight}
           width={customProps.dropDownWidth}
         >
-          <TouchableOpacity onPress={tooltipToggle} activeOpacity={0.6}>
+          <TouchableOpacity onPress={tooltipToggle} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             <Text style={styles.SelectLeaderboard}>{translate(`tdsCertificate.selectDifferentYear`)}</Text>
           </TouchableOpacity>
 

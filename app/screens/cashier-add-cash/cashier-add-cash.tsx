@@ -8,6 +8,7 @@ import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel, Scree
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { config } from '@config'
 
 import Coin from './assets/coin.svg'
 import Ticket from './assets/ticket.svg'
@@ -156,7 +157,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             return (
               <TouchableOpacity
                 key={index}
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => pushDefaultValue(String(item.amount || item))}
                 style={styles.AddDefaultMoneyView}
               >
@@ -169,7 +170,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         </View>
 
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.AddCashButton}
           onPress={onAddCash}
         >

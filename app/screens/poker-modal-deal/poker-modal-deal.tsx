@@ -1,12 +1,16 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
-import { PokerModalDealProps } from './poker-modal-deal.props'
-import { styles } from './poker-modal-deal.style'
-import { CheckboxButtonGlow, CircularProgress, CustomImage, SwipeModal } from '@components'
 import { View, Text, TextInput, Easing, Animated, TouchableOpacity } from 'react-native'
+import { Button } from 'react-native-elements'
+
+import { CheckboxButtonGlow, CircularProgress, CustomImage, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { Button } from 'react-native-elements'
 import { translate } from '@translate'
+import { config } from '@config'
+
+import { PokerModalDealProps } from './poker-modal-deal.props'
+
+import { styles } from './poker-modal-deal.style'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
 const maximumPlayer = 8
@@ -279,7 +283,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           </View>
           <Text style={styles.HeaderText}>Deal Making</Text>
           <View style={styles.HeaderSpace}>
-            <TouchableOpacity activeOpacity={0.6} onPress={onInfoPress}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onInfoPress}>
               <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
             </TouchableOpacity>
           </View>

@@ -4,6 +4,7 @@ import { TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
+import { config } from '@config'
 
 import { styles } from './poker-modal-deal-message.styles'
 
@@ -40,7 +41,7 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
         underlineColorAndroid={null}
         pointerEvents={'none'}
       />
-      <TouchableOpacity activeOpacity={0.6} style={styles.CrossTouchable} onPress={hide}>
+      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CrossTouchable} onPress={hide}>
         <View style={styles.CrossIcon}>
           <Icon name={'header-cross'} size={20} color={colors.palette.blue3B}/>
         </View>

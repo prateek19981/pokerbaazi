@@ -13,8 +13,8 @@ import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
 
 import { styles } from './cashier-add-card.styles'
+import { config } from '@config'
 
-const ACTIVE_BUTTON_OPACITY = 0.6
 const MAX_CARD_NUMBER_LENGTH = 23
 
 const ScreenId = 'Cashier.AddCard'
@@ -255,7 +255,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
             />
           )}
           <TouchableOpacity
-            activeOpacity={ACTIVE_BUTTON_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.Button}
             onPress={onSubmit}
           >

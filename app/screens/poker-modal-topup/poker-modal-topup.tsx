@@ -1,16 +1,19 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import debounce from 'lodash/debounce'
+
+import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
-import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { CustomImage, RangeSlider, SwipeModal } from '@components'
-import { styles } from './poker-modal-topup.styles'
 import { translate } from '@translate'
 import { colors } from '@theme'
-import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { GameVariants, SnackbarStatus } from '@constants'
 import { Sentry } from '@services'
-import debounce from 'lodash/debounce'
+import { config } from '@config'
+
+import { PokerModalTopupProps } from './poker-modal-topup.props'
+import { styles } from './poker-modal-topup.styles'
 
 const screenId = 'PokerModalTopup'
 
@@ -39,8 +42,6 @@ interface ToupDataRef {
   override: boolean,
   errorCode: ERROR_CODE,
 }
-
-const activeOpacity = 0.6
 
 const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
@@ -280,7 +281,7 @@ const PokerModalTopupComponent = memo(
             </View>
             <View style={styles.AddCashContainer}>
               <TouchableOpacity
-                activeOpacity={activeOpacity}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.AddCashButton}
                 onPress={goToAddCash}
               >
@@ -325,7 +326,7 @@ const PokerModalTopupComponent = memo(
 
               <View style={styles.TopUpButtonContainer}>
                 <TouchableOpacity
-                  activeOpacity={activeOpacity}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={styles.TopUpButton}
                   onPress={() => {
                     validateTopUpAmount()
@@ -355,14 +356,14 @@ const PokerModalTopupComponent = memo(
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
               <TouchableOpacity
-                activeOpacity={activeOpacity}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={overrideTopUp}
                 style={[styles.TopUpButton, styles.ButtonWidth]}
               >
                 <Text style={styles.TopUpButtonText}>Top-up</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                activeOpacity={activeOpacity}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => {
                   closeModal()
                 }}
@@ -373,7 +374,7 @@ const PokerModalTopupComponent = memo(
             </View>
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
               <TouchableOpacity
-                activeOpacity={activeOpacity}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={goToAddCash}
                 style={styles.AddCashErrorButton}
               >

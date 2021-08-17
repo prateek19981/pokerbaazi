@@ -58,8 +58,6 @@ const dropDownData = [
   }
 ]
 
-const buttonActiveOpacity = 0.6
-
 export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
@@ -132,7 +130,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity key={`key-${index}`}
-          activeOpacity={buttonActiveOpacity}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => {
             navigateTo &&

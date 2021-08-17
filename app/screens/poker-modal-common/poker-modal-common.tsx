@@ -1,13 +1,16 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-common.styles'
+import { useNavigation } from '@react-navigation/native'
+
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
-import { useNavigation } from '@react-navigation/native'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { Sentry } from '@services'
+import { config } from '@config'
+
+import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+
+import { styles } from './poker-modal-common.styles'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -22,12 +25,10 @@ enum MESSAGE_ID {
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
-  const { state, table } = props
 
   const store = useStores()
   const navigation = useNavigation()
   const [buttons, setButtons] = useState([])
-  const gameState = useGameState(table?.roomId)
 
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
@@ -120,7 +121,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         {buttons.length ? buttons.map((item, index) => (
           <TouchableOpacity
             key={index}
-            activeOpacity={0.6}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.ButtonContainer}
             onPress={item.handler}>
             <Text style={styles.ButtonText}>{item.label}</Text>

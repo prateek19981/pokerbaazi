@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 
 import { CustomImage } from '@components'
 import { images } from '@utils'
+import { config } from '@config'
 
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { styles } from './poker-modal-deal-action.styles'
@@ -33,7 +34,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        <TouchableOpacity activeOpacity={0.6} style={styles.ButtonDeal} onPress={handleDealModal}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ButtonDeal} onPress={handleDealModal}>
           <CustomImage
             style={styles.ButtonDealGlowImage}
             source={images['image_table_switch_active']}

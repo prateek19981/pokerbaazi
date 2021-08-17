@@ -3,13 +3,13 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 
 import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
 import { countryCode, Device, validate } from '@utils'
+import { config } from '@config'
 
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 import { styles } from './guest-activate-legacy-user.styles'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
 
 export interface ActivateLegacyUserProps {
@@ -119,7 +119,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
                   </View>
                 </CardView>
                 <TouchableOpacity
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={styles.ContactTextContainer}
                   onPress={goToContactUs}
                 >

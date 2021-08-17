@@ -1,16 +1,17 @@
 import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+
 import { CardView, CustomImage } from '@components'
+import { images } from '@utils'
+import { config } from '@config'
 
 import Alert from '../../assets/alert.svg'
 import FiftyIcon from '../../assets/50PercentSticker.svg'
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
 
-import { styles } from './tournament-fee-waiver-card.styles'
 import { styles as weeklyStyles } from '../exclusive-weekly-bonus-card/exclusive-weekly-bonus-card.styles'
-
-import { images } from '@utils'
-import { useNavigation } from '@react-navigation/core'
+import { styles } from './tournament-fee-waiver-card.styles'
 
 interface TournamentFeeWaiverCardProps {
   tournamentBenefitsEligibility: boolean,
@@ -79,7 +80,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
                       style={[
                         styles.TournamentFeeDetailIcon,
                         !tournamentBenefitsEligibility ? styles.TournamentFeeDetailOpacity : {}
-                      ]}br
+                      ]}
                     />
                     {
                       !tournamentBenefitsEligibility
@@ -94,7 +95,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
             }
           </View>
           <TouchableOpacity
-            activeOpacity={0.6}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => navigation.navigate('HomeTourney')}
             style={styles.TournamentViewAllContainer}>
             <Text style={styles.TournamentViewAllText}>View All</Text>

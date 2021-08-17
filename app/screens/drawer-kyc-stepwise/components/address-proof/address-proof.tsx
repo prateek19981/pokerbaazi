@@ -1,24 +1,22 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { ImagePicker } from '../image-picker/image-picker'
+import moment from 'moment'
+
+import { BetterInput, Button, CardView, CustomPicker, PickerText, RNDateTimePickerModal } from '@components'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { styles } from './address-proof.styles'
-import { BetterInput, Button, CardView, CustomPicker, PickerText, RNDateTimePickerModal } from '@components'
-import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
 import { Device, validate } from '@utils'
-import {
-  addressDefaultForm,
-  addressValidationConstraints,
-  formErrors,
-  formReducer,
-  uploadDocConstraints,
-} from '../../kyc-constants'
-import { useNavigation } from '@react-navigation/native'
+import { config } from '@config'
+
+import { ImagePicker } from '../image-picker/image-picker'
+import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
+import { addressDefaultForm, addressValidationConstraints, formErrors, formReducer, uploadDocConstraints } from '../../kyc-constants'
 import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
-import moment from 'moment'
 import { SuccessInfo } from '../success-info/success-info'
+
+import { styles } from './address-proof.styles'
 
 interface AddressProofProps {}
 
@@ -300,7 +298,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
             }),
             overflow: 'hidden'
           }}>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
               <DateRangeIcon height={18} width={18} />
               <View style={styles.DobTextContainer}>
                 {formState.inputValues.dob ? (

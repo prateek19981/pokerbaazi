@@ -5,6 +5,7 @@ import moment from 'moment'
 import { CardView, CustomImage } from '@components'
 import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { Icon } from '@theme'
+import { config } from '@config'
 
 import { ListItemComponentProps } from './list-item.props'
 import { styles } from './list-item.styles'
@@ -73,7 +74,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
     <CardView
       style={styles.CardView}
     >
-      <TouchableOpacity onPress={toggleArrow} activeOpacity={0.6} style={styles.Container}>
+      <TouchableOpacity onPress={toggleArrow} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container}>
         <View style={styles.ContentContainer}>
           <View style={styles.TopContent}>
             <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>

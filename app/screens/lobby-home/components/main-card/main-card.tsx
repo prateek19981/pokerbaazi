@@ -1,15 +1,16 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView } from '../../../../components'
+
+import { CardView, CustomImage } from '@components'
 import { Device, formatDecimal, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { styles } from './main-card.styles'
-import { MainCardProps } from './main-card.props'
-import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
-import assets from './assets'
-import { CustomImage } from '@components'
+import { config } from '@config'
 
-const activeOpacityBtn = 0.6
+import assets from './assets'
+import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
+
+import { MainCardProps } from './main-card.props'
+import { styles } from './main-card.styles'
 
 export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
@@ -104,7 +105,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           </CardView>
         )}
         <TouchableOpacity
-          activeOpacity={activeOpacityBtn}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           disabled={!enabled}
           onPress={() => setInfo()}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
@@ -163,9 +164,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         <View style={styles.ButtonContainer} pointerEvents={!enabled ? 'none' : null}>
           {customProps.showEyeButton && (
             <View style={styles.EyeButton}>
-              <TouchableOpacity
-                activeOpacity={activeOpacityBtn}
-              >
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
                 <View style={styles.IconContainer}>
                   <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white} />
                 </View>

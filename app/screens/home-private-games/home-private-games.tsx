@@ -33,8 +33,6 @@ export interface HomePrivateGamesProps {
   }
 }
 
-const buttonActiveOpacity = 0.6
-
 const customProps = {
   title: 'Private Tables',
   dropDownHeight: 100,
@@ -237,7 +235,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity
           key={`key-${index}`}
-          activeOpacity={buttonActiveOpacity}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }
         >

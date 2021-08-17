@@ -1,20 +1,20 @@
-import * as React from 'react'
-import { FunctionComponent as Component, useEffect, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
-import { styles } from './cashier-verify-account.styles'
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
+import { useStores } from '@models'
+import { config } from '@config'
 
 import MobileLogo from './assets/mobile-logo.svg'
 import Envelope from './assets/envelope-logo.svg'
-
-import { useStores } from '@models'
 import OrangeInfoIcon from '../../components/toaster/assets/orange-info-icon.svg'
+
+import { styles } from './cashier-verify-account.styles'
 
 const emailConstraints = {
   email: {
@@ -31,7 +31,7 @@ const OTP_PAYLOAD = { 'send_to': 'email', 'send_for': 'email-verify' }
 export interface CashierVerifyAccountScreenProps {
 }
 
-export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer(props => {
+export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -184,7 +184,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                 />
               </View>
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.EmailInputOtpButton}
                 onPress={onVerifyHandler}
               >
@@ -267,7 +267,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = props => {
           <View style={styles.InfoContainer}>
             <Text style={styles.Title}>Verify email!</Text>
             <Text style={styles.Desc}>Are you sure you want to update your email address to {email}</Text>
-            <TouchableOpacity activeOpacity={0.6} onPress={onEditEmail}>
+            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onEditEmail}>
               <Text style={styles.EditEmail}>EDIT EMAIL</Text>
             </TouchableOpacity>
           </View>

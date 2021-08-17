@@ -22,8 +22,6 @@ import { GameList, FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
 import { GAME_LIST_TYPE } from '@constants'
 
-const buttonActiveOpacity = 0.6
-
 export interface HomeCashGamesProps {
   route: any,
   showBanners?: boolean

@@ -1,18 +1,18 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import isEmpty from 'lodash/isEmpty'
+
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { Device, validate } from '@utils'
+import { useStores } from '@models'
+import { config } from '@config'
+
+import { useLoginCredentials } from './guest-login-credentials-hook'
 
 import { styles } from './guest-login-credentials.styles'
-import { Device, validate } from '@utils'
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { useLoginCredentials } from './guest-login-credentials-hook'
-import isEmpty from 'lodash/isEmpty'
-// import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 const CODE_LENGTH = { min: 4, max: 28 }
-const BUTTON_ACTIVE_OPACITY = 0.6
 const usernamePasswordConstraints = {
   emailUsername: {
     presence: true,
@@ -136,14 +136,14 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
             </View>
           </CardView>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.LoginWithPhoneNumber}
             onPress={() => navigation.navigate('GuestLoginMobileNumber')}
           >
             <Text style={styles.LoginText}>Login using phone number</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.ContactTextContainer}
             onPress={() => navigation.navigate('GuestForgotPassword')}
           >
@@ -153,7 +153,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
           <View style={styles.RegisterContainer}>
             <TouchableOpacity
               hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => navigation.navigate('GuestRegister')}
             >
               <Text style={styles.NotMemberText}>Not a member?</Text>

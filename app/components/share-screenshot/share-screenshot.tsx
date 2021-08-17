@@ -1,16 +1,19 @@
-import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Alert, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './share-screenshot.styles'
-import { ScreenshotShareModalProps } from './share-screenshot.props'
+
 import { Device, CaptureShot, RNShare, RNFbsdk } from '@utils'
+import { Sentry } from '@services'
+import { config } from '@config'
+
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { CustomImage } from '../custom-image'
 import Facebook from './assets/facebook-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Whatsapp from './assets/whatsapp-icon.svg'
 import Instagram from './assets/instagram-icon.svg'
-import { Sentry } from '@services'
+
+import { ScreenshotShareModalProps } from './share-screenshot.props'
+import { styles } from './share-screenshot.styles'
 
 export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModalProps, ref) => {
   const shareScreenshotModalRef = useRef(null)
@@ -117,7 +120,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
                   <Text style={styles.SocialIconText}>Instagram</Text>
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => shareScreenshot()} style={styles.ShareButton} activeOpacity={0.6}>
+              <TouchableOpacity onPress={() => shareScreenshot()} style={styles.ShareButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
                 <Text style={styles.ShareButtonText}>SHARE</Text>
               </TouchableOpacity>
             </View>

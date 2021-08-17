@@ -15,7 +15,6 @@ import { styles } from './guest-register.styles'
 export interface GuestRegisterProps {}
 
 const CODE_LENGTH = { min: 5, max: 15 }
-const activeOpacity = 0.6
 const PHONE_LENGTH = { min: 10, max: 10 }
 
 const registrationConstraints = {
@@ -194,13 +193,13 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
             {
               !signUpCodeEnabled &&
-              <TouchableOpacity activeOpacity={activeOpacity} style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
                 <Text style={styles.SignUpCode}>{translate('auth.haveSignUpCode')}</Text>
               </TouchableOpacity>
             }
 
             {!Device.isFree && (
-              <TouchableOpacity activeOpacity={activeOpacity} style={styles.TNCButton} onPress={onPressTermsAndConditions}>
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TNCButton} onPress={onPressTermsAndConditions}>
                 <Text style={styles.TermsTextOne}>
                   By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
                 </Text>
@@ -209,19 +208,19 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
           </CardView>
 
-          <TouchableOpacity activeOpacity={activeOpacity} style={styles.ContactTextContainer} onPress={onPressContactUs}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ContactTextContainer} onPress={onPressContactUs}>
             <Text style={styles.ContactTextOne}>{translate('auth.needHelp')}</Text>
             <Text style={styles.ContactTextTwo}>{translate('auth.contactUs')}</Text>
           </TouchableOpacity>
 
           <View style={styles.LoginContainer}>
 
-            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={activeOpacity} onPress={onPressInvitedByFriend}>
+            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressInvitedByFriend}>
               <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
               <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={activeOpacity} onPress={onPressLogin}>
+            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogin}>
               <Text style={styles.LoginTextOne}>{translate('auth.alreadyUser')}</Text>
               <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>{translate('auth.login')}</Text>
             </TouchableOpacity>

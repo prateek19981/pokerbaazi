@@ -1,9 +1,13 @@
-import { Text, TouchableOpacity } from 'react-native'
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { styles } from './poker-modal-add-on-action.styles'
+import { Text, TouchableOpacity } from 'react-native'
+import debounce from 'lodash/debounce'
+
+import { config } from '@config'
+
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import debounce from 'lodash/debounce'
+
+import { styles } from './poker-modal-add-on-action.styles'
 
 interface PokerModalAddOnActionProps {
   table: PokerTableView
@@ -31,7 +35,7 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <TouchableOpacity ref={addOnButtonRef} activeOpacity={0.6} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
+    <TouchableOpacity ref={addOnButtonRef} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
       <Text style={styles.AddOnButtonText}>Add on</Text>
     </TouchableOpacity>
   )

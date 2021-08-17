@@ -1,11 +1,16 @@
-import { useStores } from '@models'
-import { colors, Icon } from '@theme'
-import { OTPReader, secureMail, secureMobileNo } from '@utils'
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { Button } from '../rn-elements/rn-elements'
+
+import { OTPReader, secureMail, secureMobileNo } from '@utils'
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+import { config } from '@config'
+
 import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { Button } from '../rn-elements/rn-elements'
+
 import Lock from './assets/lock.svg'
+
 import { ModalOtpProps } from './otp-modal.props'
 import { styles } from './otp-modal.styles'
 
@@ -233,7 +238,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
                 <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
               </View>
             ) : (
-              <TouchableOpacity activeOpacity={0.6} onPress={onResendAction}>
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendAction}>
                 <Text style={styles.ResendOtpText}>RESEND OTP</Text>
               </TouchableOpacity>
             )}

@@ -1,11 +1,14 @@
-import * as React from 'react'
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { AccountLedger, } from '../../screens/cashier-balance-details/components/account-ledger/account-ledger'
-import { Summary } from '../../screens/cashier-balance-details/components/summary/summary'
+
 import { useStores } from '@models'
 import { colors } from '@theme'
+import { config } from '@config'
+
+import { AccountLedger, } from '../../screens/cashier-balance-details/components/account-ledger/account-ledger'
+import { Summary } from '../../screens/cashier-balance-details/components/summary/summary'
+
 import { styles } from './cashier-balance-details-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
@@ -24,7 +27,7 @@ const tabs: any[] = [
   }
 ]
 
-export const CashierBalanceDetailsTopNavigator: React.FunctionComponent<BalanceDetailsProps> = (props) => {
+export const CashierBalanceDetailsTopNavigator: React.FunctionComponent<BalanceDetailsProps> = () => {
   const rootStore = useStores()
   const { getWithDrawableBalance } = rootStore.LockedAmountStore
 
@@ -42,7 +45,7 @@ export const CashierBalanceDetailsTopNavigator: React.FunctionComponent<BalanceD
         lazy: true,
         tabBarStyle: styles.TabBarStyle,
         tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarPressOpacity: 0.6,
+        tabBarPressOpacity: config.BUTTON_ACTIVE_OPACITY,
       }}
     >
       {tabs.map(route => (

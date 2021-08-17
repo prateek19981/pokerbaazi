@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
+import { config } from '@config'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
@@ -16,7 +17,6 @@ import { styles } from './cashier-add-cash.styles'
 export interface CashierMain {}
 
 const screenId = 'CashierMain'
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 const otherSectionItems = [
   {
@@ -247,7 +247,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 </TouchableOpacity>
                 {
                   !!kycRemainingSteps.kycRemainingStep &&
-                    <TouchableOpacity onPress={onNavigation} activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.VerifyButton}>
+                    <TouchableOpacity onPress={onNavigation} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.VerifyButton}>
                       <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
                     </TouchableOpacity>
                 }
@@ -279,7 +279,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
             <TouchableOpacity
               onPress={onAddCashPress}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >
               <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
@@ -287,7 +287,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
             <TouchableOpacity
               onPress={() => onWithdrawPress(false)}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.RightButton]}
             >
               <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
@@ -323,7 +323,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => onWithdrawPress(true)}
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={styles.VerifyButton}
                 >
                   <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>

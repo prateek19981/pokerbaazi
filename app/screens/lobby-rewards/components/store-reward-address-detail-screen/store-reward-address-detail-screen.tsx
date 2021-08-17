@@ -1,5 +1,5 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity, Dimensions } from 'react-native'
+import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -8,6 +8,7 @@ import { colors, Icon } from '@theme'
 import { BetterInput, Button, CardView, CheckBox, CustomPicker, PickerText, ScreenHeader } from '@components'
 import { ScrollView, validate, Device } from '@utils'
 import { useStores } from '@models'
+import { config } from '@config'
 
 interface StoreRewardAddressDetailScreenProps {
   route?: {
@@ -387,7 +388,13 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           <View style={styles.SavedAddressDetailHeader}><Text style={styles.AddressDetailHeaderText}>SAVE ADDRESS AS</Text></View>
           <CardView style={styles.TagsContainer}>
             <View style={styles.AddressTagView}>{addressTags.map((el) => (
-              <TouchableOpacity key={el.name} style={[styles.AddressTagContainer, { backgroundColor: formState.inputValues.addressType === el.name ? colors.palette.greenF0 : colors.palette.gray9E, borderColor: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green6A : colors.palette.grey9E }]} activeOpacity={0.6} disabled={addressLoading} onPress={() => textChangeHandler('addressType', el.name)}>
+              <TouchableOpacity
+                key={el.name}
+                style={[styles.AddressTagContainer, { backgroundColor: formState.inputValues.addressType === el.name ? colors.palette.greenF0 : colors.palette.gray9E, borderColor: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green6A : colors.palette.grey9E }]}
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                disabled={addressLoading}
+                onPress={() => textChangeHandler('addressType', el.name)}
+              >
                 <Text style={[styles.AddressTag, { color: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green11 : colors.palette.grey9E }]}>{el.title}</Text>
               </TouchableOpacity>
             ))}</View>

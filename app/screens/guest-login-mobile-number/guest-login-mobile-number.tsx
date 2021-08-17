@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { countryCode, Device, validate } from '@utils'
-import { useLoginMobile } from './guest-login-mobile-number-hook'
-import { styles } from './guest-login-mobile-number.styles'
 import { config } from '@config'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { useLoginMobile } from './guest-login-mobile-number-hook'
+
+import { styles } from './guest-login-mobile-number.styles'
+
 const MAX_LENGTH = 10
 
 export interface LoginMobileNumberProps {
@@ -92,14 +94,14 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
             </View>
           </CardView>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.LoginWithPhoneView}
             onPress={() => props.navigation.navigate('GuestLoginCredentials')}
           >
             <Text style={styles.LoginText}>Login using email/username</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.ContactTextContainer}
             onPress={goToContactUs}
           >
@@ -109,7 +111,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
           <View style={styles.RegisterContainer}>
             <TouchableOpacity
               hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => props.navigation.navigate('GuestRegister')}
             >
               <Text style={styles.NotMemberText}>Not a member?</Text>

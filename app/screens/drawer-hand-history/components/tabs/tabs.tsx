@@ -1,16 +1,19 @@
 import React, { useState } from 'react'
 import { Animated, TouchableOpacity, View, Text } from 'react-native'
-import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
-import { Device } from '@utils'
-import { CardView } from '../../../../components'
-import { colors, Icon } from '@theme'
-import { filters } from '../../constants'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
+import { CardView } from '@components'
+import { Device } from '@utils'
+import { colors, Icon } from '@theme'
+import { useStores } from '@models'
+import { config } from '@config'
+
+import { filters } from '../../constants'
+
+import { TabsProps } from './tabs.props'
+import { styles } from './tabs.styles'
+
 const windowWidth = Device.screenWidth
-const BUTTON_ACTIVE_OPACITY = 0.6
 const screenId = 'HandHistory.TabFilter'
 
 export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
@@ -19,8 +22,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
     descriptors,
     navigation,
     position,
-    tables,
-    setTables,
   } = props
   const [route, setRoute] = useState(state.routes?.[0]?.name || '')
   const rootStore = useStores()
@@ -81,7 +82,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
           return (
             <TouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}

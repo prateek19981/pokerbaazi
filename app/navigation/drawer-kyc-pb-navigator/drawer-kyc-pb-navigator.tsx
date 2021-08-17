@@ -1,12 +1,16 @@
 import * as React from 'react'
 import { Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+
 import { Device } from '@utils'
+import { config } from '@config'
+import { fonts } from '@theme'
+
 import { AddressProof } from '../../screens/drawer-kyc-pb/components/address-proof/address-proof'
 import { BankAccount } from '../../screens/drawer-kyc-pb/components/bank-account/bank-account'
 import { Pan } from '../../screens/drawer-kyc-pb/components/pan/pan'
+
 import { styles } from './drawer-kyc-pb.styles'
-import { fonts } from '@theme'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -18,7 +22,7 @@ const tabs: any = [
 
 export interface DrawerKycPbTopNavigatorProps {}
 
-export const DrawerKycPbTopNavigator: React.FunctionComponent<DrawerKycPbTopNavigatorProps> = props => {
+export const DrawerKycPbTopNavigator: React.FunctionComponent<DrawerKycPbTopNavigatorProps> = () => {
   const width = Device.screenWidth
 
   const getTextStyle = (focused) => ({
@@ -33,7 +37,7 @@ export const DrawerKycPbTopNavigator: React.FunctionComponent<DrawerKycPbTopNavi
         tabBarStyle: styles.TabBarStyle,
         tabBarIndicatorStyle: styles.IndicatorStyle,
         tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressOpacity: 0.6,
+        tabBarPressOpacity: config.BUTTON_ACTIVE_OPACITY,
       }}
       initialLayout={{ width: width, height: 100 }}
     >

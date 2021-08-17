@@ -1,16 +1,15 @@
-import * as React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
-import { styles } from './drawer-add-email.styles'
+import { observer } from 'mobx-react-lite'
+import isEmpty from 'lodash/isEmpty'
+
 import { Device, validate } from '@utils'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-const CODE_LENGTH = { min: 4, max: 16 }
-const BUTTON_ACTIVE_OPACITY = 0.6
+import { styles } from './drawer-add-email.styles'
+
 const emailConstraints = {
   email: {
     presence: true,
