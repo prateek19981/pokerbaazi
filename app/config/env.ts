@@ -129,7 +129,7 @@ export default {
     RNG_CERTIFICATIONS: "https://www.pokerbaazi.com/rngcertification",
     JOBS: "https://www.pokerbaazi.com/careers",
     ABOUT_US: "https://www.pokerbaazi.com/aboutus",
-    TERMS_OF_USE: "https://www.pokerbaazi.com/terms-and-conditions",
+    TERMS_OF_USE: "https://www.pokerbaazi.com/terms-of-use",
     TERMS_OF_USE_FREE: "https://www.pokerbaazi.net/terms-of-use/",
     LEGALITY: "https://www.pokerbaazi.com/legality",
     NEED_HELP: "https://www.pokerbaazi.com/faq",
