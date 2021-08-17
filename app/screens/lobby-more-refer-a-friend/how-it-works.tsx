@@ -10,7 +10,7 @@ const IMAGE_MAX_WIDTH = 500
 export interface HowItWorksProps {
 }
 
-export const HowItWorks: React.FunctionComponent<HowItWorksProps> = props => {
+export const HowItWorks: React.FunctionComponent<HowItWorksProps> = () => {
   const store = useStores()
   const referFriendBanner = store?.AppConfigStore?.referFriendBannerHowItWorks
   const IMAGE_ASPECT_RATIO = (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || (Device.screenWidth / 0.68))

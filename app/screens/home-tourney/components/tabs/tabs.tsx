@@ -4,8 +4,10 @@ import { Animated, TouchableOpacity, View } from 'react-native'
 import { CardView, CustomImage, TinyCarousel } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import { FilterButtons } from '../filter-buttons/filter-buttons'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 

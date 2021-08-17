@@ -1,9 +1,12 @@
 import React, { FunctionComponent } from 'react'
 import { Animated, Text, TouchableOpacity } from 'react-native'
-import { styles } from './filter-buttons.styles'
+
 import { colors, Icon } from '@theme'
+import { config } from '@config'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+
+import { styles } from './filter-buttons.styles'
 
 export interface AnimatedButtonProps {
   animatedValue: any

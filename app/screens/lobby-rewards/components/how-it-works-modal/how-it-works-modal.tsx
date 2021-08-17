@@ -1,8 +1,11 @@
 import React from 'react'
-import { styles } from './how-it-works-modal.styles'
-import { SwipeModal } from '@components'
 import { View, Text, TouchableOpacity } from 'react-native'
+
+import { SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
+import { config } from '@config'
+
+import { styles } from './how-it-works-modal.styles'
 
 export interface HowItWorksModalProps {
   visible: boolean
