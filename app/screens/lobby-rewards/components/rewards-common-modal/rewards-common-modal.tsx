@@ -6,6 +6,7 @@ import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
 import moment from 'moment'
+import { StoreRewardPowerUpModalUI } from './components/store-rewards-powerup-modal'
 
 interface RewardsCommonModalProps {
   visible: boolean
@@ -25,6 +26,10 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
 
   const onModalClose = () => {
     onHideModal()
+  }
+
+  const handlePowerUp = () => {
+    console.log(" reached here  ")
   }
 
   const placeOrderHandler = async (modalData, modalType) => {

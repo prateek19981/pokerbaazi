@@ -129,6 +129,9 @@ export const styles = StyleSheet.create({
 
   PowerUPSCardHeadings: {
     // alignSelf: 'flex-start'
+    width: "68%",
+    justifyContent: 'center',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   PowerUPSTotalDetailText1: {
@@ -149,6 +152,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginBottom: 13,
     marginTop: 2,
+    width: "70%"
   } as ViewStyle,
 
   PowerUPSProgressLeftBorder: {
@@ -162,7 +166,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PowerUPSProgressBar: {
-    width: 25,
+    width: 36,
     height: 4,
     marginRight: 2,
   } as ViewStyle,
@@ -184,6 +188,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueC7,
   } as ViewStyle,
 
+  HindPowerUpButton: {
+    // backgroundColor: colors.palette.blueE1,
+    // opacity: 0.6,
+  } as ViewStyle,
+
   PowerUPSButtonText: {
     fontSize: 13,
     lineHeight: 15,
@@ -203,5 +212,32 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueE1,
     opacity: 0.3,
   } as ViewStyle,
+
+  PowerUpTextContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  PowerUpTimer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 0.5
+  } as ViewStyle,
+
+  SubContainer: {
+    flex: 1,
+    flexDirection: 'column'
+  } as ViewStyle,
+
+  TimerText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12
+  } as TextStyle,
+
+  AlarmClock: {
+    width: 13,
+    height: 13
+  }
 
 })

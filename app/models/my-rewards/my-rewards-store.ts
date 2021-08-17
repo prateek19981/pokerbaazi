@@ -6,6 +6,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 import { isEmpty } from '@utils'
 import { getDeepClone } from '../../utils/helper'
+import moment from 'moment'
 
 export const MyRewardsModel = types
   .model('MyRewardsModel')
@@ -40,7 +41,10 @@ export const MyRewardsModel = types
     allAddresses: [],
     isRemoveLoader: false,
     powerUpData: {},
-    isUserEligible: true
+    isUserEligible: true,
+    powerUpModalState: false,
+    powerUpClaimedCount: 0,
+    powerUpExpiry: moment()
   }))
   .actions((self) => ({
     openSuccessModal: (screenId: string, message: string) => {
@@ -77,9 +81,11 @@ export const MyRewardsModel = types
         const resp = yield Api.getMyRewardStatusBenefitData()
         const data = getDeepClone(resp.msg.response)
         self.statusBenefitData = data
-        const { diamondBalance } = data.data
+        const { diamondBalance, powerUps } = data.data
         self.rewardDiamondBalance = diamondBalance
         self.isUserEligible = true
+        self.powerUpClaimedCount = powerUps.powerUpUsed
+        self.powerUpExpiry = powerUps.lastPowerUpEndTime
       }
       catch (error) {
         Sentry.log(`Fetch rewards status benefits data: ${error}`)
@@ -101,9 +107,11 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.postActivatePowerUps()
         self.powerUpData = resp.msg
+        // console.log(" resp.msg ===========> ", resp.msg)
+        self.powerUpClaimedCount = self.powerUpClaimedCount > 0 ? self.powerUpClaimedCount - 1 : 0
+        self.powerUpExpiry = resp?.msg?.data?.powerUpEndTime
       }
       catch (err) {
-        console.log(" status benefit error  ", JSON.stringify(err))
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
@@ -112,6 +120,10 @@ export const MyRewardsModel = types
         Sentry.log(`Activate Powerups: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
+    }),
+
+    updatePowerUpModalState: flow(function*(state: boolean) {
+      self.powerUpModalState = state
     }),
 
     fetchRewardsExclusiveProductData: flow(function*(screenId: string) {
