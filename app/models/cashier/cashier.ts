@@ -72,6 +72,7 @@ const CashierStore = types.model('CashierStore')
       self.signUpBonusAmount = 0
       self.signUpBonusType = ''
       self.pendingBonuses = []
+      self.neverShowBonusModal = false
     }
 
   }))
@@ -99,14 +100,14 @@ const CashierStore = types.model('CashierStore')
       }
     }),
 
-    getPendingBonus: flow(function*() {
+    getPendingBonus: flow(function*(isInit = false) {
       try {
         const { msg } = yield Api.getPendingBonus()
         if (msg) {
           self.signUpBonusAmount = msg.signUpBonusAmount || 0
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
-          self.setShowBonusModal(msg.showBonusModal || false)
+          isInit && self.setShowBonusModal(msg.showBonusModal || false)
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)
