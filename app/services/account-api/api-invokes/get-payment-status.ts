@@ -36,7 +36,8 @@ export class GetPaymentStatus implements BaseApiHandler {
       txnid: data.txnid,
       updatedDate: data.updated_date,
       tickets: tickets || [],
-      rcb: data.deposit_code_offers?.rcb || ''
+      rcb: data.deposit_code_offers?.rcb || '',
+      bonusStatus: data.bonus_status || ''
     }
   }
 }

@@ -17,6 +17,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   rcb: types.maybeNull(types.string),
   totalAmount: types.maybeNull(types.number),
   depositCodeDesc: types.maybeNull(types.string),
+  bonusStatus: types.maybeNull(types.string)
 })
 
 const JuspayOrderInfo = types.model('', {

@@ -12,6 +12,7 @@ import { Button, CheckBox } from '../rn-elements'
 
 import { styles } from './bonus-modal.styles'
 import { translate } from '@translate'
+import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 export const BonusModal: FunctionComponent = observer(() => {
 
@@ -27,7 +28,7 @@ export const BonusModal: FunctionComponent = observer(() => {
 
   const onButtonPress = useRef(() => {
     closeBannerModal()
-    navigation.navigate('DrawerKycStepwise', { kycType: 'PAN' })
+    navigation.navigate('DrawerKycStepwise', { kycType: KycScreenComponentKey.PAN })
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 

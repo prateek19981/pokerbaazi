@@ -14,6 +14,7 @@ import paymentPending from './assets/payment-pending.json'
 import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
+import { KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -51,11 +52,11 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
-  const isFtd = false
+  const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
 
   useEffect(() => {
     preFetchPaymentStatus()
@@ -72,7 +73,7 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    navigation.navigate('Cashier')
+    navigation.navigate('DrawerKycStepwise', { kycType: KycScreenComponentKey.PAN })
   }
 
   const goToFaq = () => {
@@ -152,10 +153,10 @@ export const CashierPaymentStatus = observer(() => {
               )}
             </View>
           )}
-          {isFtd ? (
+          {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
-                <CustomImage source={images['image_money']} style={styles.FtdImage}/>
+                <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage}/>
                 <View style={styles.FdtTextContainer}>
                   <Text style={styles.VerifyPanTitleText}>Verify PAN card to</Text>
                   <View style={{ flexDirection: 'row' }}>
@@ -164,10 +165,10 @@ export const CashierPaymentStatus = observer(() => {
                       style={styles.CashIcon}
                       source={images['image_cash_games_buyIn_icon']}
                     />
-                    <Text style={styles.VerifyPanTitleText}> 100 RCB</Text>
+                    <Text style={styles.VerifyPanTitleText}> {rcb} RCB</Text>
                   </View>
                   <Text style={styles.VerifyPanDescText}>
-                    100 Real Cash Bonus will be credited to your PokerBaazi wallet on completion of KYC.
+                    {rcb} Real Cash Bonus will be credited to your PokerBaazi wallet on completion of KYC.
                   </Text>
                 </View>
               </View>
