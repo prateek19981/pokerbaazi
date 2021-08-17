@@ -34,7 +34,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       isRIT = true,
     } = props
 
-    const cardsTemplate = ['flop', 'flop', 'flop', 'turn', 'river']
+    const cardsTemplate = ['flop', 'flop', 'flop', 'turn', 'turn']
     if (isRIT) cardsTemplate.push(...cardsTemplate)
 
     const STEPS = [
