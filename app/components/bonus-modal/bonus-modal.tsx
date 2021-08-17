@@ -27,7 +27,7 @@ export const BonusModal: FunctionComponent = observer(() => {
 
   const onButtonPress = useRef(() => {
     closeBannerModal()
-    navigation.navigate('DrawerKycStepwise')
+    navigation.navigate('DrawerKycStepwise', { kycType: 'PAN' })
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
