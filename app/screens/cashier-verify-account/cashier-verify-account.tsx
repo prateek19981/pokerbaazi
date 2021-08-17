@@ -119,6 +119,8 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
       navigation.navigate('DrawerKyc')
     } else if (kycRemainingSteps.activeMethod === 'manual') {
       navigation.navigate('DrawerKycPb')
+    } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
+      navigation.navigate('DrawerKycStepwise')
     }
   }
 

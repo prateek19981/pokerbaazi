@@ -69,4 +69,19 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textAlign: 'center',
   } as TextStyle,
+
+  NoteManuallyVerifyText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: colors.palette.greyFC,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ErrorCommentText: {
+    textAlign: 'left',
+    fontSize: 10,
+    color: colors.palette.redD5,
+    fontFamily: fonts.regular,
+    marginBottom: 2
+  } as TextStyle
 })

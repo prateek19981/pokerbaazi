@@ -104,6 +104,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
         navigation.navigate('DrawerKyc')
       } else if (kycRemainingSteps.activeMethod === 'manual') {
         navigation.navigate('DrawerKycPb')
+      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
+        navigation.navigate('DrawerKycStepwise')
       }
     }
   }

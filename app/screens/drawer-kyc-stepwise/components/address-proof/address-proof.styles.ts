@@ -1,10 +1,13 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1
   } as ViewStyle,
+
+  Loader: StyleSheet.absoluteFill as ViewStyle,
 
   CardViewContainer: {
     marginHorizontal: 17,
@@ -157,4 +160,23 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
     marginLeft: 14
   } as TextStyle,
+
+  PickerContainer: {
+    height: Device.screenHeight - 200
+  } as ViewStyle,
+
+  NoteText: {
+    textAlign: 'center',
+    fontSize: 15,
+    color: colors.palette.greyFC,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ErrorCommentText: {
+    textAlign: 'left',
+    fontSize: 10,
+    color: colors.palette.redD5,
+    fontFamily: fonts.regular,
+    marginBottom: 2
+  } as TextStyle
 })

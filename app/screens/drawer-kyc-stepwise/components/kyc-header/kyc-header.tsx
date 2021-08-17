@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { styles } from './kyc-header.styles'
 import { CardView, CustomImage } from '@components'
 import { images } from '@utils'
-import { KycScreenOrder, KycScreenComponentKey } from '../../kyc-constants'
+import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from '../../kyc-constants'
 import { colors } from '@theme'
 
 interface KycHeaderProps {
@@ -18,23 +18,25 @@ const HeaderStaticData = {
   [KycScreenComponentKey.BANK]: { icon: 'image_kyc_header_bank_icon', text: ['Bank', 'Account'] }
 }
 
-const statusInfo = {
-  verified: {
-    backgroundColor: colors.palette.green22,
-    text: 'verified'
-  },
-  failed: {
-    backgroundColor: colors.palette.redC5,
-    text: 'failed'
-  },
-  notStarted: {
-    backgroundColor: colors.palette.greyC9,
-    text: 'pending'
-  },
-  pending: {
-    backgroundColor: colors.palette.goldFB,
-    text: 'pending'
-  },
+const getStatusInfo = (status) => {
+  switch (status) {
+    case KycDocStatus.SUCCESS: return {
+      backgroundColor: colors.palette.green22,
+      text: 'verified'
+    }
+    case KycDocStatus.FAILED: return {
+      backgroundColor: colors.palette.redC5,
+      text: 'failed'
+    }
+    case KycDocStatus.PENDING: return {
+      backgroundColor: colors.palette.goldFB,
+      text: 'pending'
+    }
+    default: return {
+      backgroundColor: colors.palette.greyC9,
+      text: 'pending'
+    }
+  }
 }
 
 const getCards = (props) => {
@@ -46,7 +48,7 @@ const getCards = (props) => {
   const cards = []
   headerData.map((headerCard, index) => {
     if (index > 0) cards.push(<Text key={`space-card-${index}`} numberOfLines={1} style={styles.Divider} >--</Text>)
-    const { backgroundColor, text } = statusInfo[headerCard.status || 'notStarted']
+    const { backgroundColor, text } = getStatusInfo(headerCard.documentStatus)
     cards.push(
       <View key={`header-card-${index}`} style={styles.CardContainer}>
         <CardView

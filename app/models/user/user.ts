@@ -1,7 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { KycStep } from './user-data'
+import { KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { SNACKBAR_STATUS } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
@@ -11,114 +11,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { updateUserProfileHansel, USER_PROFILE } from '@utils'
 import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-
-const initialState = {
-  personalInformation: {
-    email: '',
-    emailVerified: 0,
-    mobile: 0,
-    firstName: '',
-    lastName: '',
-    dateOfBirth: '',
-    gender: '',
-    docUpdatedDate: '',
-    facebookId: '',
-    googleId: '',
-    avatarImg: 1
-  },
-  addressProof: {
-    documents: {
-      documentType: '',
-      documentNumber: 0,
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
-    address: {
-      addressFirst: '',
-      addressSecond: '',
-      city: '',
-      state: '',
-      country: '',
-      pinCode: '',
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
-  },
-  panCard: {
-    panNumber: '',
-    verificationStatus: 0,
-    docUpdatedDate: '',
-  },
-  account: {
-    accountHolderName: '',
-    accountType: '',
-    accountNumber: '',
-    verificationStatus: '',
-    bankName: '',
-    branchName: '',
-    ifscCode: '',
-    docUpdatedDate: '',
-  },
-  kycUrl: {
-    url: '',
-    expiredOn: '',
-    message: ''
-  },
-  kycStatus: true,
-  kycRemainingSteps: {
-    kycRemainingStep: 0,
-    kycStepStatus: '',
-    docDetails: {
-      address: {
-        documentNumber: '',
-        documentSubType: '',
-        documentStatus: '',
-        documentComment: ''
-      },
-      pan: {
-        documentNumber: '',
-        documentStatus: '',
-        documentComment: ''
-      },
-      bankDetails: {
-        accountNumber: '',
-        ifscCode: '',
-        documentStatus: '',
-        documentComment: ''
-      }
-    },
-    message: '',
-    invoidFail: false,
-    activeMethod: '',
-    addressDocuments: []
-  },
-  totalCoins: '',
-  supportedDocuments: [],
-  isLoadingProfileDetails: true,
-  isLoadingKYCDetails: false,
-  isUpdatingProfileDetails: false,
-  isLoadingCoinsEnquiry: false,
-  kycSteps: [
-    { title: 'Address', status: 'pending' },
-    { title: 'PAN Card', status: 'pending-next' },
-    { title: 'Bank Account', status: 'pending-next' },
-  ],
-  kycStepwiseHeaderConfig: {
-    [KycScreenComponentKey.PAN]: {
-      isDisabled: false,
-      status: 'verified'
-    },
-    [KycScreenComponentKey.ADDRESS]: {
-      isDisabled: false,
-      status: 'failed'
-    },
-    [KycScreenComponentKey.BANK]: {
-      isDisabled: true,
-      status: 'pending'
-    },
-  },
-  kycButton: KYC_BUTTON.START,
-}
+import { capitalize } from 'lodash'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -127,7 +20,7 @@ const UserStore = types
   })
   .extend(withEnvironment)
   .extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => userInitialData)
   .actions(self => ({
     /**
      *
@@ -153,9 +46,16 @@ const UserStore = types
       }
     },
 
-    updateKycHeaderCardConfig: function (screen, data) {
-      const updatedConfig = { [screen]: { ...self.kycStepwiseHeaderConfig[screen], ...data } }
-      self.kycStepwiseHeaderConfig = { ...self.kycStepwiseHeaderConfig, ...updatedConfig }
+    updateKycScreenData: function (screen, data) {
+      const updatedConfig = { [screen]: { ...self.kycInfo[screen], ...data } }
+      self.kycInfo = { ...self.kycInfo, ...updatedConfig }
+    },
+
+    updateKycData: function (docDetails) {
+      const { address, pan, bankDetails } = docDetails || {}
+      this.updateKycScreenData(KycScreenComponentKey.ADDRESS, address || {})
+      this.updateKycScreenData(KycScreenComponentKey.PAN, pan || {})
+      this.updateKycScreenData(KycScreenComponentKey.BANK, bankDetails || {})
     },
 
     updateKycSteps: function (docDetails, kycRemainingStep) {
@@ -180,7 +80,7 @@ const UserStore = types
         } else if (docDetails.pan.documentStatus === KYC_STEP_STATUS.FAILED) {
         }
       } else if (kycRemainingStep === 1) {
-        this.updateKycHeaderCardConfig(KycScreenComponentKey.BANK, { isDisabled: false })
+        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         steps[address].status = docDetails.address.documentStatus
         steps[pan].status = docDetails.pan.documentStatus
         steps[bank].status = docDetails.bankDetails.documentStatus
@@ -190,7 +90,7 @@ const UserStore = types
         } else if (docDetails.bankDetails.documentStatus === KYC_STEP_STATUS.PENDING) {
         }
       } else if (kycRemainingStep === 0) {
-        this.updateKycHeaderCardConfig(KycScreenComponentKey.BANK, { isDisabled: false })
+        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         button = KYC_BUTTON.COMPLETE
       }
       self.kycButton = button
@@ -257,7 +157,7 @@ const UserStore = types
           invoidFail,
           message,
         }
-
+        self.updateKycData(docDetails)
         self.updateKycSteps(docDetails, kycRemainingStep)
         return self.kycRemainingSteps
 
@@ -646,14 +546,16 @@ const UserStore = types
         return data[0] || {}
       } catch (e) {
         let error = 'accountApi.unableToInitiateKyc'
+        const dynamicValues = {}
         if (e?.code === 422075) {
+          dynamicValues['DOCUMENT'] = capitalize(payload.doc_type)
           error = 'accountApi.addressAlreadyVerified'
         } else if (e?.code === 422071) {
           error = 'accountApi.invalidKycDocSubType'
         } else if (e?.code === 422101) {
           error = 'accountApi.bankAlreadyVerified'
         }
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error })
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error, dynamicValues })
         return {}
       }
     })

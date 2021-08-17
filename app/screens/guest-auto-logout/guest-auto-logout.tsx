@@ -5,7 +5,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { StatusBar, CustomImage } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
-
+import { config } from '@config'
 import { styles } from './guest-auto-logout.styles'
 
 export interface GuestAutoLogoutProps { }

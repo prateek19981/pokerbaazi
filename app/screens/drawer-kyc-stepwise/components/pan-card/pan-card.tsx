@@ -1,14 +1,14 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './pan-card.styles'
-import { BetterInput, Button, CardView, RNDateTimePickerModal } from '@components'
+import { BetterInput, Button, CardView } from '@components'
 import { ImagePicker } from '../image-picker/image-picker'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import {
   formErrors,
-  formReducer,
+  formReducer, KycDocStatus, KycScreenComponentKey,
   panCardDefaultForm,
   panNumberConstraints,
   uploadDocConstraints,
@@ -16,13 +16,16 @@ import {
 import PanCardIcon from '../../../drawer-kyc-pb/components/pan/assets/pan-card.svg'
 import { validate } from '@utils'
 import { SuccessInfo } from '../success-info/success-info'
+import { KycFooter } from '../kyc-footer/kyc-footer'
 
 const screenId = 'KycPanCard'
 interface PanCardProps {}
 
 export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
   const rootStore = useStores()
-  const { initKyc, uploadDocImage } = rootStore.UserStore
+  const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps } = rootStore.UserStore
+  const { documentStatus, documentNumber, documentComment } = kycInfo[KycScreenComponentKey.PAN]
+
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
 
@@ -71,7 +74,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
 
     let frontImageName = ''
     if (frontImage.uri) {
-      frontImageName = replacedName + '_front_' + formState.inputValues.documentType + '_' + (+new Date()) + '.' + frontImage.uri.split('.').pop()
+      frontImageName = replacedName + '_front_pan_' + (+new Date()) + '.' + frontImage.uri.split('.').pop()
 
       const uploadPayload = {
         names: {
@@ -94,6 +97,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
       'doc_no': formState.inputValues.panNumber,
       'front_file_name': frontImageName
     })
+    await getKycRemainingSteps(screenId)
 
     setIsLoading(false)
   }
@@ -108,12 +112,12 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
     }
   }
 
-  const successScreen = () => {
+  const SuccessScreen = () => {
     return (
       <SuccessInfo
         title={'PAN Card Details'}
         data={[
-          { label: 'PAN Card', value: 'CFRTF6234W' },
+          { label: 'PAN Card', value: documentNumber || '' },
         ]}
       />
     )
@@ -121,53 +125,63 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
 
   return (
     <View style={styles.Container}>
-      <CardView style={styles.CardViewContainer}>
-        <View style={styles.PanTextContainer}>
-          <PanCardIcon style={styles.PanLogo}/>
-          <Text style={styles.PanDetails}>Enter your PAN Details</Text>
-        </View>
-        <BetterInput
-          placeholder={'PAN Number'}
-          value={formState.inputValues.panNumber}
-          maxLength={10}
-          returnKeyType={'next'}
-          onChangeText={textChangeHandler.bind(null, 'panNumber')}
-          descriptiveText={'10 characters PAN number'}
-          isError={formState.inputValidities.panNumber}
-          errorText={formState.inputValidities.panNumber}
-          editable={!isLoading}
-          onSubmitEditing={() => Keyboard.dismiss()}
-          keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
-        />
-        <View style={styles.ImagePickerContainer}>
-          <ImagePicker
-            onCancel={onCancelImagePicker}
-            onSelect={(imageInfo) => {
-              setFrontImage(imageInfo)
-              textChangeHandler('frontImageName', 'front')
-            }}
-            selectedImage={frontImage}
-            isDisabled={isLoading}
-            titleText={'Front Side'}
-            descriptionText={formState.inputValidities.frontImageName}
-          />
-        </View>
-        <View style={styles.VerificationButtonContainer}>
-          <Button
-            title='SUBMIT'
-            type='solid'
-            raised={true}
-            disabled={
-              !formState.inputValues.panNumber ||
-              !formState.inputValues.frontImageName ||
-              isLoading}
-            buttonStyle={styles.NextButtonContainer}
-            titleStyle={styles.VerificationButtonTitle}
-            onPress={onSubmit}
-            loading={isLoading}
-          />
-        </View>
-      </CardView>
+      <View style={styles.Container}>
+        {KycDocStatus.SUCCESS === documentStatus ? (
+          <SuccessScreen/>
+        ) : (
+          <CardView style={styles.CardViewContainer}>
+            <View style={styles.PanTextContainer}>
+              <PanCardIcon style={styles.PanLogo}/>
+              <Text style={styles.PanDetails}>Enter your PAN Details</Text>
+            </View>
+            <BetterInput
+              placeholder={'PAN Number'}
+              value={formState.inputValues.panNumber}
+              maxLength={10}
+              returnKeyType={'next'}
+              onChangeText={textChangeHandler.bind(null, 'panNumber')}
+              descriptiveText={'10 characters PAN number'}
+              isError={formState.inputValidities.panNumber}
+              errorText={formState.inputValidities.panNumber}
+              editable={!isLoading}
+              // onSubmitEditing={() => Keyboard.dismiss()}
+              keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+              autoFocus={true}
+            />
+            <View style={styles.ImagePickerContainer}>
+              <ImagePicker
+                onCancel={onCancelImagePicker}
+                onSelect={(imageInfo) => {
+                  setFrontImage(imageInfo)
+                  textChangeHandler('frontImageName', 'front')
+                }}
+                selectedImage={frontImage}
+                isDisabled={isLoading}
+                titleText={'Front Side'}
+                descriptionText={formState.inputValidities.frontImageName}
+              />
+            </View>
+            <View style={styles.VerificationButtonContainer}>
+              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              <Button
+                title='SUBMIT'
+                type='solid'
+                raised={true}
+                disabled={
+                  !formState.inputValues.panNumber ||
+                  !formState.inputValues.frontImageName ||
+                  isLoading}
+                buttonStyle={styles.NextButtonContainer}
+                titleStyle={styles.VerificationButtonTitle}
+                onPress={onSubmit}
+                loading={isLoading}
+              />
+            </View>
+          </CardView>
+        )}
+      </View>
+      {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
+      <KycFooter/>
     </View>
   )
 })

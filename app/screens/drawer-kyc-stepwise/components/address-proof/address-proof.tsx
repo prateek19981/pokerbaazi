@@ -1,22 +1,34 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, Platform, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
-
-import { BetterInput, Button, CardView, CustomPicker, PickerText, RNDateTimePickerModal } from '@components'
+import { ImagePicker } from '../image-picker/image-picker'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { Device, validate } from '@utils'
-import { config } from '@config'
-
-import { ImagePicker } from '../image-picker/image-picker'
+import { styles } from './address-proof.styles'
+import {
+  BetterInput,
+  Button,
+  CardView,
+  CustomPicker,
+  LoadProgress,
+  PickerText,
+  RNDateTimePickerModal,
+} from '@components'
 import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
-import { addressDefaultForm, addressValidationConstraints, formErrors, formReducer, uploadDocConstraints } from '../../kyc-constants'
+import { Device, validate } from '@utils'
+import {
+  addressDefaultForm,
+  addressValidationConstraints,
+  formErrors,
+  formReducer, KycDocStatus, KycScreenComponentKey,
+  uploadDocConstraints,
+} from '../../kyc-constants'
+import { useNavigation } from '@react-navigation/native'
 import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
 import { SuccessInfo } from '../success-info/success-info'
-
-import { styles } from './address-proof.styles'
+import moment from 'moment'
+import { config } from '@config'
+import { KycFooter } from '../kyc-footer/kyc-footer'
 
 interface AddressProofProps {}
 
@@ -26,7 +38,8 @@ const screenId = 'KycAddressProof'
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer(() => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { kycRemainingSteps, initKyc, uploadDocImage } = rootStore.UserStore
+  const { kycRemainingSteps, initKyc, uploadDocImage, kycInfo, getKycRemainingSteps } = rootStore.UserStore
+  const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.ADDRESS]
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
 
@@ -37,6 +50,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const [show, setShow] = useState(false)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
+  const [isHoverLoading, setIsHoverLoading] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current
   const isDobRequired = useRef(new Animated.Value(0)).current
@@ -140,10 +154,13 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     return payload
   }
 
-  const onDigiLockerWebViewStateChange = (webViewState) => {
+  const onDigiLockerWebViewStateChange = async (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
     if ('https://nxtgenapiqa.alphabetabox.com/msc/user/kyc/return'.includes(currentWebViewUrl)) {
       navigation.goBack()
+      setIsHoverLoading(true)
+      await getKycRemainingSteps()
+      setIsHoverLoading(false)
     }
   }
 
@@ -189,6 +206,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         title: 'DigiLocker',
         onNavigationStateChange: onDigiLockerWebViewStateChange
       })
+    } else {
+      await getKycRemainingSteps(screenId)
     }
     setIsLoading(false)
   }
@@ -230,7 +249,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     )
   }
 
-  const successScreen = () => {
+  const SuccessScreen = () => {
     return (
       <SuccessInfo
         title={'Address Details'}
@@ -246,124 +265,137 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   return (
     <View style={styles.Container}>
-      <CardView style={styles.CardViewContainer}>
-        <View style={styles.AddressProofContainer}>
-          <IdCard style={styles.AddressProofLogo} />
-          <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+      {isHoverLoading && (
+        <View style={styles.Loader}>
+          <LoadProgress visible={true}/>
         </View>
+      )}
+      <View style={styles.Container}>
+        {KycDocStatus.SUCCESS === documentStatus ? (
+          <SuccessScreen/>
+        ) : (
+          <CardView style={styles.CardViewContainer}>
+            <View style={styles.AddressProofContainer}>
+              <IdCard style={styles.AddressProofLogo} />
+              <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+            </View>
 
-        <View style={styles.DocumentTypeContainer}>
-          <Text style={styles.DocumentTypeText}>Document Type</Text>
-          <View>
-            <PickerText
-              text={pickerText || DEFAULT_OPTION.label}
-              style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
-              onPress={() => setShow(true)}
-            />
-          </View>
-          {formState.inputValidities.documentType ? (
-            <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
-          ) : (
-            <Text style={styles.DocumentTypeText}>Select a document type</Text>
-          )}
-        </View>
-
-        <Animated.View style={{
-          height: animatedValue.interpolate({
-            inputRange: [0, 1],
-            outputRange: [10, isDlSelected ? 310 : 230]
-          }),
-          overflow: 'hidden'
-        }}>
-          <BetterInput
-            placeholder={'Document Number'}
-            placeholderStyle={styles.Placeholder}
-            descriptiveText={'Unique Document Number'}
-            isError={formState.inputValidities.documentNumber}
-            errorText={formState.inputValidities.documentNumber}
-            maxLength={18}
-            returnKeyType={'done'}
-            value={formState.inputValues.documentNumber}
-            onChangeText={textChangeHandler.bind(null, 'documentNumber')}
-            editable={!isLoading}
-            onSubmitEditing={() => {
-              Keyboard.dismiss()
-            }}
-            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
-          />
-          <Animated.View style={{
-            height: isDobRequired.interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 80]
-            }),
-            overflow: 'hidden'
-          }}>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
-              <DateRangeIcon height={18} width={18} />
-              <View style={styles.DobTextContainer}>
-                {formState.inputValues.dob ? (
-                  <Text style={styles.DobText}>{formState.inputValues.dob}</Text>
-                ) : (
-                  <Text style={styles.Placeholder}>DOB</Text>
-                )}
+            <View style={styles.DocumentTypeContainer}>
+              <Text style={styles.DocumentTypeText}>Document Type</Text>
+              <View>
+                <PickerText
+                  text={pickerText || DEFAULT_OPTION.label}
+                  style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
+                  onPress={() => setShow(true)}
+                />
               </View>
-            </TouchableOpacity>
-            {formState.inputValidities.dob ? (
-              <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
-            ) : (
-              <Text style={styles.DescriptiveText}>Please select your DOB</Text>
-            )}
-          </Animated.View>
-          <View style={styles.ImagePickerContainer}>
-            <ImagePicker
-              onCancel={onCancelImagePicker}
-              onSelect={(imageInfo) => {
-                setFrontImage(imageInfo)
-                textChangeHandler('frontImageName', 'front')
-              }}
-              selectedImage={frontImage}
-              isDisabled={isLoading}
-              titleText={'Front Side'}
-              descriptionText={formState.inputValidities.frontImageName}
-            />
-            <View style={styles.Divider}/>
-            <ImagePicker
-              onCancel={onCancelImagePicker}
-              onSelect={(imageInfo) => {
-                setBackImage(imageInfo)
-                textChangeHandler('backImageName', 'back')
-              }}
-              selectedImage={backImage}
-              isDisabled={isLoading}
-              titleText={'Back Side'}
-              descriptionText={formState.inputValidities.backImageName}
-            />
-          </View>
-          {getImageSupportedNote()}
-        </Animated.View>
-        <View style={styles.VerificationButtonContainer}>
-          <Button
-            title="SUBMIT"
-            type="solid"
-            raised={true}
-            disabled={
-              isAadhaarSelected ? (
-                !isAadhaarSelected
+              {formState.inputValidities.documentType ? (
+                <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
               ) : (
-                !formState.inputValues.documentType ||
-                !formState.inputValues.documentNumber ||
-                !formState.inputValues.frontImageName ||
-                !formState.inputValues.backImageName ||
-                isLoading
-              )
-            }
-            buttonStyle={styles.NextButtonContainer}
-            titleStyle={styles.VerificationButtonTitle}
-            onPress={onSubmit}
-            loading={isLoading}
-          />
-        </View>
-      </CardView>
+                <Text style={styles.DocumentTypeText}>Select a document type</Text>
+              )}
+            </View>
+            <Animated.View style={{
+              height: animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [10, isDlSelected ? 310 : 230]
+              }),
+              overflow: 'hidden'
+            }}>
+              <BetterInput
+                placeholder={'Document Number'}
+                placeholderStyle={styles.Placeholder}
+                descriptiveText={'Unique Document Number'}
+                isError={formState.inputValidities.documentNumber}
+                errorText={formState.inputValidities.documentNumber}
+                maxLength={18}
+                returnKeyType={'done'}
+                value={formState.inputValues.documentNumber}
+                onChangeText={textChangeHandler.bind(null, 'documentNumber')}
+                editable={!isLoading}
+                onSubmitEditing={() => {
+                  Keyboard.dismiss()
+                }}
+                keyboardType={Device.isIOS ? 'default' : 'visible-password'}
+              />
+              <Animated.View style={{
+                height: isDobRequired.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, 80]
+                }),
+                overflow: 'hidden'
+              }}>
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
+                  <DateRangeIcon height={18} width={18} />
+                  <View style={styles.DobTextContainer}>
+                    {formState.inputValues.dob ? (
+                      <Text style={styles.DobText}>{formState.inputValues.dob}</Text>
+                    ) : (
+                      <Text style={styles.Placeholder}>DOB</Text>
+                    )}
+                  </View>
+                </TouchableOpacity>
+                {formState.inputValidities.dob ? (
+                  <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
+                ) : (
+                  <Text style={styles.DescriptiveText}>Please select your DOB</Text>
+                )}
+              </Animated.View>
+              <View style={styles.ImagePickerContainer}>
+                <ImagePicker
+                  onCancel={onCancelImagePicker}
+                  onSelect={(imageInfo) => {
+                    setFrontImage(imageInfo)
+                    textChangeHandler('frontImageName', 'front')
+                  }}
+                  selectedImage={frontImage}
+                  isDisabled={isLoading}
+                  titleText={'Front Side'}
+                  descriptionText={formState.inputValidities.frontImageName}
+                />
+                <View style={styles.Divider}/>
+                <ImagePicker
+                  onCancel={onCancelImagePicker}
+                  onSelect={(imageInfo) => {
+                    setBackImage(imageInfo)
+                    textChangeHandler('backImageName', 'back')
+                  }}
+                  selectedImage={backImage}
+                  isDisabled={isLoading}
+                  titleText={'Back Side'}
+                  descriptionText={formState.inputValidities.backImageName}
+                />
+              </View>
+              {getImageSupportedNote()}
+            </Animated.View>
+            <View style={styles.VerificationButtonContainer}>
+              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              <Button
+                title="SUBMIT"
+                type="solid"
+                raised={true}
+                disabled={
+                  isAadhaarSelected ? (
+                    !isAadhaarSelected
+                  ) : (
+                    !formState.inputValues.documentType ||
+                    !formState.inputValues.documentNumber ||
+                    !formState.inputValues.frontImageName ||
+                    !formState.inputValues.backImageName ||
+                    isLoading
+                  )
+                }
+                buttonStyle={styles.NextButtonContainer}
+                titleStyle={styles.VerificationButtonTitle}
+                onPress={onSubmit}
+                loading={isLoading}
+              />
+            </View>
+          </CardView>
+        )}
+      </View>
+      {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
+      {!show && <KycFooter />}
       <CustomPicker
         items={pickerItems || []}
         done={'Done'}

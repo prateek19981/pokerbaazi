@@ -237,7 +237,7 @@
     "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support",
     "fetchAddCashAmountSuggestionsFailed": "Unable to fetch add cash amount suggestions. Please try again or contact support",
     "unableToInitiateKyc": "Unable to initiate KYC. Please try again or contact support",
-    "addressAlreadyVerified": "Your Address is already verified.",
+    "addressAlreadyVerified": "Your DOCUMENT is already verified.",
     "invalidKycDocSubType": "The selected documentation  type is invalid.",
     "bankAlreadyVerified": "Your bank is already verified"
   },

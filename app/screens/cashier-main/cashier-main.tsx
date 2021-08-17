@@ -186,6 +186,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         navigation.navigate('DrawerKyc')
       } else if (kycRemainingSteps.activeMethod === 'manual') {
         navigation.navigate('DrawerKycPb')
+      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
+        navigation.navigate('DrawerKycStepwise')
       }
     }
   }

@@ -3,19 +3,27 @@ import { Keyboard, Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './bank-account.styles'
 import { BetterInput, Button, CardView } from '@components'
-import { bankAccountConstraints, bankAccountDefaultForm, formReducer } from '../../kyc-constants'
+import {
+  bankAccountConstraints,
+  bankAccountDefaultForm,
+  formReducer,
+  KycDocStatus,
+  KycScreenComponentKey,
+} from '../../kyc-constants'
 import BankCard from '../../../drawer-kyc-pb/components/bank-account/assets/bank-card.svg'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
+import { KycFooter } from '../kyc-footer/kyc-footer'
 
 const screenId = 'KycBankAccount'
 interface BankAccountProps {}
 
 export const BankAccount: React.FunctionComponent<BankAccountProps> = observer(() => {
   const rootStore = useStores()
-  const { initKyc } = rootStore.UserStore
+  const { initKyc, kycInfo } = rootStore.UserStore
+  const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
@@ -64,7 +72,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
   }
 
-  const successScreen = () => {
+  const SuccessScreen = () => {
     return (
       <SuccessInfo
         title={'PAN Card Details'}
@@ -79,78 +87,87 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
 
   return (
     <View style={styles.Container}>
-      <CardView style={styles.CardViewContainer}>
-        <View style={styles.CardTextContainer}>
-          <BankCard style={styles.BankLogo}/>
-          <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
-        </View>
-        <View style={styles.InputContainer}>
-          <BetterInput
-            placeholder={'Account Number'}
-            value={formState.inputValues.accountNumber}
-            returnKeyType={'next'}
-            onChangeText={textChangeHandler.bind(null, 'accountNumber')}
-            isError={formState.inputValidities.accountNumber}
-            errorText={formState.inputValidities.accountNumber}
-            onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
-            editable={!isLoading}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
-            maxLength={20}
-            // autoFocus={true}
-          />
+      <View style={styles.Container}>
+        {KycDocStatus.SUCCESS === documentStatus ? (
+          <SuccessScreen/>
+        ) : (
+          <CardView style={styles.CardViewContainer}>
+            <View style={styles.CardTextContainer}>
+              <BankCard style={styles.BankLogo}/>
+              <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
+            </View>
+            <View style={styles.InputContainer}>
+              <BetterInput
+                placeholder={'Account Number'}
+                value={formState.inputValues.accountNumber}
+                returnKeyType={'next'}
+                onChangeText={textChangeHandler.bind(null, 'accountNumber')}
+                isError={formState.inputValidities.accountNumber}
+                errorText={formState.inputValidities.accountNumber}
+                onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
+                editable={!isLoading}
+                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                maxLength={20}
+                // autoFocus={true}
+              />
 
-          <BetterInput
-            placeholder={'IFSC Number'}
-            value={formState.inputValues.ifscNumber}
-            returnKeyType={'next'}
-            onChangeText={textChangeHandler.bind(null, 'ifscNumber')}
-            isError={formState.inputValidities.ifscNumber}
-            errorText={formState.inputValidities.ifscNumber}
-            ref={ifscNumberRef}
-            onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
-            editable={!isLoading}
-            maxLength={11}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
-          />
+              <BetterInput
+                placeholder={'IFSC Number'}
+                value={formState.inputValues.ifscNumber}
+                returnKeyType={'next'}
+                onChangeText={textChangeHandler.bind(null, 'ifscNumber')}
+                isError={formState.inputValidities.ifscNumber}
+                errorText={formState.inputValidities.ifscNumber}
+                ref={ifscNumberRef}
+                onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
+                editable={!isLoading}
+                maxLength={11}
+                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+              />
 
-          <BetterInput
-            placeholder={'Bank Name'}
-            value={formState.inputValues.bankName}
-            returnKeyType={'next'}
-            onChangeText={textChangeHandler.bind(null, 'bankName')}
-            isError={formState.inputValidities.bankName}
-            errorText={formState.inputValidities.bankName}
-            ref={bankNameRef}
-            onSubmitEditing={() => Keyboard.dismiss()}
-            editable={!isLoading}
-            maxLength={40}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
-          />
-        </View>
+              <BetterInput
+                placeholder={'Bank Name'}
+                value={formState.inputValues.bankName}
+                returnKeyType={'next'}
+                onChangeText={textChangeHandler.bind(null, 'bankName')}
+                isError={formState.inputValidities.bankName}
+                errorText={formState.inputValidities.bankName}
+                ref={bankNameRef}
+                onSubmitEditing={() => Keyboard.dismiss()}
+                editable={!isLoading}
+                maxLength={40}
+                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+              />
+            </View>
 
-        <View style={styles.NoteTextView}>
-          <Text style={styles.NoteText}>
-            Note:{' '}
-            <Text style={{ ...styles.NoteText, color: colors.palette.grey989 }}>
-              Account holder name of the bank and the name mentioned in your profile should be the same
-            </Text>{' '}
-          </Text>
-        </View>
+            <View style={styles.NoteTextView}>
+              <Text style={styles.NoteText}>
+                Note:{' '}
+                <Text style={{ ...styles.NoteText, color: colors.palette.grey989 }}>
+                  Account holder name of the bank and the name mentioned in your profile should be the same
+                </Text>{' '}
+              </Text>
+            </View>
 
-        <View style={styles.SubmitButtonContainer}>
-          <Button
-            title='SUBMIT'
-            type='solid'
-            raised={true}
-            disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}
-            buttonStyle={styles.NextButtonContainer}
-            titleStyle={styles.SubmitText}
-            onPress={onSubmit}
-            loading={isLoading}
-          />
-        </View>
+            <View style={styles.SubmitButtonContainer}>
+              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              <Button
+                title='SUBMIT'
+                type='solid'
+                raised={true}
+                disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}
+                buttonStyle={styles.NextButtonContainer}
+                titleStyle={styles.SubmitText}
+                onPress={onSubmit}
+                loading={isLoading}
+              />
+            </View>
 
-      </CardView>
+          </CardView>
+        )}
+      </View>
+      {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteManuallyVerifyText}>Our team will manually verify within 24 hours</Text>}
+      <KycFooter/>
     </View>
   )
 })

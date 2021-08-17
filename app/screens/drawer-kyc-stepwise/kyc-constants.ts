@@ -18,6 +18,13 @@ export enum KycScreenComponentKey {
   BANK = 'BANK'
 }
 
+export enum KycDocStatus {
+  NOT_STARTED = 'not_started',
+  SUCCESS = 'success',
+  FAILED = 'failed',
+  PENDING = 'review'
+}
+
 export const addressDefaultForm = {
   inputValues: {
     documentType: '',
