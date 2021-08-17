@@ -28,10 +28,6 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
     onHideModal()
   }
 
-  const handlePowerUp = () => {
-    console.log(" reached here  ")
-  }
-
   const placeOrderHandler = async (modalData, modalType) => {
     if (modalType.includes('physical')) {
       onHideModal()

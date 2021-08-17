@@ -1,66 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import {
-  AllTiers,
-  Faqs,
-  History,
-  StatusBenefits,
   Store,
-  TermsConditions,
 } from '../../screens/lobby-rewards/components'
 import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
-import { colors } from '@theme'
-import { LogBox, Animated, Dimensions, FlatList, View, Text, TouchableOpacity } from 'react-native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { LogBox, FlatList, Text, TouchableOpacity } from 'react-native'
 import { TabNames } from '@constants'
 import { CardView } from '@components'
 
-const Tab = createMaterialTopTabNavigator()
-
-const tabs: any[] = [
-  { name: 'Status & Benefits', component: StatusBenefits },
-  { name: 'Store', component: Store },
-  { name: 'History', component: History },
-  { name: 'All Tiers', component: AllTiers },
-  { name: 'Terms & Conditions', component: TermsConditions },
-  { name: 'FAQ\'s', component: Faqs }
-]
-
 interface LobbyRewardsTopNavigatorProps {
-  setDiamondBalance: (balance) => void,
-  onClaim: (modalData, modalType) => void,
-  route: {
-    params: {
-      tab?: string
-    }
-  },
   setActiveTab: (tab) => void,
   activeTab: string
 }
 
 export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNavigatorProps> = (props) => {
-  const { route, onClaim, setDiamondBalance, setActiveTab, activeTab } = props
-
-  const [viewHeight, setViewHeight] = useState(Dimensions.get('window').height)
+  const { setActiveTab, activeTab } = props
 
   useEffect(() => {
     LogBox.ignoreLogs([
       'Sending `onAnimatedValueUpdate` with no listeners registered.'
     ])
   }, [])
-
-  const getComponent = ({ item: tab }) => {
-    switch (tab.name) {
-      case 'Status & Benefits':
-        return () => <tab.component
-          setBalance={(balance) => setDiamondBalance(balance)}
-          onClaim={onClaim}
-        />
-      case 'Store':
-        return () => <tab.component onClaim={onClaim} />
-      default:
-        return () => <tab.component/>
-    }
-  }
 
   const tabs = {
     [TabNames.STATUS]: {
