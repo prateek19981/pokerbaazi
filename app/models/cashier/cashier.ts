@@ -99,7 +99,7 @@ const CashierStore = types.model('CashierStore')
       }
     }),
 
-    getBonusData: flow(function*() {
+    getPendingBonus: flow(function*() {
       try {
         const { msg } = yield Api.getPendingBonus()
         if (msg) {

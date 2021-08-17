@@ -108,6 +108,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     await store.CashierStore.getCashierData(screenId, true)
     await store.UserStore.getKycRemainingSteps(screenId)
     await store.UserStore.getProfileDetails(screenId, ['personal_info'])
+    store.CashierStore.getPendingBonus()
 
     loaderSetter(false)
   }

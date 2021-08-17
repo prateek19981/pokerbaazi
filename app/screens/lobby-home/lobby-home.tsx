@@ -77,7 +77,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
-      store.CashierStore.getBonusData()
+      store.CashierStore.getPendingBonus()
 
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
