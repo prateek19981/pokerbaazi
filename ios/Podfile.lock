@@ -622,7 +622,7 @@ PODS:
     - React-Core
   - RNReanimated (1.13.2):
     - React-Core
-  - RNScreens (3.3.0):
+  - RNScreens (3.5.0):
     - React-Core
     - React-RCTImage
   - RNSentry (2.6.0):
@@ -1135,7 +1135,7 @@ SPEC CHECKSUMS:
   RNPDF: f9dc9bac0b82da5f250df9bdd0d59b5993828fa2
   RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
-  RNScreens: bf59f17fbf001f1025243eeed5f19419d3c11ef2
+  RNScreens: 01ab149b5dd5c27f5ff26741b1d2bdf2cee1af35
   RNSentry: a2b02b326ae4fce91ce7c57d3f7dcf8df4f72269
   RNShare: 32ded9b8603fddf8f8eed42014e7ea7a4b0b8bf0
   RNSound: c980916b596cc15c8dcd2f6ecd3b13c4881dbe20

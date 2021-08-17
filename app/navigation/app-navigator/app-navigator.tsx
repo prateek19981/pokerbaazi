@@ -169,7 +169,7 @@ const LobbyDrawerNavigator = observer((props) => {
     <LobbyMenu.Navigator
       screenOptions={styles.drawerContentOptions}
       drawerContent={drawerContent}
-      openByDefault={false}
+      defaultStatus={'closed'}
       {...props}
     >
       <LobbyMenu.Screen name="AppDrawer" component={LobbyTabsNavigator} options={styles.drawerScreenOptions}/>
@@ -291,10 +291,9 @@ const LobbyStackNavigator = observer((props) => {
 const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
-      screenOptions={{ lazy: false }}
+      screenOptions={{ lazy: false, swipeEnabled: false }}
       backBehavior={'none'}
       removeClippedSubviews={false}
-      swipeEnabled={false}
       tabBar={() => null}
       {...props}
     >
