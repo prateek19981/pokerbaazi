@@ -16,7 +16,7 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
 export const baseModalConfig: NativeStackNavigationOptions = {
   stackPresentation: Device.isIOS ? 'modal' : 'push',
   stackAnimation: Device.isIOS ? 'default' : 'fade',
-  headerShown: Device.isIOS ? undefined : false,
+  headerShown: false,
   contentStyle: { backgroundColor: 'transparent' }
 }
 

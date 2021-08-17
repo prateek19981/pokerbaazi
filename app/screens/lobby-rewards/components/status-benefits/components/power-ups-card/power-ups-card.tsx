@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { colors } from '@theme'
 
@@ -8,13 +9,25 @@ import Alert from '../../assets/alert.svg'
 import { styles } from './power-ups-card.styles'
 import { CustomImage } from '@components'
 import { images } from '@utils'
+import { useStores } from '@models'
+import Timer from './timer'
+import moment from 'moment'
 
 export interface PowerUpsCardProps {
-  data: any
+  data: any,
+  activatePower: boolean
 }
 
-export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) => {
-  const { powerUpUsed, powerUpEligible, claimedForCurrentWeek } = props.data || {}
+export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer((props) => {
+  const { powerUpEligible, claimedForCurrentWeek } = props.data || {}
+
+  const store = useStores()
+
+  const { updatePowerUpModalState, powerUpClaimedCount: powerUpUsed, powerUpExpiry: expiry } = store.MyRewardStore
+
+  const handleActivatePowerUps = () => {
+    updatePowerUpModalState(true)
+  }
 
   return (
     <View style={styles.PowerUPSContainer}>
@@ -25,7 +38,6 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
           <View style={styles.WeeklyBonusClaimedInfoOverlay} />
         </View>
       </View>
-      <Text style={styles.PowerUPSPrize}>Earn 2x Diamonds for 24 hours on activating power ups.</Text>
       <View style={styles.PowerUPSDetailContainer}>
         <View style={styles.PowerUPSAlertTextContainer}>
           <View style={styles.PowerUPSAlert}><Alert /></View>
@@ -56,7 +68,15 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
               ? <View style={styles.PowerUPSCardProgressButtonContainer}>
                 <View style={styles.PowerUPSCardHeadings}>
                   <Text style={styles.PowerUPSTotalDetailText1}>Total Powerups</Text>
-                  <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
+                  <View style={styles.PowerUpTextContainer}>
+                    <View style={styles.SubContainer}>
+                      <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
+                    </View>
+                    <View style={[styles.SubContainer, styles.PowerUpTimer]}>
+                      <CustomImage source={images['image_alarm_clock']} style={styles.AlarmClock}/>
+                      <Timer time={expiry ? moment(expiry) : moment()} />
+                    </View>
+                  </View>
                 </View>
                 <View style={styles.PowerUPSCardProgressContainer}>
                   {new Array(powerUpEligible).fill(1).map((progress, index) =>
@@ -65,9 +85,12 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
                 </View>
                 <TouchableOpacity
                   style={styles.PowerUPSButton}
-                  onPress={() => null}
+                  onPress={() => claimedForCurrentWeek ? null : handleActivatePowerUps()}
+                  activeOpacity={claimedForCurrentWeek ? 1 : 0.4}
                 >
-                  <Text style={styles.PowerUPSButtonText}>Activate Power Ups</Text>
+                  <Text style={styles.PowerUPSButtonText}>
+                    {moment(expiry) > moment() ? 'Powerup Activated' : 'Activate Power Ups'}
+                  </Text>
                   {/* <PowerUpButton /> */}
                 </TouchableOpacity>
                 <Text style={styles.PowerUPSConditionsText}>* You can use only one powerup per week *</Text>
@@ -83,4 +106,4 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = (props) 
       </View>
     </View>
   )
-}
+})

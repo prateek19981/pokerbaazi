@@ -19,6 +19,9 @@ import {
 import { LobbyRewardsTopNavigator } from '../../navigation/lobby-rewards-navigator'
 
 import { styles } from './lobby-rewards.styles'
+import { styles as ModalButtonStyle } from './components/rewards-common-modal/rewards-common-modal.styles'
+
+import { StoreRewardPowerUpModalUI } from './components/rewards-common-modal/components/store-rewards-powerup-modal'
 
 interface LobbyRewardsProps {
   route: {
@@ -44,7 +47,10 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     successModalMessage,
     openSuccessModal,
     rewardDiamondBalance,
-    isUserEligible
+    isUserEligible,
+    powerUpModalState,
+    updatePowerUpModalState,
+    postActivatePowerUp
   } = rootStore.MyRewardStore
 
   // Pull in navigation via hook
@@ -57,6 +63,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   const [activeOffsetCard, setActiveOffsetCard] = useState(0)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [cardData, setCardData] = useState({})
+  const [modalSubmitButtonLoader, setModalSubmitButtonLoader] = useState(false)
 
   const showModal = (modalData, modalType) => {
     toggleDialog(screenId, true)
@@ -113,6 +120,10 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     setIsRefreshing(true)
   }
 
+  const handleHidePowerUpModal = () => {
+    updatePowerUpModalState(false)
+  }
+
   const tabs = {
     status: {
       name: 'Status & Benefits',
@@ -160,6 +171,12 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     return Object.keys(tabs).map((item, index) =>
     { return renderTabsComp({ item, index }) }
     )
+  }
+
+  const handleActivatePowerUp = async() => {
+    await setModalSubmitButtonLoader(true)
+    await postActivatePowerUp(screenId)
+    setModalSubmitButtonLoader(false)
   }
 
   return (
@@ -216,6 +233,24 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         claimData={data}
         isLoading={isLoading}
         onSubmit={onSubmit}
+      />
+      <StoreRewardPowerUpModalUI
+        visible={powerUpModalState}
+        crossIconHandler={handleHidePowerUpModal}
+        note={'Please confirm do you wish to continue.'}
+        buttons={[
+          {
+            actionText: 'No',
+            action: () => handleHidePowerUpModal(),
+            style: { button: ModalButtonStyle.Button, text: ModalButtonStyle.ButtonText },
+          },
+          {
+            actionText: 'Yes',
+            action: () => handleActivatePowerUp(),
+            style: { button: {}, text: {} },
+          },
+        ]}
+        isLoading={modalSubmitButtonLoader}
       />
     </View>
   )

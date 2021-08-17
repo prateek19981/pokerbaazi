@@ -15,6 +15,7 @@ import ShareIcon from '../../assets/share.svg'
 
 import { CommonStyles, styles } from './lobby-rewards-header.styles'
 import { config } from '@config'
+import { TabNames } from '@constants'
 
 export interface LobbyRewardsHeaderProps {
   balance?: any
@@ -164,11 +165,8 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
           <Text style={styles.ExclusiveBenefitsText}>EXCLUSIVE BENEFITS</Text>
         </View>
       </View>
-      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => {
-        navigation.navigate(navigatingScreens.browser, {
-          uri: config.STATIC_SCREENS.NEED_HELP,
-          title: 'View All',
-        })
+      <TouchableOpacity activeOpacity={0.6} onPress={() => {
+        setActiveTab(TabNames.STORE)
       }}>
         <Text style={styles.ViewAllText}>View All</Text>
       </TouchableOpacity>

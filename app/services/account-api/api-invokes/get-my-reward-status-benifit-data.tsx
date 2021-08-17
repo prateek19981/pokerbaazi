@@ -12,7 +12,6 @@ export class GetMyRewardStatusBenefitData implements BaseApiHandler {
       baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
     })
     const { data = {}, kind = '' } = result
-    console.log("kind  ", kind)
     if (kind === API_OK) {
       return { kind, msg: data }
     }

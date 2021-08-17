@@ -94,7 +94,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                   </View>
                   <View style={styles.RowCenter}>
                     <Text style={styles.LevelCoinsValue2}>
-                      {`${maintenanceRequiredRake && currentLevel ? (maintenanceRequiredRake) / 1000 : 0}k`}
+                      {`${maintenanceRequiredRake && currentLevel ? convertNumberToCommasKLC(maintenanceRequiredRake) : 0}`}
                     </Text>
                     <Dollar />
                   </View>

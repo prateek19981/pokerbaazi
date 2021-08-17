@@ -135,4 +135,15 @@ export const styles = StyleSheet.create({
   ButtonsBetweenMargin: {
     marginLeft: 17
   } as ViewStyle,
+
+  PowerUpImage: {
+    height: 111,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  PowerUp: {
+    width: "100%",
+    height: "100%"
+  }
 })

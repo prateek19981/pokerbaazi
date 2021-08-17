@@ -229,7 +229,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
             onLayout={(event) => {
               const layout = event.nativeEvent.layout
               const tempCardData = { ...cardData }
-              if (activeTab === TabNames.STATUS && Object.keys(tempCardData).length !== 10) {
+              if (activeTab === TabNames.STATUS && Object.keys(tempCardData).length !== 7) {
                 tempCardData[item] = layout.y
                 setCardData(tempCardData)
               }
