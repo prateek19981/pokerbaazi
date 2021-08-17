@@ -616,6 +616,8 @@
     "bonus": "Bonus",
     "others": "Others",
     "note": "Note:",
-    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days."
+    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days.",
+    "signup": "Signup Bonus",
+    "ftd": "First Deposit"
   }
 }

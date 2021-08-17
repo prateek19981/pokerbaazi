@@ -235,9 +235,15 @@ const authSessionActions = (self) => ({
     return unsubscribe
   }),
 
-  logout: flow(function* () {
+  clearUserSessionData: flow(function*() {
     self.rootStore.PaymentStore.clearLastTransaction()
     self.rootStore.MyRewardStore.clearStatusBenefitData()
+    self.rootStore.CashierStore.clearCashierData()
+  }),
+
+  logout: flow(function* () {
+    yield self.clearUserSessionData()
+
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
     ApiService.getInstance().updateAuthToken('')

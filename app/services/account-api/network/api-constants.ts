@@ -81,6 +81,7 @@ export const API_PATH = {
   RETRIEVE_HAND_HISTORY: '/user/game/hand-history',
   RETRIEVE_HAND_HISTORY_DETAIL: '/user/game/hand-detail',
   CLAIM_PRACTICE_CHIPS: '/user/cashier/claim-practice-chips',
+  PENDING_BONUS: '/user/cashier/pending-bonus',
   RETRIEVE_USER_TICKETS: '/user/tickets',
   RETRIEVE_WINNERS: '/tournament/winners',
   RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail',

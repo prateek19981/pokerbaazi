@@ -63,6 +63,17 @@ const otherSectionItems = [
   }
 ]
 
+const getTitle = (bonusType) => {
+  switch (bonusType) {
+    case 'ftd':
+      return translate('cashier.ftd')
+    case 'signup':
+      return translate('cashier.signup')
+    default:
+      return translate('cashier.bonus')
+  }
+}
+
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
 
   const navigation = useNavigation()
@@ -396,6 +407,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const PendingBonusSection = () => {
+
+    if (!pendingBonuses.length) return null
+
     return (
       <>
         <CashierSectionHeader title={translate('cashier.bonus')}/>
@@ -403,9 +417,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           pendingBonuses.map((bonusItem, index) =>
             <CardView style={styles.BonusCardView} key={`${bonusItem.title}-${index}`}>
               <CashierBalanceItem
-                title={bonusItem.title}
+                title={getTitle(bonusItem.bonusType)}
                 actionButtonLabel={translate('cashier.claim')}
-                value={bonusItem.amount}
+                value={`${bonusItem.amount} ${bonusItem.amountType}`}
                 isRealMoney={false}
                 onInfoIconPress={onPendingBonusInfoIconPress}
                 onActionButtonPress={onBonusItemClaimPress}

@@ -26,7 +26,8 @@ const CashierStore = types.model('CashierStore')
     isClaimingPracticeChips: false,
     isBalanceInitiallyFetched: false,
     showBonusModal: false,
-    pendingBonusAmount: 0,
+    signUpBonusAmount: 0,
+    signUpBonusType: '',
     pendingBonuses: []
   }))
   .actions((self) => ({
@@ -51,6 +52,26 @@ const CashierStore = types.model('CashierStore')
 
     toggleNeverShowBonusModal: () => {
       self.neverShowBonusModal = !self.neverShowBonusModal
+    },
+
+    clearCashierData: () => {
+      self.bonus = 0
+      self.totalBalance = 0
+      self.lockedAmount = 0
+      self.rewardPoints = 0
+      self.practiceChips = 0
+      self.availableLimit = 0
+      self.minimumDeposit = 0
+      self.isPracticeChipsClaimed = false
+      self.withdrawableAmount = 0
+      self.commission = 0
+      self.isLoading = false
+      self.isClaimingPracticeChips = false
+      self.isBalanceInitiallyFetched = false
+      self.showBonusModal = false
+      self.signUpBonusAmount = 0
+      self.signUpBonusType = ''
+      self.pendingBonuses = []
     }
 
   }))
@@ -80,13 +101,13 @@ const CashierStore = types.model('CashierStore')
 
     getBonusData: flow(function*() {
       try {
-      // TODO : Need to integrate bonus API once deployed from BE
-        self.setShowBonusModal(true)
-        self.pendingBonusAmount = 10000
-        self.pendingBonuses = [
-          { title: 'Signup Bonus', amount: '100 RCB', expiryDays: 10 },
-          { title: 'First Deposit', amount: '100 RCB', expiryDays: 20 },
-        ]
+        const { msg } = yield Api.getPendingBonus()
+        if (msg) {
+          self.signUpBonusAmount = msg.signUpBonusAmount || 0
+          self.signUpBonusType = msg.signUpBonusType || ''
+          self.pendingBonuses = msg.pendingBonuses || []
+          self.setShowBonusModal(msg.showBonusModal || false)
+        }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)
       }

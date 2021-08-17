@@ -90,6 +90,7 @@ import { PostMyRewardsAddressDelete } from '../api-invokes/post-my-rewards-addre
 import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-address-update'
 import { PostInitKyc } from '../api-invokes/post-kyc-init'
 import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
+import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
 
 /**
  * Manages all requests to the API.
@@ -637,6 +638,13 @@ export class Api {
    */
   static async claimPracticeChips(): Promise<Types.APIResult> {
     return new PostClaimPracticeChips().invoke()
+  }
+
+  /**
+   * to claim practice chips
+   */
+  static async getPendingBonus(): Promise<Types.APIResult> {
+    return new GetPendingBonus().invoke()
   }
 
   /**
