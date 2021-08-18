@@ -210,8 +210,6 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
             />
             <View style={styles.NavigationContainer}>
               <LobbyRewardsTopNavigator {...props}
-                onClaim={showModal}
-                setDiamondBalance={(balance) => setDiamondBalance(balance)}
                 setActiveTab={(tab) => setActiveTab(tab)}
                 activeTab={activeTab}
               />

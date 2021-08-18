@@ -166,7 +166,10 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         </View>
       </View>
       <TouchableOpacity activeOpacity={0.6} onPress={() => {
-        setActiveTab(TabNames.STORE)
+        navigation.navigate(navigatingScreens.browser, {
+          uri: config.STATIC_SCREENS.NEED_HELP,
+          title: 'View All',
+        })
       }}>
         <Text style={styles.ViewAllText}>View All</Text>
       </TouchableOpacity>

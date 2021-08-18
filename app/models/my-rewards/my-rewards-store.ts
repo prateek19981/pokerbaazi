@@ -84,8 +84,8 @@ export const MyRewardsModel = types
         const { diamondBalance, powerUps } = data.data
         self.rewardDiamondBalance = diamondBalance
         self.isUserEligible = true
-        self.powerUpClaimedCount = powerUps.powerUpUsed
-        self.powerUpExpiry = powerUps.lastPowerUpEndTime
+        self.powerUpClaimedCount = powerUps?.powerUpUsed
+        self.powerUpExpiry = powerUps?.lastPowerUpEndTime
       }
       catch (error) {
         Sentry.log(`Fetch rewards status benefits data: ${error}`)
