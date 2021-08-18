@@ -238,6 +238,7 @@ const authSessionActions = (self) => ({
   clearUserSessionData: flow(function*() {
     self.rootStore.PaymentStore.clearLastTransaction()
     self.rootStore.MyRewardStore.clearStatusBenefitData()
+    self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
   }),
 

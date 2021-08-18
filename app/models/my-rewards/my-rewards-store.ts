@@ -132,6 +132,12 @@ export const MyRewardsModel = types
       self.powerUpModalState = state
     }),
 
+    clearVisitedScreenState: flow(function*() {
+      self.isStatusBenefitVisited = false
+      self.isStoreVisited = false
+      self.isHistoryVisited = false
+    }),
+
     fetchRewardsExclusiveProductData: flow(function*(screenId: string, pullRefresh: boolean) {
       if (!self.isStatusBenefitVisited || pullRefresh) {
         try {
