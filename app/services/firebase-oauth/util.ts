@@ -14,6 +14,7 @@ import { map } from 'rxjs/operators'
 import { SendOtp } from './types/others/send-otp'
 import { getFirebaseInstance } from './react-hooks/firebase-config'
 import { config } from '@config'
+import { AUTH_API_TIMEOUT } from '../account-api/network/api-constants'
 
 /**
  *
@@ -90,6 +91,6 @@ export function sendOTP(request: SendOtp, isProtected = true): Observable<boolea
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(request),
-    timeout: config.AUTH_API_TIMEOUT,
+    timeout: AUTH_API_TIMEOUT,
   }).pipe(map(_ => !!validateAjaxResp<null>(_)))
 }

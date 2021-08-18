@@ -556,7 +556,7 @@ const UserStore = types
           error = 'accountApi.bankAlreadyVerified'
         }
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error, dynamicValues })
-        return {}
+        return false
       }
     })
   }))

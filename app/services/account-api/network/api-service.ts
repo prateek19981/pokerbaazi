@@ -6,7 +6,7 @@ import { SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
-import { TOKEN_ERROR_CODES } from './api-constants'
+import { TOKEN_ERROR_CODES, API_TIMEOUT } from './api-constants'
 import { Sentry } from '../../sentry'
 
 const responseTransformer = (res, transformResponse) => {
@@ -281,7 +281,7 @@ class ApiService {
   get = async (apiPath: string, options?: Options) => {
 
     const source = axios.CancelToken.source()
-    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
 
     return await this.axiosClient
       .get(apiPath, {
@@ -346,7 +346,7 @@ class ApiService {
    */
   post = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
     const source = axios.CancelToken.source()
-    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
 
     return await this.axiosClient
       .post(apiPath, JSON.stringify(payload), {
@@ -394,7 +394,7 @@ class ApiService {
    */
   put = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
     const source = axios.CancelToken.source()
-    const timeout = setTimeout(source.cancel, options?.extras?.timeout || config.API_TIMEOUT)
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
 
     return await this.axiosClient
       .put(apiPath, JSON.stringify(payload), {

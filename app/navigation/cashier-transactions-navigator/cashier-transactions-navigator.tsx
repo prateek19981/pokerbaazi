@@ -49,7 +49,7 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} name={tab.name}>
-          {() => tab.name === 'Withdrawals' ? <tab.component onRevert={onRevert}/> : <tab.component/>}
+          {() => ['Withdrawals', 'Commission'].includes(tab.name) ? <tab.component onRevert={onRevert}/> : <tab.component/>}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

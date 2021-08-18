@@ -50,7 +50,12 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
+            <View style={styles.StatusContainer}>
+              <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
+              <View style={styles.LeftTextStatusContainer}>
+                <Text style={styles.LeftTextStatus}>{item.status}</Text>
+              </View>
+            </View>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
         </View>

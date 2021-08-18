@@ -38,7 +38,16 @@ const screenId = 'KycAddressProof'
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer(() => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { kycRemainingSteps, initKyc, uploadDocImage, kycInfo, getKycRemainingSteps } = rootStore.UserStore
+  const {
+    kycRemainingSteps,
+    initKyc,
+    uploadDocImage,
+    kycInfo,
+    getKycRemainingSteps,
+    getProfileDetails,
+    addressProof,
+    personalInformation
+  } = rootStore.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.ADDRESS]
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
@@ -141,7 +150,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const getInitPayload = ({ frontImageName, backImageName }) => {
     const payload = {
       'doc_type': 'address',
-      'doc_sub_type': formState.inputValues.documentType
+      'doc_sub_type': formState.inputValues.documentType === 'voter_id' ? 'voter' : formState.inputValues.documentType
     }
     if (!isAadhaarSelected) {
       payload['doc_no'] = formState.inputValues.documentNumber
@@ -154,12 +163,26 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     return payload
   }
 
+  const resetForm = () => {
+    for (const key in addressDefaultForm.inputValues) {
+      dispatch({ value: addressDefaultForm.inputValues[key], input: key, errorMsg: '' })
+    }
+    setFrontImage({ uri: '', size: 0 })
+    setBackImage({ uri: '', size: 0 })
+  }
+
+  const onSuccess = async () => {
+    await getProfileDetails(screenId, ['personal_info', 'address_proof'])
+    await getKycRemainingSteps()
+    resetForm()
+  }
+
   const onDigiLockerWebViewStateChange = async (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
-    if ('https://nxtgenapiqa.alphabetabox.com/msc/user/kyc/return'.includes(currentWebViewUrl)) {
+    if ('https://dashboard.alphabetabox.com/home/kyc'.includes(currentWebViewUrl)) {
       navigation.goBack()
       setIsHoverLoading(true)
-      await getKycRemainingSteps()
+      await onSuccess()
       setIsHoverLoading(false)
     }
   }
@@ -199,15 +222,15 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       }
     }
 
-    const { url } = await initKyc(screenId, getInitPayload({ frontImageName, backImageName }))
-    if (url && isAadhaarSelected) {
+    const success = await initKyc(screenId, getInitPayload({ frontImageName, backImageName }))
+    if (success?.url && isAadhaarSelected) {
       navigation.navigate('BrowserView', {
-        uri: url,
+        uri: success?.url,
         title: 'DigiLocker',
         onNavigationStateChange: onDigiLockerWebViewStateChange
       })
-    } else {
-      await getKycRemainingSteps(screenId)
+    } else if (success) {
+      await onSuccess()
     }
     setIsLoading(false)
   }
@@ -254,10 +277,10 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       <SuccessInfo
         title={'Address Details'}
         data={[
-          { label: 'Full Name', value: 'Kamal Hasan' },
-          { label: 'City', value: 'New Delhi' },
-          { label: 'Address proof Document Type', value: 'Adhaar Card' },
-          { label: 'Address proof Document Number', value: 'CFGT36245E' },
+          { label: 'Full Name', value: `${personalInformation?.firstName || ''} ${personalInformation?.lastName || ''}` },
+          { label: 'City', value: addressProof?.address?.city || 'NA' },
+          { label: 'Address proof Document Type', value: addressProof?.documents?.documentType || 'NA' },
+          { label: 'Address proof Document Number', value: addressProof?.documents?.documentNumber || 'NA' },
         ]}
       />
     )

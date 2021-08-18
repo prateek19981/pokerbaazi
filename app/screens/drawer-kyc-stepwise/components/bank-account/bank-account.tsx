@@ -22,7 +22,7 @@ interface BankAccountProps {}
 
 export const BankAccount: React.FunctionComponent<BankAccountProps> = observer(() => {
   const rootStore = useStores()
-  const { initKyc, kycInfo } = rootStore.UserStore
+  const { initKyc, kycInfo, getKycRemainingSteps, getProfileDetails, account } = rootStore.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
   const ifscNumberRef = useRef(null)
@@ -50,6 +50,12 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     return isValid
   }
 
+  const resetForm = () => {
+    for (const key in bankAccountDefaultForm.inputValues) {
+      dispatch({ value: bankAccountDefaultForm.inputValues[key], errorMsg: '', input: key })
+    }
+  }
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (!hasValidValues()) return null
@@ -62,7 +68,12 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
-    await initKyc(screenId, payload)
+    const success = await initKyc(screenId, payload)
+    if (success) {
+      await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+      await getKycRemainingSteps(screenId)
+      resetForm()
+    }
     setIsLoading(false)
   }
 
@@ -75,11 +86,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const SuccessScreen = () => {
     return (
       <SuccessInfo
-        title={'PAN Card Details'}
+        title={'Bank Details'}
         data={[
-          { label: 'Account Number', value: '2355265' },
-          { label: 'IFSC Code', value: 'ICIC000TR' },
-          { label: 'Bank Name', value: 'ICICI' },
+          { label: 'Account Number', value: account?.accountNumber || 'NA' },
+          { label: 'IFSC Code', value: account?.ifscCode || 'NA' },
+          { label: 'Bank Name', value: account?.bankName || 'NA' },
         ]}
       />
     )

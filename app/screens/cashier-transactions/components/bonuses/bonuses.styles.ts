@@ -48,14 +48,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingTop: 15,
     paddingBottom: 3,
-    width: '100%',
-    justifyContent: 'flex-start'
   } as ViewStyle,
 
   Content: {
     flexDirection: 'row',
-    width: '100%',
-    justifyContent: 'space-between'
+    // width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center'
   } as ViewStyle,
 
   LeftTextType: {
@@ -74,4 +73,25 @@ export const styles = StyleSheet.create({
   ActivityIndicator: {
     marginVertical: 20
   } as ViewStyle,
+
+  LeftTextStatusContainer: {
+    backgroundColor: colors.palette.green44,
+    marginTop: 8,
+    borderRadius: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 68
+  } as ViewStyle,
+
+  LeftTextStatus: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  StatusContainer: {
+    // borderWidth: 1
+  } as ViewStyle
 })

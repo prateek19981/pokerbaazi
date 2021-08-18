@@ -13,7 +13,9 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 
 import { styles } from './commissions.styles'
 
-export interface CommissionsScreenProps {}
+export interface CommissionsScreenProps {
+  onRevert: (arg) => void
+}
 
 const screenId = 'CommissionsMyTransaction'
 const ITEM_HEIGHT = 100

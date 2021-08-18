@@ -66,6 +66,13 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
     return isValid
   }
 
+  const resetForm = () => {
+    for (const key in panCardDefaultForm.inputValues) {
+      dispatch({ value: panCardDefaultForm.inputValues[key], input: key, errorMsg: '' })
+    }
+    setFrontImage({ uri: '', size: 0 })
+  }
+
   const onSubmit = async () => {
     if (!hasValidValues()) return null
     if (!isValidImage()) return null
@@ -92,13 +99,15 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
       }
     }
 
-    await initKyc(screenId, {
+    const success = await initKyc(screenId, {
       'doc_type': 'pan',
       'doc_no': formState.inputValues.panNumber,
       'front_file_name': frontImageName
     })
-    await getKycRemainingSteps(screenId)
-
+    if (success) {
+      await getKycRemainingSteps(screenId)
+      resetForm()
+    }
     setIsLoading(false)
   }
 

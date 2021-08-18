@@ -21,7 +21,7 @@ interface DrawerKycStepwiseProps {
 
 export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
   const store = useStores()
-  const { getKycRemainingSteps, kycInfo } = store.UserStore
+  const { getKycRemainingSteps, kycInfo, getProfileDetails } = store.UserStore
 
   const { kycType } = props.route.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
@@ -32,6 +32,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
       (async () => {
         setIsAbsoluteLoading(true)
         await getKycRemainingSteps(screenId)
+        await getProfileDetails(screenId, ['personal_info', 'address_proof', 'account_detail'])
         setIsAbsoluteLoading(false)
       })()
     })
