@@ -19,11 +19,11 @@ export interface PowerUpsCardProps {
 }
 
 export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer((props) => {
-  const { powerUpEligible, claimedForCurrentWeek } = props.data || {}
+  const { powerUpEligible, claimedForCurrentWeek, lastPowerUpEndTime } = props.data || {}
 
   const store = useStores()
 
-  const { updatePowerUpModalState, powerUpClaimedCount: powerUpUsed, powerUpExpiry: expiry } = store.MyRewardStore
+  const { updatePowerUpModalState, powerUpClaimedCount: powerUpUsed, powerUpExpiry: expiry, powerUpClaimedCount } = store.MyRewardStore
 
   const handleActivatePowerUps = () => {
     updatePowerUpModalState(true)
@@ -72,10 +72,14 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                     <View style={styles.SubContainer}>
                       <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
                     </View>
-                    <View style={[styles.SubContainer, styles.PowerUpTimer]}>
-                      <CustomImage source={images['image_alarm_clock']} style={styles.AlarmClock}/>
-                      <Timer time={expiry ? moment(expiry) : moment()} />
-                    </View>
+                    {
+                      lastPowerUpEndTime || (moment(expiry) > moment())
+                        ? <View style={[styles.SubContainer, styles.PowerUpTimer]}>
+                          <CustomImage source={images['image_alarm_clock']} style={styles.AlarmClock}/>
+                          <Timer time={expiry ? moment(expiry) : moment()} />
+                        </View>
+                        : null
+                    }
                   </View>
                 </View>
                 <View style={styles.PowerUPSCardProgressContainer}>
@@ -85,8 +89,8 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                 </View>
                 <TouchableOpacity
                   style={styles.PowerUPSButton}
-                  onPress={() => claimedForCurrentWeek ? null : handleActivatePowerUps()}
-                  activeOpacity={claimedForCurrentWeek ? 1 : 0.4}
+                  onPress={() => claimedForCurrentWeek || (moment(expiry) > moment()) ? null : handleActivatePowerUps()}
+                  activeOpacity={claimedForCurrentWeek || (moment(expiry) > moment()) ? 1 : 0.4}
                 >
                   <Text style={styles.PowerUPSButtonText}>
                     {moment(expiry) > moment() ? 'Powerup Activated' : 'Activate Power Ups'}

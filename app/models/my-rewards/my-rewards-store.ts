@@ -113,9 +113,9 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.postActivatePowerUps()
         self.powerUpData = resp.msg
-        // console.log(" resp.msg ===========> ", resp.msg)
-        self.powerUpClaimedCount = self.powerUpClaimedCount > 0 ? self.powerUpClaimedCount - 1 : 0
+        self.powerUpClaimedCount = resp?.msg?.data?.powerUpUsed
         self.powerUpExpiry = resp?.msg?.data?.powerUpEndTime
+        self.powerUpModalState = false
       }
       catch (err) {
         const snackbarData = {
@@ -130,6 +130,12 @@ export const MyRewardsModel = types
 
     updatePowerUpModalState: flow(function*(state: boolean) {
       self.powerUpModalState = state
+    }),
+
+    clearVisitedScreenState: flow(function*() {
+      self.isStatusBenefitVisited = false
+      self.isStoreVisited = false
+      self.isHistoryVisited = false
     }),
 
     fetchRewardsExclusiveProductData: flow(function*(screenId: string, pullRefresh: boolean) {
@@ -163,6 +169,7 @@ export const MyRewardsModel = types
 
     clearStatusBenefitData: flow(function*() {
       self.statusBenefitData = {}
+      self.rewardDiamondBalance = 0
     }),
 
     fetchRewardsStoreCategories: flow(function*(screenId: string, pullRefresh: boolean) {
