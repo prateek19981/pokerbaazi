@@ -59,7 +59,6 @@ export const styles = StyleSheet.create({
   WeeklyBonusInfoContainer: {
     borderRadius: 4,
     backgroundColor: colors.palette.greenDF,
-    marginTop: 14,
   } as ViewStyle,
 
   WeeklyBonusAlertTextContainer: {
@@ -216,4 +215,7 @@ export const styles = StyleSheet.create({
     // zIndex: 1
   } as ViewStyle,
 
+  WeeklyBonusContainer: {
+    marginTop: 14
+  } as ViewStyle
 })
