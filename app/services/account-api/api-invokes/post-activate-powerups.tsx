@@ -9,11 +9,10 @@ export class PostActivatePowerUps implements BaseApiHandler {
    * Function to invoke GET API to fetch my rewards
    */
   async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(`${API_PATH.MY_REWARDS_ACTIVATE_POWERUPS}`, {
+    const result = await ApiService.getInstance().post(`${API_PATH.MY_REWARDS_ACTIVATE_POWERUPS}`, {}, {
       baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
       transformResponse: this.transformResponse
     })
-
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

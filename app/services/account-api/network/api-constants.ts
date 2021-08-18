@@ -36,7 +36,7 @@ export const API_PATH = {
   POST_PAYMENT_DEPOSIT: '/payment-deposit.json',
   MY_REWARDS_STATUS_BENEFITS: '/status/benefits',
   MY_REWARDS_EXCLUSIVE_PRODUCTS: '/status/exclusive',
-  MY_REWARDS_ACTIVATE_POWERUPS: 'status/power-up',
+  MY_REWARDS_ACTIVATE_POWERUPS: '/status/power-up',
 
   /* Uses msc api endpoint */
   CASHIER_BALANCES: '/user/cashier/balances',
