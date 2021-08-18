@@ -9,4 +9,5 @@ export interface CashierBalanceItemProps {
   TitleSvg?
   containerStyle?
   note?
+  expiryText?
 }

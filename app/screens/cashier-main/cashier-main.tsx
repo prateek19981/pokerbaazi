@@ -426,7 +426,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 isRealMoney={false}
                 onInfoIconPress={onPendingBonusInfoIconPress}
                 onActionButtonPress={onBonusItemClaimPress}
-                note={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
+                expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
+                note={translate('cashier.panVerificationRequired')}
               />
             </CardView>
           )

@@ -5,7 +5,7 @@ import { InteractionManager, ScrollView, View } from 'react-native'
 import { styles } from './drawer-kyc-stepwise.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
-import { KycScreenOrder, KycScreenComponentKey } from './kyc-constants'
+import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
 
 const ScreenComponent = {
@@ -21,7 +21,7 @@ interface DrawerKycStepwiseProps {
 
 export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
   const store = useStores()
-  const { getKycRemainingSteps, kycInfo, getProfileDetails } = store.UserStore
+  const { getKycRemainingSteps, kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
 
   const { kycType } = props.route.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
@@ -59,9 +59,29 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
     return <Component/>
   }
 
+  const getTitleStatusText = (status) => {
+    switch (status) {
+      case KycDocStatus.SUCCESS: return 'Verified'
+      case KycDocStatus.FAILED: return 'Failed'
+      case KycDocStatus.PENDING: return 'Pending'
+      default: return 'Pending'
+    }
+  }
+
+  const getTitleText = () => {
+    if (kycType === KycScreenComponentKey.PAN) {
+      const { documentStatus } = kycInfo[KycScreenComponentKey.PAN]
+      const status = getTitleStatusText(documentStatus)
+      return `PAN - ${status}`
+    } else {
+      const status = getTitleStatusText(kycRemainingSteps.kycStepStatus)
+      return `KYC - ${status}`
+    }
+  }
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'KYC - Pending'} />
+      <ScreenHeader title={getTitleText()} />
       {isAbsoluteLoading ? (
         <View style={styles.AbsoluteLoader}>
           <LoadProgress visible={true} />

@@ -617,7 +617,8 @@
     "claimYourBonus": "Claim Your Bonuses",
     "others": "Others",
     "note": "Note:",
-    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days",
+    "panVerificationRequired": "PAN verification required",
+    "expiryMessage": "Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus"
   }

@@ -20,7 +20,8 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     note,
     containerStyle,
     onActionButtonPress,
-    onInfoIconPress
+    onInfoIconPress,
+    expiryText
   } = props
 
   return (
@@ -58,7 +59,9 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
         !!note &&
         <View style={styles.NoteContainer}>
           <Text style={styles.NoteBold}>{translate('cashier.note')}</Text>
-          <Text style={styles.Note}>{note}</Text>
+          {!!note && <Text style={styles.Note}>{note}</Text>}
+          {!!(note && expiryText) && <Text style={styles.Note}> | </Text>}
+          {!!expiryText && <Text style={styles.ExpiryText}>{expiryText}</Text>}
         </View>
       }
     </View>

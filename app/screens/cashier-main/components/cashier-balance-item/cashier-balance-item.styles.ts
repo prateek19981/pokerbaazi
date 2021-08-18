@@ -86,4 +86,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyD4D,
   } as TextStyle,
 
+  ExpiryText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.redC5,
+  } as TextStyle,
 })
