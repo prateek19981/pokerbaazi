@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -32,6 +32,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   } = rootStore.WalletTransactionStore
 
   const [revertTransId, setRevertTransId] = useState('')
+  const revertType = useRef('')
 
   useEffect(() => {
     if (isOTPDialogOpen[screenId]) {
@@ -48,13 +49,14 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     requestOtp(screenId, payload)
   }
 
-  const onRevert = (transId) => {
+  const onRevert = (transId, type = 'cash') => {
+    revertType.current = type
     setRevertTransId(transId)
     otpRequest()
   }
 
   const onOTPSubmit = (otp) => {
-    revertTransaction(screenId, revertTransId, 'cash', otp, () => {
+    revertTransaction(screenId, revertTransId, revertType.current, otp, () => {
       toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })

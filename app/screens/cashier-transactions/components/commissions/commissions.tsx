@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomButton, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -14,13 +14,13 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { styles } from './commissions.styles'
 
 export interface CommissionsScreenProps {
-  onRevert: (arg) => void
+  onRevert: (id, type) => void
 }
 
 const screenId = 'CommissionsMyTransaction'
 const ITEM_HEIGHT = 100
 
-export const Commissions: React.FunctionComponent<CommissionsScreenProps> = observer(() => {
+export const Commissions: React.FunctionComponent<CommissionsScreenProps> = observer((props) => {
 
   const rootStore = useStores()
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -45,6 +45,8 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item }) => {
+    const isPending = item.status.toLowerCase() === 'pending'
+    const statusColor = (isPending || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -55,11 +57,20 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
-            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
-          </View>
-          <View style={[styles.Content, { justifyContent: 'flex-end' }]}>
-            <Text style={styles.RightTextSubText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            <View style={{ }}>
+              <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
+              <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
+                <Text style={styles.LeftTextStatus}>{item.status}</Text>
+              </View>
+            </View>
+            {(isPending && !item.isFraud) &&
+              <View style={styles.RevertContainer}>
+                <CustomButton onPress={() => { props.onRevert(item.transId, 'commission') }} label={'Revert'} />
+              </View>}
+            <View style={styles.AmountContainer}>
+              <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
+              <Text style={styles.RightTextSubText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            </View>
           </View>
         </View>
       </CardView>

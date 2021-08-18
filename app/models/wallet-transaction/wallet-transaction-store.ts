@@ -156,7 +156,7 @@ const WalletTransactionModel = types
       const payload = {
         'txn_id': transactionId,
         'otp': otp,
-        'type': 'cash',
+        'type': transactionType || 'cash',
       }
       self.rootStore.OtpStore.setOtpError(false)
       self.isRevertWalletTransactionLoading = true
@@ -164,7 +164,8 @@ const WalletTransactionModel = types
       try {
         yield Api.revertWalletTransaction(payload)
         callback && callback()
-        yield fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
+        const tab = transactionType === 'commission' ? WalletTransactionTabs.commission : WalletTransactionTabs.withdrawal
+        yield fetchTransactions(screenId, tab)
         self.isRevertWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,

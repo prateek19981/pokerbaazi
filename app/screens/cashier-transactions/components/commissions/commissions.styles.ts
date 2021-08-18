@@ -81,4 +81,36 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  LeftTextStatusContainer: {
+    backgroundColor: colors.palette.green22,
+    marginTop: 8,
+    borderRadius: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+    // flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+  } as ViewStyle,
+
+  StatusContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  LeftTextStatus: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  AmountContainer: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  RevertContainer: {
+    justifyContent: 'center'
+  } as ViewStyle
 })
