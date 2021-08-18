@@ -388,7 +388,7 @@ export const INVALID_SIGNUP_CODE: Errs = Object.defineProperties({}, {
   },
   errMessage: {
     writable: false,
-    value: `Invalid sign-up code.`
+    value: `Invalid signup bonus. Please try again`
   }
 })
 

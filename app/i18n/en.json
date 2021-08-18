@@ -583,18 +583,18 @@
     "login": "Login",
     "termsAndCondition": "Terms and Conditions",
     "signUpCode": "Signup Code (Optional)",
-    "signUpCodeMessage": "Enter your signup code to earn bonus",
-    "haveSignUpCode": "Have a Signup Code?",
-    "signUpAndEarnBonus": "Signup and Earn Bonus",
+    "signUpCodeMessage": "Use a code to claim your special bonus",
+    "haveSignUpCode": "Got a Signup Code? Use it!",
+    "signUpAndEarnBonus": "Sign Up and Claim Your Bonus",
     "claimYourBonusOnRegistration": "Claim your bonus on registration"
   },
   "bonusModal": {
-    "verifyPanTitle":"Verify PAN Card to earn ",
+    "verifyPanTitle":"Verify PAN to claim ",
     "bonus":" __BONUS__ Bonus",
     "cashBonus":"__BONUS__ Real Cash Bonus ",
-    "verifyPan":"VERIFY PAN CARD AND EARN BONUS",
-    "willBeCredited":"will be credited to your PokerBaazi wallet on completion of PAN verification.",
-    "neverShow":"Never Show me again"
+    "verifyPan":"VERIFY PAN CARD DETAILS NOW",
+    "willBeCredited":"will be credited to your account on completion of your PAN Verification.",
+    "neverShow":"Don't show this again"
   },
   "cashier": {
     "title": "Cashier",
@@ -614,10 +614,11 @@
     "lockedAmount": "Locked Amount",
     "detail": "DETAIL",
     "bonus": "Bonus",
+    "claimYourBonus": "Claim Your Bonuses",
     "others": "Others",
     "note": "Note:",
-    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days.",
+    "expiryMessage": "PAN verification required. Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
-    "ftd": "First Deposit"
+    "ftd": "1st Deposit Bonus"
   }
 }

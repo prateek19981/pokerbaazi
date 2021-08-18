@@ -415,7 +415,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
     return (
       <>
-        <CashierSectionHeader title={translate('cashier.bonus')}/>
+        <CashierSectionHeader title={translate('cashier.claimYourBonus')}/>
         {
           pendingBonuses.map((bonusItem, index) =>
             <CardView style={styles.BonusCardView} key={`${bonusItem.title}-${index}`}>
