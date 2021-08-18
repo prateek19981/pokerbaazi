@@ -31,7 +31,11 @@ ReactScreens.enableScreens()
 
 const APP_VERSION_KEY = 'APP_VERSION'
 
-const App: React.FunctionComponent = observer(() => {
+interface AppProps {
+  UIApplicationLaunchOptionsRemoteNotificationKey
+}
+
+const App: React.FunctionComponent = observer((props: AppProps) => {
 
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
@@ -239,6 +243,11 @@ const App: React.FunctionComponent = observer(() => {
       // replace native splash screen with a custom one that we control. If we
       // don't do this, we won't be able to update initialization status label.
       setCanRenderApp(true)
+
+      // For handling CleverTap Notification when ios app is in killed state
+      if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
+        await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey, false)
+      }
 
     })()
   }, [])

@@ -4,7 +4,7 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 
 import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, trackScreenView } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -82,6 +82,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
+
+      const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
+
+      if (iosNotification) {
+        deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
+        Storage.remove('IOS_NOTIFICATION', false)
+      }
 
       CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
         try {
