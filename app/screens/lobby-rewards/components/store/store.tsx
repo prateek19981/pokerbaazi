@@ -31,7 +31,7 @@ const screenId = 'RewardsStore'
  */
 export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const [isScrollLoading, setIsScrollLoading] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const claimButtonRef = useRef<View>(null)
   const viewShotRef = useRef(null)
   const filterRef = useRef({ selectedFilter: 'all' }).current
@@ -39,10 +39,10 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   const { onClaim, activeTab, onRefresh, isRefreshing } = props
   const rootStore = useStores()
 
-  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenefitData } = rootStore.MyRewardStore
+  const { fetchRewardsStoreProducts, rewardsStoreProducts, totalRecords, fetchRewardsStoreCategories, rewardsStoreCategories, statusBenefitData, isStoreVisited } = rootStore.MyRewardStore
 
   useEffect(() => {
-    if (activeTab === TabNames.STORE && isLoading) {
+    if (activeTab === TabNames.STORE && !isStoreVisited) {
       (async () => {
         setIsLoading(true)
         await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0)
@@ -54,7 +54,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
 
   useEffect(() => {
     if (activeTab === TabNames.STORE && isRefreshing) {
-      onRefresh(() => fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0))
+      onRefresh(() => fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 0, isRefreshing))
     }
   }, [isRefreshing])
 
@@ -62,14 +62,14 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
     if (isScrollLoading || isRefreshing || isLoading) return
     if (totalRecords['totalStoreProducts'] > rewardsStoreProducts.length) {
       setIsScrollLoading(true)
-      await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 1)
+      await fetchRewardsStoreProducts(screenId, filterRef.selectedFilter, 1, true)
       setIsScrollLoading(false)
     }
   }
 
   const getDataFilter = async (selectedFilter) => {
     setIsLoading(true)
-    await fetchRewardsStoreProducts(screenId, selectedFilter, 0)
+    await fetchRewardsStoreProducts(screenId, selectedFilter, 0, true)
     filterRef.selectedFilter = selectedFilter
     setIsLoading(false)
   }
@@ -93,7 +93,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
   }).current
 
   const renderItem = useCallback(({ item }) => {
-    const claimButtonState = !(statusBenefitData && statusBenefitData.data && statusBenefitData.data.diamondBalance) ? item.diamondsRequired <= statusBenefitData.data.diamondBalance : false
+    const claimButtonState = !(statusBenefitData && statusBenefitData.data && statusBenefitData.data.diamondBalance ? item.diamondsRequired <= statusBenefitData.data.diamondBalance : false)
     return (
       <CaptureShot.ViewShot ref={viewShotRef} options={{ format: "jpg", quality: 0.9 }}>
         <CardView style={styles.CardViewContainer}>

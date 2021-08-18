@@ -31,15 +31,15 @@ const ITEM_HEIGHT = 406
 export const History: React.FunctionComponent<HistoryProps> = observer((props) => {
 
   const [isScrollLoading, setIsScrollLoading] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const rootStore = useStores()
 
   const { activeTab, isRefreshing, onRefresh } = props
-  const { fetchRewardsHistoryCategories, rewardsHistoryCategories, fetchRewardsHistoryTransactions, rewardsHistoryTransactions, totalRecords } = rootStore.MyRewardStore
+  const { fetchRewardsHistoryCategories, rewardsHistoryCategories, fetchRewardsHistoryTransactions, rewardsHistoryTransactions, totalRecords, isHistoryVisited } = rootStore.MyRewardStore
 
   useEffect(() => {
-    if (activeTab === TabNames.HISTORY && isLoading) {
+    if (activeTab === TabNames.HISTORY && !isHistoryVisited) {
       (async () => {
         setIsLoading(true)
         await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0)
@@ -51,7 +51,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
 
   useEffect(() => {
     if (activeTab === TabNames.HISTORY && isRefreshing) {
-      onRefresh(() => fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0))
+      onRefresh(() => fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 0, true))
     }
   }, [isRefreshing])
 
@@ -59,14 +59,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     if (isScrollLoading || isRefreshing || isLoading) return
     if (totalRecords['totalHistoryTransactions'] > rewardsHistoryTransactions.length) {
       setIsScrollLoading(true)
-      await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 1)
+      await fetchRewardsHistoryTransactions(screenId, filterRef.selectedFilter, 1, true)
       setIsScrollLoading(false)
     }
   }
 
   const getDataFilter = async (selectedFilter) => {
     setIsLoading(true)
-    await fetchRewardsHistoryTransactions(screenId, selectedFilter, 0)
+    await fetchRewardsHistoryTransactions(screenId, selectedFilter, 0, true)
     filterRef.selectedFilter = selectedFilter
     setIsLoading(false)
   }

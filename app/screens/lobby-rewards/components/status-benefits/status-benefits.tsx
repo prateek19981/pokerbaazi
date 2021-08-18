@@ -49,21 +49,21 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   const screenId = 'BaaziRewards'
   const store = useStores()
 
-  const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts, rewardDiamondBalance } = store.MyRewardStore
+  const { fetchRewardsStatusBenefitData, statusBenefitData, fetchRewardsExclusiveProductData, exclusiveProducts, rewardDiamondBalance, isStatusBenefitVisited } = store.MyRewardStore
 
   const [powerUpData, setPowerUpData] = useState({})
   const [membershipInfo, setMembershipInfo] = useState({})
   const [maintenanceInfo, setMaintenanceInfo] = useState({})
   const [nextLevelInfo, setNextLevelInfo] = useState({})
   const [exclusiveBenefits, setExclusiveBenefits] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [rewardsFeatureProduct, setRewardsFeatureProduct] = useState([])
   const [weeklyBonus, setWeeklyBonus] = useState({})
   const [tournamentDetail, setTournamentDetail] = useState({})
 
   const getStatusBenefitData = async () => {
-    await fetchRewardsStatusBenefitData(screenId)
-    await fetchRewardsExclusiveProductData(screenId)
+    await fetchRewardsStatusBenefitData(screenId, isRefreshing)
+    await fetchRewardsExclusiveProductData(screenId, isRefreshing)
   }
 
   const getData = async() => {
@@ -77,7 +77,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }, [])
 
   useEffect(() => {
-    if (activeTab === TabNames.STATUS && isLoading) {
+    if (activeTab === TabNames.STATUS && !isStatusBenefitVisited) {
       (async () => {
         await getData()
       })()

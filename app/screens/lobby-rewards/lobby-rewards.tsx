@@ -207,6 +207,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
               setActiveTab={(tab) => setActiveTab(tab)}
               headerCarouselBenefits={headerCarouselBenefits}
               setActiveOffsetCard ={(offset) => setActiveOffsetCard(offset)}
+              activeTab={activeTab}
             />
             <View style={styles.NavigationContainer}>
               <LobbyRewardsTopNavigator {...props}
@@ -215,7 +216,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
               />
             </View>
             {
-              renderTabComponents()
+              tabs[activeTab].component
             }
           </ScrollView>
       }

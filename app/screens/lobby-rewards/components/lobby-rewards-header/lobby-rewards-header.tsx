@@ -27,11 +27,12 @@ export interface LobbyRewardsHeaderProps {
   setActiveTab: (tab) => void
   headerCarouselBenefits: any,
   setActiveOffsetCard: (offset) => void,
+  activeTab: any
 }
 
 export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps> = observer((props) => {
 
-  const { balance, setActiveTab, headerCarouselBenefits, setActiveOffsetCard } = props
+  const { balance, setActiveTab, headerCarouselBenefits, setActiveOffsetCard, activeTab } = props
   const navigation = useNavigation()
   const store = useStores()
   const isFocused = useIsFocused()
@@ -75,8 +76,15 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
     }
   }, [headerCarouselBenefits])
 
+  const handleCarouselTabClick = async(item) => {
+    if (activeTab !== TabNames.STATUS) {
+      await setActiveTab(TabNames.STATUS)
+    }
+    setActiveOffsetCard(Object.prototype.hasOwnProperty.call(tabsIndexMapping, item.iconName) ? tabsIndexMapping[item.iconName] : 0)
+  }
+
   const renderTinyItem = ({ item }) => {
-    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => setActiveOffsetCard(Object.prototype.hasOwnProperty.call(tabsIndexMapping, item.iconName) ? tabsIndexMapping[item.iconName] : 0)}>
+    return <CardView style={styles.CardContainer} isTouchable={true} onPress={() => handleCarouselTabClick(item)}>
       <View style={styles.IconContainer}>
         <CustomImage source={{ uri: item.icon }} style={item.title === 'Monthly Diamonds' ? styles.CarouselImage1 : styles.CarouselImage2} />
       </View>

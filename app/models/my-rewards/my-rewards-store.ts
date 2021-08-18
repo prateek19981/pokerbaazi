@@ -44,7 +44,10 @@ export const MyRewardsModel = types
     isUserEligible: true,
     powerUpModalState: false,
     powerUpClaimedCount: 0,
-    powerUpExpiry: moment()
+    powerUpExpiry: moment(),
+    isStatusBenefitVisited: false,
+    isStoreVisited: false,
+    isHistoryVisited: false,
   }))
   .actions((self) => ({
     openSuccessModal: (screenId: string, message: string) => {
@@ -76,29 +79,32 @@ export const MyRewardsModel = types
 
   }))
   .actions((self) => ({
-    fetchRewardsStatusBenefitData: flow(function*(screenId: string) {
-      try {
-        const resp = yield Api.getMyRewardStatusBenefitData()
-        const data = getDeepClone(resp.msg.response)
-        self.statusBenefitData = data
-        const { diamondBalance, powerUps } = data.data
-        self.rewardDiamondBalance = diamondBalance
-        self.isUserEligible = true
-        self.powerUpClaimedCount = powerUps?.powerUpUsed
-        self.powerUpExpiry = powerUps?.lastPowerUpEndTime
-      }
-      catch (error) {
-        Sentry.log(`Fetch rewards status benefits data: ${error}`)
-        if (error.code === 422137) {
-          self.isUserEligible = false
+    fetchRewardsStatusBenefitData: flow(function*(screenId: string, pullRefresh: boolean) {
+      if (!self.isStatusBenefitVisited || pullRefresh) {
+        try {
+          const resp = yield Api.getMyRewardStatusBenefitData()
+          const data = getDeepClone(resp.msg.response)
+          self.statusBenefitData = data
+          const { diamondBalance, powerUps } = data.data
+          self.rewardDiamondBalance = diamondBalance
+          self.isUserEligible = true
+          self.powerUpClaimedCount = powerUps?.powerUpUsed
+          self.powerUpExpiry = powerUps?.lastPowerUpEndTime
+          self.isStatusBenefitVisited = true
         }
-        else {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getStatusBenefitsDataFailed',
+        catch (error) {
+          Sentry.log(`Fetch rewards status benefits data: ${error}`)
+          if (error.code === 422137) {
+            self.isUserEligible = false
           }
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          else {
+            const snackbarData = {
+              id: screenId,
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.getStatusBenefitsDataFailed',
+            }
+            self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          }
         }
       }
     }),
@@ -126,25 +132,27 @@ export const MyRewardsModel = types
       self.powerUpModalState = state
     }),
 
-    fetchRewardsExclusiveProductData: flow(function*(screenId: string) {
-      try {
-        const resp = yield Api.getMyRewardsExclusiveProducts()
-        const data = getDeepClone(resp.msg.response)
-        self.exclusiveProducts = data
-        self.isUserEligible = true
-      }
-      catch (error) {
-        Sentry.log(`Fetch rewards exclusive product data: ${error}`)
-        if (error.code === 422137) {
-          self.isUserEligible = false
+    fetchRewardsExclusiveProductData: flow(function*(screenId: string, pullRefresh: boolean) {
+      if (!self.isStatusBenefitVisited || pullRefresh) {
+        try {
+          const resp = yield Api.getMyRewardsExclusiveProducts()
+          const data = getDeepClone(resp.msg.response)
+          self.exclusiveProducts = data
+          self.isUserEligible = true
         }
-        else {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getStatusBenefitsDataFailed',
+        catch (error) {
+          Sentry.log(`Fetch rewards exclusive product data: ${error}`)
+          if (error.code === 422137) {
+            self.isUserEligible = false
           }
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          else {
+            const snackbarData = {
+              id: screenId,
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.getStatusBenefitsDataFailed',
+            }
+            self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          }
         }
       }
     }),
@@ -157,44 +165,50 @@ export const MyRewardsModel = types
       self.statusBenefitData = {}
     }),
 
-    fetchRewardsStoreCategories: flow(function*(screenId: string) {
-      try {
-        const resp = yield Api.getMyRewardsStoreCategories()
-        self.rewardsStoreCategories = resp.msg.categoriesList
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStoreDetailsFailed',
+    fetchRewardsStoreCategories: flow(function*(screenId: string, pullRefresh: boolean) {
+      if (!self.isStoreVisited || pullRefresh) {
+        try {
+          const resp = yield Api.getMyRewardsStoreCategories()
+          self.rewardsStoreCategories = resp.msg.categoriesList
+          self.isStoreVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getStoreDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards store categories: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        Sentry.log(`Fetch rewards store categories: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
 
-    fetchRewardsStoreProducts: flow(function*(screenId: string, filter: string, offset: number) {
-      try {
-        if (offset === 0) {
-          self.offset['storeProducts'] = offset
-        } else {
-          self.offset['storeProducts'] = self.offset['storeProducts'] + offset
+    fetchRewardsStoreProducts: flow(function*(screenId: string, filter: string, offset: number, pullRefresh: boolean) {
+      if (!self.isStoreVisited || pullRefresh) {
+        try {
+          if (offset === 0) {
+            self.offset['storeProducts'] = offset
+          } else {
+            self.offset['storeProducts'] = self.offset['storeProducts'] + offset
+          }
+          const params = [
+            { key: 'category_key', value: filter },
+            { key: 'offset', value: self.offset['storeProducts'] },
+            { key: 'limit', value: 10 },
+          ]
+          const resp = yield Api.getMyRewardsStoreProducts(params)
+          self.rewardsStoreProducts = resp.msg.productsList
+          self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
+          self.isStoreVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getStoreDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards store products: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        const params = [
-          { key: 'category_key', value: filter },
-          { key: 'offset', value: self.offset['storeProducts'] },
-          { key: 'limit', value: 10 },
-        ]
-        const resp = yield Api.getMyRewardsStoreProducts(params)
-        self.rewardsStoreProducts = resp.msg.productsList
-        self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStoreDetailsFailed',
-        }
-        Sentry.log(`Fetch rewards store products: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
 
@@ -312,44 +326,50 @@ export const MyRewardsModel = types
       }
     }),
 
-    fetchRewardsHistoryTransactions: flow(function*(screenId: string, filter: string, offset: number) {
-      try {
-        if (offset === 0) {
-          self.offset['historyTransactions'] = offset
-        } else {
-          self.offset['historyTransactions'] = self.offset['historyTransactions'] + offset
+    fetchRewardsHistoryTransactions: flow(function*(screenId: string, filter: string, offset: number, pullRefresh: boolean) {
+      if (!self.isHistoryVisited || pullRefresh) {
+        try {
+          if (offset === 0) {
+            self.offset['historyTransactions'] = offset
+          } else {
+            self.offset['historyTransactions'] = self.offset['historyTransactions'] + offset
+          }
+          const params = [
+            { key: 'txn_type', value: filter },
+            { key: 'offset', value: self.offset['historyTransactions'] },
+            { key: 'limit', value: 10 },
+          ]
+          const resp = yield Api.getMyRewardsHistoryTransactions(params)
+          self.rewardsHistoryTransactions = resp.msg.transactionsList
+          self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
+          self.isHistoryVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getHistoryDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards history transactions: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        const params = [
-          { key: 'txn_type', value: filter },
-          { key: 'offset', value: self.offset['historyTransactions'] },
-          { key: 'limit', value: 10 },
-        ]
-        const resp = yield Api.getMyRewardsHistoryTransactions(params)
-        self.rewardsHistoryTransactions = resp.msg.transactionsList
-        self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getHistoryDetailsFailed',
-        }
-        Sentry.log(`Fetch rewards history transactions: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
 
-    fetchRewardsHistoryCategories: flow(function*(screenId: string) {
-      try {
-        const resp = yield Api.getMyRewardsHistoryCategories()
-        self.rewardsHistoryCategories = resp.msg.categoriesList
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getHistoryDetailsFailed',
+    fetchRewardsHistoryCategories: flow(function*(screenId: string, pullRefresh: boolean) {
+      if (!self.isHistoryVisited || pullRefresh) {
+        try {
+          const resp = yield Api.getMyRewardsHistoryCategories()
+          self.rewardsHistoryCategories = resp.msg.categoriesList
+          self.isHistoryVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getHistoryDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards history categories: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
-        Sentry.log(`Fetch rewards history categories: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
   }))
