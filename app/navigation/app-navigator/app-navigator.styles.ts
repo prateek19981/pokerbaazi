@@ -24,7 +24,7 @@ export const fadeModalConfig: NativeStackNavigationOptions = {
   stackAnimation: 'none',
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-  headerShown: Device.isIOS ? undefined : false
+  headerShown: false
 }
 
 export const drawerStyle: StyleProp<ViewStyle> = {
