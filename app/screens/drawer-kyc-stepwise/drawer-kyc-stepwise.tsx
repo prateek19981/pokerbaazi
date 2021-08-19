@@ -7,6 +7,7 @@ import { LoadProgress, ScreenHeader } from '@components'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
+import { Device } from '@utils'
 
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
@@ -74,7 +75,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
       const status = getTitleStatusText(documentStatus)
       return `PAN - ${status}`
     } else {
-      const status = getTitleStatusText(kycRemainingSteps.kycStepStatus)
+      const status = kycRemainingSteps.kycStepStatus === KycDocStatus.KYC_NOT_STARTED ? 'Not started' : getTitleStatusText(kycRemainingSteps.kycStepStatus)
       return `KYC - ${status}`
     }
   }
@@ -95,7 +96,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
               config={kycInfo}
             />
           )}
-          <ScrollView contentContainerStyle={styles.Container}>
+          <ScrollView contentContainerStyle={[styles.Container, { height: Device.screenHeight - (!kycType ? 0 : 220) }]}>
             {getComponents(currentIndex)}
           </ScrollView>
         </View>

@@ -7,8 +7,9 @@ import { ImagePicker } from '../image-picker/image-picker'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import {
+  AddressButtonAndErrorText,
   formErrors,
-  formReducer, KycDocStatus, KycScreenComponentKey,
+  formReducer, KycDocStatus, KycScreenComponentKey, PanButtonAndErrorText,
   panCardDefaultForm,
   panNumberConstraints,
   uploadDocConstraints,
@@ -129,6 +130,8 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     }
   }
 
+  const { buttonText, errorText } = PanButtonAndErrorText(documentStatus)
+
   const SuccessScreen = () => {
     return (
       <SuccessInfo
@@ -179,9 +182,12 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
               />
             </View>
             <View style={styles.VerificationButtonContainer}>
-              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              {!documentComment
+                ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
+                : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+              }
               <Button
-                title='SUBMIT'
+                title={buttonText}
                 type='solid'
                 raised={true}
                 disabled={

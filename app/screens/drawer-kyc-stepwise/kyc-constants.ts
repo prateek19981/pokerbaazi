@@ -19,10 +19,62 @@ export enum KycScreenComponentKey {
 }
 
 export enum KycDocStatus {
+  KYC_NOT_STARTED = 'not started',
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
   FAILED = 'failed',
   PENDING = 'review'
+}
+
+export const PanButtonAndErrorText = (status) => {
+  switch (status) {
+    case KycDocStatus.FAILED: return {
+      buttonText: 'Retry Pan Card Verification',
+      errorText: ''
+    }
+    case KycDocStatus.PENDING: return {
+      buttonText: 'Retry Pan Card Verification',
+      errorText: 'Your PAN verification is in-process.'
+    }
+    default: return {
+      buttonText: 'Submit PAN',
+      errorText: ''
+    }
+  }
+}
+
+export const AddressButtonAndErrorText = (status) => {
+  switch (status) {
+    case KycDocStatus.FAILED: return {
+      buttonText: 'Retry Address Verification',
+      errorText: ''
+    }
+    case KycDocStatus.PENDING: return {
+      buttonText: 'Retry Address Verification',
+      errorText: 'Your address verification is in-process.'
+    }
+    default: return {
+      buttonText: 'Submit Address proof',
+      errorText: ''
+    }
+  }
+}
+
+export const BankButtonAndErrorText = (status) => {
+  switch (status) {
+    case KycDocStatus.FAILED: return {
+      buttonText: 'Retry Bank Verification',
+      errorText: ''
+    }
+    case KycDocStatus.PENDING: return {
+      buttonText: 'Retry Bank Verification',
+      errorText: 'Your bank details are being verified.'
+    }
+    default: return {
+      buttonText: 'Verify Bank Details',
+      errorText: ''
+    }
+  }
 }
 
 export const addressDefaultForm = {
