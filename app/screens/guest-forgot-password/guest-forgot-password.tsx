@@ -8,6 +8,7 @@ import { Device, validate } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './guest-forgot-password.styles'
+import { config } from '@config'
 
 const usernamePasswordConstraints = {
   emailUsername: {
