@@ -26,6 +26,7 @@ const CashierStore = types.model('CashierStore')
     isClaimingPracticeChips: false,
     isBalanceInitiallyFetched: false,
     showBonusModal: false,
+    showRedeemBonusModal: false,
     signUpBonusAmount: 0,
     signUpBonusType: '',
     pendingBonuses: [],
@@ -43,6 +44,14 @@ const CashierStore = types.model('CashierStore')
       self.minimumDeposit = +balances.real.minimum_deposit
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
+    },
+
+    setRedeemBonusAmount: (amount = 0) => {
+      self.signUpBonusAmount = amount
+    },
+
+    setRedeemBonusModal: (value: boolean) => {
+      self.showRedeemBonusModal = value
     },
 
     setShowBonusModal: (value: boolean) => {

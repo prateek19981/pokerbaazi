@@ -19,10 +19,14 @@ export const BonusModal: FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { showBonusModal, neverShowBonusModal, signUpBonusAmount } = store.CashierStore
+  const { showBonusModal, neverShowBonusModal, signUpBonusAmount, showRedeemBonusModal } = store.CashierStore
 
   const closeBannerModal = useRef(() => {
-    store.CashierStore.setShowBonusModal(false)
+    if (store.CashierStore.showRedeemBonusModal) {
+      store.CashierStore.setRedeemBonusModal(false)
+    } else {
+      store.CashierStore.setShowBonusModal(false)
+    }
     trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
@@ -39,7 +43,7 @@ export const BonusModal: FunctionComponent = observer(() => {
       showHeader={false}
       animationOffset={-350}
       containerStyle={styles.Modal}
-      isVisible={showBonusModal}
+      isVisible={showBonusModal || showRedeemBonusModal}
     >
       <View style={styles.Container}>
         <View style={styles.DragButton}/>
@@ -57,13 +61,15 @@ export const BonusModal: FunctionComponent = observer(() => {
               {translate('bonusModal.willBeCredited')}
             </Text>
 
-            <CheckBox
-              checked={neverShowBonusModal}
-              title={translate('bonusModal.neverShow')}
-              textStyle={styles.CheckBoxText}
-              containerStyle={styles.CheckBoxContainer}
-              onPress={store.CashierStore.toggleNeverShowBonusModal}
-            />
+            {!showRedeemBonusModal && (
+              <CheckBox
+                checked={neverShowBonusModal}
+                title={translate('bonusModal.neverShow')}
+                textStyle={styles.CheckBoxText}
+                containerStyle={styles.CheckBoxContainer}
+                onPress={store.CashierStore.toggleNeverShowBonusModal}
+              />
+            )}
 
           </View>
         </View>

@@ -69,6 +69,8 @@ const getTitle = (bonusType) => {
       return translate('cashier.ftd')
     case 'signup':
       return translate('cashier.signup')
+    case 'voucher':
+      return translate('cashier.voucher')
     default:
       return translate('cashier.bonus')
   }
@@ -239,6 +241,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         break
       case 'signup':
         openDialog('accountApi.signupHeader', 'accountApi.signupMessage')
+        break
+      case 'voucher':
+        openDialog('accountApi.voucherHeader', 'accountApi.voucherMessage')
         break
     }
   }
@@ -431,7 +436,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 actionButtonLabel={translate('cashier.claim')}
                 value={`${bonusItem.amount} ${bonusItem.amountType}`}
                 isRealMoney={false}
-                onInfoIconPress={onPendingBonusInfoIconPress}
+                onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
                 onActionButtonPress={onBonusItemClaimPress}
                 expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
                 note={translate('cashier.panVerificationRequired')}

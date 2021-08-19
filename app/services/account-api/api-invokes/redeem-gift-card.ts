@@ -31,6 +31,7 @@ export class RedeemGiftCard implements BaseApiHandler {
             startDate: ticket.start_date,
           }
         }) || [],
+      bonusStatus: data.bonus_status
     }
   };
 }

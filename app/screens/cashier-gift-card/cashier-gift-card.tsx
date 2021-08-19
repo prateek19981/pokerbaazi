@@ -25,14 +25,20 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
     redeemCardErrorMsg,
     reset
   } = store.RedeemGiftCardStore
+  const { setRedeemBonusModal, setRedeemBonusAmount } = store.CashierStore
   const [cardNo, setCardNo] = useState('')
   const navigation = useNavigation()
   useEffect(() => {
     if (redeemedGiftCard) {
-      navigation.navigate('CashierGiftCardStatus', {
-        msg: `Your wallet has been credited with ${redeemedGiftCard.bonusAmount} RCB. Check your Cashier page for more info`,
-        status: 'success',
-      })
+      if ((redeemedGiftCard?.bonusStatus || '').toLowerCase() !== 'pending') {
+        navigation.navigate('CashierGiftCardStatus', {
+          msg: `Your wallet has been credited with ${redeemedGiftCard.bonusAmount} RCB. Check your Cashier page for more info`,
+          status: 'success',
+        })
+      } else {
+        setRedeemBonusAmount(redeemedGiftCard.bonusAmount)
+        setRedeemBonusModal(true)
+      }
     }
     if (redeemCardErrorMsg) {
       navigation.navigate('CashierGiftCardStatus', {

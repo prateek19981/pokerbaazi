@@ -17,8 +17,9 @@ import {
 import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
 import { Device, validate } from '@utils'
 import {
+  AddressButtonAndErrorText,
   addressDefaultForm,
-  addressValidationConstraints,
+  addressValidationConstraints, BankButtonAndErrorText,
   formErrors,
   formReducer, KycDocStatus, KycScreenComponentKey,
   uploadDocConstraints,
@@ -254,6 +255,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const pickerText = pickerItems.filter((item) => item?.value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
+  const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
+
   const getImageSupportedNote = () => {
     const validFormats = [...uploadDocConstraints.validFormats]
     const validFormatsLength = validFormats.length
@@ -394,9 +397,12 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               {getImageSupportedNote()}
             </Animated.View>
             <View style={styles.VerificationButtonContainer}>
-              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              {!documentComment
+                ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
+                : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+              }
               <Button
-                title="SUBMIT"
+                title={buttonText}
                 type="solid"
                 raised={true}
                 disabled={

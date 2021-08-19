@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ErrorCommentText: {
-    textAlign: 'left',
+    textAlign: 'center',
     fontSize: 10,
     color: colors.palette.redD5,
     fontFamily: fonts.regular,

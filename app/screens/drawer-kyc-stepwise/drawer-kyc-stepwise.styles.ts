@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    minHeight: Device.screenHeight - 220
   } as ViewStyle,
 
   AbsoluteLoader: {

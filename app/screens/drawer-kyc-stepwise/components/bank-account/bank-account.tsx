@@ -5,7 +5,7 @@ import { styles } from './bank-account.styles'
 import { BetterInput, Button, CardView } from '@components'
 import {
   bankAccountConstraints,
-  bankAccountDefaultForm,
+  bankAccountDefaultForm, BankButtonAndErrorText,
   formReducer,
   KycDocStatus,
   KycScreenComponentKey,
@@ -98,6 +98,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     )
   }
 
+  const { buttonText, errorText } = BankButtonAndErrorText(documentStatus)
+
   return (
     <View style={styles.Container}>
       <View style={styles.Container}>
@@ -163,9 +165,12 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
             </View>
 
             <View style={styles.SubmitButtonContainer}>
-              {!!documentComment && <Text style={styles.ErrorCommentText}>{documentComment}</Text>}
+              {!documentComment
+                ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
+                : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+              }
               <Button
-                title='SUBMIT'
+                title={buttonText}
                 type='solid'
                 raised={true}
                 disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}
