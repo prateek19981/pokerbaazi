@@ -232,8 +232,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const onPendingBonusInfoIconPress = () => {
-    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage')
+  const onPendingBonusInfoIconPress = (bonusType) => {
+    switch (bonusType) {
+      case 'ftd':
+        openDialog('accountApi.ftdHeader', 'accountApi.ftdMessage')
+        break
+      case 'signup':
+        openDialog('accountApi.signupHeader', 'accountApi.signupMessage')
+        break
+    }
   }
   const onBonusItemClaimPress = () => {
     navigation.navigate('DrawerKycStepwise', { kycType: 'PAN' })

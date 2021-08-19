@@ -643,8 +643,8 @@ export class Api {
   /**
    * to claim practice chips
    */
-  static async getPendingBonus(): Promise<Types.APIResult> {
-    return new GetPendingBonus().invoke()
+  static async getPendingBonus(payload): Promise<Types.APIResult> {
+    return new GetPendingBonus().invoke(payload)
   }
 
   /**

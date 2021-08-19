@@ -28,7 +28,8 @@ const CashierStore = types.model('CashierStore')
     showBonusModal: false,
     signUpBonusAmount: 0,
     signUpBonusType: '',
-    pendingBonuses: []
+    pendingBonuses: [],
+    totalBonusAmount: 0
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -100,13 +101,18 @@ const CashierStore = types.model('CashierStore')
       }
     }),
 
-    getPendingBonus: flow(function*(isInit = false) {
+    getPendingBonus: flow(function*(isInit = false, txnStatusType = 'pending', bonusType = 'all') {
       try {
-        const { msg } = yield Api.getPendingBonus()
+        const payload = [
+          { key: 'bonus_type', value: bonusType },
+          { key: 'txn_status_type', value: txnStatusType }
+        ]
+        const { msg } = yield Api.getPendingBonus(payload)
         if (msg) {
           self.signUpBonusAmount = msg.signUpBonusAmount || 0
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
+          self.totalBonusAmount = msg.totalBonusAmount || 0
           isInit && self.setShowBonusModal(msg.showBonusModal || false)
         }
       } catch (error) {

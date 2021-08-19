@@ -2,6 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
+import { getQueryString } from '@utils'
 
 export class GetPendingBonus implements BaseApiHandler {
 
@@ -11,6 +12,7 @@ export class GetPendingBonus implements BaseApiHandler {
     let showBonusModal = false
     let signUpBonusAmount = 0
     let signUpBonusType = ''
+    let totalBonusAmount = 0
 
     const pendingBonuses = data?.map((bonusItem) => {
 
@@ -19,6 +21,8 @@ export class GetPendingBonus implements BaseApiHandler {
         signUpBonusAmount = bonusItem.benefits.amount || 0
         signUpBonusType = bonusItem.benefits.balance_type || ''
       }
+
+      totalBonusAmount += bonusItem.benefits.amount || 0
 
       return {
         id: bonusItem.txn_id,
@@ -33,15 +37,16 @@ export class GetPendingBonus implements BaseApiHandler {
         })) || []
       }
     })
-    return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType }
+    return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount }
   }
 
   /**
    * Function to invoke PUT account-api-invokes to put practice chips
    */
-  async invoke(): Promise<APIResult> {
+  async invoke(payload): Promise<APIResult> {
+    const queryParams = getQueryString(payload)
     const result = await ApiService.getInstance().get(
-      API_PATH.PENDING_BONUS, { transformResponse: this.transformResponse })
+      `${API_PATH.PENDING_BONUS}?${queryParams}`, { transformResponse: this.transformResponse })
     const { data = {}, kind = '' } = result
 
     if (kind === API_OK) {

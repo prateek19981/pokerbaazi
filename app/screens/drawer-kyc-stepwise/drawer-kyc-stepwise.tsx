@@ -56,7 +56,27 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const getComponents = (currentIndex) => {
     const key = Object.entries(KycScreenOrder).filter(([key, index]) => index === currentIndex)[0][0]
     const Component = ScreenComponent[key]
-    return <Component/>
+    return <Component isSelectedKycType={key === kycType} />
+  }
+
+  const getTitleStatusText = (status) => {
+    switch (status) {
+      case KycDocStatus.SUCCESS: return 'Verified'
+      case KycDocStatus.FAILED: return 'Failed'
+      case KycDocStatus.PENDING: return 'Pending'
+      default: return 'Pending'
+    }
+  }
+
+  const getTitleText = () => {
+    if (kycType === KycScreenComponentKey.PAN) {
+      const { documentStatus } = kycInfo[KycScreenComponentKey.PAN]
+      const status = getTitleStatusText(documentStatus)
+      return `PAN - ${status}`
+    } else {
+      const status = getTitleStatusText(kycRemainingSteps.kycStepStatus)
+      return `KYC - ${status}`
+    }
   }
 
   const getTitleStatusText = (status) => {

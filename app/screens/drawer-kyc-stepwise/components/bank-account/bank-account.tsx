@@ -18,7 +18,9 @@ import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 
 const screenId = 'KycBankAccount'
-interface BankAccountProps {}
+interface BankAccountProps {
+  isSelectedKycType?: boolean
+}
 
 export const BankAccount: React.FunctionComponent<BankAccountProps> = observer(() => {
   const rootStore = useStores()

@@ -30,7 +30,9 @@ import moment from 'moment'
 import { config } from '@config'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 
-interface AddressProofProps {}
+interface AddressProofProps {
+  isSelectedKycType?: boolean
+}
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }
 const screenId = 'KycAddressProof'

@@ -17,12 +17,17 @@ import PanCardIcon from '../../../drawer-kyc-pb/components/pan/assets/pan-card.s
 import { validate } from '@utils'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'KycPanCard'
-interface PanCardProps {}
+interface PanCardProps {
+  isSelectedKycType?: boolean
+}
 
-export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
+export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) => {
+  const { isSelectedKycType = false } = props || {}
   const rootStore = useStores()
+  const navigation = useNavigation()
   const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps } = rootStore.UserStore
   const { documentStatus, documentNumber, documentComment } = kycInfo[KycScreenComponentKey.PAN]
 
@@ -107,6 +112,9 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer(() => {
     if (success) {
       await getKycRemainingSteps(screenId)
       resetForm()
+      if (isSelectedKycType) {
+        navigation.navigate('PanVerifySuccessBonus')
+      }
     }
     setIsLoading(false)
   }

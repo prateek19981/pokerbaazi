@@ -239,7 +239,11 @@
     "unableToInitiateKyc": "Unable to initiate KYC. Please try again or contact support",
     "addressAlreadyVerified": "Your DOCUMENT is already verified.",
     "invalidKycDocSubType": "The selected documentation  type is invalid.",
-    "bankAlreadyVerified": "Your bank is already verified"
+    "bankAlreadyVerified": "Your bank is already verified",
+    "ftdHeader": "First Deposit Bonus",
+    "ftdMessage": "The first deposit made by a player marks a significant milestone in their poker journey. We give you a bonus to make it even more memorable.",
+    "signupHeader": "Signup Bonus",
+    "signupMessage": "A joining bonus so you can kickstart your journey at the PokerBaazi felts with the game variants and formats of your choice."
   },
 
   "authApi": {
