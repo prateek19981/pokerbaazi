@@ -45,7 +45,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const store = useStores()
 
   const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
-  const CardsData = Device.isFree ? store.AppStaticConfigStore.mainBanners.filter(item => item.free) : store.AppStaticConfigStore.mainBanners.filter(item => !item.free)
+  const CardsData = store.AppStaticConfigStore.mainBanners
   const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
