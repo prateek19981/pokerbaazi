@@ -1,4 +1,4 @@
-import React, { useReducer, useState } from 'react'
+import React, { useEffect, useReducer, useState } from 'react'
 import { Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './pan-card.styles'
@@ -38,6 +38,12 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, panCardDefaultForm)
+
+  useEffect(() => {
+    if (isSelectedKycType && documentStatus === KycDocStatus.SUCCESS) {
+      navigation.navigate('PanVerifySuccessBonus')
+    }
+  }, [documentStatus])
 
   const hasValidValues = () => {
     let isValid = true
@@ -113,9 +119,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     if (success) {
       await getKycRemainingSteps(screenId)
       resetForm()
-      if (isSelectedKycType) {
-        navigation.navigate('PanVerifySuccessBonus')
-      }
     }
     setIsLoading(false)
   }
