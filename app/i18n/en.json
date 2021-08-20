@@ -596,10 +596,10 @@
   },
   "bonusModal": {
     "verifyPanTitle":"Verify PAN to claim ",
-    "bonus":" __BONUS__ Bonus",
+    "bonus":" __BONUS__ & play",
     "cashBonus":"__BONUS__ Real Cash Bonus ",
-    "verifyPan":"VERIFY PAN CARD DETAILS NOW",
-    "willBeCredited":"will be credited to your account on completion of your PAN Verification.",
+    "verifyPan":"VERIFY PAN & START PLAYING NOW",
+    "willBeCredited":"will be credited to your account on completion of your PAN Verification",
     "neverShow":"Don't show this again"
   },
   "cashier": {

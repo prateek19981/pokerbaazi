@@ -47,6 +47,9 @@ const Messages = {
   '401009': {
     message: 'Only 2 signups allowed in a device every 24 hours',
   },
+  '422005': {
+    message: 'Invalid signup bonus. Please try again',
+  },
 }
 
 export function getMessage(apiError): string {
