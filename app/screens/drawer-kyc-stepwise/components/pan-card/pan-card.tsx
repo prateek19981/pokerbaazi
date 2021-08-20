@@ -39,11 +39,11 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, panCardDefaultForm)
 
-  useEffect(() => {
+  const goToPanVerifiedScreen = () => {
     if (isSelectedKycType && documentStatus === KycDocStatus.SUCCESS) {
       navigation.navigate('PanVerifySuccessBonus')
     }
-  }, [documentStatus])
+  }
 
   const hasValidValues = () => {
     let isValid = true
@@ -119,6 +119,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     await getKycRemainingSteps(screenId)
     if (success) {
       resetForm()
+      goToPanVerifiedScreen()
     }
     setIsLoading(false)
   }
