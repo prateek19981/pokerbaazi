@@ -10,9 +10,9 @@ const HandSummaryListItem = types.model('HandSummaryListItem', {
   position: types.string,
   username: types.string,
   winLoss: types.string,
-  winType: types.string,
+  winType: types.maybeNull(types.string),
   isMuckEnabled: types.boolean,
-  round: types.number
+  round: types.maybeNull(types.number)
 })
 
 const usersActionItem = types.model('usersAction', {
