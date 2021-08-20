@@ -87,8 +87,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
-  const { passwordStatus } = store.ChangePasswordStore
-  const { personalInformation, kycRemainingSteps } = store.UserStore
 
   const {
     isPracticeChipsClaimed,
@@ -99,17 +97,22 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     commission,
     practiceChips,
     pendingBonuses,
+    kyc,
+    passwordStatus,
+    personalInfo
     /* rewardPoints */
   } = store.CashierStore
+
+  const { activeMethod = "", kycRemainingStep = 4 } = kyc
+  const { firstName = '', lastName = '' } = personalInfo
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
     loaderSetter(true)
 
-    !isRefreshing && (await store.ChangePasswordStore.getPasswordStatus(screenId))
+    await store.CashierStore.getCashierRelatedData()
+
     await store.CashierStore.getCashierData(screenId, true)
-    await store.UserStore.getKycRemainingSteps(screenId)
-    await store.UserStore.getProfileDetails(screenId, ['personal_info'])
     store.CashierStore.getPendingBonus(false)
 
     loaderSetter(false)
@@ -181,21 +184,21 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }, [])
 
   const onNavigation = () => {
-    if (kycRemainingSteps.kycRemainingStep === 4) {
+    if (kycRemainingStep === 4) {
       navigation.navigate('CashierVerifyAccount')
     } else {
-      if (kycRemainingSteps.activeMethod === 'invoid') {
+      if (activeMethod === 'invoid') {
         navigation.navigate('DrawerKyc')
-      } else if (kycRemainingSteps.activeMethod === 'manual') {
+      } else if (activeMethod === 'manual') {
         navigation.navigate('DrawerKycPb')
-      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
+      } else if (activeMethod === 'invoid-stepwise') {
         navigation.navigate('DrawerKycStepwise')
       }
     }
   }
 
   const onWithdrawPress = (isCommission = false) => {
-    if (!kycRemainingSteps.kycRemainingStep) {
+    if (!kycRemainingStep) {
       if (isCommission) {
         navigation.navigate('CashierCommission')
       } else {
@@ -227,7 +230,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCashPress = () => {
-    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+    if (firstName && firstName !== 'none') {
       navigation.navigate('CashierAddCash')
     } else {
       navigation.navigate('CashierAddName')
@@ -272,7 +275,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </TouchableOpacity>
                 {
-                  !!kycRemainingSteps.kycRemainingStep &&
+                  !!kycRemainingStep &&
                     <TouchableOpacity onPress={onNavigation} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.VerifyButton}>
                       <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
                     </TouchableOpacity>
@@ -322,7 +325,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
 
           {
-            !!kycRemainingSteps.kycRemainingStep &&
+            !!kycRemainingStep &&
             <View style={styles.VerifyTextContainer}>
               <Text style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</Text>
             </View>

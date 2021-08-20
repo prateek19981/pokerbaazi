@@ -91,6 +91,7 @@ import { PostMyRewardsAddressUpdate } from '../api-invokes/post-my-rewards-addre
 import { PostInitKyc } from '../api-invokes/post-kyc-init'
 import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
 import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
+import { GetCashierData } from '../api-invokes/get-cashier-data'
 
 /**
  * Manages all requests to the API.
@@ -750,5 +751,12 @@ export class Api {
    */
   static async initiateKyc(payload) {
     return new PostInitKyc().invoke(payload)
+  }
+
+  /**
+   * Get Cashier screen data
+   */
+  static async getCashierData(payload) {
+    return new GetCashierData().invoke(payload)
   }
 }
