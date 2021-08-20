@@ -39,12 +39,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, panCardDefaultForm)
 
-  const goToPanVerifiedScreen = () => {
-    if (isSelectedKycType && documentStatus === KycDocStatus.SUCCESS) {
-      navigation.navigate('PanVerifySuccessBonus')
-    }
-  }
-
   const hasValidValues = () => {
     let isValid = true
     const errors = validate(
@@ -116,16 +110,21 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
       'doc_no': formState.inputValues.panNumber,
       'front_file_name': frontImageName
     })
-    await getKycRemainingSteps(screenId)
+    const kyc = await getKycRemainingSteps(screenId)
+    const status = kyc?.docDetails?.pan?.documentStatus
     if (success) {
       resetForm()
-      goToPanVerifiedScreen()
+      if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
+        navigation.navigate('PanVerifySuccessBonus')
+      }
     }
     setIsLoading(false)
   }
 
   const onCancelImagePicker = () => {
-    rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
+    if (!frontImage.uri) {
+      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+    }
   }
 
   const textChangeHandler = (inputIdentifier, text) => {

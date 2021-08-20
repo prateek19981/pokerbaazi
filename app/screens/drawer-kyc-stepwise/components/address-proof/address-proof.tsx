@@ -240,8 +240,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     setIsLoading(false)
   }
 
-  const onCancelImagePicker = () => {
-    rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
+  const onCancelImagePicker = (image) => {
+    const uri = image === 'front' ? frontImage.uri : backImage.uri
+    if (!uri) {
+      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+    }
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
@@ -373,7 +376,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               </Animated.View>
               <View style={styles.ImagePickerContainer}>
                 <ImagePicker
-                  onCancel={onCancelImagePicker}
+                  onCancel={() => { onCancelImagePicker('front') }}
                   onSelect={(imageInfo) => {
                     setFrontImage(imageInfo)
                     textChangeHandler('frontImageName', 'front')
@@ -385,7 +388,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 />
                 <View style={styles.Divider}/>
                 <ImagePicker
-                  onCancel={onCancelImagePicker}
+                  onCancel={() => { onCancelImagePicker('back') }}
                   onSelect={(imageInfo) => {
                     setBackImage(imageInfo)
                     textChangeHandler('backImageName', 'back')
