@@ -116,8 +116,8 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
       'doc_no': formState.inputValues.panNumber,
       'front_file_name': frontImageName
     })
+    await getKycRemainingSteps(screenId)
     if (success) {
-      await getKycRemainingSteps(screenId)
       resetForm()
     }
     setIsLoading(false)

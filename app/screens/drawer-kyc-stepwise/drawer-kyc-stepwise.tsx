@@ -96,7 +96,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
               config={kycInfo}
             />
           )}
-          <ScrollView contentContainerStyle={[styles.Container, { height: Device.screenHeight - (!kycType ? 0 : 220) }]}>
+          <ScrollView contentContainerStyle={[styles.Container, { height: Device.screenHeight - (!kycType ? 220 : 100) }]}>
             {getComponents(currentIndex)}
           </ScrollView>
         </View>

@@ -234,6 +234,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       })
     } else if (success) {
       await onSuccess()
+    } else {
+      await getKycRemainingSteps()
     }
     setIsLoading(false)
   }
