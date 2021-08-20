@@ -45,6 +45,7 @@ if (Device.isDebug) {
     use: noop,
     useReactNative: noop,
     warn: noop,
+    apiResponse: noop
   }
 }
 
