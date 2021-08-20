@@ -75,6 +75,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
       await getKycRemainingSteps(screenId)
       resetForm()
+    } else {
+      await getKycRemainingSteps(screenId)
     }
     setIsLoading(false)
   }
