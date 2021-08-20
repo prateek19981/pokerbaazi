@@ -119,3 +119,5 @@ export * from './cashier-tds-certificate-preview-modal/cashier-tds-certificate-p
 export * from './lobby-rewards/components/store-reward-address-screen/store-reward-address-screen'
 export * from './lobby-rewards/components/store-reward-select-address-screen/store-reward-select-address-screen'
 export * from './lobby-rewards/components/store-reward-address-detail-screen/store-reward-address-detail-screen'
+
+export * from './fantasy-game-view/fantasy-game-view'

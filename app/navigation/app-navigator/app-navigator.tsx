@@ -108,7 +108,8 @@ import {
   CashLeaderboardListing,
   CashierGiftCard,
   CashierGiftCardStatus,
-  PanVerifySuccessBonus
+  PanVerifySuccessBonus,
+  FantasyGameView
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -280,6 +281,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="StoreRewardAddressDetailScreen" component={StoreRewardAddressDetailScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierGiftCard" component={CashierGiftCard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name="CashierGiftCardStatus" component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="FantasyGameView" component={FantasyGameView} options={styles.mainScreenConfig} />
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
