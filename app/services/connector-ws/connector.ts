@@ -3,7 +3,7 @@ import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
-import { hash } from '@utils'
+import { Device, hash } from '@utils'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -457,12 +457,14 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   private logAutoResponse(url: string, body: any, duration = 0, status = 200) {
-    const method = this.getTag()
-    const headers = ''
-    const request = { url, method, headers }
-    const response = { body, status, headers }
+    if (Device.isDebug) {
+      const method = this.getTag()
+      const headers = ''
+      const request = { url, method, headers }
+      const response = { body, status, headers }
 
-    console.tron.apiResponse(request, response, duration)
+      console.tron.apiResponse(request, response, duration)
+    }
   }
 
   public abstract getTag(): string
