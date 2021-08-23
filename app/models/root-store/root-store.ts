@@ -64,6 +64,7 @@ import { AudioPlayerModel } from '../audio-player/audio-player'
 import { OtpModel } from '../otp'
 import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 import { RedeemGiftCard } from '../redeem-gift-card/redeem-gift-card-store'
+import { FantasyGameStore } from '../fantasy-game-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -114,7 +115,8 @@ const rootStoreProps = {
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
   OtpStore: types.optional(OtpModel, {}),
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),
-  RedeemGiftCardStore: types.optional(RedeemGiftCard, {})
+  RedeemGiftCardStore: types.optional(RedeemGiftCard, {}),
+  FantasyGameStore: types.optional(FantasyGameStore, {}),
 }
 
 const rootStoreVolatileProps = () => ({

@@ -7,7 +7,6 @@ import { LottieView, StatusBar } from '@components'
 import { styles } from './fantasy-game-view.styles'
 import { deeplinkNavigate } from '@utils'
 import { Sentry } from '@services'
-import { config } from '@config'
 import { useStores } from '@models'
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
 
@@ -17,18 +16,17 @@ interface FantasyGameViewProps {
 
 export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({ route }) => {
   const rootStore = useStores()
-  const { AuthStore: { sessionId, userId, userNickname: userName, getGameUrl } } = rootStore
-  const { gameType } = route.params || {}
-  const [uri, setUri] = useState(`${config.GAME_URL}?authToken=${sessionId}&gameType=cashgames&userId=${userId}&userName=${userName}`)
+  const { FantasyGameStore: { getGameUrl } } = rootStore
+  const [uri, setUri] = useState('')
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     (async () => {
       setLoading(true)
-      const gameUrl = await getGameUrl(gameType)
+      const gameUrl = await getGameUrl()
       setUri(gameUrl)
     })()
-  }, [gameType])
+  }, [])
 
   useEffect(() => {
     LogBox.ignoreLogs([

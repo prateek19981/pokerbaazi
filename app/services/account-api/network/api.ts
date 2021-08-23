@@ -92,6 +92,7 @@ import { PostInitKyc } from '../api-invokes/post-kyc-init'
 import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
 import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
 import { GetCashierData } from '../api-invokes/get-cashier-data'
+import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
 
 /**
  * Manages all requests to the API.
@@ -758,5 +759,12 @@ export class Api {
    */
   static async getCashierData(payload) {
     return new GetCashierData().invoke(payload)
+  }
+
+  /**
+   * Get fantasy game url
+   */
+  static async getFantasyGameUrl(): Promise<Types.DefaultResult> {
+    return new GetFantasyGameUrl().invoke()
   }
 }
