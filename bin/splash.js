@@ -142,6 +142,14 @@ async function enquireUser() {
       name: 'newIosSplashName',
       message: 'What will be the new IOS splash name?',
       default: () => previousIosSplashName,
+      validate: (value) => {
+        if (value === previousIosSplashName) {
+          return 'Invalid splash name. Splash name should different from previous splash name'
+        } else if (!/^[A-Z][a-z]*([A-Z][a-z])*/.test(value)) {
+          return 'Invalid splash name. Splash name should be in pascal case (eg. SplashScreen)'
+        }
+        return true
+      }
     },
     {
       type: 'confirm',

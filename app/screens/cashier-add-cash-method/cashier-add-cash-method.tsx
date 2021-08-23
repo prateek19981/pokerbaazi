@@ -94,6 +94,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const { cardStore, netBankingStore, walletStore } = paymentMethods
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
   const isJsupayMode = selectedPaymentMode === PaymentModes.JUSPAY
+  const paytmWallet = ((walletStore.walletsList || []).filter(({ name }) => (name || '').toLowerCase().includes('paytm')) || [])[0]
+  const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
   const initiateHyperSdk = async (withLoader = false) => {
     if (withLoader) setLoader(true)
@@ -192,7 +194,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       if (status) {
         await juspay.paytmAllInOne(orderId, clientAuthToken, true)
       } else {
-        // console.log('App is not ready')
+        return await juspay.wallet(orderId, clientAuthToken, paytmWallet?.code)
       }
       return true
     })
@@ -322,7 +324,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {Device.isAndroid && (recommendedSection())}
+            {Device.isAndroid && (isPaytmAppExist || paytmWallet) && (recommendedSection())}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>
             {availableApps && availableApps.length > 0 ? (
