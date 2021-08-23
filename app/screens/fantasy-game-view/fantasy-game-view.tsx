@@ -5,7 +5,7 @@ import ProgressWebView from 'react-native-progress-webview'
 import { useNavigation } from '@react-navigation/native'
 import { CustomSafeAreaView, LottieView, StatusBar } from '@components'
 import { styles } from './fantasy-game-view.styles'
-import { deeplinkNavigate, Device } from '@utils'
+import { Device } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
@@ -19,6 +19,9 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
   const { FantasyGameStore: { getGameUrl } } = rootStore
   const [uri, setUri] = useState('')
   const [loading, setLoading] = useState(false)
+
+  const { personalInformation } = rootStore.UserStore
+  const { firstName = '' } = personalInformation
 
   useEffect(() => {
     (async () => {
@@ -38,7 +41,39 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
 
   const handleBrowserMessage = (message) => {
     try {
-      deeplinkNavigate(navigation, JSON.parse(message), true).then(() => {})
+      const fantasyMessage = message.split("#")[0]
+      const extraParam = message.split("#")[1] ? message.split("#")[1] : ''
+      if (fantasyMessage) {
+        switch (fantasyMessage) {
+          case 'bbExitApp':
+            navigation.goBack()
+            break
+          case 'bbAddMoney':
+            if (firstName && firstName !== 'none') {
+              navigation.navigate('CashierAddCash', { amount: extraParam || '50' })
+            } else {
+              navigation.navigate('CashierAddName')
+            }
+            break
+          case 'bbFreeLeagueJoined':
+            // CleverTap Event
+            break
+          case 'bbPaidLeagueJoined':
+            // CleverTap Event
+            break
+          case 'bbCreateTeamInitiated':
+            // CleverTap Event
+            break
+          case 'bbCreateTeamComplete':
+            // CleverTap Event
+            break
+          case 'bbLeagueJoinedSuccessfully':
+            // CleverTap Event
+            break
+          default:
+            break
+        }
+      }
     } catch (error) {
       Sentry.log(`Error in handling webview post message: ${error}`)
     }
