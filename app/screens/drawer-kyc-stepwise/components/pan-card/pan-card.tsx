@@ -121,7 +121,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
 
   const onCancelImagePicker = () => {
     if (!frontImage.uri) {
-      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+      // rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
     }
   }
 

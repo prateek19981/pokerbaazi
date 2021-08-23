@@ -30,10 +30,7 @@ const CashierStore = types.model('CashierStore')
     signUpBonusAmount: 0,
     signUpBonusType: '',
     pendingBonuses: [],
-    totalBonusAmount: 0,
-    kyc: {},
-    passwordStatus: 0,
-    personalInfo: {}
+    totalBonusAmount: 0
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -90,21 +87,6 @@ const CashierStore = types.model('CashierStore')
 
   }))
   .actions((self) => ({
-    getCashierRelatedData: flow(function* (screenId: string, infoPrams = ['personal_info']) {
-      try {
-        const result = yield Api.getCashierData(infoPrams)
-        const data = result?.msg?.response?.data || {}
-        const { personal_info: personalInfo, password, kyc } = data || {}
-        const { first_name: firstName, last_name: lastName } = personalInfo || {}
-        self.kyc = kyc
-        self.personalInfo = { firstName, lastName }
-        self.passwordStatus = password?.status || 0
-      } catch (error) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
-        Sentry.log(`Get cashier data failed: ${error}`)
-      }
-    }),
-
     getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false) {
       try {
         self.isLoading = true

@@ -87,6 +87,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
+  const { kycRemainingSteps: kyc, personalInformation } = store.UserStore
+  const { passwordStatus } = store.ChangePasswordStore
 
   const {
     isPracticeChipsClaimed,
@@ -97,21 +99,17 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     commission,
     practiceChips,
     pendingBonuses,
-    kyc,
-    passwordStatus,
-    personalInfo
     /* rewardPoints */
   } = store.CashierStore
 
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
-  const { firstName = '', lastName = '' } = personalInfo
+  const { firstName = '' } = personalInformation
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
     loaderSetter(true)
 
-    await store.CashierStore.getCashierRelatedData()
-
+    await store.UserStore.getCashierRelatedData(screenId)
     await store.CashierStore.getCashierData(screenId, true)
     store.CashierStore.getPendingBonus(false)
 

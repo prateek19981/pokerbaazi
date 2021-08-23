@@ -243,7 +243,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const onCancelImagePicker = (image) => {
     const uri = image === 'front' ? frontImage.uri : backImage.uri
     if (!uri) {
-      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+      // rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
     }
   }
 
