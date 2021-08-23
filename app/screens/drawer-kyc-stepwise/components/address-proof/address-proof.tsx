@@ -168,7 +168,9 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const resetForm = () => {
     for (const key in addressDefaultForm.inputValues) {
-      dispatch({ value: addressDefaultForm.inputValues[key], input: key, errorMsg: '' })
+      if (key !== 'documentType') {
+        dispatch({ value: addressDefaultForm.inputValues[key], input: key, errorMsg: '' })
+      }
     }
     setFrontImage({ uri: '', size: 0 })
     setBackImage({ uri: '', size: 0 })
