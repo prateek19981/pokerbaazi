@@ -44,9 +44,9 @@ const Messages = {
   '422126': {
     message: 'Referral bonus is already availed on this device',
   },
-  '401009': {
-    message: 'Only 2 signups allowed in a device every 24 hours',
-  },
+  // '401009': {
+  //   message: 'Only 2 signups allowed in a device every week',
+  // },
   '422005': {
     message: 'Invalid signup bonus. Please try again',
   },
