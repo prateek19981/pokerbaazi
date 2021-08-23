@@ -84,10 +84,9 @@ const CashierStore = types.model('CashierStore')
       self.pendingBonuses = []
       self.neverShowBonusModal = false
     }
-
   }))
   .actions((self) => ({
-    getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false) {
+    getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false, showFailedError = true) {
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
@@ -105,7 +104,13 @@ const CashierStore = types.model('CashierStore')
       } catch (error) {
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        if (showFailedError) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getCashierBalancesFailed'
+          })
+        }
         Sentry.log(`Get cashier balances failed: ${error}`)
       }
     }),
