@@ -28,6 +28,8 @@ export const styles = StyleSheet.create({
 
   PanLogo: {
     marginRight: 17,
+    height: 24,
+    width: 24
   },
 
   Placeholder: {

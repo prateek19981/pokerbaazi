@@ -2,7 +2,7 @@ import React, { useReducer, useRef, useState } from 'react'
 import { Keyboard, Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './bank-account.styles'
-import { BetterInput, Button, CardView } from '@components'
+import { BetterInput, Button, CardView, CustomImage } from '@components'
 import {
   bankAccountConstraints,
   bankAccountDefaultForm, BankButtonAndErrorText,
@@ -10,9 +10,8 @@ import {
   KycDocStatus,
   KycScreenComponentKey,
 } from '../../kyc-constants'
-import BankCard from '../../../drawer-kyc-pb/components/bank-account/assets/bank-card.svg'
 import { colors } from '@theme'
-import { validate } from '@utils'
+import { images, validate } from '@utils'
 import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
@@ -110,7 +109,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
         ) : (
           <CardView style={styles.CardViewContainer}>
             <View style={styles.CardTextContainer}>
-              <BankCard style={styles.BankLogo}/>
+              <CustomImage source={images['image_kyc_form_bank_icon']} style={styles.BankLogo}/>
+
               <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
             </View>
             <View style={styles.InputContainer}>

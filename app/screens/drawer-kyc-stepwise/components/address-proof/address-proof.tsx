@@ -13,13 +13,13 @@ import {
   LoadProgress,
   PickerText,
   RNDateTimePickerModal,
+  CustomImage
 } from '@components'
-import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
-import { Device, validate } from '@utils'
+import { Device, validate, images } from '@utils'
 import {
   AddressButtonAndErrorText,
   addressDefaultForm,
-  addressValidationConstraints, BankButtonAndErrorText,
+  addressValidationConstraints,
   formErrors,
   formReducer, KycDocStatus, KycScreenComponentKey,
   uploadDocConstraints,
@@ -309,7 +309,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         ) : (
           <CardView style={styles.CardViewContainer}>
             <View style={styles.AddressProofContainer}>
-              <IdCard style={styles.AddressProofLogo} />
+              <CustomImage source={images['image_kyc_form_pan_address_icon']} style={styles.AddressProofLogo}/>
               <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
             </View>
 
