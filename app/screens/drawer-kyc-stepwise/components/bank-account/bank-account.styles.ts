@@ -28,6 +28,8 @@ export const styles = StyleSheet.create({
 
   BankLogo: {
     marginRight: 12,
+    height: 24,
+    width: 24
   },
 
   InputContainer: {

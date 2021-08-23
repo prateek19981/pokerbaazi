@@ -31,6 +31,8 @@ export const styles = StyleSheet.create({
 
   AddressProofLogo: {
     marginRight: 17,
+    height: 24,
+    width: 24
   },
 
   DocumentTypeContainer: {

@@ -648,9 +648,11 @@ export const images = {
   'image_insurance': getSource(require('../screens/drawer-leaderboard/assets/insurance.png')),
   'image_calendar': getSource(require('../screens/drawer-leaderboard/assets/calender.png')),
   'image_register_wallet': getSource(require('../screens/guest-register/assets/register-wallet.png')),
-  'image_kyc_header_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/bank/bank.png')),
-  'image_kyc_header_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/address/address.png')),
-  'image_kyc_header_pan_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/pan/pan.png')),
+  'image_kyc_header_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-bank.png')),
+  'image_kyc_header_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-address.png')),
+  'image_kyc_header_pan_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
+  'image_kyc_form_pan_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
+  'image_kyc_form_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
 }
 
 export const initImages = () => {

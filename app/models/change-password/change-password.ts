@@ -11,6 +11,10 @@ const ChangePasswordStore = types
     isPasswordStatusLoading: true,
   }))
   .actions((self) => {
+    const updatePasswordStatus = (status = 0) => {
+      self.passwordStatus = status
+    }
+
     const getPasswordStatus = flow(function* (screenId: string) {
       try {
         self.isPasswordStatusLoading = true
@@ -32,6 +36,6 @@ const ChangePasswordStore = types
       self.isPasswordStatusLoading = true
     }
 
-    return { getPasswordStatus, resetData }
+    return { getPasswordStatus, resetData, updatePasswordStatus }
   })
 export default ChangePasswordStore

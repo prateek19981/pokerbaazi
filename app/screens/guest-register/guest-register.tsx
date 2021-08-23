@@ -74,10 +74,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   }).current
 
   const onChangeSignUpCode = useRef(signUpCode => {
-    if (signUpCode.match(/^[a-zA-Z0-9]*$/)) {
-      setSignUpCode(signUpCode)
-      setErrorMsgForSignUpCode('')
-    }
+    setSignUpCode(signUpCode)
+    setErrorMsgForSignUpCode('')
   }).current
 
   const onPressSignUpCode = useRef(() => {
@@ -173,7 +171,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
                   isError={errorMsgForSignUpCode || validationErrors['signUpCode']}
                   errorText={errorMsgForSignUpCode || validationErrors['signUpCode']}
                   onChangeText={onChangeSignUpCode}
-                  maxLength={CODE_LENGTH.max}
                 />
               </View>
             }

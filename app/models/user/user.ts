@@ -113,6 +113,22 @@ const UserStore = types
 
   }))
   .actions(self => ({
+    getCashierRelatedData: flow(function* (screenId: string, infoPrams = ['personal_info']) {
+      try {
+        const result = yield Api.getCashierData(infoPrams)
+        const { personal_info: personalInfo, password, kyc } = result?.msg || {}
+        const { activeMethod = "", kycRemainingStep = 4 } = kyc
+        if (personalInfo) {
+          self.personalInformation = personalInfo
+        }
+        self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
+        self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
+      } catch (error) {
+        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        Sentry.log(`Get cashier data failed: ${error}`)
+      }
+    }),
+
     /**
      *  Fetches user personal info along with other profile screen data
      */

@@ -1,21 +1,19 @@
-import React, { useEffect, useReducer, useState } from 'react'
+import React, { useReducer, useState } from 'react'
 import { Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './pan-card.styles'
-import { BetterInput, Button, CardView } from '@components'
+import { BetterInput, Button, CardView, CustomImage } from '@components'
 import { ImagePicker } from '../image-picker/image-picker'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import {
-  AddressButtonAndErrorText,
   formErrors,
   formReducer, KycDocStatus, KycScreenComponentKey, PanButtonAndErrorText,
   panCardDefaultForm,
   panNumberConstraints,
   uploadDocConstraints,
 } from '../../kyc-constants'
-import PanCardIcon from '../../../drawer-kyc-pb/components/pan/assets/pan-card.svg'
-import { validate } from '@utils'
+import { images, validate } from '@utils'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 import { useNavigation } from '@react-navigation/native'
@@ -38,12 +36,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, panCardDefaultForm)
-
-  const goToPanVerifiedScreen = () => {
-    if (isSelectedKycType && documentStatus === KycDocStatus.SUCCESS) {
-      navigation.navigate('PanVerifySuccessBonus')
-    }
-  }
 
   const hasValidValues = () => {
     let isValid = true
@@ -116,16 +108,21 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
       'doc_no': formState.inputValues.panNumber,
       'front_file_name': frontImageName
     })
-    await getKycRemainingSteps(screenId)
+    const kyc = await getKycRemainingSteps(screenId)
+    const status = kyc?.docDetails?.pan?.documentStatus
     if (success) {
       resetForm()
-      goToPanVerifiedScreen()
+      if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
+        navigation.navigate('PanVerifySuccessBonus')
+      }
     }
     setIsLoading(false)
   }
 
   const onCancelImagePicker = () => {
-    rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
+    if (!frontImage.uri) {
+      // rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+    }
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
@@ -155,7 +152,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
         ) : (
           <CardView style={styles.CardViewContainer}>
             <View style={styles.PanTextContainer}>
-              <PanCardIcon style={styles.PanLogo}/>
+              <CustomImage source={images['image_kyc_form_pan_address_icon']} style={styles.PanLogo}/>
               <Text style={styles.PanDetails}>Enter your PAN Details</Text>
             </View>
             <BetterInput

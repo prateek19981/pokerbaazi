@@ -13,13 +13,13 @@ import {
   LoadProgress,
   PickerText,
   RNDateTimePickerModal,
+  CustomImage
 } from '@components'
-import IdCard from '../../../drawer-kyc-pb/components/address-proof/assets/id-card.svg'
-import { Device, validate } from '@utils'
+import { Device, validate, images } from '@utils'
 import {
   AddressButtonAndErrorText,
   addressDefaultForm,
-  addressValidationConstraints, BankButtonAndErrorText,
+  addressValidationConstraints,
   formErrors,
   formReducer, KycDocStatus, KycScreenComponentKey,
   uploadDocConstraints,
@@ -168,7 +168,9 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const resetForm = () => {
     for (const key in addressDefaultForm.inputValues) {
-      dispatch({ value: addressDefaultForm.inputValues[key], input: key, errorMsg: '' })
+      if (key !== 'documentType') {
+        dispatch({ value: addressDefaultForm.inputValues[key], input: key, errorMsg: '' })
+      }
     }
     setFrontImage({ uri: '', size: 0 })
     setBackImage({ uri: '', size: 0 })
@@ -240,8 +242,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     setIsLoading(false)
   }
 
-  const onCancelImagePicker = () => {
-    rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.completeYourKyc' })
+  const onCancelImagePicker = (image) => {
+    const uri = image === 'front' ? frontImage.uri : backImage.uri
+    if (!uri) {
+      // rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+    }
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
@@ -306,7 +311,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         ) : (
           <CardView style={styles.CardViewContainer}>
             <View style={styles.AddressProofContainer}>
-              <IdCard style={styles.AddressProofLogo} />
+              <CustomImage source={images['image_kyc_form_pan_address_icon']} style={styles.AddressProofLogo}/>
               <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
             </View>
 
@@ -373,7 +378,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               </Animated.View>
               <View style={styles.ImagePickerContainer}>
                 <ImagePicker
-                  onCancel={onCancelImagePicker}
+                  onCancel={() => { onCancelImagePicker('front') }}
                   onSelect={(imageInfo) => {
                     setFrontImage(imageInfo)
                     textChangeHandler('frontImageName', 'front')
@@ -385,7 +390,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 />
                 <View style={styles.Divider}/>
                 <ImagePicker
-                  onCancel={onCancelImagePicker}
+                  onCancel={() => { onCancelImagePicker('back') }}
                   onSelect={(imageInfo) => {
                     setBackImage(imageInfo)
                     textChangeHandler('backImageName', 'back')
