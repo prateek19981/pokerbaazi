@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react'
 import { KeyboardAvoidingView, LogBox, View } from 'react-native'
 import ProgressWebView from 'react-native-progress-webview'
 import { useNavigation } from '@react-navigation/native'
-import { LottieView, StatusBar } from '@components'
+import { CustomSafeAreaView, LottieView, StatusBar } from '@components'
 import { styles } from './fantasy-game-view.styles'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, Device } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
@@ -46,19 +46,23 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
 
   return uri ? (
     <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
-      <StatusBar barStyle='light-content' translucent={true}/>
-      <ProgressWebView
-        source={{ uri }}
-        javaScriptEnabled={true}
-        domStorageEnabled={true}
-        startInLoadingState={true}
-        originWhitelist={['*']}
-        onMessage={event => {
-          const { data } = event.nativeEvent
-          handleBrowserMessage(data)
-        }}
-        onLoadEnd={() => { setLoading(false) }}
-      />
+      <CustomSafeAreaView style={styles.StatusBarContainer} edges={Device.isIOS ? ['top'] : []}>
+        <StatusBar barStyle='light-content'/>
+      </CustomSafeAreaView>
+      <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
+        <ProgressWebView
+          source={{ uri }}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={true}
+          originWhitelist={['*']}
+          onMessage={event => {
+            const { data } = event.nativeEvent
+            handleBrowserMessage(data)
+          }}
+          onLoadEnd={() => { setLoading(false) }}
+        />
+      </CustomSafeAreaView>
       { loading && <View style={styles.Loader}>
         <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
       </View>}

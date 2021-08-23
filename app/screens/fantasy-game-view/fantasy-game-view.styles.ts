@@ -3,7 +3,8 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.palette.blue04
   },
   Loader: {
     flex: 1,
@@ -18,5 +19,14 @@ export const styles = StyleSheet.create({
   FantasyGameLoader: {
     width: 80,
     height: 80
+  },
+
+  StatusBarContainer: {
+    backgroundColor: colors.palette.blue04
+  },
+
+  FantasyWebViewContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white
   }
 })
