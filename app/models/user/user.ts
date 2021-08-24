@@ -561,8 +561,8 @@ const UserStore = types
         const data = result?.msg?.response?.data || []
         return data[0] || {}
       } catch (error) {
-        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422101, 422070]
-        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072, 422075]
+        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422101]
+        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072, 422075, 422070]
         if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
