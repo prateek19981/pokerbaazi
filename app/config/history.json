@@ -1,5 +1,17 @@
 [
   {
+    "time": "2021-08-24T15:39:24.068Z",
+    "version": "2.0.481+release.hard.force",
+    "changes": [
+      "You're not playing with 👻! We've fixed the bugs that were causing in-game graphics to disappear during gameplay.",
+      "Now,  withdraw your commission balance winnings from promotions such as Cash Smash and LIC instantly into your bank account! 🏎️",
+      "The 🐶 didn't eat your player notes! Bugs related to missing player notes after being saved have been resolved.",
+      "A smoother, faster KYC process is now live! Get verified instantly on completing the KYC process and gain access to benefits such as instant withdrawal. ✔️"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.481.apk"
+  },
+  {
     "time": "2021-08-24T12:39:00.176Z",
     "version": "2.0.480+staging-prod.soft",
     "changes": [
