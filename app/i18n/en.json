@@ -514,6 +514,9 @@
     "The selected doc type is invalid": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
+    "Belonging to banned state": {
+      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+    },
     "Unprocessable: document found": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
