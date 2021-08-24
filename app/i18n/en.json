@@ -470,6 +470,9 @@
     "422076": {
       "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
     },
+    "422070": {
+      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+    },
     "422079": {
       "message": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
     },
@@ -520,7 +523,7 @@
     "The selected doc number is invalid": {
       "message": "oh-oh. The selected doc number is invalid. Try again (INVALID DOC NUMBER)"
     },
-    "Uploaded document number already exist": {
+    "Document number already exists": {
       "message": "oh-oh. Looks like the uploaded document number already exist. Try again."
     },
     "The doc sub type field is required": {
