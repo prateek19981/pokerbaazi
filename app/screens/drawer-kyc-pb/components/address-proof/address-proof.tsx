@@ -116,8 +116,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await getKycRemainingSteps(screenId)
-        if (kycRemainingStep === 2) await getDetails()
+        if (kycRemainingSteps.kycRemainingStep === 2) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
     })

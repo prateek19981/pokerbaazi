@@ -182,17 +182,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }, [])
 
   const onNavigation = () => {
-    if (kycRemainingStep === 4) {
-      navigation.navigate('CashierVerifyAccount')
-    } else {
-      if (activeMethod === 'invoid') {
-        navigation.navigate('DrawerKyc')
-      } else if (activeMethod === 'manual') {
-        navigation.navigate('DrawerKycPb')
-      } else if (activeMethod === 'invoid-stepwise') {
-        navigation.navigate('DrawerKycStepwise')
-      }
-    }
+    navigation.navigate('DrawerKycWrapper')
   }
 
   const onWithdrawPress = (isCommission = false) => {

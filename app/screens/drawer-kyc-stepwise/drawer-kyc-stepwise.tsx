@@ -17,14 +17,14 @@ const ScreenComponent = {
 
 const screenId = 'DrawerKycStepwise'
 interface DrawerKycStepwiseProps {
-  route: any
+  route?: any
 }
 
 export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
   const store = useStores()
   const { getKycRemainingSteps, kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
 
-  const { kycType } = props.route.params || {}
+  const { kycType } = props?.route?.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
@@ -32,7 +32,6 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsAbsoluteLoading(true)
-        await getKycRemainingSteps(screenId)
         await getProfileDetails(screenId, ['personal_info', 'address_proof', 'account_detail'])
         setIsAbsoluteLoading(false)
       })()
