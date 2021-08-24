@@ -53,11 +53,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
     if (code) {
-      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
-      } else {
-        navigation.navigate('CashierAddName')
-      }
+      navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
     }
   }
 

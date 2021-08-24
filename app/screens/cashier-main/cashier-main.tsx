@@ -228,11 +228,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCashPress = () => {
-    if (firstName && firstName !== 'none') {
-      navigation.navigate('CashierAddCash')
-    } else {
-      navigation.navigate('CashierAddName')
-    }
+    navigation.navigate('CashierAddCash')
   }
 
   const onPendingBonusInfoIconPress = (bonusType) => {
