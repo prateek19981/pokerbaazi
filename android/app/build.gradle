@@ -146,7 +146,7 @@ def getVersionCode = { ->
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "undefined"
+  return project.hasProperty('versionName') ? versionName : "2.0.481"
 }
 
 android {
