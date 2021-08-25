@@ -1,0 +1,26 @@
+import ApiService from '../network/api-service'
+import { APIResult, BaseApiHandler, DefaultResult } from '../network/api-types'
+
+import { API_OK, API_PATH } from '../network/api-constants'
+import { config } from '@config'
+import { getQueryString } from '@utils'
+
+export class GetSchoolChapterDetails implements BaseApiHandler {
+  /**
+   * Function to invoke PUT API to change the password status
+   * @param
+   */
+  async invoke(params: []): Promise<APIResult> {
+    // TODO: define request type.
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(`${API_PATH.SCHOOL_CHAPTER_DETAIL}?${queryString}`, {
+      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+    })
+    const { data = {}, kind = '' } = result
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    } else {
+      throw new Error(result)
+    }
+  }
+}

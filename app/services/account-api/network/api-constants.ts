@@ -104,6 +104,18 @@ export const API_PATH = {
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
   INITIATE_KYC: '/user/kyc/invoid-init',
   RETRIEVE_CASHIER_DATA: 'v2/user/profile',
+
+  /* Poker school api endpoint */
+  RETRIEVE_QUIZ: '/freequizzes',
+  RETRIEVE_FREE_QUIZ: '/freequiz',
+  SCHOOL_COURSE_DETAILS: '/courses/chapters',
+  RETRIEVE_SCHOOL_DATA: '/userprogress',
+  POST_SCHOOL_DATA: '/postuserprogress',
+  SCHOOL_COURSES_LIST: '/courses',
+  SCHOOL_CHAPTER_DETAIL: '/chapters',
+  SCHOOL_HOME_DETAILS: '/homepage',
+  SCHOOL_FREE_LESSONS: '/freevideos',
+  SCHOOL_FEEDS_DETAILS: '/feeds',
 }
 
 // Axios config

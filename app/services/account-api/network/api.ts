@@ -92,6 +92,16 @@ import { PostInitKyc } from '../api-invokes/post-kyc-init'
 import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
 import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
 import { GetCashierData } from '../api-invokes/get-cashier-data'
+import { GetPokerSchoolQuiz } from '../api-invokes/get-poker-school-quiz'
+import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
+import { GetUserSchoolData } from '../api-invokes/get-user-school-data'
+import { PostUserSchoolData } from '../api-invokes/post-user-school-data'
+import { GetSchoolHome } from '../api-invokes/get-school-home'
+import { GetSchoolCourses } from '../api-invokes/get-school-courses'
+import { GetSchoolFreeLessons } from '../api-invokes/get-school-free-lesson'
+import { GetSchoolChapterDetails } from '../api-invokes/get-school-chapter-details'
+import { GetPokerSchoolFreeQuizzes } from '../api-invokes/get-poker-school-free-quiz'
+import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 
 /**
  * Manages all requests to the API.
@@ -758,5 +768,75 @@ export class Api {
    */
   static async getCashierData(payload) {
     return new GetCashierData().invoke(payload)
+  }
+
+  /**
+   * Get quiz
+   */
+  static async getPokerSchoolQuiz(params) {
+    return new GetPokerSchoolQuiz().invoke(params)
+  }
+
+  /**
+   * Get quiz
+   */
+  static async getPokerSchoolFreeQuizzes() {
+    return new GetPokerSchoolFreeQuizzes().invoke()
+  }
+
+  /**
+   * Get Courses List
+   */
+  static async getSchoolCourses(): Promise<Types.APIResult> {
+    return new GetSchoolCourses().invoke()
+  }
+
+  /**
+   * Get Course Details
+   */
+  static async getSchoolCourseDetails(params): Promise<Types.APIResult> {
+    return new GetSchoolCourseDetails().invoke(params)
+  }
+
+  /**
+   * Get quiz
+   */
+  static async getUserSchoolData() {
+    return new GetUserSchoolData().invoke()
+  }
+
+  /**
+   * Post user details using axios
+   */
+  static async postUserSchoolData(payload) {
+    return new PostUserSchoolData().invoke(payload)
+  }
+
+  /**
+   * School Home Data
+   */
+  static async getSchoolHomeData() {
+    return new GetSchoolHome().invoke()
+  }
+
+  /**
+   * School Home Data
+   */
+  static async getSchoolFreeLessons() {
+    return new GetSchoolFreeLessons().invoke()
+  }
+
+  /**
+   * Get Chapter Details
+   */
+  static async getSchoolChapterDetails(params): Promise<Types.APIResult> {
+    return new GetSchoolChapterDetails().invoke(params)
+  }
+
+  /**
+   * Get Chapter Details
+   */
+  static async getSchoolFeedDetails() {
+    return new GetSchoolFeeds().invoke()
   }
 }

@@ -19,6 +19,18 @@ import { Storybook } from '../../../storybook'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import {
+  SchoolHome,
+  SchoolCourses,
+  SchoolIndividualCourse,
+  SchoolChapter,
+  SchoolLessonPlayer,
+  SchoolFreeLessons,
+  SchoolFeeds,
+  Questionnaire,
+  Score,
+  SchoolQuiz,
+} from '../../poker-school/screens'
+import {
   AppDebug,
   BrowserView,
   CashierAddCard,
@@ -118,8 +130,10 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
+const LobbySchoolStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
+const LobbySchoolTabs = createBottomTabNavigator()
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
@@ -163,6 +177,46 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   )
 })
 
+const LobbySchoolTabsNavigator = observer((props) => {
+  const getTabOptions = useCallback((icon, label) => {
+    const getTextColor = (focused) => ({
+      color: focused
+        ? styles.tabBarOptions.tabBarActiveTintColor
+        : styles.tabBarOptions.tabBarInactiveTintColor,
+    })
+
+    const getTabIcon = (focused) => {
+      switch (icon) {
+        case 'footer-rewards':
+          return <View>{focused ? <FooterRewardsActive width={20} height={20} />
+            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
+            height={8}
+            style={styles.rewardsTab} /></View>
+        default:
+          return <IconFooter icon={icon} active={focused} />
+      }
+    }
+
+    return {
+      tabBarIcon: ({ focused }) => getTabIcon(focused),
+      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarShowLabel: true,
+    }
+  }, [])
+
+  return (
+    <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions}
+      safeAreaInsets={styles.safeAreaInsets}
+      backBehavior={'history'}>
+      <LobbySchoolTabs.Screen name='Home' component={SchoolHome} options={getTabOptions('footer-home', 'Home')} />
+      <LobbySchoolTabs.Screen name='Courses'
+        component={SchoolCourses}
+        options={getTabOptions('footer-winners', 'Courses')} />
+      <LobbySchoolTabs.Screen name='Feeds' component={SchoolFeeds} options={getTabOptions('footer-more', 'Feeds')} />
+    </LobbySchoolTabs.Navigator>
+  )
+})
+
 const LobbyDrawerNavigator = observer((props) => {
 
   const drawerContent = useCallback(() => <LobbyDrawer />, [])
@@ -174,7 +228,7 @@ const LobbyDrawerNavigator = observer((props) => {
       defaultStatus={'closed'}
       {...props}
     >
-      <LobbyMenu.Screen name="AppDrawer" component={LobbyTabsNavigator} options={styles.drawerScreenOptions}/>
+      <LobbyMenu.Screen name='AppDrawer' component={Device.isSchool ? LobbySchoolTabsNavigator : LobbyTabsNavigator} options={styles.drawerScreenOptions} />
     </LobbyMenu.Navigator>
   )
 
@@ -292,6 +346,28 @@ const LobbyStackNavigator = observer((props) => {
   )
 })
 
+const LobbySchoolStackNavigator = observer((props) => {
+  return (
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
+      <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+        <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='SchoolIndividualCourse'
+          component={SchoolIndividualCourse}
+          options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='SchoolChapter' component={SchoolChapter} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='SchoolLessonPlayer' component={SchoolLessonPlayer} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='SchoolFreeLessons' component={SchoolFreeLessons} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='Questionnaire' component={Questionnaire} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='Score' component={Score} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='SchoolQuiz' component={SchoolQuiz} options={styles.mainScreenConfig} />
+      </LobbySchoolStack.Navigator>
+    </>
+  )
+})
+
 const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
@@ -301,7 +377,7 @@ const SwitchTabsNavigator = observer((props) => {
       tabBar={() => null}
       {...props}
     >
-      <SwitchTabs.Screen name="HomeNavigator" component={LobbyStackNavigator}/>
+      <SwitchTabs.Screen name="HomeNavigator" component={Device.isSchool ? LobbySchoolStackNavigator : LobbyStackNavigator}/>
       <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/>
     </SwitchTabs.Navigator>
   )

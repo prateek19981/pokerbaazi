@@ -262,7 +262,8 @@ export const Device = {
   },
 
   get isSchool(): boolean {
-    return BuildConfig.APP_TYPE === 'school'
+    // return BuildConfig.APP_TYPE === 'school'
+    return true
   },
 
 }

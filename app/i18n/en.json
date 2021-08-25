@@ -635,5 +635,10 @@
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
     "voucher": "Gift Card"
+  },
+  "pokerSchoolApi": {
+    "getDetailsFailed": "Failed to fetch details. Please try again",
+    "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
+    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support"
   }
 }

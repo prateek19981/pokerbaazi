@@ -174,7 +174,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </View>
           </CardView>
           {
-            !Device.isFree &&
+            !Device.isFree && !Device.isSchool &&
               <>
                 <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
                 <CardView style={styles.Form}>
