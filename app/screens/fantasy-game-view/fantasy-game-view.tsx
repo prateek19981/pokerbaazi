@@ -102,5 +102,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
         <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
       </View>}
     </KeyboardAvoidingView>
-  ) : null
+  ) : <View style={styles.Loader}>
+    <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
+  </View>
 }
