@@ -17,6 +17,32 @@ export const styles = StyleSheet.create({
     height: 20
   } as ViewStyle,
 
+  Form: {
+    borderRadius: 6,
+    marginHorizontal: 20,
+    marginTop: 14,
+    paddingTop: 16
+  } as ViewStyle,
+
+  ButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+    lineHeight: 20,
+  } as TextStyle,
+
+  Button: {
+    marginHorizontal: 10,
+    marginTop: 18,
+    marginBottom: 22,
+    backgroundColor: colors.palette.blue67,
+    borderRadius: 5,
+    height: 50,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   FeaturedOffersContainer: {
     paddingBottom: 20
   } as ViewStyle,

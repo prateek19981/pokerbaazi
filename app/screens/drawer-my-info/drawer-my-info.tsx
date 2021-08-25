@@ -97,17 +97,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }
 
   const navigationHandler = () => {
-    if (kycRemainingSteps.kycRemainingStep === 4) {
-      navigation.navigate('CashierVerifyAccount')
-    } else {
-      if (kycRemainingSteps.activeMethod === 'invoid') {
-        navigation.navigate('DrawerKyc')
-      } else if (kycRemainingSteps.activeMethod === 'manual') {
-        navigation.navigate('DrawerKycPb')
-      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
-        navigation.navigate('DrawerKycStepwise')
-      }
-    }
+    navigation.navigate('DrawerKycWrapper')
   }
 
   return (

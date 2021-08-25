@@ -205,11 +205,7 @@ const PokerModalBuyInComponent = memo(
 
     const buyChips = () => {
       const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', params)
-      } else {
-        navigation.navigate('CashierAddName', params)
-      }
+      navigation.navigate('CashierAddCash', params)
     }
 
     const onPressBuyIn = debounce(async () => {

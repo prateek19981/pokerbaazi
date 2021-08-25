@@ -23,11 +23,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
   const { personalInformation } = store.UserStore
 
   const navigateToCashier = () => {
-    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      navigation.navigate('CashierAddCash')
-    } else {
-      navigation.navigate('CashierAddName')
-    }
+    navigation.navigate('CashierAddCash')
   }
 
   const addPracticeChips = () => {
