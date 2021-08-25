@@ -157,11 +157,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
         const params = { goBackRoute: 'HomeTourneyDetails' }
-        if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-          navigation.navigate('CashierAddCash', params)
-        } else {
-          navigation.navigate('CashierAddName', params)
-        }
+        navigation.navigate('CashierAddCash', params)
         break
       }
     }

@@ -470,6 +470,9 @@
     "422076": {
       "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
     },
+    "422070": {
+      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+    },
     "422079": {
       "message": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
     },
@@ -511,6 +514,9 @@
     "The selected doc type is invalid": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
+    "Belonging to banned state": {
+      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+    },
     "Unprocessable: document found": {
       "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
     },
@@ -520,7 +526,7 @@
     "The selected doc number is invalid": {
       "message": "oh-oh. The selected doc number is invalid. Try again (INVALID DOC NUMBER)"
     },
-    "Uploaded document number already exist": {
+    "Document number already exists": {
       "message": "oh-oh. Looks like the uploaded document number already exist. Try again."
     },
     "The doc sub type field is required": {
@@ -629,5 +635,10 @@
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
     "voucher": "Gift Card"
+  },
+  "pokerSchoolApi": {
+    "getDetailsFailed": "Failed to fetch details. Please try again",
+    "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
+    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support"
   }
 }

@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.473+staging-prod.hard",
+  "version": "2.0.481+release.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npx react-native start --reset-cache",
@@ -29,7 +29,8 @@
     "reset": "./bin/reset.sh",
     "deploy": "node ./bin/deploy.js",
     "splash": "node ./bin/splash.js",
-    "clean": "./bin/clean.sh"
+    "clean": "./bin/clean.sh",
+    "runbuild": "node ./bin/runbuild.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.15.5",
@@ -116,6 +117,7 @@
     "react-native-view-pdf": "^0.11.0",
     "react-native-view-shot": "^3.1.2",
     "react-native-webview": "^11.0.0",
+    "react-native-youtube-iframe": "^2.1.2",
     "react-native-zip-archive": "^6.0.3",
     "react-test-renderer": "^16.14.0",
     "reactotron-mst": "^3.1.3",

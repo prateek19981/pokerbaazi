@@ -184,17 +184,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onNavigation = () => {
-    if (kycRemainingSteps.kycRemainingStep === 4) {
-      navigation.navigate('CashierVerifyAccount')
-    } else {
-      if (kycRemainingSteps.activeMethod === 'invoid') {
-        navigation.navigate('DrawerKyc')
-      } else if (kycRemainingSteps.activeMethod === 'manual') {
-        navigation.navigate('DrawerKycPb')
-      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
-        navigation.navigate('DrawerKycStepwise')
-      }
-    }
+    navigation.navigate('DrawerKycWrapper')
   }
 
   const showKycPendingModal = () => {

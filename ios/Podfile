@@ -42,6 +42,11 @@ project 'NewPokerBase', {
   'StagingTest' => :release,
   'StagingProd' => :release,
   'Release' => :release,
+  'DebugTestSchool' => :debug,
+  'DebugProdSchool' => :debug,
+  'StagingTestSchool' => :release,
+  'StagingProdSchool' => :release,
+  'ReleaseSchool' => :release,
 }
 
 target 'NewPokerBase' do
@@ -75,7 +80,7 @@ end
   # end
 
   use_flipper!({
-    configurations: ['DebugTest', 'DebugProd'],
+    configurations: ['DebugTest', 'DebugProd','DebugTestSchool', 'DebugProdSchool'],
     'Flipper' => '0.88.0',
     'Flipper-Folly' => '2.6.7',
     'Flipper-RSocket' => '1.4.3'

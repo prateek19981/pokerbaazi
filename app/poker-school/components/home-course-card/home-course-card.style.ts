@@ -1,0 +1,81 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '../../../utils/device'
+
+export const styles = StyleSheet.create({
+  MH: { marginHorizontal: 6 },
+  Container: {
+    width: 268,
+    backgroundColor: colors.palette.greyEBF,
+    alignContent: 'center',
+    borderRadius: 4,
+    padding: 12,
+    elevation: 100,
+  } as ViewStyle,
+
+  ProficiencyTag: {
+    fontSize: 10,
+    lineHeight: 15,
+    backgroundColor: colors.palette.white,
+    height: 20,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+  } as TextStyle,
+
+  FD: { flexDirection: 'row' },
+
+  FX: { flex: 1 },
+
+  Title: {
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 15
+  } as TextStyle,
+
+  QuizCountContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10
+  } as ViewStyle,
+
+  QuizCount: {
+    fontSize: 12,
+    lineHeight: 20,
+    marginLeft: 14
+  } as TextStyle,
+
+  LanguageContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4
+  } as ViewStyle,
+
+  Thumbnail: {
+    width: 244,
+    height: 128,
+    marginTop: 12,
+    borderRadius: 4
+  } as ImageStyle,
+
+  BottomLineOne: {
+    backgroundColor: colors.palette.greyE1E,
+    height: 4,
+    marginHorizontal: 10,
+    marginTop: 2
+  } as ViewStyle,
+
+  BottomLineTwo: {
+    backgroundColor: colors.palette.greyE1E,
+    height: 4,
+    marginHorizontal: 20,
+    marginTop: 2
+  } as ViewStyle
+
+})

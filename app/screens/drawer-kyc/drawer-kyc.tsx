@@ -56,22 +56,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   const { kycRemainingSteps, kycStatus, kycUrl, kycButton } = store.UserStore
 
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
-  const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
+  const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(false)
   const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
   const remainingSteps = kycRemainingSteps.kycRemainingStep
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoadingKycDetails(true)
-        await store.UserStore.getKycRemainingSteps(screenId)
-        setIsLoadingKycDetails(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
-  }, [])
 
   const onNavigationStateChangeHandler = async (newNavState) => {
     if (newNavState.url.includes('/user/kyc/return')) {

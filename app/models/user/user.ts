@@ -560,18 +560,37 @@ const UserStore = types
         const result = yield Api.initiateKyc(payload)
         const data = result?.msg?.response?.data || []
         return data[0] || {}
-      } catch (e) {
-        let error = 'accountApi.unableToInitiateKyc'
-        const dynamicValues = {}
-        if (e?.code === 422075) {
-          dynamicValues['DOCUMENT'] = capitalize(payload.doc_type)
-          error = 'accountApi.addressAlreadyVerified'
-        } else if (e?.code === 422071) {
-          error = 'accountApi.invalidKycDocSubType'
-        } else if (e?.code === 422101) {
-          error = 'accountApi.bankAlreadyVerified'
+      } catch (error) {
+        const errorCodesOneToOne = [422073, 422074, 422076, 422087, 422100, 422101]
+        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072, 422075, 422070]
+        if (error?.code && errorCodesOneToOne.includes(error.code) && Messages.apiErrorCodes[error.code]) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: `apiErrorCodes.${error.code}.message`
+          })
+          Sentry.log(`Get Kyc url api error code: ${{ error: Messages.apiErrorCodes[error.code].message }}`)
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
+          })
+          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
+        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && !Messages.apiErrorMessages[error.message.split('.')[0]]) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: error.message.split('.')[0]
+          }, { translate: false })
+          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.unableToInitiateKyc'
+          })
         }
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error, dynamicValues })
         return false
       }
     })

@@ -64,6 +64,7 @@ import { AudioPlayerModel } from '../audio-player/audio-player'
 import { OtpModel } from '../otp'
 import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 import { RedeemGiftCard } from '../redeem-gift-card/redeem-gift-card-store'
+import { SchoolRootStoreModel } from '../../poker-school/models/school-root-store'
 import { FantasyGameStore } from '../fantasy-game-store'
 
 const rootStoreProps = {
@@ -116,6 +117,7 @@ const rootStoreProps = {
   OtpStore: types.optional(OtpModel, {}),
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),
   RedeemGiftCardStore: types.optional(RedeemGiftCard, {}),
+  SchoolRootStore: types.optional(SchoolRootStoreModel, {}),
   FantasyGameStore: types.optional(FantasyGameStore, {}),
 }
 

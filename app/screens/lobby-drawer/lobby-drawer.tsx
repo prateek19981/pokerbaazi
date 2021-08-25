@@ -49,19 +49,19 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <ScrollView {...props}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.navigate('Cashier') }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
             style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
             style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
         )}
-        {!Device.isFree && config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
+        {!Device.isFree && !Device.isSchool && config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
-        ) : !Device.isFree && (
+        ) : !Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
             <View style={styles.ComingSoonContainer}>
@@ -69,23 +69,23 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             </View>
           </TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
             style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('CashierTransactions')} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
             style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
             style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
             style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
         )}
-        {!Device.isFree && (
+        {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerHandHistory')} style={styles.Button}><HandHistoryIcon/><Text
             style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
         )}

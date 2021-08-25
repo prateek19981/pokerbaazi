@@ -115,13 +115,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   }
 
   const onNavigationHandler = () => {
-    if (kycRemainingSteps.activeMethod === 'invoid') {
-      navigation.navigate('DrawerKyc')
-    } else if (kycRemainingSteps.activeMethod === 'manual') {
-      navigation.navigate('DrawerKycPb')
-    } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
-      navigation.navigate('DrawerKycStepwise')
-    }
+    navigation.navigate('DrawerKycWrapper')
   }
 
   const onOtpSubmitHandler = async (otp) => {

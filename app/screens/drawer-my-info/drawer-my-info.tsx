@@ -97,17 +97,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }
 
   const navigationHandler = () => {
-    if (kycRemainingSteps.kycRemainingStep === 4) {
-      navigation.navigate('CashierVerifyAccount')
-    } else {
-      if (kycRemainingSteps.activeMethod === 'invoid') {
-        navigation.navigate('DrawerKyc')
-      } else if (kycRemainingSteps.activeMethod === 'manual') {
-        navigation.navigate('DrawerKycPb')
-      } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
-        navigation.navigate('DrawerKycStepwise')
-      }
-    }
+    navigation.navigate('DrawerKycWrapper')
   }
 
   return (
@@ -184,7 +174,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </View>
           </CardView>
           {
-            !Device.isFree &&
+            !Device.isFree && !Device.isSchool &&
               <>
                 <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
                 <CardView style={styles.Form}>

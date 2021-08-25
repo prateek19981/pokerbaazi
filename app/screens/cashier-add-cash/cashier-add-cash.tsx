@@ -4,7 +4,14 @@ import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomImage,
+  LoadProgress,
+  RNSnapCarousel,
+  ScreenHeader,
+} from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -26,6 +33,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const navigation = useNavigation()
   const store = useStores()
   const [isLoading, setLoadingStatus] = useState(false)
+  const [name, setName] = useState('')
 
   const {
     appliedDepositCode,
@@ -40,6 +48,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { allPromoCards } = store.PromoCardStore
   const { showSnackbar } = store.ToasterStore
+  const { getProfileDetails, personalInformation, updateProfileDetails, isUpdatingProfileDetails } = store.UserStore
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
   const {
@@ -58,6 +67,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   useEffect(() => {
     (async () => {
       setLoadingStatus(true)
+      if (!personalInformation.firstName || personalInformation.firstName === 'none') {
+        await getProfileDetails(ScreenId, ['personal_info'])
+      }
       await getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)
@@ -71,6 +83,23 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       store.PaymentStore.updateAppliedDepositCode(null)
     }
   }, [couponApplied])
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    const fullName = name.trim().split(" ")
+    const firstName = fullName.splice(0, 1)[0]
+    const lastName = fullName.join(" ")
+    updateProfileDetails(ScreenId, {
+      'first_name': firstName,
+      'last_name': lastName
+    })
+  }
+
+  const handleNameTextChange = (text) => {
+    if (/^[a-zA-Z ]*$/.test(text)) {
+      setName(text)
+    }
+  }
 
   const getBannedStateText = () => {
     const states = [...bannedState]
@@ -269,6 +298,35 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         </View>
       </CardView>
     ) }, [appliedDepositCode])
+
+  if (!personalInformation.firstName || personalInformation.firstName === 'none') {
+    return (
+      <View style={styles.Container}>
+        <ScreenHeader title={'Enter Name'}/>
+        {(isUpdatingProfileDetails) && (
+          <View style={styles.AbsoluteCenter}>
+            <LoadProgress visible={true}/>
+          </View>
+        )}
+        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+          <CardView style={styles.Form}>
+            <BetterInput
+              placeholder={'Full Name'}
+              returnKeyType={'done'}
+              descriptiveText="Enter your full name as per your official govt. approved document"
+              allowSpacedValue={true}
+              value={name}
+              autoFocus={true}
+              onChangeText={handleNameTextChange}
+            />
+            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+              <Text style={styles.ButtonText}>PROCEED</Text>
+            </TouchableOpacity>
+          </CardView>
+        </ScrollView>
+      </View>
+    )
+  }
 
   return (
     <View style={styles.Container}>
