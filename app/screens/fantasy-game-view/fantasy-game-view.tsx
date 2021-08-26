@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { KeyboardAvoidingView, LogBox, View } from 'react-native'
+import { KeyboardAvoidingView, LogBox, View, StatusBar } from 'react-native'
 import ProgressWebView from 'react-native-progress-webview'
 import { useNavigation } from '@react-navigation/native'
-import { CustomSafeAreaView, LottieView, StatusBar } from '@components'
+import { CustomSafeAreaView, LottieView } from '@components'
 import { styles } from './fantasy-game-view.styles'
 import { Device } from '@utils'
 import { Sentry } from '@services'
@@ -81,7 +81,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
 
   return uri ? (
     <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
-      <CustomSafeAreaView style={styles.StatusBarContainer} edges={Device.isIOS ? ['top'] : []}>
+      <CustomSafeAreaView style={[styles.StatusBarContainer, Device.isAndroid && { paddingTop: StatusBar.currentHeight }]} edges={['top']}>
         <StatusBar barStyle='light-content'/>
       </CustomSafeAreaView>
       <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
