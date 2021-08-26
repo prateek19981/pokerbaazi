@@ -12,27 +12,34 @@ import { Button, CheckBox } from '../rn-elements'
 
 import { styles } from './bonus-modal.styles'
 import { translate } from '@translate'
-import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
+import { BonusReleaseDocType, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 export const BonusModal: FunctionComponent = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
 
-  const { showBonusModal, neverShowBonusModal, signUpBonusAmount, showRedeemBonusModal } = store.CashierStore
-
+  const { showBonusModal, neverShowBonusModal, signUpBonusAmount, showRedeemBonusModal, releaseDocument } = store.CashierStore
+  const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
   const closeBannerModal = useRef(() => {
     if (store.CashierStore.showRedeemBonusModal) {
-      store.CashierStore.setRedeemBonusModal(false)
+      store.CashierStore.setRedeemBonusModal(false, store.CashierStore.releaseDocument)
     } else {
-      store.CashierStore.setShowBonusModal(false)
+      store.CashierStore.setShowBonusModal(false, store.CashierStore.releaseDocument)
     }
     trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
   const onButtonPress = useRef(() => {
+    const releaseDocument = store.CashierStore.releaseDocument
     closeBannerModal()
-    navigation.navigate('DrawerKycStepwise', { kycType: KycScreenComponentKey.PAN })
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    const { kycRemainingStep } = store.UserStore.kycRemainingSteps
+    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKycStepwise', params)
+    }
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
@@ -51,14 +58,14 @@ export const BonusModal: FunctionComponent = observer(() => {
           <CustomImage source={images['image_bonus_kyc']} style={styles.KycImage}/>
           <View style={styles.DetailsContainer}>
 
-            <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle')}
+            <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', bonusReleaseDocType)}
               <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
               {translate('bonusModal.bonus').replace('__BONUS__', signUpBonusAmount)}
             </Text>
 
             <Text style={styles.DescriptionText}>
               <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', signUpBonusAmount)}</Text>
-              {translate('bonusModal.willBeCredited')}
+              {translate('bonusModal.willBeCredited').replace('__DOC__', bonusReleaseDocType)}
             </Text>
 
             {!showRedeemBonusModal && (
@@ -74,7 +81,7 @@ export const BonusModal: FunctionComponent = observer(() => {
           </View>
         </View>
         <Button
-          title={translate('bonusModal.verifyPan')}
+          title={translate('bonusModal.verifyPan').replace('__DOC__', bonusReleaseDocType)}
           type="solid"
           raised={true}
           containerStyle={styles.VerifyButtonContainer}

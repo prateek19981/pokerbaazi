@@ -18,6 +18,11 @@ export enum KycScreenComponentKey {
   BANK = 'BANK'
 }
 
+export enum BonusReleaseDocType {
+  KYC = 'kyc',
+  PAN = 'pan'
+}
+
 export enum KycDocStatus {
   KYC_NOT_STARTED = 'not started',
   NOT_STARTED = 'not_started',

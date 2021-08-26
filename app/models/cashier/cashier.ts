@@ -30,7 +30,8 @@ const CashierStore = types.model('CashierStore')
     signUpBonusAmount: 0,
     signUpBonusType: '',
     pendingBonuses: [],
-    totalBonusAmount: 0
+    totalBonusAmount: 0,
+    releaseDocument: ''
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -50,13 +51,15 @@ const CashierStore = types.model('CashierStore')
       self.signUpBonusAmount = amount
     },
 
-    setRedeemBonusModal: (value: boolean) => {
+    setRedeemBonusModal: (value: boolean, releaseDocument?: string) => {
       self.showRedeemBonusModal = value
+      self.releaseDocument = releaseDocument
     },
 
-    setShowBonusModal: (value: boolean) => {
+    setShowBonusModal: (value: boolean, releaseDocument?: string) => {
       if (self.showBonusModal !== value) {
         self.showBonusModal = value && !self.neverShowBonusModal
+        self.releaseDocument = releaseDocument
       }
     },
 
@@ -127,7 +130,8 @@ const CashierStore = types.model('CashierStore')
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          isInit && self.setShowBonusModal(msg.showBonusModal || false)
+          const { releaseDocument = '' } = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
+          isInit && self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '')
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)
