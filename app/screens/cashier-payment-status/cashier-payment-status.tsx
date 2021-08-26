@@ -75,9 +75,9 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
     if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount')
+      navigation.navigate('CashierVerifyAccount', params)
     } else {
       navigation.navigate('DrawerKycStepwise', params)
     }

@@ -630,7 +630,7 @@
     "claimYourBonus": "Claim Your Bonuses",
     "others": "Others",
     "note": "Note:",
-    "panVerificationRequired": "PAN verification required",
+    "panVerificationRequired": "__DOC__ verification required",
     "expiryMessage": "Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",

@@ -5,7 +5,7 @@ import { styles } from './bank-account.styles'
 import { BetterInput, Button, CardView, CustomImage } from '@components'
 import {
   bankAccountConstraints,
-  bankAccountDefaultForm, BankButtonAndErrorText,
+  bankAccountDefaultForm, BankButtonAndErrorText, BonusReleaseDocType,
   formReducer,
   KycDocStatus,
   KycScreenComponentKey,
@@ -15,14 +15,18 @@ import { images, validate } from '@utils'
 import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'KycBankAccount'
 interface BankAccountProps {
   isSelectedKycType?: boolean
+  releaseDocument?: string
 }
 
-export const BankAccount: React.FunctionComponent<BankAccountProps> = observer(() => {
+export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((props) => {
   const rootStore = useStores()
+  const navigation = useNavigation()
+  const { releaseDocument = '' } = props || {}
   const { initKyc, kycInfo, getKycRemainingSteps, getProfileDetails, account } = rootStore.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
@@ -72,10 +76,17 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     const success = await initKyc(screenId, payload)
     if (success) {
       await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-      await getKycRemainingSteps(screenId)
       resetForm()
-    } else {
-      await getKycRemainingSteps(screenId)
+    }
+    const kyc = await getKycRemainingSteps(screenId)
+    const { pan, address, bankDetails } = kyc?.docDetails
+    if (
+      pan?.documentStatus === KycDocStatus.SUCCESS &&
+      address?.documentStatus === KycDocStatus.SUCCESS &&
+      bankDetails?.documentStatus === KycDocStatus.SUCCESS &&
+      releaseDocument === BonusReleaseDocType.KYC
+    ) {
+      navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }
     setIsLoading(false)
   }

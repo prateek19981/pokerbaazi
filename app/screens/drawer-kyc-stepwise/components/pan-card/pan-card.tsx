@@ -21,6 +21,7 @@ import { useNavigation } from '@react-navigation/native'
 const screenId = 'KycPanCard'
 interface PanCardProps {
   isSelectedKycType?: boolean
+  releaseDocument?: string
 }
 
 export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) => {

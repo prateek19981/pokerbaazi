@@ -33,6 +33,7 @@ import { KycFooter } from '../kyc-footer/kyc-footer'
 
 interface AddressProofProps {
   isSelectedKycType?: boolean
+  releaseDocument?: string
 }
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }

@@ -29,16 +29,17 @@ const screenId = 'VerifyAccount'
 const OTP_PAYLOAD = { 'send_to': 'email', 'send_for': 'email-verify' }
 
 export interface CashierVerifyAccountScreenProps {
+  route?: any
 }
 
-export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer(() => {
+export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
-
+  const { releaseDocument } = props.route.params || {}
   const {
     personalInformation,
     getProfileDetails,
@@ -120,7 +121,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     } else if (kycRemainingSteps.activeMethod === 'manual') {
       navigation.navigate('DrawerKycPb')
     } else if (kycRemainingSteps.activeMethod === 'invoid-stepwise') {
-      navigation.navigate('DrawerKycStepwise')
+      navigation.navigate('DrawerKycStepwise', { releaseDocument })
     }
   }
 

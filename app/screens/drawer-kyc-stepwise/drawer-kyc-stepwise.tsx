@@ -24,7 +24,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const store = useStores()
   const { getKycRemainingSteps, kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
 
-  const { kycType } = props.route.params || {}
+  const { kycType, releaseDocument } = props.route.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
@@ -57,7 +57,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const getComponents = (currentIndex) => {
     const key = Object.entries(KycScreenOrder).filter(([key, index]) => index === currentIndex)[0][0]
     const Component = ScreenComponent[key]
-    return <Component isSelectedKycType={key === kycType} />
+    return <Component isSelectedKycType={key === kycType} releaseDocument={releaseDocument}/>
   }
 
   const getTitleStatusText = (status) => {
