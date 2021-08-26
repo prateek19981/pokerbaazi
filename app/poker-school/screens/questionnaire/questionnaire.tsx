@@ -85,7 +85,7 @@ export const Questionnaire: React.FunctionComponent<QuestionnaireProps> = observ
           'progressData': {
             'status': 'completed'
           },
-          'userAnswers': userResponses[quizId]
+          'userAnswers': userResponses[quizId].userAnswers
         }
         await postUserSchoolData(screenId, payload)
         navigation.navigate('Score', { goBackRoute, quizId })

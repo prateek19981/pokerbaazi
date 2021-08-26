@@ -118,7 +118,7 @@ const rootStoreProps = {
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),
   RedeemGiftCardStore: types.optional(RedeemGiftCard, {}),
   SchoolRootStore: types.optional(SchoolRootStoreModel, {}),
-  FantasyGameStore: types.optional(FantasyGameStore, {}),
+  FantasyGameStore: types.optional(FantasyGameStore, {})
 }
 
 const rootStoreVolatileProps = () => ({

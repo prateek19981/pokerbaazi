@@ -19,7 +19,6 @@ import { HomeCourseCard } from '../../components/home-course-card/home-course-ca
 import { useStores } from '@models'
 import { PromotionalCard } from '../../components/promotional-card/promotional-card'
 import moment from 'moment'
-import { StatusType } from '../../models/school-home-store/school-home-store'
 import { TinyCard } from '../../../screens/lobby-home/components'
 
 export interface SchoolHomeProps {
