@@ -107,10 +107,6 @@ export default {
     pokerModalTopUp: enableMainModals || false,
   },
 
-  LOBBY_REWARDS_CONFIG: {
-    rewardsEnabled: true
-  },
-
   STATIC_SCREENS: {
     BAAZI_CARE: "https://www.pokerbaazi.com/responsible-gaming",
     TDS_POLICY: "https://www.pokerbaazi.com/tds-policy",

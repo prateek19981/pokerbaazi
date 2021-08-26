@@ -190,17 +190,25 @@ export const AppStaticConfigModel = types
     suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
+    rewardsEnabled: types.optional(types.boolean, false),
   })
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
       try {
         const response = yield Api.getAppStaticConfig()
-        self.chatPhrases = response?.msg?.chatConfig?.chatPhrases
-        self.voiceMaxDuration = response?.msg?.chatConfig?.voiceMaxDuration
-        self.bannedState = response?.msg?.cashierConfig?.bannedStates
-        self.suggestedAddCashAmounts = response?.msg?.cashierConfig?.suggestedAddCashAmounts
-        self.mainBanners = response?.msg?.mainBannersConfig
-        self.registerScreen = response?.msg?.registerScreenConfig
+        const data = response?.msg
+        if (data) {
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig } = data
+
+          self.chatPhrases = chatConfig?.chatPhrases
+          self.voiceMaxDuration = chatConfig?.voiceMaxDuration
+          self.bannedState = cashierConfig?.bannedStates
+          self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
+          self.mainBanners = mainBannersConfig
+          self.registerScreen = registerScreenConfig
+          self.rewardsEnabled = rewardsConfig?.enabled
+
+        }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
       }
