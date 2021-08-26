@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'
@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
 })
 
 export const useGameTests = function(table: PokerTableView, points, modals) {
+  const themeId = useRef(0)
 
   const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal') => {
     const gameTourneyWinnerDetails = {
@@ -71,10 +72,16 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
     table.c.fireAnimationEvent('table-tourney-winner-show', { gameTourneyWinnerDetails })
   }
 
+  const testTableThemes = () => {
+    themeId.current++
+    table.c.fireAnimationEvent('table-update-theme', { tableThemeId: themeId.current })
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
-    testTourneyWinner('normal')
+    // testTourneyWinner('normal')
+    testTableThemes()
   }, [])
 
   const renderButtons = useCallback(() => {
