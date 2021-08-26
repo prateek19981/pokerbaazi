@@ -13,6 +13,7 @@ import { config } from '@config'
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
 import { styles } from './cashier-add-cash.styles'
+import { BonusReleaseDocType, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 
 export interface CashierMain {}
 
@@ -234,8 +235,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         break
     }
   }
-  const onBonusItemClaimPress = () => {
-    navigation.navigate('DrawerKycStepwise', { kycType: 'PAN' })
+  const onBonusItemClaimPress = (releaseDocument) => {
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKycStepwise', params)
+    }
   }
 
   const RightHeaderComponent = () => (
@@ -424,7 +430,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 value={`${bonusItem.amount} ${bonusItem.amountType}`}
                 isRealMoney={false}
                 onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
-                onActionButtonPress={onBonusItemClaimPress}
+                onActionButtonPress={() => onBonusItemClaimPress(bonusItem.releaseDocument)}
                 expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
                 note={translate('cashier.panVerificationRequired')}
               />

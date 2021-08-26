@@ -34,7 +34,8 @@ export class GetPendingBonus implements BaseApiHandler {
         tourneyBonuses: bonusItem?.benefits?.tournaments?.map((tourney) => ({
           tourneyName: tourney.tournament_name,
           tourneyStartDate: tourney.expiry_date
-        })) || []
+        })) || [],
+        releaseDocument: bonusItem.release_document || ''
       }
     })
     return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount }

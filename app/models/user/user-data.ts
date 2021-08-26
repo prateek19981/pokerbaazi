@@ -55,7 +55,7 @@ export const userInitialData = {
   },
   kycStatus: true,
   kycRemainingSteps: {
-    kycRemainingStep: 0,
+    kycRemainingStep: 4,
     kycStepStatus: '',
     docDetails: {
       address: {
