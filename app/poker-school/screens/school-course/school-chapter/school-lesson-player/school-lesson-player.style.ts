@@ -74,6 +74,6 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight - Device.verticalScale(211),
     backgroundColor: colors.palette.white,
     bottom: 0,
-    justifyContent: 'center',
+    // justifyContent: 'center',
   } as ViewStyle,
 })

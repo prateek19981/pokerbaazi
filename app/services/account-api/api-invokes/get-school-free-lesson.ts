@@ -10,10 +10,10 @@ export class GetSchoolFreeLessons implements BaseApiHandler {
    * Function to invoke PUT API to change the password status
    * @param
    */
-  async invoke(): Promise<APIResult> {
+  async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
-    // const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(API_PATH.SCHOOL_FREE_LESSONS, {
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(`${API_PATH.SCHOOL_FREE_LESSONS}?${queryString}`, {
       baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
     })
     const { data = {}, kind = '' } = result

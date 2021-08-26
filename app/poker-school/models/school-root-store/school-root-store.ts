@@ -19,66 +19,32 @@ const schoolRootStoreProps = {
 
 const schoolRootStoreVolatileProps = () => ({
   schoolAppStatus: [],
-  schoolQuizData: {}
+  schoolVideoData: [],
+  schoolQuizData: {},
 })
 
 const schoolRootStoreActions = (self) => {
   return {
-    getQuizData(quizData) {
-      quizData.forEach(item => {
-        self.schoolQuizData[item.quizId] = { status: item.status, userAnswers: { ...item.userAnswers } }
+    getAppStatusData(userData) {
+      userData.forEach(course => {
+        const { chapterProgress } = course
+        chapterProgress.forEach(chapter => {
+          const { quizProgress, videoProgress } = chapter
+          quizProgress.forEach(quiz => {
+            self.schoolQuizData[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
+          })
+          videoProgress.forEach(video => {
+            self.schoolVideoData[video.videoId] = { status: video.status }
+          })
+        })
       })
     },
 
     getUserSchoolData: flow(function* (screenId) {
       try {
-        // const resp = yield Api.getUserSchoolData(screenId)
-        const resp = {
-          msg: [{
-            "quizId": "61127e646f40100a2131eef5",
-            "status": "completed",
-            "userAnswers": {
-              "61127e646f40100a2131eef6": {
-                "1": true,
-                "2": true,
-                "3": true,
-                "4": true
-              },
-              "61127e646f40100a2131eef7": {
-                "1": true,
-                "2": true,
-                "3": true,
-                "4": true,
-                "5": true
-              },
-              "61127e646f40100a2131eef8": {
-                "1": true,
-                "2": true,
-                "3": true,
-                "4": true,
-                "5": true,
-                "6": true
-              }
-            }
-          },
-          {
-            "quizId": "6110e85f7ca0bc3d07a432f7",
-            "status": "completed",
-            "userAnswers": {
-              "6110e85f7ca0bc3d07a432f8": {
-                "2": true
-              },
-              "6110e85f7ca0bc3d07a432f9": {
-                "1": true,
-                "2": true,
-                "3": true,
-                "4": true
-              }
-            }
-          }]
-        }
+        const resp = yield Api.getUserSchoolData()
         self.schoolAppStatus = resp.msg
-        self.getQuizData(self.schoolAppStatus)
+        self.getAppStatusData(self.schoolAppStatus)
         self.SchoolQuizStore.getInitialQuizStatus()
       } catch (err) {
         const snackbarData = {

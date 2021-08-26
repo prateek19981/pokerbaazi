@@ -4,13 +4,13 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { CustomSvg, ScrollView, Device } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { Button, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import { styles } from './score.styles'
 import { AnswerType } from '../../models/school-quiz-store/school-quiz-store'
-import { BottomTile, PromotionalCard } from '../../components'
+import { BottomListModal, BottomTile, PromotionalCard } from '../../components'
 import { StatusType } from '../../models/school-home-store/school-home-store'
 
 interface ScoreProps {
@@ -27,14 +27,22 @@ const screenId = 'Score'
 
 export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
 
+  const navigation = useNavigation()
   const rootStore = useStores()
-  const { quizId } = props.route?.params
-  const goBackRoute = props.route?.params.goBackRoute
-  const { fetchQuestionnaire, getScoreDetails, scoreDetails, questionnaireData, resetScoreDetails, totalQuestions } = rootStore.SchoolRootStore.SchoolQuizStore
+  const {
+    fetchQuestionnaire,
+    getScoreDetails,
+    scoreDetails,
+    questionnaireData,
+    resetScoreDetails,
+    totalQuestions,
+  } = rootStore.SchoolRootStore.SchoolQuizStore
   const { homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
   const [isLoading, setIsLoading] = useState(true)
+  const [isVisible, setIsVisible] = useState(false)
 
-  const navigation = useNavigation()
+  const { quizId } = props.route?.params
+  const goBackRoute = props.route?.params.goBackRoute
 
   useEffect(() => {
     (async () => {
@@ -66,11 +74,31 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
     }
   }
 
+  const modalHandler = () => {
+    setIsVisible(prevState => !prevState)
+  }
+
+  const nextHandler = () => {
+
+  }
+
+  const viewSolutionsHandler = () => {
+    navigation.navigate('Questionnaire',
+      {
+        quizId,
+        isShowSolution: true,
+        quizStatus: StatusType.COMPLETED,
+        goBackRoute,
+      })
+  }
+
   return <View style={styles.Container}>
-    {isLoading ? <LoadProgress visible={true}/> : <><CustomSvg.Svg height='180' width='100%' style={styles.BackgroundImage}>
-      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 40} rx='70%' ry='110' fill={colors.palette.blue04}/>
+    {isLoading ? <LoadProgress visible={true} /> : <><CustomSvg.Svg height='180'
+      width='100%'
+      style={styles.BackgroundImage}>
+      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 40} rx='70%' ry='110' fill={colors.palette.blue04} />
     </CustomSvg.Svg>
-    <ScreenHeader showBackButton={false}/>
+    <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
       <Text style={styles.ScoreText}>Score</Text>
       <View style={styles.ScoreValueContainer}>
@@ -78,15 +106,15 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
       </View>
       <Text style={styles.OutOfText}>Out of {totalQuestions}</Text>
     </View>
-    <View style={styles.Divider}/>
+    <View style={styles.Divider} />
     <ScrollView>
       <Text style={styles.QuestionAnalysisText}>QUESTION ANALYSIS</Text>
       <View style={styles.ScoreCardContainer}>
-        {getUserAnswers().map((item, index) => <View key = {index} style={styles.ScoreCards}>{item}</View>)}
+        {getUserAnswers().map((item, index) => <View key={index} style={styles.ScoreCards}>{item}</View>)}
       </View>
       <View style={styles.ScoreDetailsContainer}>
         {Object.keys(scoreDetails).map(item => <View style={styles.ScoreDetails} key={item}>
-          <View style={[styles.Bullet, { backgroundColor: item === AnswerType.CORRECT ? colors.palette.green6F : item === AnswerType.WRONG ? colors.palette.redEB5 : colors.palette.grey454 }]}/>
+          <View style={[styles.Bullet, { backgroundColor: item === AnswerType.CORRECT ? colors.palette.green6F : item === AnswerType.WRONG ? colors.palette.redEB5 : colors.palette.grey454 }]} />
           <Text style={styles.ScoreDetailText}>{item}</Text>
           <Text style={styles.ScoreDetailsValue}>{scoreDetails[item]}</Text>
         </View>)}
@@ -94,28 +122,33 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
       <View style={styles.Buttons}>
         <Button
           title={'NEXT'}
-          type="solid"
+          type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
-          onPress={() => null}
+          onPress={nextHandler}
         />
         <Button
           title={'View Solutions'}
-          type="solid"
+          type='solid'
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
-          onPress={() => navigation.navigate('Questionnaire', { quizId, isShowSolution: true, quizStatus: StatusType.COMPLETED, goBackRoute })}
+          onPress={viewSolutionsHandler}
         />
       </View>
       {homeBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PromotionalCard data={homeBanners} onPress={() => null}/>
+        <PromotionalCard data={homeBanners} onPress={() => null} />
       </View> : null}
     </ScrollView>
+    <BottomListModal
+      list={[]}
+      visible={isVisible}
+      toggleModal={modalHandler}
+    />
     <BottomTile
       arrowStyle={true}
       title={'Next: Video Name Ut pretium magna ma quam, vi...'}
       subTitle={'Chapter Name'}
-      onPress={() => null}
+      onPress={modalHandler}
       imgSrc={''}
     />
     </>}

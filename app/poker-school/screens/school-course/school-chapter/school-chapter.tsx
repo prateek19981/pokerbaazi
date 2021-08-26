@@ -57,6 +57,7 @@ export const SchoolChapter: FunctionComponent<SchoolChapterProps> = observer(({ 
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={chapterDetails.name}
+        barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isLoading ? <LoadProgress/>
         : <ScrollView style={styles.Container}>

@@ -12,8 +12,6 @@ import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal } 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 
-import { config } from '@config'
-
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -140,6 +138,7 @@ const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
+  const store = useStores()
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -166,7 +165,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      { config.LOBBY_REWARDS_CONFIG.rewardsEnabled ? (
+      { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (
         <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
@@ -351,10 +350,13 @@ const LobbyStackNavigator = observer((props) => {
 const LobbySchoolStackNavigator = observer((props) => {
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
       <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="DrawerMyInfo" component={DrawerMyInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbyStack.Screen name="DrawerAccountSecurity" component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='SchoolIndividualCourse'
           component={SchoolIndividualCourse}
           options={styles.mainScreenConfig} />

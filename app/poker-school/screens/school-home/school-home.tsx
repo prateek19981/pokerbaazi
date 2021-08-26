@@ -3,13 +3,13 @@ import {
   View,
   ScrollView, Alert, FlatList,
 } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CardView, Carousel, LoadProgress, Pagination, ScreenHeader,
+  CardView, Carousel, LoadProgress, Pagination, ScreenHeader, StatusBar,
 } from '@components'
-import { CustomSvg } from '@utils'
+import { CustomSvg, Device } from '@utils'
 import { colors } from '@theme'
 
 import { styles, tinyCarousel } from './school-home.styles'
@@ -19,7 +19,6 @@ import { HomeCourseCard } from '../../components/home-course-card/home-course-ca
 import { useStores } from '@models'
 import { PromotionalCard } from '../../components/promotional-card/promotional-card'
 import moment from 'moment'
-import { StatusType } from '../../models/school-home-store/school-home-store'
 import { TinyCard } from '../../../screens/lobby-home/components'
 
 export interface SchoolHomeProps {
@@ -36,8 +35,18 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
   const rootStore = useStores()
   const [isLoading, setIsLoading] = useState(true)
   const { getUserSchoolData } = rootStore.SchoolRootStore
-  const { fetchHomeData, homeOrder, homeLiveStream, homeCourses, homeFreeLessons, homeQuizzes, homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
+  const {
+    fetchHomeData,
+    homeOrder,
+    homeLiveStream,
+    homeCourses,
+    homeFreeLessons,
+    homeQuizzes,
+    homeBanners,
+  } = rootStore.SchoolRootStore.SchoolHomeStore
   const { getQuizStatus, userResponses } = rootStore.SchoolRootStore.SchoolQuizStore
+
+  const isFocused = useIsFocused()
 
   // const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
 
@@ -54,7 +63,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
 
   useEffect(() => {
     return navigation.addListener('tabPress', () => {
-        flatListRef?.current && flatListRef.current.scrollToIndex({ index: 0 })
+      flatListRef?.current && flatListRef.current.scrollToIndex({ index: 0 })
     })
   }, [navigation])
 
@@ -65,46 +74,46 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
 
   const tinyCarouselData = Object.keys({
     'tinyCarousel1':
-        [
-          {
-            name: 'Course',
-            imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/invite.png',
-            redirectionType: 'SCREEN',
-            redirectionParams: {
-              redirectionUrl: 'Referral',
-            },
+      [
+        {
+          name: 'Course',
+          imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/invite.png',
+          redirectionType: 'SCREEN',
+          redirectionParams: {
+            redirectionUrl: 'Referral',
           },
-          {
-            name: 'Progress',
-            imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/how-to-play.png',
-            redirectionType: 'WEBLINK',
-            redirectionParams: {
-              redirectionUrl: 'https://www.pokerbaazi.com/gameplay-tutorial',
-              browserRedirection: 'internal',
-            },
+        },
+        {
+          name: 'Progress',
+          imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/how-to-play.png',
+          redirectionType: 'WEBLINK',
+          redirectionParams: {
+            redirectionUrl: 'https://www.pokerbaazi.com/gameplay-tutorial',
+            browserRedirection: 'internal',
           },
-          {
-            name: 'Videos',
-            imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/apt.png',
-            redirectionType: 'GAMELISTING',
-            redirectionParams: {
-              gameType: 'TOURNAMENT',
-              subGameType: 'TAB3',
-            },
+        },
+        {
+          name: 'Videos',
+          imageUri: 'https://mobile.alphabetabox.com/config/assets/tiny-carousel/apt.png',
+          redirectionType: 'GAMELISTING',
+          redirectionParams: {
+            gameType: 'TOURNAMENT',
+            subGameType: 'TAB3',
           },
-        ],
+        },
+      ],
   })
   const renderTinyItem = useCallback(({ item }) => { return (<TinyCard preset={item} />) }, [])
 
   const LiveStream = () => {
-    return <>{ homeLiveStream.map((liveStream) => <Feeds
+    return <>{homeLiveStream.map((liveStream) => <Feeds
       // isDisable={}
       key={liveStream.streamId}
       title={liveStream.title}
       tag={liveStream.tags.tag2}
       broadcastDate={moment(liveStream.dateTime, 'dddd MMMM Do YYYY').format('DD MMM, YYYY')}
       broadcastTime={moment(liveStream.dateTime, 'HH:mm:ss').format('h:mm A')}
-      thumbnailSource={{ uri: liveStream.thumbnail }} />) }</>
+      thumbnailSource={{ uri: liveStream.thumbnail }} />)}</>
   }
 
   const quizNavigationHandler = (quizId) => {
@@ -116,7 +125,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
   }
 
   const QuizHome = () => {
-    return <><HeaderSection title={'Free Quiz'} navigationScreen={'SchoolQuiz'}/>
+    return <><HeaderSection title={'Free Quiz'} navigationScreen={'SchoolQuiz'} />
       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
         <View style={styles.ML} />
         {homeQuizzes.map((quizzes, index) => {
@@ -125,7 +134,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
             quizStatus={getQuizStatus(quizzes.quizId)}
             key={quizzes.quizId}
             tileStyle={{ marginRight: 12 }}
-            onPress = {() => quizNavigationHandler(quizzes.quizId)}
+            onPress={() => quizNavigationHandler(quizzes.quizId)}
           />
           )
         })}
@@ -182,28 +191,28 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
       marginHorizontal: 18,
       marginTop: 24,
     }}>
-      <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')}/>
+      <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} />
     </View>
   }
 
   const components = {
     'livestream': {
-      component: <LiveStream/>
+      component: <LiveStream />,
     },
     'feeds': {
-      component: <LiveStream/>
+      component: <LiveStream />,
     },
     'quiz': {
-      component: <QuizHome/>
+      component: <QuizHome />,
     },
     'courses': {
-      component: <CourseHome/>
+      component: <CourseHome />,
     },
     'freelesson': {
-      component: <FreeLessonHome/>
+      component: <FreeLessonHome />,
     },
     'banner': {
-      component: <BannerHome/>
+      component: <BannerHome />,
     },
   }
 
@@ -214,6 +223,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
       </>
     )
   }
+
   return (
     <View style={styles.Container}>
       {isLoading ? <LoadProgress visible={true} />
@@ -221,7 +231,9 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
           <CustomSvg.Svg height='160' width='100%' style={styles.BackgroundImage}>
             <CustomSvg.Ellipse cx='50%' cy='70' rx='70%' ry='110' fill={colors.palette.blue04} />
           </CustomSvg.Svg>
+
           <ScreenHeader avatarImage={authDetails.avatarImage} />
+          {isFocused ? <StatusBar barStyle={'light-content'} /> : null}
           <CardView
             style={[
               styles.Card,

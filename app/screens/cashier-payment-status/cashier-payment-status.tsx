@@ -14,7 +14,7 @@ import paymentPending from './assets/payment-pending.json'
 import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
-import { KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
+import { BonusReleaseDocType, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -52,11 +52,13 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument } = paymentStatusInfo
+  const { kycRemainingStep = 4 } = rootStore.UserStore.kycRemainingSteps
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
+  const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
   useEffect(() => {
     preFetchPaymentStatus()
@@ -73,7 +75,12 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    navigation.navigate('DrawerKycStepwise', { kycType: KycScreenComponentKey.PAN })
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKycStepwise', params)
+    }
   }
 
   const goToFaq = () => {
@@ -158,7 +165,7 @@ export const CashierPaymentStatus = observer(() => {
               <View style={styles.FtdImageContainer}>
                 <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage}/>
                 <View style={styles.FdtTextContainer}>
-                  <Text style={styles.VerifyPanTitleText}>Verify PAN card to</Text>
+                  <Text style={styles.VerifyPanTitleText}>{`Verify ${ftdDocType} card to`}</Text>
                   <View style={{ flexDirection: 'row' }}>
                     <Text style={styles.VerifyPanTitleText}>earn </Text>
                     <CustomImage
@@ -177,7 +184,7 @@ export const CashierPaymentStatus = observer(() => {
                   <Text style={styles.FtdCashierButtonText}>CASHIER</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={onToPanVerfication} style={styles.FtdPanButton}>
-                  <Text style={styles.FtdPanButtonText}>VERIFY PAN TO CLAIM</Text>
+                  <Text style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</Text>
                 </TouchableOpacity>
               </View>
             </View>

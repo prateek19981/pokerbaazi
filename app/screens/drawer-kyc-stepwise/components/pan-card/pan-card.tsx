@@ -27,8 +27,9 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const { isSelectedKycType = false } = props || {}
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps } = rootStore.UserStore
+  const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps, postDocDetails, kycRemainingSteps } = rootStore.UserStore
   const { documentStatus, documentNumber, documentComment } = kycInfo[KycScreenComponentKey.PAN]
+  const { activeMethod = "" } = kycRemainingSteps
 
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
@@ -103,18 +104,25 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
       }
     }
 
-    const success = await initKyc(screenId, {
-      'doc_type': 'pan',
-      'doc_no': formState.inputValues.panNumber,
-      'front_file_name': frontImageName
-    })
+    if (activeMethod !== 'invoid-stepwise') {
+      await postDocDetails(screenId, {
+        'doc_type': 'pan',
+        'doc_no': formState.inputValues.panNumber,
+      })
+    } else {
+      const success = await initKyc(screenId, {
+        'doc_type': 'pan',
+        'doc_no': formState.inputValues.panNumber,
+        'front_file_name': frontImageName
+      })
+      if (success) {
+        resetForm()
+      }
+    }
     const kyc = await getKycRemainingSteps(screenId)
     const status = kyc?.docDetails?.pan?.documentStatus
-    if (success) {
-      resetForm()
-      if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
-        navigation.navigate('PanVerifySuccessBonus')
-      }
+    if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
+      navigation.navigate('PanVerifySuccessBonus')
     }
     setIsLoading(false)
   }

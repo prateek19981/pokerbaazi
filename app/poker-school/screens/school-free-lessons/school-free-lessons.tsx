@@ -69,7 +69,13 @@ export const SchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = obse
   const [isLoading, setIsLoading] = useState(true)
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const store = useStores()
-  const { fetchFreeLessons, freeLessons } = store.SchoolRootStore.SchoolCoursesStore
+  const {
+    fetchFreeLessons,
+    freeLessons,
+    filters,
+    getFilterFreeLessons,
+    filteredData,
+  } = store.SchoolRootStore.SchoolCoursesStore
   const toggleTextShown = () => {
     setTextShown(!textShown)
   }
@@ -77,10 +83,14 @@ export const SchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = obse
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchFreeLessons(screenId)
+      await fetchFreeLessons(screenId, [])
       setIsLoading(false)
     })()
   }, [])
+
+  const onPress = () => {
+    getFilterFreeLessons()
+  }
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -102,56 +112,53 @@ export const SchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = obse
     [textShown],
   )
 
-  const text = 'Ut pretium magna quam, vitae sagittis neque sagittis vitae. Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec Ut pretium magna quam, vitae sagittis neque sagittis vitae. \n' +
-    '\n' +
-    'Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec. Ut pretium magna quam, vitae sagittis neque sagittis vitae. Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec'
-
-  const filter = [
-    { name: 'all', title: 'ALL' },
-    { name: 'hello', title: 'Beginner' },
-    { name: 'world', title: 'Strategy' },
-    { name: 'world122', title: 'Advance' },
-    { name: 'world123', title: 'Intermediate' },
-  ]
-  const getDataFilter = async (selectedFilter) => {
+  const getDataFilter = (selectedFilter) => {
+    getFilterFreeLessons(selectedFilter)
     filterRef.selectedFilter = selectedFilter
   }
+
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
-      <>
-        <ScreenHeader containerStyle={styles.HeaderContainer}
-          titleColor={colors.palette.black}
-          backButtonColor={colors.palette.black}
-          title={'All Free Lessons'}
-          backgroundColor={colors.palette.white} />
 
-        <FilterButtons filters={filter} style={styles.Filter} setDataFilter={getDataFilter}/>
-      </>
+      <ScreenHeader containerStyle={styles.HeaderContainer}
+        titleColor={colors.palette.black}
+        backButtonColor={colors.palette.black}
+        title={'All Free Lessons'}
+        backgroundColor={colors.palette.white}
+        barStyle={'dark-content'}
+      />
+
       {isLoading ? <LoadProgress />
-        : <ScrollView style={styles.MH}>
-          {freeLessons.map((item, index) => {
-            return (
-              <LessonCard source={{ uri: item.thumbnail }}
-                lessonTitle={item.title}
-                lessonNumber={item.audience}
-                duration={item.duration} key={item.lessonId}
-                onPress={() => navigation.navigate('SchoolLessonPlayer', {
-                  title: item.title,
-                  description: item.description,
-                  videoURL: 'aE4E-6HSKk4',
-                })}
-              />
-            )
-          })}
+        : <>
+          <FilterButtons filters={filters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <ScrollView style={styles.MH}>
+            {filteredData.map((item, index) => {
+              return (
+                <LessonCard source={{ uri: item.thumbnail }}
+                  lessonTitle={item.title}
+                  lessonNumber={item.audience}
+                  duration={item.duration} key={item.lessonId}
+                  onPress={() => navigation.navigate('SchoolLessonPlayer', {
+                    title: item.title,
+                    description: item.description,
+                    videoURL: 'aE4E-6HSKk4',
+                  })
+                  }
+                />
+              )
+            })}
 
-          {/* {promotionalData.length ? <View style={{ */}
-          {/*  // marginHorizontal: 18, */}
-          {/*  marginTop: 24, */}
-          {/* }}> */}
-          {/*  <PromotionalCard data={promotionalData} /> */}
-          {/* </View> : null} */}
-        </ScrollView>}
+            {/* {promotionalData.length ? <View style={{ */}
+            {/*  // marginHorizontal: 18, */}
+            {/*  marginTop: 24, */}
+            {/* }}> */}
+            {/*  <PromotionalCard data={promotionalData} /> */}
+            {/* </View> : null} */}
+          </ScrollView>
+        </>
+      }
 
     </CustomSafeAreaView>
   )
-})
+},
+)

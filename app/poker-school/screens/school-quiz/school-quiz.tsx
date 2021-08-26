@@ -63,6 +63,7 @@ export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => 
         backButtonColor={colors.palette.black}
         title={'Quiz'}
         backgroundColor={colors.palette.white}
+        barStyle={'dark-content'}
       />
       {isLoading ? <LoadProgress visible={true}/> : <View><FlatList
         style={styles.ListContainer}

@@ -85,7 +85,7 @@ export const Questionnaire: React.FunctionComponent<QuestionnaireProps> = observ
           'progressData': {
             'status': 'completed'
           },
-          'userAnswers': userResponses[quizId]
+          'userAnswers': userResponses[quizId].userAnswers
         }
         await postUserSchoolData(screenId, payload)
         navigation.navigate('Score', { goBackRoute, quizId })
@@ -115,7 +115,7 @@ export const Questionnaire: React.FunctionComponent<QuestionnaireProps> = observ
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader showBackButton = {false} containerStyle={styles.ScreenHeader} backButtonColor={colors.palette.black}/>
+      <ScreenHeader showBackButton = {false} containerStyle={styles.ScreenHeader} backButtonColor={colors.palette.black} barStyle={'dark-content'}/>
       {isQuizSubmitted ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View> : null}
       <ScrollView contentContainerStyle={styles.ContentContainer}>{isLoading ? <LoadProgress visible={true}/> : totalQuestions ? <Question
         currentQuestion={questionnaire[currentQuestionIndex]}

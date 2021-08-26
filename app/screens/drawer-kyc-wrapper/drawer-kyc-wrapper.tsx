@@ -43,7 +43,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
       } else if (activeMethod === 'invoid-stepwise') {
         return <DrawerKycStepwise/>
       }
-      return null
+      return <DrawerKycPb/>
     }
   }
 

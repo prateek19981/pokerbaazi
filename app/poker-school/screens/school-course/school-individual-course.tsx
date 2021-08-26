@@ -63,8 +63,6 @@ export const SchoolIndividualCourse: FunctionComponent<SchoolIndividualCoursePro
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
 
-  console.log(JSON.stringify(IndividualCourseDetail, null, 2), 'courseDetail')
-
   // useEffect(() => {
   //   fetchCoursesDetails(screenId, courseId)
   // }, [])
@@ -105,6 +103,7 @@ export const SchoolIndividualCourse: FunctionComponent<SchoolIndividualCoursePro
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={'Courses'}
+        barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isLoading ? <LoadProgress/>
         : <View style={styles.Container}>

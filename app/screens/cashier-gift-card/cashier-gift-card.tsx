@@ -32,12 +32,12 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
     if (redeemedGiftCard) {
       if ((redeemedGiftCard?.bonusStatus || '').toLowerCase() !== 'pending') {
         navigation.navigate('CashierGiftCardStatus', {
-          msg: `Your wallet has been credited with ${redeemedGiftCard.bonusAmount} RCB. Check your Cashier page for more info`,
+          msg: `Your wallet has been credited with ${redeemedGiftCard?.bonusAmount} RCB. Check your Cashier page for more info`,
           status: 'success',
         })
       } else {
-        setRedeemBonusAmount(redeemedGiftCard.bonusAmount)
-        setRedeemBonusModal(true)
+        setRedeemBonusAmount(redeemedGiftCard?.bonusAmount)
+        setRedeemBonusModal(true, redeemedGiftCard?.releaseDocument)
       }
     }
     if (redeemCardErrorMsg) {

@@ -4,6 +4,7 @@ import { Api } from '../../../services/account-api/network/api'
 import { Sentry } from '@services'
 import { userData as defaultUserData } from './school-courses-data'
 import { withRootStore } from '../../../models/extensions/with-root-store'
+import uniqBy from 'lodash/uniqBy'
 
 const SchoolCourses = types
   .model('SchoolCoursesStore', {}).extend(withRootStore)
@@ -24,6 +25,8 @@ const SchoolCourses = types
     },
     video: [],
     quiz: [],
+    filters: [{ name: 'all', title: 'ALL', type: 'all' }],
+    filteredData: [],
     totalRecords: 0,
     isUserDetailLoading: true,
   }))
@@ -41,10 +44,33 @@ const SchoolCourses = types
           self.quiz.push(item)
         }
       })
-    }
+    },
+
+    getFilters(freeLessons) {
+      self.filters = [{ name: 'all', title: 'ALL', type: 'all' }]
+      let tempArray = []
+      freeLessons.forEach(item => {
+        if (item.gameType) {
+          tempArray.push({ name: item.gameType.toLowerCase(), title: item.gameType, type: 'gameType' })
+        }
+        if (item.audience) {
+          tempArray.push({ name: item.audience.toLowerCase(), title: item.audience, type: 'audience' })
+        }
+      })
+      tempArray = uniqBy(tempArray, 'name')
+      self.filters.push(...tempArray)
+    },
+
+    getFilterFreeLessons(filterName) {
+      if (filterName === 'all') {
+        self.filteredData = self.freeLessons
+        return
+      }
+      self.filteredData = self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filterName || item.audience.toLowerCase() === filterName))
+    },
+
   }))
   .actions(self => ({
-
     fetchCoursesList: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getSchoolCourses()
@@ -65,21 +91,8 @@ const SchoolCourses = types
         { key: 'courseId', value: courseId },
       ]
       try {
-        // self.courseDetail = IndividualCourse
-        // self.isUserDetailLoading = true
         const { msg } = yield Api.getSchoolCourseDetails(params)
         self.IndividualCourseDetail = msg[0]
-        // console.log(self.IndividualCourseDetail, 'gggg')
-        // if (msg) {
-        //   self.updateWinnerUserData(winnerUserData)
-        // } else if (!noToaster) {
-        //   self.rootStore.ToasterStore.showSnackbar({
-        //     id: screenId,
-        //     status: SNACKBAR_STATUS.ERROR,
-        //     error: 'accountApi.winnerDataFailed',
-        //   })
-        // }
-        // self.isUserDetailLoading = false
         return self.IndividualCourseDetail
       } catch (e) {
         const snackbarData = {
@@ -95,24 +108,14 @@ const SchoolCourses = types
       }
     }),
 
-    // fetchChapterList: flow(function* (screenId: string) {
-    //   try {
-    //     self.courses = courseData
-    //   } catch (e) {
-    //     const snackbarData = {
-    //       id: screenId,
-    //       status: SNACKBAR_STATUS.ERROR,
-    //       error: 'accountApi.winnerListFailed',
-    //     }
-    //     Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
-    //     self.rootStore.ToasterStore.showSnackbar(snackbarData)
-    //   }
-    // }),
-
-    fetchFreeLessons: flow(function* (screenId: string) {
+    fetchFreeLessons: flow(function* (screenId: string, details: any) {
       try {
-        const { msg } = yield Api.getSchoolFreeLessons()
+        const { msg } = yield Api.getSchoolFreeLessons(details)
         self.freeLessons = msg
+        self.getFilterFreeLessons('all')
+        if (!details.length) {
+          self.getFilters(self.freeLessons)
+        }
       } catch (e) {
         const snackbarData = {
           id: screenId,
@@ -135,7 +138,7 @@ const SchoolCourses = types
         self.chapterDetails = msg[0]
         self.getVideoQuiz(msg[0].videoAndQuiz)
       } catch (e) {
-        console.log(e, 'e')
+
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
