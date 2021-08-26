@@ -34,11 +34,11 @@
 #end
 
 # custom themes
-#foreach i ( 0 1 2 3 4 5 6 7 8)
-#  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}.jpg -q 80 resize 510
-#  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}@2x.jpg -q 80 resize 1020
-#  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}@3x.jpg -q 80 resize 1530
-#end
+foreach i ( 9 10 11 12)
+  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}.jpg -q 80 resize 510
+  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}@2x.jpg -q 80 resize 1020
+  sharp -i ./assets/tables/background-tourney-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-tourney-${i}@3x.jpg -q 80 resize 1530
+end
 #
 #foreach i ( 0 1 2 3 4 5 6 7 8)
 #  sharp -i ./assets/tables/desk-tourney-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-tourney-${i}.png resize 428
