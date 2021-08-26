@@ -823,8 +823,8 @@ export class Api {
   /**
    * School Home Data
    */
-  static async getSchoolFreeLessons() {
-    return new GetSchoolFreeLessons().invoke()
+  static async getSchoolFreeLessons(params): Promise<Types.APIResult> {
+    return new GetSchoolFreeLessons().invoke(params)
   }
 
   /**

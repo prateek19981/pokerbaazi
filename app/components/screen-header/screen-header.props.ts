@@ -9,4 +9,5 @@ export interface ScreenHeaderProps extends HeaderProps {
   showTitleDropDown?: boolean
   backButtonColor?: string
   titleColor?: string
+  barStyle?: any
 }

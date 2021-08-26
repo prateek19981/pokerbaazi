@@ -18,6 +18,7 @@ import YoutubePlayer from 'react-native-youtube-iframe'
 import { Quiz } from '../../../../components'
 import { styles } from './school-lesson-player.style'
 import { PromotionalCard } from '../../../../components/promotional-card/promotional-card'
+import { LessonCard } from '../../../../components/lesson-card/lesson-card'
 
 export interface SchoolLessonPlayerProps {
   route: {
@@ -25,6 +26,7 @@ export interface SchoolLessonPlayerProps {
       title: string,
       description: string,
       videoURL: string,
+      list: []
     }
   }
 }
@@ -37,6 +39,7 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
   const title = route.params.title
   const description = route.params.description
   const videoURL = route.params.videoURL
+  const list = route.params.list
   const [showMoreButton, setShowMoreButton] = useState(false)
   const infoRef = useRef(null)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
@@ -65,11 +68,26 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
   }, [textShown])
-  const onConfirm = () => {
-    setVisible(true)
-    // action()
-    // removeDialogFromStore()
+
+  const onModalHide = () => {
+    setVisible(false)
   }
+
+  const openInfoModal = () => {
+    setVisible(true)
+  }
+
+  const onPress = (item) => {
+    return (navigation.navigate('SchoolLessonPlayer', {
+      title: item.title,
+      description: item.description,
+      videoURL: 'vxCaBbKf9Ig',
+      list: list,
+    })
+    ,
+    onModalHide())
+  }
+
   const onTextLayout = useCallback(
     (e) => {
       if (e.nativeEvent.lines.length > 3 && !textShown) {
@@ -80,53 +98,13 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
     [textShown],
   )
 
-  const modalContainerRef = useRef<View>(null)
-
-  const text = 'Ut pretium magna quam, vitae sagittis neque sagittis vitae. Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec Ut pretium magna quam, vitae sagittis neque sagittis vitae. \n' +
-    '\n' +
-    'Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec. Ut pretium magna quam, vitae sagittis neque sagittis vitae. Vestibulum consequat nulla justo, ac mollis est mollis id. Nullam leo massa, efficitur sed faucibus nec'
-
-  const filter = [
-    { name: 'all', title: 'ALL' },
-    { name: 'hello', title: 'ALL12a2s2as12a1sa1' },
-    { name: 'world', title: 'ALL2dasdadasdadasdadas' },
-    { name: 'world122', title: 'ALL2dasdadasdadasdadas' },
-  ]
-  const onModalHide = () => {
-    setVisible(false)
-  }
-  const openInfoModal = () => {
-    setVisible(true)
-  }
-  const promotionalData = [
-    {
-      id: 1,
-      promotionalTitle: 'Play Cash Games',
-      promotionalSubTitle: 'Instant money withdrawal',
-      buttonBackgroundColor: colors.palette.grey41,
-      backgroundImage3x: './assets/cash-games.png',
-    },
-    {
-      id: 2,
-      promotionalTitle: 'Play Freerolls',
-      promotionalSubTitle: 'Instant money withdrawal',
-      buttonBackgroundColor: colors.palette.brownB1,
-      backgroundImage3x: './assets/cash-games.png',
-    },
-    {
-      id: 3,
-      promotionalTitle: 'Play Featured Tournament',
-      promotionalSubTitle: 'Instant money withdrawal',
-      buttonBackgroundColor: colors.palette.brownAD7,
-      backgroundImage3x: './assets/cash-games.png',
-    },
-  ]
   return (
-    <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={'Video'}
+        barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       <View style={styles.FX}>
         <View style={{ backgroundColor: colors.palette.black00 }}>
@@ -191,7 +169,6 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
         <Icon name={'table-arrow-down'} style={{ marginRight: 20 }} />
       </TouchableOpacity>
       <SwipeModal
-        // ref={infoRef}
         isVisible={isVisible}
         onBackdropPress={onModalHide}
         slideDirection={'bottom'}
@@ -203,9 +180,18 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
         containerStyle={{ justifyContent: 'flex-end', bottom: 0 }}
         contentContainerStyle={styles.PlaylistModal}
       >
-        <View style={{ backgroundColor: colors.palette.grey9E }} />
+        {list && list.map((item, index) => {
+          return (
+            <LessonCard source={{ uri: item.thumbnail }}
+              lessonTitle={item.title}
+              lessonNumber={item.audience}
+              duration={item.duration}
+              key={index}
+              onPress={() => onPress(item)}
+            />)
+        })}
       </SwipeModal>
-    </CustomSafeAreaView>
+    </View>
 
   )
 })

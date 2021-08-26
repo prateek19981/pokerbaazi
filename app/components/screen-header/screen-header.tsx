@@ -29,6 +29,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     onUserAvatarPress,
     backButtonColor = colors.palette.white,
     titleColor = colors.palette.white,
+    barStyle = 'light-content'
   } = props
   const navigation = useNavigation()
   const store = useStores()
@@ -38,7 +39,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
-      icon="header-back"
+      icon='header-back'
       size={34}
       color={backButtonColor}
       style={styles.IconBack}
@@ -46,7 +47,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
+    trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, {
+      userId: store.AuthStore.userId,
+      username: store.AuthStore.userNickname,
+    })
     trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
     if (onUserAvatarPress) {
       onUserAvatarPress()
@@ -57,7 +61,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
 
   const getUserAvatarComponent = () => (
     <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
-      <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
+      <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
     </TouchableOpacity>
   )
 
@@ -73,7 +77,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const getCenterComponent = () => (
-    <TouchableOpacity disabled={Device.isFree} style={styles.CenterContainer} onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
+    <TouchableOpacity disabled={Device.isFree}
+      style={styles.CenterContainer}
+      onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
       {!Device.isFree && <View style={styles.Triangle} />}
     </TouchableOpacity>
@@ -81,9 +87,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
 
   return (
     <Header
-      barStyle={'light-content'}
-      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: StatusBar.currentHeight, height: 50 + StatusBar.currentHeight }, containerStyle]}
-      leftComponent={ leftComponent || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor)) }
+      barStyle={barStyle}
+      containerStyle={[styles.Container, Device.isAndroid && {
+        paddingTop: StatusBar.currentHeight,
+        height: 50 + StatusBar.currentHeight,
+      }, containerStyle]}
+      leftComponent={leftComponent || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />

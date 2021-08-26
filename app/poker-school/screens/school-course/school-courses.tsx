@@ -3,12 +3,12 @@ import {
   ScrollView,
   View,
 } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomSafeAreaView, LoadProgress,
-  ScreenHeader,
+  ScreenHeader, StatusBar,
 } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
@@ -28,6 +28,7 @@ const screenId = 'SchoolCourses'
 const IMAGE_MAX_WIDTH = 500
 export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(props => {
   const navigation = useNavigation()
+  const isFocused = useIsFocused()
   const store = useStores()
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const [isLoading, setIsLoading] = useState(true)
@@ -80,20 +81,21 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
   }
 
   return (
-    <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.MainContainer} >
       <>
         <ScreenHeader containerStyle={styles.HeaderContainer}
           titleColor={colors.palette.black}
           backButtonColor={colors.palette.black}
           title={'All Courses'}
+          barStyle={'dark-content'}
           backgroundColor={colors.palette.white} />
-
+        {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
         <FilterButtons filters={filter} style={styles.Filter} setDataFilter={getDataFilter}/>
       </>
 
       <>
         {isLoading ? <LoadProgress visible={true} />
-          : <ScrollView style={{ flex: 1, marginHorizontal: 25 }}>
+          : <ScrollView style={{ flex: 1, paddingHorizontal: 25 }}>
             {courses.map((item, index) => {
               return <CourseCard
                 key={index}
@@ -112,6 +114,6 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
           </ScrollView>
         }
       </>
-    </CustomSafeAreaView>
+    </View>
   )
 })

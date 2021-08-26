@@ -30,6 +30,7 @@ export const VideoList: React.FunctionComponent<VideoListProps> = observer((prop
   const rootStore = useStores()
   const { video } = rootStore.SchoolRootStore.SchoolCoursesStore
   const navigation = useNavigation()
+  const { chapterDetails } = rootStore.SchoolRootStore.SchoolCoursesStore
 
   return (
     <ScrollView style={styles.Container}>
@@ -44,6 +45,7 @@ export const VideoList: React.FunctionComponent<VideoListProps> = observer((prop
               title: 'In progress',
               description: 'Work is In Progress',
               videoURL: 'aE4E-6HSKk4',
+              list: chapterDetails.videoAndQuiz
             })} />
         )
       },

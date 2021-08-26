@@ -5,15 +5,16 @@ import { styles } from './filter-button.styles'
 import { colors } from '@theme'
 
 export interface FilterButtonsProps {
-  filters?: Array<{ title, name }>
+  filters?: Array<{ title, name, type?: string }>
   setDataFilter?: (arg) => void
   style?: StyleProp<ViewStyle>
+  onPress?: (arg) => void
 }
 
 const ANIMATION_DURATION = 250
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) => {
-  const { filters = [], setDataFilter, style } = props
+  const { filters = [], setDataFilter, style, onPress } = props
   const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
   const [filter, setFilter] = useState('all')
 
@@ -74,9 +75,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
               style={styles.ButtonContainer}
               activeOpacity={0.75}
               onPress={() => {
-                // setTimeout(() => {
                 handleFilterButtonPress(index)
-                // }, 0)
               }}
             >
               <Animated.View style={styles.ButtonBackground}>

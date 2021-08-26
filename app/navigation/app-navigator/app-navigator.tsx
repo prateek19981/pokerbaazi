@@ -125,6 +125,7 @@ import {
   FantasyGameView
 } from '@screens'
 import * as styles from './app-navigator.styles'
+import Animated from 'react-native-reanimated'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -351,10 +352,13 @@ const LobbyStackNavigator = observer((props) => {
 const LobbySchoolStackNavigator = observer((props) => {
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
       <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="DrawerMyInfo" component={DrawerMyInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbyStack.Screen name="DrawerAccountSecurity" component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='SchoolIndividualCourse'
           component={SchoolIndividualCourse}
           options={styles.mainScreenConfig} />

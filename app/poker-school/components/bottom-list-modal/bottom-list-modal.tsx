@@ -32,7 +32,6 @@ export const BottomListModal: React.FunctionComponent<BottomListProps> = props =
     } else {
       navigation.navigate('Questionnaire', { goBackRoute: 'Score', quizId })
     }
-    console.log("Running.....", visible)
   }
 
   const renderItem = ({ item }) => {
