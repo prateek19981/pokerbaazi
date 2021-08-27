@@ -134,7 +134,9 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.grey64,
-  } as ViewStyle,
+    textAlign: 'left',
+    maxWidth: '85%'
+  } as TextStyle,
 
   AmountText: {
     fontFamily: fonts.medium,

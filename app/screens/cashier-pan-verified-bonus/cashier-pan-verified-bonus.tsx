@@ -45,14 +45,9 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
             <LottieView style={styles.LottieView} source={bonusLottie} loop={true} autoPlay={true}/>
           </View>
 
-          <View style={styles.SuccessInfoContainer}>
-            <View style={styles.DataFieldWrapper}>
-              <View>
-                <Text style={styles.BonusText}>{`+${totalBonusAmount} Real Cash Bonus`}</Text>
-                <Text style={styles.TotalText}>This amount has been credited as bonus</Text>
-              </View>
-              <Text style={styles.AmountText}>₹ {totalBonusAmount}</Text>
-            </View>
+          <View style={[styles.SuccessInfoContainer, styles.DataFieldWrapper]}>
+            <Text style={styles.TotalText}>Good job! This is the total bonus you've claimed so far.</Text>
+            <Text style={styles.AmountText}>₹ {totalBonusAmount}</Text>
           </View>
 
           <View style={styles.ButtonWrapper}>
