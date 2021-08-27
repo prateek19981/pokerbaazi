@@ -20,7 +20,7 @@ export interface SchoolQuizProps {
 export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { freeQuizzes, fetchFreeQuizzes, getQuizStatus, userResponses, updateActiveList, saveTopScreen } = rootStore.SchoolRootStore.SchoolQuizStore
+  const { freeQuizzes, fetchFreeQuizzes, getQuizStatus, userResponses, updateActiveList } = rootStore.SchoolRootStore.SchoolQuizStore
   const { homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
   const [isLoading, setIsLoading] = useState(true)
 
@@ -34,7 +34,6 @@ export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => 
 
   const quizNavigationHandler = (quizId, list) => {
     updateActiveList(list)
-    saveTopScreen('SchoolQuiz')
     if (userResponses[quizId]?.status === 'completed') {
       navigation.navigate('Score', { goBackRoute: 'SchoolQuiz', quizId })
     } else {
