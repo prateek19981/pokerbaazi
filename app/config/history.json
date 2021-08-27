@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-08-27T09:18:03.902Z",
+    "version": "2.0.489+release.soft.force",
+    "changes": [
+      "A smoother, faster KYC process is now live! Get verified instantly on completing the KYC process and gain access to benefits such as instant withdrawal",
+      "Now redeem your Gift Cards easily on cashier tab"
+    ]
+  },
+  {
     "time": "2021-08-27T08:01:59.460Z",
     "version": "2.0.488+staging-test.soft",
     "changes": [
