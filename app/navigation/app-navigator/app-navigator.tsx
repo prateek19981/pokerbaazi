@@ -11,6 +11,7 @@ import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, C
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
+import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 
 import { Storybook } from '../../../storybook'
 
@@ -253,11 +254,9 @@ const LobbySchoolTabsNavigator = observer((props) => {
 
     const getTabIcon = (focused) => {
       switch (icon) {
-        case 'footer-rewards':
-          return <View>{focused ? <FooterRewardsActive width={20} height={20} />
-            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
-            height={8}
-            style={styles.rewardsTab} /></View>
+        case 'footer-courses':
+          return <View>{focused ? <FooterCoursesActive width={20} height={20} />
+            : <IconFooter icon={icon} active={focused} />}</View>
         default:
           return <IconFooter icon={icon} active={focused} />
       }
