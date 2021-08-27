@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: { flex: 1, marginHorizontal: 25, marginTop: 20 } as ViewStyle,
+  Container: { paddingHorizontal: 25, marginTop: 20 } as ViewStyle,
 
   TagContainer: { flexDirection: 'row', justifyContent: 'space-between' },
   Tag: {
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 3.84,
     elevation: 4.5,
-    marginRight: 12,
+    // marginRight: 12,
   } as TextStyle,
 
   FX: { flex: 1 },
@@ -69,7 +69,7 @@ export const styles = StyleSheet.create({
 
   WatchButton: { borderWidth: 1, borderRadius: 10, borderColor: colors.palette.blue28 } as ViewStyle,
 
-  Scroll: { flex: 1, marginTop: 10 },
+  Scroll: { paddingHorizontal: 25 },
 
   BackgroundVideo: {
     height: 300,

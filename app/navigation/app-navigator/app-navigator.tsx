@@ -277,8 +277,8 @@ const LobbySchoolTabsNavigator = observer((props) => {
       <LobbySchoolTabs.Screen name='Home' component={SchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='Courses'
         component={SchoolCourses}
-        options={getTabOptions('footer-winners', 'Courses')} />
-      <LobbySchoolTabs.Screen name='Feeds' component={SchoolFeeds} options={getTabOptions('footer-more', 'Feeds')} />
+        options={getTabOptions('footer-courses', 'Courses')} />
+      <LobbySchoolTabs.Screen name='Feeds' component={SchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
     </LobbySchoolTabs.Navigator>
   )
 })

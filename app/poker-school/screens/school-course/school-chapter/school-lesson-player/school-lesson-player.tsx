@@ -53,7 +53,7 @@ export const SchoolLessonPlayer: FunctionComponent<SchoolLessonPlayerProps> = ob
   const onStateChange = useCallback((state) => {
     if (state === 'ended') {
       setPlaying(false)
-      navigation.navigate('SchoolCourses') // Thanks screen
+      navigation.goBack() // Thanks screen
     }
   }, [])
 

@@ -106,33 +106,37 @@ export const SchoolIndividualCourse: FunctionComponent<SchoolIndividualCoursePro
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isLoading ? <LoadProgress/>
-        : <View style={styles.Container}>
-          <View style={styles.TagContainer}>
-            <Text style={styles.Tag}>{IndividualCourseDetail.type}</Text>
-            {/* <Text style={styles.Tag}>{IndividualCourseDetail.audience}</Text> */}
-            <View style={styles.FX} />
-          </View>
-          <Text numberOfLines={2}
-            lineBreakMode={'tail'}
-            style={styles.Title}>{IndividualCourseDetail.name}</Text>
+        : <View style={{ flex: 1 }}>
+          <View style={styles.Container}>
 
-          <Text style={styles.DescriptionTitle}>DESCRIPTION</Text>
-          <Text onTextLayout={onTextLayout}
-            numberOfLines={numLines}
-            style={{ lineHeight: 20, fontSize: 12 }}
-            ellipsizeMode='tail'>
-            {IndividualCourseDetail.description}
-          </Text>
+            <View style={styles.TagContainer}>
+              <Text style={styles.Tag}>{IndividualCourseDetail.type}</Text>
+              {/* <Text style={styles.Tag}>{IndividualCourseDetail.audience}</Text> */}
+              <View style={styles.FX} />
+            </View>
+            <Text numberOfLines={2}
+              lineBreakMode={'tail'}
+              style={styles.Title}>{IndividualCourseDetail.name}</Text>
 
-          {showMoreButton ? (
-            <Text onPress={toggleTextShown} style={styles.ToggleText}>
-              {textShown ? 'Read Less' : 'Read More'}
+            <Text style={styles.DescriptionTitle}>DESCRIPTION</Text>
+            <Text onTextLayout={onTextLayout}
+              numberOfLines={numLines}
+              style={{ lineHeight: 20, fontSize: 12 }}
+              ellipsizeMode='tail'>
+              {IndividualCourseDetail.description}
             </Text>
-          ) : null}
+
+            {showMoreButton ? (
+              <Text onPress={toggleTextShown} style={styles.ToggleText}>
+                {textShown ? 'Read Less' : 'Read More'}
+              </Text>
+            ) : null}
+          </View>
+
           <ScrollView style={styles.Scroll}>
 
             <Text style={styles.ChapterContains}>What You’ll
-          Get</Text>
+              Get</Text>
             <View style={styles.ContentContainer}>
               <View style={{ alignItems: 'center' }}>
                 <ChapterIcon size={22} />
@@ -145,18 +149,17 @@ export const SchoolIndividualCourse: FunctionComponent<SchoolIndividualCoursePro
               </View>
               <View style={{ alignItems: 'center' }}>
                 <QuizIcon />
-                <Text style={styles.ContainingText}>{IndividualCourseDetail.quizCount} Quizes</Text>
+                <Text style={styles.ContainingText}>{IndividualCourseDetail.quizCount} Quizzes</Text>
               </View>
             </View>
             <Button title={'WATCH NOW'}
-              icon={<Icon name={'more-arrow'} />}
+              icon={<Icon name={'play'} color={colors.palette.blue28} style={{ marginRight: 10 }}/>}
               type={'outline'}
               titleStyle={styles.ButtonTitle}
               buttonStyle={styles.WatchButton} />
-            <View>
+            {IndividualCourseDetail.chapter.length ? <View>
               <Text style={styles.ChapterHeader}>Chapters</Text>
               <View style={{ paddingBottom: 24 }}>
-
                 {IndividualCourseDetail.chapter.map((chapter, index) => {
                   return (
                     <CourseCard courseTitle={chapter.chapterName}
@@ -172,7 +175,7 @@ export const SchoolIndividualCourse: FunctionComponent<SchoolIndividualCoursePro
                 })}
               </View>
 
-            </View>
+            </View> : null}
             {/* {promotionalData.length ? <View style={{ */}
             {/*  // marginHorizontal: 18, */}
             {/*  marginTop: 24, */}
