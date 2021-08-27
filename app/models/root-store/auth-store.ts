@@ -199,7 +199,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
-            Sentry.log(`Get game token failed :${error}`)
+            Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
             if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
               self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' }, { priority: ToasterPriority.HIGH })
