@@ -11,9 +11,8 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    // height: '100%',
-    // paddingBottom: 15,
     paddingHorizontal: 16,
+    paddingTop: 22,
   } as ViewStyle,
 
   TopInnerContainer: {
@@ -163,7 +162,6 @@ export const styles = StyleSheet.create({
   },
 
   HowItWorksContainer: {
-    marginTop: 22,
     marginBottom: 24,
   },
 
@@ -231,22 +229,29 @@ export const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
-    marginTop: 24
   },
 
-  MoreFriendsBannerImage: {
-    width: 144,
-    height: 144,
+  BannerImage: {
+    width: 160,
+    height: 200,
   },
 
   MoreFriendsText: {
     fontFamily: fonts.medium,
-    fontSize: 20,
-    color: colors.palette.white,
+    fontSize: 18,
+    color: colors.palette.black110,
+  },
+
+  NoFriendsInvitedText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.black110,
+  },
+
+  MT6: {
+    marginTop: 6,
   },
 
   MB6: {
@@ -269,22 +274,13 @@ export const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
 
-  // JourneySection: {
-  //   flexDirection: 'row',
-  //   justifyContent: 'space-between',
-  //   alignItems: 'center',
-  //   marginTop: 8,
-  //   marginBottom: 16,
-  //   marginHorizontal: 18,
-  // },
-
   JourneySectionBlock: {
     alignItems: 'center',
     marginVertical: 12
   },
 
   JourneySectionText: {
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.gray8C,
     marginTop: 6,
@@ -292,14 +288,14 @@ export const styles = StyleSheet.create({
 
   JourneySectionAmount: {
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 12,
     marginLeft: 4,
     marginTop: 1,
   },
 
   BonusImage: {
-    width: 56,
-    height: 56,
+    width: 40,
+    height: 40,
   },
 
   Row: {
@@ -411,8 +407,6 @@ export const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingHorizontal: 16,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
   },
@@ -437,6 +431,13 @@ export const styles = StyleSheet.create({
 
   InviteFriendValueText: {
     marginLeft: 0,
+  },
+
+  equals: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67,
+    marginHorizontal: 6
   },
 
   NudgeButton: {

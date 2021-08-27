@@ -21,7 +21,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const { onShare } = props
   const store = useStores()
   const { referralCode } = store.ReferralStore
-  const [shareTextInHindi, setHindiShareText] = useState(true)
+  const [shareTextInHindi, setHindiShareText] = useState(false)
   const [isCopy, setIsCopy] = useState(false)
   const referShareMessage = translate(`accountApi.referShareMessage`).replace(
     '__REFERRAL_CODE__',
