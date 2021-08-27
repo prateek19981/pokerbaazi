@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { images } from '@utils'
 import moment from 'moment'
 import { translate } from '@translate'
+import { config } from '@config'
 
 import { styles } from './transaction-raf.styles'
 
@@ -17,6 +18,8 @@ const ANIMATION_DURATION = 250
 const ITEM_HEIGHT = 125
 
 export interface TransactionsProps {
+  onPressRCBIcon: () => void,
+  onPressCommissionIcon: () => void,
 }
 
 export interface FilterButtonsProps {
@@ -43,10 +46,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         })
         const borderColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
-          outputRange: [
-            colors.palette.grey9E,
-            buttons[index].check[1] && colors.palette.blue04,
-          ],
+          outputRange: [colors.palette.grey9E, buttons[index].check[1] && colors.palette.blue04],
         })
 
         const iconWidth = buttons[index].value[0].interpolate({
@@ -68,10 +68,8 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           if (!buttons[index].check[0]) {
             if (index === 0) {
               fetchReferralTransaction('ReferralTransaction', 'new')
-
             } else {
               fetchReferralTransaction('ReferralTransaction', 'old')
-
             }
           }
 
@@ -110,7 +108,12 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
                 <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <Icon name={'header-cross-filled'} size={13} style={styles.TableRoundButton} color={colors.palette.blue04} />
+                  <Icon
+                    name={'header-cross-filled'}
+                    size={13}
+                    style={styles.TableRoundButton}
+                    color={colors.palette.blue04}
+                  />
                 </Animated.View>
               </Animated.View>
             </Animated.View>
@@ -121,12 +124,13 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
   )
 })
 
-export const Transactions: React.FunctionComponent<TransactionsProps> = observer(() => {
+export const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const { fetchReferralTransaction, referralTransaction } = store.ReferralStore
+  const { onPressCommissionIcon, onPressRCBIcon } = props
 
   /**
    * Will show error for given key thrown by API call
@@ -147,7 +151,18 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     setRefreshing(false)
   }
 
-  const renderItem = useCallback((item) => {
+  const renderButton = (title, onPress) => {
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={styles.rightText}>{title} </Text>
+        <TouchableOpacity onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <Icon name="info-icon-big" color={colors.palette.blue67} size={10} />
+        </TouchableOpacity>
+      </View>
+    )
+  }
+
+  const renderItem = useCallback(item => {
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.textContainer}>
@@ -160,7 +175,12 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
           </View>
 
           <View style={styles.CashBalanceValue}>
-            <Text style={styles.BalanceText}>{'\u20B9'} {item.bonusAmount}</Text>
+            <Text style={styles.BalanceText}>
+              {'\u20B9'} {item.bonusAmount}
+            </Text>
+            {item.coinType === 'RCB'
+              ? renderButton('RCB', onPressRCBIcon)
+              : renderButton('Commision Balance', onPressCommissionIcon)}
           </View>
         </View>
       </CardView>
@@ -179,31 +199,40 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
       isLottie={false}
       isImage={true}
       actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
-      onPress={() => { navigation.navigate('Refer & Earn') }}
+      onPress={() => {
+        navigation.navigate('Refer & Earn')
+      }}
     />
   )
 
   return (
-    <View style={styles.Container}>
-      <View style={styles.TransactionContainer}>
-        {isLoading && !refreshing ? <LoadProgress />
-          : <>
-            <FilterButtons
-              filters={['Last 30 Days', 'Older Transactions']}
-              fetchReferralTransaction={fetchReferralTransaction}
-            />
-            <FlatList
-              onRefresh={onRefresh}
-              refreshing={refreshing}
-              data={referralTransaction}
-              getItemLayout={getItemLayout}
-              renderItem={({ item, index }) => renderItem(item, index)}
-              keyExtractor={(item, index) => String(index)}
-              contentContainerStyle={{ paddingHorizontal: 3 }}
-              ListEmptyComponent={listEmptyComponent}
-            /></>
-        }
+    <>
+      <View style={styles.Container}>
+        <View style={styles.TransactionContainer}>
+          {isLoading && !refreshing ? (
+            <LoadProgress />
+          ) : (
+            <>
+              <FilterButtons
+                filters={['Last 30 Days', 'Older Transactions']}
+                fetchReferralTransaction={fetchReferralTransaction}
+              />
+              <FlatList
+                onRefresh={onRefresh}
+                refreshing={refreshing}
+                data={
+                  referralTransaction
+                }
+                getItemLayout={getItemLayout}
+                renderItem={({ item, index }) => renderItem(item, index)}
+                keyExtractor={(item, index) => String(index)}
+                contentContainerStyle={{ paddingHorizontal: 3 }}
+                ListEmptyComponent={listEmptyComponent}
+              />
+            </>
+          )}
+        </View>
       </View>
-    </View>
+    </>
   )
 })

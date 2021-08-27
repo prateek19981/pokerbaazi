@@ -60,3 +60,19 @@ export const tabBarOptions: BottomTabNavigationOptions = {
 export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 15 }
 export const tabBarLabelStyle: TextStyle = { fontSize: 10 }
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
+export const iconBrightness: ViewStyle = {
+  position: 'absolute',
+  height: 22,
+  width: 22,
+  backgroundColor: '#fff',
+  opacity: 0.1,
+  borderRadius: 50,
+}
+export const rewardIcon: ViewStyle = {
+  position: 'absolute',
+  height: 35,
+  width: 10,
+  backgroundColor: '#ffffff50',
+  top: -6,
+  borderRadius: 5
+}

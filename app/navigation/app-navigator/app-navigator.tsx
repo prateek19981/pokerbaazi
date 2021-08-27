@@ -1,13 +1,13 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, StatusBar, View } from 'react-native'
+import { Text, StatusBar, View, Animated, Easing } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal } from '@components'
+import { Device, images } from '@utils'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
@@ -139,6 +139,63 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
+  const shineAnim1 = useRef(new Animated.Value(-16))
+
+  const handleAnimation = (animation, value = 25, timing = 400): Animated.CompositeAnimation => {
+    return Animated.timing(animation.current, {
+      duration: timing,
+      toValue: value,
+      useNativeDriver: true,
+      easing: Easing.ease,
+    })
+  }
+
+  const animationSequence = () => {
+    return [
+      handleAnimation(shineAnim1),
+      handleAnimation(shineAnim1, -16, 0),
+      handleAnimation(shineAnim1),
+      handleAnimation(shineAnim1, -16, 0),
+    ]
+  }
+
+  const startShineAnim = () => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.delay(1000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+      ]),
+    ).start()
+  }
+
+  useEffect(() => {
+    startShineAnim()
+  }, [])
+
+  const getRewardsIcon = (focused) => {
+    return (
+      <>
+        <CustomImage source={images['image_reward_icon']} width={22} height={22} />
+        {!focused ? (
+          <>
+            <View style={styles.iconBrightness}/>
+            <Animated.View
+              style={[styles.rewardIcon, { transform: [{ translateX: shineAnim1.current }, { rotate: '-45deg' }] }]}
+            />
+          </>
+        ) : null}
+      </>
+    )
+  }
+
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -146,12 +203,17 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
         : styles.tabBarOptions.tabBarInactiveTintColor
     })
 
-    const getTabIcon = (focused) => {
+    const getTabIcon = focused => {
       switch (icon) {
         case 'footer-rewards':
-          return <View>{focused ? <FooterRewardsActive width={20} height={20} /> : <IconFooter icon={icon} active={focused}/>}<RewardsBadge width={16} height={8} style={styles.rewardsTab}/></View>
+          return <View>{focused ? <FooterRewardsActive width={20} height={20} />
+            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
+            height={8}
+            style={styles.rewardsTab} /></View>
+        case 'footer-refer':
+          return <View>{getRewardsIcon(focused)}</View>
         default:
-          return <IconFooter icon={icon} active={focused}/>
+          return <IconFooter icon={icon} active={focused} />
       }
     }
 
@@ -168,7 +230,11 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (
-        <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+        <LobbyTabs.Screen
+          name="Referral"
+          component={Referral}
+          options={getTabOptions('footer-refer', 'Invite & Earn')}
+        />
       )}
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />

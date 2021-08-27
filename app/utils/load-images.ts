@@ -662,6 +662,27 @@ export const images = {
   'image_kyc_form_pan_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
   'image_kyc_form_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
   'image_quiz_placeholder': getSource(require('../poker-school/assets/quiz.png')),
+  'image_invite_gaming': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Gamer_illusration.png')),
+  'image_code_copy': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),
+  'image_whatsapp_white': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Whatsapp.png')),
+  'image_refer_hiw_1': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_1.png')),
+  'image_refer_hiw_2': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_2.png')),
+  'image_refer_hiw_3': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_3.png')),
+  'image_refer_earning': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Earning_illustration.png')),
+  'image_bonus_earned': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus_earned.png')),
+  'image_next_milestone': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/next_milestone.png')),
+  'image_bonus_left': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus_left.png')),
+  'image_refer_share': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Share_illustration.png')),
+  'image_refer_target': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Target.png')),
+  'image_refer_invite_left': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite_left.png')),
+  'image_refer_nudge_illustration': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/nudge_illustration.png')),
+  'image_refer_invite_illustration': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite_friends_illustration.png')),
+  'image_refer_friends-earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/friends-earnings.png')),
+  'image_refer_my_coins': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/my-coins.png')),
+  'image_refer_share_icon': getSource(require('../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
+  'image_reward_icon': getSource(require('../screens/lobby-rewards/assets/refer-a-friend.png')),
+  'images_refer_kyc': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-kyc.png')),
+  'images_arrow_right': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/arrow-right.png'))
 }
 
 export const initImages = () => {

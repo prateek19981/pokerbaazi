@@ -3,7 +3,7 @@ import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-n
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CardView, GenericErrorLottie, IconHeader, ScreenHeader, LoadProgress, CustomImage } from '@components'
+import { Tooltip, CardView, GenericErrorLottie, IconHeader, ScreenHeader, LoadProgress, CustomImage, CustomTouchableButton } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
@@ -192,7 +192,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             style={styles.SatellitesButton}
             disabled={!satelliteTourneyCount}
-            onPress={() => navigation.navigate('TourneySatelliteListing') }
+            onPress={() => navigation.navigate('TourneySatelliteListing')}
           >
             {satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
@@ -202,23 +202,22 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             )}
           </TouchableOpacity>
           {buttonDetails && (
-            <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
-              <TouchableOpacity
-                disabled={buttonDisabled}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.ButtonTriggerTable}
+            <>
+              <CustomTouchableButton
+                viewStyle={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}
                 onPress={onButtonPress}
+                disabled={buttonDisabled}
               >
                 {shouldShowTicketAvailability && (
                   <View style={styles.TicketAvailableContainer}>
                     <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
-                    <Text style={styles.TicketAvailable}>Ticket{"\n"}Available</Text>
+                    <Text style={styles.TicketAvailable}>Ticket{'\n'}Available</Text>
                   </View>
                 )}
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
                 {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
-              </TouchableOpacity>
-            </View>
+              </CustomTouchableButton>
+            </>
           )}
         </View>
       </CardView>

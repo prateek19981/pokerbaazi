@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textTransform: 'capitalize',
     width: width / 4,
-    textAlign: 'center'
+    textAlign: 'center',
+    color: colors.palette.grey9E
   } as TextStyle,
 
   TabBarStyle: {
@@ -40,6 +41,24 @@ export const styles = StyleSheet.create({
     marginTop: 3,
     backgroundColor: colors.palette.blue04,
     marginHorizontal: TAB_INDICATOR_MARGIN,
+  } as ViewStyle,
+
+  TabBarContentContainerStyle: {
+    paddingVertical: 10,
+
+  } as ViewStyle,
+
+  ActiveLabelStyle: {
+    color: colors.palette.blue04
+  } as TextStyle,
+
+  ActiveTabContainerStyle: {
+    borderBottomWidth: 2,
+    borderColor: colors.palette.blue04
+  } as ViewStyle,
+
+  TabContainerStyle: {
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
 })

@@ -247,7 +247,13 @@
     "voucherHeader": "Gift Card",
     "voucherMessage": "A unique 8 digit code that can be used to redeem bonuses or tournament tickets on PokerBaazi.",
     "cancelKycImagePic": "Image is required to process verification",
-    "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again"
+    "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again",
+    "rafRCBInfoHeader":  "RCB",
+    "rafRCBInfoMessage":  "Real Cash Bonus are chips that are non-withdrawable, but can be used to play any games. Winnings generated from RCB are completely withdrawable.",
+    "rafCommissionInfoHeader": "Commission Balance",
+    "rafCommissionInfoMessage": "Commission Balance is the commission earned for coins generated. 1 coin = 1 Re.",
+    "rafRakebackInfoHeader": "RakeBack",
+    "rafRakebackInfoMessage":"Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand."
   },
 
   "authApi": {
