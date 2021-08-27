@@ -3,6 +3,15 @@ import { Device } from '../../../utils/device'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  ModalStyle: {
+    bottom: 0
+  } as ViewStyle,
+
+  Container: {
+    justifyContent: 'flex-end',
+    bottom: 0
+  } as ViewStyle,
+
   PlaylistModal: {
     height: Device.screenHeight - Device.verticalScale(211),
     backgroundColor: colors.palette.white,
@@ -10,38 +19,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
-  StickyBottom: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.palette.greyE1,
-    height: 70
-  } as ViewStyle,
-
   Image: {
     height: 70,
     width: 70
   } as ImageStyle,
-
-  TextContainer: {
-    paddingHorizontal: 18
-  } as ViewStyle,
-
-  Title: {
-    fontFamily: fonts.regular,
-    fontWeight: '400',
-    fontSize: 10,
-    lineHeight: 12
-  } as TextStyle,
-
-  SubTitle: {
-    fontFamily: fonts.regular,
-    fontWeight: '400',
-    fontSize: 14,
-    lineHeight: 17
-  } as TextStyle,
-
-  ArrowIcon: {
-    transform: [{ rotate: '-90deg' }]
-  } as ImageStyle
 
 })

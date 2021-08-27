@@ -3,12 +3,14 @@ import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './school-quiz.style'
 import { PromotionalCard, Quiz } from '../../components'
+import { translate } from '@translate'
+import { images } from '@utils'
 
 const screenId = 'SchoolQuiz'
 
@@ -18,7 +20,7 @@ export interface SchoolQuizProps {
 export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { freeQuizzes, fetchFreeQuizzes, getQuizStatus, userResponses } = rootStore.SchoolRootStore.SchoolQuizStore
+  const { freeQuizzes, fetchFreeQuizzes, getQuizStatus, userResponses, updateActiveList, saveTopScreen } = rootStore.SchoolRootStore.SchoolQuizStore
   const { homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
   const [isLoading, setIsLoading] = useState(true)
 
@@ -30,7 +32,9 @@ export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => 
     })()
   }, [])
 
-  const quizNavigationHandler = (quizId) => {
+  const quizNavigationHandler = (quizId, list) => {
+    updateActiveList(list)
+    saveTopScreen('SchoolQuiz')
     if (userResponses[quizId]?.status === 'completed') {
       navigation.navigate('Score', { goBackRoute: 'SchoolQuiz', quizId })
     } else {
@@ -45,12 +49,21 @@ export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => 
         question={item.questionCount}
         quizStatus={getQuizStatus(item.quizId)}
         key={item.quizId}
-        onPress = {() => quizNavigationHandler(item.quizId)}
+        onPress = {() => quizNavigationHandler(item.quizId, freeQuizzes)}
       />
     )
-  }, [])
+  }, [freeQuizzes])
 
-  const getItemSeparator = () => {
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
+  const listItemSeparator = () => {
     return (
       <View style={styles.ItemSeparator}/>
     )
@@ -71,7 +84,8 @@ export const SchoolQuiz: FunctionComponent<SchoolQuizProps> = observer(props => 
         keyExtractor={(item) => item.quizId}
         data={freeQuizzes}
         renderItem={renderItem}
-        ItemSeparatorComponent={getItemSeparator}
+        ListEmptyComponent={listEmptyComponent}
+        ItemSeparatorComponent={listItemSeparator}
       />
       {homeBanners.length ? <View style={styles.PromotionalCardContainer}>
         <PromotionalCard data={homeBanners} onPress={() => null}/>

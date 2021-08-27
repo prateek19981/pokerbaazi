@@ -3,8 +3,8 @@ import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSvg, ScrollView, Device } from '@utils'
-import { colors } from '@theme'
+import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
+import { colors, Icon } from '@theme'
 import { Button, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
@@ -24,7 +24,6 @@ interface ScoreProps {
 }
 
 const screenId = 'Score'
-
 export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
 
   const navigation = useNavigation()
@@ -36,6 +35,10 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
     questionnaireData,
     resetScoreDetails,
     totalQuestions,
+    activeList,
+    getNextItemFromActiveList,
+    nextItem,
+    userResponses
   } = rootStore.SchoolRootStore.SchoolQuizStore
   const { homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
   const [isLoading, setIsLoading] = useState(true)
@@ -44,14 +47,18 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
   const { quizId } = props.route?.params
   const goBackRoute = props.route?.params.goBackRoute
 
+  const fetchData = async () => {
+    setIsLoading(true)
+    await fetchQuestionnaire(screenId, quizId)
+    await getScoreDetails(screenId, quizId)
+    setIsLoading(false)
+  }
+
   useEffect(() => {
     (async () => {
-      setIsLoading(true)
-      await fetchQuestionnaire(screenId, quizId)
-      await getScoreDetails(screenId, quizId)
-      setIsLoading(false)
+      await fetchData()
+      getNextItemFromActiveList(quizId)
     })()
-
     return () => {
       resetScoreDetails()
     }
@@ -74,12 +81,21 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
     }
   }
 
-  const modalHandler = () => {
-    setIsVisible(prevState => !prevState)
+  const onHideModalHandler = () => {
+    setIsVisible(false)
   }
 
-  const nextHandler = () => {
+  const onShowModalHandler = () => {
+    setIsVisible(true)
+  }
 
+  const nextButtonHandler = (currentQuizId) => {
+    if (currentQuizId === quizId) return
+    if (userResponses[currentQuizId]?.status === 'completed') {
+      navigation.push('Score', { goBackRoute: 'SchoolQuiz', quizId: currentQuizId })
+    } else {
+      navigation.navigate('Questionnaire', { goBackRoute: 'Score', quizId: currentQuizId })
+    }
   }
 
   const viewSolutionsHandler = () => {
@@ -100,6 +116,11 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
     </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
+      {/* <Icon name={'header-cross'} */}
+      {/*  style={styles.CrossIcon} */}
+      {/*  size={18} */}
+      {/*  color={colors.palette.white} */}
+      {/*  onPress={() => navigation.goBack()} /> */}
       <Text style={styles.ScoreText}>Score</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{scoreDetails.CORRECT}</Text>
@@ -119,14 +140,14 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
           <Text style={styles.ScoreDetailsValue}>{scoreDetails[item]}</Text>
         </View>)}
       </View>
-      <View style={styles.Buttons}>
-        <Button
+      <View style={[styles.Buttons, { justifyContent: !isEmpty(nextItem) ? 'space-between' : 'center' }]}>
+        {!isEmpty(nextItem) ? <Button
           title={'NEXT'}
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
-          onPress={nextHandler}
-        />
+          onPress={() => nextButtonHandler(nextItem.quizId)}
+        /> : null}
         <Button
           title={'View Solutions'}
           type='solid'
@@ -140,16 +161,14 @@ export const Score: React.FunctionComponent<ScoreProps> = observer((props) => {
       </View> : null}
     </ScrollView>
     <BottomListModal
-      list={[]}
+      list={activeList}
       visible={isVisible}
-      toggleModal={modalHandler}
+      onHideModal={onHideModalHandler}
+      nextScreen={nextButtonHandler}
     />
     <BottomTile
-      arrowStyle={true}
-      title={'Next: Video Name Ut pretium magna ma quam, vi...'}
-      subTitle={'Chapter Name'}
-      onPress={modalHandler}
-      imgSrc={''}
+      item={nextItem}
+      onPress={onShowModalHandler}
     />
     </>}
   </View>

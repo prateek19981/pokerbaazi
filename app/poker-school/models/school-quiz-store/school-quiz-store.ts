@@ -30,6 +30,8 @@ const SchoolQuizModel = types
     isQuizSubmitted: false,
     freeQuizzes: [],
     quizStatus: {},
+    activeList: [],
+    nextItem: {},
   }))
   .views(self => ({
     getQuizStatus: (quizId) => {
@@ -128,9 +130,6 @@ const SchoolQuizModel = types
       self.questionnaireData = []
     },
 
-    /**
-     *  Update user account info
-     */
     postUserSchoolData: flow(function* (screenId: string, payload: any) {
       try {
         self.isQuizSubmitted = true
@@ -149,6 +148,16 @@ const SchoolQuizModel = types
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
+
+    updateActiveList(list) {
+      self.activeList = list
+    },
+
+    getNextItemFromActiveList(currentItem) {
+      const currentItemIndex = self.activeList.findIndex(item => item.quizId === currentItem)
+      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
+    }
+
   }))
 
 export default SchoolQuizModel

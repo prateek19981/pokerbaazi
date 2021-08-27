@@ -653,6 +653,7 @@ export const images = {
   'image_kyc_header_pan_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
   'image_kyc_form_pan_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
   'image_kyc_form_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
+  'image_quiz_placeholder': getSource(require('../poker-school/assets/quiz.png')),
 }
 
 export const initImages = () => {
