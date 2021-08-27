@@ -15,6 +15,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  CrossIcon: {
+    position: 'absolute',
+    right: 10
+  } as ViewStyle,
+
   ScoreText: {
     color: colors.palette.white,
     fontSize: 20,

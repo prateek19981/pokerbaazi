@@ -246,7 +246,8 @@
     "signupMessage": "A joining bonus so you can kickstart your journey at the PokerBaazi felts with the game variants and formats of your choice.",
     "voucherHeader": "Gift Card",
     "voucherMessage": "A unique 8 digit code that can be used to redeem bonuses or tournament tickets on PokerBaazi.",
-    "cancelKycImagePic": "Image is required to process verification"
+    "cancelKycImagePic": "Image is required to process verification",
+    "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again"
   },
 
   "authApi": {

@@ -1,13 +1,20 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '../../../utils/device'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   StickyBottom: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: colors.palette.greyE1,
-    height: 70
+    height: 70,
+    paddingRight: 20
+  } as ViewStyle,
+
+  Container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   } as ViewStyle,
 
   Image: {
@@ -15,15 +22,12 @@ export const styles = StyleSheet.create({
     width: 70
   } as ImageStyle,
 
-  TextContainer: {
-    paddingHorizontal: 18
-  } as ViewStyle,
-
   Title: {
     fontFamily: fonts.regular,
     fontWeight: '400',
     fontSize: 10,
-    lineHeight: 12
+    lineHeight: 12,
+    paddingHorizontal: 18
   } as TextStyle,
 
   SubTitle: {
@@ -34,6 +38,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ArrowIcon: {
-    transform: [{ rotate: '-90deg' }]
+    transform: [{ rotate: '-180deg' }]
   } as ImageStyle
 })

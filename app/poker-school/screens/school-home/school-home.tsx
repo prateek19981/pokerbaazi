@@ -35,16 +35,8 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
   const rootStore = useStores()
   const [isLoading, setIsLoading] = useState(true)
   const { getUserSchoolData } = rootStore.SchoolRootStore
-  const {
-    fetchHomeData,
-    homeOrder,
-    homeLiveStream,
-    homeCourses,
-    homeFreeLessons,
-    homeQuizzes,
-    homeBanners,
-  } = rootStore.SchoolRootStore.SchoolHomeStore
-  const { getQuizStatus, userResponses } = rootStore.SchoolRootStore.SchoolQuizStore
+  const { fetchHomeData, homeOrder, homeLiveStream, homeCourses, homeFreeLessons, homeQuizzes, homeBanners } = rootStore.SchoolRootStore.SchoolHomeStore
+  const { getQuizStatus, userResponses, updateActiveList } = rootStore.SchoolRootStore.SchoolQuizStore
 
   const isFocused = useIsFocused()
 
@@ -116,7 +108,8 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
       thumbnailSource={{ uri: liveStream.thumbnail }} />)}</>
   }
 
-  const quizNavigationHandler = (quizId) => {
+  const quizNavigationHandler = (quizId, quizList) => {
+    updateActiveList(quizList)
     if (userResponses[quizId]?.status === 'completed') {
       navigation.navigate('Score', { goBackRoute: 'SchoolHome', quizId })
     } else {
@@ -134,7 +127,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
             quizStatus={getQuizStatus(quizzes.quizId)}
             key={quizzes.quizId}
             tileStyle={{ marginRight: 12 }}
-            onPress={() => quizNavigationHandler(quizzes.quizId)}
+            onPress = {() => quizNavigationHandler(quizzes.quizId, homeQuizzes)}
           />
           )
         })}

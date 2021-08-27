@@ -6,6 +6,7 @@ import {
 import { QuizProps } from './quiz.props'
 import { CardView, CustomImage } from '@components'
 import { styles } from './quiz.style'
+import { images } from '@utils'
 
 export const Quiz: React.FunctionComponent<QuizProps> = memo((props: QuizProps) => {
   const {
@@ -20,8 +21,7 @@ export const Quiz: React.FunctionComponent<QuizProps> = memo((props: QuizProps) 
   return (
     <CardView style={[styles.QuizContainer, tileStyle]} onPress={onPress} isTouchable={true} >
       <View style={styles.InnerContainer}>
-        <CustomImage source={require('../../screens/school-home/assets/quiz.png')}
-          style={styles.Image} />
+        <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} />
         <View style={styles.DetailContainer}>
           <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
           <Text style={styles.QuestionCount}>{question} Questions</Text>
