@@ -9,12 +9,13 @@ import { withEnvironment } from '../../../models/extensions/with-environment'
 import { Api } from '../../../services/account-api/network/api'
 import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
+import { withRootStore } from '../../../models/extensions/with-root-store'
 
 const schoolRootStoreProps = {
   SchoolQuizStore: types.optional(SchoolQuizModel, {}),
   SchoolCoursesStore: types.optional(SchoolCoursesModel, SchoolCoursesData),
   SchoolHomeStore: types.optional(SchoolHomeModel, SchoolHomeData),
-  SchoolFeedsStore: types.optional(SchoolFeedsModel, SchoolFeedsData)
+  SchoolFeedsStore: types.optional(SchoolFeedsModel, SchoolFeedsData),
 }
 
 const schoolRootStoreVolatileProps = () => ({
@@ -24,10 +25,11 @@ const schoolRootStoreVolatileProps = () => ({
 })
 
 const schoolRootStoreActions = (self) => {
-  return {
-    getAppStatusData(userData) {
-      userData.forEach(course => {
-        const { chapterProgress } = course
+
+  const getAppStatusData = (userData) => {
+    for (const obj in userData) {
+      if (userData[obj]) {
+        const { chapterProgress } = userData[obj]
         chapterProgress.forEach(chapter => {
           const { quizProgress, videoProgress } = chapter
           quizProgress.forEach(quiz => {
@@ -37,31 +39,38 @@ const schoolRootStoreActions = (self) => {
             self.schoolVideoData[video.videoId] = { status: video.status }
           })
         })
-      })
-    },
+      }
+    }
+  }
 
-    getUserSchoolData: flow(function* (screenId) {
-      try {
-        const resp = yield Api.getUserSchoolData()
-        self.schoolAppStatus = resp.msg
-        self.getAppStatusData(self.schoolAppStatus)
-        self.SchoolQuizStore.getInitialQuizStatus()
-      } catch (err) {
+  const getUserSchoolData = flow(function* (screenId) {
+    try {
+      const resp = yield Api.getUserSchoolData()
+      self.schoolAppStatus = resp.msg
+      getAppStatusData(resp.msg)
+      self.SchoolQuizStore.getInitialQuizStatus()
+    } catch (err) {
+      if (err.message.toLowerCase() !== 'no record found!') {
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
+          error: 'pokerSchoolApi.getUserProgressFailed',
         }
         Sentry.log(`Fetch quiz data: ${err}`)
         // self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    }),
+    }
+  })
+  return {
+    getUserSchoolData
   }
+
 }
 
 export const SchoolRootStoreModel = types
   .model('SchoolRootStore')
   .extend(withEnvironment)
+  .extend(withRootStore)
   .props(schoolRootStoreProps)
   .volatile(schoolRootStoreVolatileProps)
   .actions(schoolRootStoreActions)
