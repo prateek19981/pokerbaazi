@@ -25,8 +25,10 @@ const SchoolCourses = types
     },
     video: [],
     quiz: [],
-    filters: [{ name: 'all', title: 'ALL', type: 'all' }],
-    filteredData: [],
+    filtersFreeLessons: [{ name: 'all', title: 'ALL', type: 'all' }],
+    filterCourses: [{ name: 'all', title: 'ALL', type: 'all' }],
+    filteredFreeLessonsData: [],
+    filteredCoursesData: [],
     totalRecords: 0,
     isUserDetailLoading: true,
   }))
@@ -47,7 +49,7 @@ const SchoolCourses = types
     },
 
     getFilters(freeLessons) {
-      self.filters = [{ name: 'all', title: 'ALL', type: 'all' }]
+      self.filtersFreeLessons = [{ name: 'all', title: 'ALL', type: 'all' }]
       let tempArray = []
       freeLessons.forEach(item => {
         if (item.gameType) {
@@ -58,15 +60,35 @@ const SchoolCourses = types
         }
       })
       tempArray = uniqBy(tempArray, 'name')
-      self.filters.push(...tempArray)
+      self.filtersFreeLessons.push(...tempArray)
+    },
+
+    getCoursesFilters(courses) {
+      self.filterCourses = [{ name: 'all', title: 'ALL', type: 'all' }]
+      let tempArray = []
+      courses.forEach(item => {
+        if (item.type) {
+          tempArray.push({ name: item.type.toLowerCase(), title: item.type, type: 'type' })
+        }
+      })
+      tempArray = uniqBy(tempArray, 'name')
+      self.filterCourses.push(...tempArray)
     },
 
     getFilterFreeLessons(filterName) {
       if (filterName === 'all') {
-        self.filteredData = self.freeLessons
+        self.filteredFreeLessonsData = self.freeLessons
         return
       }
-      self.filteredData = self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filterName || item.audience.toLowerCase() === filterName))
+      self.filteredFreeLessonsData = self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filterName || item.audience.toLowerCase() === filterName))
+    },
+
+    getFilterCourses(courseFilterName) {
+      if (courseFilterName === 'all') {
+        self.filteredCoursesData = self.courses
+        return
+      }
+      self.filteredCoursesData = self.courses.filter((item) => (item.type.toLowerCase() === courseFilterName))
     },
 
   }))
@@ -75,6 +97,10 @@ const SchoolCourses = types
       try {
         const { msg } = yield Api.getSchoolCourses()
         self.courses = msg
+        self.getFilterCourses('all')
+        // if (!details.length) {
+        self.getCoursesFilters(self.courses)
+        // }
       } catch (e) {
         const snackbarData = {
           id: screenId,
@@ -113,9 +139,9 @@ const SchoolCourses = types
         const { msg } = yield Api.getSchoolFreeLessons(details)
         self.freeLessons = msg
         self.getFilterFreeLessons('all')
-        if (!details.length) {
-          self.getFilters(self.freeLessons)
-        }
+        // if (!details.length) {
+        self.getFilters(self.freeLessons)
+        // }
       } catch (e) {
         const snackbarData = {
           id: screenId,

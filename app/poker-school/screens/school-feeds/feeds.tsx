@@ -38,7 +38,7 @@ export const SchoolFeeds: FunctionComponent<SchoolFeedsProps> = observer(props =
   const navigation = useNavigation()
   const [playing, setPlaying] = useState(null)
   const store = useStores()
-  const { feeds, fetchFeeds } = store.SchoolRootStore.SchoolFeedsStore
+  const { feeds, fetchFeeds, filteredFeedsData, getFilteredFeeds, feedFilters } = store.SchoolRootStore.SchoolFeedsStore
   const onBuffer = () => {
     return (
       <LoadProgress />
@@ -66,6 +66,7 @@ export const SchoolFeeds: FunctionComponent<SchoolFeedsProps> = observer(props =
     }
   }, [])
   const getDataFilter = async (selectedFilter) => {
+    getFilteredFeeds(selectedFilter)
     filterRef.selectedFilter = selectedFilter
   }
 
@@ -81,10 +82,10 @@ export const SchoolFeeds: FunctionComponent<SchoolFeedsProps> = observer(props =
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress />
         : <>
-          <FilterButtons filters={filter} style={{ paddingVertical: 15 }} setDataFilter={getDataFilter} />
+          <FilterButtons filters={feedFilters} style={{ paddingVertical: 15 }} setDataFilter={getDataFilter} />
 
           <ScrollView>
-            {feeds.map((item, index) => {
+            {filteredFeedsData.map((item, index) => {
               const url = item.youtubeURL.split('v=')[1]
               return (
                 <View key={index}>

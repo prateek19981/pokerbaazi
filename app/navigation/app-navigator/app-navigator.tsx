@@ -123,6 +123,7 @@ import {
   FantasyGameView
 } from '@screens'
 import * as styles from './app-navigator.styles'
+import Animated from 'react-native-reanimated'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)

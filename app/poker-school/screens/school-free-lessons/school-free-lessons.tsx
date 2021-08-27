@@ -72,9 +72,9 @@ export const SchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = obse
   const {
     fetchFreeLessons,
     freeLessons,
-    filters,
+    filtersFreeLessons,
     getFilterFreeLessons,
-    filteredData,
+    filteredFreeLessonsData,
   } = store.SchoolRootStore.SchoolCoursesStore
   const toggleTextShown = () => {
     setTextShown(!textShown)
@@ -130,9 +130,9 @@ export const SchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = obse
 
       {isLoading ? <LoadProgress />
         : <>
-          <FilterButtons filters={filters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtons filters={filtersFreeLessons} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView style={styles.MH}>
-            {filteredData.map((item, index) => {
+            {filteredFreeLessonsData.map((item, index) => {
               return (
                 <LessonCard source={{ uri: item.thumbnail }}
                   lessonTitle={item.title}

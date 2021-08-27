@@ -50,6 +50,7 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
       await getUserSchoolData(screenId)
       await fetchHomeData(screenId)
       setIsLoading(false)
+
     })()
   }, [])
 
@@ -190,9 +191,6 @@ export const SchoolHome: FunctionComponent<SchoolHomeProps> = observer(props => 
 
   const components = {
     'livestream': {
-      component: <LiveStream />,
-    },
-    'feeds': {
       component: <LiveStream />,
     },
     'quiz': {

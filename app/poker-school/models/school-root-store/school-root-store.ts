@@ -53,7 +53,7 @@ const schoolRootStoreActions = (self) => {
           error: 'pokerSchoolApi.getDetailsFailed',
         }
         Sentry.log(`Fetch quiz data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        // self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
   }

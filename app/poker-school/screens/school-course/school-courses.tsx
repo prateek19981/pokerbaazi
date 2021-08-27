@@ -32,14 +32,7 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
   const store = useStores()
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const [isLoading, setIsLoading] = useState(true)
-  const { fetchCoursesList, courses } = store.SchoolRootStore.SchoolCoursesStore
-  const filter = [
-    { name: 'all', title: 'ALL' },
-    { name: 'hello', title: 'Beginner' },
-    { name: 'world', title: 'Strategy' },
-    { name: 'world122', title: 'Advance' },
-    { name: 'world123', title: 'Intermediate' },
-  ]
+  const { fetchCoursesList, filterCourses, getFilterCourses, filteredCoursesData } = store.SchoolRootStore.SchoolCoursesStore
 
   useEffect(() => {
     (async () => {
@@ -49,9 +42,6 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
     })()
   }, [])
 
-  // useEffect(() => {
-  //   fetchCoursesList(screenId)
-  // }, [])
   const promotionalData = [
     {
       id: 1,
@@ -77,9 +67,9 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
   ]
 
   const getDataFilter = async (selectedFilter) => {
+    getFilterCourses(selectedFilter)
     filterRef.selectedFilter = selectedFilter
   }
-
   return (
     <View style={styles.MainContainer} >
       <>
@@ -90,28 +80,31 @@ export const SchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(pro
           barStyle={'dark-content'}
           backgroundColor={colors.palette.white} />
         {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-        <FilterButtons filters={filter} style={styles.Filter} setDataFilter={getDataFilter}/>
+
       </>
 
       <>
         {isLoading ? <LoadProgress visible={true} />
-          : <ScrollView style={{ flex: 1, paddingHorizontal: 25 }}>
-            {courses.map((item, index) => {
-              return <CourseCard
-                key={index}
-                source={{ uri: `${item.thumbnail}` }}
-                onPress={() => navigation.navigate('SchoolIndividualCourse', { courseId: item.courseId })}
-                courseTitle={item.name}
-                quizCount={item.quizCount}
-                videoCount={item.videoCount} />
-            })}
-            {/* {promotionalData.length ? <View style={{ */}
-            {/*  // marginHorizontal: 18, */}
-            {/*  marginTop: 24, */}
-            {/* }}> */}
-            {/*  <PromotionalCard data={promotionalData} /> */}
-            {/* </View> : null} */}
-          </ScrollView>
+          : <>
+            <FilterButtons filters={filterCourses} style={styles.Filter} setDataFilter={getDataFilter}/>
+            <ScrollView style={{ flex: 1, paddingHorizontal: 25 }}>
+              {filteredCoursesData.map((item, index) => {
+                return <CourseCard
+                  key={index}
+                  source={{ uri: `${item.thumbnail}` }}
+                  onPress={() => navigation.navigate('SchoolIndividualCourse', { courseId: item.courseId })}
+                  courseTitle={item.name}
+                  quizCount={item.quizCount}
+                  videoCount={item.videoCount} />
+              })}
+              {/* {promotionalData.length ? <View style={{ */}
+              {/*  // marginHorizontal: 18, */}
+              {/*  marginTop: 24, */}
+              {/* }}> */}
+              {/*  <PromotionalCard data={promotionalData} /> */}
+              {/* </View> : null} */}
+            </ScrollView>
+          </>
         }
       </>
     </View>
