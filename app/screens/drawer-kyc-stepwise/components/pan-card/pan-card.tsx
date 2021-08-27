@@ -4,7 +4,6 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './pan-card.styles'
 import { BetterInput, Button, CardView, CustomImage } from '@components'
 import { ImagePicker } from '../image-picker/image-picker'
-import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import {
   formErrors,
@@ -21,6 +20,7 @@ import { useNavigation } from '@react-navigation/native'
 const screenId = 'KycPanCard'
 interface PanCardProps {
   isSelectedKycType?: boolean
+  releaseDocument?: string
 }
 
 export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) => {

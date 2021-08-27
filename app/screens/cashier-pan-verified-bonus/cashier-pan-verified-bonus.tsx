@@ -9,9 +9,15 @@ import { useStores } from '@models'
 import bonusLottie from './assets/bonus-chest.json'
 import { styles } from './cashier-pan-verified-bonus.styles'
 
-export const PanVerifySuccessBonus = observer(() => {
+interface PanVerifySuccessBonusProps {
+  route: any
+}
+
+export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonusProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
+  const { releaseDocument } = props.route.params || {}
+  const bonusReleaseDocType = (releaseDocument || 'PAN').toUpperCase()
   const { getPendingBonus, totalBonusAmount } = rootStore.CashierStore
   const [isLoading, setLoading] = useState(true)
 
@@ -28,7 +34,7 @@ export const PanVerifySuccessBonus = observer(() => {
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader
-        title={'PAN Successfully Verified'}
+        title={`${bonusReleaseDocType} Successfully Verified`}
         leftComponent={<View/>}
       />
       {isLoading ? (

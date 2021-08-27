@@ -2,7 +2,6 @@ import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Animated, Easing, Keyboard, Platform, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { ImagePicker } from '../image-picker/image-picker'
-import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { styles } from './address-proof.styles'
 import {
@@ -33,6 +32,7 @@ import { KycFooter } from '../kyc-footer/kyc-footer'
 
 interface AddressProofProps {
   isSelectedKycType?: boolean
+  releaseDocument?: string
 }
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }

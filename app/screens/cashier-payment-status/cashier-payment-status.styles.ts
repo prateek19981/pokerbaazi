@@ -241,6 +241,10 @@ export const styles = StyleSheet.create({
     lineHeight: 15
   } as TextStyle,
 
+  BoldText: {
+    fontFamily: fonts.medium
+  } as TextStyle,
+
   CashIcon: {
     height: 20,
     width: 20,

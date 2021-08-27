@@ -33,10 +33,10 @@ export const BonusModal: FunctionComponent = observer(() => {
   const onButtonPress = useRef(() => {
     const releaseDocument = store.CashierStore.releaseDocument
     closeBannerModal()
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
     const { kycRemainingStep } = store.UserStore.kycRemainingSteps
     if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount')
+      navigation.navigate('CashierVerifyAccount', params)
     } else {
       navigation.navigate('DrawerKycStepwise', params)
     }

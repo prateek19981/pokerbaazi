@@ -88,7 +88,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
-  const { kycRemainingSteps: kyc, personalInformation } = store.UserStore
+  const { kycRemainingSteps: kyc } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
 
   const {
@@ -103,8 +103,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     /* rewardPoints */
   } = store.CashierStore
 
-  const { activeMethod = "", kycRemainingStep = 4 } = kyc
-  const { firstName = '' } = personalInformation
+  const { kycRemainingStep = 4 } = kyc
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
@@ -236,9 +235,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
   const onBonusItemClaimPress = (releaseDocument) => {
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
     if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount')
+      navigation.navigate('CashierVerifyAccount', params)
     } else {
       navigation.navigate('DrawerKycStepwise', params)
     }
@@ -432,7 +431,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
                 onActionButtonPress={() => onBonusItemClaimPress(bonusItem.releaseDocument)}
                 expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
-                note={translate('cashier.panVerificationRequired')}
+                note={translate('cashier.panVerificationRequired').replace('__DOC__', (bonusItem.releaseDocument || 'KYC').toUpperCase())}
               />
             </CardView>
           )
