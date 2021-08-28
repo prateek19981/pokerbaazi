@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
-import { Device } from '../../../utils/device'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {

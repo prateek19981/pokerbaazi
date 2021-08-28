@@ -1,7 +1,7 @@
 import Geolocation from 'react-native-geolocation-service'
 import Geocoder from 'react-native-geocoding'
 import { AndroidUtils } from './android-utils.android'
-import Device from './device'
+import { Device } from './device'
 
 const hasIOSPermission = async () => {
   const iOSPermission = await Geolocation.requestAuthorization('whenInUse')

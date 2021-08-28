@@ -1,6 +1,6 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '../../../utils/device'
-import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   ModalStyle: {

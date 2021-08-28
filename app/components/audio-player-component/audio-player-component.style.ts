@@ -1,6 +1,6 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 
 export const SPECIAL_SERIES_TAB_BAR_HEIGHT = Device.isAndroid ? 59 : 79
 

@@ -1,13 +1,9 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Alert, Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-// import { Input } from '../rn-elements/rn-elements'
-import trim from 'lodash/trim'
-import isString from 'lodash/isString'
-import { colors, fonts, Icon } from '@theme'
+import React, { memo } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { colors, Icon } from '@theme'
 import { FeedsProps } from './feeds.props'
 import { styles } from './feeds.styles'
 import { Button, CustomImageBackground } from '@components'
-import { Device } from '../../../utils/device'
 
 export const Feeds: React.FunctionComponent<FeedsProps> = memo((props: FeedsProps) => {
   const {

@@ -1,6 +1,6 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
-import Device from './device'
+import { Device } from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 

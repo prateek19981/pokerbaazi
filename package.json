@@ -29,8 +29,7 @@
     "reset": "./bin/reset.sh",
     "deploy": "node ./bin/deploy.js",
     "splash": "node ./bin/splash.js",
-    "clean": "./bin/clean.sh",
-    "runbuild": "node ./bin/runbuild.js"
+    "clean": "./bin/clean.sh"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.15.5",
