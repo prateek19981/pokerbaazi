@@ -13,7 +13,9 @@ import { styles } from './friends-invited.styles'
 
 const ITEM_HEIGHT = 75
 
-export interface FriendsInvitedProps {}
+export interface FriendsInvitedProps {
+  tabChange: (tabName) => void
+}
 
 const screenId = 'ReferAndEarn'
 
@@ -23,13 +25,14 @@ enum PAN_STATUS {
   'completed' = 'StageReachedIndicator'
 }
 
-export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer(() => {
+export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const navigation = useNavigation()
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map(item => item)
+  const { tabChange } = props
 
   useEffect(() => {
     (async () => {
@@ -311,7 +314,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       isImage={true}
       actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
       onPress={() => {
-        navigation.navigate('Refer & Earn')
+        tabChange('ReferAndEarn')
       }}
     />
   )

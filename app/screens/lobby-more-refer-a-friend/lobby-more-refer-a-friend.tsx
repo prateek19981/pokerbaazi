@@ -126,7 +126,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   }
   const tabs = {
     ReferAndEarn: {
-      name: 'Refer & Earn',
+      name: 'ReferAndEarn',
       component: (
         <ReferAndEarn
           openEarnMoreModal={openEarnMoreModal}
@@ -141,10 +141,16 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     },
     Transactions: {
       name: 'Transactions',
-      component: <Transactions onPressRCBIcon={onPressRCBIcon} onPressCommissionIcon={onPressCommissionIcon} />,
+      component: (
+        <Transactions
+          onPressRCBIcon={onPressRCBIcon}
+          onPressCommissionIcon={onPressCommissionIcon}
+          tabChange={onTabChange}
+        />
+      ),
     },
-    Friends: { name: 'Friends Invited', component: <FriendsInvited /> },
-    HowItWorks: { name: 'How It Works?', component: <HowItWorks /> },
+    Friends: { name: 'FriendsInvited', component: <FriendsInvited tabChange={onTabChange}/> },
+    HowItWorks: { name: 'HowItWorks', component: <HowItWorks /> },
   }
   const renderTabsComp = ({ item, index }) => (
     <View style={{ display: item === activeTab ? 'flex' : 'none' }} key={`rewards-tabs-${index}`}>

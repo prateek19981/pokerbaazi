@@ -1,6 +1,5 @@
 import React from 'react'
 import { FlatList, Text, TouchableOpacity } from 'react-native'
-import { Transactions } from '../../screens/lobby-more-refer-a-friend/transaction-raf/transaction-raf'
 import { styles } from './lobby-more-refer-a-friend-navigator.styles'
 import { CardView } from '@components'
 

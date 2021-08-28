@@ -24,9 +24,9 @@ export class GetReferralTransactions implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { data = [] } = response
+    const { data } = response
 
-    const referralTransaction = data.map(item => {
+    const referralTransaction = data?.list.map(item => {
       return {
         rank: item.rank,
         referralName: item.referral_name,

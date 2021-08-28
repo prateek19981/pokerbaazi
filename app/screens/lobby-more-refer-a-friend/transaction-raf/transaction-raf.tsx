@@ -20,6 +20,7 @@ const ITEM_HEIGHT = 125
 export interface TransactionsProps {
   onPressRCBIcon: () => void,
   onPressCommissionIcon: () => void,
+  tabChange: (tabName) => void,
 }
 
 export interface FilterButtonsProps {
@@ -130,7 +131,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const { fetchReferralTransaction, referralTransaction } = store.ReferralStore
-  const { onPressCommissionIcon, onPressRCBIcon } = props
+  const { onPressCommissionIcon, onPressRCBIcon, tabChange } = props
 
   /**
    * Will show error for given key thrown by API call
@@ -200,7 +201,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
       isImage={true}
       actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
       onPress={() => {
-        navigation.navigate('Refer & Earn')
+        tabChange('ReferAndEarn')
       }}
     />
   )
@@ -213,16 +214,16 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             <LoadProgress />
           ) : (
             <>
-              <FilterButtons
-                filters={['Last 30 Days', 'Older Transactions']}
-                fetchReferralTransaction={fetchReferralTransaction}
-              />
+              {referralTransaction.length ? (
+                <FilterButtons
+                  filters={['Last 30 Days', 'Older Transactions']}
+                  fetchReferralTransaction={fetchReferralTransaction}
+                />
+              ) : null}
               <FlatList
                 onRefresh={onRefresh}
                 refreshing={refreshing}
-                data={
-                  referralTransaction
-                }
+                data={referralTransaction}
                 getItemLayout={getItemLayout}
                 renderItem={({ item, index }) => renderItem(item, index)}
                 keyExtractor={(item, index) => String(index)}
