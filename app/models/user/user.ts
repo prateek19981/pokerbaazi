@@ -9,9 +9,8 @@ import { Sentry } from '@services'
 import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
-import { updateUserProfileHansel, USER_PROFILE } from '@utils'
+import { Device, updateUserProfileHansel, USER_PROFILE } from '@utils'
 import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-import { capitalize } from 'lodash'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -279,9 +278,10 @@ const UserStore = types
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
-        yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
-        yield self.env.lobbyConnector.setUserAvatar(avatarId)
-
+        if (!Device.isSchool) {
+          yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
+          yield self.env.lobbyConnector.setUserAvatar(avatarId)
+        }
         self.isUpdatingProfileDetails = false
         if (screenId === 'MyProfileModal') {
           self.rootStore.ToasterStore.showSnackbar({

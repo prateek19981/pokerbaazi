@@ -63,7 +63,48 @@ const authSessionActions = (self) => ({
     return true
   }),
 
-  check: flow(function* (force = false, autoLogin = true) {
+  checkPokerSchoolSession: flow(function* (force = false, autoLogin = true) {
+    const user = yield getFirebaseUser()
+    const gameUserId = yield getFirebaseCustomClaimsUserId(user)
+
+    if (!self.isVerified || force) {
+      self.isVerified = false
+      try {
+        // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
+        const firebaseIdToken = yield user.getIdToken(force)
+        ApiService.getInstance(firebaseIdToken) // Initialize ApiService
+
+        const params = { key: 'info_params', value: ['personal_info'] }
+        const profileResponse = yield Api.getProfileDetails(params)
+        self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
+
+        if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
+        self.userId = Number(user.uid)
+        self.userNickname = user.displayName
+        self.isLoggedIn = true
+        self.autoLogout = false
+        self.isVerified = true
+
+        return true
+      } catch (error) {
+        Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
+        if (error?.code === 'auth/user-token-expired') {
+          // Token expired/invalidated from backend, showing custom message
+          self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' }, { priority: ToasterPriority.HIGH })
+        } else if (!Device.isRelease && error.message) {
+          self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error.message }, { translate: false, duration: SnackbarDuration.LONG, priority: ToasterPriority.HIGH })
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenFailed' }, { priority: ToasterPriority.HIGH })
+        }
+        yield self.reset(true, false)
+        yield signOutFirebase()
+        return false
+      }
+    }
+    return false
+  }),
+
+  checkPokerSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
       self.isVerified = false
@@ -226,6 +267,15 @@ const authSessionActions = (self) => ({
     }
 
     return false
+  }),
+
+  check: flow(function* (force = false, autoLogin = true) {
+    if (Device.isSchool) {
+      return yield self.checkPokerSchoolSession(force, autoLogin)
+    } else {
+      return yield self.checkPokerSession(force, autoLogin)
+    }
+
   }),
 
   getUserBalance: flow(function*() {
