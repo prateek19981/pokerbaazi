@@ -26,7 +26,7 @@ export class GetProfileDetails implements BaseApiHandler {
       account_detail: accountDetail,
       pan_detail: panDetail,
       address_proof: addressProof,
-      support_docs: supprtDocs,
+      support_docs: supportDocs,
     } = response.data
     let resultantObject = {}
     if (personalInfo) {
@@ -116,8 +116,8 @@ export class GetProfileDetails implements BaseApiHandler {
       }
       resultantObject = { ...resultantObject, addressProof: addressProofInfo }
     }
-    if (supprtDocs) {
-      const supportedDocuments = supprtDocs.map((object) => {
+    if (supportDocs) {
+      const supportedDocuments = supportDocs.map((object) => {
         return {
           filePath: object.file_path,
           verificationStatus: object.verification_status || 0,
