@@ -1,11 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
-import { withRootStore } from '../../models/extensions/with-root-store'
+
+import { Api } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 import { translate } from '@translate'
 
-export const RedeemGiftCard = types
-  .model('RedeemGiftCard').extend(withRootStore)
+import { withRootStore } from '../../models/extensions/with-root-store'
+
+export const RedeemGiftCardModel = types
+  .model('RedeemGiftCard')
+  .extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
     isCodeVerified: false,

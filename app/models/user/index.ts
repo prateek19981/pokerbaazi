@@ -1,5 +1,2 @@
-import { UserStoreData } from './user-data'
-import UserModel from './user'
-
-export { UserStoreData, UserModel }
-export type UserStoreType = typeof UserModel.Type;
+export * from './user-store'
+export * from './user-data'

@@ -1,23 +1,22 @@
-import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, Sentry } from '@services'
+import { SNACKBAR_STATUS } from '@constants'
 
 import * as ApiConstants from '../../services/account-api/network/api-constants'
-import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const BalanceStore = types
-  .model('BalanceStore', {
-    totalCashBal: types.number,
-    withdrawableBal: types.number,
-    lockedBal: types.number,
-    tdsCarnivalRewardPoint: types.number,
-    tdsCarnivalEligiblePoint: types.number,
-    tdsCarnivalRedeemedBonus: types.number,
-    tdsPolicyCommissionBal: types.number,
-  }).extend(withRootStore)
+export const BalanceModel = types
+  .model('BalanceStore')
+  .extend(withRootStore)
   .volatile(() => ({
+    totalCashBal: 0,
+    withdrawableBal: 0,
+    lockedBal: 0,
+    tdsCarnivalRewardPoint: 0,
+    tdsCarnivalEligiblePoint: 0,
+    tdsCarnivalRedeemedBonus: 0,
+    tdsPolicyCommissionBal: 0,
     isLoading: false,
   }))
   .actions((self) => {
@@ -58,4 +57,4 @@ const BalanceStore = types
     return { getBalanceDetails }
   })
 
-export default BalanceStore
+export type BalanceStoreType = typeof BalanceModel.Type;

@@ -16,7 +16,7 @@ interface BottomListProps {
 export const BottomListModal: React.FunctionComponent<BottomListProps> = memo((props) => {
 
   const rootStore = useStores()
-  const { getQuizStatus } = rootStore.SchoolRootStore.SchoolQuizStore
+  const { getQuizStatus } = rootStore.PokerSchoolStore.Quiz
   const { list, visible, onHideModal, nextScreen } = props
 
   const onModalHide = () => {

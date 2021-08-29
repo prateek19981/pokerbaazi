@@ -5,11 +5,14 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
-const myCareerStore = types
-  .model('myCareerStore', {
-  }).extend(withRootStore)
+export const MyCareerModel = types
+  .model('MyCareer')
+  .extend(withRootStore)
   .volatile(() => ({
-    isStatsLoading: {},
+    isStatsLoading: {
+      cash: true,
+      tournament: true
+    },
     data: {
       cash: {},
       tournament: {}
@@ -17,20 +20,25 @@ const myCareerStore = types
     filter: {},
     noStatisticFound: false
   }))
-  .actions((self) => {
-    const setFilter = (screenId: string, miniGameType: number) => {
-      self.filter = { ...self.filter, [screenId]: miniGameType }
+  .actions((self) => ({
+    setStatsLoading: (gameType: string, value: boolean) => {
+      self.isStatsLoading = { ...self.isStatsLoading, [gameType]: value }
     }
+  }))
+  .actions((self) => ({
+    setFilter: (gameType: string, miniGameType: number) => {
+      self.filter = { ...self.filter, [gameType]: miniGameType }
+    },
 
-    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: [], miniGameType = [], noToaster = false) {
+    getMyCareerStats: flow(function* (screenId: string, gameType: string, userId: [], miniGameType = [], noToaster = false) {
       const payload = { gameType, userId: userId.join(), miniGameType: miniGameType.join() }
       try {
-        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
+        self.setStatsLoading(gameType, true)
         const { msg } = yield Api.getMyCareerStats(payload)
         const { userData } = msg
         self.data[gameType] = userData || {}
         self.noStatisticFound = false
-        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
+        self.setStatsLoading(gameType, false)
         return self.data
       } catch (error) {
         self.data[gameType] = {}
@@ -52,15 +60,8 @@ const myCareerStore = types
             })
           }
         }
-        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
+        self.setStatsLoading(gameType, false)
         return self.data
       }
     })
-
-    return {
-      getMyCareerStats,
-      setFilter
-    }
-  })
-
-export default myCareerStore
+  }))

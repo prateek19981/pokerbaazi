@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { sortBy } from 'lodash'
 
-const card = types.model({
+export const card = types.model({
   cardNo: types.string,
   expiryDate: types.string,
   name: types.string,
@@ -9,11 +9,11 @@ const card = types.model({
   cvv: types.string,
 })
 
-const UPI = types.model({
-  paymentOptionId: types.string,
-  id: types.string,
-  provider: types.string,
-})
+// const UPI = types.model({
+//   paymentOptionId: types.string,
+//   id: types.string,
+//   provider: types.string,
+// })
 
 const bank = types.model({
   label: types.string, // name of the bank
@@ -31,7 +31,7 @@ const Wallet = types.model({
   name: types.string
 })
 
-const NetBankingStore = types
+export const NetBankingStore = types
   .model({
     bankList: types.array(bank),
     lastUsed: bank,
@@ -65,7 +65,7 @@ const NetBankingStore = types
     }
   }))
 
-const CardStore = types
+export const CardStore = types
   .model({
     cardList: types.array(card),
   })
@@ -89,7 +89,7 @@ const CardStore = types
     },
   }))
 
-const UPIStore = types.model({
+export const UPIStore = types.model({
   UPIList: types.array(upi),
   searchedText: types.string
 }).views(self => ({
@@ -115,7 +115,7 @@ const UPIStore = types.model({
   }
 }))
 
-const Wallets = types.model({
+export const Wallets = types.model({
   walletsList: types.array(Wallet),
   searchedText: types.string
 }).views(self => ({
@@ -141,4 +141,4 @@ const Wallets = types.model({
   }
 }))
 
-export { CardStore, UPIStore, NetBankingStore, card, Wallets }
+export type CardStoreType = typeof CardStore.Type;

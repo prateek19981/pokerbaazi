@@ -1,16 +1,27 @@
 import { flow, types } from 'mobx-state-tree'
-
-import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { SNACKBAR_STATUS } from '@constants'
-import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
-import { WalletTransactionTabs } from './constant'
-import { TransactionData, TransactionDataType } from '../wallet-transaction-old/wallet-transaction-data-store'
-import { withRootStore } from '../../models/extensions/with-root-store'
+
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 
-const WalletTransactionModel = types
-  .model('WalletTransactionModel', {
+import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
+import { Api } from '../../services/account-api/network/api'
+import { WalletTransactionTabs } from './constant'
+import { TransactionDataType } from '../wallet-transaction-old/wallet-transaction-data-store'
+import { withRootStore } from '../../models/extensions/with-root-store'
+
+export const TransactionData = types.model('TransactionData', {
+  amount: types.number,
+  balance: types.number,
+  date: types.string,
+  status: types.string,
+  subType: types.string,
+  transId: types.string,
+  depositCode: types.maybeNull(types.string)
+})
+
+export const WalletTransactionModel = types
+  .model('WalletTransaction', {
     selectedIndex: types.number,
     transactions: types.optional(types.array(TransactionData), []),
   }).extend(withRootStore)
@@ -202,4 +213,4 @@ const WalletTransactionModel = types
 
   })
 
-export default WalletTransactionModel
+export type WalletTransactionStoreType = typeof WalletTransactionModel.Type;

@@ -33,7 +33,7 @@ const ReferralTransactionTypes = types
     date: types.string,
   })
 
-const Referral = types
+export const ReferralModel = types
   .model('Referral', {
   }).extend(withRootStore)
   // .views((self) => ({}))
@@ -125,4 +125,4 @@ const Referral = types
 
   })
 
-export default Referral
+export type LeaderboardStoreType = typeof ReferralModel.Type;

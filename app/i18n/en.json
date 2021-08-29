@@ -226,8 +226,8 @@
     "addCashOfferCodeNotStarted": "Offer Code not started yet",
     "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times",
     "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
-    "getStoreDetailsFailed":  "Unable to fetch details. Please try again or contact support",
-    "getHistoryDetailsFailed":  "Unable to fetch details. Please try again or contact support",
+    "getStoreDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "getHistoryDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "cashierTdsCertificateDownload": "TDS Certificate Download",
     "cashierTdsCertificateDownloadSubtext": "You can download your TDS certificate here",
     "otpExpired": "Your otp has been expired. Please try again after some time",
@@ -248,12 +248,12 @@
     "voucherMessage": "A unique 8 digit code that can be used to redeem bonuses or tournament tickets on PokerBaazi.",
     "cancelKycImagePic": "Image is required to process verification",
     "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again",
-    "rafRCBInfoHeader":  "RCB",
-    "rafRCBInfoMessage":  "Real Cash Bonus are chips that are non-withdrawable, but can be used to play any games. Winnings generated from RCB are completely withdrawable.",
+    "rafRCBInfoHeader": "RCB",
+    "rafRCBInfoMessage": "Real Cash Bonus are chips that are non-withdrawable, but can be used to play any games. Winnings generated from RCB are completely withdrawable.",
     "rafCommissionInfoHeader": "Commission Balance",
     "rafCommissionInfoMessage": "Commission Balance is the commission earned for coins generated. 1 coin = 1 Re.",
     "rafRakebackInfoHeader": "RakeBack",
-    "rafRakebackInfoMessage":"Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand."
+    "rafRakebackInfoMessage": "Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand."
   },
 
   "authApi": {
@@ -609,12 +609,12 @@
     "claimYourBonusOnRegistration": "Claim your bonus on registration"
   },
   "bonusModal": {
-    "verifyPanTitle":"Verify __DOC__ to claim ",
-    "bonus":" __BONUS__ & play",
-    "cashBonus":"__BONUS__ Real Cash Bonus ",
-    "verifyPan":"VERIFY __DOC__ & START PLAYING NOW",
-    "willBeCredited":"will be credited to your account on completion of your __DOC__ Verification",
-    "neverShow":"Don't show this again"
+    "verifyPanTitle": "Verify __DOC__ to claim ",
+    "bonus": " __BONUS__ & play",
+    "cashBonus": "__BONUS__ Real Cash Bonus ",
+    "verifyPan": "VERIFY __DOC__ & START PLAYING NOW",
+    "willBeCredited": "will be credited to your account on completion of your __DOC__ Verification",
+    "neverShow": "Don't show this again"
   },
   "cashier": {
     "title": "Cashier",

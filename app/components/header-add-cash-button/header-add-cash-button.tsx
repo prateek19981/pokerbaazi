@@ -20,7 +20,6 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
   const navigation = useNavigation()
   const store = useStores()
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
-  const { personalInformation } = store.UserStore
 
   const navigateToCashier = () => {
     navigation.navigate('CashierAddCash')

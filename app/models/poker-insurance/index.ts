@@ -1,4 +1,1 @@
-import PokerInsuranceModel from './poker-insurance-store'
-
-export { PokerInsuranceModel }
-export type PokerInsuranceStoreTypes = typeof PokerInsuranceModel.Type;
+export * from './poker-insurance-store'

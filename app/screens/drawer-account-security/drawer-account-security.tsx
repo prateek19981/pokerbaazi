@@ -32,7 +32,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const { personalInformation } = store.UserStore
   const { isOTPDialogOpen } = store.OtpStore
-  const { twoStepStatus, otpError } = store.TwoStepStatusStore
+  const { twoStepStatus, otpError } = store.TwoFactorVerificationStore
   const { passwordStatus } = store.ChangePasswordStore
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -49,7 +49,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     (async () => {
       setIsLoadingTwoStepStatus(true)
       await store.UserStore.getProfileDetails(screenId, ['personal_info'])
-      await store.TwoStepStatusStore.getTwoStepVerificationStatus(screenId)
+      await store.TwoFactorVerificationStore.getTwoStepVerificationStatus(screenId)
       setIsLoadingTwoStepStatus(false)
     })()
   }, [])
@@ -67,7 +67,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
       'otp': otp,
       'status': twoStepStatus !== 2
     }
-    otp && await store.TwoStepStatusStore.updateTwoStepVerificationStatus(screenId, payload, () => {
+    otp && await store.TwoFactorVerificationStore.updateTwoStepVerificationStatus(screenId, payload, () => {
       store.OtpStore.toggleOTPDialog(screenId, false)
       setIsDialogOpen(false)
     })

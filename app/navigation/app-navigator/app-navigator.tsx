@@ -18,18 +18,6 @@ import { Storybook } from '../../../storybook'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import {
-  SchoolHome,
-  SchoolCourses,
-  SchoolIndividualCourse,
-  SchoolChapter,
-  SchoolLessonPlayer,
-  SchoolFreeLessons,
-  SchoolFeeds,
-  Questionnaire,
-  Score,
-  SchoolQuiz,
-} from '../../poker-school/screens'
-import {
   AppDebug,
   BrowserView,
   CashierAddCard,
@@ -121,7 +109,17 @@ import {
   CashierGiftCard,
   CashierGiftCardStatus,
   PanVerifySuccessBonus,
-  FantasyGameView
+  FantasyGameView,
+  PokerSchoolHome,
+  PokerSchoolCourses,
+  PokerSchoolIndividualCourse,
+  PokerSchoolChapter,
+  PokerSchoolVideoPlayer,
+  PokerSchoolFreeLessons,
+  PokerSchoolFeeds,
+  PokerSchoolQuestionnaire,
+  PokerSchoolScores,
+  PokerSchoolQuiz,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -270,14 +268,10 @@ const LobbySchoolTabsNavigator = observer((props) => {
   }, [])
 
   return (
-    <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions}
-      safeAreaInsets={styles.safeAreaInsets}
-      backBehavior={'history'}>
-      <LobbySchoolTabs.Screen name='Home' component={SchoolHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbySchoolTabs.Screen name='Courses'
-        component={SchoolCourses}
-        options={getTabOptions('footer-courses', 'Courses')} />
-      <LobbySchoolTabs.Screen name='Feeds' component={SchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
+    <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
+      <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -422,16 +416,14 @@ const LobbySchoolStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="DrawerAccountSecurity" component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='SchoolIndividualCourse'
-          component={SchoolIndividualCourse}
-          options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolChapter' component={SchoolChapter} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolLessonPlayer' component={SchoolLessonPlayer} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolFreeLessons' component={SchoolFreeLessons} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='Questionnaire' component={Questionnaire} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='Score' component={Score} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolQuiz' component={SchoolQuiz} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolIndividualCourse' component={PokerSchoolIndividualCourse} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolChapter' component={PokerSchoolChapter} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolVideoPlayer' component={PokerSchoolVideoPlayer} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolFreeLessons' component={PokerSchoolFreeLessons} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolQuestionnaire' component={PokerSchoolQuestionnaire} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolScores' component={PokerSchoolScores} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolQuiz' component={PokerSchoolQuiz} options={styles.mainScreenConfig} />
       </LobbySchoolStack.Navigator>
     </>
   )

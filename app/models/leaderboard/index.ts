@@ -1,4 +1,2 @@
-import LeaderboardModel from './leaderboard-store'
-
-export { LeaderboardModel }
-export type LeaderboardStoreType = typeof LeaderboardModel.Type;
+export * from './leaderboard-store'
+export * from './leaderboard-data'

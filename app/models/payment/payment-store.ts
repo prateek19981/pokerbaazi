@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
-import { SNACKBAR_STATUS } from '@constants'
+import { PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -28,29 +28,13 @@ const JuspayOrderInfo = types.model('', {
   clientTokenExpiry: types.number
 })
 
-export enum PaymentModes {
-  PAYU = 'payu_seamless',
-  CASHFREE = 'cashfree',
-  PAYTM = 'paytm',
-  JUSPAY = 'juspay',
-  NONE = 'none',
-}
-
-export enum PaymentMethods {
-  CARD = 'card',
-  UPI = 'upi',
-  NETBANKING = 'netbanking',
-  WALLET = 'wallet',
-  NONE = 'none',
-}
-
 const cardIconItem = types.model('CardIconItem', {
   name: types.string,
   code: types.string,
   logo: types.string
 })
 
-const PaymentStore = types
+export const PaymentModel = types
   .model('PaymentStore', {
     paymentModes: types.array(
       types.enumeration<PaymentModes>('paymentModes', Object.values(PaymentModes)),
@@ -406,17 +390,10 @@ const PaymentStore = types
         const { suggestions } = result?.msg || {}
         self.amountSuggestions = suggestions
       } catch (error) {
+        Sentry.log(`Get payment status error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         // no need to show error as we are getting default value form static config
       }
     })
-
-    const setError = (screenId: string, error: string, dynamicValues = {}) => {
-      self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error }, dynamicValues)
-    }
-
-    const updateMessage = (data) => {
-      return data
-    }
 
     const fetchPaymentStatus = flow(function* (screenId: string) {
       self.paymentStatusRetryCount = 0
@@ -452,4 +429,4 @@ const PaymentStore = types
     }
   })
 
-export default PaymentStore
+export type PaymentStoreType = typeof PaymentModel.Type;

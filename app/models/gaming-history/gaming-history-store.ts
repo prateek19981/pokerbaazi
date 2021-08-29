@@ -2,107 +2,59 @@ import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
-import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const HandSummaryListItem = types.model('HandSummaryListItem', {
-  playerCards: types.array(types.string),
-  position: types.string,
-  username: types.string,
-  winLoss: types.string,
-  winType: types.maybeNull(types.string),
-  isMuckEnabled: types.boolean,
-  round: types.maybeNull(types.number)
-})
-
-const usersActionItem = types.model('usersAction', {
-  action: types.string,
-  bet: types.string,
-  position: types.string,
-  username: types.string
-})
-
-const HandHistoryDetailItem = types.model('HandHistoryDetailItem', {
-  tableCards: types.maybeNull(types.array(types.string)),
-  usersAction: types.maybeNull(types.array(usersActionItem))
-})
-
-const HandHistoryDetail = types.model('HandDetailList', {
-  flop: HandHistoryDetailItem,
-  preFlop: HandHistoryDetailItem,
-  river: HandHistoryDetailItem,
-  turn: HandHistoryDetailItem
-})
-
-const CashGameTableItem = types.model('CashGameTableItem', {
-  blinds: types.maybeNull(types.string),
-  buyIn: types.string,
-  gameType: types.maybeNull(types.string),
-  miniGamesTypeId: types.maybeNull(types.number),
-  startGameTime: types.string,
-  winLoss: types.string,
-  internalRef: types.string
-})
-
-const TournamentGameTableItem = types.model('TournamentGameTableItem', {
-  rank: types.number,
-  buyIn: types.string,
-  internalRef: types.string,
-  miniGamesTypeId: types.number,
-  startGameTime: types.string,
-  tournamentName: types.string,
-  winLoss: types.string
-})
-
-const HandItem = types.model('HandItem', {
-  handId: types.string,
-  startDateTime: types.string,
-  tableRit: types.boolean,
-  winLoss: types.string,
-  playerCards: types.array(types.string),
-  tableCards: types.array(types.string),
-  tableRitCards: types.array(types.maybeNull(types.string))
-})
-
-const HandsHistory = types.model('HandsHistory', {
-  totalRecords: types.maybeNull(types.number),
-  blinds: types.string,
-  buyIn: types.string,
-  gameType: types.string,
-  miniGamesTypeId: types.number,
-  startDateTime: types.string,
-  tournamentName: types.maybeNull(types.string),
-  winLoss: types.string,
-  hands: types.array(HandItem),
-  rank: types.maybeNull(types.number)
-})
-
-const TotalRecords = types.model('TotalRecords', {
-  cash: types.number,
-  tournament: types.number,
-  session: types.number
-})
-
-const Offsets = types.model('TotalRecords', {
-  cash: types.number,
-  tournament: types.number,
-  session: types.number
-})
-
-const GamingHistoryStore = types
-  .model('GamingHistoryStore', {
-    gameType: types.string,
-    cashGameTableHistoryList: types.array(CashGameTableItem),
-    tournamentGameTableHistoryList: types.array(TournamentGameTableItem),
-    selectedInternalRef: types.string,
-    selectedHandIndex: types.number,
-    handsHistory: HandsHistory,
-    handHistorySummaryList: types.array(HandSummaryListItem),
-    handHistoryDetail: HandHistoryDetail,
-    totalRecords: TotalRecords,
-    offsets: Offsets,
-  }).extend(withRootStore)
+export const GamingHistoryModel = types
+  .model('GamingHistory')
+  .extend(withRootStore)
   .volatile(() => ({
+    gameType: '',
+    cashGameTableHistoryList: [],
+    tournamentGameTableHistoryList: [],
+    selectedInternalRef: '',
+    selectedHandIndex: 0,
+    handsHistory: {
+      totalRecords: 0,
+      blinds: '',
+      buyIn: '',
+      gameType: '',
+      miniGamesTypeId: 0,
+      startDateTime: '',
+      tournamentName: '',
+      winLoss: '',
+      hands: [],
+      rank: 0
+    },
+    handHistorySummaryList: [],
+    handHistoryDetail: {
+      flop: {
+        tableCards: [],
+        usersAction: []
+      },
+      preFlop: {
+        tableCards: [],
+        usersAction: []
+      },
+      river: {
+        tableCards: [],
+        usersAction: []
+      },
+      turn: {
+        tableCards: [],
+        usersAction: []
+      }
+    },
+    totalRecords: {
+      cash: 0,
+      tournament: 0,
+      session: 0
+    },
+    offsets: {
+      cash: 0,
+      tournament: 0,
+      session: 0
+    },
     isTableHistoryLoading: {
       cash: false,
       tournament: false
@@ -116,12 +68,49 @@ const GamingHistoryStore = types
     isHandHistoryDetailLoading: false,
     selectedFilter: {}
   }))
-  .actions((self) => {
-    const setGameType = (gameType: string) => { self.gameType = gameType }
-    const setSelectedInternalRef = (handRefId: string) => { self.selectedInternalRef = handRefId }
-    const setSelectedHandIndex = (index: number) => { self.selectedHandIndex = index }
+  .actions((self) => ({
+    setGameType: (gameType: string) => {
+      self.gameType = gameType
+    },
+    setSelectedInternalRef: (handRefId: string) => {
+      self.selectedInternalRef = handRefId
+    },
+    setSelectedHandIndex: (index: number) => {
+      self.selectedHandIndex = index
+    },
+    increaseOffset: (offsetKey) => {
+      self.offsets[offsetKey] = self.offsets[offsetKey] + 1
+    },
+    resetOffset: (offsetKey) => {
+      self.offsets[offsetKey] = 0
+    },
 
-    const getTableHistory = flow(function* (screenId: string, game: string) {
+    getFromToDate: (selectedFilter) => {
+      const dateFormat = 'YYYY-MM-DD'
+      switch (selectedFilter) {
+        case 'Today': {
+          const todayDate = moment().format(dateFormat)
+          return { fromDate: todayDate, toDate: todayDate }
+        }
+        case 'Yesterday': {
+          const yesterdayDate = moment().subtract(1, 'days').format(dateFormat)
+          return { fromDate: yesterdayDate, toDate: yesterdayDate }
+        }
+        case 'Last 7 Days': {
+          const fromDate = moment().subtract(7, 'days').format(dateFormat)
+          const toDate = moment().subtract(0, 'days').format(dateFormat)
+          return { fromDate, toDate }
+        }
+        case 'Last 30 Days': {
+          const fromDate = moment().subtract(30, 'days').format(dateFormat)
+          const toDate = moment().subtract(0, 'days').format(dateFormat)
+          return { fromDate, toDate }
+        }
+        default: return { fromDate: '', toDate: '' }
+      }
+    },
+
+    getTableHistory: flow(function* (screenId: string, game: string) {
       try {
         const isOffsetIncreased = self.offsets[game] > 0
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: !isOffsetIncreased }
@@ -160,9 +149,10 @@ const GamingHistoryStore = types
           error: 'accountApi.getTableHistoryFailed',
         })
       }
-    })
+    }),
+  })).actions((self) => ({
 
-    const getHandHistory = flow(function* (screenId: string) {
+    getHandHistory: flow(function* (screenId: string) {
       try {
         const isOffsetIncreased = self.offsets.session > 0
         self.isHandHistoryLoading = !isOffsetIncreased
@@ -195,9 +185,9 @@ const GamingHistoryStore = types
           error: 'accountApi.getHandHistoryFailed',
         })
       }
-    })
+    }),
 
-    const getHandHistoryDetail = flow(function* (screenId: string) {
+    getHandHistoryDetail: flow(function* (screenId: string) {
       try {
         self.isHandHistoryDetailLoading = true
         const payload = [
@@ -222,65 +212,20 @@ const GamingHistoryStore = types
           error: 'accountApi.getHandHistoryDetailFailed',
         })
       }
-    })
+    }),
 
-    const getFromToDate = (selectedFilter) => {
-      const dateFormat = 'YYYY-MM-DD'
-      switch (selectedFilter) {
-        case 'Today': {
-          const todayDate = moment().format(dateFormat)
-          return { fromDate: todayDate, toDate: todayDate }
-        }
-        case 'Yesterday': {
-          const yesterdayDate = moment().subtract(1, 'days').format(dateFormat)
-          return { fromDate: yesterdayDate, toDate: yesterdayDate }
-        }
-        case 'Last 7 Days': {
-          const fromDate = moment().subtract(7, 'days').format(dateFormat)
-          const toDate = moment().subtract(0, 'days').format(dateFormat)
-          return { fromDate, toDate }
-        }
-        case 'Last 30 Days': {
-          const fromDate = moment().subtract(30, 'days').format(dateFormat)
-          const toDate = moment().subtract(0, 'days').format(dateFormat)
-          return { fromDate, toDate }
-        }
-        default: return { fromDate: '', toDate: '' }
-      }
-    }
-
-    const setFilter = flow(function*(screenId, selectedFilter: string, gameType?: string) {
-      if (gameType && !self.gameType) setGameType(gameType)
+    setFilter: flow(function*(screenId, selectedFilter: string, gameType?: string) {
+      if (gameType && !self.gameType) self.setGameType(gameType)
       if (self.selectedFilter[self.gameType] !== selectedFilter) {
-        const { fromDate, toDate } = getFromToDate(selectedFilter)
+        const { fromDate, toDate } = self.getFromToDate(selectedFilter)
         self.selectedFilter = {
           ...self.selectedFilter,
           [self.gameType]: { value: selectedFilter, fromDate, toDate }
         }
         self.offsets[self.gameType] = 0
-        yield getTableHistory(screenId, self.gameType)
+        yield self.getTableHistory(screenId, self.gameType)
       }
     })
 
-    const increaseOffset = (offsetKey) => {
-      self.offsets[offsetKey] = self.offsets[offsetKey] + 1
-    }
-
-    const resetOffset = (offsetKey) => {
-      self.offsets[offsetKey] = 0
-    }
-
-    return {
-      setGameType,
-      setFilter,
-      getTableHistory,
-      setSelectedInternalRef,
-      getHandHistory,
-      setSelectedHandIndex,
-      getHandHistoryDetail,
-      increaseOffset,
-      resetOffset,
-    }
-  })
-
-export default GamingHistoryStore
+  }))
+export type GamingHistoryStoreType = typeof GamingHistoryModel.Type;

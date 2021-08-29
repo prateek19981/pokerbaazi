@@ -174,20 +174,6 @@ export const UserStoreData = {
   },
 }
 
-export const PokerInsuranceData = {
-  coins: 300,
-  percentLeft: 15,
-  stepProgress: [{ date: '29.34.2002', label: '15%', money: '2000', status: 'unclaimed' }],
-}
-
-export const PromoCardStoreData = {
-  appliedPromoCode: '',
-  currentPage: 0,
-  isLoading: false,
-  numberOfPages: 0,
-  promoCards: [],
-}
-
 export const KycStep = {
   address: 0,
   pan: 1,

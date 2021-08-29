@@ -5,8 +5,8 @@ import { Sentry } from '@services'
 import { userData as defaultUserData } from './winners-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const WinnersHeader = types
-  .model('WinnersHeader', {}).extend(withRootStore)
+export const WinnersModel = types
+  .model('Winners', {}).extend(withRootStore)
   .volatile(() => ({
     winnersList: [],
     userData: {
@@ -102,4 +102,4 @@ const WinnersHeader = types
     })
   }))
 
-export default WinnersHeader
+export type WinnersStoreType = typeof WinnersModel.Type;

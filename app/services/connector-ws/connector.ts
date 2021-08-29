@@ -462,8 +462,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       const headers = ''
       const request = { url, method, headers }
       const response = { body, status, headers }
-
-      console.tron.apiResponse(request, response, duration)
+      try {
+        console.tron.apiResponse(request, response, duration)
+      } catch (error) {
+        console.log(`Reactotron Error : ${method}-${url} : ${error}`)
+      }
     }
   }
 

@@ -1,14 +1,15 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { TdsStore } from './tds-store'
-import { formatNumber } from '../../services/account-api/utils'
-
-import { Api } from '../../services/account-api/network/api'
-import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
-import { withRootStore } from '../../models/extensions/with-root-store'
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 
-const WithDrawStore = types
+import { Api } from '../../services/account-api/network/api'
+import { withRootStore } from '../../models/extensions/with-root-store'
+import { formatNumber } from '../../services/account-api/utils'
+
+import { TdsStore } from './tds-store'
+
+export const WithdrawModel = types
   .model('WithDrawStore', {
     amount: types.string,
     tdsStore: TdsStore,
@@ -229,4 +230,4 @@ const WithDrawStore = types
     }
   })
 
-export default WithDrawStore
+export type WithDrawStoreType = typeof WithdrawModel.Type;

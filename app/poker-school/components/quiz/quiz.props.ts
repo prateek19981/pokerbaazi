@@ -4,7 +4,7 @@ export interface QuizProps{
   title?: string,
   question?: string,
   time?: number,
-  quizStatus?: () => void,
+  quizStatus?: string,
   iconSize?: StyleProp<ViewStyle>,
   tileStyle?: StyleProp<any>,
   onPress?: () => void

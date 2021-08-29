@@ -112,7 +112,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     if (isFocused) {
       store.CashierStore.getCashierData('balance-home', false, false)
-      Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      !Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
 

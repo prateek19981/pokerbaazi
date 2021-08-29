@@ -1,4 +1,2 @@
-import WithdrawModel from './withdraw-store'
-
-export { WithdrawModel }
-export type WithDrawStoreType = typeof WithdrawModel.Type;
+export * from './withdraw-store'
+export * from './withdraw-data'
