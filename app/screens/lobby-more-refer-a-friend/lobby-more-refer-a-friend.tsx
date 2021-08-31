@@ -16,6 +16,7 @@ import { translate } from '@translate'
 import { Sentry } from '@services'
 import Share from "react-native-share"
 import { observer } from 'mobx-react-lite'
+import { shareImageBase64 } from './share-image'
 
 const screenId = 'Invite And Earn'
 
@@ -105,7 +106,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        url: 'https://mobile.alphabetabox.com/config/assets/raf-images/raf-share.jpg'
+        url: shareImageBase64
       }
 
       Share.open(shareOptions)

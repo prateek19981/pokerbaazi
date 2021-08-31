@@ -10,6 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 import Share from 'react-native-share'
 import { Sentry } from '@services'
+import { shareImageBase64 } from '../share-image'
 
 interface InviteBannerProps {
   onShare: () => void
@@ -51,7 +52,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     const shareOptions = {
       title: referShareTitle,
       message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-      url: 'https://mobile.alphabetabox.com/config/assets/raf-images/raf-share.jpg',
+      url: shareImageBase64,
       social: Share.Social.WHATSAPP,
     }
 
