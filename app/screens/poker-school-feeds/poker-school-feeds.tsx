@@ -3,7 +3,7 @@ import { View, ScrollView, Text, } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, StatusBar, CustomYoutubeIframe, YoutubeIframeRef, FilterButtons } from '@components'
+import { CustomSafeAreaView, LoadProgress, ScreenHeader, StatusBar, CustomYoutubeIframe, YoutubeIframeRef, FilterButtonsMultple } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -21,7 +21,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const [playing, setPlaying] = useState(null)
   const playerRef = useRef<YoutubeIframeRef[]>([])
 
-  const filterRef = useRef({ selectedFilter: 'all' }).current
+  // const filterRef = useRef({ selectedFilter: 'all' }).current
 
   const { filteredFeedsData, feedFilters } = store.PokerSchoolStore.Feeds
 
@@ -35,7 +35,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const getDataFilter = async (selectedFilter) => {
     store.PokerSchoolStore.Feeds.getFilteredFeeds(selectedFilter)
-    filterRef.selectedFilter = selectedFilter
+    // filterRef.selectedFilter = selectedFilter
   }
 
   return (
@@ -50,8 +50,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress />
         : <>
-          <FilterButtons filters={feedFilters} style={{ paddingVertical: 15 }} setDataFilter={getDataFilter} />
-
+          <FilterButtonsMultple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>
             {filteredFeedsData.map((item, index) => {
               const url = item.youtubeURL.split('v=')[1]

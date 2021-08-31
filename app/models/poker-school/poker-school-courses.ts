@@ -78,12 +78,16 @@ export const PokerSchoolCoursesModel = types
       self.courseFilters.push(...tempArray)
     },
 
-    getFilterFreeLessons(filterName) {
-      if (filterName === 'all') {
+    getFilterFreeLessons(filterName = ['all']) {
+      let tempArray = []
+      if (filterName[0] === 'all') {
         self.filteredFreeLessonsData = self.freeLessons
         return
       }
-      self.filteredFreeLessonsData = self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filterName || item.audience.toLowerCase() === filterName))
+      filterName.forEach(filter => {
+        tempArray = [...tempArray, ...self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filter || item.audience.toLowerCase() === filter))]
+      })
+      self.filteredFreeLessonsData = uniqBy(tempArray, 'lessonId')
     },
 
     getFilterCourses(courseFilterName) {
@@ -139,10 +143,8 @@ export const PokerSchoolCoursesModel = types
       try {
         const { msg } = yield Api.getSchoolFreeLessons(details)
         self.freeLessons = msg
-        self.getFilterFreeLessons('all')
-        // if (!details.length) {
+        self.getFilterFreeLessons()
         self.getFilters(self.freeLessons)
-        // }
       } catch (e) {
         const snackbarData = {
           id: screenId,

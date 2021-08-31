@@ -1,9 +1,9 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, FilterButtons } from '@components'
+import { CustomSafeAreaView, LoadProgress, ScreenHeader, FilterButtonsMultple } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -20,7 +20,6 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const navigation = useNavigation()
 
   const [isLoading, setIsLoading] = useState(true)
-  const filterRef = useRef({ selectedFilter: 'all' }).current
 
   const { freeLessonFilters, filteredFreeLessonsData } = store.PokerSchoolStore.Courses
 
@@ -34,7 +33,6 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
 
   const getDataFilter = (selectedFilter) => {
     store.PokerSchoolStore.Courses.getFilterFreeLessons(selectedFilter)
-    filterRef.selectedFilter = selectedFilter
   }
 
   return (
@@ -52,7 +50,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
         isLoading
           ? <LoadProgress />
           : <>
-            <FilterButtons filters={freeLessonFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+            <FilterButtonsMultple filters={freeLessonFilters} style={styles.Filter} setDataFilter={getDataFilter} />
             <ScrollView style={styles.MH}>
               {filteredFreeLessonsData.map((item) => {
                 return (

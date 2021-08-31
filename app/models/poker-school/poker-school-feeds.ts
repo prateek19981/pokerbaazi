@@ -30,26 +30,26 @@ export const PokerSchoolFeedsModel = types
       self.feedFilters.push(...tempArray)
     },
 
-    getFilteredFeeds(filterName) {
-      if (filterName === 'all') {
+    getFilteredFeeds(filterName = ['all']) {
+      let tempArray = []
+      if (filterName[0] === 'all') {
         self.filteredFeedsData = self.feeds
         return
       }
-      self.filteredFeedsData = self.feeds.filter((item) => (item.gameType.toLowerCase() === filterName || item.audience.toLowerCase() === filterName))
+      filterName.forEach(filter => {
+        tempArray = [...tempArray, ...self.feeds.filter((item) => (item.gameType.toLowerCase() === filter || item.audience.toLowerCase() === filter))]
+      })
+      self.filteredFeedsData = uniqBy(tempArray, 'feedId')
     },
   }))
   .actions(self => ({
 
     fetchFeeds: flow(function* (screenId: string) {
       try {
-        // self.feeds = []
         const { msg } = yield Api.getSchoolFeedDetails()
         self.feeds = msg
-
-        self.getFilteredFeeds('all')
-        // if (!details.length) {
+        self.getFilteredFeeds()
         self.getFilters(self.feeds)
-        // return null
       } catch (e) {
         const snackbarData = {
           id: screenId,
@@ -58,7 +58,6 @@ export const PokerSchoolFeedsModel = types
         }
         Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        // return null
       }
     }),
   }))
