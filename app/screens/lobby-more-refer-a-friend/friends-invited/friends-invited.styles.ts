@@ -291,6 +291,8 @@ export const styles = StyleSheet.create({
   PANMissedText: {
     fontSize: 10,
     color: colors.palette.grey9A
-  }
+  },
+
+  FilterView: { marginTop: 15, marginBottom: 24, marginLeft: 17, }
 
 })
