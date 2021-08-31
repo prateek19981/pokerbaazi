@@ -86,17 +86,26 @@ project.ext.react = [
     bundleInStagingProd: true,
     bundleInStagingTest: true,
     bundleInRelease: true,
+
     bundleInStagingProdFree: true,
     bundleInStagingTestFree: true,
     bundleInReleaseFree: true,
 
+    bundleInStagingProdSchool: true,
+    bundleInStagingTestSchool: true,
+    bundleInReleaseSchool: true,
+
     devDisabledInStagingProd: false,
-    devDisabledInStagingTest: true,
+    devDisabledInStagingTest: false,
     devDisabledInRelease: true,
 
     devDisabledInStagingProdFree: false,
     devDisabledInStagingTestFree: false,
     devDisabledInReleaseFree: true,
+
+    devDisabledInStagingProdSchool: false,
+    devDisabledInStagingTestSchool: false,
+    devDisabledInReleaseSchool: true,
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
