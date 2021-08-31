@@ -16,9 +16,7 @@ export const FantasyGameModel = types
         const data = yield Api.getFantasyGameUrl()
         self.gameUrl = data?.msg?.url || ''
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPromoCodesFailed' }
-        Sentry.log(`Error while fetching fantasy game url: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getFantasyGameUrl' })
       }
     }),
     clearGameUrl: () => {

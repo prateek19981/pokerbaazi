@@ -1,0 +1,212 @@
+export const apiErrorMessages = {
+  "422028": {
+    "fallbackMessage": "The amount must be at least AMOUNT"
+  },
+  "422104": {
+    "fallbackMessage": "Resident of STATE_NAME are restricted to make deposits"
+  },
+  "422007": {
+    "fallbackMessage": "Your deposit amount per transaction has exceeded"
+  },
+  "422008": {
+    "fallbackMessage": "Your daily deposit limit has exceeded"
+  },
+  "422009": {
+    "fallbackMessage": "Your daily deposit count has exceeded"
+  },
+  "422010": {
+    "fallbackMessage": "Your weekly deposit limit has exceeded"
+  },
+  "422011": {
+    "fallbackMessage": "Your weekly deposit count has exceeded"
+  },
+  "422012": {
+    "fallbackMessage": "Your monthly deposit limit has exceeded"
+  },
+  "422013": {
+    "fallbackMessage": "Your monthly deposit count has exceeded"
+  },
+  "422029": {
+    "fallbackMessage": "Invalid deposit code",
+    "codeAlreadyRedeemed": "This deposit code has already been redeemed",
+    "youAlreadyHaveTicketToTheTournamentSAssociatedWithThisCode": "You already have ticket to the tournament(s) associated with this code",
+    "codeIsValidForANewRegistrationsOnly": "Code can be redeemed only on your first transaction",
+    "codeCanBeRedeemedOnlyOnFirstTransaction": "Code can be redeemed only on your first transaction",
+    "codeIsValidForASpecificPartnerOnly": "Code is valid for a specific partner only",
+    "codeExpired": "Offer Code has been expired",
+    "promoNotYetStarted": "Offer Code not started yet",
+    "depositCodeAlreadyUsedMaximumAllowedTimes": "Deposit code already used maximum allowed times"
+  },
+  "422099": {
+    "fallbackMessage": "Invalid card details"
+  },
+  "422039": {
+    "fallbackMessage": "Invalid payment method"
+  },
+  "422038": {
+    "fallbackMessage": "Unable to validate payment gateway. Please try again or contact support"
+  },
+  "422041": {
+    "fallbackMessage": "Invalid UPI ID"
+  },
+  "422062": {
+    "fallbackMessage": "Unable to save payment details"
+  },
+  "422044": {
+    "fallbackMessage": "Expiry year should be of 4 digits"
+  },
+  "422060": {
+    "fallbackMessage": "Failed to create order"
+  },
+  "422073": {
+    "fallbackMessage": "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
+  },
+  "422074": {
+    "fallbackMessage": "oh-oh. Looks like there's no user by that name."
+  },
+  "422076": {
+    "fallbackMessage": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+  },
+  "422070": {
+    "fallbackMessage": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point.",
+    "documentNumberAlreadyExists": "oh-oh. Looks like the uploaded document number already exist. Try again.",
+    "nameCheckedFailed": "oh-oh. your name didn't match with our record, Try again or reach out to us at support@pokerbaazi.com",
+    "userIsMinor": "oh-oh. Looks like you are under age. Try again or reach out to us at support@pokerbaazi.com",
+    "belongingToBannedState": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+  },
+  "422079": {
+    "fallbackMessage": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
+  },
+  "422087": {
+    "fallbackMessage": "oh-oh. Looks like we are unable to find your domicile state."
+  },
+  "422100": {
+    "fallbackMessage": "Relax, You've already completed your KYC."
+  },
+  "422101": {
+    "fallbackMessage": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
+  },
+  "422117": {
+    "fallbackMessage": "Relax, You've already submitted your address proof for KYC approval."
+  },
+  "422118": {
+    "fallbackMessage": "Relax, You've already submitted your PAN for KYC approval."
+  },
+  "422119": {
+    "fallbackMessage": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
+  },
+  "422120": {
+    "fallbackMessage": "Relax, You've already submitted your bank account details for KYC approval."
+  },
+  "422124": {
+    "fallbackMessage": "Your otp has been expired. Please try again after some time"
+  },
+  "422123": {
+    "fallbackMessage": "Maximum limit of verification is exceeded. Please try again after some time"
+  },
+  "422075": {
+    "fallbackMessage": "Something went wrong. Please try again",
+    "frontFileDocsNotExistsOnBucket": "Unable to upload doc. Please try again after some time",
+    "backFileDocsNotExistsOnBucket": "Unable to upload doc. Please try again after some time",
+    "uploadedDocumentImageNotFound": "Unable to upload doc. Please try again after some time",
+    "yourAddressIsAlreadyVerified": "Relax, You've already submitted your address proof for KYC approval",
+    "yourPanCardIsAlreadyVerified": "Relax, You've already submitted your PAN for KYC approval."
+  },
+  "422002": {
+    "fallbackMessage": "Something went wrong. Please try again",
+    "yourEmailIsNotVerified": "Your Email is not verified. Please verify your email",
+    "completeOtherKycStepsToVerifyBank": "Oh-oh, You need to complete other KYC steps to verify bank",
+    "documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain": "Oh-oh, Please select a valid document type and try again",
+    "invalidEmail": "Your given email is invalid",
+  },
+  "422081": {
+    "fallbackMessage": "Maximum duration allowed is 3 months",
+  },
+  "422063": {
+    "fallbackMessage": "Date must be greater than today",
+  },
+  "422026": {
+    "fallbackMessage": "You are already at your maximum limit",
+  },
+  "422045": {
+    "fallbackMessage": "Bank account details not found",
+  },
+  "422053": {
+    "fallbackMessage": "We are currently facing some issues. Please try after some time",
+  },
+  "422046": {
+    "fallbackMessage": "The amount must be at least 100",
+    "theAmountMayNotBeGreaterThan999999": "The amount may not be greater than 999999"
+  },
+  "422050": {
+    "fallbackMessage": "Insufficient Balance",
+  },
+  "422047": {
+    "fallbackMessage": "KYC not completed",
+  },
+  "422052": {
+    "fallbackMessage": "One time successful deposit is required before withdrawal",
+  },
+  "422006": {
+    "fallbackMessage": "You may have requested OTP too many times. Please try again after sometime",
+  },
+  "defaultErrorMessages": {
+    "fallbackMessage": "Something went wrong. Please try again",
+    "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
+    "depositCashFailed": "Unable to add funds. Please try again or contact support",
+    "getPaymentStoreDataFailed": "Unable to fetch payment details. Please try again or contact support",
+    "fetchPaymentStatusFailed": "Unable to fetch payment status. Please try again or contact support",
+    "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
+    "practiceChipsClaimFailed": "Unable to claim your practice chips. Please try again",
+    "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "getKycRemainingStepsFailed": "Unable to fetch KYC status. Please try again or contact support",
+    "getKycUrlFailed": "Failed to initiate your KYC request. Please try again or contact support",
+    "emailVerificationFailed": "We could not verify your email address. Please try again or contact support",
+    "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",
+    "updateAccountDetailsFailed": "We could not update your details. Please try again or contact support",
+    "updateDocDetailsFailed": "Unable to update PAN details. Please try again or contact support",
+    "updateKycDetailsFailed": "Unable to process KYC. Please try again later",
+    "userCoinEnquiryFailed": "Unable to fetch details. Please try again later",
+    "getInitiateKycFailed": "Unable to initiate KYC. Please try again or contact support",
+    "getBaaziRewardsFailed": "Unable to fetch rewards. Please try again or contact support",
+    "getBalanceDetailFailed": "Unable to fetch balance. Please try again or contact support",
+    "getDashboardDataFailed": "",
+    "getTableHistoryFailed": "Unable to fetch your game sessions. Please try again or contact support",
+    "getHandHistoryFailed": "Unable to fetch hand history. Please try again or contact support",
+    "getHandHistoryDetailFailed": "Unable to fetch hand history details. Please try again or contact support",
+    "getLockedAmountDetailsFailed": "Unable to fetch locked amount balance. Please try again or contact support",
+    "getWithDrawableBalanceFailed": "Unable to fetch withdrawable  balance. Please try again or contact support",
+    "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support",
+    "activatePowerUpFailed": "",
+    "getStoreDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
+    "getHistoryDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "getPokerInsuranceFailed": "Unable to poker insurance details. Please try again or contact support",
+    "getPromoCodesFailed": "Failed to refresh all offers.",
+    "getPokerBreakDataFailed": "",
+    "selfExclusionFailed": "Self exclusion failed",
+    "getTableLimitDataFailed": "Unable to fetch limits",
+    "getDepositLimitDataFailed": "",
+    "postDepositLimitDataFailed": "We could not update your deposit limits. Please try again or contact support",
+    "getStaticDataFailed": "",
+    "getTicketOffersFailed": "",
+    "getWalletTransactionFailed": "Unable to fetch data. Please try again or contact support",
+    "revertWalletTransactionFailed": "There is no pending withdrawal with this reference no",
+    "getLeaderboardFailed": "Unable to fetch leaderboards",
+    "getReferralCodeFailed": "Unable to fetch data",
+    "getReferralTransactionFailed": "Unable to fetch data",
+    "getReferralListFailed": "Unable to fetch data",
+    "withdrawMoneyFailed": "Your withdrawal request failed. Please try again or contact support",
+    "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",
+    "changePasswordStatusFailed": "Unable to get your password status",
+    "userNotificationsFailed": "There was an error in fetching notifications. Please try again or contact support",
+    "userTicketFailed": "Unable to fetch data. Please try again or contact support",
+    "winnerListFailed": "Unable to fetch data",
+    "winnerDataFailed": "",
+    "getMyCareerStatsFailed": "Unable to fetch your career statistics",
+    "getTwoStepStatusFailed": "Unable to fetch details. Please try again or contact support",
+    "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
+    "requestOtpFailed": "There was an error in sending OTP. Please try again or contact support",
+    "getDetailsFailed": "Failed to fetch details. Please try again",
+  }
+}

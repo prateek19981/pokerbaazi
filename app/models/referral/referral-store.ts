@@ -67,14 +67,8 @@ export const ReferralModel = types
         const { msg } = yield Api.getReferralCode()
         const { referralCodeData } = msg
         updateReferralCodeData(referralCodeData)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.referralTransaction',
-        }
-        Sentry.log(`Fetch referral code error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getReferralCodeFailed', sentryLogText: 'getReferralCode' })
       }
     })
 
@@ -86,14 +80,8 @@ export const ReferralModel = types
         const { msg } = yield Api.getReferralTransactions(params)
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.referralTransaction',
-        }
-        Sentry.log(`Fetch referral transaction error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getReferralTransactionFailed', sentryLogText: 'getReferralTransactions' })
       }
     })
 
@@ -120,14 +108,8 @@ export const ReferralModel = types
         const { msg } = yield Api.getReferralList(params)
         const { referralList } = msg
         updateReferralListData(referralList)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.referralTransaction',
-        }
-        Sentry.log(`Fetch referral list error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getReferralListFailed', sentryLogText: 'getReferralList' })
       }
     })
 

@@ -208,10 +208,9 @@ export const LeaderboardModel = types
           self.tournamentData = msg.leaderboardList
         }
         self.isLoading = false
-      } catch (e) {
-        Sentry.log(`Fetch leaderboard List: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
+      } catch (error) {
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
+        self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
       }
     })
 

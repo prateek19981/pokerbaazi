@@ -107,13 +107,10 @@ export const CashierModel = types.model('CashierStore')
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
         if (showFailedError) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getCashierBalancesFailed'
-          })
+          self.rootStore.showApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierBalances' })
+        } else {
+          Sentry.log(`Get cashier balances failed: ${error}`)
         }
-        Sentry.log(`Get cashier balances failed: ${error}`)
       }
     }),
 
@@ -153,8 +150,8 @@ export const CashierModel = types.model('CashierStore')
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
-        Sentry.log(`Claim practice chips: ${error}`)
         if (error.code === 422095) {
+          Sentry.log(`Claim practice chips: ${error}`)
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,
@@ -163,7 +160,7 @@ export const CashierModel = types.model('CashierStore')
             note: 'accountApi.practiceChipsAlreadyClaimedMessage'
           })
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
+          self.rootStore.showApiError({ error, defaultError: 'practiceChipsClaimFailed', sentryLogText: 'claimPracticeChips' })
         }
         self.isClaimingPracticeChips = false
       }

@@ -52,12 +52,7 @@ export const MyCareerModel = types
               message: 'accountApi.noCareerStatisticsFoundMessage'
             })
           } else {
-            Sentry.log(`Get my career stats: ${error}`)
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.getMyCareerStatsFailed'
-            })
+            self.rootStore.showApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getMyCareerStats' })
           }
         }
         self.setStatsLoading(gameType, false)

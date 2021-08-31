@@ -48,34 +48,13 @@ const OtpStore = types
         self.sendingOTP = true
         setListenForOtp(true)
         otpRequestStatus(screenId, false)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
         const response = yield Api.sendOtp(payload)
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.DONE, error: '' })
         const { kind } = response
         return kind === API_OK
       } catch (error) {
-        Sentry.log(`Request Otp for withdrawal: ${JSON.stringify({ error })}`)
-        if (error.code === 422006) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.otpLimitExceeded',
-          })
-        } else if (error.code === 422002) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.invalidEmail',
-          })
-        } else {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.requestOtpFailed',
-          })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'requestOtpFailed', sentryLogText: 'sendOtp' })
         toggleOTPDialog(screenId, false)
         self.sendingOTP = false
         setListenForOtp(false)

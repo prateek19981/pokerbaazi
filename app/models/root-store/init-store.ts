@@ -48,9 +48,8 @@ export async function initStore() {
         HomeCashGamesGroupsStore: snapshot.HomeCashGamesGroupsStore,
         HomeSitAndGoListStore: snapshot.HomeSitAndGoListStore,
         CashierStore: snapshot.CashierStore,
-        ReferralStore: {
-          showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection
-        }
+        ReferralStore: { showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection },
+        AppStaticConfigStore: snapshot.AppStaticConfigStore,
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })

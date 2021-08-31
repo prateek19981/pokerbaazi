@@ -32,9 +32,8 @@ export const StaticDataModel = types
         })
       } catch (error) {
         console.info('Failed to static contents', error)
-        Sentry.log(`Failed to static contents: ${error}`)
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getStaticDataFailed' })
+        self.rootStore.showApiError({ error, defaultError: 'getStaticDataFailed', sentryLogText: 'getStaticContent' })
       }
     })
 

@@ -89,34 +89,16 @@ export const WithdrawModel = types
         if (!isTransfer && !self.isFraud) {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.successWithdraw' })
         }
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.withdrawMoneyFailed',
-        }
-        // Show error dialog
-        self.isWithdrawAmountLoading = false
-        if (err.code === 422006) {
+      } catch (error) {
+        if ([422006, 422124, 422123].includes(error?.code)) {
           self.rootStore.OtpStore.setOtpError(true)
-        } else if (err.code === 422124) {
-          self.rootStore.OtpStore.setOtpError(true)
-          snackbarData.error = 'accountApi.otpExpired'
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        } else if (err.code === 422123) {
-          self.rootStore.OtpStore.setOtpError(true)
-          snackbarData.error = 'accountApi.otpVerificationExceeded'
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         } else {
-          if (err.code === 422045) {
-            snackbarData.error = 'accountApi.bankDetailFound'
-          } else if (err.code === 422053) {
-            snackbarData.error = 'accountApi.withdrawBalanceMismatch'
-          }
-          Sentry.log(`Withdraw money error: ${err}`)
           self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
+        if (error.code !== 422006) {
+          self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+        }
+        self.isWithdrawAmountLoading = false
       }
     })
 
@@ -163,57 +145,8 @@ export const WithdrawModel = types
           // remove loader
           self.isPostWithdrawAmountLoading = false
         } catch (error) {
-          Sentry.log(`Post withdraw amount error:${error}`)
-          // remove loader
           self.isPostWithdrawAmountLoading = false
-          // Show error dialog
-          if (error.code === 422104) {
-            const state = error.message
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.FAILURE,
-              error: 'accountApi.belongToBannedState',
-              dynamicValues: { 'STATE_NAME': state }
-            })
-          } else if (error.code === 422046) {
-            if (error.message.includes('The amount may not be greater than 999999')) {
-              self.rootStore.ToasterStore.showSnackbar({
-                id: screenId,
-                status: SNACKBAR_STATUS.ERROR,
-                error: 'accountApi.postWithdrawMaxAmountFailed'
-              })
-            } else {
-              self.rootStore.ToasterStore.showSnackbar({
-                id: screenId,
-                status: SNACKBAR_STATUS.ERROR,
-                error: 'accountApi.postWithdrawAmountAtLeastFailed'
-              })
-            }
-          } else if (error.code === 422050) {
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.postWithdrawAmountInsufficientFailed'
-            })
-          } else if (error.code === 422047) {
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.postWithdrawKycIncomplete'
-            })
-          } else if (error.code === 422052) {
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.noDepositYet'
-            })
-          } else {
-            self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.postWithdrawAmountFailed'
-            })
-          }
+          self.rootStore.showApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
         }
       }
     })

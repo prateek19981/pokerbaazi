@@ -49,8 +49,7 @@ export const BalanceModel = types
         }
       } catch (error) {
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBalanceDetailFailed' })
-        Sentry.log(`Get balance detail failed: ${error}`)
+        self.rootStore.showApiError({ error, defaultError: 'getBalanceDetailFailed', sentryLogText: 'getBalances' })
       }
     })
 

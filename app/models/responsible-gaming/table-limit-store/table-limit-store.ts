@@ -26,10 +26,8 @@ const TableLimitStore = types
         self.ofcLimitStore.updateOFCLimitData(ofcTableLimit)
         self.isLoading = false
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getTableLimitDataFailed' }
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
         self.isLoading = false
-        Sentry.log(`Get table limit data error: ${{ error: snackbarData }}`)
+        self.rootStore.showApiError({ error, defaultError: 'getTableLimitDataFailed', sentryLogText: 'getTableLimitData' })
       }
     })
 

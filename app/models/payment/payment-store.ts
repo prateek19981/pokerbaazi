@@ -158,41 +158,6 @@ export const PaymentModel = types
       self.paymentParameters = { txnid, surl: '', furl: '' }
     }
 
-    const getOfferCardError = (errorMessage) => {
-      switch (errorMessage) {
-        case 'Code already redeemed':
-          return 'accountApi.addCashAlreadyRedeemedCode'
-        case 'You already have ticket to the tournament(s) associated with this code':
-          return 'accountApi.tournamentTicketAlreadyRedeemedCode'
-        case 'Code is valid for a new registrations only':
-        case 'Code can be redeemed only on first transaction':
-          return 'accountApi.newUserCodeFailed'
-        case 'Code is valid for a specific partner only':
-          return 'accountApi.addCashSpecificOfferCode'
-        case 'Code Expired':
-          return 'accountApi.addCashExpiryOfferCode'
-        case 'Promo not yet started':
-          return 'accountApi.addCashOfferCodeNotStarted'
-        case 'Deposit code already used maximum allowed times':
-          return 'accountApi.addCashOfferCodeMaximumUsed'
-        default: return 'accountApi.addCashInvalidOfferCode'
-      }
-    }
-
-    const getErrorMessage = (errorCode, errorMessage) => {
-      switch (errorCode) {
-        case 422007: return 'accountApi.addCashTransactionAmountLimitExceeded'
-        case 422008: return 'accountApi.addCashDailyTransactionLimitExceeded'
-        case 422009: return 'accountApi.addCashDailyCountLimitExceeded'
-        case 422010: return 'accountApi.addCashWeeklyTransactionLimitExceeded'
-        case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
-        case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
-        case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422029: return getOfferCardError(errorMessage)
-        default: return 'accountApi.validateDepositAmountFailed'
-      }
-    }
-
     const getAddCashPayloads = () => {
       const paymentMethodPayloads = {
         'amount': self.amount,
@@ -253,26 +218,7 @@ export const PaymentModel = types
         }
         return self.juspayOrderInfo
       } catch (error) {
-        Sentry.log(`Deposit cash error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
-        if (error.code === 422099) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCardsDetails' })
-        } else if (error.code === 422039) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidPaymentMethod' })
-        } else if (error.code === 422038) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidPaymentGateway' })
-        } else if (error.code === 422099) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCardDetails' })
-        } else if (error.code === 422041) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidVPA' })
-        } else if (error.code === 422062) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.failedToSavePaymentDetails' })
-        } else if (error.code === 422044) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidExpiryYear' })
-        } else if (error.code === 422060) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.failedToCreateOrder' })
-        } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.depositCashFailed' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
         return self.juspayOrderInfo
       }
     })
@@ -296,9 +242,11 @@ export const PaymentModel = types
         return self.selectedPaymentMode
       } catch (error) {
         setGatewayLoadingStatus(false)
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPaymentStoreDataFailed' }
-        Sentry.log(`Get payment store data error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPaymentStoreDataFailed',
+          sentryLogText: 'getPaymentGateway'
+        })
         return ''
       }
     })
@@ -312,32 +260,21 @@ export const PaymentModel = types
         self.isValidateDepositAmountLoading = false
         return true
       } catch (error) {
-        Sentry.log(`Validate deposit amount error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         self.isValidateDepositAmountLoading = false
+        const dynamicValues = {}
         if (error.code === 422028) {
           const amount = error.message.split(':')[1]
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.addCashMinimumDepositValidation',
-            dynamicValues: { 'AMOUNT': amount || 25 }
-          })
+          dynamicValues["AMOUNT"] = amount || 25
         } else if (error.code === 422104) {
           const state = error.message
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.FAILURE,
-            error: 'accountApi.belongToBannedState',
-            dynamicValues: { 'STATE_NAME': state }
-          })
-        } else {
-          const errorMessage = getErrorMessage(error.code, error.message)
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: errorMessage
-          })
+          dynamicValues["STATE_NAME"] = state
         }
+        self.rootStore.showApiError({
+          error,
+          dynamicValues,
+          defaultError: 'validateDepositAmountFailed',
+          sentryLogText: 'validateDepositAmount'
+        })
         return false
       }
     })
@@ -378,9 +315,8 @@ export const PaymentModel = types
         }
         self.isGettingPaymentStatus = false
       } catch (error) {
-        Sentry.log(`Get payment status error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
         self.isGettingPaymentStatus = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.fetchPaymentStatusFailed' })
+        self.rootStore.showApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       }
     })
 

@@ -26,8 +26,7 @@ export const BaaziRewardsModel = types
         }
       } catch (error) {
         self.isLoading = false
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
-        Sentry.log(`Get baazi rewards failed: ${error}`)
+        self.rootStore.showApiError({ error, defaultError: 'getBaaziRewardsFailed', sentryLogText: 'getBaaziRewards' })
       }
     })
   }))

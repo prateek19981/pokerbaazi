@@ -42,14 +42,8 @@ export const LockedAmountModel = types
 
         self.isLockedAmountDetailsLoading = false
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getLockedAmountDetailsFailed',
-        }
-        Sentry.log(`Get locked amount details: ${{ error: snackbarData }}`)
         self.isLockedAmountDetailsLoading = false
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getLockedAmountDetailsFailed', sentryLogText: 'getLockedAmount' })
       }
     }),
 
@@ -68,14 +62,8 @@ export const LockedAmountModel = types
 
         self.isWithdrawableBalanceLoading = false
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getWithDrawableBalanceFailed',
-        }
-        Sentry.log(`Get withdrawable balance: ${{ error: snackbarData }}`)
         self.isWithdrawableBalanceLoading = false
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getWithDrawableBalanceFailed', sentryLogText: 'getWithDrawableBalance' })
       }
     })
 

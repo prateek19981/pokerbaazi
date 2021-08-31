@@ -93,17 +93,10 @@ export const MyRewardsModel = types
           self.isStatusBenefitVisited = true
         }
         catch (error) {
-          Sentry.log(`Fetch rewards status benefits data: ${error}`)
           if (error.code === 422137) {
             self.isUserEligible = false
-          }
-          else {
-            const snackbarData = {
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.getStatusBenefitsDataFailed',
-            }
-            self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          } else {
+            self.rootStore.showApiError({ error, defaultError: 'getStatusBenefitsDataFailed', sentryLogText: 'getMyRewardStatusBenefitData' })
           }
         }
       }
@@ -117,14 +110,8 @@ export const MyRewardsModel = types
         self.powerUpExpiry = resp?.msg?.data?.powerUpEndTime
         self.powerUpModalState = false
       }
-      catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.activatePowerUpFailed',
-        }
-        Sentry.log(`Activate Powerups: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'activatePowerUpFailed', sentryLogText: 'postActivatePowerUps' })
       }
     }),
 
@@ -147,17 +134,10 @@ export const MyRewardsModel = types
           self.isUserEligible = true
         }
         catch (error) {
-          Sentry.log(`Fetch rewards exclusive product data: ${error}`)
           if (error.code === 422137) {
             self.isUserEligible = false
-          }
-          else {
-            const snackbarData = {
-              id: screenId,
-              status: SNACKBAR_STATUS.ERROR,
-              error: 'accountApi.getStatusBenefitsDataFailed',
-            }
-            self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          } else {
+            self.rootStore.showApiError({ error, defaultError: 'getStatusBenefitsDataFailed', sentryLogText: 'getMyRewardsExclusiveProducts' })
           }
         }
       }
@@ -178,14 +158,8 @@ export const MyRewardsModel = types
           const resp = yield Api.getMyRewardsStoreCategories()
           self.rewardsStoreCategories = resp.msg.categoriesList
           self.isStoreVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getStoreDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards store categories: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsStoreCategories' })
         }
       }
     }),
@@ -207,14 +181,8 @@ export const MyRewardsModel = types
           self.rewardsStoreProducts = resp.msg.productsList
           self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
           self.isStoreVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getStoreDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards store products: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsStoreCategories' })
         }
       }
     }),
@@ -234,16 +202,10 @@ export const MyRewardsModel = types
           self.openSuccessModal(screenId, 'Please write to us at support@pokerbaazi.com in case of any queries.')
         }
         self.isLoading = false
-      } catch (err) {
+      } catch (error) {
         self.toggleDialog(screenId, false)
         self.isLoading = false
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStoreDetailsFailed',
-        }
-        Sentry.log(`Post rewards claim details: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'postRewardClaimDetails' })
       }
     }),
 
@@ -251,14 +213,8 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.getMyRewardsAddressList()
         self.getAddress(resp.msg.list)
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getStoreDetailsFailed',
-        }
-        Sentry.log(`Fetch rewards address list: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsAddressList' })
       }
     }),
 
@@ -271,14 +227,8 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.postMyRewardsAddressAdd(payload)
         callback()
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.failedToUpdateDetails',
-        }
-        Sentry.log(`Post rewards address details: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressAdd' })
       }
     }),
 
@@ -286,14 +236,8 @@ export const MyRewardsModel = types
       try {
         const resp = yield Api.postMyRewardsAddressUpdate(payload)
         callback()
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.failedToUpdateDetails',
-        }
-        Sentry.log(`Post rewards address updates: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressUpdate' })
       }
     }),
 
@@ -303,15 +247,9 @@ export const MyRewardsModel = types
         const resp = yield Api.postMyRewardsAddressDelete(payload)
         callback()
         self.isRemoveLoader = false
-      } catch (err) {
+      } catch (error) {
         self.isRemoveLoader = false
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.failedToUpdateDetails',
-        }
-        Sentry.log(`Post rewards address removed: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressDelete' })
       }
     }),
 
@@ -322,14 +260,8 @@ export const MyRewardsModel = types
         ]
         const resp = yield Api.getMyRewardsStoreAddressModalStates(params)
         self.rewardStoreStates = resp.msg.statesList
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.failedToUpdateDetails',
-        }
-        Sentry.log(`Fetch rewards store states: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
       }
     }),
 
@@ -350,14 +282,8 @@ export const MyRewardsModel = types
           self.rewardsHistoryTransactions = resp.msg.transactionsList
           self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
           self.isHistoryVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getHistoryDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards history transactions: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getHistoryDetailsFailed', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
         }
       }
     }),
@@ -368,14 +294,8 @@ export const MyRewardsModel = types
           const resp = yield Api.getMyRewardsHistoryCategories()
           self.rewardsHistoryCategories = resp.msg.categoriesList
           self.isHistoryVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getHistoryDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards history categories: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getHistoryDetailsFailed', sentryLogText: 'getMyRewardsHistoryCategories' })
         }
       }
     }),

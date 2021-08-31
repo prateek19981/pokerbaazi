@@ -50,10 +50,8 @@ const PokerBreakStore = types
         self.isPokerBreakDataLoading = false
         updatePokerBreakData(pokerBreakOptionList)
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPokerBreakDataFailed' }
         self.isPokerBreakDataLoading = false
-        Sentry.log(`Get poker break data error:${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getPokerBreakDataFailed', sentryLogText: 'getPokerBreakData' })
       }
     })
 
@@ -68,14 +66,8 @@ const PokerBreakStore = types
         self.isPostPokerBreakDataLoading = false
         updateSelfExclusionStatus(true)
       } catch (error) {
-        let errorMessage = 'accountApi.selfExclusionFailed'
-        if (error.code === 422063) {
-          errorMessage = 'accountApi.selfExclusionDateShouldGreater'
-        }
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: errorMessage }
         self.isPostPokerBreakDataLoading = false
-        Sentry.log(`Post poker break data error:${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
         // TODO: Logout user
         // rootStore.userStore.logout()
       }

@@ -135,19 +135,9 @@ export const GamingHistoryModel = types
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
       } catch (error) {
-        Sentry.log(`Get table history: ${
-          {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-          }
-        }`)
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
         self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getTableHistoryFailed',
-        })
+        self.rootStore.showApiError({ error, defaultError: 'getTableHistoryFailed', sentryLogText: 'getTableHistory' })
       }
     }),
   })).actions((self) => ({
@@ -173,17 +163,9 @@ export const GamingHistoryModel = types
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
       } catch (error) {
-        Sentry.log(`Get hand history: ${{
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-        }}`)
         self.isHandHistoryLoading = false
         self.isHandSessionHistoryAppending = false
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getHandHistoryFailed',
-        })
+        self.rootStore.showApiError({ error, defaultError: 'getHandHistoryFailed', sentryLogText: 'getHandHistorys' })
       }
     }),
 
@@ -201,16 +183,8 @@ export const GamingHistoryModel = types
         self.handHistoryDetail = detailList
         self.isHandHistoryDetailLoading = false
       } catch (error) {
-        Sentry.log(`Get hand history details: ${{
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-        }}`)
         self.isHandHistoryDetailLoading = false
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getHandHistoryDetailFailed',
-        })
+        self.rootStore.showApiError({ error, defaultError: 'getHandHistoryDetailFailed', sentryLogText: 'getHandHistoryDetail' })
       }
     }),
 

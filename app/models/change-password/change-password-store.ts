@@ -19,13 +19,8 @@ export const ChangePasswordModel = types
         self.isPasswordStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
-        const data = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.changePasswordStatusFailed',
-        }
         self.isPasswordStatusLoading = false
-        self.rootStore.ToasterStore.showSnackbar(data)
+        self.rootStore.showApiError({ error, defaultError: 'changePasswordStatusFailed', sentryLogText: 'getChangePasswordStatus' })
       }
     }),
 

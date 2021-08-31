@@ -86,13 +86,7 @@ export const UserTicketsModel = types
           })
         }
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.userTicketFailed',
-        }
-        Sentry.log(`Get user tickets error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     })
   }))

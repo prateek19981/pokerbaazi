@@ -57,14 +57,8 @@ export const WinnersModel = types
             error: 'accountApi.winnerListFailed',
           })
         }
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
-        }
-        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
       }
     }),
 
@@ -87,16 +81,10 @@ export const WinnersModel = types
         }
         self.isUserDetailLoading = false
         return self.userData
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerDataFailed',
-        }
+      } catch (error) {
         self.isUserDetailLoading = false
         self.isUserDetailLoading = false
-        Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
-        !noToaster && self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        !noToaster && self.rootStore.showApiError({ error, defaultError: 'winnerDataFailed', sentryLogText: 'getWinnersUser' })
         return defaultUserData
       }
     })

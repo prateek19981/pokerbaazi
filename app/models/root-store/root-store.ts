@@ -1,6 +1,8 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
+import { SNACKBAR_STATUS } from '@constants'
+import { Sentry } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -190,6 +192,27 @@ const rootNavStateActions = (self) => {
   }
 }
 
+interface ShowApiErrorParams {
+  error: any,
+  defaultError: string
+  sentryLogText: string
+  dynamicValues?: any
+}
+
+const rootCommonAppActions = (self) => {
+  return {
+    showApiError: (params: ShowApiErrorParams) => {
+      const { error = {}, defaultError = '', dynamicValues = {}, sentryLogText = '' } = params || {}
+      const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
+      Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+      self.ToasterStore.showSnackbar(
+        { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
+        { translate: false }
+      )
+    }
+  }
+}
+
 export const RootStoreModel = types
   .model('RootStore')
   .extend(withEnvironment)
@@ -198,5 +221,6 @@ export const RootStoreModel = types
   .views(rootStoreViews)
   .actions(rootAppStateActions)
   .actions(rootNavStateActions)
+  .actions(rootCommonAppActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}

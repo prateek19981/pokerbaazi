@@ -117,8 +117,7 @@ const TicketOffersStore = types
         }
       } catch (error) {
         self.isLoading = false
-        Sentry.log(`Get ticket offers failed: ${error}`)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getTicketOffersFailed' })
+        self.rootStore.showApiError({ error, defaultError: 'getTicketOffersFailed', sentryLogText: 'getTicketOffers' })
       }
     })
 

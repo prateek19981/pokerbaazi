@@ -25,8 +25,7 @@ export const PokerInsuranceModel = types
         self.StepProgress = data.msg.stepProgress
       } catch (error) {
         self.isLoading = false
-        Sentry.log(`Poker insurance error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPokerInsuranceFailed' })
+        self.rootStore.showApiError({ error, defaultError: 'getPokerInsuranceFailed', sentryLogText: 'getPokerInsurance' })
       }
     })
   }))

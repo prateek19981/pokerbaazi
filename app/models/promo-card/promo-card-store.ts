@@ -42,10 +42,8 @@ export const PromoCardModel = types
         updatePromoCards(data.msg?.cardsList || [], codeType)
         self.isPromoCodesLoading = false
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getPromoCodesFailed' }
         self.isPromoCodesLoading = false
-        Sentry.log(`Get error in promo code: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getPromoCards' })
       }
     })
     return { getPromoCodes }

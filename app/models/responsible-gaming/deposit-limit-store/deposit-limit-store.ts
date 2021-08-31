@@ -134,10 +134,8 @@ const DepositLimitStore = types
         updateEditStore(msg)
         self.isDepositLimitDataLoading = false
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getDespositLimitDataFailed' }
         self.isDepositLimitDataLoading = false
-        Sentry.log(`Get desposit limit data error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDespositLimitData' })
       }
     })
 
@@ -179,10 +177,7 @@ const DepositLimitStore = types
         yield getDespositLimitData(screenId)
       } catch (error) {
         self.isPostDepositLimitDataLoading = false
-        Sentry.log(`Post deposit limit data error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR, error }}`)
-        if (error.code === 422026) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.putDepositLimitDataAlreadyMaximumLimit' })
-        } else if (error.code === 422025) {
+        if (error.code === 422025) {
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,
@@ -190,11 +185,7 @@ const DepositLimitStore = types
             message: 'accountApi.pendingRequestToIncreaseDepositLimit'
           })
         } else {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.postDepositLimitDataFailed'
-          })
+          self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
         }
         yield getDespositLimitData(screenId)
       }
