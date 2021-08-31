@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { KeyboardAvoidingView, LogBox, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
+
 import { CustomSafeAreaView, LottieView, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
+
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
+
 import { styles } from './fantasy-game-view.styles'
 
 interface FantasyGameViewProps {
@@ -14,10 +18,10 @@ interface FantasyGameViewProps {
 }
 const screenId = 'FantasyGameView'
 
-export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = () => {
+export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = observer(() => {
   const store = useStores()
 
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   const { gameUrl } = store.FantasyGameStore
   const { personalInformation } = store.UserStore
@@ -28,6 +32,9 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ()
       setLoading(true)
       await store.FantasyGameStore.fetchGameUrl(screenId)
     })()
+    return () => {
+      store.FantasyGameStore.clearGameUrl()
+    }
   }, [])
 
   useEffect(() => {
@@ -38,8 +45,10 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ()
 
   const navigation = useNavigation()
 
-  const handleBrowserMessage = (message) => {
+  const handleBrowserMessage = (event) => {
     try {
+      const message = event.nativeEvent.data
+
       const fantasyMessage = message.split("#")[0]
       const extraParam = message.split("#")[1] ? message.split("#")[1] : ''
       if (fantasyMessage) {
@@ -78,28 +87,29 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ()
     }
   }
 
-  return gameUrl ? (
-    <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
+  const FantasyGameLoader = () => {
+    return (
+      <View style={styles.Loader}>
+        <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
+      </View>
+    )
+  }
+
+  return gameUrl
+    ? <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
       <ScreenHeader leftComponent={<></>} centerComponent={<></>} barStyle={'light-content'} containerStyle={styles.StatusBarContainer} />
       <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ProgressWebView
-          source={{ gameUrl }}
+          source={{ uri: gameUrl }}
           javaScriptEnabled={true}
           domStorageEnabled={true}
           startInLoadingState={true}
           originWhitelist={['*']}
-          onMessage={event => {
-            const { data } = event.nativeEvent
-            handleBrowserMessage(data)
-          }}
-          onLoadEnd={() => { setLoading(false) }}
+          onMessage={handleBrowserMessage}
+          onLoadEnd={() => setLoading(false) }
         />
       </CustomSafeAreaView>
-      { loading && <View style={styles.Loader}>
-        <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
-      </View>}
+      { loading ? <FantasyGameLoader/> : null}
     </KeyboardAvoidingView>
-  ) : <View style={styles.Loader}>
-    <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
-  </View>
-}
+    : <FantasyGameLoader/>
+})

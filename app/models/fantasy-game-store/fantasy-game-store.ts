@@ -20,5 +20,8 @@ export const FantasyGameModel = types
         Sentry.log(`Error while fetching fantasy game url: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    })
+    }),
+    clearGameUrl: () => {
+      self.gameUrl = ''
+    }
   }))
