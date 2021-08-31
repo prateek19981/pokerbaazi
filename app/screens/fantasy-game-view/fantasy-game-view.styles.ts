@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet } from 'react-native'
+import { StyleSheet, StatusBar } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -22,7 +22,8 @@ export const styles = StyleSheet.create({
   },
 
   StatusBarContainer: {
-    backgroundColor: colors.palette.blue04
+    backgroundColor: colors.palette.blue04,
+    height: StatusBar.currentHeight
   },
 
   FantasyWebViewContainer: {
