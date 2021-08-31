@@ -20,13 +20,12 @@ interface InviteBannerProps {
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer((props) => {
   const { onShare } = props
   const store = useStores()
-  const { referralCode } = store.ReferralStore
-  const [shareTextInHindi, setHindiShareText] = useState(false)
+  const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
-  const referShareMessage = translate(`accountApi.referShareMessageV2`).replace(
+  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindi' : `accountApi.referShareMessageV2`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
-  ).replace('__REFERRAL_NAME__', store.AuthStore.userNickname)
+  ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
@@ -39,7 +38,6 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     'redirection_url': 'GuestRegisterInvite',
     'sign_up_code': referralCode.referralCode,
   }
-  const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
 
   const onWhatsAppShare = async () => {
     const branchObjectLink = await generateBranchObjectLink(
@@ -108,7 +106,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
           <View style={styles.HindiTextBlock}>
             <Switch
               value={shareTextInHindi}
-              onValueChange={value => setHindiShareText(value)}
+              onValueChange={value => updateShareTextInHindi(value)}
               inActiveTrackColor={'grey'}
               activeTrackColor={'#19bcd4'}
               style={styles.Switch}

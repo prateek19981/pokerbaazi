@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, InteractionManager, TouchableOpacity, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { styles } from './filter-buttons.styles'
@@ -19,7 +19,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
   }))
   const filterButton = filters.map(() => useRef(null))
   return (
-    <View style={styles.Row}>
+    <ScrollView horizontal={true} style={styles.Row} showsHorizontalScrollIndicator={false}>
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
@@ -46,7 +46,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         }
 
         const handleFilterButtonPress = () => {
-          onPress && onPress(buttons[index].check[0], index)
 
           buttons.map((item, i) => {
             if (i === index) {
@@ -64,6 +63,10 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
               }).start()
               buttons[i].check[1](() => false)
             }
+          })
+
+          InteractionManager.runAfterInteractions(() => {
+            onPress && onPress(buttons[index].check[0], index)
           })
         }
 
@@ -95,6 +98,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           </TouchableOpacity>
         )
       })}
-    </View>
+    </ScrollView>
   )
 })

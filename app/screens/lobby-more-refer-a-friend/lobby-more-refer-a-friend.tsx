@@ -32,7 +32,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
   const modalEarnMoreRef = useRef(null)
   const modalKycRef = useRef(null)
-  const { referralCode, fetchReferralCode } = store.ReferralStore
+  const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -44,10 +44,10 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   }, [])
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessageV2`).replace(
+  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindi' : `accountApi.referShareMessageV2`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
-  ).replace('__REFERRAL_NAME__', store.AuthStore.userNickname)
+  ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
   const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
@@ -164,7 +164,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     })
   }
 
-  const sendEmail = () => Linking.openURL('support@pokerbaazi.com')
+  const sendEmail = () => Linking.openURL('mailto:support@pokerbaazi.com')
   return (
     <>
       <ScreenHeader title={'Invite & Earn'} />

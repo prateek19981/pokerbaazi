@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Share, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
@@ -20,6 +18,8 @@ export interface FriendsInvitedProps {
 }
 
 const screenId = 'ReferAndEarn'
+
+const filters = ['Invited 90 days ago', 'Earnings: High To Low', 'Earnings: Low To High']
 
 enum PAN_STATUS {
   'pending'='PendingStageIndicator',
@@ -385,8 +385,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
         <LoadProgress />
       ) : (
         <>
-          {referList.length > 0 && <View style={{ marginTop: 15, marginBottom: 24, marginLeft: 17 }}>
-            <FilterButtons filters={['Invited 90 days ago', 'Earnings: High To Low', 'Earnings: Low To High']}
+          {referList.length > 0 && <View style={styles.FilterView}>
+            <FilterButtons filters={filters}
               onPress={onPressFilterButtons} />
           </View>}
           <FlatList

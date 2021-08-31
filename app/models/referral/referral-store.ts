@@ -48,6 +48,7 @@ export const ReferralModel = types
     referralTransaction: [],
     /** @param referralList: {ReferralListTypes} */
     referralList: [],
+    shareTextInHindi: false
   }))
   .actions((self) => {
     const updateReferralCodeData = (data) => {
@@ -60,6 +61,10 @@ export const ReferralModel = types
 
     const updateReferralListData = (data) => {
       self.referralList = data
+    }
+
+    const updateShareTextInHindi = (value) => {
+      self.shareTextInHindi = value
     }
 
     const fetchReferralCode = flow(function* (screenId: string) {
@@ -122,7 +127,8 @@ export const ReferralModel = types
       fetchReferralTransaction,
       fetchReferralList,
       hideHowItWorksSection,
-      filterFriendReferralList
+      filterFriendReferralList,
+      updateShareTextInHindi
     }
 
   })
