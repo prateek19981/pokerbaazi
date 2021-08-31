@@ -32,13 +32,14 @@ export interface CashierVerifyAccountScreenProps {
   route?: any
 }
 
-export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer(() => {
+export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
+  const { releaseDocument } = props?.route?.params || {}
   const {
     personalInformation,
     getProfileDetails,
@@ -115,7 +116,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   }
 
   const onNavigationHandler = () => {
-    navigation.navigate('DrawerKycWrapper')
+    navigation.navigate('DrawerKycWrapper', { releaseDocument })
   }
 
   const onOtpSubmitHandler = async (otp) => {
