@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "two-face-splash.jpg",
+      "filename" : "end-boss-splash.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "two-face-splash@2x.jpg",
+      "filename" : "end-boss-splash@2x.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "two-face-splash@3x.jpg",
+      "filename" : "end-boss-splash@3x.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }

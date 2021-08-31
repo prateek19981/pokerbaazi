@@ -64,7 +64,7 @@ async function updateAndroidSplash() {
 }
 
 async function pascalCaseToHyphenSeperated(str) {
-  return str.replaceAll(/[A-Z]/g, g0 => '-' + g0.toLowerCase()).slice(1)
+  return str.replace(/[A-Z]/g, g0 => '-' + g0.toLowerCase()).slice(1)
 }
 
 async function updateIOSSplash(previousIosSplashName, newIosSplashName) {
