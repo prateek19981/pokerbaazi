@@ -1,20 +1,19 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { TouchableOpacity, View, Text, ScrollView, } from 'react-native'
+import { TouchableOpacity, View, Text, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-
 import { CustomImage, ScreenHeader, SwipeModal, CustomYoutubeIframe } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
-
 import { Quiz } from '../../poker-school/components'
 import { LessonCard } from '../../poker-school/components/lesson-card/lesson-card'
-
+import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 
-export interface SchoolLessonPlayerProps {
+export interface PokerSchoolVideoProps {
   route: {
     params: {
+      id: string,
       title: string,
       description: string,
       videoURL: string,
@@ -23,24 +22,28 @@ export interface SchoolLessonPlayerProps {
   }
 }
 
-export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> = observer(({ route }) => {
+export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = observer(({ route }) => {
   const navigation = useNavigation()
-  const { title, description, videoURL, list } = route?.params || {}
-
+  const store = useStores()
+  const { id, title, description, videoURL, list } = route?.params || {}
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
+  const toggleTextShown = () => {
+    setTextShown(!textShown)
+  }
 
-  const toggleTextShown = () => { setTextShown(!textShown) }
-
-  const [isVisible, setVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const {
+    nextItem,
+    getNextItemFromActiveList,
+    activeList,
+    updateActiveVideoList,
+  } = store.PokerSchoolStore.Courses
 
-  const onStateChange = useCallback((state) => {
-    if (state === 'ended') {
-      setPlaying(false)
-      navigation.goBack() // Thanks screen
-    }
+  const togglePlaying = useCallback(() => {
+    setPlaying((prev) => !prev)
   }, [])
 
   useEffect(() => {
@@ -51,23 +54,32 @@ export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> 
     setNumLines(textShown ? undefined : 3)
   }, [textShown])
 
-  const onModalHide = () => {
-    setVisible(false)
+  const onHideModalHandler = () => {
+    setIsVisible(false)
   }
 
-  const openInfoModal = () => {
-    setVisible(true)
+  const onShowModalHandler = () => {
+    setIsVisible(true)
   }
 
   const onPress = (item) => {
-    navigation.navigate('PokerSchoolVideoPlayer', {
+    return (navigation.navigate('PokerSchoolVideoPlayer', {
+      id: item.id,
       title: item.title,
       description: item.description,
-      videoURL: 'vxCaBbKf9Ig',
-      list: list,
+      videoURL: item.videoURL,
+      list: activeList,
     })
-    onModalHide()
+    ,
+    onHideModalHandler())
   }
+
+  const onStateChange = useCallback((state) => {
+    if (state === 'ended') {
+      setPlaying(false)
+      navigation.goBack() // Thanks screen
+    }
+  }, [])
 
   const onTextLayout = useCallback(
     (e) => {
@@ -78,6 +90,15 @@ export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> 
     },
     [textShown],
   )
+
+  useEffect(() => {
+    getNextItemFromActiveList(id)
+
+  })
+
+  useEffect(() => {
+    updateActiveVideoList(list)
+  })
 
   return (
     <View style={styles.MainContainer}>
@@ -133,12 +154,23 @@ export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> 
 
       </View>
 
-      <TouchableOpacity style={styles.StickyBottom} activeOpacity={0.6} onPress={openInfoModal}>
+      {/* <BottomListModal */}
+      {/*  list={list} */}
+      {/*  visible={isVisible} */}
+      {/*  onHideModal={onHideModalHandler} */}
+      {/*  // nextScreen={nextButtonHandler} */}
+      {/* /> */}
+      {/* <BottomTile */}
+      {/*  item={nextItem} */}
+      {/*  onPress={onShowModalHandler} */}
+      {/* /> */}
+
+      {nextItem && <TouchableOpacity style={styles.StickyBottom} activeOpacity={0.6} onPress={onShowModalHandler}>
         <CustomImage source={require('../poker-school-home/assets/placeholder.png')}
           style={{ height: 70, width: 70 }} />
         <View style={{ paddingHorizontal: 18 }}>
           <Text numberOfLines={2} style={{ fontSize: 10, lineHeight: 12 }}>
-            Next: Video Name Ut pretium magna ma quam, vi...
+            Next: {nextItem.title}
           </Text>
           <Text>
             Title2
@@ -148,12 +180,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> 
 
         </View>
         <Icon name={'table-arrow-down'} style={{ marginRight: 20 }} />
-      </TouchableOpacity>
+      </TouchableOpacity>}
       <SwipeModal
         isVisible={isVisible}
-        onBackdropPress={onModalHide}
+        onBackdropPress={onHideModalHandler}
         slideDirection={'bottom'}
-        onModalHide={onModalHide}
+        onModalHide={onHideModalHandler}
         animationOffset={-500}
         showHeader={true}
         modalStyle={{ bottom: 0 }}
@@ -161,16 +193,20 @@ export const PokerSchoolVideoPlayer: FunctionComponent<SchoolLessonPlayerProps> 
         containerStyle={{ justifyContent: 'flex-end', bottom: 0 }}
         contentContainerStyle={styles.PlaylistModal}
       >
-        {list && list.map((item, index) => {
-          return (
-            <LessonCard source={{ uri: item.thumbnail }}
-              lessonTitle={item.title}
-              lessonNumber={item.audience}
-              duration={item.duration}
-              key={index}
-              onPress={() => onPress(item)}
-            />)
-        })}
+        <ScrollView>
+
+          {activeList && activeList.map((item, index) => {
+            return (
+              <LessonCard source={{ uri: item.thumbnail }}
+                lessonTitle={item.title}
+                lessonNumber={item.audience}
+                duration={item.duration}
+                key={index}
+                onPress={() => onPress(item)}
+              />)
+          })}
+        </ScrollView>
+
       </SwipeModal>
     </View>
 
