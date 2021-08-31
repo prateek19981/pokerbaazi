@@ -34,12 +34,7 @@ export const BonusModal: FunctionComponent = observer(() => {
     const releaseDocument = store.CashierStore.releaseDocument
     closeBannerModal()
     const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    const { kycRemainingStep } = store.UserStore.kycRemainingSteps
-    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount', params)
-    } else {
-      navigation.navigate('DrawerKycStepwise', params)
-    }
+    navigation.navigate('DrawerKycWrapper', params)
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 

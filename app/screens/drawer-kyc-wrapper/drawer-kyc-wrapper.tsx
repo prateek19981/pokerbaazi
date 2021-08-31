@@ -9,13 +9,17 @@ import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
 import { DrawerKycPb } from '../drawer-kyc-pb/drawer-kyc-pb'
 import { DrawerKycStepwise } from '../drawer-kyc-stepwise/drawer-kyc-stepwise'
 import { styles } from './drawer-kyc-wrapper.styles'
+import { KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 
 const screenId = 'DrawerKycWrapper'
-interface DrawerKycWrapperProps {}
+interface DrawerKycWrapperProps {
+  route?: any
+}
 
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
-  const { kycRemainingSteps: kyc, getKycRemainingSteps } = store.UserStore
+  const { releaseDocument, kycType } = props?.route?.params || {}
+  const { kycRemainingSteps: kyc, getKycRemainingSteps, getProfileDetails } = store.UserStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
   const [isLoading, setLoading] = useState(true)
 
@@ -24,6 +28,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
       (async () => {
         setLoading(true)
         await getKycRemainingSteps(screenId)
+        await getProfileDetails(screenId, ['personal_info'])
         setLoading(false)
       })()
     })
@@ -33,7 +38,10 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   }, [])
 
   const getKycComponent = () => {
-    if (kycRemainingStep === 4) {
+    if (kycType === KycScreenComponentKey.PAN) {
+      const route = { params: { releaseDocument, kycType } }
+      return <DrawerKycStepwise route={route} />
+    } else if (kycRemainingStep === 4) {
       return <CashierVerifyAccount/>
     } else {
       if (activeMethod === 'invoid') {
@@ -41,7 +49,8 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
       } else if (activeMethod === 'manual') {
         return <DrawerKycPb/>
       } else if (activeMethod === 'invoid-stepwise') {
-        return <DrawerKycStepwise/>
+        const route = { params: { releaseDocument, kycType } }
+        return <DrawerKycStepwise route={route} />
       }
       return <DrawerKycPb/>
     }

@@ -236,11 +236,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
   const onBonusItemClaimPress = (releaseDocument) => {
     const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount', params)
-    } else {
-      navigation.navigate('DrawerKycStepwise', params)
-    }
+    navigation.navigate('DrawerKycWrapper', params)
   }
 
   const RightHeaderComponent = () => (

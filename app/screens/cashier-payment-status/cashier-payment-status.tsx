@@ -54,7 +54,6 @@ export const CashierPaymentStatus = observer(() => {
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument } = paymentStatusInfo
-  const { kycRemainingStep = 4 } = rootStore.UserStore.kycRemainingSteps
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -77,11 +76,7 @@ export const CashierPaymentStatus = observer(() => {
 
   const onToPanVerfication = () => {
     const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount', params)
-    } else {
-      navigation.navigate('DrawerKycStepwise', params)
-    }
+    navigation.navigate('DrawerKycWrapper', params)
   }
 
   const goToFaq = () => {

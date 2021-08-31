@@ -25,7 +25,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const { kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
 
   const { kycType, releaseDocument } = props?.route?.params || {}
-  const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(false)
+  const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
   useEffect(() => {
