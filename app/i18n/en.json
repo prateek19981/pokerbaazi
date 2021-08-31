@@ -159,6 +159,7 @@
     "failedToBeTopUser": "You are not in top 50. Play more to get spot in this leaderboard.",
     "referShareTitle": "Play Poker on PokerBaazi",
     "referShareMessage": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__ at __LINK__. I'll see you at the felts!",
+    "referShareMessageV2": "__REFERRER_NAME__ is playing real cash games and winning big rewards on India’s biggest poker platform, join them now! We’ve prepared your PokerBaazi starter pack, which includes a ₹100 sign-up reward and - a 100% bonus on your first cash deposit. Use the referral code: __REFERRAL_CODE__ to kickstart your journey! Install link: __LINK__",
     "referLinkTitle": "Play Poker on PokerBaazi",
     "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
     "branchShareReferFeature": "share",
@@ -253,7 +254,11 @@
     "rafCommissionInfoHeader": "Commission Balance",
     "rafCommissionInfoMessage": "Commission Balance is the commission earned for coins generated. 1 coin = 1 Re.",
     "rafRakebackInfoHeader": "RakeBack",
-    "rafRakebackInfoMessage": "Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand."
+    "rafRakebackInfoMessage": "Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand.",
+    "panNudgeMsg": "Hey __REFERRED_NAME__, __REFERRER__ is reminding you to complete your Pan Verification so you can enjoy an instant 100 RCB bonus! Claim now!",
+    "slabOneNudgeMsg": "Enjoying the PokerBaazi experience? __REFERRER__ thinks you can unlock your true poker potential by playing more! Level up your poker experience with cash tables around the clock.",
+    "slabTwoNudgeMsg": "__REFERRER__ thinks you're doing great on PokerBaazi and it’s time to step up your game! Explore game variants like Texas Hold’em and Pot Limit Omaha to expand your game and earnings!",
+    "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level."
   },
 
   "authApi": {

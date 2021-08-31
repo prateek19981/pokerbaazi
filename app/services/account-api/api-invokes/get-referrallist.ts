@@ -2,15 +2,17 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 
 import { API_PATH, API_OK } from '../network/api-constants'
+import { getQueryString } from '@utils'
 
 export class GetReferralList implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch step progress
    * @param params
    */
-  async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_REFERRALLIST, {
-      transformResponse: this.transformResponse
+  async invoke(params): Promise<APIResult> {
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_REFERRALLIST_V2}?${queryString}`, {
+      transformResponse: this.transformResponse,
     })
 
     const { data = {}, kind = '' } = result
@@ -23,120 +25,133 @@ export class GetReferralList implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { _data = [] } = response
-    const data = [
-      {
-        "referral_name": "rocky",
-        "mobile": "987XXXXX22",
-        "total_bonus_earned": 0,
-        "pan_status": "approved",
-        "bonus_breakup": [
-          {
-            "activity_key": "registration",
-            "activity_desc": "Register+PAN",
-            "bonus_earned": 100,
-            "coin_type": "RCB",
-            "txn_status": 'success'
-          },
-          {
-            "activity_key": "recurrence_deposit",
-            "activity_desc": "Recurring Deposit",
-            "bonus_earned": 1000,
-            "coin_type": "RCB"
-          },
-          {
-            "activity_key": "rakeback",
-            "activity_desc": "Rakeback",
-            "total_coins": 400,
-            "coin_type": "Commission Balance",
-            "slabs": [
-              {
-                "slab_no": 1,
-                "slab_start": 0,
-                "slab_end": 2000,
-                "rakeback_earned": 500,
-                "expected_earings": 1000
-              },
-              {
-                "slab_no": 2,
-                "slab_start": 2001,
-                "slab_end": 10000,
-                "rakeback_earned": 0,
-                "expected_earings": 16000
-              },
-              {
-                "slab_no": 3,
-                "slab_start": 10001,
-                "rakeback_earned": 0,
-                "expected_earings": 97300
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "referral_name": "rangakuta",
-        "mobile": "907XXXXX22",
-        "total_bonus_earned": 0,
-        "pan_status": "pending",
-        "bonus_breakup": [
-          {
-            "activity_key": "registration",
-            "activity_desc": "Register+PAN",
-            "bonus_earned": 100,
-            "coin_type": "RCB",
-            "txn_status": 'pending'
-          },
-          {
-            "activity_key": "recurrence_deposit",
-            "activity_desc": "Recurring Deposit",
-            "bonus_earned": 500,
-            "coin_type": "RCB"
-          },
-          {
-            "activity_key": "rakeback",
-            "activity_desc": "Rakeback",
-            "total_coins": 400,
-            "coin_type": "Commission Balance",
-            "slabs": [
-              {
-                "slab_no": 1,
-                "slab_start": 0,
-                "slab_end": 2000,
-                "rakeback_earned": 1500,
-                "expected_earings": 1000
-              },
-              {
-                "slab_no": 2,
-                "slab_start": 2001,
-                "slab_end": 10000,
-                "rakeback_earned": 0,
-                "expected_earings": 16000
-              },
-              {
-                "slab_no": 3,
-                "slab_start": 10001,
-                "rakeback_earned": 0,
-                "expected_earings": 97300
-              }
-            ]
-          }
-        ]
-      }
-    ]
-    const getStageStatus = (rakebackEarned, expectedEarnings) => {
-      if (rakebackEarned < expectedEarnings && rakebackEarned > 0) {
-        return 'active'
-      } else if (rakebackEarned >= expectedEarnings) {
-        return 'completed'
-      } else {
-        return 'inactive'
-      }
+    const { data = [] } = response
+    // TODO - remove below after confirming response
+    const _data = data.list ? data.list : data
+    // const data = [
+    //   {
+    //     "referral_name": "rocky",
+    //     "mobile": "987XXXXX22",
+    //     "total_bonus_earned": 0,
+    //     "pan_status": "approved",
+    //     "reg_date": "2021-08-13 14:01:46",
+    //     "bonus_breakup": [
+    //       {
+    //         "activity_key": "registration",
+    //         "activity_desc": "Register+PAN",
+    //         "bonus_earned": 100,
+    //         "coin_type": "RCB",
+    //         "txn_status": 'success'
+    //       },
+    //       {
+    //         "activity_key": "recurrence_deposit",
+    //         "activity_desc": "Recurring Deposit",
+    //         "bonus_earned": 1000,
+    //         "coin_type": "RCB"
+    //       },
+    //       {
+    //         "activity_key": "rakeback",
+    //         "activity_desc": "Rakeback",
+    //         "total_coins": 400,
+    //         "coin_type": "Commission Balance",
+    //         "slabs": [
+    //           {
+    //             "slab_no": 1,
+    //             "slab_start": 0,
+    //             "slab_end": 2000,
+    //             "rakeback_earned": 500,
+    //             "expected_earings": 1000
+    //           },
+    //           {
+    //             "slab_no": 2,
+    //             "slab_start": 2001,
+    //             "slab_end": 10000,
+    //             "rakeback_earned": 0,
+    //             "expected_earings": 16000
+    //           },
+    //           {
+    //             "slab_no": 3,
+    //             "slab_start": 10001,
+    //             "rakeback_earned": 0,
+    //             "expected_earings": 97300
+    //           }
+    //         ]
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     "referral_name": "rangakuta",
+    //     "mobile": "907XXXXX22",
+    //     "total_bonus_earned": 0,
+    //     "pan_status": "pending",
+    //     "reg_date": "2021-08-13 14:01:46",
+    //     "bonus_breakup": [
+    //       {
+    //         "activity_key": "registration",
+    //         "activity_desc": "Register+PAN",
+    //         "bonus_earned": 100,
+    //         "coin_type": "RCB",
+    //         "txn_status": 'pending'
+    //       },
+    //       {
+    //         "activity_key": "recurrence_deposit",
+    //         "activity_desc": "Recurring Deposit",
+    //         "bonus_earned": 500,
+    //         "coin_type": "RCB"
+    //       },
+    //       {
+    //         "activity_key": "rakeback",
+    //         "activity_desc": "Rakeback",
+    //         "total_coins": 2987,
+    //         "coin_type": "Commission Balance",
+    //         "slabs": [
+    //           {
+    //             "slab_no": 1,
+    //             "slab_start": 0,
+    //             "slab_end": 2000,
+    //             "rakeback_earned": 1500,
+    //             "expected_earings": 1000
+    //           },
+    //           {
+    //             "slab_no": 2,
+    //             "slab_start": 2001,
+    //             "slab_end": 10000,
+    //             "rakeback_earned": 0,
+    //             "expected_earings": 16000
+    //           },
+    //           {
+    //             "slab_no": 3,
+    //             "slab_start": 10001,
+    //             "rakeback_earned": 0,
+    //             "expected_earings": 97300
+    //           }
+    //         ]
+    //       }
+    //     ]
+    //   }
+    // ]
 
-    }
     // @ts-ignore
-    const getPanStatus = (panStatus, txnStatus) => {
-      if (panStatus === 'pending' && txnStatus === 'pending') {
+    const getStageStatus = (totalCoins, slabStart, slabEnd, panStatus) => {
+      if (totalCoins === 0 && slabStart === 0 && (panStatus === 'completed' || panStatus === 'missed')) {
+        return 'active'
+      } else if (totalCoins >= slabEnd) {
+        return 'completed'
+      } else if (totalCoins + 1 < slabStart) {
+        return 'inactive'
+      } else if (
+        ((slabStart !== 0 && totalCoins + 1 >= slabStart) || (slabStart === 0 && totalCoins > slabStart)) &&
+        (totalCoins < slabEnd || slabEnd === undefined)
+      ) {
+        return 'active'
+      }
+    }
+
+    // @ts-ignore
+    const getPanStatus = (panStatus, txnStatus, totalCoins) => {
+      if (totalCoins === 0 && panStatus === 'pending' && txnStatus === 'pending') {
+        return 'active'
+      } else if (panStatus === 'pending' && txnStatus === 'pending') {
         return 'pending'
       } else if (panStatus === 'approved' && txnStatus === 'pending') {
         return 'missed'
@@ -156,29 +171,39 @@ export class GetReferralList implements BaseApiHandler {
               totalCoins: item.total_coins,
               title: `Rake Slab ${i.slab_no}`,
               slabRange: `${i.slab_start}${i.slab_end ? ` - ${i.slab_end}` : ' and above'}`,
-              status: getStageStatus(i.rakeback_earned, i.expected_earings),
+              status: getStageStatus(item.total_coins, i.slab_start, i.slab_end, panStatus),
               rakebackEarned: i.rakeback_earned,
-              expectedEarnings: i.expected_earings
+              expectedEarnings: i.expected_earings,
             })
           })
         } else if (item.activity_key === 'recurrence_deposit') {
           // confirm
         } else if (item.activity_key === 'registration') {
-          arr.push({ key: item.activity_key, earned: item.bonus_earned, coinType: 'RCB', status: getPanStatus(panStatus, item.txn_status) })
+          arr.push({
+            key: item.activity_key,
+            title: 'PAN Verification',
+            earned: item.bonus_earned,
+            coinType: 'RCB',
+            status: panStatus,
+          })
         }
       })
       return arr
     }
-    const referralList = data.map(item => {
+
+    const referralList = _data?.map(item => {
+      const _totalCoins = item.bonus_breakup.filter(i => i.activity_key === 'rakeback')[0].total_coins
+      const panTxn = item.bonus_breakup.filter(i => i.activity_key === 'registration')[0].txn_status
+      const panStatus = getPanStatus(item.pan_status, panTxn, _totalCoins)
       return {
         referralName: item.referral_name,
         mobile: item.mobile,
         totalBonusEarned: item.total_bonus_earned,
-        stages: getStagesBreakup(item.bonus_breakup, item.pan_status)
+        stages: getStagesBreakup(item.bonus_breakup, panStatus),
+        registrationDate: item.reg_date,
       }
     })
 
-    return { referralList }
+    return { referralList: referralList || [] }
   }
-
 }

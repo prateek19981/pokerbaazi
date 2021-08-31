@@ -4,6 +4,7 @@ import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
+import moment from 'moment'
 
 const ReferralCodeTypes = types
   .model('ReferralCodeTypes', {
@@ -96,9 +97,27 @@ export const ReferralModel = types
       }
     })
 
-    const fetchReferralList = flow(function* (screenId: string) {
+    const filterFriendReferralList = (filterCriteria) => {
+      if (filterCriteria === 'expired') {
+        self.referralList = self.referralList.filter(item => {
+          const currentDate = moment(new Date()).utc(true)
+          const _registrationDate = moment(new Date(item.registrationDate))
+          return currentDate.diff(_registrationDate, 'days') > 90
+        })
+      } else if (filterCriteria === 'highToLow') {
+        self.referralList = self.referralList.sort((a, b) => a.totalBonusEarned - b.totalBonusEarned)
+      } else if (filterCriteria === 'lowToHigh') {
+        self.referralList = self.referralList.sort((a, b) => b.totalBonusEarned - a.totalBonusEarned)
+      }
+
+    }
+
+    const fetchReferralList = flow(function* (screenId: string, filterCriteria?: string) {
       try {
-        const { msg } = yield Api.getReferralList()
+        const params = [
+          { key: 'sort_by', value: filterCriteria },
+        ]
+        const { msg } = yield Api.getReferralList(params)
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {
@@ -121,6 +140,7 @@ export const ReferralModel = types
       fetchReferralTransaction,
       fetchReferralList,
       hideHowItWorksSection,
+      filterFriendReferralList
     }
 
   })

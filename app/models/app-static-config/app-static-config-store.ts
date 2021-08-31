@@ -199,7 +199,6 @@ export const AppStaticConfigModel = types
         const data = response?.msg
         if (data) {
           const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig } = data
-
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates

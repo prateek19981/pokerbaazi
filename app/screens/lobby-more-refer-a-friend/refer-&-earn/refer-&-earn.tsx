@@ -187,7 +187,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           </View>
         )}
 
-        {referralCode.friendsInvited === 0 ? (
+        {referralCode.friendsInvited > 0 ? (
           <>
             <CardView>
               <View style={styles.MoreFriendsBanner}>
@@ -330,7 +330,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         </CustomGradient>
 
         {/* Friends Earnings Card */}
-        <CustomGradient
+        {referralCode.friendsInvited > 0 && <CustomGradient
           colors={['#041B67', '#3777A7']}
           useAngle={true}
           angle={360}
@@ -346,7 +346,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             <Text style={styles.ViewAllButtonText}>View All</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
           </TouchableOpacity>
-        </CustomGradient>
+        </CustomGradient>}
 
         {/* My Coins Card */}
         <CustomGradient

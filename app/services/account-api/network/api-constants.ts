@@ -68,6 +68,7 @@ export const API_PATH = {
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',
   RETRIEVE_REFERRALTRANSACTON_V2: '/v2/user/referral/transaction',
   RETRIEVE_REFERRALLIST: '/user/referral/friends-invited',
+  RETRIEVE_REFERRALLIST_V2: '/user/referral/friends-invited',
   SEND_OTP: '/user/send-otp',
   USER_EXISTS: '/user/exists',
   USER_REGISTER: '/user/register',
