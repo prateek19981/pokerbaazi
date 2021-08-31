@@ -26,7 +26,7 @@ export const CashGames = observer(() => {
 
   const payload = {
     gameType: 'cash',
-    userId: ['2053596'],
+    userId: [userId],
     miniGameType: ['0', '1', '2', '17']
   }
   const {
