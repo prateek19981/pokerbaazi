@@ -1,8 +1,8 @@
 import { types, flow } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
-import { SNACKBAR_STATUS } from '@constants'
+
+import { Api } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Sentry } from '@services'
 
 export const FantasyGameModel = types
   .model('FantasyGame')
