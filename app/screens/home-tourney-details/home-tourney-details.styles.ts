@@ -127,11 +127,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ButtonTriggerTableContainer: {
-    flex: 1,
-    alignSelf: 'stretch',
-    paddingVertical: 4,
-    paddingHorizontal: 4,
-    borderRadius: 4,
     backgroundColor: colors.palette.redD5,
     height: 35,
   } as ViewStyle,

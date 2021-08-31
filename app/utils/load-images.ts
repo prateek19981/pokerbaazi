@@ -1,6 +1,6 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
-import Device from './device'
+import { Device } from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
@@ -599,6 +599,10 @@ export const images = {
   'image_background_tourney_6': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-6.jpg')),
   'image_background_tourney_7': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-7.jpg')),
   'image_background_tourney_8': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-8.jpg')),
+  'image_background_tourney_9': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-9.jpg')),
+  'image_background_tourney_10': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-10.jpg')),
+  'image_background_tourney_11': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-11.jpg')),
+  'image_background_tourney_12': getSource(require('../screens/poker-table-view/assets/backgrounds/background-tourney-12.jpg')),
   'image_desk_tourney_0': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-0.png')),
   'image_desk_tourney_1': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-1.png')),
   'image_desk_tourney_2': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-2.png')),
@@ -608,6 +612,10 @@ export const images = {
   'image_desk_tourney_6': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-6.png')),
   'image_desk_tourney_7': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-7.png')),
   'image_desk_tourney_8': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-8.png')),
+  'image_desk_tourney_9': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-9.png')),
+  'image_desk_tourney_10': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-10.png')),
+  'image_desk_tourney_11': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-11.png')),
+  'image_desk_tourney_12': getSource(require('../screens/poker-table-view/assets/desks/desk-tourney-12.png')),
   'image_up_green_icon': getSource(require('../screens/poker-modal-deal/assets/up-green-icon.png')),
   'image_down_red_icon': getSource(require('../screens/poker-modal-deal/assets/down-red-icon.png')),
   'image_transactions': getSource(require('../screens/cashier-main/assets/transactions/transactions.png')),
@@ -653,6 +661,26 @@ export const images = {
   'image_kyc_header_pan_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
   'image_kyc_form_pan_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
   'image_kyc_form_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
+  'image_quiz_placeholder': getSource(require('../poker-school/assets/quiz.png')),
+  'image_invite_gaming': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Gamer_illusration.png')),
+  'image_code_copy': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),
+  'image_whatsapp_white': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Whatsapp.png')),
+  'image_refer_hiw_1': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_1.png')),
+  'image_refer_hiw_2': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_2.png')),
+  'image_refer_hiw_3': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus_3.png')),
+  'image_bonus_earned': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus_earned.png')),
+  'image_next_milestone': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/next_milestone.png')),
+  'image_bonus_left': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus_left.png')),
+  'image_refer_target': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Target.png')),
+  'image_refer_invite_left': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite_left.png')),
+  'image_refer_nudge_illustration': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/nudge_illustration.png')),
+  'image_refer_invite_illustration': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite_friends_illustration.png')),
+  'image_refer_friends-earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/friends-earnings.png')),
+  'image_refer_my_coins': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/my-coins.png')),
+  'image_refer_share_icon': getSource(require('../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
+  'image_reward_icon': getSource(require('../screens/lobby-rewards/assets/refer-a-friend.png')),
+  'images_refer_kyc': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-kyc.png')),
+  'images_arrow_right': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/arrow-right.png'))
 }
 
 export const initImages = () => {

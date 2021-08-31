@@ -135,4 +135,211 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyFC
   } as TextStyle,
 
+  Modal: {
+    justifyContent: 'flex-end',
+  } as ViewStyle,
+
+  ModalContainer: {
+    backgroundColor: colors.palette.greyF2,
+    borderTopLeftRadius: 35,
+    borderTopRightRadius: 35,
+    paddingTop: 15
+  } as ViewStyle,
+
+  ModalCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 12,
+    marginHorizontal: 16,
+    paddingHorizontal: 16
+  },
+
+  ModalCardInfo: {
+    justifyContent: 'center',
+    marginLeft: 23,
+    marginTop: 28,
+  },
+
+  ModalImage: {
+    height: 120,
+    width: 120
+  },
+
+  ModalNudgeButton: {
+    backgroundColor: colors.palette.green22,
+    height: 32,
+    width: 120,
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    marginBottom: 24,
+  },
+
+  ModalInviteButton: {
+    backgroundColor: colors.palette.blue7B3,
+    height: 32,
+    width: 120,
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    marginBottom: 24
+  },
+
+  ModalCardHeading: {
+    color: colors.palette.black00,
+    fontSize: 18,
+    fontFamily: fonts.medium
+  },
+
+  ModalCardSubText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey777,
+    width: Device.screenWidth - 230,
+  },
+
+  Button: {
+    alignItems: 'center',
+    height: 40,
+    width: 168,
+    justifyContent: 'center',
+    borderRadius: 4,
+    alignSelf: 'center',
+    marginVertical: 16
+  },
+
+  ButtonText: {
+    fontSize: 14,
+    color: colors.palette.white,
+  },
+
+  ModalIcon: {
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    zIndex: 1
+  } as ViewStyle,
+
+  infoTextView: {
+    marginTop: 16,
+    width: 268
+  } as ViewStyle,
+
+  ModalLabel: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.greyB3,
+    fontFamily: fonts.regular,
+    textAlign: 'left'
+  } as TextStyle,
+
+  ModalValue: {
+    fontSize: 15,
+    lineHeight: 21,
+    color: colors.palette.greyFC,
+    fontFamily: fonts.regular,
+    textAlign: 'left'
+  } as TextStyle,
+
+  ModalInfoContainer: {
+    marginTop: 38,
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    borderRadius: 16
+  } as ViewStyle,
+
+  ModalInfoInnerConatiner: {
+    marginTop: 50,
+    marginBottom: 30,
+    marginHorizontal: 24,
+    minHeight: Device.verticalScale(100),
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  ModalHeading: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black00,
+    fontSize: 18,
+    lineHeight: 21,
+    marginBottom: 12,
+    textAlign: 'center'
+  } as TextStyle,
+
+  ModalFD: {
+    flexDirection: 'row'
+  },
+
+  OkText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 16,
+  } as TextStyle,
+
+  ModalOkayButton: {
+    marginTop: 24,
+    height: 41,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    backgroundColor: colors.palette.blue04
+  } as ViewStyle,
+
+  KYCInfo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 20, },
+
+  ModalKYCButton: {
+    backgroundColor: colors.palette.green22,
+    height: 40,
+    width: 280,
+    alignSelf: 'center',
+    marginTop: 10,
+    marginBottom: 24
+  },
+
+  ModalKYCImage: {
+    width: 160,
+    height: 160
+  },
+
+  ModalKYCContainer: {
+    height: 300
+  },
+
+  RowCentered: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  BlockedUserContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white
+  },
+
+  BlockedUserBlock: {
+    backgroundColor: colors.palette.blue2SK,
+    height: 150,
+    margin: 10,
+    borderRadius: 2,
+    alignItems: 'center'
+  },
+
+  BlockedUserHeading: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    marginVertical: 20,
+    letterSpacing: 2
+  },
+
+  BlockedUserSupportText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+  },
+
+  BlockedUserEmailText: {
+    fontSize: 14,
+    color: colors.palette.blue6F3,
+    textDecorationLine: 'underline',
+    textDecorationColor: colors.palette.blue6F3,
+    marginTop: 10
+  }
+
 })

@@ -9,9 +9,15 @@ import { useStores } from '@models'
 import bonusLottie from './assets/bonus-chest.json'
 import { styles } from './cashier-pan-verified-bonus.styles'
 
-export const PanVerifySuccessBonus = observer(() => {
+interface PanVerifySuccessBonusProps {
+  route: any
+}
+
+export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonusProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
+  const { releaseDocument } = props.route.params || {}
+  const bonusReleaseDocType = (releaseDocument || 'PAN').toUpperCase()
   const { getPendingBonus, totalBonusAmount } = rootStore.CashierStore
   const [isLoading, setLoading] = useState(true)
 
@@ -28,7 +34,7 @@ export const PanVerifySuccessBonus = observer(() => {
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader
-        title={'PAN Successfully Verified'}
+        title={`${bonusReleaseDocType} Successfully Verified`}
         leftComponent={<View/>}
       />
       {isLoading ? (
@@ -39,14 +45,9 @@ export const PanVerifySuccessBonus = observer(() => {
             <LottieView style={styles.LottieView} source={bonusLottie} loop={true} autoPlay={true}/>
           </View>
 
-          <View style={styles.SuccessInfoContainer}>
-            <View style={styles.DataFieldWrapper}>
-              <View>
-                <Text style={styles.BonusText}>{`+${totalBonusAmount} Real Cash Bonus`}</Text>
-                <Text style={styles.TotalText}>This amount has been credited as bonus</Text>
-              </View>
-              <Text style={styles.AmountText}>₹ {totalBonusAmount}</Text>
-            </View>
+          <View style={[styles.SuccessInfoContainer, styles.DataFieldWrapper]}>
+            <Text style={styles.TotalText}>Good job! This is the total bonus you've claimed so far.</Text>
+            <Text style={styles.AmountText}>₹ {totalBonusAmount}</Text>
           </View>
 
           <View style={styles.ButtonWrapper}>

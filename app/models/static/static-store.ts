@@ -1,25 +1,25 @@
-import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
 import { SNACKBAR_STATUS } from '@constants'
+import { Api, Sentry } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const codeInformation = types.model('codeInformation', {
+const CodeInfoModel = types.model('CodeInfo', {
   code: types.identifier,
   title: types.string,
   description: types.string,
 })
 
-const staticStore = types
-  .model('staticStore', {
-    codes: types.map(codeInformation),
+export const StaticDataModel = types
+  .model('StaticData', {
+    codes: types.map(CodeInfoModel),
   }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
-  .actions((self) => {
-    const getStaticData = flow(function* (screenId: string) {
+  .actions((self) => ({
+    getStaticData: flow(function* (screenId: string) {
       try {
         self.isLoading = true
         // To load static content like iframe link
@@ -28,10 +28,7 @@ const staticStore = types
         const allCodes = msg.response.data
         allCodes.forEach((code) => {
           const codeData: any = Object.values(code)[0]
-          self.codes.put({
-            ...codeData,
-            code: Object.keys(code)[0],
-          })
+          self.codes.put({ ...codeData, code: Object.keys(code)[0] })
         })
       } catch (error) {
         console.info('Failed to static contents', error)
@@ -41,8 +38,7 @@ const staticStore = types
       }
     })
 
-    return { getStaticData }
-  })
+  }))
   .views((self) => ({
     getCashTableLimitContent() {
       return self.codes.get('cash_table_limit')
@@ -61,4 +57,4 @@ const staticStore = types
     },
   }))
 
-export default staticStore
+export type StaticStoreTypes = typeof StaticDataModel.Type;

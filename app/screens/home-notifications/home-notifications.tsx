@@ -20,7 +20,7 @@ const ITEM_HEIGHT = 113
 const screenId = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const store = useStores()
-  const { getNotifications, notifications, isLoading, clearNotifications, markNotificationRead, totalRecords } = store.UserNotificationsStore
+  const { getNotifications, notifications, isLoading, clearNotifications, markNotificationRead, totalNotifications } = store.UserNotificationsStore
   const { showDialog } = store.ToasterStore
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -141,7 +141,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
 
   const onEndReached = async () => {
     if (isRefreshing || isScrollLoading || initialLoader) return
-    if (totalRecords > notifications.length) {
+    if (totalNotifications > notifications.length) {
       ref.offset = ref.offset + 1
       setIsScrollLoading(true)
       await fetchNotifications(screenId, ref.offset)

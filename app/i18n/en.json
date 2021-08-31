@@ -226,8 +226,8 @@
     "addCashOfferCodeNotStarted": "Offer Code not started yet",
     "addCashOfferCodeMaximumUsed": "Deposit code already used maximum allowed times",
     "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
-    "getStoreDetailsFailed":  "Unable to fetch details. Please try again or contact support",
-    "getHistoryDetailsFailed":  "Unable to fetch details. Please try again or contact support",
+    "getStoreDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "getHistoryDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "cashierTdsCertificateDownload": "TDS Certificate Download",
     "cashierTdsCertificateDownloadSubtext": "You can download your TDS certificate here",
     "otpExpired": "Your otp has been expired. Please try again after some time",
@@ -246,7 +246,14 @@
     "signupMessage": "A joining bonus so you can kickstart your journey at the PokerBaazi felts with the game variants and formats of your choice.",
     "voucherHeader": "Gift Card",
     "voucherMessage": "A unique 8 digit code that can be used to redeem bonuses or tournament tickets on PokerBaazi.",
-    "cancelKycImagePic": "Image is required to process verification"
+    "cancelKycImagePic": "Image is required to process verification",
+    "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again",
+    "rafRCBInfoHeader": "RCB",
+    "rafRCBInfoMessage": "Real Cash Bonus are chips that are non-withdrawable, but can be used to play any games. Winnings generated from RCB are completely withdrawable.",
+    "rafCommissionInfoHeader": "Commission Balance",
+    "rafCommissionInfoMessage": "Commission Balance is the commission earned for coins generated. 1 coin = 1 Re.",
+    "rafRakebackInfoHeader": "RakeBack",
+    "rafRakebackInfoMessage": "Each time you play a hand a small percentage of the pot is taken, or raked. Rakeback is the amount of money earned back from every raked hand."
   },
 
   "authApi": {
@@ -602,12 +609,12 @@
     "claimYourBonusOnRegistration": "Claim your bonus on registration"
   },
   "bonusModal": {
-    "verifyPanTitle":"Verify __DOC__ to claim ",
-    "bonus":" __BONUS__ & play",
-    "cashBonus":"__BONUS__ Real Cash Bonus ",
-    "verifyPan":"VERIFY __DOC__ & START PLAYING NOW",
-    "willBeCredited":"will be credited to your account on completion of your __DOC__ Verification",
-    "neverShow":"Don't show this again"
+    "verifyPanTitle": "Verify __DOC__ to claim ",
+    "bonus": " __BONUS__ & play",
+    "cashBonus": "__BONUS__ Real Cash Bonus ",
+    "verifyPan": "VERIFY __DOC__ & START PLAYING NOW",
+    "willBeCredited": "will be credited to your account on completion of your __DOC__ Verification",
+    "neverShow": "Don't show this again"
   },
   "cashier": {
     "title": "Cashier",
@@ -630,7 +637,7 @@
     "claimYourBonus": "Claim Your Bonuses",
     "others": "Others",
     "note": "Note:",
-    "panVerificationRequired": "PAN verification required",
+    "panVerificationRequired": "__DOC__ verification required",
     "expiryMessage": "Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
@@ -639,6 +646,7 @@
   "pokerSchoolApi": {
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
-    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support"
+    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
+    "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   }
 }

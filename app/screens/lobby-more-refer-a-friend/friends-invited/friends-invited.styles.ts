@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '../../../utils/device'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginHorizontal: 16,
     marginVertical: 6,
-    paddingVertical: 4
+    paddingVertical: 4,
   } as ViewStyle,
 
   FTDText: {
@@ -53,11 +53,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AnimationContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    marginHorizontal: 16,
-    // marginVertical: 20,
+    marginHorizontal: 27,
   } as ViewStyle,
 
   ContentContainer: {
@@ -129,11 +125,11 @@ export const styles = StyleSheet.create({
   FTDInfoText: {
     fontSize: 10,
     textAlign: 'center',
-    lineHeight: 15
+    lineHeight: 15,
   } as TextStyle,
 
   MB10: {
-    marginBottom: 5
+    marginBottom: 5,
   },
 
   TextPrimaryBlack: {
@@ -152,5 +148,139 @@ export const styles = StyleSheet.create({
     height: 16,
     width: 16,
   } as ImageStyle,
+
+  ShareButton: {
+    marginRight: 20,
+    height: 16,
+    width: 16,
+  } as ImageStyle,
+
+  FriendReferralStage: {
+    flexDirection: 'row',
+    marginTop: 27,
+  } as ViewStyle,
+
+  AlignItemCenter: {
+    alignItems: 'center',
+  } as ViewStyle,
+
+  Indicator: {
+    height: 12,
+    width: 12,
+    borderRadius: 6
+  } as ViewStyle,
+
+  PendingStageIndicator: {
+    backgroundColor: colors.palette.yellow42
+  } as ViewStyle,
+
+  StageReachedIndicator: {
+    backgroundColor: colors.palette.green22,
+  } as ViewStyle,
+
+  MissedStageIndicator: {
+    backgroundColor: colors.palette.black40
+  } as ViewStyle,
+
+  LineIndicator: {
+    height: 40,
+    width: 2,
+    backgroundColor: colors.palette.green22
+  } as ViewStyle,
+
+  ActiveIndicator: {
+    backgroundColor: colors.palette.red49
+  } as ViewStyle,
+
+  AnimatedActiveIndicatorView: {
+    zIndex: 1
+  } as ViewStyle,
+
+  AnimatedActiveIndicator: {
+    opacity: 0.3,
+    position: 'absolute',
+  } as ViewStyle,
+
+  InactiveLineIndicator: {
+    height: 40,
+    width: 2,
+    backgroundColor: colors.palette.greyF2
+  } as ViewStyle,
+
+  CurrentLineIndicator: {
+    height: 55
+  } as ViewStyle,
+
+  InactiveIndicator: {
+    borderColor: colors.palette.greyF2,
+    borderWidth: 1
+  } as ViewStyle,
+
+  FriendReferralInfoBlock: {
+    marginLeft: 11
+  } as ViewStyle,
+
+  FriendReferralInactiveStage: {
+    height: 52
+  } as ViewStyle,
+
+  FriendReferralActiveStage: {
+    height: 67
+  } as ViewStyle,
+
+  FriendReferralInfoHeading: {
+    fontSize: 11,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  RowCentered: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FriendReferralActiveInfoHeading: {
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    color: colors.palette.red49
+  } as TextStyle,
+
+  FriendReferralActiveInfoText: {
+    fontSize: 11,
+    color: colors.palette.red49
+  } as TextStyle,
+
+  FriendReferralCompletedText: {
+    color: colors.palette.black
+  } as TextStyle,
+
+  NudgeButton: {
+    backgroundColor: colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 18,
+    width: 60,
+    borderRadius: 2,
+    marginTop: 3
+  },
+
+  NudgeButtonText: {
+    fontSize: 10,
+    color: colors.palette.white
+  } as TextStyle,
+
+  FriendReferralInactiveInfoHeading: {
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey9A
+  } as TextStyle,
+
+  FriendReferralInactiveInfoText: {
+    fontSize: 11,
+    color: colors.palette.grey9A
+  } as TextStyle,
+
+  FriendReferralCompletedInfoHeading: {
+    color: colors.palette.black
+  }
 
 })

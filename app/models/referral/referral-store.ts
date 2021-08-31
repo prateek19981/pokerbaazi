@@ -9,8 +9,11 @@ const ReferralCodeTypes = types
   .model('ReferralCodeTypes', {
     referralCode: types.string,
     friendsInvited: types.number,
-    rackBackEarned: types.number,
-    moreToEarn: types.number,
+    invitationsLeft: types.number,
+    bonusLeft: types.number,
+    bonusEarned: types.number,
+    bonusBreakup: types.frozen({}),
+    rafStatus: types.string
   })
 
 const ReferralListTypes = types
@@ -30,10 +33,13 @@ const ReferralTransactionTypes = types
     date: types.string,
   })
 
-const Referral = types
+export const ReferralModel = types
   .model('Referral', {
   }).extend(withRootStore)
   // .views((self) => ({}))
+  .props({
+    showHowItWorksSection: true
+  })
   .volatile(() => ({
     /** @param referralCode: {ReferralCodeTypes} */
     referralCode: {},
@@ -106,12 +112,17 @@ const Referral = types
       }
     })
 
+    const hideHowItWorksSection = () => {
+      self.showHowItWorksSection = false
+    }
+
     return {
       fetchReferralCode,
       fetchReferralTransaction,
       fetchReferralList,
+      hideHowItWorksSection,
     }
 
   })
 
-export default Referral
+export type LeaderboardStoreType = typeof ReferralModel.Type;

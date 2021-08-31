@@ -1,0 +1,174 @@
+import { types, flow } from 'mobx-state-tree'
+
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { Api, Sentry } from '@services'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
+
+export const CashierModel = types.model('CashierStore')
+  .extend(withRootStore)
+  .props({
+    neverShowBonusModal: types.optional(types.boolean, false)
+  })
+  .volatile(() => ({
+    bonus: 0,
+    totalBalance: 0,
+    lockedAmount: 0,
+    rewardPoints: 0,
+    practiceChips: 0,
+    availableLimit: 0,
+    minimumDeposit: 0,
+    isPracticeChipsClaimed: false,
+    withdrawableAmount: 0,
+    commission: 0,
+    isLoading: false,
+    isClaimingPracticeChips: false,
+    isBalanceInitiallyFetched: false,
+    showBonusModal: false,
+    showRedeemBonusModal: false,
+    signUpBonusAmount: 0,
+    signUpBonusType: '',
+    pendingBonuses: [],
+    totalBonusAmount: 0,
+    releaseDocument: ''
+  }))
+  .actions((self) => ({
+    updateCashierDetails: (balances) => {
+      self.bonus = balances.real.bonus
+      self.totalBalance = balances.real.total
+      self.lockedAmount = balances.real.locked
+      self.practiceChips = balances.practice.total
+      self.rewardPoints = balances.reward_points.total
+      self.withdrawableAmount = balances.real.withdrawable
+      self.availableLimit = balances.real.available_limit
+      self.minimumDeposit = +balances.real.minimum_deposit
+      self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
+      self.commission = balances.commission.withdrawable || 0
+    },
+
+    setRedeemBonusAmount: (amount = 0) => {
+      self.signUpBonusAmount = amount
+    },
+
+    setRedeemBonusModal: (value: boolean, releaseDocument?: string) => {
+      self.showRedeemBonusModal = value
+      self.releaseDocument = releaseDocument
+    },
+
+    setShowBonusModal: (value: boolean, releaseDocument?: string) => {
+      if (self.showBonusModal !== value) {
+        self.showBonusModal = value && !self.neverShowBonusModal
+        self.releaseDocument = releaseDocument
+      }
+    },
+
+    toggleNeverShowBonusModal: () => {
+      self.neverShowBonusModal = !self.neverShowBonusModal
+    },
+
+    clearCashierData: () => {
+      self.bonus = 0
+      self.totalBalance = 0
+      self.lockedAmount = 0
+      self.rewardPoints = 0
+      self.practiceChips = 0
+      self.availableLimit = 0
+      self.minimumDeposit = 0
+      self.isPracticeChipsClaimed = false
+      self.withdrawableAmount = 0
+      self.commission = 0
+      self.isLoading = false
+      self.isClaimingPracticeChips = false
+      self.isBalanceInitiallyFetched = false
+      self.showBonusModal = false
+      self.signUpBonusAmount = 0
+      self.signUpBonusType = ''
+      self.pendingBonuses = []
+      self.neverShowBonusModal = false
+    }
+  }))
+  .actions((self) => ({
+    getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false, showFailedError = true) {
+      try {
+        self.isLoading = true
+        self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
+        const payload = [
+          { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
+        ]
+        const data = yield Api.getCashierBalances(payload)
+        self.isLoading = false
+        self.isBalanceInitiallyFetched = true
+        if (data.msg.response) {
+          self.updateCashierDetails(data.msg.response.data)
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        }
+      } catch (error) {
+        self.isLoading = false
+        self.isBalanceInitiallyFetched = false
+        if (showFailedError) {
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getCashierBalancesFailed'
+          })
+        }
+        Sentry.log(`Get cashier balances failed: ${error}`)
+      }
+    }),
+
+    getPendingBonus: flow(function*(isInit = false, txnStatusType = 'pending', bonusType = 'all') {
+      try {
+        const payload = [
+          { key: 'bonus_type', value: bonusType },
+          { key: 'txn_status_type', value: txnStatusType }
+        ]
+        const { msg } = yield Api.getPendingBonus(payload)
+        if (msg) {
+          self.signUpBonusAmount = msg.signUpBonusAmount || 0
+          self.signUpBonusType = msg.signUpBonusType || ''
+          self.pendingBonuses = msg.pendingBonuses || []
+          self.totalBonusAmount = msg.totalBonusAmount || 0
+          const { releaseDocument = '' } = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
+          isInit && self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '')
+        }
+      } catch (error) {
+        Sentry.log(`Get bonus data failed: ${error}`)
+      }
+    })
+
+  }))
+  .actions((self) => ({
+
+    claimPracticeChips: flow(function* (screenId: string) {
+      try {
+        self.isClaimingPracticeChips = true
+        yield Api.claimPracticeChips()
+        self.rootStore.ToasterStore.showDialog({
+          id: screenId,
+          status: DIALOG_STATE.SUCCESS,
+          header: 'accountApi.practiceChipsClaimedHeader',
+          message: 'accountApi.practiceChipsClaimedMessage'
+        })
+        yield self.getCashierData(screenId)
+        self.isClaimingPracticeChips = false
+      } catch (error) {
+        Sentry.log(`Claim practice chips: ${error}`)
+        if (error.code === 422095) {
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            header: 'accountApi.practiceChipsAlreadyClaimedHeader',
+            message: 'accountApi.practiceChipsClaimedMessage',
+            note: 'accountApi.practiceChipsAlreadyClaimedMessage'
+          })
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
+        }
+        self.isClaimingPracticeChips = false
+      }
+    })
+
+  }))
+
+export type CashierStoreType = typeof CashierModel.Type;

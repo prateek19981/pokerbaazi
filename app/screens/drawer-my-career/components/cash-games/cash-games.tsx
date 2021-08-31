@@ -5,9 +5,10 @@ import { CardView, Filter, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-
 import { DIALOG_STATE } from '@constants'
+
 import { CircleProgress, HorizontalProgress, StackedProgress } from '../progress/progress'
+
 import { styles } from './cash-games-style'
 
 const ScreenId = 'MyCareer.CashGame'
@@ -17,18 +18,15 @@ const filters = [
   { name: '4 PLO', id: 2 },
   { name: '5 PLO', id: 17 }
 ]
+const gameType = 'cash'
+const miniGameType = ['0', '1', '2', '17']
 
 export const CashGames = observer(() => {
-  const rootStore = useStores()
-  const { getMyCareerStats, isStatsLoading, data, setFilter, filter } = rootStore.MyCareerStore
-  const { userId } = rootStore.AuthStore
-  const { showDialog } = rootStore.ToasterStore
+  const store = useStores()
 
-  const payload = {
-    gameType: 'cash',
-    userId: ['2053596'],
-    miniGameType: ['0', '1', '2', '17']
-  }
+  const { userId } = store.AuthStore
+  const { isStatsLoading, data, filter } = store.MyCareerStore
+
   const {
     vpip = 0,
     pfr = 0,
@@ -40,15 +38,18 @@ export const CashGames = observer(() => {
     foldToThreeBet = 0,
     cbet = 0,
     foldToCbet = 0
-  } = data?.[payload.gameType]?.[payload.userId[0]]?.[filter[ScreenId]] || {}
+  } = data?.[gameType]?.[userId]?.[filter[gameType]] || {}
 
   useEffect(() => {
-    setFilter(ScreenId, 0)
-    getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType)
+    store.MyCareerStore.setFilter(gameType, 0)
+    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+    return () => {
+      store.MyCareerStore.setStatsLoading(gameType, true)
+    }
   }, [])
 
   const openDialog = (header, message) => {
-    showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
+    store.ToasterStore.showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
   }
 
   const openVPIPModal = () => {
@@ -116,14 +117,14 @@ export const CashGames = observer(() => {
 
   return (
     <View style={styles.Container}>
-      {isStatsLoading[ScreenId] ? (
+      {isStatsLoading[gameType] ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
           <Filter
             filterKey={'id'}
-            selectedFilter={filter[ScreenId]}
-            onChange={(item) => { item && setFilter(ScreenId, item.id) }}
+            selectedFilter={filter[gameType]}
+            onChange={(item) => { item && store.MyCareerStore.setFilter(gameType, item.id) }}
             filterList={filters}
           />
           <View style={styles.Wrapper}>

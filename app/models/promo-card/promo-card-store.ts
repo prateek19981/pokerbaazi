@@ -1,13 +1,12 @@
 import { types, flow } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
+
 import { SNACKBAR_STATUS } from '@constants'
+import { Api, Sentry } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Sentry } from '@services'
 
-const couponTypeSortOrder = ['MY OFFER', 'FEATURED', 'SPECIAL', '']
-
-const PromoCardStore = types
-  .model('PromoCardStore', {})
+export const PromoCardModel = types
+  .model('PromoCardStore')
   .extend(withRootStore)
   .volatile(() => ({
     isPromoCodesLoading: true,
@@ -51,5 +50,3 @@ const PromoCardStore = types
     })
     return { getPromoCodes }
   })
-
-export default PromoCardStore

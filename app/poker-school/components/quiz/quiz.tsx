@@ -1,27 +1,19 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import {
-  Text,
-  View,
-} from 'react-native'
-import { QuizProps } from './quiz.props'
+import React, { memo } from 'react'
+import { Text, View } from 'react-native'
+
 import { CardView, CustomImage } from '@components'
+import { images } from '@utils'
+
+import { QuizProps } from './quiz.props'
 import { styles } from './quiz.style'
 
 export const Quiz: React.FunctionComponent<QuizProps> = memo((props: QuizProps) => {
-  const {
-    title,
-    question,
-    time,
-    quizStatus,
-    onPress,
-    tileStyle
-  } = props
+  const { title, question, quizStatus, onPress, tileStyle } = props
 
   return (
     <CardView style={[styles.QuizContainer, tileStyle]} onPress={onPress} isTouchable={true} >
       <View style={styles.InnerContainer}>
-        <CustomImage source={require('../../screens/school-home/assets/quiz.png')}
-          style={styles.Image} />
+        <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} />
         <View style={styles.DetailContainer}>
           <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
           <Text style={styles.QuestionCount}>{question} Questions</Text>

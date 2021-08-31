@@ -28,12 +28,12 @@ export const styles = StyleSheet.create({
   AddCashButton: {
     borderRadius: 20,
     backgroundColor: colors.palette.blue99F,
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
     marginRight: 5,
     paddingHorizontal: 5,
-    minWidth: 60,
+    width: 70,
     height: 26
   } as ViewStyle,
 
@@ -41,10 +41,11 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: colors.palette.blue99F,
     alignItems: 'center',
+    justifyContent: 'space-between',
     flexDirection: 'row',
     marginRight: 5,
     paddingEnd: 5,
-    minWidth: 70,
+    width: 85,
   } as ViewStyle,
 
   ChipIcon: {

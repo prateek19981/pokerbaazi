@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    // height: '100%',
-    // paddingBottom: 15,
+    paddingHorizontal: 16,
+    paddingTop: 22,
   } as ViewStyle,
 
   TopInnerContainer: {
@@ -142,23 +142,339 @@ export const styles = StyleSheet.create({
     height: 150,
     // width: 375,
     resizeMode: 'cover',
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   } as ImageStyle,
 
   MH10: {
-    marginHorizontal: 10
+    marginHorizontal: 10,
   },
 
   RakeBack: {
     height: 24,
-    width: 24
+    width: 24,
   } as ImageStyle,
 
   WorkingText: {
     fontSize: 10,
     textAlign: 'right',
     color: colors.palette.white,
-    padding: 8
-  }
+    padding: 8,
+  },
 
+  HowItWorksContainer: {
+    marginBottom: 24,
+  },
+
+  HowItWorksHeading: {
+    fontSize: 18,
+    fontFamily: fonts.semibold,
+    marginBottom: 8,
+    marginLeft: 4,
+  },
+
+  HowItWorksSubHeading: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey6C,
+    marginBottom: 18,
+    marginLeft: 4,
+  },
+
+  HowItWorksBonusBlock: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 24,
+    width: '100%',
+  },
+
+  HowItWorksBonusImage: { width: 72, height: 56, marginRight: 16 },
+
+  HowItWorksText: {
+    fontSize: 12,
+    color: colors.palette.grey6C,
+    width: '100%',
+  },
+
+  HowItWorksSubText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    width: Device.screenWidth - 128,
+  },
+
+  HowItWorksFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+    width: 200,
+  },
+
+  HowItWorksButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.blue67,
+    width: 96,
+    height: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+  },
+
+  HowItWorksButtonText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue67,
+  },
+
+  MoreFriendsBanner: {
+    height: 176,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+  },
+
+  BannerImage: {
+    width: 160,
+    height: 200,
+  },
+
+  MoreFriendsText: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.palette.black110,
+  },
+
+  NoFriendsInvitedText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.black110,
+  },
+
+  MT6: {
+    marginTop: 6,
+  },
+
+  MB6: {
+    marginBottom: 6,
+  },
+
+  BonusBlock: {
+    paddingHorizontal: 9,
+    paddingBottom: 10,
+  },
+
+  Separator: {
+    position: 'absolute',
+    top: 27,
+    left: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyC4,
+    height: 1,
+    width: Device.screenWidth - 142,
+    borderStyle: 'dashed',
+  },
+
+  JourneySectionBlock: {
+    alignItems: 'center',
+    marginVertical: 12
+  },
+
+  JourneySectionText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.gray8C,
+    marginTop: 6,
+  },
+
+  JourneySectionAmount: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    marginLeft: 4,
+    marginTop: 1,
+  },
+
+  BonusImage: {
+    width: 40,
+    height: 40,
+  },
+
+  Row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  MoneyImage: {
+    width: 16,
+    height: 16,
+  },
+
+  ProgressBarContainer: {
+    width: '100%',
+    height: 1.8,
+    backgroundColor: colors.palette.greyE8,
+  },
+
+  ProgressBar: {
+    position: 'absolute',
+    backgroundColor: colors.palette.green4D,
+    height: 1.8,
+  },
+
+  MilestoneInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+
+  MilestoneHeadingText: {
+    color: colors.palette.green4D,
+    fontSize: 11,
+    fontFamily: fonts.medium,
+  },
+
+  MilestoneAmount: {
+    color: colors.palette.blackFF,
+    fontSize: 11,
+    fontFamily: fonts.medium,
+  },
+
+  MilestoneText: {
+    color: colors.palette.black5F,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+  },
+
+  Button: {
+    marginVertical: 16,
+  },
+
+  ButtonText: {
+    fontSize: 14,
+    color: colors.palette.white,
+  },
+
+  WithdrawNowButton: {
+    flex: 1,
+    backgroundColor: colors.palette.cyan0F,
+    marginRight: 7,
+  },
+
+  BonusEarnedHeaderText: {
+    color: colors.palette.gray8C,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    marginBottom: 5,
+  },
+
+  BonusEarnedSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    height: 72,
+    marginBottom: 24,
+  },
+
+  BonusEarnedBlock: {
+    alignItems: 'center',
+  },
+
+  BonusEarnedText: {
+    fontSize: 13,
+    // fontSize: 9,
+    fontFamily: fonts.regular,
+    color: colors.palette.gray8C,
+  },
+
+  BonusEarnedLink: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue67,
+    textDecorationLine: 'underline',
+    textDecorationColor: colors.palette.blue67,
+    marginTop: 3,
+  },
+
+  ModalIcon: {
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    zIndex: 1,
+  } as ViewStyle,
+
+  InviteBanner: {
+    height: 152,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+  },
+
+  InviteBannerImage: {
+    width: 136,
+    height: 136,
+    top: 20,
+  },
+
+  InviteFriendBannerText: {
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    color: colors.palette.white,
+    textAlign: 'center',
+  },
+
+  InviteFriendSection: {
+    paddingHorizontal: 9,
+    paddingBottom: 10,
+  },
+
+  InviteFriendValueText: {
+    marginLeft: 0,
+  },
+
+  equals: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67,
+    marginHorizontal: 6
+  },
+
+  NudgeButton: {
+    flex: 1,
+    backgroundColor: colors.palette.green800,
+    height: 40,
+    width: Device.screenWidth / 2.20,
+    textAlign: "center",
+    alignSelf: "center"
+  },
+
+  FriendsEarningBanner: {
+    width: '100%',
+    height: 152,
+    marginBottom: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingHorizontal: 16,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+  },
+
+  ViewAllBannerButton: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    margin: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 5,
+    paddingLeft: 20
+  },
+
+  ViewAllButtonText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    marginRight: 8
+  },
 })

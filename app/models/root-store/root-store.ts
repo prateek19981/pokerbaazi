@@ -1,4 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
+
+import { Device, getActiveRouteName, trackScreenView } from '@utils'
+
 import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
@@ -12,50 +15,31 @@ import { HomePrivateGamesModel } from '../home-private-games/home-private-games'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
-import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { BaaziRewardsModel } from '../baazi-rewards'
-import { BaaziRewardsData } from '../baazi-rewards/baazi-rewards-data'
 import { BalanceModel } from '../balance'
-import { BalanceStoreData } from '../balance/balance-data'
 import { CashierModel } from '../cashier'
-import { CashierData } from '../cashier/cashier-data'
 import { DashboardModel } from '../dashboard'
-import { DashboardStoreData } from '../dashboard/dashboard-store-data'
 import { GamingHistoryModel } from '../gaming-history'
-import { GamingHistoryData } from '../gaming-history/gaming-history-data'
 import { LockedAmountModel } from '../locked-amount'
-import { LockedAmountStoreData } from '../locked-amount/locked-amount-store-data'
 import { MyRewardsModel } from '../my-rewards'
-import { PaymentModel } from '../payment'
-import { PaymentStoreData } from '../payment/payment-store-data'
+import { PaymentModel, PaymentData } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
-import { PokerInsuranceData, PromoCardStoreData, UserStoreData } from '../user/user-data'
 import { PromoCardModel } from '../promo-card'
-import { ResponsibleGamingModel } from '../responsible-gaming'
-import { ResponsibleGamingStoreData } from '../responsible-gaming/responsible-gaming-store-data'
-import { StaticModel } from '../static'
-import { StaticStoreData } from '../static/static-store-data'
+import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
+import { StaticDataModel } from '../static'
 import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
-import { UserModel } from '../user'
-import { WalletTransactionModel } from '../wallet-transaction'
-import { LeaderboardModel } from '../leaderboard'
-import { ReferralModel } from '../referral'
-import { WalletTransactionStoreData } from '../wallet-transaction/wallet-transaction-data'
-import { LeaderboardStoreData } from '../leaderboard/leaderboard-data'
-import { WithdrawModel } from '../withdraw'
-import { WithdrawData } from '../withdraw/withdraw-data'
+import { UserModel, UserStoreData } from '../user'
+import { WalletTransactionModel, WalletTransactionStoreData } from '../wallet-transaction'
+import { LeaderboardModel, LeaderboardStoreData } from '../leaderboard'
+import { ReferralModel, ReferralData } from '../referral'
+import { WithdrawModel, WithdrawData } from '../withdraw'
 import { ToasterStore } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
-import { ChangePasswordData } from '../change-password/change-password-data'
-import { ReferralData } from '../referral/referral-data'
 import { UserNotificationsModel } from '../user-notifications'
-import { UserNotificationsData } from '../user-notifications/user-notifications-data'
-import { UserTicketsStore } from '../user-tickets'
-import { TicketsData } from '../user-tickets/user-tickets-data-store'
-import { WinnersModel } from '../winners'
-import { MyCareerModel, MyCareerData } from '../my-career'
-import { WinnersData } from '../winners/winners-data'
-import { TwoFactorStore } from '../two-factor'
+import { UserTicketsModel } from '../user-tickets'
+import { WinnersModel, WinnersData } from '../winners'
+import { MyCareerModel } from '../my-career'
+import { TwoFactorVerificationModel } from '../two-factor-verification'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
 import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config/app-static-config-store'
 import { AppBannersModel } from '../app-banners/app-banners-store'
@@ -63,9 +47,9 @@ import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-s
 import { AudioPlayerModel } from '../audio-player/audio-player'
 import { OtpModel } from '../otp'
 import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
-import { RedeemGiftCard } from '../redeem-gift-card/redeem-gift-card-store'
-import { SchoolRootStoreModel } from '../../poker-school/models/school-root-store'
-import { FantasyGameStore } from '../fantasy-game-store'
+import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
+import { PokerSchoolModel } from '../poker-school/poker-school-store'
+import { FantasyGameModel } from '../fantasy-game-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -85,40 +69,42 @@ const rootStoreProps = {
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
 
-  BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
-  BalanceStore: types.optional(BalanceModel, BalanceStoreData),
-  CashierStore: types.optional(CashierModel, CashierData),
-  DashboardStore: types.optional(DashboardModel, DashboardStoreData),
-  GamingHistoryStore: types.optional(GamingHistoryModel, GamingHistoryData),
-  LockedAmountStore: types.optional(LockedAmountModel, LockedAmountStoreData),
-  MyRewardStore: types.optional(MyRewardsModel, {}),
-  PaymentStore: types.optional(PaymentModel, PaymentStoreData),
-  PokerInsuranceStore: types.optional(PokerInsuranceModel, PokerInsuranceData),
-  PromoCardStore: types.optional(PromoCardModel, PromoCardStoreData),
-  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingStoreData),
-  StaticStore: types.optional(StaticModel, StaticStoreData),
-  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
-  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
-  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
-  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
-  ReferralStore: types.optional(ReferralModel, ReferralData),
-  WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeTourneysList: types.optional(HomeTourneyListModel, {}),
-  ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
-  UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
-  UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
-  WinnersStore: types.optional(WinnersModel, WinnersData),
-  MyCareerStore: types.optional(MyCareerModel, MyCareerData),
-  TwoStepStatusStore: types.optional(TwoFactorStore, {}),
+  MyRewardStore: types.optional(MyRewardsModel, {}),
+
+  UserNotificationsStore: types.optional(UserNotificationsModel, {}),
+  UserTicketsStore: types.optional(UserTicketsModel, {}),
+  TwoFactorVerificationStore: types.optional(TwoFactorVerificationModel, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
   OtpStore: types.optional(OtpModel, {}),
   TdsCertificateStore: types.optional(TdsCertificateModel, {}),
-  RedeemGiftCardStore: types.optional(RedeemGiftCard, {}),
-  SchoolRootStore: types.optional(SchoolRootStoreModel, {}),
-  FantasyGameStore: types.optional(FantasyGameStore, {})
+  RedeemGiftCardStore: types.optional(RedeemGiftCardModel, {}),
+  PokerSchoolStore: types.optional(PokerSchoolModel, {}),
+  FantasyGameStore: types.optional(FantasyGameModel, {}),
+  BaaziRewardStore: types.optional(BaaziRewardsModel, {}),
+  BalanceStore: types.optional(BalanceModel, {}),
+  CashierStore: types.optional(CashierModel, {}),
+  DashboardStore: types.optional(DashboardModel, {}),
+  GamingHistoryStore: types.optional(GamingHistoryModel, {}),
+  LockedAmountStore: types.optional(LockedAmountModel, {}),
+  PokerInsuranceStore: types.optional(PokerInsuranceModel, {}),
+  PromoCardStore: types.optional(PromoCardModel, {}),
+  StaticStore: types.optional(StaticDataModel, {}),
+  ChangePasswordStore: types.optional(ChangePasswordModel, {}),
+  MyCareerStore: types.optional(MyCareerModel, {}),
+
+  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
+  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
+  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
+  ReferralStore: types.optional(ReferralModel, ReferralData),
+  WithDrawStore: types.optional(WithdrawModel, WithdrawData),
+  WinnersStore: types.optional(WinnersModel, WinnersData),
+  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
+  PaymentStore: types.optional(PaymentModel, PaymentData)
+  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
 }
 
 const rootStoreVolatileProps = () => ({

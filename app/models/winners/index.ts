@@ -1,4 +1,2 @@
-import WinnersModel from './winners-store'
-
-export { WinnersModel }
-export type WinnersStoreType = typeof WinnersModel.Type;
+export * from './winners-store'
+export * from './winners-data'

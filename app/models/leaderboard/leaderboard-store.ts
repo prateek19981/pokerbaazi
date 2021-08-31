@@ -1,11 +1,12 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Sentry } from '@services'
+import { SNACKBAR_STATUS } from '@constants'
 
-import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { Api } from '../../services/account-api/network/api'
-import { LeaderboardGameType } from './constant'
 import { withRootStore } from '../../models/extensions/with-root-store'
+
+import { LeaderboardGameType } from './constant'
 
 const LeaderboardUserListTypes = types
   .model('LeaderboardHeaderTypes', {
@@ -33,7 +34,7 @@ const LeaderboardTopsUserTypes = types.model('LeaderboardTopsUserTypes', {
   rank3: types.optional(LeaderboardUserListTypes, {}),
 })
 
-const LeaderboardHeader = types
+export const LeaderboardModel = types
   .model('Leaderboard', {
     selectedIndex: types.number,
     leaderboardUserList: types.array(LeaderboardUserListTypes),
@@ -296,4 +297,4 @@ const LeaderboardHeader = types
 
   })
 
-export default LeaderboardHeader
+export type LeaderboardStoreType = typeof LeaderboardModel.Type;

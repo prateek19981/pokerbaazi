@@ -1,9 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
+
+import { Api } from '@services'
+import { SNACKBAR_STATUS } from '@constants'
+import { translate } from '@translate'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-export const RedeemGiftCard = types
-  .model('RedeemGiftCard').extend(withRootStore)
+export const RedeemGiftCardModel = types
+  .model('RedeemGiftCard')
+  .extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
     isCodeVerified: false,
@@ -42,12 +47,11 @@ export const RedeemGiftCard = types
         self.isLoading = false
         self.isCodeVerified = false
         if (error.code === 422104) {
-          // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: `Resident of ${error.message} are restricted to make deposits` })
           self.redeemCardErrorMsg = `Resident of ${error.message} are restricted to make deposits`
         } else if (error?.code === 422127) {
-          // const msg = error?.message || 'Invalid gift card code'
-          // self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: msg })
           self.redeemCardErrorMsg = error?.message || 'Invalid gift card code'
+        } else {
+          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: translate('accountApi.redeemGiftCardFailed') })
         }
       }
       self.isLoading = false

@@ -22,24 +22,17 @@ const filters = [
   { name: '4 PLO', id: 2 },
   { name: '5 PLO', id: 17 }
 ]
+const gameType = 'tournament'
+const miniGameType = ['0', '1', '2', '17']
 
 export const Tournaments = observer(() => {
-  const rootStore = useStores()
-  const { userData, fetchUserDetails, isLoading } = rootStore.WinnersStore
-  const { userId } = rootStore.AuthStore
-  const { getMyCareerStats, isStatsLoading, data, setFilter, filter } = rootStore.MyCareerStore
-  const { showDialog } = rootStore.ToasterStore
-  const {
-    totalWinnings,
-    tournamentsWon,
-    tournamentsCashed,
-    tournamentsPlayed,
-  } = userData
-  const payload = {
-    gameType: 'tournament',
-    userId: [userId],
-    miniGameType: ['0', '1', '2', '17']
-  }
+  const store = useStores()
+
+  const { userId } = store.AuthStore
+  const { userData, isLoading } = store.WinnersStore
+  const { isStatsLoading, data, filter } = store.MyCareerStore
+  const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed } = userData
+
   const {
     vpip = 0,
     pfr = 0,
@@ -51,18 +44,21 @@ export const Tournaments = observer(() => {
     foldToThreeBet = 0,
     cbet = 0,
     foldToCbet = 0
-  } = data?.[payload.gameType]?.[payload.userId[0]]?.[filter[ScreenId]] || {}
+  } = data?.[gameType]?.[userId]?.[filter[gameType]] || {}
 
   useEffect(() => {
     (async () => {
-      setFilter(ScreenId, 0)
-      await getMyCareerStats(ScreenId, payload.gameType, payload.userId, payload.miniGameType)
-      await fetchUserDetails(ScreenId, userId)
+      await store.MyCareerStore.setFilter(gameType, 0)
+      await store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      await store.WinnersStore.fetchUserDetails(ScreenId, userId)
     })()
+    return () => {
+      store.MyCareerStore.setStatsLoading(gameType, true)
+    }
   }, [])
 
   const openDialog = (header, message) => {
-    showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
+    store.ToasterStore.showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
   }
 
   const openVPIPModal = () => {
@@ -141,14 +137,14 @@ export const Tournaments = observer(() => {
 
   return (
     <View style={styles.Container}>
-      {(isStatsLoading[ScreenId] || isLoading) ? (
+      {(isStatsLoading[gameType] || isLoading) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
           <Filter
             filterKey={'id'}
-            selectedFilter={filter[ScreenId]}
-            onChange={(item) => { item && setFilter(ScreenId, item.id) }}
+            selectedFilter={filter[gameType]}
+            onChange={(item) => { item && store.MyCareerStore.setFilter(gameType, item.id) }}
             filterList={filters}
           />
           <ScrollView contentContainerStyle={styles.scroll}>

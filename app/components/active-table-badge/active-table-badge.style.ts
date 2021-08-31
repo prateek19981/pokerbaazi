@@ -1,6 +1,6 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   OpenTable: {

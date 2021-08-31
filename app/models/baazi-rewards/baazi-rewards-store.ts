@@ -1,33 +1,26 @@
 import { types, flow } from 'mobx-state-tree'
 
-import AllTickets from './baazi-rewards/all-tickets'
-
-import { Api } from '../../services/account-api/network/api'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, Api } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const BaaziRewardsStore = types
-  .model('BaaziRewardsStore', {
-    allTickets: types.array(AllTickets),
-    rewardPoints: types.string,
-  }).extend(withRootStore)
+export const BaaziRewardsModel = types
+  .model('BaaziRewards').extend(withRootStore)
   .volatile(() => ({
+    allTickets: [],
+    rewardPoints: '',
     isLoading: false,
   }))
-  .actions((self) => {
-    const updateBaaziRewards = (data) => {
-      self.allTickets = data.allTickets
-      self.rewardPoints = data.rewardPoints
-    }
-
-    const getBaaziRewards = flow(function* (screenId: string) {
+  .actions((self) => ({
+    getBaaziRewards: flow(function* (screenId: string) {
       try {
         self.isLoading = true
         const data = yield Api.getBaaziRewards()
         self.isLoading = false
         if (data.msg) {
-          updateBaaziRewards(data.msg)
+          self.allTickets = data.msg.allTickets
+          self.rewardPoints = data.msg.rewardPoints
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBaaziRewardsFailed' })
         }
@@ -37,8 +30,6 @@ const BaaziRewardsStore = types
         Sentry.log(`Get baazi rewards failed: ${error}`)
       }
     })
+  }))
 
-    return { updateBaaziRewards, getBaaziRewards }
-  })
-
-export default BaaziRewardsStore
+export type BaaziRewardsStoreType = typeof BaaziRewardsModel.Type;

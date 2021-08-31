@@ -1,7 +1,7 @@
 import React, { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { FlexStyle, I18nManager, Modal, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TooltipProps } from './tooltip.props'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 import { styles } from './tooltip.style'
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
 import { colors } from '@theme'

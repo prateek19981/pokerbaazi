@@ -1,4 +1,2 @@
-import ResponsibleGamingModel from './responsible-gaming-store'
-
-export { ResponsibleGamingModel }
-export type ResponsibleGamingStoreType = typeof ResponsibleGamingModel.Type;
+export * from './responsible-gaming-store'
+export * from './responsible-gaming-data'

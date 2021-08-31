@@ -155,6 +155,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           progress: Math.round(info.progress * 100)
         }))
 
+        RNBootSplash.show().then(() => {})
         await update.install()
         Animated.timing(timeline, {
           toValue: STEPS.PROGRESS_END,
@@ -255,7 +256,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const renderChangeLogItem = useCallback(({ item, index = 0 }) => {
     return (
       <>
-        <Text style={styles.TextVersion}>Version {item.version}</Text>
+        <Text style={styles.TextVersion}>Version {item.version?.split('+')[0] || ''}</Text>
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
@@ -269,11 +270,11 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const renderEmptyChangeLogItem = useMemo(() => {
     if (info) {
-      const vesionData = {
+      const versionData = {
         version: info.version,
         changes: ['Bug fixes and improvements']
       }
-      return renderChangeLogItem({ item: vesionData })
+      return renderChangeLogItem({ item: versionData })
     }
     return null
   }, [info])

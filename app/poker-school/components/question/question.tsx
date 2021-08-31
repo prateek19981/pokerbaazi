@@ -1,16 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, Text, Image } from 'react-native'
-import YoutubePlayer from 'react-native-youtube-iframe'
 import { useNavigation } from '@react-navigation/core'
 
-import { colors, Icon } from '@theme'
+import { Button, CardView, LottieView, CustomYoutubeIframe } from '@components'
 import { Device, isEmpty } from '@utils'
-import { Button, CardView, LottieView } from '@components'
+import { colors, Icon } from '@theme'
+import { StatusType } from '@constants'
 
 import { styles } from './question.styles'
 import CorrectAnswer from './assets/correct-answer.json'
 import InCorrectAnswer from './assets/incorrect-answer.json'
-import { StatusType } from '../../models/school-home-store/school-home-store'
 
 interface QuestionProps {
   currentQuestion: any
@@ -213,7 +212,7 @@ export const Question: React.FunctionComponent<QuestionProps> = props => {
         </View>
         <View style={styles.ImageContainer}>
           {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
-            : currentQuestion.video ? <YoutubePlayer
+            : currentQuestion.video ? <CustomYoutubeIframe
               height={Device.verticalScale(130)}
               play={false}
               videoId={currentQuestion.video}

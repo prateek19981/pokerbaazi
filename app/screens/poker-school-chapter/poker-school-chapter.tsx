@@ -1,0 +1,70 @@
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { Alert, View, Text, ScrollView } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { LoadProgress, ScreenHeader } from '@components'
+import { colors } from '@theme'
+import { useStores } from '@models'
+
+import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapter-navigator'
+import { PromotionalCard } from '../../poker-school/components'
+
+import { styles } from './poker-school-chapter.style'
+
+export interface SchoolChapterProps {
+  route: {
+    params: {
+      chapterId: string
+    }
+  }
+}
+
+const screenId = 'PokerSchoolChapter'
+
+export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observer(({ route }) => {
+  const store = useStores()
+  const [isLoading, setIsLoading] = useState(true)
+
+  const chapterId = route.params.chapterId
+
+  const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
+  const { homeBanners } = store.PokerSchoolStore.Home
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await fetchChapterDetails(screenId, chapterId)
+      setIsLoading(false)
+    })()
+  }, [])
+
+  return (
+    <View style={styles.MainContainer}>
+      <ScreenHeader containerStyle={styles.HeaderContainer}
+        titleColor={colors.palette.black}
+        backButtonColor={colors.palette.black}
+        title={chapterDetails.name}
+        barStyle={'dark-content'}
+        backgroundColor={colors.palette.white} />
+      {
+        isLoading
+          ? <LoadProgress/>
+          : <ScrollView style={styles.Container}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={styles.Tag}>{chapterDetails.gameType}</Text>
+              <Text style={styles.Tag}>{chapterDetails.audience}</Text>
+              <View style={{ flex: 1 }} />
+            </View>
+            <Text numberOfLines={2} style={styles.Title}>{chapterDetails.description}</Text>
+            <View style={{ height: 430 }}>
+              <PokerSchoolChapterNavigator />
+            </View>
+            <View style={{ marginTop: 24 }}>
+              <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')}/>
+            </View>
+          </ScrollView>
+      }
+    </View>
+
+  )
+})

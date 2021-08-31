@@ -1,33 +1,22 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, StatusBar, View } from 'react-native'
+import { Text, StatusBar, View, Animated, Easing } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal } from '@components'
+import { Device, images } from '@utils'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
+import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
-import {
-  SchoolHome,
-  SchoolCourses,
-  SchoolIndividualCourse,
-  SchoolChapter,
-  SchoolLessonPlayer,
-  SchoolFreeLessons,
-  SchoolFeeds,
-  Questionnaire,
-  Score,
-  SchoolQuiz,
-} from '../../poker-school/screens'
 import {
   AppDebug,
   BrowserView,
@@ -120,7 +109,17 @@ import {
   CashierGiftCard,
   CashierGiftCardStatus,
   PanVerifySuccessBonus,
-  FantasyGameView
+  FantasyGameView,
+  PokerSchoolHome,
+  PokerSchoolCourses,
+  PokerSchoolIndividualCourse,
+  PokerSchoolChapter,
+  PokerSchoolVideoPlayer,
+  PokerSchoolFreeLessons,
+  PokerSchoolFeeds,
+  PokerSchoolQuestionnaire,
+  PokerSchoolScores,
+  PokerSchoolQuiz,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -139,6 +138,63 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
+  const shineAnim1 = useRef(new Animated.Value(-16))
+
+  const handleAnimation = (animation, value = 25, timing = 400): Animated.CompositeAnimation => {
+    return Animated.timing(animation.current, {
+      duration: timing,
+      toValue: value,
+      useNativeDriver: true,
+      easing: Easing.ease,
+    })
+  }
+
+  const animationSequence = () => {
+    return [
+      handleAnimation(shineAnim1),
+      handleAnimation(shineAnim1, -16, 0),
+      handleAnimation(shineAnim1),
+      handleAnimation(shineAnim1, -16, 0),
+    ]
+  }
+
+  const startShineAnim = () => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.delay(1000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+        ...animationSequence(),
+
+        Animated.delay(2000),
+      ]),
+    ).start()
+  }
+
+  useEffect(() => {
+    startShineAnim()
+  }, [])
+
+  const getRewardsIcon = (focused) => {
+    return (
+      <>
+        <CustomImage source={images['image_reward_icon']} width={22} height={22} />
+        {!focused ? (
+          <>
+            <View style={styles.iconBrightness}/>
+            <Animated.View
+              style={[styles.rewardIcon, { transform: [{ translateX: shineAnim1.current }, { rotate: '-45deg' }] }]}
+            />
+          </>
+        ) : null}
+      </>
+    )
+  }
+
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -146,12 +202,17 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
         : styles.tabBarOptions.tabBarInactiveTintColor
     })
 
-    const getTabIcon = (focused) => {
+    const getTabIcon = focused => {
       switch (icon) {
         case 'footer-rewards':
-          return <View>{focused ? <FooterRewardsActive width={20} height={20} /> : <IconFooter icon={icon} active={focused}/>}<RewardsBadge width={16} height={8} style={styles.rewardsTab}/></View>
+          return <View>{focused ? <FooterRewardsActive width={20} height={20} />
+            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
+            height={8}
+            style={styles.rewardsTab} /></View>
+        case 'footer-refer':
+          return <View>{getRewardsIcon(focused)}</View>
         default:
-          return <IconFooter icon={icon} active={focused}/>
+          return <IconFooter icon={icon} active={focused} />
       }
     }
 
@@ -168,7 +229,11 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (
-        <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+        <LobbyTabs.Screen
+          name="Referral"
+          component={Referral}
+          options={getTabOptions('footer-refer', 'Invite & Earn')}
+        />
       )}
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
@@ -187,11 +252,9 @@ const LobbySchoolTabsNavigator = observer((props) => {
 
     const getTabIcon = (focused) => {
       switch (icon) {
-        case 'footer-rewards':
-          return <View>{focused ? <FooterRewardsActive width={20} height={20} />
-            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
-            height={8}
-            style={styles.rewardsTab} /></View>
+        case 'footer-courses':
+          return <View>{focused ? <FooterCoursesActive width={20} height={20} />
+            : <IconFooter icon={icon} active={focused} />}</View>
         default:
           return <IconFooter icon={icon} active={focused} />
       }
@@ -205,14 +268,10 @@ const LobbySchoolTabsNavigator = observer((props) => {
   }, [])
 
   return (
-    <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions}
-      safeAreaInsets={styles.safeAreaInsets}
-      backBehavior={'history'}>
-      <LobbySchoolTabs.Screen name='Home' component={SchoolHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbySchoolTabs.Screen name='Courses'
-        component={SchoolCourses}
-        options={getTabOptions('footer-winners', 'Courses')} />
-      <LobbySchoolTabs.Screen name='Feeds' component={SchoolFeeds} options={getTabOptions('footer-more', 'Feeds')} />
+    <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
+      <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -357,16 +416,14 @@ const LobbySchoolStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="DrawerAccountSecurity" component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='SchoolIndividualCourse'
-          component={SchoolIndividualCourse}
-          options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolChapter' component={SchoolChapter} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolLessonPlayer' component={SchoolLessonPlayer} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolFreeLessons' component={SchoolFreeLessons} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='Questionnaire' component={Questionnaire} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='Score' component={Score} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='SchoolQuiz' component={SchoolQuiz} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolIndividualCourse' component={PokerSchoolIndividualCourse} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolChapter' component={PokerSchoolChapter} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolVideoPlayer' component={PokerSchoolVideoPlayer} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolFreeLessons' component={PokerSchoolFreeLessons} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolQuestionnaire' component={PokerSchoolQuestionnaire} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolScores' component={PokerSchoolScores} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolQuiz' component={PokerSchoolQuiz} options={styles.mainScreenConfig} />
       </LobbySchoolStack.Navigator>
     </>
   )

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { styles } from './cashier-gift-card-status.styles'
 import { CustomSafeAreaView, GenericErrorLottie, ScreenHeader } from '@components'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 enum Title {
   success = 'Success',

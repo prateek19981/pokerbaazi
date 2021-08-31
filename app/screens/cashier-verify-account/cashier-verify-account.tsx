@@ -29,6 +29,7 @@ const screenId = 'VerifyAccount'
 const OTP_PAYLOAD = { 'send_to': 'email', 'send_for': 'email-verify' }
 
 export interface CashierVerifyAccountScreenProps {
+  route?: any
 }
 
 export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountScreenProps> = observer(() => {
@@ -38,7 +39,6 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
-
   const {
     personalInformation,
     getProfileDetails,

@@ -1,33 +1,35 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
-import { KeyboardAvoidingView, LogBox, View, StatusBar } from 'react-native'
-import ProgressWebView from 'react-native-progress-webview'
+import React, { useEffect, useState } from 'react'
+import { KeyboardAvoidingView, LogBox, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CustomSafeAreaView, LottieView } from '@components'
-import { styles } from './fantasy-game-view.styles'
+import ProgressWebView from 'react-native-progress-webview'
+
+import { CustomSafeAreaView, LottieView, StatusBar } from '@components'
 import { Device } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
+
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
+
+import { styles } from './fantasy-game-view.styles'
 
 interface FantasyGameViewProps {
   route?: any
 }
+const screenId = 'FantasyGameView'
 
-export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({ route }) => {
-  const rootStore = useStores()
-  const { FantasyGameStore: { getGameUrl } } = rootStore
-  const [uri, setUri] = useState('')
+export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = () => {
+  const store = useStores()
+
   const [loading, setLoading] = useState(false)
 
-  const { personalInformation } = rootStore.UserStore
+  const { gameUrl } = store.FantasyGameStore
+  const { personalInformation } = store.UserStore
   const { firstName = '' } = personalInformation
 
   useEffect(() => {
     (async () => {
       setLoading(true)
-      const gameUrl = await getGameUrl()
-      setUri(gameUrl)
+      await store.FantasyGameStore.fetchGameUrl(screenId)
     })()
   }, [])
 
@@ -79,14 +81,14 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ({
     }
   }
 
-  return uri ? (
+  return gameUrl ? (
     <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
       <CustomSafeAreaView style={[styles.StatusBarContainer, Device.isAndroid && { paddingTop: StatusBar.currentHeight }]} edges={['top']}>
         <StatusBar barStyle='light-content'/>
       </CustomSafeAreaView>
       <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ProgressWebView
-          source={{ uri }}
+          source={{ gameUrl }}
           javaScriptEnabled={true}
           domStorageEnabled={true}
           startInLoadingState={true}

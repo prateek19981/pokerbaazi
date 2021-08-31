@@ -8,7 +8,7 @@ export class GetReferralCode implements BaseApiHandler {
    * @param params
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_REFERRALCODE, {
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_REFERRALCODE_V2, {
       transformResponse: this.transformResponse
     })
 
@@ -22,13 +22,20 @@ export class GetReferralCode implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { data = [] } = response
-
+    const { data = {} } = response
     const referralCodeData = {
       referralCode: data.referal_code,
       friendsInvited: data.friends_invited,
-      rackBackEarned: data.rackback_earned,
-      moreToEarn: data.more_to_earn
+      invitationsLeft: data.invitations_left,
+      bonusLeft: data.bonus_left,
+      bonusEarned: data.bonus_earned,
+      bonusBreakup: data.bonus_breakup.filter(i => i.activity_key !== 'recurrence_deposit').map(item => ({
+        activityKey: item.activity_key,
+        activityDesc: item.activity_desc,
+        bonusEarned: item.bonus_earned,
+        coinType: item.coin_type
+      })),
+      rafStatus: data.raf_status
     }
 
     return { referralCodeData }

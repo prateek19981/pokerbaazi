@@ -277,5 +277,3 @@ initializeTable()
 AccessibilityInfo.addEventListener('screenReaderChanged', handleScreenReaderChanged)
 
 Dimensions.addEventListener('change', updateConstants)
-
-export default Device

@@ -1,37 +1,31 @@
-import React, { useState } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { colors, Icon } from '@theme'
+import React, { memo } from 'react'
+import { FlatList } from 'react-native'
+import { colors } from '@theme'
 import { styles } from './bottom-list-modal.styles'
-import { CustomImage, SwipeModal } from '@components'
+import { SwipeModal } from '@components'
 import { Quiz } from '../quiz/quiz'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 
 interface BottomListProps {
   list: any
   visible: boolean
-  toggleModal: () => void
+  onHideModal: () => void
+  nextScreen: (val) => void
 }
 
-export const BottomListModal: React.FunctionComponent<BottomListProps> = props => {
+export const BottomListModal: React.FunctionComponent<BottomListProps> = memo((props) => {
 
   const rootStore = useStores()
-  const { getQuizStatus, userResponses } = rootStore.SchoolRootStore.SchoolQuizStore
-  const { list, visible, toggleModal } = props
-
-  const navigation = useNavigation()
+  const { getQuizStatus } = rootStore.PokerSchoolStore.Quiz
+  const { list, visible, onHideModal, nextScreen } = props
 
   const onModalHide = () => {
-    toggleModal()
+    onHideModal()
   }
 
-  const quizNavigationHandler = (quizId) => {
-    // toggleModal()
-    if (userResponses[quizId]?.status === 'completed') {
-      navigation.navigate('Score', { goBackRoute: 'SchoolHome', quizId })
-    } else {
-      navigation.navigate('Questionnaire', { goBackRoute: 'Score', quizId })
-    }
+  const navigationHandler = (quizId) => {
+    nextScreen(quizId)
+    onModalHide()
   }
 
   const renderItem = ({ item }) => {
@@ -41,7 +35,7 @@ export const BottomListModal: React.FunctionComponent<BottomListProps> = props =
         question={item.questionCount}
         quizStatus={getQuizStatus(item.quizId)}
         key={item.quizId}
-        onPress = {() => quizNavigationHandler(item.quizId)}
+        onPress = {() => navigationHandler(item.quizId)}
       />
       // <TouchableOpacity style={styles.StickyBottom} activeOpacity={0.6} onPress={() => null}>
       //   <CustomImage source={{ uri: item.imgSrc }} style={styles.Image} />
@@ -62,9 +56,9 @@ export const BottomListModal: React.FunctionComponent<BottomListProps> = props =
       onModalHide={onModalHide}
       animationOffset={-500}
       showHeader={true}
-      modalStyle={{ bottom: 0 }}
+      modalStyle={styles.ModalStyle}
       backdropColor={colors.palette.transparent}
-      containerStyle={{ justifyContent: 'flex-end', bottom: 0 }}
+      containerStyle={styles.Container}
       contentContainerStyle={styles.PlaylistModal}
     >
       <FlatList
@@ -74,4 +68,4 @@ export const BottomListModal: React.FunctionComponent<BottomListProps> = props =
       />
     </SwipeModal>
   )
-}
+})

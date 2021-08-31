@@ -1,5 +1,55 @@
 [
   {
+    "time": "2021-08-27T12:04:43.487Z",
+    "version": "2.0.490+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-27T09:18:03.902Z",
+    "version": "2.0.489+release.soft.force",
+    "changes": [
+      "A smoother, faster KYC process is now live! Get verified instantly on completing the KYC process and gain access to benefits such as instant withdrawal",
+      "Now redeem your Gift Cards easily on cashier tab"
+    ]
+  },
+  {
+    "time": "2021-08-27T08:01:59.460Z",
+    "version": "2.0.488+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-26T14:51:22.748Z",
+    "version": "2.0.487+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-26T14:03:37.484Z",
+    "version": "2.0.486+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-08-26T13:07:16.424Z",
+    "version": "2.0.485+staging-test.soft",
+    "changes": [
+      "New table themse added"
+    ]
+  },
+  {
+    "time": "2021-08-26T11:40:13.160Z",
+    "version": "2.0.484+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-08-26T08:56:02.418Z",
     "version": "2.0.483+staging-test.soft",
     "changes": [

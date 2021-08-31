@@ -9,7 +9,7 @@ import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 
 const screenId = 'KYCDetailsModal'
 
@@ -19,7 +19,7 @@ export interface DrawerKycDetailsModalProps {
 /**
  * Describe your component here
  */
-export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModalProps> = observer((props) => {
+export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModalProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR

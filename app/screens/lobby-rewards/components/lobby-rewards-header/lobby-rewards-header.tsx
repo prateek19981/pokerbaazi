@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Share, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
@@ -16,7 +16,7 @@ import ShareIcon from '../../assets/share.svg'
 import { CommonStyles, styles } from './lobby-rewards-header.styles'
 import { config } from '@config'
 import { TabNames } from '@constants'
-
+import Share from "react-native-share"
 export interface LobbyRewardsHeaderProps {
   balance?: any
   route?: {
@@ -108,7 +108,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   const onShare = async () => {
     try {
       const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
-      await Share.share({
+      await Share.open({
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
       })

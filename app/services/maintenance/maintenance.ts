@@ -1,4 +1,4 @@
-import { Device } from '../../utils/device'
+import { Device } from '@utils'
 import { Sentry } from '../sentry'
 import { Api } from '../account-api/network/api'
 

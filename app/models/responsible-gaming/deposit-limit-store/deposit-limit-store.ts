@@ -4,7 +4,7 @@ import { clone, flow, types } from 'mobx-state-tree'
 import { Api } from '../../../services/account-api/network/api'
 import { cooldownDaysCalculator } from '../../../services/account-api/utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
-import { transactionLimitValidationErrors } from '../responsible-gaming-store-data'
+import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
 
 const limits = types.model('limits', {

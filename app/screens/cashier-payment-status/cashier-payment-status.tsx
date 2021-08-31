@@ -15,6 +15,7 @@ import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
 import { BonusReleaseDocType, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
+import { translate } from '@translate'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -75,9 +76,9 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : {}
+    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
     if (kycRemainingStep === 4 && releaseDocument !== BonusReleaseDocType.PAN) {
-      navigation.navigate('CashierVerifyAccount')
+      navigation.navigate('CashierVerifyAccount', params)
     } else {
       navigation.navigate('DrawerKycStepwise', params)
     }
@@ -165,17 +166,13 @@ export const CashierPaymentStatus = observer(() => {
               <View style={styles.FtdImageContainer}>
                 <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage}/>
                 <View style={styles.FdtTextContainer}>
-                  <Text style={styles.VerifyPanTitleText}>{`Verify ${ftdDocType} card to`}</Text>
-                  <View style={{ flexDirection: 'row' }}>
-                    <Text style={styles.VerifyPanTitleText}>earn </Text>
-                    <CustomImage
-                      style={styles.CashIcon}
-                      source={images['image_cash_games_buyIn_icon']}
-                    />
-                    <Text style={styles.VerifyPanTitleText}> {rcb} RCB</Text>
-                  </View>
+                  <Text style={styles.VerifyPanTitleText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
+                    <CustomImage source={images['image_bonus_cash']} style={styles.CashIcon}/>
+                    {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
+                  </Text>
                   <Text style={styles.VerifyPanDescText}>
-                    {rcb} Real Cash Bonus will be credited to your PokerBaazi wallet on completion of KYC.
+                    <Text style={[styles.VerifyPanDescText, styles.BoldText]}>{translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}</Text>
+                    {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
                   </Text>
                 </View>
               </View>

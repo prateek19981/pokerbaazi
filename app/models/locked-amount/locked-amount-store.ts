@@ -1,72 +1,31 @@
-import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const AmountDepositStore = types.model('AmountDepositStore', {
-  amountBalance: types.string,
-  amountWithdrawal: types.string,
-  codeUsed: types.string,
-  coinsEarned: types.string,
-  date: types.string,
-  depositAmount: types.string,
-  id: types.number,
-  lastDepositCoins: types.string,
-  realBal: types.string,
-  remainingCoinsEarned: types.string,
-})
-
-const WithdrawableDepositStore = types.model('WithdrawableDepositStore', {
-  date: types.string,
-  id: types.number,
-  taxExemption: types.string,
-  totalDeposits: types.string,
-  totalEligibleAmountWithoutTax: types.string,
-  totalTaxableWithdrawals: types.string,
-  totalWithdrawals: types.string,
-  transactionAmount: types.string,
-  transactionType: types.string,
-  withDrawableAmountWothoutTax: types.string,
-})
-
-const LockedAmountStore = types
-  .model('LockedAmountStore', {
-    totalCashBal: types.string,
-    realCashBonus: types.string,
-    lockedAmount: types.string,
-    withdrawableAmount: types.string,
-    deposit: types.array(AmountDepositStore),
-    withdrawableDeposit: types.array(WithdrawableDepositStore),
-    depositAmount: types.string,
-    winnings: types.string,
-    withdrawableBalance: types.string,
-    nonTaxableWithdrawalAmount: types.maybeNull(types.string),
-  }).extend(withRootStore)
+export const LockedAmountModel = types
+  .model('LockedAmountStore')
+  .extend(withRootStore)
   .volatile(() => ({
+    totalCashBal: '₹0',
+    realCashBonus: '₹0',
+    lockedAmount: '₹0',
+    withdrawableAmount: '₹0',
+    deposit: [],
+    withdrawableDeposit: [],
+    depositAmount: '₹0',
+    winnings: '₹0',
+    withdrawableBalance: '₹0',
+    nonTaxableWithdrawalAmount: '',
     isLockedAmountDetailsLoading: false,
     isWithdrawableBalanceLoading: false,
+
   }))
-  .actions((self) => {
-    const updateLockedAmountStore = (data) => {
-      self.totalCashBal = data.totalCashBal
-      self.realCashBonus = data.realCashBonus
-      self.lockedAmount = String(data.lockedAmount)
-      self.withdrawableAmount = data.withdrawableAmount
-      self.deposit = data.deposit
-    }
+  .actions((self) => ({
 
-    const updateWithdrawableAmountStore = (data) => {
-      self.depositAmount = data.depositAmount
-      self.winnings = data.winnings
-      self.lockedAmount = String(data.lockedAmount)
-      self.withdrawableBalance = data.withdrawableBalance
-      self.withdrawableDeposit = data.deposit
-      self.nonTaxableWithdrawalAmount = data.nonTaxableWithdrawalAmount
-    }
-
-    const getLockedAmountDetails = flow(function* (screenId: string) {
+    getLockedAmountDetails: flow(function* (screenId: string) {
       self.isLockedAmountDetailsLoading = true
       const payload = [
         { key: 'limit', value: 10 },
@@ -75,7 +34,12 @@ const LockedAmountStore = types
       try {
         const data = yield Api.getLockedAmount(payload)
         const { msg = {} } = data
-        updateLockedAmountStore(msg)
+        self.totalCashBal = msg?.totalCashBal
+        self.realCashBonus = msg?.realCashBonus
+        self.lockedAmount = String(msg?.lockedAmount)
+        self.withdrawableAmount = msg?.withdrawableAmount
+        self.deposit = msg?.deposit
+
         self.isLockedAmountDetailsLoading = false
       } catch (error) {
         const snackbarData = {
@@ -87,14 +51,21 @@ const LockedAmountStore = types
         self.isLockedAmountDetailsLoading = false
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    })
+    }),
 
-    const getWithDrawableBalance = flow(function* (screenId: string) {
+    getWithDrawableBalance: flow(function* (screenId: string) {
       self.isWithdrawableBalanceLoading = true
       try {
         const data = yield Api.getWithDrawableBalance()
         const { msg = {} } = data
-        updateWithdrawableAmountStore(msg)
+
+        self.depositAmount = msg?.depositAmount
+        self.winnings = msg?.winnings
+        self.lockedAmount = String(msg?.lockedAmount)
+        self.withdrawableBalance = msg?.withdrawableBalance
+        self.withdrawableDeposit = msg?.deposit
+        self.nonTaxableWithdrawalAmount = msg?.nonTaxableWithdrawalAmount
+
         self.isWithdrawableBalanceLoading = false
       } catch (error) {
         const snackbarData = {
@@ -108,7 +79,6 @@ const LockedAmountStore = types
       }
     })
 
-    return { getLockedAmountDetails, getWithDrawableBalance }
-  })
+  }))
 
-export default LockedAmountStore
+export type LockedAmountType = typeof LockedAmountModel.Type;
