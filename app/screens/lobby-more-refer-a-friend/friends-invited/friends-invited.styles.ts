@@ -281,6 +281,16 @@ export const styles = StyleSheet.create({
 
   FriendReferralCompletedInfoHeading: {
     color: colors.palette.black
+  },
+
+  NoOfDaysText: {
+    fontSize: 11,
+    color: colors.palette.red49
+  },
+
+  PANMissedText: {
+    fontSize: 10,
+    color: colors.palette.grey9A
   }
 
 })

@@ -4,12 +4,14 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
-import { images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { styles } from './friends-invited.styles'
+import moment from 'moment'
+import { FilterButtons } from './components/filter-buttons'
 
 const ITEM_HEIGHT = 75
 
@@ -25,11 +27,23 @@ enum PAN_STATUS {
   'completed' = 'StageReachedIndicator'
 }
 
+const SORT_BY = {
+  '0': 'expired',
+  '1': 'ascending',
+  '2': 'descending'
+}
+
+const NUDGE_MESSAGE = {
+  'Pan Verification': translate('accountApi.panNudgeMsg'),
+  'Rake Slab 1': translate('accountApi.slabOneNudgeMsg'),
+  'Rake Slab 2': translate('accountApi.slabTwoNudgeMsg'),
+  'Rake Slab 3': translate('accountApi.slabThreeNudgeMsg')
+}
+
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
   const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const navigation = useNavigation()
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map(item => item)
   const { tabChange } = props
@@ -49,11 +63,13 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     setRefreshing(false)
   }
 
-  const onPressNudge = async() => {
+  const onPressNudge = async(stages, referredName) => {
+    const title = typeof stages === 'string' ? stages : stages?.filter(item => item.status === 'active')[0].title
+    const referrerName = store.AuthStore.userNickname
     try {
       await Share.share({
-        message: 'Complete Task',
-        title: 'Nudge',
+        message: NUDGE_MESSAGE[title].replace('__REFERRED_NAME__', referredName).replace('__REFERRER__', referrerName),
+        title: title,
       })
     } catch (error) {
     }
@@ -68,12 +84,20 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       setIsExpended(!isExpended)
     }
 
-    const renderShareIcon = () => {
+    const renderNudgeIcon = (stages, name) => {
       return !isExpended ? (
-        <CustomImage source={images['image_refer_share_icon']} style={styles.ShareButton} />
+        <TouchableOpacity onPress={() => onPressNudge(stages, name)}>
+          <CustomImage source={images['image_refer_nudge_icon']} style={styles.ShareButton} />
+        </TouchableOpacity>
       ) : (
         <View style={styles.ShareButton}/>
       )
+    }
+
+    const getNumberOfDays = (registrationDate) => {
+      const currentDate = moment(new Date()).utc(true)
+      const _registrationDate = moment(new Date(registrationDate))
+      return currentDate.diff(_registrationDate, 'days')
     }
 
     useEffect(() => {
@@ -110,10 +134,27 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               {data.map((i, index) => {
                 if (i.key === 'registration') {
                   return (
-                    <View style={styles.AlignItemCenter}>
-                      <View style={[styles.Indicator, styles[PAN_STATUS[i.status]]]} />
-                      <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
-                    </View>
+                    <>
+                      {i.status === 'active'
+                        ? <View style={styles.AlignItemCenter}>
+                          <View style={styles.AnimatedActiveIndicatorView}>
+                            <View style={[styles.Indicator, styles.ActiveIndicator]} />
+                            <Animated.View
+                              style={[
+                                styles.Indicator,
+                                styles.ActiveIndicator,
+                                styles.AnimatedActiveIndicator,
+                                { transform: [{ scale: activeScaleValue }] },
+                              ]}
+                            />
+                          </View>
+                          <View style={[styles.InactiveLineIndicator, styles.CurrentLineIndicator]} />
+                        </View>
+                        : <View style={styles.AlignItemCenter}>
+                          <View style={[styles.Indicator, styles[PAN_STATUS[i.status]]]} />
+                          <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
+                        </View>}
+                    </>
                   )
                 } else {
                   if (i.status === 'completed') {
@@ -155,19 +196,27 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               {data.map(i => {
                 if (i.key === 'registration') {
                   return (
-                    <View style={styles.FriendReferralInactiveStage}>
+                    <View key={i.title}
+                      style={ i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage}>
                       <Text style={styles.FriendReferralInfoHeading}>Pan Verification</Text>
                       <View style={styles.RowCentered}>
-                        <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
-                        <Text style={{ fontSize: 10 }}>
-                          {i.earned} {i.coinType}
+                        {i.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
+                        <CustomImage source={images['image_money']} style={{ width: 12, height: 12 }} />
+                        <Text style={styles.PANMissedText}>
+                          {' '}{i.earned} {i.coinType}
                         </Text>
                       </View>
+                      {i.status === 'active' && (
+                        <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
+                          <Text style={styles.NudgeButtonText}>NUDGE</Text>
+                        </TouchableOpacity>
+                      )}
                     </View>
                   )
                 } else {
                   return (
                     <View
+                      key={i.title}
                       style={
                         i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage
                       }
@@ -215,7 +264,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                         </Text>
                       </View>
                       {i.status === 'active' && (
-                        <TouchableOpacity style={styles.NudgeButton} onPress={onPressNudge}>
+                        <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
                           <Text style={styles.NudgeButtonText}>NUDGE</Text>
                         </TouchableOpacity>
                       )}
@@ -283,16 +332,19 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
           <>
             <View style={styles.TopContent}>
               <Text style={styles.ContentValue}>{item.referralName}</Text>
-              <Text style={styles.ContentText}>{item.mobile}</Text>
+              <View style={styles.RowCentered}>
+                <Text style={styles.ContentText}>{item.mobile} |</Text>
+                <Text style={styles.NoOfDaysText}>{getNumberOfDays(item.registrationDate)} Days</Text>
+              </View>
             </View>
             <View style={styles.MiddleContent}>
               <View style={styles.RowCentered}>
                 <CustomImage source={images['image_money_earned']} style={styles.MoneyEarned} />
-                <Text style={styles.ContentValue}>{item.totalBonusEarned.toFixed(2)}</Text>
+                <Text style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</Text>
               </View>
               <Text style={styles.ContentText}>Total Money Earned</Text>
             </View>
-            {renderShareIcon()}
+            {renderNudgeIcon(item.stages, item.name)}
             <AnimatedArrow shouldRotate={isExpended} />
           </>
         </TouchableOpacity>
@@ -319,21 +371,35 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     />
   )
 
+  const onPressFilterButtons = async(checked, index) => {
+    if (checked) {
+      await fetchReferralList('ReferAndEarn')
+    } else {
+      await fetchReferralList('ReferAndEarn', SORT_BY[index])
+    }
+  }
+
   return (
     <View style={styles.Container}>
       {isLoading && !refreshing ? (
         <LoadProgress />
       ) : (
-        <FlatList
-          data={referList}
-          onRefresh={onRefresh}
-          getItemLayout={getItemLayout}
-          refreshing={refreshing}
-          renderItem={({ item }) => <RenderItem item={item} />}
-          keyExtractor={(item, index) => String(index)}
-          contentContainerStyle={{ paddingBottom: 0 }}
-          ListEmptyComponent={listEmptyComponent}
-        />
+        <>
+          {referList.length > 0 && <View style={{ marginTop: 15, marginBottom: 24, marginLeft: 17 }}>
+            <FilterButtons filters={['Invited 90 days ago', 'Earnings: High To Low', 'Earnings: Low To High']}
+              onPress={onPressFilterButtons} />
+          </View>}
+          <FlatList
+            data={referList}
+            onRefresh={onRefresh}
+            getItemLayout={getItemLayout}
+            refreshing={refreshing}
+            renderItem={({ item }) => <RenderItem item={item} />}
+            keyExtractor={(item, index) => String(index)}
+            contentContainerStyle={{ paddingBottom: 0 }}
+            ListEmptyComponent={listEmptyComponent}
+          />
+        </>
       )}
     </View>
   )

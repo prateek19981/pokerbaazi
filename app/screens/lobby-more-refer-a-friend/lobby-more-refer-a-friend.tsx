@@ -44,10 +44,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   }, [])
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace(
+  const referShareMessage = translate(`accountApi.referShareMessageV2`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
-  )
+  ).replace('__REFERRAL_NAME__', store.AuthStore.userNickname)
+
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
   const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
     '__REFERRAL_CODE__',
@@ -163,7 +164,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     })
   }
 
-  const sendEmail = () => Linking.openURL('abcd@customersupport.com')
+  const sendEmail = () => Linking.openURL('support@pokerbaazi.com')
   return (
     <>
       <ScreenHeader title={'Invite & Earn'} />
@@ -171,7 +172,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         <LoadProgress visible={true} />
       ) : (
         <>
-          {referralCode.rafStatus === 'inactive' ? (
+          {referralCode.rafStatus === 'active' ? (
             <>
               <ScrollView stickyHeaderIndices={[1]}>
                 {activeTab === 'ReferAndEarn' && <InviteBanner onShare={onShare} />}
@@ -247,14 +248,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           ) : (
             <View style={styles.BlockedUserContainer}>
               <View style={styles.BlockedUserBlock}>
-                <Text style={styles.BlockedUserHeading}>You are not eligible for Refer and Earn</Text>
+                <Text style={styles.BlockedUserHeading}>You are not eligible for Invite and Earn</Text>
                 <View style={styles.RowCentered}>
                   <Text>Please</Text>
                   <Text style={styles.BlockedUserSupportText}> Contact Customer Support</Text>
                 </View>
                 <Text>in case if any queries at -</Text>
                 <TouchableOpacity onPress={sendEmail}>
-                  <Text style={styles.BlockedUserEmailText}>abcd@customersupport.com</Text>
+                  <Text style={styles.BlockedUserEmailText}>support@pokerbaazi.com</Text>
                 </TouchableOpacity>
               </View>
             </View>

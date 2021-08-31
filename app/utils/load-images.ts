@@ -677,10 +677,11 @@ export const images = {
   'image_refer_invite_illustration': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite_friends_illustration.png')),
   'image_refer_friends-earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/friends-earnings.png')),
   'image_refer_my_coins': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/my-coins.png')),
-  'image_refer_share_icon': getSource(require('../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
+  'image_refer_nudge_icon': getSource(require('../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_reward_icon': getSource(require('../screens/lobby-rewards/assets/refer-a-friend.png')),
   'images_refer_kyc': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-kyc.png')),
-  'images_arrow_right': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/arrow-right.png'))
+  'images_arrow_right': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/arrow-right.png')),
+  'image_share_icon': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Share.png'))
 }
 
 export const initImages = () => {

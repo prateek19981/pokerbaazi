@@ -90,5 +90,10 @@ export const styles = StyleSheet.create({
     width: 30,
     backgroundColor: colors.palette.greenE5,
     opacity: 0.3,
+  },
+
+  ShareIcon: {
+    width: 24,
+    height: 24
   }
 })

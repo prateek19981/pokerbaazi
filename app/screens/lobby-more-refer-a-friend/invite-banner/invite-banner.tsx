@@ -23,10 +23,11 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const { referralCode } = store.ReferralStore
   const [shareTextInHindi, setHindiShareText] = useState(false)
   const [isCopy, setIsCopy] = useState(false)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace(
+  const referShareMessage = translate(`accountApi.referShareMessageV2`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
-  )
+  ).replace('__REFERRAL_NAME__', store.AuthStore.userNickname)
+
   const referShareTitle = translate(`accountApi.referShareTitle`)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
   const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
@@ -133,7 +134,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       </TouchableOpacity>
       <View style={styles.ButtonBlock}>
         <CustomTouchableButton viewStyle={ [styles.MoreOptionButton]} onPress={onShare}>
-          <Icon name={'icon-share'} color={colors.palette.white} size={24} />
+          <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />
           <Text style={styles.ButtonText}>More Options</Text>
         </CustomTouchableButton>
 
