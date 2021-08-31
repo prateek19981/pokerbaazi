@@ -330,7 +330,7 @@
     "noHandHistoryDrawerActionText": "GAME LOBBY",
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
-    "noTicketsAvailableActionText": "VIEW OFFERS"
+    "noTicketsAvailableActionText": "VIEW OFFERS",
   },
   "tableTourneyMessages": {
     "normalBlindsUp": "Blinds Up",
@@ -654,5 +654,8 @@
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
     "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
+  },
+  "pokerSchoolEmptyMessage": {
+    "noQuizFound": "We couldn't find any data for this category"
   }
 }

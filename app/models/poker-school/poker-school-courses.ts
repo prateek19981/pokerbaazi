@@ -1,15 +1,12 @@
 import { flow, types } from 'mobx-state-tree'
-import uniqBy from 'lodash/uniqBy'
-
 import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
-
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
+import uniqBy from 'lodash/uniqBy'
 
 export const PokerSchoolCoursesModel = types
-  .model('PokerSchoolCourses')
-  .extend(withRootStore)
+  .model('PokerSchoolCourses').extend(withRootStore)
   .volatile(() => ({
     courses: [],
     freeLessons: [],
@@ -27,10 +24,14 @@ export const PokerSchoolCoursesModel = types
     },
     videos: [],
     quiz: [],
+    id: '',
+    quizId: '',
     freeLessonFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
     courseFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
     filteredFreeLessonsData: [],
     filteredCoursesData: [],
+    activeList: [],
+    nextItem: {},
     totalRecords: 0,
     isUserDetailLoading: true,
   }))
@@ -174,4 +175,16 @@ export const PokerSchoolCoursesModel = types
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
+
+    updateActiveVideoList(list) {
+      self.activeList = list
+    },
+
+    getNextItemFromActiveList(currentItem) {
+      console.log(currentItem, '1233')
+      const currentItemIndex = self.activeList.findIndex(item => item.id === currentItem)
+      console.log(currentItemIndex, 'currentItemIndex', self.activeList.length)
+      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : null
+    },
+
   }))
