@@ -25,7 +25,7 @@ export const PokerSchoolCoursesModel = types
       quizCount: 0,
       chapters: [],
     },
-    video: [],
+    videos: [],
     quiz: [],
     freeLessonFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
     courseFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
@@ -43,7 +43,7 @@ export const PokerSchoolCoursesModel = types
     getVideoQuiz: (videoQuizData) => {
       videoQuizData.forEach(item => {
         if (item.type === 'video') {
-          self.video.push(item)
+          self.videos.push(item)
         } else {
           self.quiz.push(item)
         }
@@ -158,7 +158,7 @@ export const PokerSchoolCoursesModel = types
         { key: 'chapterId', value: chapterId },
       ]
       try {
-        self.video = []
+        self.videos = []
         self.quiz = []
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg[0]

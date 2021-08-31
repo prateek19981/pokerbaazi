@@ -65,20 +65,27 @@ export const styles = StyleSheet.create({
     marginTop: 35,
   } as TextStyle,
 
-  ButtonTitle: { fontSize: 14, lineHeight: 20, marginVertical: 5.2, color: colors.palette.blue28 } as TextStyle,
+  ButtonTitle: {
+    fontSize: 14,
+    lineHeight: 20,
+    marginVertical: 5.2,
+    color: colors.palette.blue28
+  } as TextStyle,
 
-  WatchButton: { borderWidth: 1, borderRadius: 10, borderColor: colors.palette.blue28 } as ViewStyle,
+  WatchButton: {
+    borderWidth: 1,
+    borderRadius: 10,
+    borderColor: colors.palette.blue28
+  } as ViewStyle,
 
-  Scroll: { paddingHorizontal: 25 },
+  Scroll: {
+    flex: 1,
+    paddingHorizontal: 25
+  },
 
   BackgroundVideo: {
     height: 300,
     flex: 1,
-    // position: 'absolute',
-    // top: 0,
-    // left: 0,
-    // bottom: 0,
-    // right: 0,
   }
 
 })

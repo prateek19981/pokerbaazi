@@ -67,7 +67,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const toggleTextShown = () => {
     setTextShown(!textShown)
   }
-
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -107,7 +106,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
             </View>
 
             <ScrollView style={styles.Scroll}>
-
               <Text style={styles.ChapterContains}>What You’ll
               Get</Text>
               <View style={styles.ContentContainer}>
@@ -131,12 +129,12 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 titleStyle={styles.ButtonTitle}
                 buttonStyle={styles.WatchButton} />
               {
-                individualCourseDetail.chapters?.length
+                individualCourseDetail.chapter?.length
                   ? <View>
                     <Text style={styles.ChapterHeader}>Chapters</Text>
                     <View style={{ paddingBottom: 24 }}>
                       {
-                        individualCourseDetail.chapters.map((chapter, index) => {
+                        individualCourseDetail.chapter.map((chapter, index) => {
                           return (
                             <CourseCard courseTitle={chapter.chapterName}
                               onPress={() => navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })}

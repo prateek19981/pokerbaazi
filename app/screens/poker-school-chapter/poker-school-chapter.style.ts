@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: { paddingTop: 20, paddingHorizontal: 17.5 } as ViewStyle,
+  Container: { flex: 1, marginTop: 20, paddingHorizontal: 17.5 } as ViewStyle,
 
   Tag: {
     fontSize: 10,
