@@ -173,7 +173,7 @@ export class GetReferralList implements BaseApiHandler {
               slabRange: `${i.slab_start}${i.slab_end ? ` - ${i.slab_end}` : ' and above'}`,
               status: getStageStatus(item.total_coins, i.slab_start, i.slab_end, panStatus),
               rakebackEarned: i.rakeback_earned,
-              expectedEarnings: i.expected_earings,
+              expectedEarnings: i.expected_earnings,
             })
           })
         } else if (item.activity_key === 'recurrence_deposit') {

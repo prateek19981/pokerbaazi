@@ -128,6 +128,9 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       }, [shouldShow])
 
       const renderStages = data => {
+        if (!data?.length) {
+          return null
+        }
         return (
           <View style={styles.FriendReferralStage}>
             <View>
@@ -135,8 +138,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 if (i.key === 'registration') {
                   return (
                     <>
-                      {i.status === 'active'
-                        ? <View style={styles.AlignItemCenter}>
+                      {i.status === 'active' ? (
+                        <View style={styles.AlignItemCenter}>
                           <View style={styles.AnimatedActiveIndicatorView}>
                             <View style={[styles.Indicator, styles.ActiveIndicator]} />
                             <Animated.View
@@ -150,10 +153,12 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           </View>
                           <View style={[styles.InactiveLineIndicator, styles.CurrentLineIndicator]} />
                         </View>
-                        : <View style={styles.AlignItemCenter}>
+                      ) : (
+                        <View style={styles.AlignItemCenter}>
                           <View style={[styles.Indicator, styles[PAN_STATUS[i.status]]]} />
                           <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
-                        </View>}
+                        </View>
+                      )}
                     </>
                   )
                 } else {
@@ -196,8 +201,12 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               {data.map(i => {
                 if (i.key === 'registration') {
                   return (
-                    <View key={i.title}
-                      style={ i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage}>
+                    <View
+                      key={i.title}
+                      style={
+                        i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage
+                      }
+                    >
                       <Text style={styles.FriendReferralInfoHeading}>Pan Verification</Text>
                       <View style={styles.RowCentered}>
                         {i.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
@@ -226,7 +235,10 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           style={
                             i.status === 'active'
                               ? styles.FriendReferralActiveInfoHeading
-                              : [styles.FriendReferralInactiveInfoHeading, i.status === 'completed' && styles.FriendReferralCompletedText]
+                              : [
+                                styles.FriendReferralInactiveInfoHeading,
+                                i.status === 'completed' && styles.FriendReferralCompletedText,
+                              ]
                           }
                         >
                           {i.title}:{' '}
@@ -235,18 +247,29 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           style={
                             i.status === 'active'
                               ? styles.FriendReferralActiveInfoText
-                              : [styles.FriendReferralInactiveInfoText, i.status === 'completed' && styles.FriendReferralCompletedText]
+                              : [
+                                styles.FriendReferralInactiveInfoText,
+                                i.status === 'completed' && styles.FriendReferralCompletedText,
+                              ]
                           }
                         >
                           {i.slabRange}
                         </Text>
                       </View>
                       <View style={styles.RowCentered}>
-                        {i.status === 'active' || i.status === 'completed' ? (
+                        {i.status === 'active' ? (
                           <>
-                            <Text style={[styles.FriendReferralActiveInfoText, i.status === 'completed' && styles.FriendReferralCompletedText]}>Current Coins: </Text>
+                            <Text style={styles.FriendReferralActiveInfoText}>Current Coins: </Text>
                             <CustomImage source={images['image_reward_icon']} style={{ height: 15, width: 15 }} />
-                            <Text style={[styles.FriendReferralActiveInfoText, i.status === 'completed' && styles.FriendReferralCompletedText]}> {i.totalCoins} | Earning: </Text>
+                            <Text style={styles.FriendReferralActiveInfoText}>
+                              {' '}
+                              {Math.floor(i.totalCoins)} | Earning:{' '}
+                            </Text>
+                            <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
+                          </>
+                        ) : i.status === 'completed' ? (
+                          <>
+                            <Text style={styles.FriendReferralInactiveInfoText}>Earning: </Text>
                             <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
                           </>
                         ) : (
@@ -256,7 +279,10 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           style={
                             i.status === 'active'
                               ? styles.FriendReferralActiveInfoText
-                              : [styles.FriendReferralInactiveInfoText, i.status === 'completed' && styles.FriendReferralCompletedText]
+                              : [
+                                styles.FriendReferralInactiveInfoText,
+                                i.status === 'completed' && styles.FriendReferralCompletedText,
+                              ]
                           }
                         >
                           {' '}
