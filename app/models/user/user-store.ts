@@ -189,17 +189,7 @@ export const UserModel = types
         self.kycUrl = data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
-        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072]
-        if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
-          })
-          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else {
-          self.rootStore.showApiError({ error, defaultError: 'getKycUrlFailed', sentryLogText: 'getKycUrl' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'getKycUrlFailed', sentryLogText: 'getKycUrl' })
       }
     }),
 
@@ -293,16 +283,7 @@ export const UserModel = types
       try {
         yield Api.postAccountDetails(payload)
       } catch (error) {
-        if (error?.code === 422121) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
-          })
-          Sentry.log(`Post account details with error messages: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else {
-          self.rootStore.showApiError({ error, defaultError: 'updateAccountDetailsFailed', sentryLogText: 'postAccountDetails' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'updateAccountDetailsFailed', sentryLogText: 'postAccountDetails' })
       }
     }),
 
@@ -341,17 +322,7 @@ export const UserModel = types
 
         yield self.getKycRemainingSteps(screenId)
       } catch (error) {
-        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072, 422122]
-        if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
-          })
-          Sentry.log(`Process Kyc details error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else {
-          self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails' })
       }
     }),
 
@@ -379,17 +350,7 @@ export const UserModel = types
 
         return true
       } catch (error) {
-        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072, 422122]
-        if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
-          })
-          Sentry.log(`Upload KYC document image error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else {
-          self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs' })
         return false
       }
     }),
@@ -417,24 +378,7 @@ export const UserModel = types
         const data = result?.msg?.response?.data || []
         return data[0] || {}
       } catch (error) {
-        const errorCodesOneToMultiple = [422068, 422069, 422071, 422072]
-        if (error?.code && errorCodesOneToMultiple.includes(error.code) && Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: `apiErrorMessages.${error.message.split('.')[0]}.message`
-          })
-          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else if (error?.code && errorCodesOneToMultiple.includes(error.code) && !Messages.apiErrorMessages[error.message.split('.')[0]]) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: error.message.split('.')[0]
-          }, { translate: false })
-          Sentry.log(`Get kyc error message: ${{ error: Messages.apiErrorMessages[error.message.split('.')[0]].message }}`)
-        } else {
-          self.rootStore.showApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
         return false
       }
     })

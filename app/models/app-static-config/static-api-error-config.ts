@@ -150,6 +150,25 @@ export const apiErrorMessages = {
   "422006": {
     "fallbackMessage": "You may have requested OTP too many times. Please try again after sometime",
   },
+  "422068": {
+    "fallbackMessage": "Unable to verify your document. Please try again",
+    "partialMatchFoundWaitForOurResponse": "Partial match found. Wait for our response"
+  },
+  "422069": {
+    "fallbackMessage": "Oh-oh. Looks like selected document is invalid",
+  },
+  "422071": {
+    "fallbackMessage": "Oh-oh. Looks like selected document is invalid",
+  },
+  "422072": {
+    "fallbackMessage": "Unable to upload front image of document. Please try again",
+  },
+  "422122": {
+    "fallbackMessage": "Unable to upload back image of document. Please try again",
+  },
+  "422121": {
+    "fallbackMessage": "Invalid bank name!",
+  },
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
