@@ -19,6 +19,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealMakingContinue = this.parseBool(source.dealMakingContinue)
   data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
   data.dealDone = this.parseBool(source.dealMakingProcessed)
+  data.isBonusChipsAllowed = this.parseBool(1)
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => ({

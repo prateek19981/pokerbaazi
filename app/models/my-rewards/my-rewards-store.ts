@@ -90,7 +90,7 @@ export const MyRewardsModel = types
           self.isUserEligible = true
           self.powerUpClaimedCount = powerUps?.powerUpUsed
           self.powerUpExpiry = powerUps?.lastPowerUpEndTime
-          self.isStatusBenefitVisited = true
+          // self.isStatusBenefitVisited = true
         }
         catch (error) {
           if (error.code === 422137) {
@@ -132,6 +132,7 @@ export const MyRewardsModel = types
           const data = getDeepClone(resp.msg.response)
           self.exclusiveProducts = data
           self.isUserEligible = true
+          self.isStatusBenefitVisited = true
         }
         catch (error) {
           if (error.code === 422137) {
@@ -180,9 +181,15 @@ export const MyRewardsModel = types
           const resp = yield Api.getMyRewardsStoreProducts(params)
           self.rewardsStoreProducts = resp.msg.productsList
           self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
-          self.isStoreVisited = true
-        } catch (error) {
-          self.rootStore.showApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsStoreCategories' })
+          // self.isStoreVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getStoreDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards store products: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     }),
@@ -281,9 +288,15 @@ export const MyRewardsModel = types
           const resp = yield Api.getMyRewardsHistoryTransactions(params)
           self.rewardsHistoryTransactions = resp.msg.transactionsList
           self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
-          self.isHistoryVisited = true
-        } catch (error) {
-          self.rootStore.showApiError({ error, defaultError: 'getHistoryDetailsFailed', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
+          // self.isHistoryVisited = true
+        } catch (err) {
+          const snackbarData = {
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getHistoryDetailsFailed',
+          }
+          Sentry.log(`Fetch rewards history transactions: ${err}`)
+          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
       }
     }),

@@ -32,7 +32,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
       <Text style={styles.TournamentFeeStatusInfo}>Get 50% entry fee as commission balance.</Text>
       <CardView style={styles.TournamentFeeInfoContainer}>
         {
-          tournamentFeesCashbackEarned
+          tournamentBenefitsEligibility
             ? <View style={styles.TournamentFeeAlertTextContainer}>
               <View style={styles.TournamentFeeAlert}><Alert /></View>
               <View style={weeklyStyles.ClaimTopHeader}>
@@ -40,7 +40,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
                   <CustomImage source={images['image_commission_balance_reward_icon']} style={weeklyStyles.ClaimBenefitsIcon}/>
                   <View style={weeklyStyles.WeeklyCommissionEarnedTextContainer}>
                     <Text style={weeklyStyles.WeeklyCommissionEarnedText}>
-                      {tournamentFeesCashbackEarned}
+                      {tournamentFeesCashbackEarned || 0}
                     </Text>
                   </View>
                 </View>

@@ -134,4 +134,12 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     marginLeft: 4,
   } as TextStyle,
+
+  BonusNotAllowedText: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    marginBottom: 4,
+    color: colors.palette.red06
+  } as TextStyle
 })

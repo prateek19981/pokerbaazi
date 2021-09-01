@@ -98,9 +98,12 @@ export const styles = StyleSheet.create({
 
   FooterContentContainer: {
     flex: 1,
-    flexDirection: 'row',
     paddingLeft: 20,
     paddingRight: 20,
+  } as ViewStyle,
+
+  RowView: {
+    flexDirection: 'row'
   } as ViewStyle,
 
   SatellitesButton: {
@@ -237,4 +240,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
+  BonusNotAllowedText: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    marginTop: 4,
+    color: colors.palette.red06
+  } as TextStyle
 })

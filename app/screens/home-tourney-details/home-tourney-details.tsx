@@ -58,7 +58,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     satelliteTourneyCount,
     ticketAvailable,
     tourneyCoinType,
-    success
+    success,
+    isBonusChipsAllowed
   } = store.HomeTourneysDetails
   const { personalInformation } = store.UserStore
 
@@ -73,6 +74,11 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     TOURNEY_DETAILS_STATUS.REGISTERED,
     TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
   ].includes(tourneyStatus)
+  const showPromoBalanceNotAllowedText = [
+    TOURNEY_DETAILS_STATUS.REGISTER,
+    TOURNEY_DETAILS_STATUS.LATE_REG,
+    TOURNEY_DETAILS_STATUS.BUY_CHIPS
+  ].includes(tourneyStatus) && !isBonusChipsAllowed
 
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
@@ -188,37 +194,42 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     return (
       <CardView style={styles.Footer}>
         <View style={styles.FooterContentContainer}>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.SatellitesButton}
-            disabled={!satelliteTourneyCount}
-            onPress={() => navigation.navigate('TourneySatelliteListing')}
-          >
-            {satelliteTourneyCount > 0 && (
-              <View style={styles.SatellitesContainer}>
-                <CustomImage source={images['image_satellites']} style={styles.SatellitesIconStyle} />
-                <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
+          <View style={styles.RowView}>
+            <TouchableOpacity
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+              style={styles.SatellitesButton}
+              disabled={!satelliteTourneyCount}
+              onPress={() => navigation.navigate('TourneySatelliteListing')}
+            >
+              {satelliteTourneyCount > 0 && (
+                <View style={styles.SatellitesContainer}>
+                  <CustomImage source={images['image_satellites']} style={styles.SatellitesIconStyle} />
+                  <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
+                </View>
+              )}
+            </TouchableOpacity>
+            {buttonDetails && (
+              <View>
+                <CustomTouchableButton
+                  viewStyle={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}
+                  onPress={onButtonPress}
+                  disabled={buttonDisabled}
+                >
+                  {shouldShowTicketAvailability && (
+                    <View style={styles.TicketAvailableContainer}>
+                      <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
+                      <Text style={styles.TicketAvailable}>Ticket{'\n'}Available</Text>
+                    </View>
+                  )}
+                  <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
+                  {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
+                </CustomTouchableButton>
+                {showPromoBalanceNotAllowedText && (
+                  <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
+                )}
               </View>
             )}
-          </TouchableOpacity>
-          {buttonDetails && (
-            <>
-              <CustomTouchableButton
-                viewStyle={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}
-                onPress={onButtonPress}
-                disabled={buttonDisabled}
-              >
-                {shouldShowTicketAvailability && (
-                  <View style={styles.TicketAvailableContainer}>
-                    <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
-                    <Text style={styles.TicketAvailable}>Ticket{'\n'}Available</Text>
-                  </View>
-                )}
-                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
-                {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
-              </CustomTouchableButton>
-            </>
-          )}
+          </View>
         </View>
       </CardView>
     )
@@ -270,6 +281,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         setTourneyRegistration={store.HomeTourneysDetails.setTourneyRegistration}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
+        showPromoBalanceNotAllowedText={showPromoBalanceNotAllowedText}
       />
       <View style={styles.Container}>
         <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />

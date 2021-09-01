@@ -58,6 +58,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginLeft: 22,
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    flex: 0.98,
   } as ViewStyle,
 
   ExtraBenefitsText1: {
@@ -199,5 +201,10 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.palette.black48,
   } as TextStyle,
+
+  LevelTagBgImage: {
+    width: 30,
+    height: 40
+  } as ImageStyle
 
 })
