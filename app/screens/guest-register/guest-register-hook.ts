@@ -72,7 +72,7 @@ export const useRegisterHook = () => {
         apiError.errCode === REFER_FROM_SAME_DEVICE.errCode)
       ) {
         showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
-        creds?.extras['sign_up_code'] && delete creds.extras.sign_up_code
+        creds.extras['bypass_refer_check'] = true
         setCreds({ ...creds })
       } else {
         showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })

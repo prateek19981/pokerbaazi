@@ -146,6 +146,7 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
+                Sentry.log(`Game token not present for user: ${gameUserId}, response: ${gameTokenResponse}`)
                 self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.getGameTokenNotPresent' }, { priority: ToasterPriority.HIGH })
               }
             }
@@ -218,7 +219,7 @@ const authSessionActions = (self) => ({
                   throw Error('Failed to fetch user info')
                 }
               } catch (error) {
-                Sentry.log(`Get user info failed error: ${error}`)
+                Sentry.log(`Get user info failed for user: ${gameUserId}, error: ${error}`)
                 yield self.reset(true, false)
                 yield signOutFirebase()
                 yield self.clearUserSession()

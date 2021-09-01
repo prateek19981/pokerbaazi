@@ -82,6 +82,10 @@ export type SignUpOtp = {
      * Build version
      */
     'build_version'?: string;
+    /**
+     * bypass refer check, TRUE - not apply referer check
+     * */
+    'bypass_refer_check': boolean;
     [k: string]: unknown;
   };
   [k: string]: unknown;
