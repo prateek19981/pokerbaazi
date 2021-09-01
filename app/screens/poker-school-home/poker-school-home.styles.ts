@@ -180,11 +180,16 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15
   } as ImageStyle,
 
-  ML: {
+  BlankView: {
     marginLeft: 18
   },
 
   ListContentContainer: {
     paddingVertical: 20
-  } as ViewStyle
+  } as ViewStyle,
+
+  BannerContainer: { marginHorizontal: 18, marginTop: 24 } as ViewStyle,
+
+  QuizTile: { marginRight: 12 } as ViewStyle
+
 })

@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     // marginRight: 12,
   } as TextStyle,
 
-  FX: { flex: 1 },
+  IndividualContainer: { flex: 1 },
 
   Title: { fontSize: 16, fontFamily: fonts.medium, marginTop: 16 } as TextStyle,
   DescriptionTitle: {
@@ -86,6 +86,14 @@ export const styles = StyleSheet.create({
   BackgroundVideo: {
     height: 300,
     flex: 1,
-  }
+  },
+
+  BlankView: { flex: 1 },
+
+  ChapterContainer: { paddingBottom: 24 },
+
+  DescriptionText: { lineHeight: 20, fontSize: 12 } as TextStyle,
+
+  PlayIcon: { marginRight: 10 } as ViewStyle
 
 })

@@ -48,20 +48,20 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
         backgroundColor={colors.palette.white} />
       {
         isLoading
-          ? <LoadProgress/>
+          ? <LoadProgress />
           : <ScrollView style={styles.Container}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={styles.Tag}>{chapterDetails.gameType}</Text>
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
-              <View style={{ flex: 1 }} />
+              <View style={styles.BlankView} />
             </View>
             <Text numberOfLines={2} style={styles.Title}>{chapterDetails.description}</Text>
-            <View style={{ height: 430 }}>
+            <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator />
             </View>
-            <View style={{ marginTop: 24 }}>
-              <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')}/>
-            </View>
+            {homeBanners.length ? <View style={styles.PromoCard}>
+              <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} />
+            </View> : null}
           </ScrollView>
       }
     </View>

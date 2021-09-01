@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Text, } from 'react-native'
+import { View, ScrollView, Text } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -21,8 +21,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const [playing, setPlaying] = useState(null)
   const playerRef = useRef<YoutubeIframeRef[]>([])
 
-  // const filterRef = useRef({ selectedFilter: 'all' }).current
-
   const { filteredFeedsData, feedFilters } = store.PokerSchoolStore.Feeds
 
   useEffect(() => {
@@ -35,9 +33,15 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const getDataFilter = async (selectedFilter) => {
     store.PokerSchoolStore.Feeds.getFilteredFeeds(selectedFilter)
-    // filterRef.selectedFilter = selectedFilter
   }
 
+  const onChange = (event, index) => {
+    if (event === 'playing') {
+      setPlaying(index)
+    } else if (event === 'ended') {
+      setPlaying(null)
+    }
+  }
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -56,21 +60,13 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
               const url = item.youtubeURL.split('v=')[1]
               return (
                 <View key={index}>
-                  <View style={{ backgroundColor: colors.palette.black00 }}>
+                  <View style={styles.IframeContainer}>
                     <CustomYoutubeIframe height={Device.horizontalScale(211)}
                       videoId={url}
                       key={index}
                       ref={playerRef[index]}
-                      onChangeState={(event) => {
-                        if (event === 'playing') {
-                          setPlaying(index)
-                        } else if (event === 'ended') {
-                          setPlaying(null)
-                        }
-                      }}
-
+                      onChangeState={(event) => onChange(event, index)}
                       play={index === playing}
-
                     />
                   </View>
 
@@ -79,9 +75,9 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
                     </Text>
                     <View style={styles.Description}>
                       <Text style={styles.ViewsText}>
-                        3456 views
+                          3456 views
                       </Text>
-                      <Text style={[styles.ViewsText, { marginHorizontal: 5 }]}>·</Text>
+                      <Text style={[styles.ViewsText, styles.MarginDot]}>·</Text>
                       <Text style={styles.ViewsText}>2 days ago</Text>
                     </View>
                   </View>

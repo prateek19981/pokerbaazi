@@ -18,6 +18,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 15
   },
 
-  MH: { paddingHorizontal: 25 }
+  ScrollContainer: { paddingHorizontal: 25 }
 
 })

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { ScrollView, View, } from 'react-native'
+import { Alert, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { CourseCard } from '../../poker-school/components/course-card/course-card'
 
 import { styles } from './poker-school-courses.style'
+import { PromotionalCard } from '../../poker-school/components'
 
 export interface SchoolCoursesProps {}
 
@@ -19,7 +20,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-
+  const { homeBanners } = store.PokerSchoolStore.Home
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const [isLoading, setIsLoading] = useState(true)
 
@@ -37,8 +38,11 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     store.PokerSchoolStore.Courses.getFilterCourses(selectedFilter)
     filterRef.selectedFilter = selectedFilter
   }
+
+  const onPress = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+
   return (
-    <View style={styles.MainContainer} >
+    <View style={styles.MainContainer}>
       <>
         <ScreenHeader containerStyle={styles.HeaderContainer}
           titleColor={colors.palette.black}
@@ -53,23 +57,19 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       <>
         {isLoading ? <LoadProgress visible={true} />
           : <>
-            <FilterButtons filters={courseFilters} style={styles.Filter} setDataFilter={getDataFilter}/>
-            <ScrollView style={{ flex: 1, paddingHorizontal: 25 }}>
+            <FilterButtons filters={courseFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+            <ScrollView style={styles.DataContainer}>
               {filteredCoursesData.map((item, index) => {
                 return <CourseCard
                   key={index}
                   source={{ uri: `${item.thumbnail}` }}
-                  onPress={() => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })}
+                  onPress={() => onPress(item)}
                   courseTitle={item.name}
                   quizCount={item.quizCount}
                   videoCount={item.videoCount} />
               })}
-              {/* {promotionalData.length ? <View style={{ */}
-              {/*  // marginHorizontal: 18, */}
-              {/*  marginTop: 24, */}
-              {/* }}> */}
-              {/*  <PromotionalCard data={promotionalData} /> */}
-              {/* </View> : null} */}
+              {homeBanners.length
+                ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
           </>
         }

@@ -18,6 +18,15 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
   const store = useStores()
   const navigation = useNavigation()
   const { videos, chapterDetails } = store.PokerSchoolStore.Courses
+
+  const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    videoURL: item.url.split('v=')[1],
+    list: chapterDetails.videoAndQuiz,
+  })
+
   return (
     <ScrollView style={styles.Container}>
       {videos.map((item, index) => {
@@ -27,12 +36,7 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
             lessonNumber={item.title}
             duration={item.duration}
             source={{ uri: item.thumbnail }}
-            onPress={() => navigation.navigate('PokerSchoolVideoPlayer', {
-              title: item.title,
-              description: item.description,
-              videoURL: 'aE4E-6HSKk4',
-              list: chapterDetails.videoAndQuiz
-            })} />
+            onPress={() => onPress(item)} />
         )
       },
       )}

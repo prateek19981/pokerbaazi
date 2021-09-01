@@ -18,6 +18,8 @@ export const styles = StyleSheet.create({
     paddingVertical: 15
   },
 
-  MH: { marginHorizontal: 25 }
+  MH: { marginHorizontal: 25 },
+
+  DataContainer: { paddingHorizontal: 25 } as ViewStyle
 
 })

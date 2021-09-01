@@ -6,7 +6,8 @@ import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
 
 export const PokerSchoolCoursesModel = types
-  .model('PokerSchoolCourses').extend(withRootStore)
+  .model('PokerSchoolCourses')
+  .extend(withRootStore)
   .volatile(() => ({
     courses: [],
     freeLessons: [],
@@ -183,9 +184,7 @@ export const PokerSchoolCoursesModel = types
     },
 
     getNextItemFromActiveList(currentItem) {
-      console.log(currentItem, '1233')
       const currentItemIndex = self.activeList.findIndex(item => item.id === currentItem)
-      console.log(currentItemIndex, 'currentItemIndex', self.activeList.length)
       self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : null
     },
 

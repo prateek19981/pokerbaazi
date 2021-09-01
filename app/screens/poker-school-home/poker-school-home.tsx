@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Alert, FlatList, } from 'react-native'
+import { View, ScrollView, Alert, FlatList } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -28,11 +28,18 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const flatListRef = React.useRef(null)
   const [isLoading, setIsLoading] = useState(true)
 
-  const { homeOrder, homeLiveStream, homeCourses, homeFreeLessons, homeQuizzes, homeBanners } = store.PokerSchoolStore.Home
+  const {
+    homeOrder,
+    homeLiveStream,
+    homeCourses,
+    homeFreeLessons,
+    homeQuizzes,
+    homeBanners,
+  } = store.PokerSchoolStore.Home
   const { userResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
 
-  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
+  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
 
   useEffect(() => {
     (async () => {
@@ -48,7 +55,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return navigation.addListener('tabPress', () => flatListRef.current?.scrollToIndex({ index: 0 }))
   }, [navigation])
 
-  const renderTinyPagination = useRef(({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />).current
+  const renderTinyPagination = useRef(({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex}
+    total={data.length} />).current
 
   const renderTinyItem = useRef(({ item }) => { return (<TinyCard preset={item} />) }).current
 
@@ -61,6 +69,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
+  const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
+
+  const onPressFreeLesson = (lesson) => navigation.navigate('PokerSchoolVideoPlayer', {
+    id: lesson.lessonId,
+    title: lesson.title,
+    description: lesson.description,
+    videoURL: lesson.videoURL.split('v=')[1],
+    list: homeFreeLessons,
+  })
+
   const LiveStream = () => {
     return (
       <>
@@ -72,7 +90,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               tag={liveStream.tags.tag2}
               broadcastDate={transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
               broadcastTime={transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
-              thumbnailSource={{ uri: liveStream.thumbnail }} />
+              thumbnailSource={{ uri: liveStream.thumbnail }} />,
           )
         }
       </>
@@ -84,16 +102,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       <>
         <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolQuiz'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={styles.ML} />
+          <View style={styles.BlankView} />
           {
             homeQuizzes.map((quizzes) =>
               <Quiz title={quizzes.quizTitle}
                 question={quizzes.questionCount}
                 quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
                 key={quizzes.quizId}
-                tileStyle={{ marginRight: 12 }}
-                onPress = {() => quizNavigationHandler(quizzes.quizId, homeQuizzes)}
-              />
+                tileStyle={styles.QuizTile}
+                onPress={() => quizNavigationHandler(quizzes.quizId, homeQuizzes)}
+              />,
             )
           }
         </ScrollView>
@@ -109,7 +127,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           showsHorizontalScrollIndicator={false}
           persistentScrollbar={true}
           focusable={true}>
-          <View style={styles.ML} />
+          <View style={styles.BlankView} />
           {
             homeCourses.map((course) =>
               <HomeCourseCard title={course.name}
@@ -118,9 +136,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                 videoCount={course.videoCount}
                 quizCount={course.quizCount}
                 proficiency={course.type}
-                onPress={() => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })}
+                onPress={() => onPressHomeCourse(course)}
                 key={course.courseId}
-              />
+              />,
             )
           }
         </ScrollView>
@@ -133,23 +151,18 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       <>
         <HeaderSection title={'Free Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={styles.ML} />
-          {
-            homeFreeLessons.map((lesson) =>
-              <HomeFreeLessons
-                key={lesson.lessonId}
-                thumbnailSource={{ uri: lesson.thumbnail }}
-                title={lesson.title}
-                duration={lesson.duration}
-                gameType={lesson.gameType}
-                audience={lesson.audience}
-                lesson={() => navigation.navigate('PokerSchoolVideoPlayer', {
-                  title: lesson.title,
-                  description: lesson.description,
-                  videoURL: 'aE4E-6HSKk4',
-                })}
-              />
-            )
+          <View style={styles.BlankView} />
+          {homeFreeLessons.map((lesson) =>
+            <HomeFreeLessons
+              key={lesson.lessonId}
+              thumbnailSource={{ uri: lesson.thumbnail }}
+              title={lesson.title}
+              duration={lesson.duration}
+              gameType={lesson.gameType}
+              audience={lesson.audience}
+              lesson={() => onPressFreeLesson(lesson)}
+            />,
+          )
           }
         </ScrollView>
       </>
@@ -158,7 +171,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const BannerHome = () => {
     return (
-      <View style={{ marginHorizontal: 18, marginTop: 24 }}>
+      <View style={styles.BannerContainer}>
         <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} />
       </View>
     )

@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView, } from 'react-native'
+import { View, Text, ScrollView, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, } from '@components'
+import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -14,6 +14,7 @@ import Video from '../poker-school-courses/assets/video-icon.svg'
 import { CourseCard } from '../../poker-school/components/course-card/course-card'
 
 import { styles } from './poker-school-individual-course.style'
+import { PromotionalCard } from '../../poker-school/components'
 
 export interface SchoolIndividualCourseProps {
   route: {
@@ -28,7 +29,7 @@ const screenId = 'PokerSchoolIndividualCourse'
 export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCourseProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
-
+  const { homeBanners } = store.PokerSchoolStore.Home
   const courseId = route.params.courseId
 
   const [isLoading, setIsLoading] = useState(true)
@@ -67,6 +68,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const toggleTextShown = () => {
     setTextShown(!textShown)
   }
+  const onPress = (chapter) => navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
+
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -77,14 +80,13 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
         backgroundColor={colors.palette.white} />
       {
         isLoading
-          ? <LoadProgress/>
-          : <View style={styles.FX}>
+          ? <LoadProgress />
+          : <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
 
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
-                {/* <Text style={styles.Tag}>{individualCourseDetail.audience}</Text> */}
-                <View style={styles.FX} />
+                <View style={styles.BlankView} />
               </View>
               <Text numberOfLines={2}
                 lineBreakMode={'tail'}
@@ -93,7 +95,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               <Text style={styles.DescriptionTitle}>DESCRIPTION</Text>
               <Text onTextLayout={onTextLayout}
                 numberOfLines={numLines}
-                style={{ lineHeight: 20, fontSize: 12 }}
+                style={styles.DescriptionText}
                 ellipsizeMode='tail'>
                 {individualCourseDetail.description}
               </Text>
@@ -107,7 +109,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
             <ScrollView style={styles.Scroll}>
               <Text style={styles.ChapterContains}>What You’ll
-              Get</Text>
+                Get</Text>
               <View style={styles.ContentContainer}>
                 <View style={{ alignItems: 'center' }}>
                   <ChapterIcon size={22} />
@@ -124,7 +126,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 </View>
               </View>
               <Button title={'WATCH NOW'}
-                icon={<Icon name={'play'} color={colors.palette.blue28} style={{ marginRight: 10 }}/>}
+                icon={<Icon name={'play'} color={colors.palette.blue28} style={styles.PlayIcon} />}
                 type={'outline'}
                 titleStyle={styles.ButtonTitle}
                 buttonStyle={styles.WatchButton} />
@@ -132,17 +134,16 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 individualCourseDetail.chapter?.length
                   ? <View>
                     <Text style={styles.ChapterHeader}>Chapters</Text>
-                    <View style={{ paddingBottom: 24 }}>
+                    <View style={styles.ChapterContainer}>
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {
                           return (
                             <CourseCard courseTitle={chapter.chapterName}
-                              onPress={() => navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })}
+                              onPress={() => onPress(chapter)}
                               source={{ uri: `${chapter.chapterThumbnail}` }}
                               videoCount={chapter.videoCount}
                               quizCount={chapter.quizCount}
                               key={index}
-                              style={{ marginTop: 0 }}
                             />
                           )
                         })
@@ -152,12 +153,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   </View>
                   : null
               }
-              {/* {promotionalData.length ? <View style={{ */}
-              {/*  // marginHorizontal: 18, */}
-              {/*  marginTop: 24, */}
-              {/* }}> */}
-              {/*  <PromotionalCard data={promotionalData} /> */}
-              {/* </View> : null} */}
+              {homeBanners.length
+                ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
 
           </View>

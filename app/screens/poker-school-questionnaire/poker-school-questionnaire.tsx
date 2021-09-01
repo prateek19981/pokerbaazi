@@ -141,7 +141,12 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
                 quizStatus={quizStatus}
               />
               : <View style={styles.EmptyStateMessage}>
-                <Icon name={'poker-school-arrow-icon'} size={22} color={colors.palette.grey65} style={styles.BackButton} onPress={() => navigation.goBack()}/>
+                <Icon
+                  name={'poker-school-arrow-icon'}
+                  size={22}
+                  color={colors.palette.grey65}
+                  style={styles.BackButton}
+                  onPress={() => navigation.goBack()}/>
                 {listEmptyComponent()}
               </View>
         }

@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
 
   Scroll: {
     flex: 1,
-    marginHorizontal: 17,
+    paddingHorizontal: 17,
     marginTop: 22
   } as ViewStyle,
 
@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
     marginBottom: 16
   } as TextStyle,
 
-  StickyBottom: {
+  StickyBottomTile: {
     alignItems: 'center',
     backgroundColor: colors.palette.greyE1,
     flexDirection: 'row',
@@ -75,4 +75,29 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     bottom: 0,
   } as ViewStyle,
+
+  PlaylistModalContainer: {
+    justifyContent: 'flex-end',
+    bottom: 0
+  } as ViewStyle,
+
+  QuizTile: {
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.grey4E4,
+  },
+
+  ModalStyle: { bottom: 0 },
+
+  BottomTileThumbnail: { height: 70, width: 70 } as ViewStyle,
+  BottomTileTextContainer: { flex: 1, paddingHorizontal: 18 } as ViewStyle,
+  BottomTileTitle: { fontSize: 10, lineHeight: 12 } as TextStyle,
+  BottomTileDescription: { fontSize: 14, lineHeight: 16 } as TextStyle,
+  BottomTileIcon: { marginRight: 20 } as ViewStyle,
+  TileListingScroll: { paddingHorizontal: 25 } as ViewStyle
+
 })

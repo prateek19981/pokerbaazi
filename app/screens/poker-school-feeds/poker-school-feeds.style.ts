@@ -34,5 +34,10 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 18,
     color: colors.palette.grey999
-  } as TextStyle
+  } as TextStyle,
+
+  IframeContainer: { backgroundColor: colors.palette.black00 } as ViewStyle,
+
+  MarginDot: { marginHorizontal: 5 } as ViewStyle,
+
 })
