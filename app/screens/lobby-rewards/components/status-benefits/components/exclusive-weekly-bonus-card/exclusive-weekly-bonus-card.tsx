@@ -7,7 +7,6 @@ import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
 import Alert from '../../assets/alert.svg'
-
 import { styles } from './exclusive-weekly-bonus-card.styles'
 import { styles as LevelUpgradeStyle } from '../level-upgrade-maintenance-card/level-upgrade-maintenance-card.styles'
 import { useNavigation } from '@react-navigation/core'

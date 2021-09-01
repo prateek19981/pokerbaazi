@@ -42,7 +42,7 @@ export const AppStaticConfigModel = types
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.mainBanners = mainBannersConfig
           self.registerScreen = registerScreenConfig
-          self.rewardsEnabled = rewardsConfig?.enabled
+          self.rewardsEnabled = true
 
         }
       } catch (err) {

@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { Text, View } from 'react-native'
+import { ImageBackground, Text, View } from 'react-native'
 
-import { CardView, CustomGradient, ProgressBar } from '@components'
+import { CardView, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -22,8 +22,8 @@ export interface LevelUpgradeDetailsContainerProps {
 export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDetailsContainerProps> = (props: any) => {
   const { nextLevelInfo, maintenanceInfo, membershipInfo } = props
   const { currentLevel } = membershipInfo
-  const { requiredRake: maintenanceRequiredRake, maintenanceLevelName } = maintenanceInfo
-  const { requiredRake: nextLevelRequiredRake, nextLevelName } = nextLevelInfo
+  const { requiredRake: maintenanceRequiredRake, maintenanceLevelName, levelTag3x: maintenanceBgImage } = maintenanceInfo
+  const { requiredRake: nextLevelRequiredRake, nextLevelName, levelTag3x: nextLevelBgImage } = nextLevelInfo
 
   const getProgress = () => {
     const progressType = maintenanceRequiredRake && maintenanceRequiredRake !== "0" ? 'maintenance' : 'normal'
@@ -39,6 +39,33 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
     return progress
   }
 
+  const trimBoldTags = (str) => {
+    const initialText = str.split('<b>')
+    const finalText = initialText[1].split('</b>')
+    const finalStr = finalText[0].concat(' ')
+    return finalStr
+  }
+
+  const getMessage = (msg) => {
+    const msgArray = msg.split(' ')
+    if (msgArray.length) {
+      return msgArray.map((item, index) => {
+        if (item.includes('<b')) {
+          return (
+            <Text style={styles.ExtraBenefitsText2} key={`msg-key-${item}-${index}`}>
+              {trimBoldTags(item)}
+            </Text>
+          )
+        }
+        return (
+          <Text style={styles.ExtraBenefitsText1} key={`msg-key-${item}-${index}`}>
+            {`${item} `}
+          </Text>
+        )
+      })
+    }
+  }
+
   return (
     <CardView style={styles.LeverUpgradeContainer}>
       <View style={styles.LevelUpgradeMaintainContainer}>
@@ -49,8 +76,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
         <View style={styles.ExtraBenefitsTextContainer}>
           <View style={styles.ExtraBenefitsAlert}><Alert /></View>
           <View style={styles.ExtraBenefitsAlertText}>
-            <Text style={styles.ExtraBenefitsText1}>{membershipInfo && membershipInfo.achievementMessage ? membershipInfo.achievementMessage : ''}</Text>
-            {/* <Text style={styles.ExtraBenefitsText2}>Platinum.</Text> */}
+            {membershipInfo && membershipInfo.achievementMessage ? getMessage(membershipInfo.achievementMessage) : null}
           </View>
         </View>
       </View>
@@ -83,11 +109,8 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                   </Text>
                   <Text style={styles.LevelHeading2}>Maintain</Text>
                   <View style={styles.LevelGradientContainer}>
-                    <CustomGradient
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 0 }}
-                      locations={[0, 0.3, 0.9]}
-                      colors={[colors.palette.grayB9, colors.palette.grey3E3, colors.palette.grayB9]}
+                    <ImageBackground
+                      source={maintenanceBgImage ? { uri: maintenanceBgImage } : null}
                       style={styles.LevelGradient}
                     />
                     <Text style={styles.LevelText}>{maintenanceLevelName || ''}</Text>
@@ -122,12 +145,8 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                 </Text>
                 <Text style={styles.LevelHeading2}>Upgrade</Text>
                 <View style={styles.LevelGradientContainer}>
-                  <CustomGradient
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    locations={[0, 0.3, 0.9]}
-                    colors={
-                      [colors.palette.goldFF, colors.palette.white, colors.palette.goldFF]}
+                  <ImageBackground
+                    source={nextLevelBgImage ? { uri: nextLevelBgImage } : null}
                     style={styles.LevelGradient}
                   />
                   <Text style={[
