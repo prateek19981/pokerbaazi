@@ -32,7 +32,8 @@ const authInstance = () => ({
   avatarId: 1,
   userLevel: 'Bronze',
   totalPlayers: 0,
-  totalTournaments: 0
+  totalTournaments: 0,
+  userPromoBalance: 0
 })
 
 const authViews = (self) => ({
@@ -279,7 +280,7 @@ const authSessionActions = (self) => ({
   }),
 
   getUserBalance: flow(function*() {
-    const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance)
+    const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance, data.realPromoBalance)
     const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-balance')
     yield self.env.lobbyConnector.getUserBalance(1)
     return unsubscribe
@@ -399,8 +400,9 @@ const authUserDataActions = (self) => ({
     self.avatarId = avatarId
   },
 
-  setUserBalance: (balance: number) => {
+  setUserBalance: (balance: number, promoBalance: number) => {
     self.userBalance = balance
+    self.userPromoBalance = promoBalance
   }
 
 })

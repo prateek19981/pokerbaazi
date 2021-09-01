@@ -2,8 +2,9 @@ import { LobbyConnector } from '@services'
 
 function processUserBalance(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { realTotalBalance: 0, timestamp: 0 }
+  const result = { realTotalBalance: 0, realPromoBalance: 0, timestamp: 0 }
   result.realTotalBalance = this.parseInt(source.realTotalBalance)
+  result.realPromoBalance = this.parseInt(source.realPromoBalance)
   result.timestamp = this.parseInt(source.timestamp)
   this.fireDataEvent('lobby-refresh-balance', result)
 }

@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { Icon } from '@theme'
 
 import { styles } from './modal-screen.styles'
+import { translate } from '@translate'
 
 export interface ModalScreenProps {
   tourney: {
@@ -21,16 +22,18 @@ export interface ModalScreenProps {
   setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5, arg6) => Promise<void>
   ticketAvailable: boolean
   tourneyCoinType: number
+  showPromoBalanceNotAllowedText: boolean
 }
 
 export const HomeTourneyDetailsModal = memo(
   forwardRef((props: ModalScreenProps, ref) => {
-    const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType } = props
+    const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType, showPromoBalanceNotAllowedText } = props
     const store = useStores()
     const modalRef = useRef(null)
 
     const authDetails = store.AuthStore
-    const balance = authDetails.userBalance
+    const { userBalance = 0, userPromoBalance = 0 } = authDetails
+    const myBalance = showPromoBalanceNotAllowedText ? userBalance : (userBalance - userPromoBalance)
 
     const [isLoading, setLoading] = useState<boolean>(false)
 
@@ -48,7 +51,7 @@ export const HomeTourneyDetailsModal = memo(
       canRegisterOrUnregister = true
     } else {
       if (tourneyCoinType === 1) {
-        if (balance >= buyIn) {
+        if (userBalance >= buyIn) {
           messageToBeDisplayed = 'Are you sure you want to register?'
           buttonText = 'REGISTER'
           canRegisterOrUnregister = true
@@ -120,12 +123,15 @@ export const HomeTourneyDetailsModal = memo(
                   <View style={styles.BalanceRow}>
                     <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                     <Text style={styles.AmountText}>
-                      {convertNumberToCommasKLC(Number(balance), true, false, true)}
+                      {convertNumberToCommasKLC(Number(myBalance), true, false, true)}
                     </Text>
                   </View>
                   <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
                 </View>
               </View>
+              {showPromoBalanceNotAllowedText && (
+                <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
+              )}
               <TouchableOpacity onPress={canRegisterOrUnregister ? register : hide} disabled={isLoading} style={styles.Button}>
                 {!isLoading ? (
                   <Text style={styles.ButtonText}>
