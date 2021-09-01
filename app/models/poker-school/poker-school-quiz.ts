@@ -77,7 +77,7 @@ export const PokerSchoolQuizModel = types
     },
 
     getInitialQuizStatus() {
-      self.userResponses = self.rootStore.PokerSchoolStore.schoolQuizData
+      self.userResponses = self.rootStore.PokerSchoolStore.appQuizProgress
     },
 
     getScoreDetails(screenId: string, quizId: string) {

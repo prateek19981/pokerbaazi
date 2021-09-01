@@ -44,10 +44,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await store.PokerSchoolStore.getUserSchoolData(screenId)
+      await store.PokerSchoolStore.fetchUserProgress(screenId)
       await store.PokerSchoolStore.Home.fetchHomeData(screenId)
       setIsLoading(false)
-
     })()
   }, [])
 

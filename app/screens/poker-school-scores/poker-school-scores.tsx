@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
@@ -30,25 +30,26 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const store = useStores()
 
   const [isLoading, setIsLoading] = useState(true)
+  const [isNextLoading, setIsNextLoading] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
+  const quizIdRef = useRef({ quizId: props.route?.params.quizId }).current
 
-  const { quizId } = props.route?.params
   const goBackRoute = props.route?.params.goBackRoute
 
   const { scoreDetails, questionnaireData, totalQuestions, activeList, nextItem, userResponses } = store.PokerSchoolStore.Quiz
   const { homeBanners } = store.PokerSchoolStore.Home
 
-  const fetchData = async () => {
-    setIsLoading(true)
+  const fetchData = async (quizId) => {
     await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId)
     await store.PokerSchoolStore.Quiz.getScoreDetails(screenId, quizId)
-    setIsLoading(false)
+    store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
   }
 
   useEffect(() => {
     (async () => {
-      await fetchData()
-      store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
+      setIsLoading(true)
+      await fetchData(quizIdRef.quizId)
+      setIsLoading(false)
     })()
     return () => {
       store.PokerSchoolStore.Quiz.resetScoreDetails()
@@ -80,10 +81,17 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     setIsVisible(true)
   }
 
-  const nextButtonHandler = (currentQuizId) => {
-    if (currentQuizId === quizId) return
+  const fetchNextButtonData = async (quizId) => {
+    setIsNextLoading(true)
+    await fetchData(quizId)
+    setIsNextLoading(false)
+  }
+
+  const nextButtonHandler = async (currentQuizId) => {
+    if (currentQuizId === quizIdRef.quizId && (userResponses[currentQuizId]?.status === 'completed')) return
+    quizIdRef.quizId = currentQuizId
     if (userResponses[currentQuizId]?.status === 'completed') {
-      navigation.push('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId: currentQuizId })
+      await fetchNextButtonData(currentQuizId)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId: currentQuizId })
     }
@@ -92,7 +100,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const viewSolutionsHandler = () => {
     navigation.navigate('PokerSchoolQuestionnaire',
       {
-        quizId,
+        quizId: quizIdRef.quizId,
         isShowSolution: true,
         quizStatus: StatusType.COMPLETED,
         goBackRoute,
@@ -100,18 +108,13 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   }
 
   return <View style={styles.Container}>
-    {isLoading ? <LoadProgress visible={true} /> : <><CustomSvg.Svg height='180'
+    {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
       width='100%'
       style={styles.BackgroundImage}>
       <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 40} rx='70%' ry='110' fill={colors.palette.blue04} />
     </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
-      {/* <Icon name={'header-cross'} */}
-      {/*  style={styles.CrossIcon} */}
-      {/*  size={18} */}
-      {/*  color={colors.palette.white} */}
-      {/*  onPress={() => navigation.goBack()} /> */}
       <Text style={styles.ScoreText}>Score</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{scoreDetails.CORRECT}</Text>
@@ -145,6 +148,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
           onPress={viewSolutionsHandler}
+          disabled={!userResponses[quizIdRef.quizId]?.status || (userResponses[quizIdRef.quizId]?.status !== 'completed')}
         />
       </View>
       {homeBanners.length ? <View style={styles.PromotionalCardContainer}>

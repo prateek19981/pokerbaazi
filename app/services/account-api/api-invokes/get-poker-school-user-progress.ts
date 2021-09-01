@@ -3,7 +3,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 
-export class GetUserSchoolData implements BaseApiHandler {
+export class GetPokerSchoolUserProgress implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch user progress
    * @param params

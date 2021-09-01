@@ -94,7 +94,7 @@ import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
 import { GetCashierData } from '../api-invokes/get-cashier-data'
 import { GetPokerSchoolQuiz } from '../api-invokes/get-poker-school-quiz'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
-import { GetUserSchoolData } from '../api-invokes/get-user-school-data'
+import { GetPokerSchoolUserProgress } from '../api-invokes/get-poker-school-user-progress'
 import { PostUserSchoolData } from '../api-invokes/post-user-school-data'
 import { GetSchoolHome } from '../api-invokes/get-school-home'
 import { GetSchoolCourses } from '../api-invokes/get-school-courses'
@@ -802,8 +802,8 @@ export class Api {
   /**
    * Get quiz
    */
-  static async getUserSchoolData() {
-    return new GetUserSchoolData().invoke()
+  static async getPokerSchoolUserProgress() {
+    return new GetPokerSchoolUserProgress().invoke()
   }
 
   /**

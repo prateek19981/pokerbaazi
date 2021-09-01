@@ -20,46 +20,46 @@ const schoolRootStoreProps = {
 }
 
 const schoolRootStoreVolatileProps = () => ({
-  schoolAppStatus: [],
-  schoolVideoData: [],
-  schoolQuizData: {},
+  appProgress: [],
+  appVideoProgress: [],
+  appQuizProgress: {},
 })
 
 const schoolRootStoreActions = (self) => {
 
-  const getAppStatusData = (userData) => {
+  const updateUserProgress = (userData) => {
     for (const obj in userData) {
       if (userData[obj]) {
         const { chapterProgress } = userData[obj]
         chapterProgress.forEach(chapter => {
           const { quizProgress, videoProgress } = chapter
           quizProgress.forEach(quiz => {
-            self.schoolQuizData[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
+            self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
           })
           videoProgress.forEach(video => {
-            self.schoolVideoData[video.videoId] = { status: video.status }
+            self.appVideoProgress[video.videoId] = { status: video.status }
           })
         })
       }
     }
   }
 
-  const getUserSchoolData = flow(function* (screenId) {
+  const fetchUserProgress = flow(function* (screenId) {
     try {
-      const resp = yield Api.getUserSchoolData()
-      self.schoolAppStatus = resp.msg
-      getAppStatusData(resp.msg)
+      const resp = yield Api.getPokerSchoolUserProgress()
+      self.appProgress = resp.msg
+      updateUserProgress(resp.msg)
       self.Quiz.getInitialQuizStatus()
     } catch (err) {
       if (err.message.toLowerCase() !== 'no record found!') {
         const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }
-        Sentry.log(`Fetch quiz data: ${err}`)
+        Sentry.log(`Fetch user progress data: ${err}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }
   })
   return {
-    getUserSchoolData
+    fetchUserProgress
   }
 
 }

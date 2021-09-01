@@ -18,21 +18,22 @@ export interface PokerSchoolQuizProps {}
 
 export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer(() => {
   const navigation = useNavigation()
-  const rootStore = useStores()
-  const { freeQuizzes, fetchFreeQuizzes, getQuizStatus, userResponses, updateActiveList } = rootStore.PokerSchoolStore.Quiz
-  const { homeBanners } = rootStore.PokerSchoolStore.Home
+  const store = useStores()
+
+  const { freeQuizzes, userResponses } = store.PokerSchoolStore.Quiz
+  const { homeBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchFreeQuizzes(screenId)
+      await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
       setIsLoading(false)
     })()
   }, [])
 
   const quizNavigationHandler = (quizId, list) => {
-    updateActiveList(list)
+    store.PokerSchoolStore.Quiz.updateActiveList(list)
     if (userResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
     } else {
@@ -45,7 +46,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
       <Quiz
         title={item.quizTitle}
         question={item.questionCount}
-        quizStatus={getQuizStatus(item.quizId)}
+        quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
         key={item.quizId}
         onPress = {() => quizNavigationHandler(item.quizId, freeQuizzes)}
       />

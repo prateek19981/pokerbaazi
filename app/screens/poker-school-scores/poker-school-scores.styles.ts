@@ -7,6 +7,11 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  AbsoluteLoader: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1
+  } as ViewStyle,
+
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject,
   },

@@ -1,5 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Alert, ScrollView } from 'react-native'
+
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -54,7 +55,6 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
-
       {isLoading
         ? <LoadProgress />
         : <>
@@ -71,13 +71,11 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 />
               )
             })}
-
             {homeBanners.length
               ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
           </ScrollView>
         </>
       }
-
     </CustomSafeAreaView>
   )
 },
