@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Linking, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './invite-banner.styles'
 import { CustomImage, CustomTouchableButton, Switch } from '@components'
 import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
@@ -62,14 +62,25 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       social: Share.Social.WHATSAPP,
     }
 
-    Share.shareSingle(shareOptions)
-      .then(res => {
-        // TODO
-        console.log(res)
+    if (Device.isAndroid) {
+      Share.shareSingle(shareOptions)
+        .then(res => {
+          // TODO
+          console.log(res)
+        })
+        .catch(error => {
+          error && Sentry.log(`Share my app using refer and earn button: ${error}`)
+        })
+    } else {
+      const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
+      const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
+      Linking.canOpenURL(finalWhatsAppUrl).then(supported => {
+        if (supported) {
+          Linking.openURL(finalWhatsAppUrl)
+        }
       })
-      .catch(error => {
-        error && Sentry.log(`Share my app using refer and earn button: ${error}`)
-      })
+    }
+
   }
 
   const onCopyCode = async () => {

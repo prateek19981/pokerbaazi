@@ -9,7 +9,7 @@ import { Transactions } from './transaction-raf/transaction-raf'
 import { FriendsInvited } from './friends-invited/friends-invited'
 import { HowItWorks } from './how-it-works'
 import { styles } from './lobby-more-refer-a-friend.styles'
-import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -122,7 +122,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        url: shareImageBase64
+        ...(Device.isAndroid && { url: shareImageBase64 })
       }
 
       Share.open(shareOptions)
@@ -206,7 +206,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
                     <CardView style={styles.ModalCard}>
                       <CustomImage source={images['image_refer_nudge_illustration']} style={styles.ModalImage} />
                       <View style={styles.ModalCardInfo}>
-                        <Text style={styles.ModalCardHeading}>Nudge Friends</Text>
+                        <Text style={styles.ModalCardHeading}>Poke a Friend</Text>
                         <Text style={styles.ModalCardSubText} numberOfLines={2}>
                           Earn upto ₹750 Bonus Cash every week
                         </Text>
@@ -214,7 +214,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
                           viewStyle={[styles.Button, styles.ModalNudgeButton]}
                           onPress={() => onTabChange('Friends')}
                         >
-                          <Text style={styles.ButtonText}>Nudge</Text>
+                          <Text style={styles.ButtonText}>Poke Friend</Text>
                         </CustomTouchableButton>
                       </View>
                     </CardView>

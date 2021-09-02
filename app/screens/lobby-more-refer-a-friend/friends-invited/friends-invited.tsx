@@ -207,7 +207,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                         i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage
                       }
                     >
-                      <Text style={styles.FriendReferralInfoHeading}>Pan Verification</Text>
+                      <Text style={styles.FriendReferralInfoHeading}>Pan Verification Sign Up Bonus</Text>
                       <View style={styles.RowCentered}>
                         {i.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
                         <CustomImage source={images['image_money']} style={{ width: 12, height: 12 }} />
@@ -217,7 +217,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                       </View>
                       {i.status === 'active' && (
                         <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
-                          <Text style={styles.NudgeButtonText}>NUDGE</Text>
+                          <Text style={styles.NudgeButtonText}>Poke Friend</Text>
                         </TouchableOpacity>
                       )}
                     </View>
@@ -291,7 +291,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                       </View>
                       {i.status === 'active' && (
                         <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
-                          <Text style={styles.NudgeButtonText}>NUDGE</Text>
+                          <Text style={styles.NudgeButtonText}>Poke Friend</Text>
                         </TouchableOpacity>
                       )}
                     </View>
@@ -368,7 +368,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 <CustomImage source={images['image_money_earned']} style={styles.MoneyEarned} />
                 <Text style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</Text>
               </View>
-              <Text style={styles.ContentText}>Total Money Earned</Text>
+              <Text style={styles.ContentText}>Total Coins Earned</Text>
             </View>
             {renderNudgeIcon(item.stages, item.name)}
             <AnimatedArrow shouldRotate={isExpended} />

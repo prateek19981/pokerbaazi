@@ -1,21 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import { Linking, Text, TouchableOpacity, View } from 'react-native'
+import React from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomGradient, CustomImage, CustomTouchableButton } from '@components'
-import { convertNumberToCommasKLC, Device, generateBranchObjectLink, images, RNFbsdk } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
-import InviteMoreIcon from "./assets/refer-&-earn.styles.svg"
-import FriendsInvitedIcon from "./assets/friends-invited.svg"
-import EarnMoreIcon from "./assets/earn-more.svg"
-import PrivateTableIcon from "./assets/private-tables.svg"
+import InviteMoreIcon from './assets/refer-&-earn.styles.svg'
+import FriendsInvitedIcon from './assets/friends-invited.svg'
+import EarnMoreIcon from './assets/earn-more.svg'
+import PrivateTableIcon from './assets/private-tables.svg'
 
 import { styles } from './refer-&-earn.styles'
 import { colors, Icon } from '@theme'
-
-const IMAGE_MAX_WIDTH = 500
 
 export interface ReferAndEarnProps {
   openEarnMoreModal: () => void
@@ -49,102 +46,13 @@ const HOW_IT_WORKS = [
     subText: 'Get rewards for upto 5 referrals in a week',
   },
 ]
-interface ProgressBarProps {
-  percentage: number
-}
-const ProgressBar: React.FunctionComponent<ProgressBarProps> = ({ percentage = 0 }) => (
-  <View style={styles.ProgressBarContainer}>
-    <View style={[styles.ProgressBar, { width: `${percentage}%` }]} />
-  </View>
-)
 
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
   const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressRakeBackIcon } = props
-  const referFriendBanner = store?.AppConfigStore?.referFriendBanner
-  const IMAGE_ASPECT_RATIO =
-    (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || Device.screenWidth / 2.5)
-  const IMAGE_WIDTH = Device.screenWidth < IMAGE_MAX_WIDTH ? Device.screenWidth : IMAGE_MAX_WIDTH
-  const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
   const navigation = useNavigation()
 
-  const { fetchReferralCode, referralCode, hideHowItWorksSection, showHowItWorksSection } = store.ReferralStore
-  const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  )
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  )
-  const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
-    'redirection_url': 'GuestRegisterInvite',
-    'sign_up_code': referralCode.referralCode,
-  }
-  const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
-  const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
-
-  const onFacebookShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(
-      referLinkTitle,
-      referLinkDescription,
-      referShareCustomMetadata,
-      translate(`accountApi.branchShareReferFeature`),
-      translate(`accountApi.branchShareReferGenericChannel`),
-      translate(`accountApi.branchShareReferCampaign`),
-      translate(`accountApi.branchShareReferDesktopUrl`),
-    )
-    const shareLinkContent = {
-      contentType: 'link',
-      contentUrl: branchObjectLink.url,
-      quote: referShareMessage.replace('__LINK__', branchObjectLink.url),
-    }
-    RNFbsdk.ShareDialog.canShow(shareLinkContent).then(canShow => {
-      if (canShow) {
-        RNFbsdk.ShareDialog.show(shareLinkContent)
-      }
-    })
-  }
-  const onWhatsAppShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(
-      referLinkTitle,
-      referLinkDescription,
-      referShareCustomMetadata,
-      translate(`accountApi.branchShareReferFeature`),
-      translate(`accountApi.branchShareReferGenericChannel`),
-      translate(`accountApi.branchShareReferCampaign`),
-      translate(`accountApi.branchShareReferDesktopUrl`),
-    )
-    const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
-    Linking.canOpenURL(finalWhatsAppUrl).then(supported => {
-      if (supported) {
-        Linking.openURL(finalWhatsAppUrl)
-      }
-    })
-  }
-  const onTwitterShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(
-      referLinkTitle,
-      referLinkDescription,
-      referShareCustomMetadata,
-      translate(`accountApi.branchShareReferFeature`),
-      translate(`accountApi.branchShareReferGenericChannel`),
-      translate(`accountApi.branchShareReferCampaign`),
-      translate(`accountApi.branchShareReferDesktopUrl`),
-    )
-    const twitterParameters = []
-    twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
-    const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')
-    Linking.canOpenURL(finalTwitterUrl).then(supported => {
-      if (supported) {
-        Linking.openURL(finalTwitterUrl)
-      }
-    })
-  }
-
+  const { referralCode, hideHowItWorksSection, showHowItWorksSection } = store.ReferralStore
   const handleNavigation = screen => {
     navigation.navigate(screen)
   }
@@ -172,7 +80,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             ))}
             <View style={styles.HowItWorksFooter}>
               <TouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
-                <Text style={styles.HowItWorksButtonText}>Ok, Got it</Text>
+                <Text style={styles.HowItWorksButtonText}>Got it</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.HowItWorksButton}
@@ -181,7 +89,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   hideHowItWorksSection()
                 }}
               >
-                <Text style={styles.HowItWorksButtonText}>View More</Text>
+                <Text style={styles.HowItWorksButtonText}>Tell Me More</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -225,7 +133,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             </View>
 
             {/*  Bonus Earned Section */}
-            <Text style={styles.BonusEarnedHeaderText}>Bonus Earned Breakup</Text>
+            <Text style={styles.BonusEarnedHeaderText}>Breakup of Bonus Earned</Text>
             <CardView style={styles.BonusEarnedSection}>
               <View style={styles.BonusEarnedBlock}>
                 <Text style={styles.BonusEarnedText}>Bonus Earned</Text>
@@ -255,12 +163,14 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                       <CustomImage source={images['image_money']} style={styles.MoneyImage} />
                       <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(item.bonusEarned)}</Text>
                     </View>
-                    <Text
-                      onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}
-                      style={styles.BonusEarnedLink}
-                    >
-                      {item.coinType}
-                    </Text>
+                    <TouchableOpacity onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}>
+                      <Text
+
+                        style={styles.BonusEarnedLink}
+                      >
+                        {item.coinType}
+                      </Text>
+                    </TouchableOpacity>
                   </View>
                   {index < referralCode.bonusBreakup?.length - 1 && <Text style={styles.JourneySectionAmount}>+</Text>}
                 </>
@@ -307,7 +217,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         )}
 
         <CustomTouchableButton viewStyle={[styles.NudgeButton, styles.Button]} onPress={onShare}>
-          <Text style={styles.ButtonText}>INVITE YOUR FRIENDS</Text>
+          <Text style={styles.ButtonText}>Invite Now</Text>
         </CustomTouchableButton>
 
         {/* Private Table Card */}

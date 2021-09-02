@@ -137,7 +137,7 @@ export class GetReferralList implements BaseApiHandler {
         return 'active'
       } else if (totalCoins >= slabEnd) {
         return 'completed'
-      } else if (totalCoins + 1 < slabStart) {
+      } else if ((totalCoins + 1 < slabStart) || (totalCoins === 0 && slabStart === 0 && panStatus === 'pending')) {
         return 'inactive'
       } else if (
         ((slabStart !== 0 && totalCoins + 1 >= slabStart) || (slabStart === 0 && totalCoins > slabStart)) &&
@@ -169,7 +169,7 @@ export class GetReferralList implements BaseApiHandler {
               key: item.activity_key,
               earned: i.rakeback_earned,
               totalCoins: item.total_coins,
-              title: `Rake Slab ${i.slab_no}`,
+              title: `Coin Slab ${i.slab_no}`,
               slabRange: `${i.slab_start}${i.slab_end ? ` - ${i.slab_end}` : ' and above'}`,
               status: getStageStatus(item.total_coins, i.slab_start, i.slab_end, panStatus),
               rakebackEarned: i.rakeback_earned,
@@ -201,6 +201,7 @@ export class GetReferralList implements BaseApiHandler {
         totalBonusEarned: item.total_bonus_earned,
         stages: getStagesBreakup(item.bonus_breakup, panStatus),
         registrationDate: item.reg_date,
+        totalCoins: _totalCoins
       }
     })
 
