@@ -14,7 +14,7 @@ import { styles } from './main-card.styles'
 
 export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
-    const { preset = 'cash-games', totalPlayersStats = { }, onViewTapped, showImage, showStats, customProps } = props
+    const { preset = 'cash-games', totalPlayersStats, onViewTapped, showImage, showStats, customProps } = props
     const [enabled, setEnabled] = useState(true)
 
     const [info, showInfo] = useState(false)
@@ -155,7 +155,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersStats[preset]?.count || customProps.helperText2)}
+                {totalPlayersStats?.count ? `${totalPlayersStats?.label} : ${formatDecimal(totalPlayersStats?.count)}` : customProps.helperText2}
               </Text>
             </View>
           )}

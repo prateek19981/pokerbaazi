@@ -119,7 +119,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     }
   }, [isFocused])
 
+  // TODO: NEED TO REMOVE cash-game KEY AFTER BACK END CORRECTION
   const totalPlayersStats = {
+    'cash-game': { count: totalPlayers, label: 'Now Playing' },
     'cash-games': { count: totalPlayers, label: 'Now Playing' },
     'tournaments': { count: totalTournaments, label: 'Tournaments Running' },
     'freerolls': { count: totalTournaments, label: 'Tournaments Running' },
