@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './invite-banner.styles'
 import { CustomImage, CustomTouchableButton, Switch } from '@components'
-import { Device, generateBranchObjectLink, images } from '@utils'
+import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import Clipboard from '@react-native-community/clipboard'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -38,7 +38,13 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     'sign_up_code': referralCode.referralCode,
   }
 
+  const onMoreOptionShare = () => {
+    trackEventCleverTap(translate('trackingEventNames.rafInviteAndEarn'), store.AuthStore.userNickname, store.AuthStore.userId)
+    onShare()
+  }
+
   const onWhatsAppShare = async () => {
+    trackEventCleverTap(translate('trackingEventNames.rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
@@ -64,6 +70,12 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       .catch(error => {
         error && Sentry.log(`Share my app using refer and earn button: ${error}`)
       })
+  }
+
+  const onCopyCode = async () => {
+    trackEventCleverTap(translate('trackingEventNames.rafCodeCopy'), store.AuthStore.userNickname, store.AuthStore.userId)
+    await Clipboard.setString(referralCode.referralCode)
+    setIsCopy(true)
   }
 
   const shineAnim = useRef(new Animated.Value(-150))
@@ -114,10 +126,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       <TouchableOpacity
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         style={styles.ReferCodeContainer}
-        onPress={async () => {
-          await Clipboard.setString(referralCode.referralCode)
-          setIsCopy(true)
-        }}
+        onPress={onCopyCode}
       >
         <Text style={styles.ReferCode}>{referralCode.referralCode}</Text>
         <View style={styles.RowCentered}>
@@ -126,7 +135,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
         </View>
       </TouchableOpacity>
       <View style={styles.ButtonBlock}>
-        <CustomTouchableButton viewStyle={ [styles.MoreOptionButton]} onPress={onShare}>
+        <CustomTouchableButton viewStyle={ [styles.MoreOptionButton]} onPress={onMoreOptionShare}>
           <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />
           <Text style={styles.ButtonText}>More Options</Text>
         </CustomTouchableButton>

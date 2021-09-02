@@ -271,7 +271,11 @@
   },
   "trackingEventNames": {
     "buttonClick": "button_click",
-    "templateChatMsg": "template_chat_message_posted"
+    "templateChatMsg": "template_chat_message_posted",
+    "rafInviteAndEarn": "raf_invite_and_earn",
+    "rafMoreOptions": "raf_more_options",
+    "rafWhatsapp": "raf_whatsapp",
+    "rafCodeCopy": "raf_code_copy"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
@@ -330,7 +334,7 @@
     "noHandHistoryDrawerActionText": "GAME LOBBY",
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
-    "noTicketsAvailableActionText": "VIEW OFFERS",
+    "noTicketsAvailableActionText": "VIEW OFFERS"
   },
   "tableTourneyMessages": {
     "normalBlindsUp": "Blinds Up",

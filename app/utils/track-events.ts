@@ -188,6 +188,12 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
 
 }
 
+export const trackEventCleverTap = async(eventName, userName, userId) => {
+  const deviceParams = await getCommonParams()
+  const timeStamp = Date.now()
+  CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams })
+}
+
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)

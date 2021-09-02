@@ -13,7 +13,7 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
 
   const tabs = {
     'ReferAndEarn': {
-      name: 'Refer and Earn',
+      name: 'Invite and Earn',
     },
     'Transactions': { name: 'Transactions' },
     'Friends': { name: 'Friends Invited' },

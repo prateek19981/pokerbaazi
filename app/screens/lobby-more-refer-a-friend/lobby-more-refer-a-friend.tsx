@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { useRef, useState, useEffect } from 'react'
-import { ScrollView, Text, TouchableOpacity, View, Linking } from 'react-native'
-import { CardView, CustomImage, CustomTouchableButton, ScreenHeader, SwipeModal, LoadProgress } from '@components'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { CardView, CustomImage, CustomTouchableButton, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { ReferralTopNavigator } from '../../navigation/lobby-more-refer-a-friend-navigator'
 import { InviteBanner } from './invite-banner/invite-banner'
 import { ReferAndEarn } from './refer-&-earn/refer-&-earn'
@@ -9,14 +9,15 @@ import { Transactions } from './transaction-raf/transaction-raf'
 import { FriendsInvited } from './friends-invited/friends-invited'
 import { HowItWorks } from './how-it-works'
 import { styles } from './lobby-more-refer-a-friend.styles'
-import { generateBranchObjectLink, images } from '@utils'
+import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import Share from "react-native-share"
+import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
 import { shareImageBase64 } from './share-image'
+import { useFocusEffect } from '@react-navigation/native'
 
 const screenId = 'Invite And Earn'
 
@@ -35,6 +36,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const modalKycRef = useRef(null)
   const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
+  const timerRef = useRef(null)
 
   useEffect(() => {
     (async () => {
@@ -43,6 +45,20 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       setIsLoading(false)
     })()
   }, [])
+
+  useFocusEffect(
+    useCallback(() => {
+      if (activeTab === 'ReferAndEarn') {
+        timerRef.current = setTimeout(() => {
+          trackEventCleverTap(translate('trackingEventNames.rafMoreOptions'), store.AuthStore.userNickname, store.AuthStore.userId)
+        }, 10000)
+      }
+      return () => {
+        timerRef.current && clearTimeout(timerRef.current)
+      }
+
+    }, [activeTab])
+  )
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
   const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindi' : `accountApi.referShareMessageV2`).replace(
@@ -171,7 +187,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           {referralCode.rafStatus === 'active' ? (
             <>
               <ScrollView stickyHeaderIndices={[1]}>
-                {activeTab === 'ReferAndEarn' && <InviteBanner onShare={onShare} />}
+                <InviteBanner onShare={onShare} />
                 <View>
                   <ReferralTopNavigator {...props} setActiveTab={tab => setActiveTab(tab)} activeTab={activeTab} />
                 </View>
