@@ -7,55 +7,55 @@ import { withRootStore } from '../extensions/with-root-store'
 export const PokerSchoolHomeModel = types
   .model('PokerSchoolHome', {}).extend(withRootStore)
   .volatile(() => ({
-    homeOrder: [],
-    home: [],
-    homeLiveStream: [],
-    homeCourses: [],
-    homeFreeLessons: [],
-    homeQuizzes: [],
-    homeBanners: [],
+    homeScreenOrder: [],
+    homeScreen: [],
+    homeScreenLiveStream: [],
+    homeScreenCourses: [],
+    homeScreenFreeLessons: [],
+    homeScreenQuizzes: [],
+    homeScreenBanners: [],
     totalRecords: 0,
     isUserDetailLoading: true,
   }))
   .actions(self => ({
-    getSections: (homeScreenData) => {
-      homeScreenData.forEach(item1 => Object.keys(item1)
-        .forEach(item2 => {
-          if (item2 === 'LiveStream') {
-            self.homeLiveStream = item1[item2]
-          } else if (item2 === 'courses') {
-            self.homeCourses = item1[item2]
-          } else if (item2 === 'FreeLesson') {
-            self.homeFreeLessons = item1[item2]
-          } else if (item2 === 'quiz') {
-            self.homeQuizzes = item1[item2]
-          } else if (item2 === 'Banner') {
-            self.homeBanners = item1[item2]
+    getHomeScreenSections: (homeScreenSections) => {
+      homeScreenSections.forEach(sectionObj => Object.keys(sectionObj)
+        .forEach(sectionKey => {
+          if (sectionKey === 'LiveStream') {
+            self.homeScreenLiveStream = sectionObj[sectionKey]
+          } else if (sectionKey === 'courses') {
+            self.homeScreenCourses = sectionObj[sectionKey]
+          } else if (sectionKey === 'FreeLesson') {
+            self.homeScreenFreeLessons = sectionObj[sectionKey]
+          } else if (sectionKey === 'quiz') {
+            self.homeScreenQuizzes = sectionObj[sectionKey]
+          } else if (sectionKey === 'Banner') {
+            self.homeScreenBanners = sectionObj[sectionKey]
           }
         })
       )
     },
 
-    getHomeOrder: (homeScreenData) => {
-      self.homeOrder = []
-      homeScreenData.forEach(item1 => Object.keys(item1)
-        .forEach(item2 => self.homeOrder.push(item2.toLowerCase())))
+    getHomeScreenSectionsOrder: (homeScreenSections) => {
+      self.homeScreenOrder = []
+      homeScreenSections.forEach(sectionList => Object.keys(sectionList)
+        .forEach(section => self.homeScreenOrder.push(section.toLowerCase())))
     }
   }))
   .actions(self => ({
-    fetchHomeData: flow(function* (screenId: string) {
+    fetchSchoolHomeScreen: flow(function* (screenId: string) {
       try {
-        const { msg } = yield Api.getSchoolHomeData()
-        self.home = msg
-        self.getSections(msg)
-        self.getHomeOrder(msg)
+        const { msg } = yield Api.getSchoolHomeScreen()
+        self.homeScreen = msg
+        self.getHomeScreenSections(msg.homeScreen)
+        self.getHomeScreenSectionsOrder(msg.homeScreen)
       } catch (e) {
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
+          error: 'pokerSchoolApi.getDetailsFailed',
         }
-        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
+        Sentry.log(`Fetch school home screen data: ${{ error: snackbarData, id: screenId }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),

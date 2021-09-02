@@ -28,7 +28,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const chapterId = route.params.chapterId
 
   const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
-  const { homeBanners } = store.PokerSchoolStore.Home
+  const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   useEffect(() => {
     (async () => {
@@ -59,8 +59,8 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
             <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator />
             </View>
-            {homeBanners.length ? <View style={styles.PromoCard}>
-              <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} />
+            {homeScreenBanners.length ? <View style={styles.PromoCard}>
+              <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
             </View> : null}
           </ScrollView>
       }

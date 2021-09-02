@@ -26,12 +26,12 @@ export interface PokerSchoolVideoProps {
 export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { homeBanners } = rootStore.PokerSchoolStore.Home
+  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { id, title, description, videoURL, list } = route?.params || {}
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
-  const { userResponses, updateActiveList, getQuizStatus } = rootStore.PokerSchoolStore.Quiz
+  const { userQuizzesResponses, updateActiveList, getQuizStatus } = rootStore.PokerSchoolStore.Quiz
 
   const toggleTextShown = () => {
     setTextShown(!textShown)
@@ -48,7 +48,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const quizNavigationHandler = (quizId, list) => {
     updateActiveList(list)
-    if (userResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
@@ -156,8 +156,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             question={'8'}
             time={9}
             quizStatus={'Start now'} />
-          {homeBanners.length
-            ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+          {homeScreenBanners.length
+            ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
         </ScrollView>
       </View>
 

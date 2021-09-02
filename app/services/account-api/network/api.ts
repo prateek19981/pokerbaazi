@@ -95,8 +95,8 @@ import { GetCashierData } from '../api-invokes/get-cashier-data'
 import { GetPokerSchoolQuiz } from '../api-invokes/get-poker-school-quiz'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
 import { GetPokerSchoolUserProgress } from '../api-invokes/get-poker-school-user-progress'
-import { PostUserSchoolData } from '../api-invokes/post-user-school-data'
-import { GetSchoolHome } from '../api-invokes/get-school-home'
+import { PostUserSchoolProgress } from '../api-invokes/post-user-school-progress'
+import { GetSchoolHomeScreen } from '../api-invokes/get-school-home-screen'
 import { GetSchoolCourses } from '../api-invokes/get-school-courses'
 import { GetSchoolFreeLessons } from '../api-invokes/get-school-free-lesson'
 import { GetSchoolChapterDetails } from '../api-invokes/get-school-chapter-details'
@@ -809,15 +809,15 @@ export class Api {
   /**
    * Post user details using axios
    */
-  static async postUserSchoolData(payload) {
-    return new PostUserSchoolData().invoke(payload)
+  static async postUserSchoolProgress(payload) {
+    return new PostUserSchoolProgress().invoke(payload)
   }
 
   /**
    * School Home Data
    */
-  static async getSchoolHomeData() {
-    return new GetSchoolHome().invoke()
+  static async getSchoolHomeScreen() {
+    return new GetSchoolHomeScreen().invoke()
   }
 
   /**

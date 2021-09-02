@@ -29,7 +29,7 @@ const screenId = 'PokerSchoolIndividualCourse'
 export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCourseProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { homeBanners } = store.PokerSchoolStore.Home
+  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const courseId = route.params.courseId
 
   const [isLoading, setIsLoading] = useState(true)
@@ -153,8 +153,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   </View>
                   : null
               }
-              {homeBanners.length
-                ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              {homeScreenBanners.length
+                ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
 
           </View>

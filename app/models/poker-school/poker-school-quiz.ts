@@ -15,8 +15,8 @@ export const PokerSchoolQuizModel = types
     questionnaire: [],
     totalQuestions: 0,
     quizId: '',
-    userResponses: {},
-    scoreDetails: {
+    userQuizzesResponses: {},
+    questionnaireScore: {
       [AnswerType.CORRECT]: 0,
       [AnswerType.WRONG]: 0,
       [AnswerType.SKIPPED]: 0
@@ -30,8 +30,8 @@ export const PokerSchoolQuizModel = types
   }))
   .views(self => ({
     getQuizStatus: (quizId) => {
-      return self.userResponses[quizId] && self.userResponses[quizId].status === 'completed' ? StatusType.COMPLETED
-        : self.userResponses[quizId] && self.userResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
+      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === 'completed' ? StatusType.COMPLETED
+        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
           : StatusType.STARTED
     }
   }))
@@ -43,7 +43,7 @@ export const PokerSchoolQuizModel = types
           { key: 'quizId', value: quizId }
         ]
         const resp = yield Api.getPokerSchoolQuiz(params)
-        self.questionnaire = resp.msg
+        self.questionnaire = resp.msg.quiz
         self.totalQuestions = self.questionnaire.length
       } catch (err) {
         const snackbarData = {
@@ -59,7 +59,7 @@ export const PokerSchoolQuizModel = types
     fetchFreeQuizzes: flow(function* (screenId: string) {
       try {
         const resp = yield Api.getPokerSchoolFreeQuizzes()
-        self.freeQuizzes = resp.msg
+        self.freeQuizzes = resp.msg.quizzes
       } catch (err) {
         const snackbarData = {
           id: screenId,
@@ -71,38 +71,38 @@ export const PokerSchoolQuizModel = types
       }
     }),
 
-    setUserResponses(answers) {
-      self.userResponses[self.quizId] = { status: StatusType.RESUME, userAnswers: { ...self.userResponses[self.quizId]?.userAnswers, ...answers } }
-      self.userResponses = { ...self.userResponses }
+    setUserQuizzesResponses(answers) {
+      self.userQuizzesResponses[self.quizId] = { status: StatusType.RESUME, userAnswers: { ...self.userQuizzesResponses[self.quizId]?.userAnswers, ...answers } }
+      self.userQuizzesResponses = { ...self.userQuizzesResponses }
     },
 
-    getInitialQuizStatus() {
-      self.userResponses = self.rootStore.PokerSchoolStore.appQuizProgress
+    getSchoolQuizzesStatus() {
+      self.userQuizzesResponses = self.rootStore.PokerSchoolStore.appQuizProgress
     },
 
-    getScoreDetails(screenId: string, quizId: string) {
+    getQuestionnaireScore(screenId: string, quizId: string) {
       try {
-        self.scoreDetails = {
+        self.questionnaireScore = {
           [AnswerType.CORRECT]: 0,
           [AnswerType.WRONG]: 0,
           [AnswerType.SKIPPED]: 0
         }
         self.questionnaireData = []
-        const userResponses = self.userResponses[quizId].userAnswers
-        self.questionnaire.forEach(item => {
-          if (userResponses[item.questionId] && Object.keys(userResponses[item.questionId]).length) {
-            const userAnswersLength = Object.keys(userResponses[item.questionId]).length
-            const correctOptionsLength = Object.keys(item.correctOptions).length
-            if (Object.keys(userResponses[item.questionId]).every(key => item.correctOptions[key]) && (userAnswersLength === correctOptionsLength)) {
-              self.scoreDetails[AnswerType.CORRECT] = self.scoreDetails[AnswerType.CORRECT] + 1
-              self.questionnaireData.push({ questionId: item.questionId, answer: AnswerType.CORRECT })
+        const userQuizResponses = self.userQuizzesResponses[quizId].userAnswers
+        self.questionnaire.forEach(question => {
+          if (userQuizResponses[question.questionId] && Object.keys(userQuizResponses[question.questionId]).length) {
+            const userAnswersLength = Object.keys(userQuizResponses[question.questionId]).length
+            const correctOptionsLength = Object.keys(question.correctOptions).length
+            if (Object.keys(userQuizResponses[question.questionId]).every(optionId => question.correctOptions[optionId]) && (userAnswersLength === correctOptionsLength)) {
+              self.questionnaireScore[AnswerType.CORRECT] = self.questionnaireScore[AnswerType.CORRECT] + 1
+              self.questionnaireData.push({ questionId: question.questionId, answer: AnswerType.CORRECT })
             } else {
-              self.scoreDetails[AnswerType.WRONG] = self.scoreDetails[AnswerType.WRONG] + 1
-              self.questionnaireData.push({ questionId: item.questionId, answer: AnswerType.WRONG })
+              self.questionnaireScore[AnswerType.WRONG] = self.questionnaireScore[AnswerType.WRONG] + 1
+              self.questionnaireData.push({ questionId: question.questionId, answer: AnswerType.WRONG })
             }
           } else {
-            self.scoreDetails[AnswerType.SKIPPED] = self.scoreDetails[AnswerType.SKIPPED] + 1
-            self.questionnaireData.push({ questionId: item.questionId, answer: AnswerType.SKIPPED })
+            self.questionnaireScore[AnswerType.SKIPPED] = self.questionnaireScore[AnswerType.SKIPPED] + 1
+            self.questionnaireData.push({ questionId: question.questionId, answer: AnswerType.SKIPPED })
           }
         })
       } catch (err) {
@@ -116,8 +116,8 @@ export const PokerSchoolQuizModel = types
       }
     },
 
-    resetScoreDetails() {
-      self.scoreDetails = {
+    resetQuestionnaireScore() {
+      self.questionnaireScore = {
         [AnswerType.CORRECT]: 0,
         [AnswerType.WRONG]: 0,
         [AnswerType.SKIPPED]: 0
@@ -125,12 +125,12 @@ export const PokerSchoolQuizModel = types
       self.questionnaireData = []
     },
 
-    postUserSchoolData: flow(function* (screenId: string, payload: any) {
+    postUserSchoolProgress: flow(function* (screenId: string, payload: any) {
       try {
         self.isQuizSubmitted = true
-        yield Api.postUserSchoolData(payload)
-        self.userResponses[payload.componentId] = { status: 'completed', userAnswers: { ...self.userResponses[payload.componentId].userAnswers } }
-        self.userResponses = { ...self.userResponses }
+        yield Api.postUserSchoolProgress(payload)
+        self.userQuizzesResponses[payload.componentId] = { status: 'completed', userAnswers: { ...self.userQuizzesResponses[payload.componentId].userAnswers } }
+        self.userQuizzesResponses = { ...self.userQuizzesResponses }
         self.isQuizSubmitted = false
       } catch (error) {
         self.isQuizSubmitted = false
