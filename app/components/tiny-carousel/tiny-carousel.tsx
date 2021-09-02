@@ -1,9 +1,9 @@
 import React, { memo, useCallback } from 'react'
-import { Dimensions, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { TouchableOpacity, View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, Device } from '@utils'
 import { config } from '@config'
 
 import { Carousel, Pagination } from '../carousel'
@@ -19,15 +19,15 @@ export interface TinyCarouselProps {
 }
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
-  const width = Dimensions.get('window').width
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+
+  const { tournamentBanners } = props
+
   const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <View style={styles.CardView}>
-        <CustomGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
-          style={styles.CardViewGradient}
-        />
+        <CustomGradient colors={[colors.palette.greyBB, colors.palette.grey9E]} style={styles.CardViewGradient} />
         {item && !!item?.imageUri && (
           <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CardViewImage}>
             <CustomImage resizeMode={'cover'} source={{ uri: item.imageUri }} style={styles.CardViewImage}/>
@@ -45,19 +45,22 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     },
     [],
   )
-
-  return (
-    <Carousel
-      loop
-      autoplay={isFocused && props.tournamentBanners?.length > 1}
-      interval={5000}
-      width={width}
-      itemWidth={width}
-      data={props.tournamentBanners}
-      renderItem={renderTinyItem}
-      renderPagination={renderTinyPagination}
-    />
-  )
+  if (tournamentBanners?.length) {
+    return (
+      <Carousel
+        loop
+        autoplay={isFocused && props.tournamentBanners?.length > 1}
+        interval={5000}
+        width={Device.windowWidth}
+        itemWidth={Device.windowWidth}
+        data={props.tournamentBanners}
+        renderItem={renderTinyItem}
+        renderPagination={renderTinyPagination}
+      />
+    )
+  } else {
+    return null
+  }
 }
 
 export const TinyCarousel = memo(TinyCarouselComponent)

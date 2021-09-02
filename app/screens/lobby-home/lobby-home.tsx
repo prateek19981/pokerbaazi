@@ -3,7 +3,7 @@ import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacit
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader } from '@components'
+import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader, TinyCarousel, } from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -11,7 +11,7 @@ import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
-import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
+import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
 import { CleverTap } from '@services'
 
 export interface LobbyHomeProps {
@@ -44,9 +44,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const isFocused = useIsFocused()
   const store = useStores()
 
-  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || { })
-  const CardsData = store.AppStaticConfigStore.mainBanners
-  const authDetails = store.AuthStore
+  const { mainBanners } = store.AppStaticConfigStore
+  const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
+
+  const tinyCarouselData = Object.keys(tinyCarousel || { })
+
+  const { avatarImage, totalPlayers, totalTournaments } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
 
@@ -117,9 +120,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }, [isFocused])
 
   const totalPlayersStats = {
-    'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
-    'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
-    'freerolls': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+    'cash-games': { count: totalPlayers, label: 'Now Playing' },
+    'tournaments': { count: totalTournaments, label: 'Tournaments Running' },
+    'freerolls': { count: totalTournaments, label: 'Tournaments Running' },
   }
 
   const showDialog = useRef(() => {
@@ -243,34 +246,37 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
         <CustomSvg.Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </CustomSvg.Svg>
-      <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} avatarImage={authDetails.avatarImage} />
+      <ScreenHeader rightComponent={getRightComponent()} centerComponent={getCenterComponent()} avatarImage={avatarImage} />
       <CardView
         style={[
           styles.Card,
           {
-            height: tinyCarousel.height,
-            marginTop: tinyCarousel.marginTop,
-            width: tinyCarousel.width,
+            height: tinyCarouselStyle.height,
+            marginTop: tinyCarouselStyle.marginTop,
+            width: tinyCarouselStyle.width,
             backgroundColor: colors.palette.white,
             shadowColor: colors.palette.shadowColor,
           },
         ]}
       >
-        {tinyCarouselData?.length > 0 && (
-          <Carousel
-            width={tinyCarousel.width}
-            itemWidth={tinyCarousel.width}
-            data={tinyCarouselData}
-            renderItem={renderTinyItem}
-            renderPagination={renderTinyPagination}
-          />
-        )}
+        {
+          tinyCarouselData.length && (
+            <Carousel
+              width={tinyCarouselStyle.width}
+              itemWidth={tinyCarouselStyle.width}
+              data={tinyCarouselData}
+              renderItem={renderTinyItem}
+              renderPagination={renderTinyPagination}
+            />
+          )
+        }
       </CardView>
+      <TinyCarousel tournamentBanners={homeLobbyBanners} />
       <Carousel
-        width={mainCarousel.width}
-        itemWidth={mainCarousel.itemWidth}
+        width={mainCarouselStyle.width}
+        itemWidth={mainCarouselStyle.itemWidth}
         initialIndex={0}
-        data={CardsData}
+        data={mainBanners}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
         autoplay={isFocused}

@@ -2,13 +2,13 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const tinyCarousel = {
+export const tinyCarouselStyle = {
   width: Device.screenWidth - 40,
   height: 140,
   marginTop: 10,
 }
 
-export const mainCarousel = {
+export const mainCarouselStyle = {
   width: Device.screenWidth,
   itemWidth: Device.screenWidth * 0.73,
 }
@@ -29,16 +29,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MainCarouselContent: {
-    paddingHorizontal: (Device.screenWidth - mainCarousel.itemWidth) / 2,
+    paddingHorizontal: (Device.screenWidth - mainCarouselStyle.itemWidth) / 2,
   } as ViewStyle,
 
   Card: {
     alignSelf: 'center',
     borderRadius: 16,
-    // shadowOffset: { width: 0, height: 4 },
-    // shadowOpacity: 0.30,
-    // shadowRadius: 4.65,
-    // elevation: 8,
   } as ViewStyle,
 
   IconAvatar: {

@@ -460,8 +460,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     if (Device.isDebug) {
       const method = this.getTag()
       const headers = ''
-      const request = { url, method, headers }
-      const response = { body, status, headers }
+      const request = { url: url || 'EmptyResponseAction', method, headers }
+      const response = { body: body || {}, status, headers }
       try {
         console.tron.apiResponse(request, response, duration)
       } catch (error) {

@@ -1,7 +1,8 @@
 import { camelCase } from 'lodash'
 import { types, flow } from 'mobx-state-tree'
-import { Sentry } from '@services'
-import { Api } from '../../services/account-api/network/api'
+
+import { Api, Sentry } from '@services'
+
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
 import { registerScreen } from './static-auth-config'
@@ -30,6 +31,11 @@ export const AppStaticConfigModel = types
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
   })
   .actions((self) => ({
+    toggleRewards: () => {
+      self.rewardsEnabled = !self.rewardsEnabled
+    }
+  }))
+  .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
       try {
         const response = yield Api.getAppStaticConfig()
@@ -42,7 +48,7 @@ export const AppStaticConfigModel = types
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.mainBanners = mainBannersConfig
           self.registerScreen = registerScreenConfig
-          self.rewardsEnabled = true
+          self.rewardsEnabled = !!rewardsConfig?.enabled
 
         }
       } catch (err) {

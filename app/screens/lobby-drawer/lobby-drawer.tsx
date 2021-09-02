@@ -16,11 +16,13 @@ import { styles } from './lobby-drawer.styles'
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
-  const authDetails = store.AuthStore
   const navigation = useNavigation()
 
+  const { avatarImage, userNickname } = store.AuthStore
+  const { rewardsEnabled } = store.AppStaticConfigStore
+
   const onPressLogout = useCallback(async () => {
-    await authDetails.logout()
+    await store.AuthStore.logout()
   }, [])
 
   const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
@@ -31,13 +33,9 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   return (
     <View style={styles.Container}>
       <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
-        <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
+        <IconAvatar style={styles.AvatarImage} icon={avatarImage}/>
         <View style={styles.UserDetails}>
-          <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>{authDetails.userNickname}</Text>
-          {/* <View style={styles.UserLevel}> */}
-          {/*  <CustomImage style={styles.UserLevelIcon} source={userLevel}/> */}
-          {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
-          {/* </View> */}
+          <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>{userNickname}</Text>
         </View>
         <View style={styles.ProfileArrow}>
           <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white}/>
@@ -57,7 +55,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
             style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && store.AppStaticConfigStore.rewardsEnabled ? (
+        {!Device.isFree && !Device.isSchool && rewardsEnabled ? (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
@@ -96,6 +94,10 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         {Device.isFree && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.STATIC_SCREENS.TERMS_OF_USE_FREE, title: 'Terms of Use' })} style={styles.Button}><Icon name={'more-terms'} size={20}/><Text
             style={styles.MenuItemText}>Terms of Use</Text></TouchableOpacity>
+        )}
+        {!Device.isRelease && (
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={store.AppStaticConfigStore.toggleRewards} style={styles.Button}><Icon name={'more-terms'} size={20}/><Text
+            style={styles.MenuItemText}>{rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text></TouchableOpacity>
         )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}><Icon name={'table-drawer-exit'} size={20}/><Text
           style={styles.MenuItemText}>Logout</Text></TouchableOpacity>

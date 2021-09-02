@@ -1,7 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
-import { Sentry } from '@services'
-import { Api } from '../../services/account-api/network/api'
 import FastImage from 'react-native-fast-image'
+
+import { Api, Sentry } from '@services'
 
 const DefaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
@@ -33,47 +33,52 @@ export const AppConfigModel = types
     referFriendBanner: types.maybe(types.frozen()),
     referFriendBannerHowItWorks: types.maybe(types.frozen()),
     cashSmashBanners: types.maybe(types.frozen()),
-    licBanners: types.maybe(types.frozen())
+    licBanners: types.maybe(types.frozen()),
+    homeLobbyBanners: types.maybe(types.frozen()),
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
       try {
         const response = yield Api.getAppConfig()
-        const data = Object.keys(response.msg)
-        const imageUriData = []
+        const data = response.msg
 
-        data.forEach(item => {
-          if (item === 'tinyCarousel') {
-            const tinyCarouselData = Object.keys(response.msg[item])
-            tinyCarouselData.forEach(carousel => {
-              imageUriData.push(...response.msg[item][carousel].map(i => ({ uri: i?.imageUri })))
-            })
-          } else if (item === 'tournamentTabs') {
-            const tabsData = Object.keys(response.msg[item])
-            tabsData.forEach(tab => {
-              imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
-            })
-          } else {
-            imageUriData.push(...response.msg[item].map(i => ({ uri: i?.imageUri })))
-          }
-        })
+        if (data) {
+          const imageUriData = []
 
-        self.tournamentList = response?.msg?.tournamentList
-        self.sitAndGoList = response?.msg?.sitAndGoList
-        self.freerRollList = response?.msg?.freerollList
-        self.privateTablesList = response?.msg?.privateTablesList
-        self.cashGamesList = response?.msg?.cashGamesList
-        self.leaderboardTournamentList = response?.msg?.leaderboardTournamentList
-        self.leaderboardCashList = response?.msg?.leaderboardCashList
-        self.tinyCarousel = response?.msg?.tinyCarousel
-        self.tournamentTabs = response?.msg?.tournamentTabs
-        self.cashSmashBanners = response?.msg?.cashSmash
-        self.licBanners = response?.msg?.lic
-        self.referFriendBanner = (response?.msg?.referFriendBannermastHead && response?.msg?.referFriendBannermastHead[0]) || {}
-        self.referFriendBannerHowItWorks = (response?.msg?.referFriendBannerhowItWorks && response?.msg?.referFriendBannerhowItWorks[0]) || {}
+          Object.keys(data).forEach(item => {
+            if (item === 'tinyCarousel') {
+              const tinyCarouselData = Object.keys(response.msg[item])
+              tinyCarouselData.forEach(carousel => {
+                imageUriData.push(...response.msg[item][carousel].map(i => ({ uri: i?.imageUri })))
+              })
+            } else if (item === 'tournamentTabs') {
+              const tabsData = Object.keys(response.msg[item])
+              tabsData.forEach(tab => {
+                imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
+              })
+            } else {
+              imageUriData.push(...response.msg[item].map(i => ({ uri: i?.imageUri })))
+            }
+          })
 
-        // Preloading all banner images
-        FastImage.preload(imageUriData)
+          self.tournamentList = data.tournamentList
+          self.sitAndGoList = data.sitAndGoList
+          self.freerRollList = data.freerollList
+          self.privateTablesList = data.privateTablesList
+          self.cashGamesList = data.cashGamesList
+          self.leaderboardTournamentList = data.leaderboardTournamentList
+          self.leaderboardCashList = data.leaderboardCashList
+          self.tinyCarousel = data.tinyCarousel
+          self.tournamentTabs = data.tournamentTabs
+          self.cashSmashBanners = data.cashSmash
+          self.licBanners = data.lic
+          self.homeLobbyBanners = data.homeLobbyBanners
+          self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
+          self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
+
+          // Preloading all banner images
+          FastImage.preload(imageUriData)
+        }
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
       }
