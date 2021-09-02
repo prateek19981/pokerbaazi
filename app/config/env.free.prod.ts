@@ -11,6 +11,12 @@ export const envFree = {
     timeout: 5000,
   },
 
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    configFileName: 'app-static-config-free.json?V=10',
+    timeout: 5000,
+  },
+
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_FREE',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Free',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Free'

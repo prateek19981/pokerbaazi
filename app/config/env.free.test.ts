@@ -12,6 +12,12 @@ export const envFree = {
     timeout: 5000,
   },
 
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config-free.json?V=10',
+    timeout: 5000,
+  },
+
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_FREE_TEST',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Free Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Free Test'
