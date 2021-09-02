@@ -39,7 +39,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
-  const { questionnaire, totalQuestions, userResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
+  const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
 
   const fetchData = async () => {
     setIsLoading(true)
@@ -56,11 +56,11 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   useEffect(() => {
     if (isShowSolution) return
     if (isFocused) {
-      if (quizId in userResponses) {
-        if (totalQuestions === Object.keys(userResponses[quizId].userAnswers).length) {
+      if (quizId in userQuizzesResponses) {
+        if (totalQuestions === Object.keys(userQuizzesResponses[quizId].userAnswers).length) {
           setCurrentQuestionIndex(totalQuestions - 1)
         } else {
-          setCurrentQuestionIndex(Object.keys(userResponses[quizId].userAnswers).length)
+          setCurrentQuestionIndex(Object.keys(userQuizzesResponses[quizId].userAnswers).length)
         }
       }
     }
@@ -87,21 +87,19 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           'progressData': {
             'status': 'completed'
           },
-          'userAnswers': userResponses[quizId].userAnswers
+          'userAnswers': userQuizzesResponses[quizId].userAnswers
         }
-        await store.PokerSchoolStore.Quiz.postUserSchoolData(screenId, payload)
+        await store.PokerSchoolStore.Quiz.postUserSchoolProgress(screenId, payload)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }
-      if (totalQuestions === currentQuestionIndex + 1) {
-        setCurrentQuestionIndex(0)
-      }
+      setCurrentQuestionIndex(0)
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
   }
 
   const saveQuestionResponseHandler = (answers: object) => {
-    store.PokerSchoolStore.Quiz.setUserResponses(answers)
+    store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
   }
 
   const listEmptyComponent = () => (
@@ -136,7 +134,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
                 prevQuestion={prevQuestionHandler}
                 saveQuestionResponse={saveQuestionResponseHandler}
                 isMultiSelect = {Object.keys(questionnaire[currentQuestionIndex].correctOptions).length > 1}
-                userRecordedAnswers={userResponses[quizId] ? userResponses[quizId].userAnswers : {} }
+                userRecordedAnswers={userQuizzesResponses[quizId] ? userQuizzesResponses[quizId].userAnswers : {} }
                 isShowSolution={isShowSolution}
                 quizStatus={quizStatus}
               />

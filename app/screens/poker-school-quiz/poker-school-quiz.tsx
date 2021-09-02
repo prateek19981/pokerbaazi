@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, FlatList } from 'react-native'
+import { View, FlatList, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -20,8 +20,8 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
   const navigation = useNavigation()
   const store = useStores()
 
-  const { freeQuizzes, userResponses } = store.PokerSchoolStore.Quiz
-  const { homeBanners } = store.PokerSchoolStore.Home
+  const { freeQuizzes, userQuizzesResponses } = store.PokerSchoolStore.Quiz
+  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
 
   const quizNavigationHandler = (quizId, list) => {
     store.PokerSchoolStore.Quiz.updateActiveList(list)
-    if (userResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
@@ -68,6 +68,10 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
     )
   }
 
+  const appBannerHandler = () => {
+    Alert.alert('To be discussed')
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -78,7 +82,6 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
         barStyle={'dark-content'}
       />
       {isLoading ? <LoadProgress visible={true}/> : <View><FlatList
-        style={styles.ListContainer}
         contentContainerStyle={styles.ListContentContainer}
         keyExtractor={(item) => item.quizId}
         data={freeQuizzes}
@@ -86,8 +89,8 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
         ListEmptyComponent={listEmptyComponent}
         ItemSeparatorComponent={listItemSeparator}
       />
-      {homeBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PromotionalCard data={homeBanners} onPress={() => null}/>
+      {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
+        <PromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
       </View> : null}</View>}
     </View>
   )

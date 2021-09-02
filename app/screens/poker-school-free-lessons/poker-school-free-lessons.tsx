@@ -20,7 +20,7 @@ const screenId = 'FreeLessons'
 export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { homeBanners } = store.PokerSchoolStore.Home
+  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
 
   const { freeLessonFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
@@ -71,8 +71,8 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 />
               )
             })}
-            {homeBanners.length
-              ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+            {homeScreenBanners.length
+              ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
           </ScrollView>
         </>
       }

@@ -27,41 +27,36 @@ const schoolRootStoreVolatileProps = () => ({
 
 const schoolRootStoreActions = (self) => {
 
-  const updateUserProgress = (userData) => {
-    for (const obj in userData) {
-      if (userData[obj]) {
-        const { chapterProgress } = userData[obj]
-        chapterProgress.forEach(chapter => {
-          const { quizProgress, videoProgress } = chapter
-          quizProgress.forEach(quiz => {
-            self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
-          })
-          videoProgress.forEach(video => {
-            self.appVideoProgress[video.videoId] = { status: video.status }
-          })
+  const getSchoolUserProgress = ({ userProgress }) => {
+    userProgress.forEach(progress => {
+      const { chapterProgress } = progress
+      chapterProgress.forEach(chapter => {
+        const { quizProgress, videoProgress } = chapter
+        quizProgress.forEach(quiz => {
+          self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
         })
-      }
-    }
+        videoProgress.forEach(video => {
+          self.appVideoProgress[video.videoId] = { status: video.status }
+        })
+      })
+    })
   }
 
   const fetchUserProgress = flow(function* (screenId) {
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
-      updateUserProgress(resp.msg)
-      self.Quiz.getInitialQuizStatus()
-    } catch (err) {
-      if (err.message.toLowerCase() !== 'no record found!') {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }
-        Sentry.log(`Fetch user progress data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
-      }
+      getSchoolUserProgress(resp.msg)
+      self.Quiz.getSchoolQuizzesStatus()
+    } catch (error) {
+      const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }
+      Sentry.log(`Fetch user progress data: ${error}`)
+      self.rootStore.ToasterStore.showSnackbar(snackbarData)
     }
   })
   return {
     fetchUserProgress
   }
-
 }
 
 export const PokerSchoolModel = types

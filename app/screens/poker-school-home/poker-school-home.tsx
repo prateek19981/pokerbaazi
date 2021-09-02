@@ -29,14 +29,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [isLoading, setIsLoading] = useState(true)
 
   const {
-    homeOrder,
-    homeLiveStream,
-    homeCourses,
-    homeFreeLessons,
-    homeQuizzes,
-    homeBanners,
+    homeScreenOrder,
+    homeScreenLiveStream,
+    homeScreenCourses,
+    homeScreenFreeLessons,
+    homeScreenQuizzes,
+    homeScreenBanners,
   } = store.PokerSchoolStore.Home
-  const { userResponses } = store.PokerSchoolStore.Quiz
+  const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
 
   const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
@@ -45,7 +45,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     (async () => {
       setIsLoading(true)
       await store.PokerSchoolStore.fetchUserProgress(screenId)
-      await store.PokerSchoolStore.Home.fetchHomeData(screenId)
+      await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
       setIsLoading(false)
     })()
   }, [])
@@ -61,7 +61,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Quiz.updateActiveList(quizList)
-    if (userResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'SchoolHome', quizId })
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
@@ -75,14 +75,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     title: lesson.title,
     description: lesson.description,
     videoURL: lesson.videoURL.split('v=')[1],
-    list: homeFreeLessons,
+    list: homeScreenFreeLessons,
   })
 
   const LiveStream = () => {
     return (
       <>
         {
-          homeLiveStream.map((liveStream) =>
+          homeScreenLiveStream.map((liveStream) =>
             <Feeds
               key={liveStream.streamId}
               title={liveStream.title}
@@ -103,13 +103,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={styles.BlankView} />
           {
-            homeQuizzes.map((quizzes) =>
+            homeScreenQuizzes.map((quizzes) =>
               <Quiz title={quizzes.quizTitle}
                 question={quizzes.questionCount}
                 quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
                 key={quizzes.quizId}
                 tileStyle={styles.QuizTile}
-                onPress={() => quizNavigationHandler(quizzes.quizId, homeQuizzes)}
+                onPress={() => quizNavigationHandler(quizzes.quizId, homeScreenQuizzes)}
               />,
             )
           }
@@ -128,7 +128,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           focusable={true}>
           <View style={styles.BlankView} />
           {
-            homeCourses.map((course) =>
+            homeScreenCourses.map((course) =>
               <HomeCourseCard title={course.name}
                 language={'English, Hindi'}
                 thumbnailSource={{ uri: course.thumbnail }}
@@ -151,7 +151,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <HeaderSection title={'Free Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={styles.BlankView} />
-          {homeFreeLessons.map((lesson) =>
+          {homeScreenFreeLessons.map((lesson) =>
             <HomeFreeLessons
               key={lesson.lessonId}
               thumbnailSource={{ uri: lesson.thumbnail }}
@@ -171,7 +171,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const BannerHome = () => {
     return (
       <View style={styles.BannerContainer}>
-        <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} />
+        <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
       </View>
     )
   }
@@ -220,7 +220,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           : <FlatList
             ref={flatListRef}
             keyExtractor={(item, index) => `${item}-${index}`}
-            data={homeOrder}
+            data={homeScreenOrder}
             renderItem={renderItem}
           />
       }

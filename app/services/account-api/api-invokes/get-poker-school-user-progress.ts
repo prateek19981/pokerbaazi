@@ -13,14 +13,17 @@ export class GetPokerSchoolUserProgress implements BaseApiHandler {
       baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
       transformResponse: this.transformResponse
     })
-
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
-
   }
 
   transformResponse(response) {
-    if (response === 'No record found!') throw new Error('No record found!')
-    return response
+    const responseObj = {}
+    if (typeof response === 'string') {
+      responseObj['userProgress'] = []
+    } else {
+      responseObj['userProgress'] = response
+    }
+    return responseObj
   }
 }

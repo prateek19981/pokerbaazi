@@ -13,13 +13,10 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  ListContainer: {
-    marginTop: 12,
-  } as ViewStyle,
-
   ListContentContainer: {
-    // flexGrow: 1,
-    marginHorizontal: 18
+    marginTop: 12,
+    marginHorizontal: 18,
+    marginBottom: 10
   } as ViewStyle,
 
   ItemSeparator: {
@@ -28,7 +25,7 @@ export const styles = StyleSheet.create({
 
   PromotionalCardContainer: {
     marginHorizontal: 18,
-    marginTop: 24,
+    marginTop: 14,
     marginBottom: 36
   } as ViewStyle,
 })

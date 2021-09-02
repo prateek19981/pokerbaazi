@@ -20,7 +20,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const { homeBanners } = store.PokerSchoolStore.Home
+  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const filterRef = useRef({ selectedFilter: 'all' }).current
   const [isLoading, setIsLoading] = useState(true)
 
@@ -68,8 +68,8 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
                   quizCount={item.quizCount}
                   videoCount={item.videoCount} />
               })}
-              {homeBanners.length
-                ? <PromotionalCard data={homeBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              {homeScreenBanners.length
+                ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
           </>
         }

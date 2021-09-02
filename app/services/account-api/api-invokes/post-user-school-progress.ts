@@ -3,7 +3,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 
-export class PostUserSchoolData implements BaseApiHandler {
+export class PostUserSchoolProgress implements BaseApiHandler {
   /**
    * Function to invoke POST API to update user details
    */
