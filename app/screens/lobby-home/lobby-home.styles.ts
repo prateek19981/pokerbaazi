@@ -171,5 +171,9 @@ export const styles = StyleSheet.create({
     height: 24,
     width: 24,
     marginHorizontal: 15
-  } as ImageStyle
+  } as ImageStyle,
+
+  Banners: {
+    marginTop: 20
+  } as ViewStyle
 })

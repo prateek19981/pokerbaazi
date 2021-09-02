@@ -15,16 +15,12 @@ export const styles = StyleSheet.create({
   CardView: {
     marginTop: 10,
     marginBottom: 20,
-    width: width - 30,
     borderRadius: 8,
-    height: 66,
     alignItems: 'center',
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   CardViewImage: {
-    width: 330,
-    height: 70,
     borderRadius: 8,
     resizeMode: "center",
     overflow: 'hidden',
@@ -34,8 +30,6 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CardViewGradient: {
-    width: 330,
-    height: 70,
     borderRadius: 8,
     resizeMode: "center",
     position: 'absolute',

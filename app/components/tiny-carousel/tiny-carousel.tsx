@@ -13,26 +13,47 @@ import { CustomImage } from '../custom-image'
 import { styles } from './tiny-carousel.styles'
 
 export interface TinyCarouselProps {
-  style?: ViewStyle | Array<ViewStyle>
-  text?: string
   tournamentBanners?: any
+  height?: number
+  width?: number
+  showPaginationDots?: boolean
+  style?: ViewStyle | Array<ViewStyle>
 }
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  const { tournamentBanners } = props
+  const {
+    tournamentBanners,
+    height = 70,
+    width = Device.windowWidth - 40,
+    showPaginationDots = true
+  } = props
 
   const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
-      <View style={styles.CardView}>
-        <CustomGradient colors={[colors.palette.greyBB, colors.palette.grey9E]} style={styles.CardViewGradient} />
-        {item && !!item?.imageUri && (
-          <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CardViewImage}>
-            <CustomImage resizeMode={'cover'} source={{ uri: item.imageUri }} style={styles.CardViewImage}/>
-          </TouchableOpacity>
-        )}
+      <View style={[styles.CardView, { height, width }]}>
+        <CustomGradient
+          colors={[colors.palette.greyBB, colors.palette.grey9E]}
+          style={[styles.CardViewGradient, { height, width }]}
+        />
+        {
+          item?.imageUri
+            ? <TouchableOpacity
+              onPress={() => deeplinkNavigate(navigation, item, true)}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+              style={[styles.CardViewImage, { height, width }]}
+            >
+              <CustomImage
+                resizeMode={'cover'}
+                source={{ uri: item.imageUri }}
+                style={[styles.CardViewImage, { height, width }]}
+              />
+            </TouchableOpacity>
+
+            : null
+        }
       </View>
     </View>
   )
@@ -55,7 +76,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         itemWidth={Device.windowWidth}
         data={props.tournamentBanners}
         renderItem={renderTinyItem}
-        renderPagination={renderTinyPagination}
+        renderPagination={showPaginationDots && renderTinyPagination}
       />
     )
   } else {

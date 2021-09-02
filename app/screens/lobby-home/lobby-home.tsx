@@ -262,18 +262,25 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         ]}
       >
         {
-          tinyCarouselData.length && (
-            <Carousel
+          tinyCarouselData?.length
+            ? <Carousel
               width={tinyCarouselStyle.width}
               itemWidth={tinyCarouselStyle.width}
               data={tinyCarouselData}
               renderItem={renderTinyItem}
               renderPagination={renderTinyPagination}
             />
-          )
+            : null
         }
       </CardView>
-      <TinyCarousel tournamentBanners={homeLobbyBanners} />
+
+      {
+        homeLobbyBanners?.length
+          ? <View style={styles.Banners}>
+            <TinyCarousel tournamentBanners={homeLobbyBanners} height={90} showPaginationDots={false} />
+          </View>
+          : null
+      }
       <Carousel
         width={mainCarouselStyle.width}
         itemWidth={mainCarouselStyle.itemWidth}
@@ -287,7 +294,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         renderItem={renderMainItem}
       />
       {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
-      {/* {renderTestTables()} */}
     </View>
   )
 })
