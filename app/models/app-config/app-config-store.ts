@@ -2,8 +2,23 @@ import { types, flow } from 'mobx-state-tree'
 import FastImage from 'react-native-fast-image'
 
 import { Api, Sentry } from '@services'
+import { Device } from '@utils'
 
-const DefaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
+const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
+const defaultHomeLobbyBanners = Device.isFree ? [
+  {
+    name: "FREE_APP",
+    buttonText: "",
+    imageUri: "https://mobile.pokerbaazi.com/config/assets/game-listing-banners/free-app-banner-1.jpg",
+    redirectionType: "WEBLINK",
+    redirectionParams: {
+      browserHeaderName: "",
+      redirectionUrl: "https://pokerbaazi.app.link/e/4VhtkxAlcjb",
+      browserRedirection: "external",
+      extraParams: {}
+    }
+  }
+] : []
 
 export const AppConfigData = {
   tournamentList: [],
@@ -13,10 +28,11 @@ export const AppConfigData = {
   cashGamesList: [],
   leaderboardTournamentList: [],
   leaderboardCashList: [],
-  tinyCarousel: DefaultTinyCarouselData,
+  tinyCarousel: defaultTinyCarouselData,
   tournamentTabs: {},
   referFriendBanner: {},
   referFriendBannerHowItWorks: {},
+  homeLobbyBanners: defaultHomeLobbyBanners
 }
 
 export const AppConfigModel = types
@@ -72,7 +88,7 @@ export const AppConfigModel = types
           self.tournamentTabs = data.tournamentTabs
           self.cashSmashBanners = data.cashSmash
           self.licBanners = data.lic
-          self.homeLobbyBanners = data.homeLobbyBanners
+          self.homeLobbyBanners = data.homeLobbyBanners || defaultHomeLobbyBanners
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
           self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
 
