@@ -2,9 +2,9 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import {
+  CustomImageBackground,
   BonusModal,
   CardView,
-  CustomImage,
   CustomTouchableButton,
   LoadProgress,
   ScreenHeader,
@@ -212,32 +212,25 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
                 <View style={styles.ModalContainer}>
                   {referralCode.friendsInvited > 0 && (
                     <CardView style={styles.ModalCard}>
-                      <CustomImage source={images['image_refer_nudge_illustration']} style={styles.ModalImage} />
-                      <View style={styles.ModalCardInfo}>
-                        <Text style={styles.ModalCardHeading}>Poke a Friend</Text>
-                        <Text style={styles.ModalCardSubText} numberOfLines={2}>
-                          Earn upto ₹750 Bonus Cash every week
-                        </Text>
+                      <CustomImageBackground
+                        source={images['image_refer_nudge_illustration']}
+                        style={styles.ModalImage}
+                      >
                         <CustomTouchableButton
                           viewStyle={[styles.Button, styles.ModalNudgeButton]}
                           onPress={() => onTabChange('Friends')}
                         >
                           <Text style={styles.ButtonText}>Poke Friend</Text>
                         </CustomTouchableButton>
-                      </View>
+                      </CustomImageBackground>
                     </CardView>
                   )}
                   <CardView style={styles.ModalCard}>
-                    <CustomImage source={images['image_refer_invite_illustration']} style={styles.ModalImage} />
-                    <View style={styles.ModalCardInfo}>
-                      <Text style={styles.ModalCardHeading}>Invite More</Text>
-                      <Text style={styles.ModalCardSubText} numberOfLines={2}>
-                          Earn upto ₹750 Bonus Cash every week
-                      </Text>
+                    <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
                       <CustomTouchableButton viewStyle={[styles.Button, styles.ModalInviteButton]} onPress={onShare}>
-                        <Text style={styles.ButtonText}>Invite More</Text>
+                        <Text style={styles.ButtonText}>Invite Now</Text>
                       </CustomTouchableButton>
-                    </View>
+                    </CustomImageBackground>
                   </CardView>
                 </View>
               </SwipeModal>

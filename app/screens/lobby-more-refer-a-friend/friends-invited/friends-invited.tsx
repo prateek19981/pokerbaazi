@@ -35,9 +35,9 @@ const SORT_BY = {
 
 const NUDGE_MESSAGE = {
   'Pan Verification': translate('accountApi.panNudgeMsg'),
-  'Rake Slab 1': translate('accountApi.slabOneNudgeMsg'),
-  'Rake Slab 2': translate('accountApi.slabTwoNudgeMsg'),
-  'Rake Slab 3': translate('accountApi.slabThreeNudgeMsg')
+  'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
+  'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
+  'Coin Slab 3': translate('accountApi.slabThreeNudgeMsg')
 }
 
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
@@ -384,17 +384,19 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   }
 
   const listEmptyComponent = () => (
-    <GenericErrorLottie
-      title={translate(`emptyStateMessages.noFriendInvitedHeading`)}
-      detail={translate(`emptyStateMessages.noFriendInvited`)}
-      lottieSource={images['image_no_private_tables']}
-      isLottie={false}
-      isImage={true}
-      actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
-      onPress={() => {
-        tabChange('ReferAndEarn')
-      }}
-    />
+    <View style={styles.MV10}>
+      <GenericErrorLottie
+        title={translate(`emptyStateMessages.noFriendInvitedHeading`)}
+        detail={translate(`emptyStateMessages.noFriendInvited`)}
+        lottieSource={images['image_no_private_tables']}
+        isLottie={false}
+        isImage={true}
+        actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
+        onPress={() => {
+          tabChange('ReferAndEarn')
+        }}
+      />
+    </View>
   )
 
   const onPressFilterButtons = async(checked, index) => {
@@ -408,13 +410,16 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   return (
     <View style={styles.Container}>
       {isLoading && !refreshing ? (
-        <LoadProgress />
+        <View style={styles.MV50}>
+          <LoadProgress />
+        </View>
       ) : (
         <>
-          {referList.length > 0 && <View style={styles.FilterView}>
-            <FilterButtons filters={filters}
-              onPress={onPressFilterButtons} />
-          </View>}
+          {referList.length > 0 && (
+            <View style={styles.FilterView}>
+              <FilterButtons filters={filters} onPress={onPressFilterButtons} />
+            </View>
+          )}
           <FlatList
             data={referList}
             onRefresh={onRefresh}

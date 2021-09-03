@@ -69,8 +69,6 @@ export const styles = StyleSheet.create({
     paddingBottom: 8,
     width: '100%',
     flexDirection: 'row',
-    // justifyContent: 'space-between',
-    // alignItems: 'center'
   },
 
   CouponCutIcon: {
@@ -162,4 +160,12 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   } as ViewStyle,
+
+  MV50: {
+    marginVertical: 50
+  },
+
+  MV10: {
+    marginVertical: 15
+  }
 })

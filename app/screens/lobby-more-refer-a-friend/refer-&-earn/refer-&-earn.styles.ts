@@ -238,17 +238,26 @@ export const styles = StyleSheet.create({
   },
 
   MoreFriendsBanner: {
-    height: 176,
+    height: 165,
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: "flex-start",
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
   },
 
   BannerImage: {
-    width: 160,
-    height: 200,
+    width: "50%",
+    height: "100%",
+    marginRight: 15
+  },
+
+  EarnMoreBanner: {
+    overflow: "hidden",
+    borderRadius: 5,
+    height: 170,
+    width: '100%',
   },
 
   MoreFriendsText: {
@@ -289,14 +298,20 @@ export const styles = StyleSheet.create({
 
   JourneySectionBlock: {
     alignItems: 'center',
-    marginVertical: 12
+    marginVertical: 6,
   },
 
   JourneySectionText: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.gray8C,
-    marginTop: 6,
+  },
+
+  TotalFriendsInvited: {
+    fontFamily: fonts.medium,
+    fontSize: 17,
+    color: colors.palette.black110,
+    marginVertical: 9
   },
 
   JourneySectionAmount: {
@@ -416,25 +431,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InviteBanner: {
-    height: 152,
+    height: 165,
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
-  },
-
-  InviteBannerImage: {
-    width: 136,
-    height: 136,
-    top: 20,
-  },
-
-  InviteFriendBannerText: {
-    fontFamily: fonts.medium,
-    fontSize: 16,
-    color: colors.palette.white,
-    textAlign: 'center',
   },
 
   InviteFriendSection: {
@@ -464,14 +466,13 @@ export const styles = StyleSheet.create({
 
   FriendsEarningBanner: {
     width: '100%',
-    height: 152,
+    height: 160,
     marginBottom: 24,
+    borderRadius: 5,
     flexDirection: 'row',
     alignItems: 'center',
+    overflow: "hidden",
     justifyContent: 'space-around',
-    paddingHorizontal: 16,
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
   },
 
   ViewAllBannerButton: {
@@ -490,4 +491,15 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginRight: 8
   },
+
+  BannerSubHeading: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.gray8C,
+  },
+
+  InviteFriendsSubText: {
+    fontSize: 14,
+    color: colors.palette.gray8C,
+  }
 })

@@ -59,10 +59,10 @@ export const styles = StyleSheet.create({
 
   HeaderInfoContainer: {
     flexDirection: 'row',
+    marginBottom: 2
   } as ViewStyle,
 
   StakeContainer: {
-    flexDirection: 'row',
     marginLeft: 14,
     marginBottom: Device.isIOS ? 8 : 0,
     justifyContent: 'flex-end',
@@ -78,9 +78,8 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     alignItems: 'flex-end',
-    marginRight: 5,
+    marginRight: 8,
     marginBottom: Device.isIOS ? 8 : 0,
-    flexDirection: 'row'
   } as ViewStyle,
 
   IdText: {

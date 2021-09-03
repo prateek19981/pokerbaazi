@@ -3,13 +3,9 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomGradient, CustomImage, CustomTouchableButton } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import InviteMoreIcon from './assets/refer-&-earn.styles.svg'
-import FriendsInvitedIcon from './assets/friends-invited.svg'
-import EarnMoreIcon from './assets/earn-more.svg'
-import PrivateTableIcon from './assets/private-tables.svg'
 
 import { styles } from './refer-&-earn.styles'
 import { colors, Icon } from '@theme'
@@ -89,10 +85,12 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           <>
             <CardView>
               <View style={styles.MoreFriendsBanner}>
-                <InviteMoreIcon style={styles.BannerImage} />
+                <CustomImage source={images['image_more_merrier']} resizeMode={'stretch'} style={styles.BannerImage} />
                 <View>
-                  <Text style={[styles.MoreFriendsText, styles.MB6]}>The More</Text>
-                  <Text style={styles.MoreFriendsText}>The Merrier</Text>
+                  <Text style={styles.MoreFriendsText}>The More</Text>
+                  <Text style={[styles.MoreFriendsText, styles.MB6]}>The Merrier</Text>
+                  <Text style={styles.BannerSubHeading}>Instantly Withdrawable</Text>
+                  <Text style={styles.BannerSubHeading}>Earnings</Text>
                   <View style={[styles.JourneySectionBlock, styles.Row]}>
                     <CustomImage source={images['image_bonus_earned']} style={styles.BonusImage} />
                     <Text style={styles.equals}>=</Text>
@@ -154,12 +152,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                       <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(item.bonusEarned)}</Text>
                     </View>
                     <TouchableOpacity onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}>
-                      <Text
-
-                        style={styles.BonusEarnedLink}
-                      >
-                        {item.coinType}
-                      </Text>
+                      <Text style={styles.BonusEarnedLink}>{item.coinType}</Text>
                     </TouchableOpacity>
                   </View>
                   {index < referralCode.bonusBreakup?.length - 1 && <Text style={styles.JourneySectionAmount}>+</Text>}
@@ -170,21 +163,15 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             {/*  Invite More Section */}
             <CardView>
               <View style={styles.InviteBanner}>
-                <FriendsInvitedIcon style={styles.BannerImage} />
+                <CustomImage source={images['image_refer_target']} resizeMode="contain" style={styles.BannerImage} />
                 <View>
-                  <Text style={[styles.MoreFriendsText, styles.MB6]}>Invite More</Text>
-                  <Text style={styles.MoreFriendsText}>To Earn More</Text>
-                  <View style={[styles.JourneySectionBlock, styles.Row]}>
-                    <CustomImage source={images['image_refer_target']} style={styles.BonusImage} />
-                    <Text style={styles.equals}>=</Text>
-                    <View>
-                      <Text style={styles.JourneySectionText}>Friends Invited</Text>
-                      <View style={styles.Row}>
-                        <CustomImage source={images['image_money']} style={styles.MoneyImage} />
-                        <Text style={styles.JourneySectionAmount}>{referralCode.friendsInvited}</Text>
-                      </View>
-                    </View>
-                  </View>
+                  <Text style={styles.MoreFriendsText}>Unlimited Invites.</Text>
+                  <Text style={styles.MoreFriendsText}>Unlimited Earnings!</Text>
+                  <Text style={styles.TotalFriendsInvited}>
+                    {referralCode.friendsInvited} Friend{referralCode.friendsInvited !== 1 && 's'} Invited
+                  </Text>
+                  <Text style={styles.InviteFriendsSubText}>Invite more,</Text>
+                  <Text style={styles.InviteFriendsSubText}>unlock more!</Text>
                 </View>
               </View>
             </CardView>
@@ -193,15 +180,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           <>
             {/* No Friends Invited Card */}
             <CardView>
-              <View style={styles.InviteBanner}>
-                <EarnMoreIcon style={styles.BannerImage} />
-                <View>
-                  <Text style={[styles.MoreFriendsText, styles.MB6]}>No Friends</Text>
-                  <Text style={[styles.MoreFriendsText, styles.MB6]}>Invited Yet</Text>
-                  <Text style={[styles.NoFriendsInvitedText, styles.MT6]}>Invite friends</Text>
-                  <Text style={styles.NoFriendsInvitedText}>and start earning</Text>
-                </View>
-              </View>
+              <CustomImage source={images['image_earn_more']} resizeMode="cover" style={styles.EarnMoreBanner} />
             </CardView>
           </>
         )}
@@ -211,61 +190,30 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         </CustomTouchableButton>
 
         {/* Private Table Card */}
-        <CustomGradient
-          colors={['#041B67', '#3777A7']}
-          useAngle={true}
-          angle={360}
-          angleCenter={{ x: 0, y: 0 }}
-          style={styles.FriendsEarningBanner}
-        >
-          <PrivateTableIcon style={[styles.InviteBannerImage, { top: 0 }]} />
-          <View>
-            <Text style={[styles.InviteFriendBannerText, styles.MB6]}>Invite Your Friends</Text>
-            <Text style={styles.InviteFriendBannerText}>To Private Tables</Text>
-          </View>
+        <CustomImageBackground source={images['image_byot']} style={styles.FriendsEarningBanner}>
           <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('HomePrivateGames')}>
-            <Text style={styles.ViewAllButtonText}>Invite Now</Text>
+            <Text style={styles.ViewAllButtonText}>Start a Private Table</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
           </TouchableOpacity>
-        </CustomGradient>
+        </CustomImageBackground>
 
         {/* Friends Earnings Card */}
-        {referralCode.friendsInvited > 0 && <CustomGradient
-          colors={['#041B67', '#3777A7']}
-          useAngle={true}
-          angle={360}
-          angleCenter={{ x: 0, y: 0 }}
-          style={styles.FriendsEarningBanner}
-        >
-          <CustomImage source={images['image_refer_friends-earnings']} style={[styles.InviteBannerImage, { top: 0 }]} />
-          <View>
-            <Text style={[styles.InviteFriendBannerText, styles.MB6]}>Check Your Friends</Text>
-            <Text style={styles.InviteFriendBannerText}>Earning</Text>
-          </View>
-          <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => tabChange('Friends')}>
-            <Text style={styles.ViewAllButtonText}>View All</Text>
-            <CustomImage source={images['images_arrow_right']} width={22} height={15} />
-          </TouchableOpacity>
-        </CustomGradient>}
+        {referralCode.friendsInvited > 0 && (
+          <CustomImageBackground source={images['image_check_earnings']} style={styles.FriendsEarningBanner}>
+            <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => tabChange('Friends')}>
+              <Text style={styles.ViewAllButtonText}>View Now</Text>
+              <CustomImage source={images['images_arrow_right']} width={22} height={15} />
+            </TouchableOpacity>
+          </CustomImageBackground>
+        )}
 
         {/* My Coins Card */}
-        <CustomGradient
-          colors={['#041B67', '#3777A7']}
-          useAngle={true}
-          angle={360}
-          angleCenter={{ x: 0, y: 0 }}
-          style={styles.FriendsEarningBanner}
-        >
-          <CustomImage source={images['image_refer_my_coins']} style={[styles.InviteBannerImage, { top: 0 }]} />
-          <View>
-            <Text style={[styles.InviteFriendBannerText, styles.MB6]}>My Coins</Text>
-            <Text style={styles.InviteFriendBannerText}>Earning</Text>
-          </View>
+        <CustomImageBackground source={images['image_withdrawable_earnings']} style={styles.FriendsEarningBanner}>
           <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('CashierCoinEnquiry')}>
             <Text style={styles.ViewAllButtonText}>Check Now</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
           </TouchableOpacity>
-        </CustomGradient>
+        </CustomImageBackground>
       </View>
     </>
   )

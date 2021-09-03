@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 import moment from 'moment'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -193,17 +193,19 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   }
 
   const listEmptyComponent = () => (
-    <GenericErrorLottie
-      title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
-      detail={translate(`emptyStateMessages.noInviteTransaction`)}
-      lottieSource={images['image_no_private_tables']}
-      isLottie={false}
-      isImage={true}
-      actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
-      onPress={() => {
-        tabChange('ReferAndEarn')
-      }}
-    />
+    <View style={styles.MV10}>
+      <GenericErrorLottie
+        title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
+        detail={translate(`emptyStateMessages.noInviteTransaction`)}
+        lottieSource={images['image_no_private_tables']}
+        isLottie={false}
+        isImage={true}
+        actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
+        onPress={() => {
+          tabChange('ReferAndEarn')
+        }}
+      />
+    </View>
   )
 
   return (
@@ -211,7 +213,9 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
       <View style={styles.Container}>
         <View style={styles.TransactionContainer}>
           {isLoading && !refreshing ? (
-            <LoadProgress />
+            <View style={styles.MV50}>
+              <LoadProgress />
+            </View>
           ) : (
             <>
               {referralTransaction.length ? (

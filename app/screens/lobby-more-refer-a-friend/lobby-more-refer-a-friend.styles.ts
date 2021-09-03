@@ -132,7 +132,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC
+    color: colors.palette.greyFC,
+    marginTop: 50
   } as TextStyle,
 
   Modal: {
@@ -143,15 +144,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
-    paddingTop: 15
+    paddingVertical: 15
   } as ViewStyle,
 
   ModalCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 12,
+    height: 135,
+    marginTop: 15,
     marginHorizontal: 16,
-    paddingHorizontal: 16
   },
 
   ModalCardInfo: {
@@ -161,11 +160,14 @@ export const styles = StyleSheet.create({
   },
 
   ModalImage: {
-    height: 120,
-    width: 120
+    height: "100%",
+    width: "100%"
   },
 
   ModalNudgeButton: {
+    position: "absolute",
+    top: 80,
+    left: "46.5%",
     backgroundColor: colors.palette.green22,
     height: 32,
     width: 120,
@@ -175,6 +177,9 @@ export const styles = StyleSheet.create({
   },
 
   ModalInviteButton: {
+    position: "absolute",
+    top: 70,
+    left: "46.5%",
     backgroundColor: colors.palette.blue7B3,
     height: 32,
     width: 120,

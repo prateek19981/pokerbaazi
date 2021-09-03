@@ -293,6 +293,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9A
   },
 
-  FilterView: { marginTop: 15, marginBottom: 24, marginLeft: 17, }
+  FilterView: { marginTop: 15, marginBottom: 24, marginLeft: 17, },
+
+  MV50: {
+    marginVertical: 50
+  },
+
+  MV10: {
+    marginVertical: 15
+  }
 
 })
