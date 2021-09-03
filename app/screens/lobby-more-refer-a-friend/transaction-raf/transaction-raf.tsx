@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
@@ -21,6 +20,9 @@ export interface TransactionsProps {
   onPressRCBIcon: () => void,
   onPressCommissionIcon: () => void,
   tabChange: (tabName) => void,
+  activeTab: string
+  isRefreshing: boolean
+  setRefreshing: (value) => void
 }
 
 export interface FilterButtonsProps {
@@ -127,30 +129,33 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
 
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
-  const navigation = useNavigation()
-  const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const { fetchReferralTransaction, referralTransaction } = store.ReferralStore
-  const { onPressCommissionIcon, onPressRCBIcon, tabChange } = props
+  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab, setRefreshing, isRefreshing } = props
 
   /**
    * Will show error for given key thrown by API call
    * */
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchReferralTransaction('ReferralTransaction')
-      setIsLoading(false)
-    })()
-  }, [])
+    if (activeTab === 'Transactions') {
+      (async () => {
+        setIsLoading(true)
+        await fetchReferralTransaction('ReferralTransaction')
+        setIsLoading(false)
+      })()
+    }
+  }, [activeTab])
 
-  const onRefresh = async () => {
+  useEffect(() => {
     if (isLoading) return
-    setRefreshing(true)
-    await fetchReferralTransaction('ReferralTransaction')
-    setRefreshing(false)
-  }
+    if (isRefreshing) {
+      (async () => {
+        await fetchReferralTransaction('ReferralTransaction')
+        setRefreshing(false)
+      })()
+    }
+  }, [isRefreshing])
 
   const renderButton = (title, onPress) => {
     return (
@@ -163,7 +168,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     )
   }
 
-  const renderItem = useCallback(item => {
+  const renderItem = useCallback((item, index) => {
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.textContainer}>
@@ -212,8 +217,8 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     <>
       <View style={styles.Container}>
         <View style={styles.TransactionContainer}>
-          {isLoading && !refreshing ? (
-            <View style={styles.MV50}>
+          {isLoading && !isRefreshing ? (
+            <View style={styles.LoaderContainer}>
               <LoadProgress />
             </View>
           ) : (
@@ -225,8 +230,6 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
                 />
               ) : null}
               <FlatList
-                onRefresh={onRefresh}
-                refreshing={refreshing}
                 data={referralTransaction}
                 getItemLayout={getItemLayout}
                 renderItem={({ item, index }) => renderItem(item, index)}

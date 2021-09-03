@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Linking, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import {
   CustomImageBackground,
   BonusModal,
@@ -26,6 +26,7 @@ import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
 import { shareImageBase64 } from './share-image'
 import { useFocusEffect } from '@react-navigation/native'
+import { colors } from '@theme'
 
 const screenId = 'Invite And Earn'
 
@@ -44,6 +45,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const modalKycRef = useRef(null)
   const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
+  const [isRefreshing, setRefreshing] = useState(false)
   const timerRef = useRef(null)
 
   useEffect(() => {
@@ -67,6 +69,12 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
 
     }, [activeTab])
   )
+
+  const onRefresh = useCallback(async () => {
+    if (activeTab !== 'HowItWorks') {
+      setRefreshing(true)
+    }
+  }, [])
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
   const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`).replace(
@@ -150,6 +158,9 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       name: 'ReferAndEarn',
       component: (
         <ReferAndEarn
+          isRefreshing={isRefreshing}
+          setRefreshing={setRefreshing}
+          activeTab={activeTab}
           openEarnMoreModal={openEarnMoreModal}
           tabChange={onTabChange}
           onShare={onShare}
@@ -164,13 +175,26 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       name: 'Transactions',
       component: (
         <Transactions
+          isRefreshing={isRefreshing}
+          setRefreshing={setRefreshing}
+          activeTab={activeTab}
           onPressRCBIcon={onPressRCBIcon}
           onPressCommissionIcon={onPressCommissionIcon}
           tabChange={onTabChange}
         />
       ),
     },
-    Friends: { name: 'FriendsInvited', component: <FriendsInvited tabChange={onTabChange}/> },
+    Friends: {
+      name: 'FriendsInvited',
+      component: (
+        <FriendsInvited
+          isRefreshing={isRefreshing}
+          setRefreshing={setRefreshing}
+          activeTab={activeTab}
+          tabChange={onTabChange}
+        />
+      )
+    },
     HowItWorks: { name: 'HowItWorks', component: <HowItWorks /> },
   }
   const renderTabsComp = ({ item, index }) => (
@@ -194,7 +218,15 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         <>
           {referralCode.rafStatus === 'active' ? (
             <>
-              <ScrollView stickyHeaderIndices={[1]}>
+              <ScrollView stickyHeaderIndices={[1]} refreshControl={
+                <RefreshControl
+                  // progressBackgroundColor={colors.palette.blue67}
+                  // colors={[colors.palette.red06]}
+                  // style={styles.RefreshControl}
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                />
+              }>
                 <InviteBanner onShare={onShare} />
                 <View>
                   <ReferralTopNavigator {...props} setActiveTab={tab => setActiveTab(tab)} activeTab={activeTab} />

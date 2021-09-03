@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
@@ -18,6 +18,9 @@ export interface ReferAndEarnProps {
   onPressRCBIcon: () => void
   onPressCommissionIcon: () => void
   onPressRakeBackIcon: () => void
+  activeTab: string
+  isRefreshing: boolean
+  setRefreshing: (value) => void
 }
 
 enum BONUS_EARNED_ACTIVITY {
@@ -27,12 +30,42 @@ enum BONUS_EARNED_ACTIVITY {
 
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
+  const [isLoading, setIsLoading] = useState(true)
   const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressRakeBackIcon } = props
+  const { fetchReferralCode } = store.ReferralStore
   const navigation = useNavigation()
+  const { activeTab, setRefreshing, isRefreshing } = props
+
+  useEffect(() => {
+    if (activeTab === 'ReferAndEarn') {
+      (async () => {
+        setIsLoading(true)
+        await fetchReferralCode('ReferAndEarn')
+        setIsLoading(false)
+      })()
+    }
+  }, [activeTab])
+
+  useEffect(() => {
+    if (isRefreshing) {
+      (async () => {
+        await fetchReferralCode('ReferAndEarn')
+        setRefreshing(false)
+      })()
+    }
+  }, [isRefreshing])
 
   const { referralCode, hideHowItWorksSection, showHowItWorksSection } = store.ReferralStore
   const handleNavigation = screen => {
     navigation.navigate(screen)
+  }
+
+  if (isLoading && !isRefreshing) {
+    return (
+      <View style={styles.LoaderContainer}>
+        <LoadProgress />
+      </View>
+    )
   }
 
   return (

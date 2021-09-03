@@ -7,6 +7,12 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center'
   },
+
+  LoaderContainer: {
+    flex: 1,
+    height: Device.screenHeight - 550
+  } as ViewStyle,
+
   TransactionContainer: {
     flex: 1,
     justifyContent: 'center',

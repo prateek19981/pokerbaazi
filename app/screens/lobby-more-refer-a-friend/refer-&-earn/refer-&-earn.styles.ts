@@ -15,6 +15,11 @@ export const styles = StyleSheet.create({
     paddingTop: 22,
   } as ViewStyle,
 
+  LoaderContainer: {
+    flex: 1,
+    height: Device.screenHeight - 550
+  } as ViewStyle,
+
   TopInnerContainer: {
     marginHorizontal: 10,
   } as ViewStyle,

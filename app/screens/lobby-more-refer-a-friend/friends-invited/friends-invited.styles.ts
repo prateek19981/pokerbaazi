@@ -8,6 +8,11 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
   } as ViewStyle,
 
+  LoaderContainer: {
+    flex: 1,
+    height: Device.screenHeight - 550
+  } as ViewStyle,
+
   PlaceholderGameTypeBadge: {
     width: 75,
     height: 20,

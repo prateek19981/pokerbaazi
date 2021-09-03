@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
 
+  RefreshControl: {
+    backgroundColor: colors.palette.blue67
+  } as ViewStyle,
+
   Container: {
     flex: 1,
   } as ViewStyle,

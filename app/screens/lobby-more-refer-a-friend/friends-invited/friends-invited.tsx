@@ -15,6 +15,9 @@ const ITEM_HEIGHT = 75
 
 export interface FriendsInvitedProps {
   tabChange: (tabName) => void
+  activeTab: string
+  isRefreshing: boolean
+  setRefreshing: (value) => void
 }
 
 const screenId = 'ReferAndEarn'
@@ -42,26 +45,31 @@ const NUDGE_MESSAGE = {
 
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
-  const [refreshing, setRefreshing] = useState(false)
+  // const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map(item => item)
-  const { tabChange } = props
+  const { tabChange, activeTab, setRefreshing, isRefreshing } = props
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchReferralList(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (activeTab === 'Friends') {
+      (async () => {
+        setIsLoading(true)
+        await fetchReferralList(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [activeTab])
 
-  const onRefresh = async () => {
-    if (isLoading) return
-    setRefreshing(true)
-    await fetchReferralList('ReferAndEarn')
-    setRefreshing(false)
-  }
+  useEffect(() => {
+    if (isRefreshing) {
+      if (isLoading) return
+      (async () => {
+        await fetchReferralList('ReferAndEarn')
+        setRefreshing(false)
+      })()
+    }
+  }, [isRefreshing])
 
   const onPressNudge = async(stages, referredName) => {
     const title = typeof stages === 'string' ? stages : stages?.filter(item => item.status === 'active')[0].title
@@ -409,8 +417,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
 
   return (
     <View style={styles.Container}>
-      {isLoading && !refreshing ? (
-        <View style={styles.MV50}>
+      {isLoading && !isRefreshing ? (
+        <View style={styles.LoaderContainer}>
           <LoadProgress />
         </View>
       ) : (
@@ -422,9 +430,9 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
           )}
           <FlatList
             data={referList}
-            onRefresh={onRefresh}
+            // onRefresh={onRefresh}
             getItemLayout={getItemLayout}
-            refreshing={refreshing}
+            // refreshing={isRefreshing}
             renderItem={({ item }) => <RenderItem item={item} />}
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={{ paddingBottom: 0 }}
