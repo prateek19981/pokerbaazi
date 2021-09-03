@@ -1,7 +1,15 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomImage, CustomTouchableButton, LoadProgress, ScreenHeader, SwipeModal } from '@components'
+import {
+  BonusModal,
+  CardView,
+  CustomImage,
+  CustomTouchableButton,
+  LoadProgress,
+  ScreenHeader,
+  SwipeModal,
+} from '@components'
 import { ReferralTopNavigator } from '../../navigation/lobby-more-refer-a-friend-navigator'
 import { InviteBanner } from './invite-banner/invite-banner'
 import { ReferAndEarn } from './refer-&-earn/refer-&-earn'
@@ -61,7 +69,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   )
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindi' : `accountApi.referShareMessageV2`).replace(
+  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
   ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
@@ -122,7 +130,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        ...(Device.isAndroid && { url: shareImageBase64 })
+        ...(Device.isAndroid && { url: shareImageBase64.moreOptions })
       }
 
       Share.open(shareOptions)
@@ -233,29 +241,30 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
                   </CardView>
                 </View>
               </SwipeModal>
-              <SwipeModal
-                ref={modalKycRef}
-                onBackdropPress={hideKYCModal}
-                onModalHide={hideKYCModal}
-                showHeader={false}
-                animationOffset={-500}
-                containerStyle={styles.Modal}
-              >
-                <View style={[styles.ModalContainer, styles.ModalKYCContainer]}>
-                  <View style={styles.KYCInfo}>
-                    <CustomImage source={images['images_refer_kyc']} style={styles.ModalKYCImage} />
-                    <View>
-                      <Text style={styles.ModalCardHeading}>Please Complete your KYC</Text>
-                      <Text style={styles.ModalCardSubText} numberOfLines={4}>
-                        Hi! Please try to complete the KYC Process to enjoy all the transactions Without any problem.
-                      </Text>
-                    </View>
-                  </View>
-                  <TouchableOpacity style={[styles.Button, styles.ModalKYCButton]}>
-                    <Text style={styles.ButtonText}>Complete KYC Process</Text>
-                  </TouchableOpacity>
-                </View>
-              </SwipeModal>
+              {/* <SwipeModal */}
+              {/*  ref={modalKycRef} */}
+              {/*  onBackdropPress={hideKYCModal} */}
+              {/*  onModalHide={hideKYCModal} */}
+              {/*  showHeader={false} */}
+              {/*  animationOffset={-500} */}
+              {/*  containerStyle={styles.Modal} */}
+              {/* > */}
+              {/*  <View style={[styles.ModalContainer, styles.ModalKYCContainer]}> */}
+              {/*    <View style={styles.KYCInfo}> */}
+              {/*      <CustomImage source={images['images_refer_kyc']} style={styles.ModalKYCImage} /> */}
+              {/*      <View> */}
+              {/*        <Text style={styles.ModalCardHeading}>Please Complete your KYC</Text> */}
+              {/*        <Text style={styles.ModalCardSubText} numberOfLines={4}> */}
+              {/*          Hi! Please try to complete the KYC Process to enjoy all the transactions Without any problem. */}
+              {/*        </Text> */}
+              {/*      </View> */}
+              {/*    </View> */}
+              {/*    <TouchableOpacity style={[styles.Button, styles.ModalKYCButton]}> */}
+              {/*      <Text style={styles.ButtonText}>Complete KYC Process</Text> */}
+              {/*    </TouchableOpacity> */}
+              {/*  </View> */}
+              {/* </SwipeModal> */}
+              <BonusModal/>
             </>
           ) : (
             <View style={styles.BlockedUserContainer}>

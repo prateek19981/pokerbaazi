@@ -21,7 +21,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const store = useStores()
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
-  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindi' : `accountApi.referShareMessageV2`).replace(
+  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindiWhatsApp' : `accountApi.referShareMessageWhatsApp`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
   ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
@@ -58,7 +58,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     const shareOptions = {
       title: referShareTitle,
       message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-      url: shareImageBase64,
+      url: shareImageBase64.whatsApp,
       social: Share.Social.WHATSAPP,
     }
 
@@ -116,11 +116,11 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   return (
     <View style={styles.Container}>
       <View style={styles.Row}>
-        <CustomImage source={images['image_invite_gaming']} style={styles.InviteGamingImage} />
+        <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteGamingImage} />
         <View style={styles.InviteInfoBlock}>
-          <Text style={[styles.InviteBannerText, styles.MT38]}>Refer. Reward. Repeat.</Text>
-          <Text style={styles.InviteBannerBoldText}>Invite friends.</Text>
-          <Text style={styles.InviteBannerBoldText}>Win up to 20 LAC</Text>
+          <Text numberOfLines={2} style={[styles.InviteBannerBoldText, styles.MT38, { width: 160 }]}>Refer. Reward. Repeat.</Text>
+          <Text style={styles.InviteBannerText}>Invite your friends and</Text>
+          <Text style={styles.InviteBannerText}><Text style={styles.BoldText}>Win upto 1 LAC</Text> per friend</Text>
           <View style={styles.HindiTextBlock}>
             <Switch
               value={shareTextInHindi}

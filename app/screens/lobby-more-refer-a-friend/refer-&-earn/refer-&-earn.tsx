@@ -29,24 +29,6 @@ enum BONUS_EARNED_ACTIVITY {
   'rakeback' = 'Rakeback'
 }
 
-const HOW_IT_WORKS = [
-  {
-    image: images['image_refer_hiw_1'],
-    text: 'Bonus cash when your friend sign up',
-    subText: 'You get 75, your friend gets 55',
-  },
-  {
-    image: images['image_refer_hiw_2'],
-    text: 'You get 75, your friend gets 55',
-    subText: 'Get upto ₹75 Bonus Cash on friends’s first deposit.',
-  },
-  {
-    image: images['image_refer_hiw_3'],
-    text: 'Earn upto ₹750 Bonus Cash every week',
-    subText: 'Get rewards for upto 5 referrals in a week',
-  },
-]
-
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
   const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressRakeBackIcon } = props
@@ -65,19 +47,27 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           <View style={styles.HowItWorksContainer}>
             <Text style={styles.HowItWorksHeading}>How does it work?</Text>
             <Text style={styles.HowItWorksSubHeading}>
-              Invite friends. Earn upto 20 LAC with their every move. Invite more!
+              Invite friends and <Text style={styles.EarnMoreText}>earn upto 20 LAC</Text> with their every move
             </Text>
-            {HOW_IT_WORKS.map(({ image, text, subText }) => (
-              <View style={styles.HowItWorksBonusBlock} key={text}>
-                <CustomImage source={image} style={styles.HowItWorksBonusImage} />
-                <View>
-                  <Text style={styles.HowItWorksText}>{text}</Text>
-                  <Text style={styles.HowItWorksSubText} numberOfLines={2}>
-                    {subText}
-                  </Text>
-                </View>
+            <View style={styles.HowItWorksBonusBlock} >
+              <CustomImage source={images['image_refer_hiw_signup']} style={styles.HowItWorksBonusImage} resizeMode={'cover'} />
+              <View>
+                <Text style={styles.HowItWorksText}>Sign up Bonus</Text>
+                <Text style={styles.HowItWorksSubText} numberOfLines={2}>
+                    Earn 100 when your friends join PokerBaazi*
+                </Text>
+                <Text style={styles.HintText}>*on Pan Verification</Text>
               </View>
-            ))}
+            </View>
+            <View style={styles.HowItWorksBonusBlock} >
+              <CustomImage source={images['image_refer_hiw_performance']} style={styles.HowItWorksBonusImage} resizeMode={'cover'}/>
+              <View>
+                <Text style={styles.HowItWorksText}>Performance Bonus</Text>
+                <Text style={[styles.HowItWorksSubText, styles.FixedWidthText]} numberOfLines={2}>
+                  Continue earning upto <Text style={styles.EarnMoreText}>1 LAC per friend</Text> while they play
+                </Text>
+              </View>
+            </View>
             <View style={styles.HowItWorksFooter}>
               <TouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
                 <Text style={styles.HowItWorksButtonText}>Got it</Text>

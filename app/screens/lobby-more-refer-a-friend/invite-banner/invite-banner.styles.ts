@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
@@ -11,9 +11,14 @@ export const styles = StyleSheet.create({
 
   Row: { flexDirection: 'row' },
 
-  InviteGamingImage: { height: 168, width: 160 },
+  InviteGamingImage: { height: 188, width: 160 },
 
   InviteInfoBlock: { marginLeft: 11 },
+
+  BoldText: {
+    fontFamily: fonts.medium,
+    fontSize: 16
+  },
 
   InviteBannerText: { color: colors.palette.white, fontSize: 16, },
 
@@ -23,12 +28,13 @@ export const styles = StyleSheet.create({
 
   SwitchThumb: { height: 15, width: 15, borderRadius: 15 / 2, margin: 2 },
 
-  MT38: { marginTop: 38 },
+  MT38: { marginTop: 20 },
 
   InviteBannerBoldText: {
     color: colors.palette.white,
     fontSize: 24,
-    marginTop: 4
+    marginTop: 4,
+    fontFamily: fonts.medium
   },
 
   ReferCodeContainer: {

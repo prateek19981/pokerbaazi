@@ -187,18 +187,31 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
 
-  HowItWorksBonusImage: { width: 72, height: 56, marginRight: 16 },
-
-  HowItWorksText: {
-    fontSize: 12,
-    color: colors.palette.grey6C,
-    width: '100%',
+  EarnMoreText: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.bold,
+    fontSize: 12
   },
 
+  HowItWorksBonusImage: { width: 96, height: 56, },
+
   HowItWorksSubText: {
+    fontSize: 12,
+    color: colors.palette.grey6C,
+  },
+  FixedWidthText: {
+    width: Device.screenWidth - 128,
+  },
+  HowItWorksText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    width: Device.screenWidth - 128,
+    marginBottom: 2
+  },
+
+  HintText: {
+    fontSize: 10,
+    color: colors.palette.grey6C,
+    textAlign: 'right'
   },
 
   HowItWorksFooter: {
