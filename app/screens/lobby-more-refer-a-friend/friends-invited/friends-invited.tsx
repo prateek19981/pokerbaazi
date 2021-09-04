@@ -267,9 +267,9 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                       <View style={styles.RowCentered}>
                         {i.status === 'active' ? (
                           <>
-                            <Text style={styles.FriendReferralActiveInfoText}>Current Coins: </Text>
+                            <Text style={styles.FriendsInvitedSubText}>Current Coins: </Text>
                             <CustomImage source={images['image_reward_icon']} style={{ height: 15, width: 15 }} />
-                            <Text style={styles.FriendReferralActiveInfoText}>
+                            <Text style={styles.FriendsInvitedSubText}>
                               {' '}
                               {Math.floor(i.totalCoins)} | Earning:{' '}
                             </Text>
@@ -277,18 +277,18 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           </>
                         ) : i.status === 'completed' ? (
                           <>
-                            <Text style={styles.FriendReferralInactiveInfoText}>Earning: </Text>
+                            <Text style={styles.FriendsInvitedSubText}>Earning: </Text>
                             <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
                           </>
                         ) : (
-                          <Text style={styles.FriendReferralInactiveInfoText}>Expected Earning:</Text>
+                          <Text style={styles.FriendsInvitedSubText}>Expected Earning:</Text>
                         )}
                         <Text
                           style={
                             i.status === 'active'
-                              ? styles.FriendReferralActiveInfoText
+                              ? styles.FriendsInvitedSubText
                               : [
-                                styles.FriendReferralInactiveInfoText,
+                                styles.FriendsInvitedSubText,
                                 i.status === 'completed' && styles.FriendReferralCompletedText,
                               ]
                           }
@@ -368,7 +368,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               <Text style={styles.ContentValue}>{item.referralName}</Text>
               <View style={styles.RowCentered}>
                 <Text style={styles.ContentText}>{item.mobile} |</Text>
-                <Text style={styles.NoOfDaysText}>{getNumberOfDays(item.registrationDate)} Days</Text>
+                <Text style={styles.NoOfDaysText}> {getNumberOfDays(item.registrationDate)} Days</Text>
               </View>
             </View>
             <View style={styles.MiddleContent}>

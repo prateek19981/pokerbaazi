@@ -198,7 +198,11 @@ export const styles = StyleSheet.create({
     fontSize: 12
   },
 
-  HowItWorksBonusImage: { width: 96, height: 56, },
+  HowItWorksBonusImage: {
+    width: 72,
+    height: 56,
+    marginRight: 12
+  },
 
   HowItWorksSubText: {
     fontSize: 12,
@@ -243,31 +247,37 @@ export const styles = StyleSheet.create({
   },
 
   MoreFriendsBanner: {
-    height: 165,
+    height: 150,
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: "flex-start",
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
+    borderRadius: 5,
+    overflow: "hidden"
   },
 
   BannerImage: {
-    width: "50%",
-    height: "100%",
-    marginRight: 15
+    width: "42%",
+    height: 125,
+    marginRight: 15,
+    marginTop: 25
+  },
+
+  InviteBannerImage: {
+    width: "42%",
+    height: 135,
+    marginRight: 15,
+    marginTop: 16
   },
 
   EarnMoreBanner: {
-    overflow: "hidden",
-    borderRadius: 5,
     height: 170,
     width: '100%',
   },
 
   MoreFriendsText: {
     fontFamily: fonts.medium,
-    fontSize: 18,
+    fontSize: 16,
     color: colors.palette.black110,
   },
 
@@ -275,6 +285,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.palette.black110,
+  },
+
+  NoFriendsInvitedBanner: {
+    overflow: "hidden",
+    borderRadius: 5,
+    width: '100%',
   },
 
   MT6: {
@@ -303,11 +319,12 @@ export const styles = StyleSheet.create({
 
   JourneySectionBlock: {
     alignItems: 'center',
-    marginVertical: 6,
+    marginTop: 15,
+    marginBottom: 4
   },
 
   JourneySectionText: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.palette.gray8C,
   },
@@ -316,12 +333,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 17,
     color: colors.palette.black110,
-    marginVertical: 9
+    marginTop: 1,
+    marginLeft: 1
   },
 
   JourneySectionAmount: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 16,
     marginLeft: 4,
     marginTop: 1,
   },
@@ -339,6 +357,11 @@ export const styles = StyleSheet.create({
   MoneyImage: {
     width: 16,
     height: 16,
+  },
+
+  GroupImage: {
+    width: 122,
+    height: 122,
   },
 
   ProgressBarContainer: {
@@ -405,6 +428,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 72,
     marginBottom: 24,
+    paddingVertical: 5
   },
 
   BonusEarnedBlock: {
@@ -412,8 +436,7 @@ export const styles = StyleSheet.create({
   },
 
   BonusEarnedText: {
-    fontSize: 13,
-    // fontSize: 9,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.gray8C,
   },
@@ -436,12 +459,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InviteBanner: {
-    height: 165,
+    height: 150,
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
+    overflow: "hidden"
   },
 
   InviteFriendSection: {
@@ -471,7 +495,7 @@ export const styles = StyleSheet.create({
 
   FriendsEarningBanner: {
     width: '100%',
-    height: 160,
+    height: 152,
     marginBottom: 24,
     borderRadius: 5,
     flexDirection: 'row',
@@ -498,13 +522,13 @@ export const styles = StyleSheet.create({
   },
 
   BannerSubHeading: {
-    fontSize: 14,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.gray8C,
   },
 
   InviteFriendsSubText: {
-    fontSize: 14,
+    fontSize: 12,
     color: colors.palette.gray8C,
   }
 })

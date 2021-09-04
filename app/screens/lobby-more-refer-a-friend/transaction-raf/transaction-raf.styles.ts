@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
   TransactionContainer: {
     flex: 1,
     justifyContent: 'center',
-    marginHorizontal: 15
+    marginHorizontal: 15,
+    paddingVertical: 6
   },
   CardsContainer: {
     marginTop: 20,
@@ -27,7 +28,6 @@ export const styles = StyleSheet.create({
   },
   ButtonContainer: {
     margin: 8,
-    // padding: 7,
     zIndex: 3,
   } as ViewStyle,
 

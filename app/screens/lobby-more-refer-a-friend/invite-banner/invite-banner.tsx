@@ -118,9 +118,9 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       <View style={styles.Row}>
         <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteGamingImage} />
         <View style={styles.InviteInfoBlock}>
-          <Text numberOfLines={2} style={[styles.InviteBannerBoldText, styles.MT38, { width: 160 }]}>Refer. Reward. Repeat.</Text>
+          <Text style={[styles.InviteBannerBoldText, styles.MT38]}>Refer. Reward. Repeat.</Text>
           <Text style={styles.InviteBannerText}>Invite your friends and</Text>
-          <Text style={styles.InviteBannerText}><Text style={styles.BoldText}>Win upto 1 LAC</Text> per friend</Text>
+          <Text style={styles.InviteBannerText}>Win upto 1 LAC per friend</Text>
           <View style={styles.HindiTextBlock}>
             <Switch
               value={shareTextInHindi}
@@ -130,7 +130,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
               style={styles.Switch}
               thumbStyle={styles.SwitchThumb}
             />
-            <Text style={styles.InviteBannerText}> हिंदी में शेयर करें</Text>
+            <Text style={styles.HindiText}> हिंदी में शेयर करें</Text>
           </View>
         </View>
       </View>

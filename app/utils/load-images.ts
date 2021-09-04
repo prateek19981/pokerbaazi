@@ -665,9 +665,8 @@ export const images = {
   'image_refer_invite_banner': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/refer-invite-banner.png')),
   'image_code_copy': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),
   'image_whatsapp_white': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Whatsapp.png')),
-  'image_bonus_earned': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus-earned.png')),
-  'image_refer_hiw_signup': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/hiw_signup.png')),
-  'image_refer_hiw_performance': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/hiw_performance.png')),
+  'image_refer_hiw_signup': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus1.png')),
+  'image_refer_hiw_performance': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/Bonus.png')),
   'image_next_milestone': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/next_milestone.png')),
   'image_bonus_left': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/bonus_left.png')),
   'image_refer_target': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-target.png')),
@@ -682,7 +681,7 @@ export const images = {
   'image_byot': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/byot.png')),
   'image_check_earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/check-earnings.png')),
   'image_withdrawable_earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.png')),
-  'image_more_merrier': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.png')),
+  'image_more_merrier': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/moremerrier.png')),
   'image_earn_more': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
 }
 

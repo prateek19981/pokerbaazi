@@ -9,6 +9,7 @@ import { useStores } from '@models'
 
 import { styles } from './refer-&-earn.styles'
 import { colors, Icon } from '@theme'
+import MaskGroupIcon from "./assets/mask-group.svg"
 
 export interface ReferAndEarnProps {
   openEarnMoreModal: () => void
@@ -24,8 +25,8 @@ export interface ReferAndEarnProps {
 }
 
 enum BONUS_EARNED_ACTIVITY {
-  'registration' = "PAN Verification",
-  'rakeback' = 'Rakeback'
+  'registration' = "Signup Bonus",
+  'rakeback' = 'Gameplay Bonus'
 }
 
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
@@ -76,20 +77,28 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           <View style={styles.HowItWorksContainer}>
             <Text style={styles.HowItWorksHeading}>How does it work?</Text>
             <Text style={styles.HowItWorksSubHeading}>
-              Invite friends and <Text style={styles.EarnMoreText}>earn upto 20 LAC</Text> with their every move
+              Invite friends and <Text style={styles.EarnMoreText}>earn upto 1 LAC</Text> with their every move
             </Text>
-            <View style={styles.HowItWorksBonusBlock} >
-              <CustomImage source={images['image_refer_hiw_signup']} style={styles.HowItWorksBonusImage} resizeMode={'cover'} />
+            <View style={styles.HowItWorksBonusBlock}>
+              <CustomImage
+                source={images['image_refer_hiw_signup']}
+                style={styles.HowItWorksBonusImage}
+                resizeMode={'cover'}
+              />
               <View>
                 <Text style={styles.HowItWorksText}>Sign up Bonus</Text>
                 <Text style={styles.HowItWorksSubText} numberOfLines={2}>
-                    Earn 100 when your friends join PokerBaazi*
+                  Earn 100 when your friends join PokerBaazi*
                 </Text>
                 <Text style={styles.HintText}>*on Pan Verification</Text>
               </View>
             </View>
-            <View style={styles.HowItWorksBonusBlock} >
-              <CustomImage source={images['image_refer_hiw_performance']} style={styles.HowItWorksBonusImage} resizeMode={'cover'}/>
+            <View style={styles.HowItWorksBonusBlock}>
+              <CustomImage
+                source={images['image_refer_hiw_performance']}
+                style={styles.HowItWorksBonusImage}
+                resizeMode={'cover'}
+              />
               <View>
                 <Text style={styles.HowItWorksText}>Performance Bonus</Text>
                 <Text style={[styles.HowItWorksSubText, styles.FixedWidthText]} numberOfLines={2}>
@@ -118,25 +127,17 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           <>
             <CardView>
               <View style={styles.MoreFriendsBanner}>
-                <CustomImage source={images['image_more_merrier']} resizeMode={'stretch'} style={styles.BannerImage} />
+                <CustomImage source={images['image_more_merrier']} style={styles.BannerImage} />
                 <View>
-                  <Text style={styles.MoreFriendsText}>The More</Text>
-                  <Text style={[styles.MoreFriendsText, styles.MB6]}>The Merrier</Text>
-                  <Text style={styles.BannerSubHeading}>Instantly Withdrawable</Text>
-                  <Text style={styles.BannerSubHeading}>Earnings</Text>
+                  <Text style={styles.MoreFriendsText}>The More, The Merrier</Text>
+                  <Text style={[styles.BannerSubHeading, styles.MT6]}>Instantly Withdrawable Earnings</Text>
                   <View style={[styles.JourneySectionBlock, styles.Row]}>
-                    <CustomImage source={images['image_bonus_earned']} style={styles.BonusImage} />
-                    <Text style={styles.equals}>=</Text>
-                    <View>
-                      <Text style={styles.JourneySectionText}>Bonus Earned</Text>
-                      <View style={styles.Row}>
-                        <CustomImage source={images['image_money']} style={styles.MoneyImage} />
-                        <Text style={styles.JourneySectionAmount}>
-                          {convertNumberToCommasKLC(referralCode.bonusEarned)}
-                        </Text>
-                      </View>
-                    </View>
+                    <CustomImage source={images['image_money']} style={styles.MoneyImage} />
+                    <Text style={styles.JourneySectionAmount}>
+                      {convertNumberToCommasKLC(referralCode.bonusEarned)}
+                    </Text>
                   </View>
+                  <Text style={styles.JourneySectionText}>Bonus Earned</Text>
                 </View>
               </View>
             </CardView>
@@ -196,15 +197,16 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             {/*  Invite More Section */}
             <CardView>
               <View style={styles.InviteBanner}>
-                <CustomImage source={images['image_refer_target']} resizeMode="contain" style={styles.BannerImage} />
+                <CustomImage source={images['image_refer_target']} resizeMode="cover" style={styles.InviteBannerImage} />
                 <View>
-                  <Text style={styles.MoreFriendsText}>Unlimited Invites.</Text>
-                  <Text style={styles.MoreFriendsText}>Unlimited Earnings!</Text>
-                  <Text style={styles.TotalFriendsInvited}>
-                    {referralCode.friendsInvited} Friend{referralCode.friendsInvited !== 1 && 's'} Invited
-                  </Text>
-                  <Text style={styles.InviteFriendsSubText}>Invite more,</Text>
-                  <Text style={styles.InviteFriendsSubText}>unlock more!</Text>
+                  <Text style={styles.MoreFriendsText}>Unlimited Earnings</Text>
+                  <Text style={[styles.InviteFriendsSubText, styles.MT6]}>Invite more, unlock more!</Text>
+
+                  <View style={[styles.JourneySectionBlock, styles.Row]}>
+                    <MaskGroupIcon width={"19"} height={"19"}/>
+                    <Text style={styles.JourneySectionAmount}>{referralCode.friendsInvited}</Text>
+                  </View>
+                  <Text style={styles.JourneySectionText}>Friends Invited</Text>
                 </View>
               </View>
             </CardView>
@@ -212,8 +214,8 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         ) : (
           <>
             {/* No Friends Invited Card */}
-            <CardView>
-              <CustomImage source={images['image_earn_more']} resizeMode="cover" style={styles.EarnMoreBanner} />
+            <CardView style={styles.NoFriendsInvitedBanner}>
+              <CustomImage source={images['image_earn_more']} style={styles.EarnMoreBanner} />
             </CardView>
           </>
         )}

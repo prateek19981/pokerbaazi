@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'

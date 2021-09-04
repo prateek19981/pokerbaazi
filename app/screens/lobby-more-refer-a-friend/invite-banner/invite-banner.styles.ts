@@ -11,20 +11,28 @@ export const styles = StyleSheet.create({
 
   Row: { flexDirection: 'row' },
 
-  InviteGamingImage: { height: 188, width: 160 },
+  InviteGamingImage: { height: 150, width: 147 },
 
-  InviteInfoBlock: { marginLeft: 11 },
+  InviteInfoBlock: { marginLeft: 12 },
 
   BoldText: {
     fontFamily: fonts.medium,
     fontSize: 16
   },
 
-  InviteBannerText: { color: colors.palette.white, fontSize: 16, },
+  InviteBannerText: { color: colors.palette.white, fontSize: 16, fontFamily: fonts.medium, marginBottom: 4 },
 
-  HindiTextBlock: { flexDirection: 'row', alignItems: 'center', marginTop: 9 },
+  HindiText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    marginTop: 2,
+    marginLeft: 5
+  },
 
-  Switch: { height: 18, width: 35 },
+  HindiTextBlock: { flexDirection: 'row', alignItems: 'center', marginTop: 20 },
+
+  Switch: { height: 16, width: 32 },
 
   SwitchThumb: { height: 15, width: 15, borderRadius: 15 / 2, margin: 2 },
 
@@ -32,15 +40,16 @@ export const styles = StyleSheet.create({
 
   InviteBannerBoldText: {
     color: colors.palette.white,
-    fontSize: 24,
+    fontSize: 12,
     marginTop: 4,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    marginBottom: 6
   },
 
   ReferCodeContainer: {
     height: Device.verticalScale(32),
     paddingHorizontal: 16,
-    marginTop: 20,
+    marginTop: 8,
     borderRadius: 4,
     alignItems: 'center',
     flexDirection: 'row',

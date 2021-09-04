@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     borderRadius: 8,
+    paddingBottom: 6
   } as ViewStyle,
 
   LoaderContainer: {
@@ -234,7 +235,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FriendReferralInfoHeading: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.medium
   } as TextStyle,
 
@@ -244,13 +245,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FriendReferralActiveInfoHeading: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.red49
   } as TextStyle,
 
   FriendReferralActiveInfoText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.palette.red49
   } as TextStyle,
 
@@ -262,25 +263,25 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center',
-    height: 18,
-    width: 60,
+    height: 21,
+    width: 72,
     borderRadius: 2,
     marginTop: 3
   },
 
   NudgeButtonText: {
-    fontSize: 10,
+    fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
 
   FriendReferralInactiveInfoHeading: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.grey9A
   } as TextStyle,
 
   FriendReferralInactiveInfoText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.palette.grey9A
   } as TextStyle,
 
@@ -289,7 +290,7 @@ export const styles = StyleSheet.create({
   },
 
   NoOfDaysText: {
-    fontSize: 11,
+    fontSize: 10,
     color: colors.palette.red49
   },
 
@@ -298,7 +299,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9A
   },
 
-  FilterView: { marginTop: 15, marginBottom: 24, marginLeft: 17, },
+  FilterView: {
+    marginTop: 15,
+    marginBottom: 12,
+    marginLeft: 17
+  },
 
   MV50: {
     marginVertical: 50
@@ -306,6 +311,11 @@ export const styles = StyleSheet.create({
 
   MV10: {
     marginVertical: 15
+  },
+
+  FriendsInvitedSubText: {
+    fontSize: 10,
+    color: colors.palette.grey9A
   }
 
 })
