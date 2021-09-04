@@ -40,6 +40,13 @@ const refreshFile = function(file, json) {
     })
   })
 }
+const ignoreStdErrors = [
+  'Everything up-to-date',
+  'new tag',
+  'Create pull request'
+]
+
+const regex = new RegExp(ignoreStdErrors.reduce((acc, current) => `${acc}|${current}`, '').substr(1))
 
 const execCommand = function(command) {
   return new Promise((resolve, reject) => {
@@ -50,16 +57,14 @@ const execCommand = function(command) {
         return
       }
       if (stderr) {
-        if (stderr === 'Everything up-to-date\n' || stderr.includes('new tag'))
-        {
+        if (regex.test(stderr)) {
           resolve(stdout)
-          return
+        } else {
+          console.error(`stderr: ${stderr}`)
+          reject(stderr)
         }
-        console.error(`stderr: ${stderr}`)
-        reject(stderr)
         return
       }
-      // console.log(`stdout: ${stdout}`);
       resolve(stdout)
     })
   })
