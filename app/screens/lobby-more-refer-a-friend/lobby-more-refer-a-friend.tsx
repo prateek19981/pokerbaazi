@@ -112,8 +112,8 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     openDialog('accountApi.rafCommissionInfoHeader', 'accountApi.rafCommissionInfoMessage')
   }
 
-  const onPressRakeBackIcon = () => {
-    openDialog('accountApi.rafRakebackInfoHeader', 'accountApi.rafRakebackInfoMessage')
+  const onPressGameplayBonusIcon = () => {
+    openDialog('accountApi.rafGameplayBonusInfoHeader', 'accountApi.rafGameplayBonusInfoMessage')
   }
 
   const openKYCModal = () => {
@@ -167,7 +167,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           setActiveTab={setActiveTab}
           onPressRCBIcon={onPressRCBIcon}
           onPressCommissionIcon={onPressCommissionIcon}
-          onPressRakeBackIcon={onPressRakeBackIcon}
+          onPressGameplayBonusIcon={onPressGameplayBonusIcon}
         />
       ),
     },

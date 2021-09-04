@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
 
   LoaderContainer: {
     flex: 1,
-    height: Device.screenHeight - 550
+    height: Device.screenHeight - (Device.screenHeight / 1.5)
   } as ViewStyle,
 
   PlaceholderGameTypeBadge: {

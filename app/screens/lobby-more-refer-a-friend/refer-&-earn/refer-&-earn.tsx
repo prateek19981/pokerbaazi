@@ -18,7 +18,7 @@ export interface ReferAndEarnProps {
   setActiveTab: (tab) => void
   onPressRCBIcon: () => void
   onPressCommissionIcon: () => void
-  onPressRakeBackIcon: () => void
+  onPressGameplayBonusIcon: () => void
   activeTab: string
   isRefreshing: boolean
   setRefreshing: (value) => void
@@ -32,7 +32,7 @@ enum BONUS_EARNED_ACTIVITY {
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
-  const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressRakeBackIcon } = props
+  const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressGameplayBonusIcon } = props
   const { fetchReferralCode } = store.ReferralStore
   const navigation = useNavigation()
   const { activeTab, setRefreshing, isRefreshing } = props
@@ -177,7 +177,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                           color={colors.palette.gray8C}
                           size={8}
                           style={{ marginLeft: 2 }}
-                          onPress={onPressRakeBackIcon}
+                          onPress={onPressGameplayBonusIcon}
                         />
                       )}
                     </View>
