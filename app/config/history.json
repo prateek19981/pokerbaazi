@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-09-04T06:42:05.712Z",
+    "version": "2.0.499+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-09-04T06:07:27.044Z",
     "version": "2.0.498+staging-test.soft",
     "changes": [
