@@ -13,7 +13,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
   async invoke(): Promise<APIResult> {
     // TODO: define request type.
     const result = await ApiService.getInstance().get(API_PATH.SCHOOL_HOME_SCREEN, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -25,11 +25,11 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {}
-    if (typeof response === 'string') {
-      responseObj['homeScreen'] = []
-    } else {
-      responseObj['homeScreen'] = response
+    const responseObj = {
+      homeScreen: []
+    }
+    if (typeof response !== 'string') {
+      responseObj.homeScreen = response
     }
     return responseObj
   }

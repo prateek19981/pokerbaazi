@@ -4,8 +4,7 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-
-import { LessonCard } from '../../poker-school/components/lesson-card/lesson-card'
+import { PokerSchoolLessonCard } from '@components'
 
 import { styles } from './poker-school-video-list.style'
 
@@ -31,7 +30,7 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
     <ScrollView style={styles.Container}>
       {videos.map((item, index) => {
         return (
-          <LessonCard key={index}
+          <PokerSchoolLessonCard key={index}
             lessonTitle={item.description}
             lessonNumber={item.title}
             duration={item.duration}

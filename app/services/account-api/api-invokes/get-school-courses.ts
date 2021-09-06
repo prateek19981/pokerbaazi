@@ -12,9 +12,9 @@ export class GetSchoolCourses implements BaseApiHandler {
    */
   async invoke(): Promise<APIResult> {
     // TODO: define request type.
-    // const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(API_PATH.SCHOOL_COURSES_LIST, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
@@ -23,4 +23,15 @@ export class GetSchoolCourses implements BaseApiHandler {
       throw new Error(result)
     }
   }
+
+  transformResponse(response) {
+    const responseObj = {
+      courses: []
+    }
+    if (typeof response !== 'string') {
+      responseObj.courses = response.data
+    }
+    return responseObj
+  }
+
 }

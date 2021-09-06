@@ -3,13 +3,11 @@ import { View, Text, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, LoadProgress, ScreenHeader } from '@components'
+import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSchoolBottomTile, PokerSchoolPromotionalCard } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { AnswerType, StatusType } from '@constants'
-
-import { BottomListModal, BottomTile, PromotionalCard } from '../../poker-school/components'
 
 import { styles } from './poker-school-scores.styles'
 import { useIsFocused } from '@react-navigation/native'
@@ -18,7 +16,6 @@ interface PokerSchoolScoresProps {
   route: {
     params: {
       quizId: string,
-      totalQuestions: number
       goBackRoute: string
     }
   }
@@ -34,15 +31,15 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const [isLoading, setIsLoading] = useState(true)
   const [isNextLoading, setIsNextLoading] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
-  const quizIdRef = useRef({ quizId: props.route?.params.quizId }).current
 
-  const goBackRoute = props.route?.params.goBackRoute
+  const quizIdRef = useRef({ quizId: props.route.params?.quizId }).current
+  const goBackRoute = props.route.params?.goBackRoute
 
   const { questionnaireScore, questionnaireData, totalQuestions, activeList, nextItem, userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   const fetchData = async (quizId) => {
-    if (userQuizzesResponses[quizId] && userQuizzesResponses[quizId].status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === 'completed') {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
       store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
@@ -50,11 +47,13 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   }
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchData(quizIdRef.quizId)
-      setIsLoading(false)
-    })()
+    if (isFocused) {
+      (async () => {
+        setIsLoading(true)
+        await fetchData(quizIdRef.quizId)
+        setIsLoading(false)
+      })()
+    }
     return () => {
       store.PokerSchoolStore.Quiz.resetQuestionnaireScore()
     }
@@ -105,8 +104,6 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     navigation.navigate('PokerSchoolQuestionnaire',
       {
         quizId: quizIdRef.quizId,
-        isShowSolution: true,
-        quizStatus: StatusType.COMPLETED,
         goBackRoute,
       })
   }
@@ -160,16 +157,16 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         />
       </View>
       {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PromotionalCard data={homeScreenBanners} onPress={appBannerHandler} />
+        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler} />
       </View> : null}
     </ScrollView>
-    <BottomListModal
+    <PokerSchoolBottomListModal
       list={activeList}
       visible={isVisible}
       onHideModal={onHideModalHandler}
       nextScreen={nextButtonHandler}
     />
-    <BottomTile
+    <PokerSchoolBottomTile
       item={nextItem}
       onPress={onShowModalHandler}
     />

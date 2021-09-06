@@ -13,8 +13,9 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.SCHOOL_CHAPTER_DETAIL}?${queryString}`, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+    const result = await ApiService.getInstance().get(`${API_PATH.SCHOOL_CHAPTER_DETAILS}?${queryString}`, {
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
@@ -22,5 +23,26 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
     } else {
       throw new Error(result)
     }
+  }
+
+  transformResponse(response) {
+    const responseObj = {
+      chapterDetails: [],
+      videos: [],
+      quizzes: []
+    }
+
+    if (typeof response !== 'string') {
+      responseObj.chapterDetails = response.data[0]
+      response.data[0].videoAndQuiz.forEach(videoQuiz => {
+        if (videoQuiz.type === 'video') {
+          responseObj.videos.push(videoQuiz)
+        } else {
+          responseObj.quizzes.push(videoQuiz)
+        }
+      })
+    }
+
+    return responseObj
   }
 }

@@ -3,18 +3,15 @@ import { View, ScrollView, Alert, FlatList } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Carousel, LoadProgress, Pagination, ScreenHeader, StatusBar } from '@components'
-import { CustomSvg, DATE_FORMAT, transformDateTime } from '@utils'
+import { CardView, Carousel, GenericErrorLottie, LoadProgress, Pagination, ScreenHeader, StatusBar, PokerSchoolHomeCourseCard, PokerSchoolQuizCard, PokerSchoolHomeFreeLessons, PokerSchoolFeedsCard, PokerSchoolPromotionalCard, HeaderSection } from '@components'
+import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { Feeds } from '../../poker-school/components/feeds'
-import { HomeFreeLessons, HeaderSection, Quiz } from '../../poker-school/components'
-import { HomeCourseCard } from '../../poker-school/components/home-course-card/home-course-card'
-import { PromotionalCard } from '../../poker-school/components/promotional-card/promotional-card'
 import { TinyCard } from '../lobby-home/components'
 
 import { styles, tinyCarousel } from './poker-school-home.styles'
+import { translate } from '@translate'
 
 export interface SchoolHomeProps {}
 
@@ -51,7 +48,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }, [])
 
   useEffect(() => {
-    return navigation.addListener('tabPress', () => flatListRef.current?.scrollToIndex({ index: 0 }))
+    return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
   }, [navigation])
 
   const renderTinyPagination = useRef(({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex}
@@ -83,7 +80,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       <>
         {
           homeScreenLiveStream.map((liveStream) =>
-            <Feeds
+            <PokerSchoolFeedsCard
               key={liveStream.streamId}
               title={liveStream.title}
               tag={liveStream.tags.tag2}
@@ -104,7 +101,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           <View style={styles.BlankView} />
           {
             homeScreenQuizzes.map((quizzes) =>
-              <Quiz title={quizzes.quizTitle}
+              <PokerSchoolQuizCard title={quizzes.quizTitle}
                 question={quizzes.questionCount}
                 quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
                 key={quizzes.quizId}
@@ -129,7 +126,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           <View style={styles.BlankView} />
           {
             homeScreenCourses.map((course) =>
-              <HomeCourseCard title={course.name}
+              <PokerSchoolHomeCourseCard title={course.name}
                 language={'English, Hindi'}
                 thumbnailSource={{ uri: course.thumbnail }}
                 videoCount={course.videoCount}
@@ -152,7 +149,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={styles.BlankView} />
           {homeScreenFreeLessons.map((lesson) =>
-            <HomeFreeLessons
+            <PokerSchoolHomeFreeLessons
               key={lesson.lessonId}
               thumbnailSource={{ uri: lesson.thumbnail }}
               title={lesson.title}
@@ -171,7 +168,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const BannerHome = () => {
     return (
       <View style={styles.BannerContainer}>
-        <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
       </View>
     )
   }
@@ -192,6 +189,15 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return null
     }
   }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   return (
     <View style={styles.Container}>
@@ -222,6 +228,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             keyExtractor={(item, index) => `${item}-${index}`}
             data={homeScreenOrder}
             renderItem={renderItem}
+            ListEmptyComponent={listEmptyComponent}
           />
       }
     </View>

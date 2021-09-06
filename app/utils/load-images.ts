@@ -661,7 +661,7 @@ export const images = {
   'image_kyc_header_pan_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
   'image_kyc_form_pan_address_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
   'image_kyc_form_bank_icon': getSource(require('../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
-  'image_quiz_placeholder': getSource(require('../poker-school/assets/quiz.png')),
+  'image_quiz_placeholder': getSource(require('../components/poker-school-quiz-card/assets/quiz.png')),
   'image_refer_invite_banner': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/refer-invite-banner.png')),
   'image_code_copy': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),
   'image_whatsapp_white': getSource(require('../screens/lobby-more-refer-a-friend/invite-banner/assets/Whatsapp.png')),

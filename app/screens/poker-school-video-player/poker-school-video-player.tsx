@@ -3,11 +3,10 @@ import { TouchableOpacity, View, Text, ScrollView, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, ScreenHeader, SwipeModal, CustomYoutubeIframe } from '@components'
+import { CustomImage, ScreenHeader, SwipeModal, CustomYoutubeIframe, PokerSchoolBottomTile, PokerSchoolLessonCard, PokerSchoolQuizCard, PokerSchoolPromotionalCard } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
-import { BottomTile, PromotionalCard, Quiz } from '../../poker-school/components'
-import { LessonCard } from '../../poker-school/components/lesson-card/lesson-card'
+
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 
@@ -152,17 +151,17 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           <Text style={styles.PostVideoHeader}>
               Post Video Quiz
           </Text>
-          <Quiz title={'Quiz Title Nullam leo massa, Nullam Title Nullam leo ...'}
+          <PokerSchoolQuizCard title={'Quiz Title Nullam leo massa, Nullam Title Nullam leo ...'}
             question={'8'}
             time={9}
             quizStatus={'Start now'} />
           {homeScreenBanners.length
-            ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+            ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
         </ScrollView>
       </View>
 
       {nextItem && <View>{nextItem.type === 'quiz'
-        ? <BottomTile
+        ? <PokerSchoolBottomTile
           item={nextItem}
           onPress={onShowModalHandler}
         /> : <TouchableOpacity style={styles.StickyBottomTile} activeOpacity={0.6} onPress={onShowModalHandler}>
@@ -195,7 +194,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           {activeList && activeList.map((item, index) => {
             if (item.type === 'quiz') {
               return (
-                <Quiz
+                <PokerSchoolQuizCard
                   key={index}
                   title={item.quizTitle}
                   quizStatus={getQuizStatus(item.quizId)}
@@ -205,7 +204,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 />
               )
             } else {
-              return <LessonCard source={{ uri: item.thumbnail }}
+              return <PokerSchoolLessonCard source={{ uri: item.thumbnail }}
                 lessonTitle={item.title}
                 lessonNumber={item.audience}
                 duration={item.duration}
@@ -215,7 +214,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             }
           })}
         </ScrollView>
-
       </SwipeModal>
     </View>
 

@@ -14,7 +14,8 @@ export class GetSchoolCourseDetails implements BaseApiHandler {
     // TODO: define request type.
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.SCHOOL_COURSE_DETAILS}?${queryString}`, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
@@ -22,5 +23,15 @@ export class GetSchoolCourseDetails implements BaseApiHandler {
     } else {
       throw new Error(result)
     }
+  }
+
+  transformResponse(response) {
+    const responseObj = {
+      course: []
+    }
+    if (typeof response !== 'string') {
+      responseObj.course = response.data[0]
+    }
+    return responseObj
   }
 }

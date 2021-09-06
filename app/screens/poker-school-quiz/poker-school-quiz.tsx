@@ -3,13 +3,12 @@ import { View, FlatList, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuizCard, PokerSchoolPromotionalCard } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-import { PromotionalCard, Quiz } from '../../poker-school/components'
 import { styles } from './poker-school-quiz.style'
 
 const screenId = 'PokerSchoolQuiz'
@@ -32,8 +31,8 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
     })()
   }, [])
 
-  const quizNavigationHandler = (quizId, list) => {
-    store.PokerSchoolStore.Quiz.updateActiveList(list)
+  const quizNavigationHandler = (quizId, quizList) => {
+    store.PokerSchoolStore.Quiz.updateActiveList(quizList)
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
     } else {
@@ -43,7 +42,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
 
   const renderItem = useCallback(({ item }) => {
     return (
-      <Quiz
+      <PokerSchoolQuizCard
         title={item.quizTitle}
         question={item.questionCount}
         quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
@@ -55,7 +54,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
       lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
@@ -90,7 +89,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
         ItemSeparatorComponent={listItemSeparator}
       />
       {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
+        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
       </View> : null}</View>}
     </View>
   )

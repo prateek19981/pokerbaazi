@@ -2,7 +2,6 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { getQueryString } from '@utils'
 
 export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
   /**
@@ -11,7 +10,7 @@ export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_FREE_QUIZ}`, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -19,11 +18,11 @@ export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {}
-    if (typeof response === 'string') {
-      responseObj['quizzes'] = []
-    } else {
-      responseObj['quizzes'] = response
+    const responseObj = {
+      quizzes: []
+    }
+    if (typeof response !== 'string') {
+      responseObj.quizzes = response
     }
     return responseObj
   }

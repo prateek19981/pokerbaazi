@@ -24,13 +24,13 @@ export const PokerSchoolCoursesModel = types
       chapters: [],
     },
     videos: [],
-    quiz: [],
+    quizzes: [],
     id: '',
     quizId: '',
-    freeLessonFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
-    courseFilters: [{ name: 'all', title: 'ALL', type: 'all' }],
+    freeLessonsFilters: [],
+    coursesFilters: [],
     filteredFreeLessonsData: [],
-    filteredCoursesData: [],
+    filteredCourses: [],
     activeList: [],
     nextItem: {},
     totalRecords: 0,
@@ -42,61 +42,52 @@ export const PokerSchoolCoursesModel = types
     },
   }))
   .actions(self => ({
-    getVideoQuiz: (videoQuizData) => {
-      videoQuizData.forEach(item => {
-        if (item.type === 'video') {
-          self.videos.push(item)
-        } else {
-          self.quiz.push(item)
-        }
-      })
-    },
-
-    getFilters(freeLessons) {
-      self.freeLessonFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
-      let tempArray = []
-      freeLessons.forEach(item => {
-        if (item.gameType) {
-          tempArray.push({ name: item.gameType.toLowerCase(), title: item.gameType, type: 'gameType' })
-        }
-        if (item.audience) {
-          tempArray.push({ name: item.audience.toLowerCase(), title: item.audience, type: 'audience' })
-        }
-      })
-      tempArray = uniqBy(tempArray, 'name')
-      self.freeLessonFilters.push(...tempArray)
-    },
 
     getCoursesFilters(courses) {
-      self.courseFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
-      let tempArray = []
-      courses.forEach(item => {
-        if (item.type) {
-          tempArray.push({ name: item.type.toLowerCase(), title: item.type, type: 'type' })
+      let tempFilters = []
+      self.coursesFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
+      courses.forEach(course => {
+        if (course.type) {
+          tempFilters.push({ name: course.type.toLowerCase(), title: course.type, type: 'type' })
         }
       })
-      tempArray = uniqBy(tempArray, 'name')
-      self.courseFilters.push(...tempArray)
+      tempFilters = uniqBy(tempFilters, 'name')
+      self.coursesFilters.push(...tempFilters)
     },
 
-    getFilterFreeLessons(filterName = ['all']) {
-      let tempArray = []
-      if (filterName[0] === 'all') {
+    getFilteredCourses(filter = 'all') {
+      if (filter === 'all') {
+        self.filteredCourses = self.courses
+        return
+      }
+      self.filteredCourses = self.courses.filter((course) => (course.type.toLowerCase() === filter))
+    },
+
+    getFilteredFreeLessons(filters = ['all']) {
+      let tempFilters = []
+      if (filters[0] === 'all') {
         self.filteredFreeLessonsData = self.freeLessons
         return
       }
-      filterName.forEach(filter => {
-        tempArray = [...tempArray, ...self.freeLessons.filter((item) => (item.gameType.toLowerCase() === filter || item.audience.toLowerCase() === filter))]
+      filters.forEach(filter => {
+        tempFilters = [...tempFilters, ...self.freeLessons.filter((freeLesson) => (freeLesson.gameType.toLowerCase() === filter || freeLesson.audience.toLowerCase() === filter))]
       })
-      self.filteredFreeLessonsData = uniqBy(tempArray, 'lessonId')
+      self.filteredFreeLessonsData = uniqBy(tempFilters, 'lessonId')
     },
 
-    getFilterCourses(courseFilterName) {
-      if (courseFilterName === 'all') {
-        self.filteredCoursesData = self.courses
-        return
-      }
-      self.filteredCoursesData = self.courses.filter((item) => (item.type.toLowerCase() === courseFilterName))
+    getFreeLessonsFilters(freeLessons) {
+      self.freeLessonsFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
+      let tempFilters = []
+      freeLessons.forEach(freeLesson => {
+        if (freeLesson.gameType) {
+          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType, type: 'gameType' })
+        }
+        if (freeLesson.audience) {
+          tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })
+        }
+      })
+      tempFilters = uniqBy(tempFilters, 'name')
+      self.freeLessonsFilters.push(...tempFilters)
     },
 
   }))
@@ -104,18 +95,16 @@ export const PokerSchoolCoursesModel = types
     fetchCoursesList: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getSchoolCourses()
-        self.courses = msg
-        self.getFilterCourses('all')
-        // if (!details.length) {
+        self.courses = msg.courses
+        self.getFilteredCourses()
         self.getCoursesFilters(self.courses)
-        // }
       } catch (e) {
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
+          error: 'pokerSchoolApi.getDetailsFailed',
         }
-        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
+        Sentry.log(`Fetch school courses list: ${{ error: snackbarData, id: screenId }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
@@ -126,33 +115,32 @@ export const PokerSchoolCoursesModel = types
       ]
       try {
         const { msg } = yield Api.getSchoolCourseDetails(params)
-        self.individualCourseDetail = msg[0]
+        self.individualCourseDetail = msg.course
       } catch (e) {
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerDataFailed',
+          error: 'pokerSchoolApi.getDetailsFailed',
         }
         self.isUserDetailLoading = false
-        self.isUserDetailLoading = false
-        Sentry.log(`Fetch tournament winners profile details: ${{ error: snackbarData, id: screenId }}`)
-        // !noToaster && self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        Sentry.log(`Fetch school courses details: ${{ error: snackbarData, id: screenId }}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
 
     fetchFreeLessons: flow(function* (screenId: string, details: any) {
       try {
         const { msg } = yield Api.getSchoolFreeLessons(details)
-        self.freeLessons = msg
-        self.getFilterFreeLessons()
-        self.getFilters(self.freeLessons)
+        self.freeLessons = msg.freeLessons
+        self.getFilteredFreeLessons()
+        self.getFreeLessonsFilters(self.freeLessons)
       } catch (e) {
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
+          error: 'pokerSchoolApi.getDetailsFailed',
         }
-        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
+        Sentry.log(`Fetch free lessons list: ${{ error: snackbarData, id: screenId }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
@@ -163,18 +151,18 @@ export const PokerSchoolCoursesModel = types
       ]
       try {
         self.videos = []
-        self.quiz = []
+        self.quizzes = []
         const { msg } = yield Api.getSchoolChapterDetails(params)
-        self.chapterDetails = msg[0]
-        self.getVideoQuiz(msg[0].videoAndQuiz)
+        self.chapterDetails = msg.chapterDetails
+        self.videos = msg.videos
+        self.quizzes = msg.quizzes
       } catch (e) {
-
         const snackbarData = {
           id: screenId,
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
+          error: 'pokerSchoolApi.getDetailsFailed',
         }
-        Sentry.log(`Fetch tournament winners list: ${{ error: snackbarData, id: screenId }}`)
+        Sentry.log(`Fetch school chapters details: ${{ error: snackbarData, id: screenId }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),

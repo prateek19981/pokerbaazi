@@ -3,14 +3,13 @@ import { Alert, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader, StatusBar, FilterButtons } from '@components'
-import { colors } from '@theme'
+import { LoadProgress, ScreenHeader, StatusBar, FilterButtons, GenericErrorLottie, PokerSchoolPromotionalCard, PokerSchoolCourseCard } from '@components'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
-import { CourseCard } from '../../poker-school/components/course-card/course-card'
-
 import { styles } from './poker-school-courses.style'
-import { PromotionalCard } from '../../poker-school/components'
+import { translate } from '@translate'
+import { images } from '@utils'
 
 export interface SchoolCoursesProps {}
 
@@ -21,10 +20,9 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const isFocused = useIsFocused()
   const store = useStores()
   const { homeScreenBanners } = store.PokerSchoolStore.Home
-  const filterRef = useRef({ selectedFilter: 'all' }).current
   const [isLoading, setIsLoading] = useState(true)
 
-  const { courseFilters, filteredCoursesData } = store.PokerSchoolStore.Courses
+  const { coursesFilters, filteredCourses } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -35,11 +33,19 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   }, [])
 
   const getDataFilter = async (selectedFilter) => {
-    store.PokerSchoolStore.Courses.getFilterCourses(selectedFilter)
-    filterRef.selectedFilter = selectedFilter
+    store.PokerSchoolStore.Courses.getFilteredCourses(selectedFilter)
   }
 
   const onPress = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   return (
     <View style={styles.MainContainer}>
@@ -56,11 +62,11 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
       <>
         {isLoading ? <LoadProgress visible={true} />
-          : <>
-            <FilterButtons filters={courseFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          : filteredCourses.length ? <>
+            <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />
             <ScrollView style={styles.DataContainer}>
-              {filteredCoursesData.map((item, index) => {
-                return <CourseCard
+              {filteredCourses.map((item, index) => {
+                return <PokerSchoolCourseCard
                   key={index}
                   source={{ uri: `${item.thumbnail}` }}
                   onPress={() => onPress(item)}
@@ -69,9 +75,11 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
                   videoCount={item.videoCount} />
               })}
               {homeScreenBanners.length
-                ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+                ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
-          </>
+          </> : <View style={styles.EmptyStateMessage}>
+            {listEmptyComponent()}
+          </View>
         }
       </>
     </View>

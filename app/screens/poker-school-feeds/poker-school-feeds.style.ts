@@ -40,4 +40,7 @@ export const styles = StyleSheet.create({
 
   MarginDot: { marginHorizontal: 5 } as ViewStyle,
 
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
 })

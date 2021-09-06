@@ -4,21 +4,21 @@ import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuestion } from '@components'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { Device, images, ScrollView } from '@utils'
 
-import { Question } from '../../poker-school/components'
 import { styles } from './poker-school-questionnaire.styles'
+import { StatusType } from '@constants'
 
 interface QuestionnaireProps {
   route: {
     params: {
-      isShowSolution: any
+      // isShowSolution: any
       quizId: string
-      quizStatus: string
+      // quizStatus: string
       goBackRoute: string
     }
   }
@@ -31,15 +31,18 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  const isShowSolution = props.route.params?.isShowSolution
+  // const isShowSolution = props.route.params?.isShowSolution
   const quizId = props.route.params?.quizId
-  const quizStatus = props.route.params?.quizStatus
+  // const quizStatus = props.route.params?.quizStatus
   const goBackRoute = props.route.params?.goBackRoute
 
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
   const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
+
+  const isShowSolution = userQuizzesResponses[quizId]?.status === 'completed'
+  const quizStatus = userQuizzesResponses[quizId]?.status === 'completed' ? StatusType.COMPLETED : null
 
   const fetchData = async () => {
     setIsLoading(true)
@@ -126,7 +129,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           isLoading
             ? <LoadProgress visible={true}/>
             : totalQuestions
-              ? <Question
+              ? <PokerSchoolQuestion
                 currentQuestion={questionnaire[currentQuestionIndex]}
                 questionNumber={currentQuestionIndex + 1}
                 totalQuestions={totalQuestions}

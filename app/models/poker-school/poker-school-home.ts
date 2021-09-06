@@ -22,15 +22,15 @@ export const PokerSchoolHomeModel = types
       homeScreenSections.forEach(sectionObj => Object.keys(sectionObj)
         .forEach(sectionKey => {
           if (sectionKey === 'LiveStream') {
-            self.homeScreenLiveStream = sectionObj[sectionKey]
+            self.homeScreenLiveStream = sectionObj[sectionKey].data
           } else if (sectionKey === 'courses') {
-            self.homeScreenCourses = sectionObj[sectionKey]
+            self.homeScreenCourses = sectionObj[sectionKey].data
           } else if (sectionKey === 'FreeLesson') {
-            self.homeScreenFreeLessons = sectionObj[sectionKey]
+            self.homeScreenFreeLessons = sectionObj[sectionKey].data
           } else if (sectionKey === 'quiz') {
-            self.homeScreenQuizzes = sectionObj[sectionKey]
+            self.homeScreenQuizzes = sectionObj[sectionKey].data
           } else if (sectionKey === 'Banner') {
-            self.homeScreenBanners = sectionObj[sectionKey]
+            self.homeScreenBanners = sectionObj[sectionKey].data
           }
         })
       )
@@ -47,8 +47,8 @@ export const PokerSchoolHomeModel = types
       try {
         const { msg } = yield Api.getSchoolHomeScreen()
         self.homeScreen = msg
-        self.getHomeScreenSections(msg.homeScreen)
-        self.getHomeScreenSectionsOrder(msg.homeScreen)
+        self.getHomeScreenSections(msg.homeScreen.data)
+        self.getHomeScreenSectionsOrder(msg.homeScreen.data)
       } catch (e) {
         const snackbarData = {
           id: screenId,

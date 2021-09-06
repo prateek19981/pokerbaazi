@@ -1,0 +1,20 @@
+import React from 'react'
+import { ImageBackground, View, TouchableOpacity } from 'react-native'
+
+import { styles } from './poker-school-promotional-card.styles'
+import { PokerSchoolPromotionalCardProps } from './poker-school-promotional-card.props'
+
+export const PokerSchoolPromotionalCard: React.FunctionComponent<PokerSchoolPromotionalCardProps> = props => {
+
+  const { data, onPress } = props
+
+  return <View style={styles.Container}>
+    {data.map((card) => {
+      return <TouchableOpacity key={card.bannerId} activeOpacity={0.6} onPress={onPress}><ImageBackground
+        resizeMode={'stretch'}
+        source={{ uri: card.image }}
+        style={styles.BackgroundImage}
+      /></TouchableOpacity>
+    })}
+  </View>
+}

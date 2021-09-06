@@ -116,7 +116,7 @@ export const API_PATH = {
   RETRIEVE_SCHOOL_DATA: '/userprogress',
   POST_SCHOOL_DATA: '/postuserprogress',
   SCHOOL_COURSES_LIST: '/courses',
-  SCHOOL_CHAPTER_DETAIL: '/chapters',
+  SCHOOL_CHAPTER_DETAILS: '/chapters',
   SCHOOL_HOME_SCREEN: '/homepage',
   SCHOOL_FREE_LESSONS: '/freevideos',
   SCHOOL_FEEDS_DETAILS: '/feeds',

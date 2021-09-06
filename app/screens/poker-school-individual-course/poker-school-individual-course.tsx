@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolPromotionalCard, PokerSchoolCourseCard } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -11,10 +11,8 @@ import { useStores } from '@models'
 import ChapterIcon from '../poker-school-courses/assets/chapter-icon.svg'
 import QuizIcon from '../poker-school-courses/assets/quiz-icon.svg'
 import Video from '../poker-school-courses/assets/video-icon.svg'
-import { CourseCard } from '../../poker-school/components/course-card/course-card'
 
 import { styles } from './poker-school-individual-course.style'
-import { PromotionalCard } from '../../poker-school/components'
 
 export interface SchoolIndividualCourseProps {
   route: {
@@ -138,7 +136,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {
                           return (
-                            <CourseCard courseTitle={chapter.chapterName}
+                            <PokerSchoolCourseCard courseTitle={chapter.chapterName}
                               onPress={() => onPress(chapter)}
                               source={{ uri: `${chapter.chapterThumbnail}` }}
                               videoCount={chapter.videoCount}
@@ -154,7 +152,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   : null
               }
               {homeScreenBanners.length
-                ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+                ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
 
           </View>

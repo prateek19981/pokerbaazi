@@ -2,12 +2,11 @@ import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Alert, View, Text, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader } from '@components'
+import { LoadProgress, ScreenHeader, PokerSchoolPromotionalCard } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapter-navigator'
-import { PromotionalCard } from '../../poker-school/components'
 
 import { styles } from './poker-school-chapter.style'
 
@@ -60,7 +59,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
               <PokerSchoolChapterNavigator />
             </View>
             {homeScreenBanners.length ? <View style={styles.PromoCard}>
-              <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+              <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
             </View> : null}
           </ScrollView>
       }

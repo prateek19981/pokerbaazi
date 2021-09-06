@@ -20,6 +20,10 @@ export const styles = StyleSheet.create({
 
   MH: { marginHorizontal: 25 },
 
-  DataContainer: { paddingHorizontal: 25 } as ViewStyle
+  DataContainer: { paddingHorizontal: 25 } as ViewStyle,
+
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
 
 })

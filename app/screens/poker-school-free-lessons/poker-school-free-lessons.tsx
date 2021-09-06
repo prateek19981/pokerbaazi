@@ -4,14 +4,12 @@ import { Alert, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, FilterButtonsMultple } from '@components'
+import { CustomSafeAreaView, LoadProgress, ScreenHeader, FilterButtonsMultple, PokerSchoolPromotionalCard, PokerSchoolLessonCard } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { LessonCard } from '../../poker-school/components/lesson-card/lesson-card'
 import { styles } from './poker-school-free-lessons.style'
-import { PromotionalCard } from '../../poker-school/components'
 
 export interface SchoolFreeLessonsProps {}
 
@@ -23,7 +21,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
 
-  const { freeLessonFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
+  const { freeLessonsFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -34,7 +32,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   }, [])
 
   const getDataFilter = (selectedFilter) => {
-    store.PokerSchoolStore.Courses.getFilterFreeLessons(selectedFilter)
+    store.PokerSchoolStore.Courses.getFilteredFreeLessons(selectedFilter)
   }
 
   const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
@@ -58,11 +56,11 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       {isLoading
         ? <LoadProgress />
         : <>
-          <FilterButtonsMultple filters={freeLessonFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtonsMultple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView style={styles.ScrollContainer}>
             {filteredFreeLessonsData.map((item) => {
               return (
-                <LessonCard source={{ uri: item.thumbnail }}
+                <PokerSchoolLessonCard source={{ uri: item.thumbnail }}
                   lessonTitle={item.title}
                   lessonNumber={item.audience}
                   duration={item.duration} key={item.lessonId}
@@ -72,7 +70,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
               )
             })}
             {homeScreenBanners.length
-              ? <PromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
           </ScrollView>
         </>
       }

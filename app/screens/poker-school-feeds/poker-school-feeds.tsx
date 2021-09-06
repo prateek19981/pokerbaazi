@@ -3,12 +3,22 @@ import { View, ScrollView, Text } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, StatusBar, CustomYoutubeIframe, YoutubeIframeRef, FilterButtonsMultple } from '@components'
-import { Device } from '@utils'
+import {
+  CustomSafeAreaView,
+  LoadProgress,
+  ScreenHeader,
+  StatusBar,
+  CustomYoutubeIframe,
+  YoutubeIframeRef,
+  FilterButtonsMultple,
+  GenericErrorLottie,
+} from '@components'
+import { Device, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-feeds.style'
+import { translate } from '@translate'
 
 export interface PokerSchoolFeedsProps {}
 const screenId = 'PokerSchoolFeeds'
@@ -21,7 +31,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const [playing, setPlaying] = useState(null)
   const playerRef = useRef<YoutubeIframeRef[]>([])
 
-  const { filteredFeedsData, feedFilters } = store.PokerSchoolStore.Feeds
+  const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
   useEffect(() => {
     (async () => {
@@ -42,6 +52,16 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       setPlaying(null)
     }
   }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -50,13 +70,14 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         title={'Feed'}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
+        showBackButton={false}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress />
-        : <>
+        : filteredFeeds.length ? <>
           <FilterButtonsMultple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>
-            {filteredFeedsData.map((item, index) => {
+            {filteredFeeds.map((item, index) => {
               const url = item.youtubeURL.split('v=')[1]
               return (
                 <View key={index}>
@@ -86,10 +107,10 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
             })
             }
           </ScrollView>
-        </>
+        </> : <View style={styles.EmptyStateMessage}>
+          {listEmptyComponent()}
+        </View>
       }
     </CustomSafeAreaView>
   )
-}
-  ,
-)
+})

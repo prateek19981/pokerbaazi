@@ -1,15 +1,14 @@
 import React from 'react'
-import { Alert, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
-
-import { Quiz } from '../../poker-school/components'
-import { styles } from './poker-school-quiz-list.style'
-import { useNavigation } from '@react-navigation/native'
-import { GenericErrorLottie } from '@components'
+import { GenericErrorLottie, PokerSchoolQuizCard } from '@components'
 import { translate } from '@translate'
 import { images } from '@utils'
+
+import { styles } from './poker-school-quiz-list.style'
 
 export interface PokerSchoolQuizProps {
   title?: string
@@ -18,7 +17,7 @@ export interface PokerSchoolQuizProps {
 export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { quiz } = rootStore.PokerSchoolStore.Courses
+  const { quizzes } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses, updateActiveList, getQuizStatus } = rootStore.PokerSchoolStore.Quiz
 
   const quizNavigationHandler = (quizId, list) => {
@@ -32,7 +31,7 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> 
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noQuizFound`)}
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
       lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
@@ -42,15 +41,15 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> 
   return (
     <View style={styles.Container}>
       <ScrollView alwaysBounceVertical={true}>
-        {quiz?.length
+        {quizzes?.length
           ? <View>
-            {quiz.map((item) => {
+            {quizzes.map((item) => {
               return (
-                <Quiz
+                <PokerSchoolQuizCard
                   key={item.id}
                   title={item.quizTitle}
                   quizStatus={getQuizStatus(item.id)}
-                  onPress={() => quizNavigationHandler(item.id, quiz)}
+                  onPress={() => quizNavigationHandler(item.id, quizzes)}
                   question={item.questionCount}
                   tileStyle={styles.tile}
                 />

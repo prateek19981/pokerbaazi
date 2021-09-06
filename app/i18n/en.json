@@ -663,6 +663,6 @@
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
-    "noQuizFound": "We couldn't find any data for this category"
+    "noDataFound": "Unable to fetch details. Please try again"
   }
 }

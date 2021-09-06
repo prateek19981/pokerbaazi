@@ -12,7 +12,7 @@ export class GetPokerSchoolQuiz implements BaseApiHandler {
   async invoke(params: []): Promise<DefaultResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_QUIZ}?${queryString}`, {
-      baseURL: 'https://1e4mn8zv0j.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -20,11 +20,15 @@ export class GetPokerSchoolQuiz implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {}
-    if (typeof response === 'string') {
-      responseObj['quiz'] = []
-    } else {
-      responseObj['quiz'] = response
+    const responseObj = {
+      quiz: [],
+      quizId: '',
+      totalQuestions: 0
+    }
+    if (typeof response !== 'string') {
+      responseObj.quiz = response.data[0].questions
+      responseObj.quizId = response.data[0].quizId
+      responseObj.totalQuestions = response.data[0].questions.length
     }
     return responseObj
   }

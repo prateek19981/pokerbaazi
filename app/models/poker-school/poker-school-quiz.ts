@@ -44,7 +44,7 @@ export const PokerSchoolQuizModel = types
         ]
         const resp = yield Api.getPokerSchoolQuiz(params)
         self.questionnaire = resp.msg.quiz
-        self.totalQuestions = self.questionnaire.length
+        self.totalQuestions = resp.msg.totalQuestions
       } catch (err) {
         const snackbarData = {
           id: screenId,
@@ -59,7 +59,7 @@ export const PokerSchoolQuizModel = types
     fetchFreeQuizzes: flow(function* (screenId: string) {
       try {
         const resp = yield Api.getPokerSchoolFreeQuizzes()
-        self.freeQuizzes = resp.msg.quizzes
+        self.freeQuizzes = resp.msg.quizzes.data
       } catch (err) {
         const snackbarData = {
           id: screenId,
