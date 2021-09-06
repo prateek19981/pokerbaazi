@@ -271,7 +271,7 @@ export const styles = StyleSheet.create({
   },
 
   EarnMoreBanner: {
-    height: 170,
+    height: "100%",
     width: '100%',
   },
 
@@ -289,7 +289,7 @@ export const styles = StyleSheet.create({
 
   NoFriendsInvitedBanner: {
     overflow: "hidden",
-    borderRadius: 5,
+    borderRadius: 6,
     width: '100%',
   },
 
@@ -494,7 +494,6 @@ export const styles = StyleSheet.create({
 
   FriendsEarningBanner: {
     width: '100%',
-    height: 152,
     marginBottom: 24,
     borderRadius: 5,
     flexDirection: 'row',

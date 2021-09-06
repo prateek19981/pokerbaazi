@@ -29,6 +29,8 @@ enum BONUS_EARNED_ACTIVITY {
   'rakeback' = 'Gameplay Bonus'
 }
 
+const TOTAL_WIDTH = Device.windowWidth - 32
+
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
@@ -67,6 +69,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         <LoadProgress />
       </View>
     )
+  }
+
+  const getBannerHeight = (ratio) => {
+    return TOTAL_WIDTH / ratio
   }
 
   return (
@@ -221,7 +227,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         ) : (
           <>
             {/* No Friends Invited Card */}
-            <CardView style={styles.NoFriendsInvitedBanner}>
+            <CardView style={[styles.NoFriendsInvitedBanner, { height: getBannerHeight(2.1413) }]}>
               <CustomImage source={images['image_earn_more']} style={styles.EarnMoreBanner} />
             </CardView>
           </>
@@ -232,7 +238,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         </CustomTouchableButton>
 
         {/* Private Table Card */}
-        <CustomImageBackground source={images['image_byot']} style={styles.FriendsEarningBanner}>
+        <CustomImageBackground
+          source={images['image_byot']}
+          style={[styles.FriendsEarningBanner, { height: getBannerHeight(2.253) }]}
+        >
           <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('HomePrivateGames')}>
             <Text style={styles.ViewAllButtonText}>Start a Private Table</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
@@ -241,7 +250,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
 
         {/* Friends Earnings Card */}
         {referralCode.friendsInvited > 0 && (
-          <CustomImageBackground source={images['image_check_earnings']} style={styles.FriendsEarningBanner}>
+          <CustomImageBackground
+            source={images['image_check_earnings']}
+            style={[styles.FriendsEarningBanner, { height: getBannerHeight(2.253) }]}
+          >
             <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => tabChange('Friends')}>
               <Text style={styles.ViewAllButtonText}>View Now</Text>
               <CustomImage source={images['images_arrow_right']} width={22} height={15} />
@@ -250,7 +262,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         )}
 
         {/* My Coins Card */}
-        <CustomImageBackground source={images['image_withdrawable_earnings']} style={styles.FriendsEarningBanner}>
+        <CustomImageBackground
+          source={images['image_withdrawable_earnings']}
+          style={[styles.FriendsEarningBanner, { height: getBannerHeight(2.253) }]}
+        >
           <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('CashierCoinEnquiry')}>
             <Text style={styles.ViewAllButtonText}>Check Now</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
