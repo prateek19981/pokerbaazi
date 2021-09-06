@@ -7,6 +7,7 @@ import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRu
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
+import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
 
@@ -20,7 +21,11 @@ const passwordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid new password length',
+      message: 'Invalid new password length',
+    },
+    format: {
+      pattern: PASSWORD_REGEX,
+      message: 'Only letters, numbers and !@#$* special symbols are allowed'
     },
   },
   confirmPassword: {
@@ -28,7 +33,7 @@ const passwordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid confirm new password length',
+      message: 'Invalid confirm new password length',
     },
   },
 }

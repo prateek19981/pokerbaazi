@@ -5,11 +5,13 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
-import { styles } from './drawer-change-password.styles'
-
 import { useStores } from '@models'
+import { PASSWORD_REGEX } from '@constants'
+
 import { PasswordProgress } from './components/password-progress'
 import { useUpdatePassword } from './drawer-change-password-hook'
+
+import { styles } from './drawer-change-password.styles'
 
 const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
@@ -25,13 +27,17 @@ const passwordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid current password',
+      message: 'Invalid current password',
     },
   },
   newPassword: {
     presence: {
       allowEmpty: false,
       message: REQUIRED_MESSAGE,
+    },
+    format: {
+      pattern: PASSWORD_REGEX,
+      message: 'Only letters, numbers and !@#$* special symbols are allowed'
     },
   },
   confirmPassword: {
