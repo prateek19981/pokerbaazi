@@ -10,7 +10,7 @@ export class GetPokerSchoolUserProgress implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_SCHOOL_DATA}`, {
-      baseURL: 'https://22k6rrmqo0.execute-api.ap-south-1.amazonaws.com/dev/v1',
+      baseURL: 'https://ezk88b6dql.execute-api.ap-south-1.amazonaws.com/qa/v1',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

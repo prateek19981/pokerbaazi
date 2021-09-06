@@ -5,9 +5,9 @@ import { observer } from 'mobx-react-lite'
 
 import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSchoolBottomTile, PokerSchoolPromotionalCard } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { AnswerType, StatusType } from '@constants'
+import { AnswerType } from '@constants'
 
 import { styles } from './poker-school-scores.styles'
 import { useIsFocused } from '@react-navigation/native'
@@ -42,8 +42,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
-      store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
     }
+    store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
   }
 
   useEffect(() => {
@@ -93,9 +93,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const nextButtonHandler = async (currentQuizId) => {
     if (currentQuizId === quizIdRef.quizId && (userQuizzesResponses[currentQuizId]?.status === 'completed')) return
     quizIdRef.quizId = currentQuizId
-    if (userQuizzesResponses[currentQuizId]?.status === 'completed') {
-      await fetchNextButtonData(currentQuizId)
-    } else {
+    await fetchNextButtonData(currentQuizId)
+    if (userQuizzesResponses[currentQuizId]?.status !== 'completed') {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId: currentQuizId })
     }
   }
@@ -120,6 +119,11 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
+      <Icon name={'header-cross'}
+        style={styles.CrossIcon}
+        size={18}
+        color={colors.palette.white}
+        onPress={() => navigation.goBack()} />
       <Text style={styles.ScoreText}>Score</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{questionnaireScore.CORRECT}</Text>

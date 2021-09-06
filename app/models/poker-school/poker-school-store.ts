@@ -27,8 +27,8 @@ const schoolRootStoreVolatileProps = () => ({
 
 const schoolRootStoreActions = (self) => {
 
-  const getSchoolUserProgress = ({ data }) => {
-    data.forEach(progress => {
+  const getSchoolUserProgress = (userProgress = []) => {
+    userProgress.forEach(progress => {
       const { chapterProgress } = progress
       chapterProgress.forEach(chapter => {
         const { quizProgress, videoProgress } = chapter
@@ -46,7 +46,7 @@ const schoolRootStoreActions = (self) => {
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
-      getSchoolUserProgress(resp.msg.userProgress)
+      getSchoolUserProgress(resp.msg.userProgress?.data)
       self.Quiz.getSchoolQuizzesStatus()
     } catch (error) {
       const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }

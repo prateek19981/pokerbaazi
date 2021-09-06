@@ -16,9 +16,7 @@ import { StatusType } from '@constants'
 interface QuestionnaireProps {
   route: {
     params: {
-      // isShowSolution: any
       quizId: string
-      // quizStatus: string
       goBackRoute: string
     }
   }
@@ -31,9 +29,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  // const isShowSolution = props.route.params?.isShowSolution
   const quizId = props.route.params?.quizId
-  // const quizStatus = props.route.params?.quizStatus
   const goBackRoute = props.route.params?.goBackRoute
 
   const [isLoading, setIsLoading] = useState(true)
@@ -71,7 +67,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   const prevQuestionHandler = () => {
     if (currentQuestionIndex === 0) {
-      goBackRoute ? navigation.popToTop() : navigation.goBack()
+      navigation.goBack()
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex - 1)
     }
@@ -79,10 +75,8 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   const nextQuestionHandler = async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
-      if (isShowSolution && goBackRoute === 'PokerSchoolScores') {
+      if (isShowSolution) {
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
-      } else if (isShowSolution) {
-        navigation.goBack()
       } else {
         const payload = {
           'componentId': quizId,
