@@ -107,9 +107,10 @@ export const ReferralModel = types
 
     const fetchReferralList = flow(function* (screenId: string, filterCriteria?: string) {
       try {
-        const params = [
-          { key: 'sort_by', value: filterCriteria },
-        ]
+        const params = []
+        if (filterCriteria) {
+          params.push({ key: 'sort_by', value: filterCriteria })
+        }
         const { msg } = yield Api.getReferralList(params)
         const { referralList } = msg
         updateReferralListData(referralList)

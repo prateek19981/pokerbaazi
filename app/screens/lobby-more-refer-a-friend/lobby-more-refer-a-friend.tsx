@@ -135,10 +135,13 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         translate(`accountApi.branchShareReferCampaign`),
         translate(`accountApi.branchShareReferDesktopUrl`),
       )
+
+      const imageUrl = shareTextInHindi ? shareImageBase64.moreOptionsHindiImg : shareImageBase64.moreOptions
+
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        ...(Device.isAndroid && { url: shareImageBase64.moreOptions })
+        ...(Device.isAndroid && { url: imageUrl })
       }
 
       Share.open(shareOptions)

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Share, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
@@ -22,18 +22,16 @@ export interface FriendsInvitedProps {
 
 const screenId = 'ReferAndEarn'
 
-const filters = ['Invited 90 days ago', 'Earnings: High To Low', 'Earnings: Low To High']
+const FILTERS = [
+  { label: 'Invited 90 days ago', key: 'expired' },
+  { label: 'Earnings: High To Low', key: 'descending' },
+  { label: 'Earnings: Low To High', key: 'ascending' },
+]
 
 enum PAN_STATUS {
   'pending'='PendingStageIndicator',
   'missed' = 'MissedStageIndicator',
   'completed' = 'StageReachedIndicator'
-}
-
-const SORT_BY = {
-  '0': 'expired',
-  '1': 'ascending',
-  '2': 'descending'
 }
 
 const NUDGE_MESSAGE = {
@@ -94,11 +92,11 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
 
     const renderNudgeIcon = (stages, name) => {
       return !isExpended ? (
-        <TouchableOpacity onPress={() => onPressNudge(stages, name)}>
+        <TouchableOpacity style={styles.NudgeButtonContainer} onPress={() => onPressNudge(stages, name)}>
           <CustomImage source={images['image_refer_nudge_icon']} style={styles.ShareButton} />
         </TouchableOpacity>
       ) : (
-        <View style={styles.ShareButton}/>
+        <View style={styles.ShareButton} />
       )
     }
 
@@ -145,7 +143,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               {data.map((i, index) => {
                 if (i.key === 'registration') {
                   return (
-                    <>
+                    <Fragment key={i.title + index}>
                       {i.status === 'active' ? (
                         <View style={styles.AlignItemCenter}>
                           <View style={styles.AnimatedActiveIndicatorView}>
@@ -167,19 +165,19 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                           <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
                         </View>
                       )}
-                    </>
+                    </Fragment>
                   )
                 } else {
                   if (i.status === 'completed') {
                     return (
-                      <View style={styles.AlignItemCenter}>
+                      <View key={i.title + index} style={styles.AlignItemCenter}>
                         <View style={[styles.Indicator, styles.StageReachedIndicator]} />
                         <View style={styles.LineIndicator} />
                       </View>
                     )
                   } else if (i.status === 'active') {
                     return (
-                      <View style={styles.AlignItemCenter}>
+                      <View key={i.title + index} style={styles.AlignItemCenter}>
                         <View style={styles.AnimatedActiveIndicatorView}>
                           <View style={[styles.Indicator, styles.ActiveIndicator]} />
                           <Animated.View
@@ -196,7 +194,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                     )
                   } else {
                     return (
-                      <View style={styles.AlignItemCenter}>
+                      <View key={i.title + index} style={styles.AlignItemCenter}>
                         <View style={[styles.Indicator, styles.InactiveIndicator]} />
                         {index !== data.length - 1 && <View style={styles.InactiveLineIndicator} />}
                       </View>
@@ -321,7 +319,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 { opacity: animatedValue },
               ]}
             >
-
               {
                 renderStages(item.stages)
               }
@@ -411,7 +408,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     if (checked) {
       await fetchReferralList('ReferAndEarn')
     } else {
-      await fetchReferralList('ReferAndEarn', SORT_BY[index])
+      await fetchReferralList('ReferAndEarn', FILTERS[index]?.key)
     }
   }
 
@@ -423,11 +420,9 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
         </View>
       ) : (
         <>
-          {referList.length > 0 && (
-            <View style={styles.FilterView}>
-              <FilterButtons filters={filters} onPress={onPressFilterButtons} />
-            </View>
-          )}
+          <View style={styles.FilterView}>
+            <FilterButtons filters={FILTERS.map(filter => filter.label)} onPress={onPressFilterButtons} />
+          </View>
           <FlatList
             data={referList}
             // onRefresh={onRefresh}

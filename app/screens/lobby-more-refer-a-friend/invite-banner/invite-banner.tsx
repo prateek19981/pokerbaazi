@@ -55,10 +55,12 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       translate(`accountApi.branchShareReferDesktopUrl`),
     )
 
+    const imageUrl = shareTextInHindi ? shareImageBase64.whatsappHindiImg : shareImageBase64.whatsApp
+
     const shareOptions = {
       title: referShareTitle,
       message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-      url: shareImageBase64.whatsApp,
+      url: imageUrl,
       social: Share.Social.WHATSAPP,
     }
 

@@ -259,6 +259,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   } as TextStyle,
 
+  NudgeButtonContainer: {
+    height: '100%',
+    width: 25,
+    justifyContent: "center",
+    marginRight: 10
+  },
+
   NudgeButton: {
     backgroundColor: colors.palette.green22,
     justifyContent: 'center',

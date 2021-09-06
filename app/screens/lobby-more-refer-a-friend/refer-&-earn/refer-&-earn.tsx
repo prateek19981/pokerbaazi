@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './refer-&-earn.styles'
@@ -132,7 +132,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   <Text style={styles.MoreFriendsText}>The More, The Merrier</Text>
                   <Text style={[styles.BannerSubHeading, styles.MT6]}>Instantly Withdrawable Earnings</Text>
                   <View style={[styles.JourneySectionBlock, styles.Row]}>
-                    <CustomImage source={images['image_money']} style={styles.MoneyImage} />
+                    <CustomImage
+                      source={images['image_money']}
+                      style={[styles.MoneyImage, Device.isAndroid && styles.MT2]}
+                    />
                     <Text style={styles.JourneySectionAmount}>
                       {convertNumberToCommasKLC(referralCode.bonusEarned)}
                     </Text>
@@ -167,8 +170,8 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
               </View>
               <Text style={styles.JourneySectionAmount}>=</Text>
               {referralCode.bonusBreakup?.map((item, index) => (
-                <>
-                  <View key={item.activityKey} style={styles.BonusEarnedBlock}>
+                <Fragment key={item.activityKey}>
+                  <View style={styles.BonusEarnedBlock}>
                     <View style={styles.Row}>
                       <Text style={styles.BonusEarnedText}>{BONUS_EARNED_ACTIVITY[item.activityKey]}</Text>
                       {item.activityDesc === 'Rakeback' && (
@@ -190,20 +193,24 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                     </TouchableOpacity>
                   </View>
                   {index < referralCode.bonusBreakup?.length - 1 && <Text style={styles.JourneySectionAmount}>+</Text>}
-                </>
+                </Fragment>
               ))}
             </CardView>
 
             {/*  Invite More Section */}
             <CardView>
               <View style={styles.InviteBanner}>
-                <CustomImage source={images['image_refer_target']} resizeMode="cover" style={styles.InviteBannerImage} />
+                <CustomImage
+                  source={images['image_refer_target']}
+                  resizeMode="cover"
+                  style={styles.InviteBannerImage}
+                />
                 <View>
                   <Text style={styles.MoreFriendsText}>Unlimited Earnings</Text>
                   <Text style={[styles.InviteFriendsSubText, styles.MT6]}>Invite more, unlock more!</Text>
 
                   <View style={[styles.JourneySectionBlock, styles.Row]}>
-                    <MaskGroupIcon width={"19"} height={"19"}/>
+                    <MaskGroupIcon width={'18'} height={'18'} style={Device.isAndroid ? styles.MT2 : {}} />
                     <Text style={styles.JourneySectionAmount}>{referralCode.friendsInvited}</Text>
                   </View>
                   <Text style={styles.JourneySectionText}>Friends Invited</Text>

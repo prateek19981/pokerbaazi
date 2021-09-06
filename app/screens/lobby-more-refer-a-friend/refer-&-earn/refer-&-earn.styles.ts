@@ -320,7 +320,7 @@ export const styles = StyleSheet.create({
   JourneySectionBlock: {
     alignItems: 'center',
     marginTop: 15,
-    marginBottom: 4
+    marginBottom: 4,
   },
 
   JourneySectionText: {
@@ -341,7 +341,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
     marginLeft: 4,
-    marginTop: 1,
   },
 
   BonusImage: {
@@ -530,5 +529,9 @@ export const styles = StyleSheet.create({
   InviteFriendsSubText: {
     fontSize: 12,
     color: colors.palette.gray8C,
+  },
+
+  MT2: {
+    marginTop: 2
   }
 })
