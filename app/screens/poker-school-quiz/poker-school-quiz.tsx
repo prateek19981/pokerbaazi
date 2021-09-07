@@ -36,7 +36,7 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
     } else {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolQuiz', quizId })
     }
   }
 

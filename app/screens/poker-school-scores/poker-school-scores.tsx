@@ -76,6 +76,12 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     }
   }
 
+  useEffect(() => {
+    return () => {
+      setIsVisible(false)
+    }
+  }, [])
+
   const onHideModalHandler = () => {
     setIsVisible(false)
   }
@@ -95,7 +101,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     quizIdRef.quizId = currentQuizId
     await fetchNextButtonData(currentQuizId)
     if (userQuizzesResponses[currentQuizId]?.status !== 'completed') {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId: currentQuizId })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentQuizId })
     }
   }
 
@@ -103,7 +109,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     navigation.navigate('PokerSchoolQuestionnaire',
       {
         quizId: quizIdRef.quizId,
-        goBackRoute,
+        goBackRoute
       })
   }
 
@@ -123,7 +129,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         style={styles.CrossIcon}
         size={18}
         color={colors.palette.white}
-        onPress={() => navigation.goBack()} />
+        onPress={() => navigation.navigate(goBackRoute)} />
       <Text style={styles.ScoreText}>Score</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{questionnaireScore.CORRECT}</Text>

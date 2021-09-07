@@ -47,10 +47,12 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   }
 
   useEffect(() => {
-    (async () => {
-      await fetchData()
-    })()
-  }, [])
+    if (isFocused) {
+      (async () => {
+        await fetchData()
+      })()
+    }
+  }, [isFocused])
 
   useEffect(() => {
     if (isShowSolution) return

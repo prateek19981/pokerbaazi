@@ -59,9 +59,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Quiz.updateActiveList(quizList)
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      navigation.navigate('PokerSchoolScores', { goBackRoute: 'SchoolHome', quizId })
+      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolHome', quizId })
     } else {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolHome', quizId })
     }
   }
 
