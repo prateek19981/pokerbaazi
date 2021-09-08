@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 3.84,
     elevation: 4.5,
-    // marginRight: 12,
   } as TextStyle,
 
   IndividualContainer: { flex: 1 },
@@ -94,6 +93,10 @@ export const styles = StyleSheet.create({
 
   DescriptionText: { lineHeight: 20, fontSize: 12 } as TextStyle,
 
-  PlayIcon: { marginRight: 10 } as ViewStyle
+  PlayIcon: { marginRight: 10 } as ViewStyle,
+
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
 
 })

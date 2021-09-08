@@ -26,14 +26,14 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
 
         <Text numberOfLines={2} style={styles.Title}>{title}</Text>
         <View style={styles.QuizCountContainer}>
-          <Icon name='header-notification'
+          <Icon name='contents'
             size={12}
             color='black'
           />
           <Text style={styles.QuizCount}>{videoCount} Videos | {quizCount} Quiz's</Text>
         </View>
         <View style={styles.LanguageContainer}>
-          <Icon name='header-notification'
+          <Icon name='languages'
             size={12}
             color='black'
           />

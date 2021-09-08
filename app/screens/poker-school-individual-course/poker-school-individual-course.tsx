@@ -3,8 +3,16 @@ import { View, Text, ScrollView, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolPromotionalCard, PokerSchoolCourseCard } from '@components'
-import { Device } from '@utils'
+import {
+  Button,
+  CustomSafeAreaView,
+  LoadProgress,
+  ScreenHeader,
+  PokerSchoolPromotionalCard,
+  PokerSchoolCourseCard,
+  GenericErrorLottie,
+} from '@components'
+import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -13,6 +21,7 @@ import QuizIcon from '../poker-school-courses/assets/quiz-icon.svg'
 import Video from '../poker-school-courses/assets/video-icon.svg'
 
 import { styles } from './poker-school-individual-course.style'
+import { translate } from '@translate'
 
 export interface SchoolIndividualCourseProps {
   route: {
@@ -59,14 +68,21 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
         setShowMoreButton(true)
         setNumLines(3)
       }
-    },
-    [textShown],
-  )
+    }, [textShown])
 
   const toggleTextShown = () => {
     setTextShown(!textShown)
   }
   const onPress = (chapter) => navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
 
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
@@ -79,9 +95,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       {
         isLoading
           ? <LoadProgress />
-          : <View style={styles.IndividualContainer}>
+          : individualCourseDetail.length ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
-
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
                 <View style={styles.BlankView} />
@@ -89,7 +104,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               <Text numberOfLines={2}
                 lineBreakMode={'tail'}
                 style={styles.Title}>{individualCourseDetail.name}</Text>
-
               <Text style={styles.DescriptionTitle}>DESCRIPTION</Text>
               <Text onTextLayout={onTextLayout}
                 numberOfLines={numLines}
@@ -97,14 +111,12 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 ellipsizeMode='tail'>
                 {individualCourseDetail.description}
               </Text>
-
               {showMoreButton ? (
                 <Text onPress={toggleTextShown} style={styles.ToggleText}>
                   {textShown ? 'Read Less' : 'Read More'}
                 </Text>
               ) : null}
             </View>
-
             <ScrollView style={styles.Scroll}>
               <Text style={styles.ChapterContains}>What You’ll
                 Get</Text>
@@ -147,14 +159,14 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                         })
                       }
                     </View>
-
                   </View>
                   : null
               }
               {homeScreenBanners.length
                 ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
-
+          </View> : <View style={styles.EmptyStateMessage}>
+            {listEmptyComponent()}
           </View>
       }
     </CustomSafeAreaView>

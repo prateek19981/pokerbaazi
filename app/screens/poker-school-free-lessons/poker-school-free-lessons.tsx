@@ -1,15 +1,24 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Alert, ScrollView } from 'react-native'
+import { Alert, ScrollView, View } from 'react-native'
 
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, FilterButtonsMultple, PokerSchoolPromotionalCard, PokerSchoolLessonCard } from '@components'
-import { Device } from '@utils'
+import {
+  CustomSafeAreaView,
+  LoadProgress,
+  ScreenHeader,
+  FilterButtonsMultple,
+  PokerSchoolPromotionalCard,
+  PokerSchoolLessonCard,
+  GenericErrorLottie,
+} from '@components'
+import { Device, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-free-lessons.style'
+import { translate } from '@translate'
 
 export interface SchoolFreeLessonsProps {}
 
@@ -43,9 +52,16 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     list: freeLessons,
   })
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />)
+
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
-
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -55,7 +71,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       />
       {isLoading
         ? <LoadProgress />
-        : <>
+        : filteredFreeLessonsData.length ? <>
           <FilterButtonsMultple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView style={styles.ScrollContainer}>
             {filteredFreeLessonsData.map((item) => {
@@ -72,7 +88,9 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
             {homeScreenBanners.length
               ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
           </ScrollView>
-        </>
+        </> : <View style={styles.EmptyStateMessage}>
+          {listEmptyComponent()}
+        </View>
       }
     </CustomSafeAreaView>
   )

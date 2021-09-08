@@ -18,6 +18,9 @@ export const styles = StyleSheet.create({
     paddingVertical: 15
   },
 
-  ScrollContainer: { paddingHorizontal: 25 }
+  ScrollContainer: { paddingHorizontal: 25 },
 
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
 })

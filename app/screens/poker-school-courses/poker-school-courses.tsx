@@ -49,17 +49,13 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
   return (
     <View style={styles.MainContainer}>
-      <>
-        <ScreenHeader containerStyle={styles.HeaderContainer}
-          titleColor={colors.palette.black}
-          backButtonColor={colors.palette.black}
-          title={'All Courses'}
-          barStyle={'dark-content'}
-          backgroundColor={colors.palette.white} />
-        {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-
-      </>
-
+      <ScreenHeader containerStyle={styles.HeaderContainer}
+        titleColor={colors.palette.black}
+        backButtonColor={colors.palette.black}
+        title={'All Courses'}
+        barStyle={'dark-content'}
+        backgroundColor={colors.palette.white} />
+      {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       <>
         {isLoading ? <LoadProgress visible={true} />
           : filteredCourses.length ? <>
