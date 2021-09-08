@@ -10,7 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 import Share from 'react-native-share'
 import { Sentry } from '@services'
-import { shareImageBase64 } from '../share-image'
+import { base64WhatsappHindi, base64Whatsapp } from '../assets'
 
 interface InviteBannerProps {
   onShare: () => void
@@ -55,7 +55,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       translate(`accountApi.branchShareReferDesktopUrl`),
     )
 
-    const imageUrl = shareTextInHindi ? shareImageBase64.whatsappHindiImg : shareImageBase64.whatsApp
+    const imageUrl = shareTextInHindi ? base64WhatsappHindi : base64Whatsapp
 
     const shareOptions = {
       title: referShareTitle,

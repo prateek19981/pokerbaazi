@@ -24,9 +24,8 @@ import { translate } from '@translate'
 import { Sentry } from '@services'
 import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
-import { shareImageBase64 } from './share-image'
+import { base64OthersHindi, base64Others } from './assets'
 import { useFocusEffect } from '@react-navigation/native'
-import { colors } from '@theme'
 
 const screenId = 'Invite And Earn'
 
@@ -42,7 +41,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const store = useStores()
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
   const modalEarnMoreRef = useRef(null)
-  const modalKycRef = useRef(null)
   const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -96,10 +94,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const openEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.show()
   const hideEarnMoreModal = () => modalEarnMoreRef.current.hide()
 
-  const hideKYCModal = () => {
-    modalKycRef.current.hide()
-  }
-
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
   }
@@ -116,9 +110,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     openDialog('accountApi.rafGameplayBonusInfoHeader', 'accountApi.rafGameplayBonusInfoMessage')
   }
 
-  const openKYCModal = () => {
-    modalKycRef.current && modalKycRef.current.show()
-  }
   const onTabChange = tabName => {
     hideEarnMoreModal()
     setActiveTab(tabName)
@@ -136,7 +127,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         translate(`accountApi.branchShareReferDesktopUrl`),
       )
 
-      const imageUrl = shareTextInHindi ? shareImageBase64.moreOptionsHindiImg : shareImageBase64.moreOptions
+      const imageUrl = shareTextInHindi ? base64OthersHindi : base64Others
 
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
