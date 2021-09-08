@@ -326,8 +326,8 @@ android {
         resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
         resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
         resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
         resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
         resValue "string", "clevertap_token", '"632-bc6"'
       }
 
@@ -339,6 +339,8 @@ android {
        resValue "string", "app_name", "PokerBaazi Free"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+       resValue "string", "clevertap_token", '"015-16b"'
      }
 
      debugTestFree {
@@ -349,6 +351,8 @@ android {
        resValue "string", "app_name", "PokerBaazi Free"
        resValue "string", "facebook_app_id", '"184157950400377"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
+       resValue "string", "clevertap_token", '"TEST-021-6c6"'
      }
 
      stagingProdFree {
@@ -359,6 +363,8 @@ android {
        resValue "string", "app_name", "PokerBaazi Free"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+       resValue "string", "clevertap_token", '"015-16b"'
      }
 
      stagingTestFree {
@@ -369,6 +375,8 @@ android {
        resValue "string", "app_name", "PokerBaazi Free"
        resValue "string", "facebook_app_id", '"184157950400377"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
+       resValue "string", "clevertap_token", '"TEST-021-6c6"'
      }
 
      releaseFree {
@@ -379,6 +387,8 @@ android {
        resValue "string", "app_name", "PokerBaazi Free"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+       resValue "string", "clevertap_token", '"015-16b"'
      }
 
 
