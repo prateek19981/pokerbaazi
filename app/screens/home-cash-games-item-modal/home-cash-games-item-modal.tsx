@@ -94,26 +94,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         setFetchingData(false)
       })
     }
-  }, [gameType, item.bigBlind, item.coinType, item.gameId, store.isLobbyConnected])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
-    return () => { store.HomeCashGamesTables.clearList()
+
+    return () => {
+      store.HomeCashGamesTables.clearList()
     }
   }, [])
-
-  // useEffect(() => {
-  //   if (store.PokerTables.isTransitionComplete) {
-  //     // Hides modal in an animated manner, unveiling
-  //     // game table.
-  //     navigation.goBack()
-  //
-  //     // Wait till modal dialog completes hiding.
-  //     InteractionManager.runAfterInteractions(() => {
-  //       // Clear cash games list.
-  //       store.HomeCashGamesTables.clearList()
-  //     })
-  //   }
-  // }, [store.PokerTables.isTransitionComplete])
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>

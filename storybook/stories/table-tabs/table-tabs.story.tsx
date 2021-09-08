@@ -1,12 +1,13 @@
-import * as React from 'react'
-import { TextInput, Text, View, StyleSheet, ViewStyle, TextStyle, Pressable } from 'react-native'
+import React, { useCallback, useRef } from 'react'
+import { View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
-import { Tabs } from '../../../app/screens/poker-table-main/components/tabs/tabs'
-import { useCallback, useRef } from 'react'
+
 import { Button } from '@components'
+
+import { Story, UseCase } from '../../views'
+
+import { Tabs } from '../../../app/screens/poker-table-main/components/tabs/tabs'
 import { styles } from './table-tabs.styles'
-import { Easing, timing } from 'react-native-reanimated'
 
 declare const module
 

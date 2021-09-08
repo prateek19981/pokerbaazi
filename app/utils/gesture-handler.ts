@@ -1,7 +1,7 @@
-import Animated from 'react-native-reanimated'
+import Reanimated from 'react-native-reanimated'
 import { State } from 'react-native-gesture-handler'
 
-const { neq, eq, and, or } = Animated
+const { neq, eq, and, or } = Reanimated
 
 export const isMoveEnd = (state) =>
   and(neq(state, State.ACTIVE), neq(state, State.BEGAN))

@@ -2,13 +2,9 @@ import * as React from 'react'
 import { useCallback, useRef, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { StyleSheet, Text, View } from 'react-native'
-import Animated from 'react-native-reanimated'
-import { SwipeModalReanimated, SwipeModal, Button } from '@components'
-import { Device } from '@utils'
+import { StyleSheet, View } from 'react-native'
+import { SwipeModal, Button } from '@components'
 import { colors } from '@theme'
-
-const { interpolate, Extrapolate } = Animated
 
 declare const module
 
@@ -29,8 +25,6 @@ const styles = StyleSheet.create({
 storiesOf('Poker Story', module).add('Swipe Modals', () => {
   const [isVisibleHorizontal, setVisibleHorizontal] = useState(false)
   const [isVisibleVertical, setVisibleVertical] = useState(false)
-  const [isVisibleHorizontalReanimated, setVisibleHorizontalReanimated] = useState(false)
-  const [isVisibleVerticalReanimated, setVisibleVerticalReanimated] = useState(false)
 
   const toggleHorizontalModal = () => {
     setVisibleHorizontal(!isVisibleHorizontal)
@@ -38,12 +32,6 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
   const toggleVerticalModal = useCallback(() => {
     setVisibleVertical(!isVisibleVertical)
   }, [isVisibleVertical])
-  const toggleHorizontalReanimatedModal = () => {
-    setVisibleHorizontalReanimated(!isVisibleHorizontalReanimated)
-  }
-  const toggleVerticalReanimatedModal = () => {
-    setVisibleVerticalReanimated(!isVisibleVerticalReanimated)
-  }
 
   const onVerticalModalHide = useRef(() => {
     setVisibleVertical(false)
@@ -63,20 +51,6 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
           title={'Horizontal Animated'}
           containerStyle={styles.MarkupButton}
           onPress={() => setVisibleHorizontal(true)}
-        />
-      </UseCase>
-      <UseCase text="Vertical Reanimated" style={styles.UseCaseContainer}>
-        <Button
-          title={'Vertical Reanimated'}
-          containerStyle={styles.MarkupButton}
-          onPress={() => setVisibleVerticalReanimated(true)}
-        />
-      </UseCase>
-      <UseCase text="Horizontal Reanimated" style={styles.UseCaseContainer}>
-        <Button
-          title={'Horizontal Reanimated'}
-          containerStyle={styles.MarkupButton}
-          onPress={() => setVisibleHorizontalReanimated(true)}
         />
       </UseCase>
       <SwipeModal
@@ -104,28 +78,6 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         <View style={styles.Container} />
       </SwipeModal>
 
-      <SwipeModalReanimated
-        isVisible={isVisibleVerticalReanimated}
-        title={'Vertical Reanimated'}
-        onBackdropPress={toggleVerticalReanimatedModal}
-        horizontal={false}
-        onModalHide={() => setVisibleVerticalReanimated(false)}
-        animationOffset={500}
-      >
-        <View style={styles.Container} />
-      </SwipeModalReanimated>
-
-      <SwipeModalReanimated
-        isVisible={isVisibleHorizontalReanimated}
-        title={'Horizontal Reanimated'}
-        onBackdropPress={toggleHorizontalReanimatedModal}
-        horizontal={true}
-        onModalHide={() => setVisibleHorizontalReanimated(false)}
-        animationOffset={100}
-        showHeader={false}
-      >
-        <View style={styles.Container} />
-      </SwipeModalReanimated>
     </Story>
   )
 })
