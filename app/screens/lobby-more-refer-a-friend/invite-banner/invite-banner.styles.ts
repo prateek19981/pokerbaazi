@@ -11,9 +11,10 @@ export const styles = StyleSheet.create({
 
   Row: { flexDirection: 'row' },
 
-  InviteGamingImage: { height: 150, width: 147 },
-
-  InviteInfoBlock: { marginLeft: 12 },
+  InviteInfoBlock: {
+    marginLeft: 12,
+    marginBottom: 12
+  },
 
   BoldText: {
     fontFamily: fonts.medium,
@@ -36,7 +37,9 @@ export const styles = StyleSheet.create({
 
   SwitchThumb: { height: 15, width: 15, borderRadius: 15 / 2, margin: 2 },
 
-  MT38: { marginTop: 20 },
+  MT20: { marginTop: 20 },
+
+  MT15: { marginTop: 15 },
 
   InviteBannerBoldText: {
     color: colors.palette.white,

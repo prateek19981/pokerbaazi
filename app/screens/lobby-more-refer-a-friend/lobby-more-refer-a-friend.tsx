@@ -67,7 +67,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         timerRef.current && clearTimeout(timerRef.current)
       }
 
-    }, [activeTab])
+    }, [activeTab]),
   )
 
   const onRefresh = useCallback(async () => {
@@ -141,7 +141,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        ...(Device.isAndroid && { url: imageUrl })
+        ...(Device.isAndroid && { url: imageUrl }),
       }
 
       Share.open(shareOptions)
@@ -196,7 +196,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           activeTab={activeTab}
           tabChange={onTabChange}
         />
-      )
+      ),
     },
     HowItWorks: { name: 'HowItWorks', component: <HowItWorks /> },
   }
@@ -205,6 +205,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       {tabs[item].component}
     </View>
   )
+
   function renderTabComponents() {
     return Object.keys(tabs).map((item, index) => {
       return renderTabsComp({ item, index })
@@ -292,7 +293,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
               {/*    </TouchableOpacity> */}
               {/*  </View> */}
               {/* </SwipeModal> */}
-              <BonusModal/>
+              <BonusModal />
             </>
           ) : (
             <View style={styles.BlockedUserContainer}>

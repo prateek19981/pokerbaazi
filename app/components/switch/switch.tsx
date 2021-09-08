@@ -30,6 +30,10 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     })
   }).current
 
+  useEffect(() => {
+    setColor()
+  }, [])
+
   const setValue = useCallback(
     (value: boolean, shouldVibrate = true) => {
       currentStateRef.current = value

@@ -1,8 +1,8 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Share, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { translate } from '@translate'
@@ -10,6 +10,8 @@ import { config } from '@config'
 import { styles } from './friends-invited.styles'
 import moment from 'moment'
 import { FilterButtons } from './components/filter-buttons'
+import StageIndicators from './components/stage-indicators/stage-indicators'
+import StageLevels from './components/stage-levels/stage-levels'
 
 const ITEM_HEIGHT = 75
 
@@ -28,12 +30,6 @@ const FILTERS = [
   { label: 'Earnings: Low To High', key: 'ascending' },
 ]
 
-enum PAN_STATUS {
-  'pending'='PendingStageIndicator',
-  'missed' = 'MissedStageIndicator',
-  'completed' = 'StageReachedIndicator'
-}
-
 const NUDGE_MESSAGE = {
   'Pan Verification': translate('accountApi.panNudgeMsg'),
   'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
@@ -43,7 +39,6 @@ const NUDGE_MESSAGE = {
 
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
-  // const [refreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const { fetchReferralList, referralList } = store.ReferralStore
   const referList = referralList.map(item => item)
@@ -84,7 +79,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const RenderItem = ({ item }) => {
     const [isExpended, setIsExpended] = useState(false)
     const animatedValue = useRef(new Animated.Value(0)).current
-    const activeScaleValue = useRef(new Animated.Value(1)).current
 
     const toggleArrow = () => {
       setIsExpended(!isExpended)
@@ -106,23 +100,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       return currentDate.diff(_registrationDate, 'days')
     }
 
-    useEffect(() => {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(activeScaleValue, {
-            duration: 650,
-            toValue: 2,
-            useNativeDriver: true,
-          }),
-          Animated.timing(activeScaleValue, {
-            duration: 650,
-            toValue: 1,
-            useNativeDriver: true,
-          }),
-        ]),
-      ).start()
-    }, [])
-
     const AnimatedBox = ({ shouldShow }) => {
       useEffect(() => {
         Animated.timing(animatedValue, {
@@ -133,180 +110,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
         }).start()
       }, [shouldShow])
 
-      const renderStages = data => {
-        if (!data?.length) {
-          return null
-        }
-        return (
-          <View style={styles.FriendReferralStage}>
-            <View>
-              {data.map((i, index) => {
-                if (i.key === 'registration') {
-                  return (
-                    <Fragment key={i.title + index}>
-                      {i.status === 'active' ? (
-                        <View style={styles.AlignItemCenter}>
-                          <View style={styles.AnimatedActiveIndicatorView}>
-                            <View style={[styles.Indicator, styles.ActiveIndicator]} />
-                            <Animated.View
-                              style={[
-                                styles.Indicator,
-                                styles.ActiveIndicator,
-                                styles.AnimatedActiveIndicator,
-                                { transform: [{ scale: activeScaleValue }] },
-                              ]}
-                            />
-                          </View>
-                          <View style={[styles.InactiveLineIndicator, styles.CurrentLineIndicator]} />
-                        </View>
-                      ) : (
-                        <View style={styles.AlignItemCenter}>
-                          <View style={[styles.Indicator, styles[PAN_STATUS[i.status]]]} />
-                          <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
-                        </View>
-                      )}
-                    </Fragment>
-                  )
-                } else {
-                  if (i.status === 'completed') {
-                    return (
-                      <View key={i.title + index} style={styles.AlignItemCenter}>
-                        <View style={[styles.Indicator, styles.StageReachedIndicator]} />
-                        <View style={styles.LineIndicator} />
-                      </View>
-                    )
-                  } else if (i.status === 'active') {
-                    return (
-                      <View key={i.title + index} style={styles.AlignItemCenter}>
-                        <View style={styles.AnimatedActiveIndicatorView}>
-                          <View style={[styles.Indicator, styles.ActiveIndicator]} />
-                          <Animated.View
-                            style={[
-                              styles.Indicator,
-                              styles.ActiveIndicator,
-                              styles.AnimatedActiveIndicator,
-                              { transform: [{ scale: activeScaleValue }] },
-                            ]}
-                          />
-                        </View>
-                        <View style={[styles.InactiveLineIndicator, styles.CurrentLineIndicator]} />
-                      </View>
-                    )
-                  } else {
-                    return (
-                      <View key={i.title + index} style={styles.AlignItemCenter}>
-                        <View style={[styles.Indicator, styles.InactiveIndicator]} />
-                        {index !== data.length - 1 && <View style={styles.InactiveLineIndicator} />}
-                      </View>
-                    )
-                  }
-                }
-              })}
-            </View>
-            <View style={styles.FriendReferralInfoBlock}>
-              {data.map(i => {
-                if (i.key === 'registration') {
-                  return (
-                    <View
-                      key={i.title}
-                      style={
-                        i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage
-                      }
-                    >
-                      <Text style={styles.FriendReferralInfoHeading}>Pan Verification Sign Up Bonus</Text>
-                      <View style={styles.RowCentered}>
-                        {i.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
-                        <CustomImage source={images['image_money']} style={{ width: 12, height: 12 }} />
-                        <Text style={styles.PANMissedText}>
-                          {' '}{i.earned} {i.coinType}
-                        </Text>
-                      </View>
-                      {i.status === 'active' && (
-                        <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
-                          <Text style={styles.NudgeButtonText}>Poke Friend</Text>
-                        </TouchableOpacity>
-                      )}
-                    </View>
-                  )
-                } else {
-                  return (
-                    <View
-                      key={i.title}
-                      style={
-                        i.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage
-                      }
-                    >
-                      <View style={styles.RowCentered}>
-                        <Text
-                          style={
-                            i.status === 'active'
-                              ? styles.FriendReferralActiveInfoHeading
-                              : [
-                                styles.FriendReferralInactiveInfoHeading,
-                                i.status === 'completed' && styles.FriendReferralCompletedText,
-                              ]
-                          }
-                        >
-                          {i.title}:{' '}
-                        </Text>
-                        <Text
-                          style={
-                            i.status === 'active'
-                              ? styles.FriendReferralActiveInfoText
-                              : [
-                                styles.FriendReferralInactiveInfoText,
-                                i.status === 'completed' && styles.FriendReferralCompletedText,
-                              ]
-                          }
-                        >
-                          {i.slabRange}
-                        </Text>
-                      </View>
-                      <View style={styles.RowCentered}>
-                        {i.status === 'active' ? (
-                          <>
-                            <Text style={styles.FriendsInvitedSubText}>Current Coins: </Text>
-                            <CustomImage source={images['image_reward_icon']} style={{ height: 15, width: 15 }} />
-                            <Text style={styles.FriendsInvitedSubText}>
-                              {' '}
-                              {Math.floor(i.totalCoins)} | Earning:{' '}
-                            </Text>
-                            <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
-                          </>
-                        ) : i.status === 'completed' ? (
-                          <>
-                            <Text style={styles.FriendsInvitedSubText}>Earning: </Text>
-                            <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
-                          </>
-                        ) : (
-                          <Text style={styles.FriendsInvitedSubText}>Expected Earning:</Text>
-                        )}
-                        <Text
-                          style={
-                            i.status === 'active'
-                              ? styles.FriendsInvitedSubText
-                              : [
-                                styles.FriendsInvitedSubText,
-                                i.status === 'completed' && styles.FriendReferralCompletedText,
-                              ]
-                          }
-                        >
-                          {' '}
-                          {i.status === 'active' || i.status === 'completed' ? i.rakebackEarned : i.expectedEarnings}
-                        </Text>
-                      </View>
-                      {i.status === 'active' && (
-                        <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(i.title, item.name)}>
-                          <Text style={styles.NudgeButtonText}>Poke Friend</Text>
-                        </TouchableOpacity>
-                      )}
-                    </View>
-                  )
-                }
-              })}
-            </View>
-          </View>
-        )
+      if (!item.stages?.length) {
+        return null
       }
 
       return (
@@ -319,9 +124,12 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 { opacity: animatedValue },
               ]}
             >
-              {
-                renderStages(item.stages)
-              }
+              <View style={styles.FriendReferralStage}>
+                <View style={{ marginTop: Device.isAndroid ? 4 : 2 }}>
+                  <StageIndicators data={item.stages} />
+                </View>
+                <StageLevels data={item.stages} item={item} onPressNudge={onPressNudge} />
+              </View>
             </Animated.View>
           }
         </>

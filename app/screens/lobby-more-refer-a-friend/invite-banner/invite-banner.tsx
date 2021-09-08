@@ -117,10 +117,20 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   return (
     <View style={styles.Container}>
-      <View style={styles.Row}>
-        <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteGamingImage} />
+      <View
+        style={[
+          styles.Row,
+          styles.MT15
+        ]}
+      >
+        <CustomImage
+          source={images['image_refer_invite_banner']}
+          style={{
+            width: Device.screenWidth - Device.screenWidth / 1.6,
+          }}
+        />
         <View style={styles.InviteInfoBlock}>
-          <Text style={[styles.InviteBannerBoldText, styles.MT38]}>Refer. Reward. Repeat.</Text>
+          <Text style={styles.InviteBannerBoldText}>Refer. Reward. Repeat.</Text>
           <Text style={styles.InviteBannerText}>Invite your friends and</Text>
           <Text style={styles.InviteBannerText}>Win upto 1 LAC per friend</Text>
           <View style={styles.HindiTextBlock}>
@@ -148,7 +158,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
         </View>
       </TouchableOpacity>
       <View style={styles.ButtonBlock}>
-        <CustomTouchableButton viewStyle={ [styles.MoreOptionButton]} onPress={onMoreOptionShare}>
+        <CustomTouchableButton viewStyle={[styles.MoreOptionButton]} onPress={onMoreOptionShare}>
           <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />
           <Text style={styles.ButtonText}>More Options</Text>
         </CustomTouchableButton>
