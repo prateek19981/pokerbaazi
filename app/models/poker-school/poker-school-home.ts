@@ -22,15 +22,15 @@ export const PokerSchoolHomeModel = types
       homeScreenSections.forEach(sectionObj => Object.keys(sectionObj)
         .forEach(sectionKey => {
           if (sectionKey === 'LiveStream') {
-            self.homeScreenLiveStream = sectionObj[sectionKey].data
+            self.homeScreenLiveStream = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'courses') {
-            self.homeScreenCourses = sectionObj[sectionKey].data
+            self.homeScreenCourses = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'FreeLesson') {
-            self.homeScreenFreeLessons = sectionObj[sectionKey].data
+            self.homeScreenFreeLessons = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'quiz') {
-            self.homeScreenQuizzes = sectionObj[sectionKey].data
+            self.homeScreenQuizzes = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'Banner') {
-            self.homeScreenBanners = sectionObj[sectionKey].data
+            self.homeScreenBanners = sectionObj[sectionKey].data || []
           }
         })
       )
@@ -39,7 +39,11 @@ export const PokerSchoolHomeModel = types
     getHomeScreenSectionsOrder: (homeScreenSections) => {
       self.homeScreenOrder = []
       homeScreenSections.forEach(sectionList => Object.keys(sectionList)
-        .forEach(section => self.homeScreenOrder.push(section.toLowerCase())))
+        .forEach(section => {
+          if (sectionList[section].data) {
+            self.homeScreenOrder.push(section.toLowerCase())
+          }
+        }))
     }
   }))
   .actions(self => ({

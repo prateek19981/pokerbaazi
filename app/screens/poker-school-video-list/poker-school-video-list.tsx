@@ -1,12 +1,14 @@
 import React from 'react'
-import { ScrollView } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { PokerSchoolLessonCard } from '@components'
+import { GenericErrorLottie, PokerSchoolLessonCard } from '@components'
 
 import { styles } from './poker-school-video-list.style'
+import { translate } from '@translate'
+import { images } from '@utils'
 
 export interface VideoListProps {
   title?: string
@@ -26,19 +28,26 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
     list: chapterDetails.videoAndQuiz,
   })
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
-    <ScrollView style={styles.Container}>
-      {videos.map((item, index) => {
-        return (
-          <PokerSchoolLessonCard key={index}
-            lessonTitle={item.description}
-            lessonNumber={item.title}
-            duration={item.duration}
-            source={{ uri: item.thumbnail }}
-            onPress={() => onPress(item)} />
-        )
-      },
-      )}
-    </ScrollView>
+    <View style={styles.Container}>
+      <ScrollView alwaysBounceVertical={true}>
+        {videos.length ? videos.map((item, index) => <PokerSchoolLessonCard key={index}
+          lessonTitle={item.description}
+          lessonNumber={item.title}
+          duration={item.duration}
+          source={{ uri: item.thumbnail }}
+          onPress={() => onPress(item)} />) : <View style={styles.EmptyStateMessage}>{listEmptyComponent()}</View>
+        }
+      </ScrollView>
+    </View>
   )
 })

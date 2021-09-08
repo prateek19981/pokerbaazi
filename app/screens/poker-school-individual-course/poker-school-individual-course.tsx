@@ -12,7 +12,7 @@ import {
   PokerSchoolCourseCard,
   GenericErrorLottie,
 } from '@components'
-import { Device, images } from '@utils'
+import { Device, images, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -95,7 +95,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       {
         isLoading
           ? <LoadProgress />
-          : individualCourseDetail.length ? <View style={styles.IndividualContainer}>
+          : !isEmpty(individualCourseDetail) ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>

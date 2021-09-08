@@ -56,7 +56,7 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> 
               )
             })
             }</View>
-          : <View>{listEmptyComponent()}</View>}
+          : <View style={styles.EmptyStateMessage}>{listEmptyComponent()}</View>}
       </ScrollView>
     </View>
 

@@ -10,5 +10,9 @@ export const styles = StyleSheet.create({
     paddingBottom: 11
   } as ViewStyle,
 
-  tile: { marginVertical: 6 } as ViewStyle
+  tile: { marginVertical: 6 } as ViewStyle,
+
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
 })
