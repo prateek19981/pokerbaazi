@@ -5,8 +5,6 @@ import { KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { SNACKBAR_STATUS } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
-import { Sentry } from '@services'
-import Messages from '../../i18n/en.json'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { Device, updateUserProfileHansel, USER_PROFILE } from '@utils'
@@ -112,7 +110,7 @@ export const UserModel = types
 
   }))
   .actions(self => ({
-    getCashierRelatedData: flow(function* (screenId: string, infoPrams = ['personal_info']) {
+    getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
       try {
         const result = yield Api.getCashierData(infoPrams)
         const { personal_info: personalInfo, password, kyc } = result?.msg || {}

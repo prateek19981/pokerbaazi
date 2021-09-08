@@ -50,7 +50,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const { showSnackbar } = store.ToasterStore
   const { getProfileDetails, personalInformation, updateProfileDetails, isUpdatingProfileDetails } = store.UserStore
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
-
   const {
     couponApplied = isLastDepositFailed ? lastTransaction.appliedDepositCode : '',
     amount = isLastDepositFailed ? lastTransaction.amount : '',
@@ -69,6 +68,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       setLoadingStatus(true)
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await getProfileDetails(ScreenId, ['personal_info'])
+      }
+      if (!kycRemainingSteps.activeMethod) {
+        await store.UserStore.getCashierRelatedData(ScreenId)
       }
       await getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
