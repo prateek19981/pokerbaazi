@@ -1,9 +1,8 @@
 import ApiService from '../network/api-service'
-import { APIResult, BaseApiHandler, DefaultResult } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
-import { getQueryString } from '@utils'
 
 export class GetSchoolHomeScreen implements BaseApiHandler {
   /**
@@ -13,7 +12,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
   async invoke(): Promise<APIResult> {
     // TODO: define request type.
     const result = await ApiService.getInstance().get(API_PATH.SCHOOL_HOME_SCREEN, {
-      baseURL: 'https://ezk88b6dql.execute-api.ap-south-1.amazonaws.com/qa/v1',
+      baseURL: config.SCHOOL_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

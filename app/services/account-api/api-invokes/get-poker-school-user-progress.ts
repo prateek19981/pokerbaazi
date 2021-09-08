@@ -2,6 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetPokerSchoolUserProgress implements BaseApiHandler {
   /**
@@ -10,7 +11,7 @@ export class GetPokerSchoolUserProgress implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_SCHOOL_DATA}`, {
-      baseURL: 'https://ezk88b6dql.execute-api.ap-south-1.amazonaws.com/qa/v1',
+      baseURL: config.SCHOOL_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

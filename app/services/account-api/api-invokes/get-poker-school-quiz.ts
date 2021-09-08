@@ -3,6 +3,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { getQueryString } from '@utils'
+import { config } from '@config'
 
 export class GetPokerSchoolQuiz implements BaseApiHandler {
   /**
@@ -12,7 +13,7 @@ export class GetPokerSchoolQuiz implements BaseApiHandler {
   async invoke(params: []): Promise<DefaultResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_QUIZ}?${queryString}`, {
-      baseURL: 'https://ezk88b6dql.execute-api.ap-south-1.amazonaws.com/qa/v1',
+      baseURL: config.SCHOOL_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
