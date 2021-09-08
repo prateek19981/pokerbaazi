@@ -1,0 +1,58 @@
+diff --git a/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx b/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
+index 35d5402..5c1bdbb 100644
+--- a/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
+@@ -247,6 +247,7 @@ export default class DrawerView extends React.Component<DrawerProps> {
+   private isStatusBarHidden: boolean = false;
+ 
+   private manuallyTriggerSpring = new Value<Binary>(FALSE);
++  private overlayRef = null;
+ 
+   private transitionTo = (isOpen: number | Animated.Node<number>) => {
+     const toValue = new Value(0);
+@@ -573,6 +574,21 @@ export default class DrawerView extends React.Component<DrawerProps> {
+               >
+                 {renderSceneContent()}
+               </View>
++              <Animated.Code
++                exec={block([
++                  onChange(drawerTranslateX, [
++                    cond(greaterThan(drawerTranslateX, 0), [
++                      call([], () => {
++                        this.overlayRef?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
++                      }),
++                    ],[
++                      call([], () => {
++                        this.overlayRef?.setNativeProps({ display: 'none', style: { position: 'relative' } })
++                      }),
++                    ]),
++                  ]),
++                ])}
++              />
+               {
+                 // Disable overlay if sidebar is permanent
+                 drawerType === 'permanent' ? null : (
+@@ -580,6 +596,7 @@ export default class DrawerView extends React.Component<DrawerProps> {
+                     progress={progress}
+                     onPress={() => this.toggleDrawer(false)}
+                     style={overlayStyle as any}
++                    ref={ref => { this.overlayRef = ref }}
+                   />
+                 )
+               }
+diff --git a/node_modules/@react-navigation/drawer/src/views/legacy/Overlay.tsx b/node_modules/@react-navigation/drawer/src/views/legacy/Overlay.tsx
+index e817c4b..fec4795 100644
+--- a/node_modules/@react-navigation/drawer/src/views/legacy/Overlay.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/legacy/Overlay.tsx
+@@ -64,6 +64,11 @@ const overlayStyle = Platform.select<Record<string, string>>({
+ const styles = StyleSheet.create({
+   overlay: {
+     ...StyleSheet.absoluteFillObject,
++    top: 0,
++    bottom: 0,
++    left: 0,
++    right: 0,
++    display:'none',
+     backgroundColor: 'rgba(0, 0, 0, 0.5)',
+   },
+   pressable: {

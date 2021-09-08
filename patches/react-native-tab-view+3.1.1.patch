@@ -1,0 +1,188 @@
+diff --git a/node_modules/react-native-tab-view/src/PagerViewAdapter.tsx b/node_modules/react-native-tab-view/src/PagerViewAdapter.tsx
+index b858cb4..778d0d4 100644
+--- a/node_modules/react-native-tab-view/src/PagerViewAdapter.tsx
++++ b/node_modules/react-native-tab-view/src/PagerViewAdapter.tsx
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { Animated, Keyboard, StyleSheet } from 'react-native';
++import { Animated, Keyboard, StyleSheet, Platform } from 'react-native';
+ import ViewPager, {
+   PageScrollStateChangedNativeEvent,
+ } from 'react-native-pager-view';
+@@ -22,6 +22,8 @@ type Props<T extends Route> = PagerProps & {
+       // Animated value which represents the state of current index
+       // It can include fractional digits as it represents the intermediate value
+       position: Animated.AnimatedInterpolation;
++      // Animated Value exposed outside to overcome bugs when onPageSelected is not called
++      absolutePosition?: Animated.Value;
+       // Function to actually render the content of the pager
+       // The parent component takes care of rendering
+       render: (children: React.ReactNode) => React.ReactNode;
+@@ -73,6 +75,12 @@ export default function PagerViewAdapter<T extends Route>({
+
+     if (indexRef.current !== index) {
+       pagerRef.current?.setPage(index);
++      const disableAnimation = navigationStateRef?.current?.routes[index]?.params?.disableAnimation
++      if(disableAnimation) {
++        pagerRef.current?.setPageWithoutAnimation(index)
++      } else {
++        pagerRef.current?.setPage(index)
++      }
+     }
+   }, [keyboardDismissMode, index]);
+
+@@ -119,12 +127,15 @@ export default function PagerViewAdapter<T extends Route>({
+     position: Animated.add(position, offset),
+     addEnterListener,
+     jumpTo,
++    absolutePosition: position,
+     render: (children) => (
+       <AnimatedViewPager
+         {...rest}
+         ref={pagerRef}
+         style={[styles.container, style]}
+         initialPage={index}
++        overdrag={false}
++        overScrollMode={'never'}
+         keyboardDismissMode={
+           keyboardDismissMode === 'auto' ? 'on-drag' : keyboardDismissMode
+         }
+@@ -141,6 +152,12 @@ export default function PagerViewAdapter<T extends Route>({
+         )}
+         onPageSelected={(e) => {
+           const index = e.nativeEvent.position;
++          if(Platform.OS === 'ios') {
++            position.setValue(index)
++          } else if (Platform.OS === 'android') {
++            (navigationStateRef?.current?.routes?.length === index && (index - 1) >= 0) ? // routes' length can never be equal to index
++            position.setValue(index - 1) : position.setValue(index)
++          }
+           indexRef.current = index;
+           onIndexChange(index);
+         }}
+diff --git a/node_modules/react-native-tab-view/src/PanResponderAdapter.tsx b/node_modules/react-native-tab-view/src/PanResponderAdapter.tsx
+index 3d1964a..d58cf1e 100644
+--- a/node_modules/react-native-tab-view/src/PanResponderAdapter.tsx
++++ b/node_modules/react-native-tab-view/src/PanResponderAdapter.tsx
+@@ -28,6 +28,8 @@ type Props<T extends Route> = PagerProps & {
+       // Animated value which represents the state of current index
+       // It can include fractional digits as it represents the intermediate value
+       position: Animated.AnimatedInterpolation;
++      // Animated Value exposed outside to overcome bugs when onPageSelected is not called
++      absolutePosition?: Animated.Value;
+       // Function to actually render the content of the pager
+       // The parent component takes care of rendering
+       render: (children: React.ReactNode) => React.ReactNode;
+@@ -283,6 +285,7 @@ export default function PanResponderAdapter<T extends Route>({
+       : new Animated.Value(index),
+     addEnterListener,
+     jumpTo,
++    absolutePosition: new Animated.Value(index),
+     render: (children) => (
+       <Animated.View
+         style={[
+diff --git a/node_modules/react-native-tab-view/src/TabBar.tsx b/node_modules/react-native-tab-view/src/TabBar.tsx
+index f1137f4..48658e3 100644
+--- a/node_modules/react-native-tab-view/src/TabBar.tsx
++++ b/node_modules/react-native-tab-view/src/TabBar.tsx
+@@ -299,6 +299,7 @@ export default class TabBar<T extends Route> extends React.Component<
+       contentContainerStyle,
+       style,
+       indicatorContainerStyle,
++      absolutePosition
+     } = this.props;
+     const { layout, tabWidths } = this.state;
+     const { routes } = navigationState;
+@@ -331,6 +332,7 @@ export default class TabBar<T extends Route> extends React.Component<
+         >
+           {this.props.renderIndicator({
+             position,
++            absolutePosition,
+             layout,
+             navigationState,
+             jumpTo,
+diff --git a/node_modules/react-native-tab-view/src/TabView.tsx b/node_modules/react-native-tab-view/src/TabView.tsx
+index 72d1271..e7bb5c6 100644
+--- a/node_modules/react-native-tab-view/src/TabView.tsx
++++ b/node_modules/react-native-tab-view/src/TabView.tsx
+@@ -85,13 +85,14 @@ export default function TabView<T extends Route>({
+         onSwipeEnd={onSwipeEnd}
+         onIndexChange={jumpToIndex}
+       >
+-        {({ position, render, addEnterListener, jumpTo }) => {
++        {({ position, render, addEnterListener, jumpTo, absolutePosition }) => {
+           // All of the props here must not change between re-renders
+           // This is crucial to optimizing the routes with PureComponent
+           const sceneRendererProps = {
+             position,
+             layout,
+             jumpTo,
++            absolutePosition
+           };
+
+           return (
+diff --git a/node_modules/react-native-tab-view/src/types.tsx b/node_modules/react-native-tab-view/src/types.tsx
+index 164ef37..d2d69fa 100644
+--- a/node_modules/react-native-tab-view/src/types.tsx
++++ b/node_modules/react-native-tab-view/src/types.tsx
+@@ -8,6 +8,7 @@ export type Route = {
+   accessible?: boolean;
+   accessibilityLabel?: string;
+   testID?: string;
++  params?: any
+ };
+
+ export type Event = {
+@@ -35,6 +36,7 @@ export type SceneRendererProps = {
+   layout: Layout;
+   position: Animated.AnimatedInterpolation;
+   jumpTo: (key: string) => void;
++  absolutePosition?: Animated.Value;
+ };
+
+ export type EventEmitterProps = {
+diff --git a/node_modules/react-native-tab-view/tsconfig.build.json b/node_modules/react-native-tab-view/tsconfig.build.json
+new file mode 100644
+index 0000000..2a21c28
+--- /dev/null
++++ b/node_modules/react-native-tab-view/tsconfig.build.json
+@@ -0,0 +1,4 @@
++{
++  "extends": "./tsconfig",
++  "exclude": ["example"]
++}
+diff --git a/node_modules/react-native-tab-view/tsconfig.json b/node_modules/react-native-tab-view/tsconfig.json
+new file mode 100644
+index 0000000..3deeae6
+--- /dev/null
++++ b/node_modules/react-native-tab-view/tsconfig.json
+@@ -0,0 +1,29 @@
++{
++  "compilerOptions": {
++    "baseUrl": ".",
++    "paths": {
++      "react-native-tab-view": ["./src/index"]
++    },
++    "allowUnreachableCode": false,
++    "allowUnusedLabels": false,
++    "esModuleInterop": true,
++    "forceConsistentCasingInFileNames": true,
++    "importsNotUsedAsValues": "error",
++    "isolatedModules": true,
++    "jsx": "react",
++    "lib": ["esnext", "dom"],
++    "module": "esnext",
++    "moduleResolution": "node",
++    "noFallthroughCasesInSwitch": true,
++    "noImplicitReturns": true,
++    "noImplicitUseStrict": false,
++    "noStrictGenericChecks": false,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "resolveJsonModule": true,
++    "skipLibCheck": true,
++    "strict": true,
++    "target": "esnext"
++  },
++  "exclude": ["lib/**/*"]
++}
