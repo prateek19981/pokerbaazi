@@ -11,8 +11,8 @@ import { SwipeModal } from '../swipe-modal/swipe-modal'
 // Needed due to https://github.com/facebook/react-native/issues/31245 - this issue in RN 0.64 causing crash
 // Can revert back to RNPickerSelect which uses native picker once the above issue get resolved
 // Status for above issue https://github.com/react-native-community/releases/issues/221
-export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText: {} } }) => (
-  <TouchableWithoutFeedback onPress={onPress}>
+export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText: {} }, disabled = false }) => (
+  <TouchableWithoutFeedback onPress={onPress} disabled={disabled}>
     <View
       style={[styles.PickerTextView, style.pickerView]}
     >

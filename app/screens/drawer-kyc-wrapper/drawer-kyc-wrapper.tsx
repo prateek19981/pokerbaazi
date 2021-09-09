@@ -9,7 +9,10 @@ import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
 import { DrawerKycPb } from '../drawer-kyc-pb/drawer-kyc-pb'
 import { DrawerKycStepwise } from '../drawer-kyc-stepwise/drawer-kyc-stepwise'
 import { styles } from './drawer-kyc-wrapper.styles'
-import { KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
+import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
+import { BrowserView } from '../browser-view/browser-view'
+import { config } from '@config'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'DrawerKycWrapper'
 interface DrawerKycWrapperProps {
@@ -18,7 +21,8 @@ interface DrawerKycWrapperProps {
 
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
-  const { releaseDocument, kycType } = props?.route?.params || {}
+  const navigation = useNavigation()
+  const { releaseDocument, aadharDigilockerUrl } = props?.route?.params || {}
   const { kycRemainingSteps: kyc, getKycRemainingSteps, getProfileDetails } = store.UserStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
   const [isLoading, setLoading] = useState(true)
@@ -26,9 +30,11 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        setLoading(true)
-        await getKycRemainingSteps(screenId)
-        await getProfileDetails(screenId, ['personal_info'])
+        if (!aadharDigilockerUrl) {
+          setLoading(true)
+          await getKycRemainingSteps(screenId)
+          await getProfileDetails(screenId, ['personal_info'])
+        }
         setLoading(false)
       })()
     })
@@ -37,23 +43,78 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     }
   }, [])
 
+  const getKycType = () => {
+    switch (releaseDocument) {
+      case BonusReleaseDocType.PAN: return {
+        kycType: KycScreenComponentKey.PAN
+      }
+      case BonusReleaseDocType.AADHAR:
+      case BonusReleaseDocType.DRIVER_LICENCE:
+      case BonusReleaseDocType.VOTER_ID:
+        return {
+          kycType: KycScreenComponentKey.ADDRESS
+        }
+      case BonusReleaseDocType.BANK:
+        return {
+          kycType: KycScreenComponentKey.BANK
+        }
+      default: return {
+        kycType: ''
+      }
+    }
+  }
+
+  const emailIndependentDoc = [] // can be added BonusReleaseDocType in this array in case of by pass the email
+
   const getKycComponent = () => {
-    if (kycType === KycScreenComponentKey.PAN) {
+    const { kycType } = getKycType()
+    if (!emailIndependentDoc.includes(releaseDocument)) {
       const route = { params: { releaseDocument, kycType } }
       return <DrawerKycStepwise route={route} />
     } else if (kycRemainingStep === 4) {
       return <CashierVerifyAccount/>
     } else {
-      if (activeMethod === 'invoid') {
-        return <DrawerKyc/>
-      } else if (activeMethod === 'manual') {
-        return <DrawerKycPb/>
-      } else if (activeMethod === 'invoid-stepwise') {
+      if (activeMethod === 'invoid-stepwise' || kycType) {
         const route = { params: { releaseDocument, kycType } }
         return <DrawerKycStepwise route={route} />
+      } else if (activeMethod === 'invoid') {
+        return <DrawerKyc/>
       }
       return <DrawerKycPb/>
     }
+  }
+
+  const onDigiLockerWebViewStateChange = async (webViewState) => {
+    const { url: currentWebViewUrl } = webViewState
+    if ([config.AADHAAR_RETURN_URL].includes(currentWebViewUrl)) {
+      setLoading(true)
+      const kyc = await getKycRemainingSteps(screenId)
+      const status = kyc?.docDetails?.address?.documentStatus
+      if (status === KycDocStatus.SUCCESS) {
+        navigation.navigate('PanVerifySuccessBonus')
+      }
+      setLoading(false)
+    }
+  }
+
+  if (aadharDigilockerUrl) {
+    const route = {
+      params: {
+        uri: aadharDigilockerUrl,
+        title: 'DigiLocker',
+        onNavigationStateChange: onDigiLockerWebViewStateChange
+      }
+    }
+    return (
+      <View style={styles.Container}>
+        {isLoading && (
+          <View style={styles.LoaderContainer}>
+            <LoadProgress visible={isLoading}/>
+          </View>
+        )}
+        <BrowserView route={route}/>
+      </View>
+    )
   }
 
   return (

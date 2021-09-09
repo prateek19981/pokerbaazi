@@ -20,7 +20,11 @@ export enum KycScreenComponentKey {
 
 export enum BonusReleaseDocType {
   KYC = 'kyc',
-  PAN = 'pan'
+  PAN = 'pan',
+  AADHAR = 'aadhaar',
+  DRIVER_LICENCE = 'dl',
+  VOTER_ID = 'voter_id',
+  BANK = 'bank'
 }
 
 export enum KycDocStatus {

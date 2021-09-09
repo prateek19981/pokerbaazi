@@ -81,10 +81,15 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     const kyc = await getKycRemainingSteps(screenId)
     const { pan, address, bankDetails } = kyc?.docDetails
     if (
-      pan?.documentStatus === KycDocStatus.SUCCESS &&
-      address?.documentStatus === KycDocStatus.SUCCESS &&
-      bankDetails?.documentStatus === KycDocStatus.SUCCESS &&
-      releaseDocument === BonusReleaseDocType.KYC
+      (
+        pan?.documentStatus === KycDocStatus.SUCCESS &&
+        address?.documentStatus === KycDocStatus.SUCCESS &&
+        bankDetails?.documentStatus === KycDocStatus.SUCCESS &&
+        releaseDocument === BonusReleaseDocType.KYC
+      ) || (
+        bankDetails?.documentStatus === KycDocStatus.SUCCESS &&
+        releaseDocument === BonusReleaseDocType.BANK
+      )
     ) {
       navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }

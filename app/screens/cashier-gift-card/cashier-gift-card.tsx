@@ -37,7 +37,7 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
         })
       } else {
         setRedeemBonusAmount(redeemedGiftCard?.bonusAmount)
-        setRedeemBonusModal(true, redeemedGiftCard?.releaseDocument)
+        setRedeemBonusModal(true, redeemedGiftCard?.releaseDocument, redeemedGiftCard?.aadharDigilockerUrl)
       }
     }
     if (redeemCardErrorMsg) {

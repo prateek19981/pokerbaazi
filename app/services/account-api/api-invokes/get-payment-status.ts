@@ -38,7 +38,8 @@ export class GetPaymentStatus implements BaseApiHandler {
       tickets: tickets || [],
       rcb: data.deposit_code_offers?.rcb || '',
       bonusStatus: data.bonus_status || '',
-      releaseDocument: data.release_document || ''
+      releaseDocument: data.release_document || '',
+      aadharDigilockerUrl: data.digilocker_url || ''
     }
   }
 }

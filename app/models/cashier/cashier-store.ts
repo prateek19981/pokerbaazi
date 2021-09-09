@@ -30,7 +30,8 @@ export const CashierModel = types.model('CashierStore')
     signUpBonusType: '',
     pendingBonuses: [],
     totalBonusAmount: 0,
-    releaseDocument: ''
+    releaseDocument: '',
+    aadharDigilockerUrl: ''
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -50,15 +51,17 @@ export const CashierModel = types.model('CashierStore')
       self.signUpBonusAmount = amount
     },
 
-    setRedeemBonusModal: (value: boolean, releaseDocument?: string) => {
+    setRedeemBonusModal: (value: boolean, releaseDocument?: string, aadharDigilockerUrl?: string) => {
       self.showRedeemBonusModal = value
       self.releaseDocument = releaseDocument
+      self.aadharDigilockerUrl = aadharDigilockerUrl
     },
 
-    setShowBonusModal: (value: boolean, releaseDocument?: string) => {
+    setShowBonusModal: (value: boolean, releaseDocument?: string, aadharDigilockerUrl?: string) => {
       if (self.showBonusModal !== value) {
         self.showBonusModal = value && !self.neverShowBonusModal
         self.releaseDocument = releaseDocument
+        self.aadharDigilockerUrl = aadharDigilockerUrl
       }
     },
 
@@ -126,8 +129,8 @@ export const CashierModel = types.model('CashierStore')
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          const { releaseDocument = '' } = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
-          isInit && self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '')
+          const { releaseDocument = '', aadharDigilockerUrl } = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
+          isInit && self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '', aadharDigilockerUrl || '')
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)

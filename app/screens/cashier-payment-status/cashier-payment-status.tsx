@@ -53,7 +53,7 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -75,8 +75,7 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    navigation.navigate('DrawerKycWrapper', params)
+    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
   }
 
   const goToFaq = () => {

@@ -32,9 +32,9 @@ export const BonusModal: FunctionComponent = observer(() => {
 
   const onButtonPress = useRef(() => {
     const releaseDocument = store.CashierStore.releaseDocument
+    const aadharDigilockerUrl = store.CashierStore.aadharDigilockerUrl
     closeBannerModal()
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    navigation.navigate('DrawerKycWrapper', params)
+    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 

@@ -38,7 +38,8 @@ interface AddressProofProps {
 const DEFAULT_OPTION = { label: 'Select', value: '' }
 const screenId = 'KycAddressProof'
 
-export const AddressProof: React.FunctionComponent<AddressProofProps> = observer(() => {
+export const AddressProof: React.FunctionComponent<AddressProofProps> = observer((props) => {
+  const { isSelectedKycType = false, releaseDocument = '' } = props || {}
   const rootStore = useStores()
   const navigation = useNavigation()
   const {
@@ -49,13 +50,13 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     getKycRemainingSteps,
     getProfileDetails,
     addressProof,
-    personalInformation
+    personalInformation,
+    postDocDetails
   } = rootStore.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.ADDRESS]
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
-
-  const pickerItems = kycRemainingSteps.addressDocuments
+  const { activeMethod = "", addressDocuments: pickerItems } = kycRemainingSteps
 
   const [backImage, setBackImage] = useState({ uri: '', size: 0 })
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
@@ -71,6 +72,14 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const isAadhaarSelected = formState.inputValues.documentType === 'aadhaar'
   const isDlSelected = formState.inputValues.documentType === 'dl'
+  const isManualKycMethod = activeMethod !== 'invoid-stepwise'
+
+  useEffect(() => {
+    if (releaseDocument) {
+      // const pickValue = pickerItems[text]
+      dispatch({ value: releaseDocument, input: 'documentType', errorMsg: '' })
+    }
+  }, [releaseDocument])
 
   useEffect(() => {
     const docType = formState.inputValues.documentType
@@ -82,7 +91,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         useNativeDriver: false,
       }).start()
       Animated.timing(animatedValue, {
-        toValue: docType === 'aadhaar' ? 0 : 1,
+        toValue: docType === 'aadhaar' && !isManualKycMethod ? 0 : 1,
         duration: 175,
         easing: Easing.linear,
         useNativeDriver: false,
@@ -178,8 +187,12 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onSuccess = async () => {
     await getProfileDetails(screenId, ['personal_info', 'address_proof'])
-    await getKycRemainingSteps()
+    const kyc = await getKycRemainingSteps(screenId)
+    const status = kyc?.docDetails?.address?.documentStatus
     resetForm()
+    if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
+      navigation.navigate('PanVerifySuccessBonus')
+    }
   }
 
   const onDigiLockerWebViewStateChange = async (webViewState) => {
@@ -195,7 +208,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const onSubmit = async () => {
     Keyboard.dismiss()
 
-    if (!isAadhaarSelected) {
+    if (!isAadhaarSelected || isManualKycMethod) {
       if (!hasValidValues()) return null
       if (!isValidImageSize()) return null
       if (!isValidImageFormat()) return null
@@ -227,17 +240,29 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       }
     }
 
-    const success = await initKyc(screenId, getInitPayload({ frontImageName, backImageName }))
-    if (success?.url && isAadhaarSelected) {
-      navigation.navigate('BrowserView', {
-        uri: success?.url,
-        title: 'DigiLocker',
-        onNavigationStateChange: onDigiLockerWebViewStateChange
-      })
-    } else if (success) {
+    if (isManualKycMethod) {
+      const manualPayload = {
+        'doc_type': 'address',
+        'doc_sub_type': formState.inputValues.documentType,
+        'doc_no': formState.inputValues.documentNumber,
+        'front_file_name': frontImageName,
+        'back_file_name': backImageName
+      }
+      await postDocDetails(manualPayload)
       await onSuccess()
     } else {
-      await getKycRemainingSteps()
+      const success = await initKyc(screenId, getInitPayload({ frontImageName, backImageName }))
+      if (success?.url && isAadhaarSelected) {
+        navigation.navigate('BrowserView', {
+          uri: success?.url,
+          title: 'DigiLocker',
+          onNavigationStateChange: onDigiLockerWebViewStateChange
+        })
+      } else if (success) {
+        await onSuccess()
+      } else {
+        await getKycRemainingSteps()
+      }
     }
     setIsLoading(false)
   }
@@ -319,6 +344,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               <Text style={styles.DocumentTypeText}>Document Type</Text>
               <View>
                 <PickerText
+                  disabled={!!releaseDocument && isSelectedKycType}
                   text={pickerText || DEFAULT_OPTION.label}
                   style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
                   onPress={() => setShow(true)}
@@ -413,7 +439,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 type="solid"
                 raised={true}
                 disabled={
-                  isAadhaarSelected ? (
+                  (isAadhaarSelected && !isManualKycMethod) ? (
                     !isAadhaarSelected
                   ) : (
                     !formState.inputValues.documentType ||

@@ -32,7 +32,8 @@ export class RedeemGiftCard implements BaseApiHandler {
           }
         }) || [],
       bonusStatus: data.bonus_status || '',
-      releaseDocument: data.release_document || ''
+      releaseDocument: data.release_document || '',
+      aadharDigilockerUrl: data.digilocker_url || ''
     }
   };
 }

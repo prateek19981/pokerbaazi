@@ -8,6 +8,7 @@ import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
 import { Device } from '@utils'
+import { capitalize } from 'lodash'
 
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
@@ -69,10 +70,10 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   }
 
   const getTitleText = () => {
-    if (kycType === KycScreenComponentKey.PAN) {
-      const { documentStatus } = kycInfo[KycScreenComponentKey.PAN]
+    if (kycType) {
+      const { documentStatus } = kycInfo[kycType]
       const status = getTitleStatusText(documentStatus)
-      return `PAN - ${status}`
+      return `${capitalize(releaseDocument || kycType)} - ${status}`
     } else {
       const status = kycRemainingSteps.kycStepStatus === KycDocStatus.KYC_NOT_STARTED ? 'Not started' : getTitleStatusText(kycRemainingSteps.kycStepStatus)
       return `KYC - ${status}`

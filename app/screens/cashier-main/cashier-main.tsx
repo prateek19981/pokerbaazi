@@ -234,9 +234,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         break
     }
   }
-  const onBonusItemClaimPress = (releaseDocument) => {
-    const params = releaseDocument === BonusReleaseDocType.PAN ? { kycType: KycScreenComponentKey.PAN } : { releaseDocument }
-    navigation.navigate('DrawerKycWrapper', params)
+  const onBonusItemClaimPress = (bonusItem) => {
+    const { releaseDocument, aadharDigilockerUrl } = bonusItem
+    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
   }
 
   const RightHeaderComponent = () => (
@@ -425,7 +425,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 value={`${bonusItem.amount} ${bonusItem.amountType}`}
                 isRealMoney={false}
                 onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
-                onActionButtonPress={() => onBonusItemClaimPress(bonusItem.releaseDocument)}
+                onActionButtonPress={() => onBonusItemClaimPress(bonusItem)}
                 expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
                 note={translate('cashier.panVerificationRequired').replace('__DOC__', (bonusItem.releaseDocument || 'KYC').toUpperCase())}
               />
