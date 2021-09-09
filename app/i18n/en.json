@@ -627,7 +627,9 @@
     "cashBonus": "__BONUS__ Real Cash Bonus ",
     "verifyPan": "VERIFY __DOC__ & START PLAYING NOW",
     "willBeCredited": "will be credited to your account on completion of your __DOC__ Verification",
-    "neverShow": "Don't show this again"
+    "neverShow": "Don't show this again",
+    "note": "Note",
+    "disclaimer": "PokerBaazi never shares your personal details with any third party."
   },
   "cashier": {
     "title": "Cashier",

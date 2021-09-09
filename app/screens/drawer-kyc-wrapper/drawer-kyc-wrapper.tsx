@@ -64,11 +64,11 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     }
   }
 
-  const emailIndependentDoc = [] // can be added BonusReleaseDocType in this array in case of by pass the email
+  const emailIndependentDoc = [BonusReleaseDocType.AADHAR] // can be added BonusReleaseDocType in this array in case of by pass the email
 
   const getKycComponent = () => {
     const { kycType } = getKycType()
-    if (!emailIndependentDoc.includes(releaseDocument)) {
+    if (emailIndependentDoc.includes(releaseDocument)) {
       const route = { params: { releaseDocument, kycType } }
       return <DrawerKycStepwise route={route} />
     } else if (kycRemainingStep === 4) {

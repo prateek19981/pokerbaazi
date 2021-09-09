@@ -24,8 +24,9 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     flexDirection: 'row',
-    paddingVertical: 20,
-    paddingHorizontal: 10,
+    paddingTop: 20,
+    paddingBottom: 0,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   KycImage: {
@@ -92,4 +93,30 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 25,
   } as TextStyle,
 
+  NoteContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 5,
+    marginBottom: 15,
+    marginTop: 7,
+    backgroundColor: colors.palette.greyEDE,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.palette.goldFB,
+    borderRadius: 2,
+    marginHorizontal: 10,
+    alignItems: 'center',
+    paddingVertical: 5,
+  } as ViewStyle,
+
+  NoteBold: {
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+    paddingHorizontal: 5
+  } as TextStyle,
+
+  Note: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+  } as TextStyle
 })
