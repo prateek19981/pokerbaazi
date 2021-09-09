@@ -43,6 +43,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const modalEarnMoreRef = useRef(null)
   const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
   const [isLoading, setIsLoading] = useState(true)
+  const [isRAFLoader, setIsRAFLoader] = useState(false)
   const [isRefreshing, setRefreshing] = useState(false)
   const timerRef = useRef(null)
 
@@ -153,6 +154,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       component: (
         <ReferAndEarn
           isRefreshing={isRefreshing}
+          isRAFLoader={isRAFLoader}
           setRefreshing={setRefreshing}
           activeTab={activeTab}
           openEarnMoreModal={openEarnMoreModal}
@@ -213,18 +215,27 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         <>
           {referralCode.rafStatus === 'active' ? (
             <>
-              <ScrollView stickyHeaderIndices={[1]} refreshControl={
-                <RefreshControl
-                  // progressBackgroundColor={colors.palette.blue67}
-                  // colors={[colors.palette.red06]}
-                  // style={styles.RefreshControl}
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                />
-              }>
+              <ScrollView
+                stickyHeaderIndices={[1]}
+                refreshControl={
+                  <RefreshControl
+                    // progressBackgroundColor={colors.palette.blue67}
+                    // colors={[colors.palette.red06]}
+                    // style={styles.RefreshControl}
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                  />
+                }
+              >
                 <InviteBanner onShare={onShare} />
                 <View>
-                  <ReferralTopNavigator {...props} setActiveTab={tab => setActiveTab(tab)} activeTab={activeTab} />
+                  <ReferralTopNavigator
+                    {...props}
+                    setActiveTab={tab => setActiveTab(tab)}
+                    activeTab={activeTab}
+                    isRAFLoader={isRAFLoader}
+                    setIsRAFLoader={setIsRAFLoader}
+                  />
                 </View>
                 {renderTabComponents()}
               </ScrollView>

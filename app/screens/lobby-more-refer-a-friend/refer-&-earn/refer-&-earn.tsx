@@ -22,6 +22,7 @@ export interface ReferAndEarnProps {
   activeTab: string
   isRefreshing: boolean
   setRefreshing: (value) => void
+  isRAFLoader: boolean
 }
 
 enum BONUS_EARNED_ACTIVITY {
@@ -33,21 +34,21 @@ const TOTAL_WIDTH = Device.windowWidth - 32
 
 export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
   const store = useStores()
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const { openEarnMoreModal, tabChange, onShare, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressGameplayBonusIcon } = props
   const { fetchReferralCode } = store.ReferralStore
   const navigation = useNavigation()
-  const { activeTab, setRefreshing, isRefreshing } = props
+  const { activeTab, setRefreshing, isRefreshing, isRAFLoader } = props
 
   useEffect(() => {
-    if (activeTab === 'ReferAndEarn') {
+    if (activeTab === 'ReferAndEarn' && isRAFLoader) {
       (async () => {
         setIsLoading(true)
         await fetchReferralCode('ReferAndEarn')
         setIsLoading(false)
       })()
     }
-  }, [activeTab])
+  }, [activeTab, isRAFLoader])
 
   useEffect(() => {
     if (isRefreshing) {
