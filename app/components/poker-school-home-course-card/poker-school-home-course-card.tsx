@@ -40,7 +40,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
           <Text style={styles.QuizCount}>{language}</Text>
 
         </View>
-        <CustomImage source={thumbnailSource} style={styles.Thumbnail}/>
+        <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail}/>
       </View>
       <View style={styles.BottomLineOne}/>
       <View style={styles.BottomLineTwo}/>

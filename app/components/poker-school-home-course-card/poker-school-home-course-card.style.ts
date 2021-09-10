@@ -2,14 +2,14 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-  MH: { marginHorizontal: 6 },
+  MH: { marginHorizontal: 6, flex: 1 },
   Container: {
+    flex: 1,
     width: 268,
     backgroundColor: colors.palette.greyEBF,
     alignContent: 'center',
     borderRadius: 4,
     padding: 12,
-    elevation: 100,
   } as ViewStyle,
 
   ProficiencyTag: {
@@ -35,6 +35,7 @@ export const styles = StyleSheet.create({
   Title: {
     fontSize: 14,
     lineHeight: 20,
+    flex: 1,
     marginTop: 15
   } as TextStyle,
 
@@ -57,6 +58,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Thumbnail: {
+    flex: 1,
+    resizeMode: 'center',
     width: 244,
     height: 128,
     marginTop: 12,

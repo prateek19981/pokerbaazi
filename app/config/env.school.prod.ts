@@ -11,5 +11,5 @@ export const envSchool = {
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School',
 
   // School api end point
-  SCHOOL_API: 'https://sezguc9jih.execute-api.ap-south-1.amazonaws.com/qa/v1'
+  SCHOOL_API: 'https://7n86675qq7.execute-api.ap-south-1.amazonaws.com/qa/v1'
 }

@@ -14,8 +14,8 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
   const { onPress, item } = props
 
   return <CustomSafeAreaView edges={Device.isIOS ? ['bottom'] : []}>
-    <TouchableOpacity style={styles.StickyBottom} activeOpacity={0.6} onPress={onPress}>
-      <View style={styles.Container}>
+    <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
+      <View style={styles.ContentContainer}>
         <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} />
         <Text style={styles.Title} ellipsizeMode={'tail'}>{item.quizTitle}</Text>
       </View>

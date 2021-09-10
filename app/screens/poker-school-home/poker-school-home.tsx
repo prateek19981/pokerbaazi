@@ -120,7 +120,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return (
       <>
         <HeaderSection title={'Courses'} navigationScreen={'PokerSchoolCourses'} />
-        <ScrollView horizontal={true}
+        <ScrollView
+          horizontal={true}
           showsHorizontalScrollIndicator={false}
           persistentScrollbar={true}
           focusable={true}>
@@ -129,13 +130,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             homeScreenCourses.map((course) =>
               <PokerSchoolHomeCourseCard title={course.name}
                 language={'English, Hindi'}
-                thumbnailSource={{ uri: course.thumbnail }}
+                thumbnailSource={course.thumbnail}
                 videoCount={course.videoCount}
                 quizCount={course.quizCount}
                 proficiency={course.type}
                 onPress={() => onPressHomeCourse(course)}
                 key={course.courseId}
-              />,
+              />
             )
           }
         </ScrollView>
@@ -225,6 +226,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         isLoading
           ? <LoadProgress visible={true} />
           : <FlatList
+            contentContainerStyle={styles.ListContentContainer}
             ref={flatListRef}
             keyExtractor={(item, index) => `${item}-${index}`}
             data={homeScreenOrder}

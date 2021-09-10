@@ -185,7 +185,7 @@ export const styles = StyleSheet.create({
   },
 
   ListContentContainer: {
-    paddingVertical: 20
+    paddingBottom: 10
   } as ViewStyle,
 
   BannerContainer: { marginHorizontal: 18, marginTop: 24 } as ViewStyle,

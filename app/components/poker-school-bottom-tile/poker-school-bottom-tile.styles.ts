@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  StickyBottom: {
+  Container: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
     paddingRight: 20
   } as ViewStyle,
 
-  Container: {
+  ContentContainer: {
+    flex: 0.8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
