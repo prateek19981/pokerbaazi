@@ -1,11 +1,12 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    minHeight: Dimensions.get('screen').height / 2.3
+    minHeight: Device.screenHeight / 2.3
   } as ViewStyle,
 
   RewardsHeadingContainer: {

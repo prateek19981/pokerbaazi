@@ -1,9 +1,7 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-
-const width = Dimensions.get('window').width
 
 export const mainCarousel = {
   width: Device.screenWidth,

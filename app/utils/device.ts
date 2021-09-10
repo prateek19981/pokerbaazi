@@ -20,6 +20,14 @@ let screenWidth = Dimensions.get('screen').width
 let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
 
+if (screenHeight < screenWidth) {
+  [screenHeight, screenWidth] = [screenWidth, screenHeight]
+}
+
+if (windowHeight < windowWidth) {
+  [windowHeight, windowWidth] = [windowWidth, windowHeight]
+}
+
 const baseTableWidth = 375
 const baseTableHeight = 553
 const baseTableRatio = baseTableWidth / baseTableHeight

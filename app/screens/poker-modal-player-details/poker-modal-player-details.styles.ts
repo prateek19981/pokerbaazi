@@ -1,4 +1,4 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    width: Dimensions.get('window').width,
+    width: Device.windowWidth,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
     borderColor: colors.palette.black4E,
@@ -355,7 +355,6 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
-    // width: Dimensions.get('window').width,
     height: 219,
   } as ViewStyle,
 
@@ -396,7 +395,7 @@ export const styles = StyleSheet.create({
 
   NotesInputContainer: {
     height: 279,
-    width: Dimensions.get('window').width,
+    width: Device.windowWidth,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
     borderColor: colors.palette.black4E,

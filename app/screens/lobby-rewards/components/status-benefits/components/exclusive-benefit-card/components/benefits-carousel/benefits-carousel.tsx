@@ -1,8 +1,9 @@
 import React, { memo, useCallback } from 'react'
-import { Dimensions, View, ViewStyle, TouchableOpacity, ImageBackground } from 'react-native'
+import { View, ViewStyle, TouchableOpacity, ImageBackground } from 'react-native'
 
 import { CardView, Carousel, Pagination } from '@components'
 import { config } from '@config'
+import { Device } from '@utils'
 
 import { styles } from './benefits-carousel.styles'
 
@@ -13,7 +14,7 @@ export interface BenefitsCarouselProps {
 }
 
 const BenefitsCarouselComponent: React.FunctionComponent<BenefitsCarouselProps> = (props) => {
-  const width = Dimensions.get('window').width
+  const width = Device.windowWidth
 
   const renderTinyItem = ({ item }) => (
     <CardView style={styles.CardViewContainer}>

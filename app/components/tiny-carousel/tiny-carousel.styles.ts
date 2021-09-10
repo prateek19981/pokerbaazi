@@ -1,13 +1,12 @@
-import { Dimensions, ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 
 import { colors } from '@theme'
-
-const width = Dimensions.get('window').width
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
   CardViewContainer: {
-    width,
+    width: Device.windowWidth,
     alignItems: 'center',
     borderRadius: 8,
   } as ViewStyle,

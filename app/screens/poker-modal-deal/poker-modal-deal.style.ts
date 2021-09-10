@@ -1,6 +1,7 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    width: Dimensions.get('window').width,
+    width: Device.windowWidth,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
     borderColor: colors.palette.black4E

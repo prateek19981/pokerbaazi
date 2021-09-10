@@ -1,14 +1,13 @@
-import { Dimensions, PixelRatio } from 'react-native'
+import { PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
 import { Sentry } from '../services/sentry'
-import { Device as CustomDeviceInfo } from './device'
+import { Device } from './device'
 import RNAdvertisingId from 'react-native-advertising-id'
-import { ExpoConstants } from './expo-contants'
 
 const getScreenSize = (): string => {
   try {
-    const screenHeight = Math.floor(Dimensions.get('screen').height)
-    const screenWidth = Math.floor(Dimensions.get('screen').width)
+    const screenHeight = Math.floor(Device.screenHeight)
+    const screenWidth = Math.floor(Device.screenWidth)
     const actualScreenHeight = Math.floor(screenHeight * PixelRatio.get())
     const actualScreenWidth = Math.floor(screenWidth * PixelRatio.get())
     return `${screenWidth}x${screenHeight} (${actualScreenWidth}x${actualScreenHeight}) (${PixelRatio.get()}x)`
@@ -20,7 +19,7 @@ const getScreenSize = (): string => {
 
 const getDeviceFingerprintId = (): string => {
   try {
-    return CustomDeviceInfo.uniqueId
+    return Device.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
     return "NOT_FOUND"
@@ -29,7 +28,7 @@ const getDeviceFingerprintId = (): string => {
 
 const getDeviceId = (): string => {
   try {
-    return CustomDeviceInfo.uniqueId
+    return Device.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceId: NOT_FOUND`)
     return "NOT_FOUND"
@@ -48,7 +47,7 @@ const getDeviceAdId = async () => {
 
 const getOS = (): string => {
   try {
-    return CustomDeviceInfo.systemName + " " + CustomDeviceInfo.systemVersion
+    return Device.systemName + " " + Device.systemVersion
   } catch (e) {
     Sentry.log(`getOS: NOT_FOUND`)
     return "NOT_FOUND"
@@ -57,7 +56,7 @@ const getOS = (): string => {
 
 const getDeviceModel = (): string => {
   try {
-    return CustomDeviceInfo.model
+    return Device.model
   } catch (e) {
     Sentry.log(`getDeviceModel: NOT_FOUND`)
     return "NOT_FOUND"
@@ -67,7 +66,7 @@ const getDeviceModel = (): string => {
 const getCommonParams = async () => {
   return {
     "device_fingerprint": getDeviceFingerprintId(),
-    "app_type": CustomDeviceInfo.appType,
+    "app_type": Device.appType,
     "screen_size": getScreenSize(),
     "operating_system": getOS(),
     "device_type": "2", // Default for mobile,
