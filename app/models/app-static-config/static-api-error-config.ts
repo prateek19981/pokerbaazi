@@ -169,6 +169,32 @@ export const apiErrorMessages = {
   "422121": {
     "fallbackMessage": "Invalid bank name!",
   },
+  "422025": {
+    "fallbackMessage": 'Either you are in cooldown period or Your request is already pending.',
+  },
+  "422021": {
+    "fallbackMessage": 'Provided values is greater or equal than current values',
+  },
+  "422135": {
+    "fallbackMessage": 'Oh-oh! Insufficient Diamond Balance',
+  },
+  "422136": {
+    "fallbackMessage": 'Powerups exhausted for current week.',
+  },
+  "422133": {
+    "fallbackMessage": 'Nothing to Update.',
+  },
+  '422127': {
+    "fallbackMessage": 'Invalid Gift Card',
+    "codeIsNotAGiftVoucher": "Code is not a gift voucher",
+    "giftVoucherAlreadyUsedMaximumAllowedTimes": "Gift voucher already used maximum allowed times",
+    "youAlreadyHaveTicketToTheTournamentSAssociatedWithThisVoucher": "You already have ticket to the tournament(s) associated with this voucher",
+    "giftVoucherAssociatedWithThisCampaignIsAlreadyRedeemed": "Gift voucher associated with this campaign is already redeemed",
+    "giftCardCanRedeemedByNewUsersOnly": "Gift card can redeemed by new users only",
+    'giftCardCanBeRedeemedAfterMakingMinimum1SuccessfulDeposit': "Gift card can be redeemed after making minimum 1 successful deposit",
+    "alreadyRedeemed": "Gift voucher is already redeemed",
+    "promoCampaignExpired": "Campaign associated with this gift card is Expired"
+  },
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
@@ -227,5 +253,20 @@ export const apiErrorMessages = {
     "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
     "requestOtpFailed": "There was an error in sending OTP. Please try again or contact support",
     "getDetailsFailed": "Failed to fetch details. Please try again",
+    "putResponsibleGamingDataFailed": 'We are unable to process your request at this time. Please try again later.',
+    "postRedeemGiftCardFailed": 'Unable to fetch gift card details. Please try again',
+    "getMyRewardsStoreProductsFailed": 'Fail to fetch store product',
+    "getMyRewardsStoreCategoriesFailed": 'Fail to fetch store category',
+    "postRewardClaimDetailsFailed": 'Fail to claim reward. Please try again',
+    "getMyRewardStatusBenefitDataFailed": 'Fail to fetch status and benefits data',
+    "getMyRewardsHistoryTransactionsFailed": 'Fail to fetch reward history data',
+    "getMyRewardsHistoryCategoriesFailed": 'Fail to fetch history category',
+    "getMyRewardExclusiveBenefitsFailed": 'Fail to fetch exclusive benefits',
+    "postActivatePowerUpsFailed": 'Fail to activate powerups. Please try again',
+    "getMyRewardsAddressFailed": 'Fail to fetch user address',
+    "deleteMyRewardAddressFailed": 'Fail to delete address. Please try again',
+    "putMyRewardAddressFailed": 'Fail to update address',
+    "postMyRewardAddressFailed": 'Fail to Add address.Please try again',
+    "getMyRewardsProductDetailsFailed": 'Fail to fetch product details. Please try again'
   }
 }
