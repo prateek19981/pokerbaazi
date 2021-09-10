@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { KeyboardAvoidingView, LogBox, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { BackHandler, KeyboardAvoidingView, LogBox, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
@@ -20,20 +20,35 @@ const screenId = 'FantasyGameView'
 
 export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = observer(() => {
   const store = useStores()
-
+  const navigation = useNavigation()
+  const webViewRef = useRef(null)
+  const webviewCanGoBack = useRef(false)
   const [loading, setLoading] = useState(true)
 
   const { gameUrl } = store.FantasyGameStore
   const { personalInformation } = store.UserStore
   const { firstName = '' } = personalInformation
 
+  const onHardwareBackPress = () => {
+    if (webviewCanGoBack.current) {
+      const { goBack = () => {} } = webViewRef.current || {}
+      goBack && goBack()
+      return true
+    } else {
+      navigation.goBack()
+      return false
+    }
+  }
+
   useEffect(() => {
     (async () => {
       setLoading(true)
       await store.FantasyGameStore.fetchGameUrl(screenId)
     })()
+    BackHandler.addEventListener('hardwareBackPress', onHardwareBackPress)
     return () => {
       store.FantasyGameStore.clearGameUrl()
+      BackHandler.removeEventListener('hardwareBackPress', onHardwareBackPress)
     }
   }, [])
 
@@ -43,7 +58,10 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     ])
   }, [])
 
-  const navigation = useNavigation()
+  const onNavigationChange = (newNavState) => {
+    const { canGoBack = false } = newNavState
+    webviewCanGoBack.current = canGoBack
+  }
 
   const handleBrowserMessage = (event) => {
     try {
@@ -100,12 +118,14 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
       <ScreenHeader leftComponent={<></>} centerComponent={<></>} barStyle={'light-content'} containerStyle={styles.StatusBarContainer} />
       <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ProgressWebView
+          ref={webViewRef}
           source={{ uri: gameUrl }}
           javaScriptEnabled={true}
           domStorageEnabled={true}
           startInLoadingState={true}
           originWhitelist={['*']}
           onMessage={handleBrowserMessage}
+          onNavigationStateChange={onNavigationChange}
           onLoadEnd={() => setLoading(false) }
         />
       </CustomSafeAreaView>
