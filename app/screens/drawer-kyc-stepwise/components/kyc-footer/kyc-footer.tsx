@@ -10,11 +10,11 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   const navigation = useNavigation()
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'FAQs' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs' })
   }
 
   const goToSupport = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.SUPPORT, title: 'Need Help' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.CHAT_WITH_US, title: 'Helpdesk' })
   }
 
   return (
@@ -23,7 +23,7 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
         <Text style={styles.ButtonText}>View FAQs</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={goToSupport} style={[styles.Button, styles.LeftSpace]}>
-        <Text style={styles.ButtonText}>Need Help ?</Text>
+        <Text style={styles.ButtonText}>Chat with us</Text>
       </TouchableOpacity>
     </View>
   )

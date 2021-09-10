@@ -87,12 +87,12 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
           style={styles.NeedHelp}
           onPress={() => {
             navigation.navigate('BrowserView', {
-              uri: config.STATIC_SCREENS.NEED_HELP,
-              title: 'Need Help?',
+              uri: config.STATIC_SCREENS.CHAT_WITH_US,
+              title: 'Helpdesk',
             })
           }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <Text style={styles.LabelNeedHelp}>Need Help?</Text>
+          <Text style={styles.LabelNeedHelp}>Chat with us</Text>
         </TouchableOpacity>
       </CardView>
     </View>

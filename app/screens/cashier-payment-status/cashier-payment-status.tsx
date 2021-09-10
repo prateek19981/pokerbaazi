@@ -79,11 +79,11 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.NEED_HELP, title: 'FAQs' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs' })
   }
 
   const goToSupport = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.SUPPORT, title: 'Need Help' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.CHAT_WITH_US, title: 'Helpdesk' })
   }
 
   const isRcbExist = !!(rcb + '').trim()
@@ -188,14 +188,14 @@ export const CashierPaymentStatus = observer(() => {
               ) : (
                 <>
                   <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
-                    <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'NEED HELP ?'}</Text>
+                    <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
                   </TouchableOpacity>
                   <View style={{ flexDirection: 'row', marginTop: 15 }}>
                     <TouchableOpacity onPress={goToFaq} style={[styles.LobbyButton, styles.FullFlex]}>
                       <Text style={styles.LobbyButtonText}>View FAQs</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={[styles.LobbyButton, styles.LeftSpace, styles.FullFlex]}>
-                      <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Need Help ?' : 'Cashier'}</Text>
+                      <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Chat with us' : 'Cashier'}</Text>
                     </TouchableOpacity>
                   </View>
                 </>
