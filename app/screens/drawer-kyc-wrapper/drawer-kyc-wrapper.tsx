@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { InteractionManager, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useEffect, useState } from 'react'
 import { LoadProgress, ScreenHeader } from '@components'
@@ -30,19 +30,13 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   const [isLoading, setLoading] = useState(true)
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        if (!aadharDigilockerUrl) {
-          setLoading(true)
-          await getKycRemainingSteps(screenId)
-          await getProfileDetails(screenId, ['personal_info'])
-        }
-        setLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+    (async () => {
+      if (!aadharDigilockerUrl) {
+        setLoading(true)
+        await getKycRemainingSteps(screenId)
+      }
+      setLoading(false)
+    })()
   }, [])
 
   const getKycType = () => {

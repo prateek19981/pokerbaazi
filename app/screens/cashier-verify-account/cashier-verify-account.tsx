@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, useEffect, useState } from 'react'
-import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
@@ -60,22 +60,15 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const [confirmDialogVisible, setConfirmDialogVisible] = useState(false)
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        if (String(personalInformation.mobile).length !== 10) {
-          setIsLoadingProfileDetails(true)
-          await getKycRemainingSteps(screenId)
-          await getProfileDetails(screenId, ['personal_info'])
-          setIsLoadingProfileDetails(false)
-        }
+    (async () => {
+      if (String(personalInformation.mobile).length !== 10) {
+        setIsLoadingProfileDetails(true)
+        await getKycRemainingSteps(screenId)
+        await getProfileDetails(screenId, ['personal_info'])
         setIsLoadingProfileDetails(false)
-      })()
-    })
-
-    return () => {
-      task.cancel()
-    }
-
+      }
+      setIsLoadingProfileDetails(false)
+    })()
   }, [])
 
   useEffect(() => {

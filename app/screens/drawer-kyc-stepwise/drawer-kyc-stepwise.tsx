@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { InteractionManager, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { styles } from './drawer-kyc-stepwise.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
@@ -30,16 +30,13 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsAbsoluteLoading(true)
+    (async () => {
+      setIsAbsoluteLoading(true)
+      if (kycRemainingSteps?.docDetails?.address?.documentStatus === KycDocStatus.SUCCESS) {
         await getProfileDetails(screenId, ['personal_info', 'address_proof', 'account_detail'])
-        setIsAbsoluteLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+      }
+      setIsAbsoluteLoading(false)
+    })()
   }, [])
 
   const onChangeHeader = (headerInfo) => {
