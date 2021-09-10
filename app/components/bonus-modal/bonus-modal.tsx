@@ -75,9 +75,11 @@ export const BonusModal: FunctionComponent = observer(() => {
 
           </View>
         </View>
-        <View style={styles.NoteContainer}>
-          <Text style={styles.NoteBold}>{translate('bonusModal.note')}</Text>
-          <Text style={styles.Note}>{translate('bonusModal.disclaimer')}</Text>
+        <View style={styles.DisclaimerContainer}>
+          <View style={styles.NoteContainer}>
+            <Text style={styles.NoteBold}>{translate('bonusModal.note')}:</Text>
+            <Text numberOfLines={1} style={styles.Note}>{translate('bonusModal.disclaimer')}</Text>
+          </View>
         </View>
         <Button
           title={translate('bonusModal.verifyPan').replace('__DOC__', bonusReleaseDocType)}

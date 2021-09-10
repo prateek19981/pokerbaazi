@@ -13,6 +13,7 @@ import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey } from '../dra
 import { BrowserView } from '../browser-view/browser-view'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
+import { SNACKBAR_STATUS } from '@constants'
 
 const screenId = 'DrawerKycWrapper'
 interface DrawerKycWrapperProps {
@@ -24,6 +25,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   const navigation = useNavigation()
   const { releaseDocument, aadharDigilockerUrl } = props?.route?.params || {}
   const { kycRemainingSteps: kyc, getKycRemainingSteps, getProfileDetails } = store.UserStore
+  const { showSnackbar } = store.ToasterStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
   const [isLoading, setLoading] = useState(true)
 
@@ -86,12 +88,15 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
 
   const onDigiLockerWebViewStateChange = async (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
-    if ([config.AADHAAR_RETURN_URL].includes(currentWebViewUrl)) {
+    if ((currentWebViewUrl || '').includes(config.AADHAAR_RETURN_URL)) {
       setLoading(true)
       const kyc = await getKycRemainingSteps(screenId)
       const status = kyc?.docDetails?.address?.documentStatus
       if (status === KycDocStatus.SUCCESS) {
         navigation.navigate('PanVerifySuccessBonus')
+      } else {
+        showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.aadharVerificationFail' })
+        navigation.goBack()
       }
       setLoading(false)
     }

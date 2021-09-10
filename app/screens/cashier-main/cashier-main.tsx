@@ -417,20 +417,26 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       <>
         <CashierSectionHeader title={translate('cashier.claimYourBonus')}/>
         {
-          pendingBonuses.map((bonusItem, index) =>
-            <CardView style={styles.BonusCardView} key={`${bonusItem.title}-${index}`}>
-              <CashierBalanceItem
-                title={getTitle(bonusItem.bonusType)}
-                actionButtonLabel={translate('cashier.claim')}
-                value={`${bonusItem.amount} ${bonusItem.amountType}`}
-                isRealMoney={false}
-                onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
-                onActionButtonPress={() => onBonusItemClaimPress(bonusItem)}
-                expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
-                note={translate('cashier.panVerificationRequired').replace('__DOC__', (bonusItem.releaseDocument || 'KYC').toUpperCase())}
-              />
-            </CardView>
-          )
+          pendingBonuses.map((bonusItem, index) => {
+            if (bonusItem.amount > 0) {
+              return (
+                <CardView style={styles.BonusCardView} key={`${bonusItem.title}-${index}`}>
+                  <CashierBalanceItem
+                    title={getTitle(bonusItem.bonusType)}
+                    actionButtonLabel={translate('cashier.claim')}
+                    value={`${bonusItem.amount} ${bonusItem.amountType}`}
+                    isRealMoney={false}
+                    onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
+                    onActionButtonPress={() => onBonusItemClaimPress(bonusItem)}
+                    expiryText={translate('cashier.expiryMessage').replace('__DAYS__', bonusItem.expiryDays)}
+                    note={translate('cashier.panVerificationRequired').replace('__DOC__', (bonusItem.releaseDocument || 'KYC').toUpperCase())}
+                  />
+                </CardView>
+              )
+            } else {
+              return null
+            }
+          })
         }
       </>
     )

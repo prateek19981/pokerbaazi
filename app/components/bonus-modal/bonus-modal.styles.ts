@@ -93,6 +93,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 25,
   } as TextStyle,
 
+  DisclaimerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center'
+  } as ViewStyle,
+
   NoteContainer: {
     flexDirection: 'row',
     paddingHorizontal: 5,
@@ -102,7 +107,6 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 2,
     borderLeftColor: colors.palette.goldFB,
     borderRadius: 2,
-    marginHorizontal: 10,
     alignItems: 'center',
     paddingVertical: 5,
   } as ViewStyle,
@@ -118,5 +122,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.greyD4D,
+    marginRight: 15
   } as TextStyle
 })

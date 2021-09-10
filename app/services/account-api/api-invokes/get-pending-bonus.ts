@@ -16,7 +16,7 @@ export class GetPendingBonus implements BaseApiHandler {
 
     const pendingBonuses = data?.map((bonusItem) => {
 
-      if (bonusItem.bonus_type === 'signup' && bonusItem.benefits) {
+      if (bonusItem.bonus_type === 'signup' && bonusItem.benefits && bonusItem.benefits.amount > 0) {
         showBonusModal = !!bonusItem.days_left
         signUpBonusAmount = bonusItem.benefits.amount || 0
         signUpBonusType = bonusItem.benefits.balance_type || ''

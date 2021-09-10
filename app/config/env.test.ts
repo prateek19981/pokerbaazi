@@ -84,5 +84,5 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test',
 
   // Aadhaar Digilocker return url
-  AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com/home/kyc',
+  AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 }

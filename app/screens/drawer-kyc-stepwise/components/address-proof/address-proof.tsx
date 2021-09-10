@@ -197,7 +197,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onDigiLockerWebViewStateChange = async (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
-    if ([config.AADHAAR_RETURN_URL].includes(currentWebViewUrl)) {
+    if ((currentWebViewUrl || '').includes(config.AADHAAR_RETURN_URL)) {
       navigation.goBack()
       setIsHoverLoading(true)
       await onSuccess()

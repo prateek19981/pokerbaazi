@@ -261,7 +261,8 @@
     "panNudgeMsg": "Hey __REFERRED_NAME__, __REFERRER__ is reminding you to complete your Pan Verification so you can enjoy an instant 100 RCB bonus! Claim now!",
     "slabOneNudgeMsg": "Enjoying the PokerBaazi experience? __REFERRER__ thinks you can unlock your true poker potential by playing more! Level up your poker experience with cash tables around the clock.",
     "slabTwoNudgeMsg": "__REFERRER__ thinks you're doing great on PokerBaazi and it’s time to step up your game! Explore game variants like Texas Hold’em and Pot Limit Omaha to expand your game and earnings!",
-    "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level."
+    "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level.",
+    "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time"
   },
 
   "authApi": {
@@ -629,7 +630,7 @@
     "willBeCredited": "will be credited to your account on completion of your __DOC__ Verification",
     "neverShow": "Don't show this again",
     "note": "Note",
-    "disclaimer": "PokerBaazi never shares your personal details with any third party."
+    "disclaimer": "We never share your personal details with any third party"
   },
   "cashier": {
     "title": "Cashier",
