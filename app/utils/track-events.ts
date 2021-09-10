@@ -258,11 +258,11 @@ export const initBranch = async (navigation, isLoggedIn) => {
       return
     }
 
-    if (!_params['+clicked_branch_link']) {
-      // Indicates initialization success and some other conditions.
-      // No link was opened.
-      return
-    }
+    // if (!_params['+clicked_branch_link']) {
+    //   // Indicates initialization success and some other conditions.
+    //   // No link was opened.
+    //   return
+    // }
 
     // A Branch link was opened.
     // Route link based on data in params, e.g.
