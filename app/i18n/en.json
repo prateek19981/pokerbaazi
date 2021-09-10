@@ -278,7 +278,8 @@
     "rafInviteAndEarn": "raf_invite_and_earn",
     "rafMoreOptions": "raf_more_options",
     "rafWhatsapp": "raf_whatsapp",
-    "rafCodeCopy": "raf_code_copy"
+    "rafCodeCopy": "raf_code_copy",
+    "fantasyClick": "fantasy_click"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

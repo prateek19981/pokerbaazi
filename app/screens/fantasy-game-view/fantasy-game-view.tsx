@@ -5,13 +5,14 @@ import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
 
 import { CustomSafeAreaView, LottieView, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { Device, trackEventCleverTap } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
 
 import { styles } from './fantasy-game-view.styles'
+import { translate } from '@translate'
 
 interface FantasyGameViewProps {
   route?: any
@@ -42,6 +43,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
 
   useEffect(() => {
     (async () => {
+      trackEventCleverTap(translate('trackingEventNames.fantasyClick'), store.AuthStore.userNickname, store.AuthStore.userId)
       setLoading(true)
       await store.FantasyGameStore.fetchGameUrl(screenId)
     })()
