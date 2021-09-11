@@ -39,22 +39,22 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
     )
   }
 
-  const renderPANVerifyStage = PAN => {
+  const renderDOCVerifyStage = DOC => {
     return (
       <View
-        key={PAN.title}
-        style={PAN.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage}
+        key={DOC.title}
+        style={DOC.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage}
       >
-        <Text style={styles.FriendReferralInfoHeading}>Pan Verification Sign Up Bonus</Text>
+        <Text style={styles.FriendReferralInfoHeading}>{DOC.releaseMethod === 'aadhaar' ? 'Aadhaar Verification' : 'PAN Verification Sign Up Bonus'}</Text>
         <View style={styles.RowCentered}>
-          {PAN.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
+          {DOC.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
           <CustomImage source={images['image_money']} style={{ width: 12, height: 12 }} />
           <Text style={styles.PANMissedText}>
             {' '}
-            {PAN.earned} {PAN.coinType}
+            {DOC.earned} {DOC.coinType}
           </Text>
         </View>
-        {PAN.status === 'active' && (
+        {DOC.status === 'active' && (
           <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(PAN.title, item.name)}>
             <Text style={styles.NudgeButtonText}>Poke Friend</Text>
           </TouchableOpacity>
@@ -119,7 +119,7 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
     <View style={styles.FriendReferralInfoBlock}>
       {data.map(i => {
         if (i.key === 'registration') {
-          return renderPANVerifyStage(i)
+          return renderDOCVerifyStage(i)
         } else {
           return (
             <View

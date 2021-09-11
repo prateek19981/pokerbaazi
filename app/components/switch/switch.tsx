@@ -16,6 +16,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     inActiveTrackColor = colors.palette.grey3C,
     thumbStyle,
     style,
+    hitSlop = { top: 0, left: 0, right: 0, bottom: 0 }
   } = props
 
   const switchRef = useRef<TouchableOpacity>(null)
@@ -66,6 +67,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
       onPress={onPress}
       activeOpacity={1}
       disabled={disabled}
+      hitSlop={hitSlop}
     >
       <View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle]} />
     </TouchableOpacity>

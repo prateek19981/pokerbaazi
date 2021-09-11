@@ -28,6 +28,7 @@ export class GetReferralList implements BaseApiHandler {
     const { data = [] } = response
     // TODO - remove below after confirming response
     const _data = data.list ? data.list : data
+
     // const data = [
     //   {
     //     "referral_name": "rocky",
@@ -132,12 +133,12 @@ export class GetReferralList implements BaseApiHandler {
     // ]
 
     // @ts-ignore
-    const getStageStatus = (totalCoins, slabStart, slabEnd, panStatus) => {
-      if (totalCoins === 0 && slabStart === 0 && (panStatus === 'completed' || panStatus === 'missed')) {
+    const getStageStatus = (totalCoins, slabStart, slabEnd, docStatus) => {
+      if (totalCoins === 0 && slabStart === 0 && (docStatus === 'completed' || docStatus === 'missed')) {
         return 'active'
       } else if (totalCoins >= slabEnd) {
         return 'completed'
-      } else if ((totalCoins + 1 < slabStart) || (totalCoins === 0 && slabStart === 0 && panStatus === 'pending')) {
+      } else if ((totalCoins + 1 < slabStart) || (totalCoins === 0 && slabStart === 0 && docStatus === 'pending')) {
         return 'inactive'
       } else if (
         ((slabStart !== 0 && totalCoins + 1 >= slabStart) || (slabStart === 0 && totalCoins > slabStart)) &&
@@ -148,19 +149,19 @@ export class GetReferralList implements BaseApiHandler {
     }
 
     // @ts-ignore
-    const getPanStatus = (panStatus, txnStatus, totalCoins) => {
-      if (totalCoins === 0 && panStatus === 'pending' && txnStatus === 'pending') {
+    const getDocStatus = (docStatus, txnStatus, totalCoins) => {
+      if (totalCoins === 0 && docStatus === 'pending' && txnStatus === 'pending') {
         return 'active'
-      } else if (panStatus === 'pending' && txnStatus === 'pending') {
+      } else if (docStatus === 'pending' && txnStatus === 'pending') {
         return 'pending'
-      } else if (panStatus === 'approved' && txnStatus === 'pending') {
+      } else if (docStatus === 'approved' && txnStatus === 'pending') {
         return 'missed'
-      } else if (panStatus === 'approved' && txnStatus === 'success') {
+      } else if (docStatus === 'approved' && txnStatus === 'success') {
         return 'completed'
       }
     }
 
-    const getStagesBreakup = (data, panStatus) => {
+    const getStagesBreakup = (data, docStatus) => {
       const arr = []
       data.forEach(item => {
         if (item.activity_key === 'rakeback') {
@@ -171,7 +172,7 @@ export class GetReferralList implements BaseApiHandler {
               totalCoins: item.total_coins,
               title: `Coin Slab ${i.slab_no}`,
               slabRange: `${i.slab_start}${i.slab_end ? ` - ${i.slab_end}` : ' and above'}`,
-              status: getStageStatus(item.total_coins, i.slab_start, i.slab_end, panStatus),
+              status: getStageStatus(item.total_coins, i.slab_start, i.slab_end, docStatus),
               rakebackEarned: i.rakeback_earned,
               expectedEarnings: i.expected_earnings,
             })
@@ -184,7 +185,8 @@ export class GetReferralList implements BaseApiHandler {
             title: 'PAN Verification',
             earned: item.bonus_earned,
             coinType: 'RCB',
-            status: panStatus,
+            status: docStatus,
+            releaseMethod: item.realeased_method
           })
         }
       })
@@ -193,13 +195,13 @@ export class GetReferralList implements BaseApiHandler {
 
     const referralList = _data?.map(item => {
       const _totalCoins = item.bonus_breakup.filter(i => i.activity_key === 'rakeback')[0].total_coins
-      const panTxn = item.bonus_breakup.filter(i => i.activity_key === 'registration')[0].txn_status
-      const panStatus = getPanStatus(item.pan_status, panTxn, _totalCoins)
+      const docTxn = item.bonus_breakup.filter(i => i.activity_key === 'registration')[0].txn_status
+      const docStatus = getDocStatus(item.doc_status, docTxn, _totalCoins)
       return {
         referralName: item.referral_name,
         mobile: item.mobile,
         totalBonusEarned: item.total_bonus_earned,
-        stages: getStagesBreakup(item.bonus_breakup, panStatus),
+        stages: getStagesBreakup(item.bonus_breakup, docStatus),
         registrationDate: item.reg_date,
         totalCoins: _totalCoins
       }

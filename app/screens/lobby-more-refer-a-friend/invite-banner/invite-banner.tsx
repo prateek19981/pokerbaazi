@@ -16,6 +16,13 @@ interface InviteBannerProps {
   onShare: () => void
 }
 
+const HIT_SLOP = {
+  top: 12,
+  bottom: 12,
+  right: 12,
+  left: 12
+}
+
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer((props) => {
   const { onShare } = props
   const store = useStores()
@@ -141,6 +148,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
               activeTrackColor={'#19bcd4'}
               style={styles.Switch}
               thumbStyle={styles.SwitchThumb}
+              hitSlop={HIT_SLOP}
             />
             <Text style={styles.HindiText}> हिंदी में शेयर करें</Text>
           </View>

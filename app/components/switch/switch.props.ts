@@ -1,5 +1,12 @@
 import { StyleProp, ViewStyle } from 'react-native'
 
+interface HitSlopInterface{
+  top: number,
+  bottom: number,
+  left: number,
+  right: number
+}
+
 export interface SwitchProps {
   /**
    The value of the switch. If true the switch will be turned on.
@@ -43,4 +50,9 @@ export interface SwitchProps {
    * Style of the container.
    */
   style?: StyleProp<ViewStyle>
+
+  /**
+   * Hit Slop of Touchable
+   */
+  hitSlop?: HitSlopInterface
 }

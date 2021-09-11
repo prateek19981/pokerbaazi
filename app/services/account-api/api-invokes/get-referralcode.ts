@@ -29,7 +29,7 @@ export class GetReferralCode implements BaseApiHandler {
       invitationsLeft: data.invitations_left,
       bonusLeft: data.bonus_left,
       bonusEarned: data.bonus_earned,
-      bonusBreakup: data.bonus_breakup.filter(i => i.activity_key !== 'recurrence_deposit').map(item => ({
+      bonusBreakup: data.bonus_breakup.filter(i => i.activity_key !== 'recurrence_deposit' && i.activity_key !== 'first_time_deposit').map(item => ({
         activityKey: item.activity_key,
         activityDesc: item.activity_desc,
         bonusEarned: item.bonus_earned,

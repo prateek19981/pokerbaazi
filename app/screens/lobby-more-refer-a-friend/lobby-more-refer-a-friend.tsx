@@ -25,7 +25,7 @@ import { Sentry } from '@services'
 import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
 import { base64OthersHindi, base64Others } from './assets'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 const screenId = 'Invite And Earn'
 
@@ -46,6 +46,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const [isRAFLoader, setIsRAFLoader] = useState(false)
   const [isRefreshing, setRefreshing] = useState(false)
   const timerRef = useRef(null)
+  const navigation = useNavigation()
 
   useEffect(() => {
     (async () => {
@@ -199,6 +200,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     </View>
   )
 
+  const onBackButtonPress = () => {
+    if (activeTab === 'ReferAndEarn') {
+      navigation.goBack()
+    } else {
+      setActiveTab('ReferAndEarn')
+    }
+  }
+
   function renderTabComponents() {
     return Object.keys(tabs).map((item, index) => {
       return renderTabsComp({ item, index })
@@ -208,7 +217,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const sendEmail = () => Linking.openURL('mailto:support@pokerbaazi.com')
   return (
     <>
-      <ScreenHeader title={'Invite & Earn'} />
+      <ScreenHeader title={'Invite & Earn'} onBackButtonPress={onBackButtonPress} />
       {isLoading ? (
         <LoadProgress visible={true} />
       ) : (

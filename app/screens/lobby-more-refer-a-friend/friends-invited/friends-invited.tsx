@@ -70,7 +70,6 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     try {
       await Share.share({
         message: NUDGE_MESSAGE[title].replace('__REFERRED_NAME__', referredName).replace('__REFERRER__', referrerName),
-        title: title,
       })
     } catch (error) {
     }
