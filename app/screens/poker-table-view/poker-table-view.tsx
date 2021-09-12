@@ -32,7 +32,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const gameState = useGameState(table.roomId)
   const prevRoomId = useRef<number>(null)
 
-  const points = useGamePoints(table)
+  const points = useGamePoints()
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
@@ -232,7 +232,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         // points.shiftSeats(shiftSeatId, 0, 0)
         points.shiftSeats(0, 0)
 
-        // Pre-animate every varibale with zero duration.
+        // Pre-animate every variable with zero duration.
         // This helps to avoid delay before first animation.
         points.shiftPoint(0, points.timing[0])
         points.shiftPoint(0, points.winner[0])

@@ -60,7 +60,7 @@
     "react-native/no-raw-text": 0,
     "react-hooks/exhaustive-deps": 0,
     "react/display-name": 0,
-    "react-native/no-inline-styles": 0,
+    "react-native/no-inline-styles": 1,
     "react-native/sort-styles": 0,
     "space-before-function-paren": 0,
     "@typescript-eslint/ban-ts-ignore": 0,

@@ -175,7 +175,7 @@ const getLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) => 
   }
   else {
     // IMPORTANT: These values were precisely picked according to https://moonshinetechnology.atlassian.net/browse/PB-1097
-    // Do not change unless ageed with Avneet.
+    // Do not change unless agreed with Avneet.
     layout = {
       2: [halfPoint, 0],
       3: [halfPoint, Math.ceil(l - 155 * pointsFactor), Math.floor(155 * pointsFactor)],
