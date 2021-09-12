@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   MainContainer: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
@@ -93,11 +93,37 @@ export const styles = StyleSheet.create({
 
   ModalStyle: { bottom: 0 },
 
-  BottomTileThumbnail: { height: 70, width: 70 } as ViewStyle,
-  BottomTileTextContainer: { flex: 1, paddingHorizontal: 18 } as ViewStyle,
-  BottomTileTitle: { fontSize: 10, lineHeight: 12 } as TextStyle,
-  BottomTileDescription: { fontSize: 14, lineHeight: 16 } as TextStyle,
-  BottomTileIcon: { marginRight: 20 } as ViewStyle,
-  TileListingScroll: { paddingHorizontal: 25 } as ViewStyle
+  BottomTileThumbnail: {
+    height: 70,
+    width: 70
+  } as ViewStyle,
+
+  BottomTileTextContainer: {
+    flex: 1,
+    paddingHorizontal: 18
+  } as ViewStyle,
+
+  BottomTileTitle: {
+    fontSize: 10,
+    lineHeight: 12
+  } as TextStyle,
+
+  BottomTileDescription: {
+    fontSize: 14,
+    lineHeight: 16
+  } as TextStyle,
+
+  BottomTileIcon: {
+    marginRight: 20,
+    transform: [{ rotate: '-180deg' }]
+  } as ViewStyle,
+
+  TileListingScroll: {
+    paddingHorizontal: 25
+  } as ViewStyle,
+
+  PromotionCard: {
+    marginVertical: 34
+  } as ViewStyle
 
 })

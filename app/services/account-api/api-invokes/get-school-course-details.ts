@@ -30,7 +30,7 @@ export class GetSchoolCourseDetails implements BaseApiHandler {
       course: []
     }
     if (typeof response !== 'string') {
-      responseObj.course = response.data[0]
+      responseObj.course = response.data[0] || []
     }
     return responseObj
   }

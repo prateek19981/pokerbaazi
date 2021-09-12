@@ -5,7 +5,9 @@ export interface PokerSchoolFeedsCardProps {
   broadcastTime?: string,
   title?: string,
   tag?: string,
-  status?: string,
+  isActive?: boolean,
   time?: string,
   isDisable?: boolean
+  proficiency?: string,
+  language?: string,
 }

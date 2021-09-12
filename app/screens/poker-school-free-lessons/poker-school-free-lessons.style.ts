@@ -23,4 +23,9 @@ export const styles = StyleSheet.create({
   EmptyStateMessage: {
     flex: 1
   } as ViewStyle,
+
+  PromotionalCard: {
+    marginBottom: 29,
+    marginTop: 34
+  } as ViewStyle,
 })

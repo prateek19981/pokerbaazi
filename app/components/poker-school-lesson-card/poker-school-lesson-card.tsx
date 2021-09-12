@@ -15,6 +15,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
     lessonTitle,
     lessonNumber,
     duration,
+    videoStatus
   } = props
 
   return (
@@ -25,6 +26,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
         <Text numberOfLines={2} style={styles.LessonTitle}>{lessonTitle}</Text>
         <Text style={styles.LessonNumber}>{lessonNumber}</Text>
         <Text style={styles.Duration}>{duration}</Text>
+        <Text>{videoStatus}</Text>
       </View>
 
     </TouchableOpacity>

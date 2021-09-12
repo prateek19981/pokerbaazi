@@ -14,6 +14,7 @@ export const PokerSchoolHomeModel = types
     homeScreenFreeLessons: [],
     homeScreenQuizzes: [],
     homeScreenBanners: [],
+    homeScreenFeeds: [],
     totalRecords: 0,
     isUserDetailLoading: true,
   }))
@@ -23,6 +24,8 @@ export const PokerSchoolHomeModel = types
         .forEach(sectionKey => {
           if (sectionKey === 'LiveStream') {
             self.homeScreenLiveStream = sectionObj[sectionKey].data || []
+          } else if (sectionKey === 'Feeds') {
+            self.homeScreenFeeds = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'courses') {
             self.homeScreenCourses = sectionObj[sectionKey].data || []
           } else if (sectionKey === 'FreeLesson') {

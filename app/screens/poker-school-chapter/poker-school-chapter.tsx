@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, View, Text, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -23,16 +23,14 @@ const screenId = 'PokerSchoolChapter'
 export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observer(({ route }) => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
-
-  const chapterId = route.params.chapterId
-
+  const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
   const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchChapterDetails(screenId, chapterId)
+      await fetchChapterDetails(screenId, chapterIdRef.chapterId)
       setIsLoading(false)
     })()
   }, [])
@@ -66,4 +64,4 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
     </View>
 
   )
-})
+},)

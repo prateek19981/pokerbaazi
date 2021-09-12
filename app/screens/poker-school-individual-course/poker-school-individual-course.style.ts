@@ -14,38 +14,63 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: { paddingHorizontal: 25, marginTop: 20 } as ViewStyle,
+  Container: { paddingHorizontal: 25, marginTop: 20, marginBottom: 16 } as ViewStyle,
 
   TagContainer: { flexDirection: 'row', justifyContent: 'space-between' },
   Tag: {
-    fontSize: 10,
-    lineHeight: 20,
-    backgroundColor: colors.palette.greyE1E,
-    paddingHorizontal: 8,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 1,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 3.84,
+    shadowOpacity: 0.25,
+    shadowRadius: 2,
     elevation: 4.5,
+    backgroundColor: colors.palette.greyE1E,
+    borderRadius: 2,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginRight: 12,
+    lineHeight: 20,
+    fontSize: 10,
+    color: colors.palette.grey41,
+    fontWeight: '400',
   } as TextStyle,
 
-  IndividualContainer: { flex: 1 },
+  IndividualContainer: {
+    flex: 1
+  } as ViewStyle,
 
-  Title: { fontSize: 16, fontFamily: fonts.medium, marginTop: 16 } as TextStyle,
+  Title: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    marginTop: 16,
+    lineHeight: 20,
+    fontWeight: '500',
+    color: colors.palette.grey41
+  } as TextStyle,
+
   DescriptionTitle: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
+    fontWeight: '500',
     opacity: 0.5,
     fontSize: 12,
     lineHeight: 20,
     marginTop: 24,
     color: colors.palette.grey41,
-  },
+  } as ViewStyle,
 
-  ToggleText: { lineHeight: 20, fontSize: 12, color: colors.palette.blue28 } as TextStyle,
+  ToggleText: {
+    lineHeight: 20,
+    fontSize: 12,
+    color: colors.palette.blue28
+  } as TextStyle,
 
-  ChapterContains: { fontSize: 12, lineHeight: 20, color: colors.palette.grey41, opacity: 0.5, marginTop: 8 } as TextStyle,
+  ChapterContains: {
+    fontSize: 12,
+    lineHeight: 20,
+    color: colors.palette.grey41,
+    opacity: 0.5,
+  } as TextStyle,
 
   ContentContainer: {
     flexDirection: 'row',
@@ -54,7 +79,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 4,
   } as ViewStyle,
 
-  ContainingText: { fontSize: 12, lineHeight: 24, color: colors.palette.grey41, marginTop: 10 } as TextStyle,
+  ContainingText: {
+    fontSize: 12,
+    lineHeight: 24,
+    opacity: 0.5,
+    color: colors.palette.grey41,
+    marginTop: 10
+  } as TextStyle,
 
   ChapterHeader: {
     fontSize: 12,
@@ -85,18 +116,34 @@ export const styles = StyleSheet.create({
   BackgroundVideo: {
     height: 300,
     flex: 1,
-  },
+  } as ViewStyle,
 
-  BlankView: { flex: 1 },
+  BlankView: {
+    flex: 1
+  } as ViewStyle,
 
-  ChapterContainer: { paddingBottom: 24 },
+  ChapterContainer: {
+    paddingBottom: 24
+  } as ViewStyle,
 
-  DescriptionText: { lineHeight: 20, fontSize: 12 } as TextStyle,
+  DescriptionText: {
+    lineHeight: 20,
+    fontSize: 12,
+    color: colors.palette.grey41,
+    fontWeight: '400',
+  } as TextStyle,
 
-  PlayIcon: { marginRight: 10 } as ViewStyle,
+  PlayIcon: {
+    marginRight: 10
+  } as ViewStyle,
 
   EmptyStateMessage: {
     flex: 1
+  } as ViewStyle,
+
+  PromotionalCard: {
+    marginBottom: 29,
+    marginTop: 34
   } as ViewStyle,
 
 })

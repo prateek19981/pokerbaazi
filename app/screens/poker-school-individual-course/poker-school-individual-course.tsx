@@ -104,12 +104,13 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               <Text numberOfLines={2}
                 lineBreakMode={'tail'}
                 style={styles.Title}>{individualCourseDetail.name}</Text>
-              <Text style={styles.DescriptionTitle}>DESCRIPTION</Text>
+
+              <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
               <Text onTextLayout={onTextLayout}
                 numberOfLines={numLines}
                 style={styles.DescriptionText}
                 ellipsizeMode='tail'>
-                {individualCourseDetail.description}
+                {individualCourseDetail?.description}
               </Text>
               {showMoreButton ? (
                 <Text onPress={toggleTextShown} style={styles.ToggleText}>
@@ -118,21 +119,20 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               ) : null}
             </View>
             <ScrollView style={styles.Scroll}>
-              <Text style={styles.ChapterContains}>What You’ll
-                Get</Text>
+              <Text style={styles.ChapterContains}>{translate('pokerSchoolStatic.whatGet')}</Text>
               <View style={styles.ContentContainer}>
                 <View style={{ alignItems: 'center' }}>
                   <ChapterIcon size={22} />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} Chapter</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} {translate('pokerSchoolStatic.chapter')}</Text>
                 </View>
 
                 <View style={{ alignItems: 'center' }}>
                   <Video />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} Videos</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} {translate('pokerSchoolStatic.video')}</Text>
                 </View>
                 <View style={{ alignItems: 'center' }}>
                   <QuizIcon />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} Quizzes</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
                 </View>
               </View>
               <Button title={'WATCH NOW'}
@@ -143,7 +143,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               {
                 individualCourseDetail.chapter?.length
                   ? <View>
-                    <Text style={styles.ChapterHeader}>Chapters</Text>
+                    <Text style={styles.ChapterHeader}>{translate('pokerSchoolStatic.chapter').toUpperCase()}</Text>
                     <View style={styles.ChapterContainer}>
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {
@@ -163,7 +163,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   : null
               }
               {homeScreenBanners.length
-                ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+                ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
             </ScrollView>
           </View> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

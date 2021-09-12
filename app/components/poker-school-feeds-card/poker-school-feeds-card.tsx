@@ -14,9 +14,11 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     broadcastTime,
     title,
     tag,
-    status = '',
+    isActive = false,
     time,
-    isDisable = true
+    isDisable = true,
+    proficiency,
+    language
   } = props
 
   return (
@@ -25,15 +27,19 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
         <CustomImageBackground
           style={styles.BGImage}
           resizeMode={'cover'}
-          source={thumbnailSource}
+          source={{ uri: thumbnailSource }}
         >
           <View style={styles.DetailContainer}>
-            <View>
-              <Text style={{ color: colors.palette.white }}>{broadcastDate}</Text>
-              <Text style={{ color: colors.palette.white }}>{broadcastTime}</Text>
+            <View>{
+              !isActive && <>
+                <Text style={{ color: colors.palette.white }}>{broadcastDate}</Text>
+                <Text style={{ color: colors.palette.white }}>{broadcastTime}</Text>
+              </>
+            }
+
             </View>
             <>
-              {(status === 'live' || status === 'complete') ? (<Text style={styles.LiveText}>{status === 'live' ? 'Live' : `${time}`}</Text>) : (<Button
+              {isActive ? (<Text style={styles.LiveText}>{isActive ? 'Live' : `${time}`}</Text>) : (<Button
                 title='Set Remainder'
                 type='outline'
                 buttonStyle={styles.RemainderButton}
@@ -51,8 +57,11 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
         </CustomImageBackground>
       </TouchableOpacity>
       <View style={styles.TitleContainer}>
-        <Text style={styles.Title}>{title}</Text>
-        <Text style={styles.Tag}>{tag}</Text>
+        <View style={styles.TagContainer}>
+          <Text style={styles.Tag}>{proficiency}</Text>
+          <Text style={styles.Tag}>{language}</Text>
+        </View>
+        <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
       </View>
     </View>
   )

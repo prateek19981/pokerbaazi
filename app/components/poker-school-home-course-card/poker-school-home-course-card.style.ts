@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ProficiencyTag: {
+    fontWeight: '400',
     fontSize: 10,
     lineHeight: 15,
     backgroundColor: colors.palette.white,
@@ -21,11 +22,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 3,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 1,
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
+    borderRadius: 2,
+    color: colors.palette.grey41,
   } as TextStyle,
 
   FD: { flexDirection: 'row' },
@@ -33,51 +36,55 @@ export const styles = StyleSheet.create({
   FX: { flex: 1 },
 
   Title: {
+    fontWeight: '500',
     fontSize: 14,
     lineHeight: 20,
     flex: 1,
-    marginTop: 15
+    marginTop: 15,
   } as TextStyle,
 
   QuizCountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10
+    marginTop: 10,
   } as ViewStyle,
 
   QuizCount: {
     fontSize: 12,
     lineHeight: 20,
-    marginLeft: 14
+    marginLeft: 14,
+    color: colors.palette.grey41,
   } as TextStyle,
 
   LanguageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4
+    marginTop: 4,
   } as ViewStyle,
 
   Thumbnail: {
-    flex: 1,
-    resizeMode: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    resizeMode: 'contain',
     width: 244,
     height: 128,
     marginTop: 12,
-    borderRadius: 4
   } as ImageStyle,
 
   BottomLineOne: {
     backgroundColor: colors.palette.greyE1E,
     height: 4,
     marginHorizontal: 10,
-    marginTop: 2
+    marginTop: 2,
   } as ViewStyle,
 
   BottomLineTwo: {
     backgroundColor: colors.palette.greyE1E,
     height: 4,
     marginHorizontal: 20,
-    marginTop: 2
-  } as ViewStyle
+    marginTop: 2,
+  } as ViewStyle,
+
+  BackGroundImage: { borderRadius: 4 } as ImageStyle,
 
 })

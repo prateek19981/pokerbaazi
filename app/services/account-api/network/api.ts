@@ -103,6 +103,7 @@ import { GetSchoolChapterDetails } from '../api-invokes/get-school-chapter-detai
 import { GetPokerSchoolFreeQuizzes } from '../api-invokes/get-poker-school-free-quiz'
 import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
+import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapter-quiz'
 
 /**
  * Manages all requests to the API.
@@ -776,6 +777,13 @@ export class Api {
    */
   static async getPokerSchoolQuiz(params) {
     return new GetPokerSchoolQuiz().invoke(params)
+  }
+
+  /**
+   * Get chapter quiz
+   */
+  static async getPokerSchoolChapterQuiz(params) {
+    return new GetPokerSchoolChapterQuiz().invoke(params)
   }
 
   /**

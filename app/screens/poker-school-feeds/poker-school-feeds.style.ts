@@ -15,10 +15,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Filter: {
-    paddingVertical: 15
-  },
+    paddingVertical: 15,
+  } as ViewStyle,
 
-  MH: { marginHorizontal: 25 },
+  MH: {
+    marginHorizontal: 25,
+  } as ViewStyle,
 
   Description: {
     flex: 1,
@@ -28,19 +30,27 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  DescriptionContainer: { marginTop: 20, marginLeft: 15, width: 289 } as ViewStyle,
+  DescriptionContainer: {
+    marginTop: 20,
+    marginLeft: 15,
+    width: 289,
+  } as ViewStyle,
 
   ViewsText: {
     fontSize: 11,
     lineHeight: 18,
-    color: colors.palette.grey999
+    color: colors.palette.grey999,
   } as TextStyle,
 
-  IframeContainer: { backgroundColor: colors.palette.black00 } as ViewStyle,
+  IframeContainer: {
+    backgroundColor: colors.palette.black00,
+  } as ViewStyle,
 
-  MarginDot: { marginHorizontal: 5 } as ViewStyle,
+  MarginDot: {
+    marginHorizontal: 5,
+  } as ViewStyle,
 
   EmptyStateMessage: {
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 })

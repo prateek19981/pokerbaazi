@@ -111,6 +111,7 @@ export const API_PATH = {
 
   /* Poker school api endpoint */
   RETRIEVE_QUIZ: '/freequizzes',
+  RETRIEVE_CHAPTER_QUIZ: '/chapters/quizzes',
   RETRIEVE_FREE_QUIZ: '/freequiz',
   SCHOOL_COURSE_DETAILS: '/courses/chapters',
   RETRIEVE_SCHOOL_DATA: '/userprogress',

@@ -17,6 +17,7 @@ interface PokerSchoolScoresProps {
     params: {
       quizId: string,
       goBackRoute: string
+      quizType?: string
     }
   }
 }
@@ -31,16 +32,16 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const [isLoading, setIsLoading] = useState(true)
   const [isNextLoading, setIsNextLoading] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
-
   const quizIdRef = useRef({ quizId: props.route.params?.quizId }).current
   const goBackRoute = props.route.params?.goBackRoute
+  const quizTypeRef = useRef({ quizType: props.route.params?.quizType }).current
 
   const { questionnaireScore, questionnaireData, totalQuestions, activeList, nextItem, userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   const fetchData = async (quizId) => {
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId)
+      await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizTypeRef.quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
     }
     store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
@@ -109,6 +110,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     navigation.navigate('PokerSchoolQuestionnaire',
       {
         quizId: quizIdRef.quizId,
+        quizType: quizTypeRef.quizType,
         goBackRoute
       })
   }

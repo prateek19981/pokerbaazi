@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
@@ -18,7 +18,7 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
 
   const store = useStores()
   const navigation = useNavigation()
-  const { videos, chapterDetails } = store.PokerSchoolStore.Courses
+  const { videoProgress, videos, chapterDetails, getVideoProgress, } = store.PokerSchoolStore.Courses
 
   const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
     id: item.id,
@@ -40,12 +40,16 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
   return (
     <View style={styles.Container}>
       <ScrollView alwaysBounceVertical={true}>
-        {videos.length ? videos.map((item, index) => <PokerSchoolLessonCard key={index}
-          lessonTitle={item.description}
-          lessonNumber={item.title}
-          duration={item.duration}
-          source={{ uri: item.thumbnail }}
-          onPress={() => onPress(item)} />) : <View style={styles.EmptyStateMessage}>{listEmptyComponent()}</View>
+        {videos.length ? videos.map((item, index) => {
+          return <PokerSchoolLessonCard key={index}
+            lessonTitle={item.description}
+            lessonNumber={item.title}
+            duration={item.duration}
+            source={{ uri: item.thumbnail }}
+            videoStatus={store.PokerSchoolStore.Courses.getVideoStatus(item.id)}
+            onPress={() => onPress(item)} />
+        }
+        ) : <View style={styles.EmptyStateMessage}>{listEmptyComponent()}</View>
         }
       </ScrollView>
     </View>

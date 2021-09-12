@@ -47,14 +47,31 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Title: {
+    marginTop: 12,
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: fonts.bold
+    fontFamily: fonts.regular,
+    fontWeight: '600',
+    color: colors.palette.black06
   } as TextStyle,
 
   Tag: {
-    fontSize: 12,
-    lineHeight: 20,
-    fontFamily: fonts.light
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 2,
+    elevation: 4.5,
+    backgroundColor: colors.palette.greyE1E,
+    borderRadius: 2,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginRight: 12,
+    lineHeight: 15,
+    fontSize: 10,
+    color: colors.palette.grey41,
   } as TextStyle,
+
+  TagContainer: { flexDirection: 'row' }
 })

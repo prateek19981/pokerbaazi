@@ -13,7 +13,7 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
 
   const { onPress, item } = props
 
-  return <CustomSafeAreaView edges={Device.isIOS ? ['bottom'] : []}>
+  return <View>
     <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
       <View style={styles.ContentContainer}>
         <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} />
@@ -21,5 +21,5 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
       </View>
       <Icon name={'table-arrow-down'} style={styles.ArrowIcon} />
     </TouchableOpacity>
-  </CustomSafeAreaView>
+  </View>
 }

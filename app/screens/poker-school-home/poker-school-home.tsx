@@ -3,8 +3,22 @@ import { View, ScrollView, Alert, FlatList } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Carousel, GenericErrorLottie, LoadProgress, Pagination, ScreenHeader, StatusBar, PokerSchoolHomeCourseCard, PokerSchoolQuizCard, PokerSchoolHomeFreeLessons, PokerSchoolFeedsCard, PokerSchoolPromotionalCard, HeaderSection } from '@components'
-import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
+import {
+  CardView,
+  Carousel,
+  GenericErrorLottie,
+  LoadProgress,
+  Pagination,
+  ScreenHeader,
+  StatusBar,
+  PokerSchoolHomeCourseCard,
+  PokerSchoolQuizCard,
+  PokerSchoolHomeFreeLessons,
+  PokerSchoolFeedsCard,
+  PokerSchoolPromotionalCard,
+  HeaderSection, CustomYoutubeIframe, Text,
+} from '@components'
+import { CustomSvg, DATE_FORMAT, Device, images, transformDateTime } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -30,6 +44,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenLiveStream,
     homeScreenCourses,
     homeScreenFreeLessons,
+    homeScreenFeeds,
     homeScreenQuizzes,
     homeScreenBanners,
   } = store.PokerSchoolStore.Home
@@ -84,10 +99,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             <PokerSchoolFeedsCard
               key={liveStream.streamId}
               title={liveStream.title}
-              tag={liveStream.tags.tag2}
+              proficiency={liveStream.tags[0]}
+              language={liveStream.tags[1]}
               broadcastDate={transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
               broadcastTime={transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
-              thumbnailSource={{ uri: liveStream.thumbnail }} />,
+              thumbnailSource={liveStream.thumbnail} />,
           )
         }
       </>
@@ -144,6 +160,20 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }
 
+  const Feeds = () => {
+    return (
+      <>{
+        homeScreenFeeds.map((feeds) =>
+          <View key={feeds.id}>
+            <Text> {feeds.id} </Text>
+          </View>,
+        )
+      }
+      </>
+
+    )
+  }
+
   const FreeLessonHome = () => {
     return (
       <>
@@ -153,7 +183,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           {homeScreenFreeLessons.map((lesson) =>
             <PokerSchoolHomeFreeLessons
               key={lesson.lessonId}
-              thumbnailSource={{ uri: lesson.thumbnail }}
+              thumbnailSource={lesson.thumbnail}
               title={lesson.title}
               duration={lesson.duration}
               gameType={lesson.gameType}
@@ -175,7 +205,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }
 
-  const renderItem = ({ item }) => {
+  const renderItem = (
+    { item },
+  ) => {
     switch (item) {
       case 'livestream':
         return <LiveStream />
@@ -187,6 +219,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return <FreeLessonHome />
       case 'banner':
         return <BannerHome />
+      case 'feeds':
+        return <Feeds />
       default:
         return null
     }

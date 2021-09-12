@@ -12,14 +12,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderTitle: {
-    fontSize: 18,
-    lineHeight: 26,
-    fontFamily: fonts.bold
+    fontSize: 14,
+    fontWeight: '600',
+    lineHeight: 20,
   } as ViewStyle,
 
   ViewAll: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 10,
+    lineHeight: 24,
+    fontWeight: '500',
     letterSpacing: -0.25,
     color: colors.palette.blue2D
   } as TextStyle,

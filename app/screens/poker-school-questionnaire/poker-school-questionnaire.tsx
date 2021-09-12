@@ -18,6 +18,7 @@ interface QuestionnaireProps {
     params: {
       quizId: string
       goBackRoute: string
+      quizType?: string
     }
   }
 }
@@ -31,7 +32,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   const quizId = props.route.params?.quizId
   const goBackRoute = props.route.params?.goBackRoute
-
+  const quizType = props.route.params?.quizType
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
@@ -42,7 +43,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   const fetchData = async () => {
     setIsLoading(true)
-    await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId)
+    await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
     setIsLoading(false)
   }
 

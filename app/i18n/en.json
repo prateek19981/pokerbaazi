@@ -668,5 +668,13 @@
   },
   "pokerSchoolEmptyMessage": {
     "noDataFound": "Unable to fetch details. Please try again"
+  },
+  "pokerSchoolStatic": {
+    "video": "Videos",
+    "quizzes": "Quizzes",
+    "chapter": "Chapter",
+    "whatGet": "WHAT YOU’LL GET",
+    "description": "DESCRIPTION",
+    "postVideoQuiz": "POST VIDEO QUIZ"
   }
 }

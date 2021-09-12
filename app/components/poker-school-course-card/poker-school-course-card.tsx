@@ -8,6 +8,7 @@ import { PokerSchoolCourseCardProps } from './poker-school-course-card.props'
 import { styles } from './poker-school-course-card.style'
 import { CustomImage } from '../custom-image'
 import { colors, Icon } from '@theme'
+import { translate } from '@translate'
 
 export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCardProps> = props => {
   const {
@@ -25,7 +26,7 @@ export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCar
       <View style={styles.DetailContainer}>
         <Text numberOfLines={2} style={styles.LessonTitle}>{courseTitle}</Text>
         <View style={styles.ArrowContainer}>
-          <Text style={styles.LessonNumber}>{videoCount} Videos | {quizCount} Quizes</Text>
+          <Text style={styles.LessonNumber}>{videoCount} {translate('pokerSchoolStatic.video')} | {quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
           <Icon name={'more-arrow'} size={12} color={colors.palette.black41} />
         </View>
       </View>

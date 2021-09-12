@@ -7,6 +7,8 @@ import {
 import { PokerSchoolHomeFreeLessonsProps } from './poker-school-home-free-lessons.props'
 import { styles } from './poker-school-home-free-lessons.styles'
 import { CustomImage } from '../custom-image'
+import { CustomImageBackground } from '../custom-image-background'
+import { colors, Icon } from '@theme'
 
 export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHomeFreeLessonsProps> = memo((props: PokerSchoolHomeFreeLessonsProps) => {
   const {
@@ -22,10 +24,13 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
   return (
     <View style={style}>
       <TouchableOpacity style={styles.MH} onPress={lesson} activeOpacity={0.6}>
-        <CustomImage source={thumbnailSource}
-          style={styles.Thumbnail} />
+        <CustomImageBackground source={{ uri: thumbnailSource }}
+          style={styles.Thumbnail} imageStyle={styles.BackGroundImage} ><Icon name='play'
+            size={18}
+            color={colors.palette.white}
+          /></CustomImageBackground>
         <View style={styles.DetailContainer}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={styles.TagContainer}>
             <Text style={styles.Tag}>{gameType}</Text>
             <Text style={styles.Tag}>{audience}</Text>
           </View>

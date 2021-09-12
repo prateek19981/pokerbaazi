@@ -48,6 +48,7 @@ const schoolRootStoreActions = (self) => {
       self.appProgress = resp.msg
       getSchoolUserProgress(resp.msg.userProgress?.data)
       self.Quiz.getSchoolQuizzesStatus()
+      self.Courses.getSchoolVideosStatus()
     } catch (error) {
       const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }
       Sentry.log(`Fetch user progress data: ${error}`)

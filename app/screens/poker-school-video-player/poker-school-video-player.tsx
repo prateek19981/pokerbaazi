@@ -3,12 +3,22 @@ import { TouchableOpacity, View, Text, ScrollView, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, ScreenHeader, SwipeModal, CustomYoutubeIframe, PokerSchoolBottomTile, PokerSchoolLessonCard, PokerSchoolQuizCard, PokerSchoolPromotionalCard } from '@components'
+import {
+  CustomImage,
+  ScreenHeader,
+  SwipeModal,
+  CustomYoutubeIframe,
+  PokerSchoolBottomTile,
+  PokerSchoolLessonCard,
+  PokerSchoolQuizCard,
+  PokerSchoolPromotionalCard,
+} from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
+import { translate } from '@translate'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -21,6 +31,8 @@ export interface PokerSchoolVideoProps {
     }
   }
 }
+
+const screenId = 'PokerSchoolVideoPlayer'
 
 export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = observer(({ route }) => {
   const navigation = useNavigation()
@@ -87,10 +99,21 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     onHideModalHandler())
   }
 
-  const onStateChange = useCallback((state) => {
+  const onStateChange = useCallback(async (state) => {
     if (state === 'ended') {
       setPlaying(false)
-      navigation.goBack() // Thanks screen
+      {
+        const payload = {
+          'componentId': id,
+          'componentType': 'video',
+          'progressData': {
+            'status': 'completed',
+          },
+        }
+        await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
+        // navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
+      }
+      // navigation.goBack() // Thanks screen
     }
   }, [])
 
@@ -111,7 +134,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   useEffect(() => {
     updateActiveVideoList(list)
   })
-
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -123,6 +145,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       <View style={styles.FX}>
         <View style={{ backgroundColor: colors.palette.black00 }}>
           <CustomYoutubeIframe
+            key={id}
             height={Device.horizontalScale(211)}
             play={playing}
             videoId={videoURL}
@@ -134,7 +157,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         <ScrollView style={styles.Scroll}>
           <Text numberOfLines={3}
             style={styles.Title}>{title}</Text>
-          <Text style={styles.DescriptionHeading}>DESCRIPTION</Text>
+          <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
           <Text onTextLayout={onTextLayout}
             numberOfLines={numLines}
             style={styles.Description}
@@ -148,15 +171,21 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             </Text>
           ) : null}
 
-          <Text style={styles.PostVideoHeader}>
-              Post Video Quiz
-          </Text>
-          <PokerSchoolQuizCard title={'Quiz Title Nullam leo massa, Nullam Title Nullam leo ...'}
-            question={'8'}
-            time={9}
-            quizStatus={'Start now'} />
+          {nextItem && nextItem?.type === 'quiz'
+            ? <>
+              <Text style={styles.PostVideoHeader}>
+                {translate('pokerSchoolStatic.postVideoQuiz')}
+              </Text>
+              <PokerSchoolQuizCard title={'Quiz Title Nullam leo massa, Nullam Title Nullam leo ...'}
+                question={'8'}
+                time={9}
+                quizStatus={'Start now'} /></> : null}
+
           {homeScreenBanners.length
-            ? <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+            ? <View style={styles.PromotionCard}>
+              <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+            </View>
+            : null}
         </ScrollView>
       </View>
 
@@ -171,7 +200,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             <Text numberOfLines={2} style={styles.BottomTileTitle}>
                 Next: {nextItem.title}
             </Text>
-            <Text style={styles.BottomTileDescription}>
+            <Text numberOfLines={2} style={styles.BottomTileDescription}>
               {nextItem.description}
             </Text>
           </View>
@@ -216,7 +245,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         </ScrollView>
       </SwipeModal>
     </View>
-
   )
 },
 )

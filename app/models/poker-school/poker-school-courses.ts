@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, StatusType } from '@constants'
 import { Sentry } from '@services'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
@@ -33,8 +33,14 @@ export const PokerSchoolCoursesModel = types
     filteredCourses: [],
     activeList: [],
     nextItem: {},
+    videoStatus: {},
+    isVideoCompleted: false,
     totalRecords: 0,
     isUserDetailLoading: true,
+  })).views(self => ({
+    getVideoStatus: (videoId) => {
+      return self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed' ? StatusType.COMPLETED : StatusType.STARTED
+    }
   }))
   .actions(self => ({
     updateCourseDetailData: (data) => {
@@ -88,6 +94,10 @@ export const PokerSchoolCoursesModel = types
       })
       tempFilters = uniqBy(tempFilters, 'name')
       self.freeLessonsFilters.push(...tempFilters)
+    },
+
+    getSchoolVideosStatus() {
+      self.videoStatus = self.rootStore.PokerSchoolStore.appVideoProgress
     },
 
   }))
@@ -163,6 +173,23 @@ export const PokerSchoolCoursesModel = types
           error: 'pokerSchoolApi.getDetailsFailed',
         }
         Sentry.log(`Fetch school chapters details: ${{ error: snackbarData, id: screenId }}`)
+        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      }
+    }),
+
+    postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
+      try {
+        self.isVideoCompleted = true
+        yield Api.postUserSchoolProgress(payload)
+        self.isVideoCompleted = false
+      } catch (error) {
+        self.isVideoCompleted = false
+        const snackbarData = {
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'pokerSchoolApi.postUserDataFailed',
+        }
+        Sentry.log(`Post user data failed error: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
     }),
