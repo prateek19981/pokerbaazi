@@ -1,8 +1,29 @@
 import React, { MutableRefObject, useRef } from 'react'
-import { Animated, Easing, Text, TextStyle, ViewStyle } from 'react-native'
+import { Animated, Easing, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { colors } from '@theme'
+
+const styles = StyleSheet.create({
+
+  baseStyle: {
+    zIndex: 100,
+    position: 'absolute',
+    width: 16 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    borderRadius: 16 * Device.tableScale,
+    marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
+    marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
+    backgroundColor: colors.palette.whiteFF,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  textStyle: {
+    lineHeight: 16,
+    fontSize: 12,
+    textAlign: 'center',
+  } as TextStyle
+})
 
 const getDistanceBetweenPoints = (x1: number, y1: number, x2: number, y2: number) => {
   return Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2))
@@ -182,6 +203,7 @@ export interface PlayerPoints {
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
 
   renderTestPoints?: () => JSX.Element,
+  renderPerimeterPoints?: () => JSX.Element,
 
   bank?: AnimatedPoint,
   numberOfSeats?: number,
@@ -422,24 +444,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
   const renderTestPoints = function(this: PlayerPoints) {
 
-    const baseStyle: ViewStyle = {
-      zIndex: 100,
-      position: 'absolute',
-      width: 16 * Device.tableScale,
-      height: 16 * Device.tableScale,
-      borderRadius: 16 * Device.tableScale,
-      marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
-      marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
-      backgroundColor: colors.palette.whiteFF,
-      alignItems: 'center',
-    }
-
-    const textStyle: TextStyle = {
-      lineHeight: 16,
-      fontSize: 12,
-      textAlign: 'center',
-    }
-
     const colorMap = [
       { color: '#0000FF', points: this.playerImages },
       { color: '#00FF00', points: this.playerBadges },
@@ -461,7 +465,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       group.points.map((point, j) => points.push(
         <Animated.View
           key={`test-point-${i}-${j}`}
-          style={[baseStyle, {
+          style={[styles.baseStyle, {
             backgroundColor: group.color,
             transform: [
               { translateX: point.x },
@@ -469,13 +473,33 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             ],
           }]}
         >
-          <Text style={textStyle}>{j}</Text>
+          <Text style={styles.textStyle}>{j}</Text>
         </Animated.View>),
       ),
     )
-
     return <>{points}</>
+  }
 
+  const renderPerimeterPoints = function(this: PlayerPoints) {
+    return <>
+      {
+        points.map((point, index) => {
+          return (<Animated.View
+            key={`perimeter-point-${index}`}
+            style={[styles.baseStyle, {
+              backgroundColor: colors.palette.red,
+              transform: [
+                { translateX: point.x },
+                { translateY: point.y },
+              ],
+            }]}
+          >
+            <Text style={styles.textStyle}>{index}</Text>
+          </Animated.View>
+          )
+        })
+      }
+    </>
   }
 
   const seatBoundPositions = createSeatBoundPositions()
@@ -485,6 +509,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.numberOfSeats = numberOfSeats
   ref.current.numberOfCards = numberOfCards
   ref.current.renderTestPoints = renderTestPoints
+  ref.current.renderPerimeterPoints = renderPerimeterPoints
   ref.current.shiftSeats = seatBoundPositions.shiftSeats
 
   ref.current.playerImages = seatBoundPositions.playerImages
@@ -511,6 +536,7 @@ export const useGamePoints = (): PlayerPoints => {
     },
 
     renderTestPoints: () => <></>,
+    renderPerimeterPoints: () => <></>,
   })
   return points.current
 }

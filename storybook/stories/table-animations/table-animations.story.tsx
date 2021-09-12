@@ -79,6 +79,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     values: {
       isTourney: false,
       currentUserSeated: false,
+      isAnonymousTable: false,
       seatsTaken: []
     },
     animatedValues: {
@@ -251,6 +252,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
         <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} />
         {/* {points && points.renderTestPoints()} */}
+        {/* {points && points.renderPerimeterPoints()} */}
       </CustomImageBackground>
     )
   }

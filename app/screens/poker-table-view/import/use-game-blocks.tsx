@@ -29,10 +29,10 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
   values: {
-  isTourney: boolean
-  currentUserSeated: boolean
-  isAnonymousTable: boolean
-  seatsTaken: any[]
+    isTourney: boolean
+    currentUserSeated: boolean
+    isAnonymousTable: boolean
+    seatsTaken: any[]
   },
   animatedValues: {
     isTourney: Animated.Value
