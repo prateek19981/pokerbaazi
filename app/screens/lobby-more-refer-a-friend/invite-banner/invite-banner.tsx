@@ -131,9 +131,11 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
         ]}
       >
         <CustomImage
+          resizeMode={"contain"}
           source={images['image_refer_invite_banner']}
           style={{
             width: Device.screenWidth - Device.screenWidth / 1.6,
+            height: Device.screenWidth - Device.screenWidth / 1.6,
           }}
         />
         <View style={styles.InviteInfoBlock}>
