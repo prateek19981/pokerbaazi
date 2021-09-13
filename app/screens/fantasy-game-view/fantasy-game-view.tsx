@@ -35,10 +35,8 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
       const { goBack = () => {} } = webViewRef.current || {}
       goBack && goBack()
       return true
-    } else {
-      navigation.goBack()
-      return false
     }
+    return false
   }
 
   useEffect(() => {
