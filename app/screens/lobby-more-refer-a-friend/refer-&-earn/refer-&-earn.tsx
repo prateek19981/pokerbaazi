@@ -97,7 +97,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <Text style={styles.HowItWorksSubText} numberOfLines={2}>
                   Earn 100 when your friends join PokerBaazi*
                 </Text>
-                <Text style={styles.HintText}>*on Pan Verification</Text>
+                <Text style={styles.HintText}>*on Aadhaar Verification</Text>
               </View>
             </View>
             <View style={styles.HowItWorksBonusBlock}>

@@ -54,7 +54,7 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
           </Text>
         </View>
         {DOC.status === 'active' && (
-          <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.title, item.referralName)}>
+          <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.releaseMethod, item.referralName)}>
             <Text style={styles.NudgeButtonText}>Poke Friend</Text>
           </TouchableOpacity>
         )}

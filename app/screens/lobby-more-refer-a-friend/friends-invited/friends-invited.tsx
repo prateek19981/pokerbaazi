@@ -31,7 +31,8 @@ const FILTERS = [
 ]
 
 const NUDGE_MESSAGE = {
-  'DOC Verification': translate('accountApi.panNudgeMsg'),
+  'pan': translate('accountApi.panNudgeMsg'),
+  'aadhaar': translate('accountApi.aadhaarNudgeMsg'),
   'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
   'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
   'Coin Slab 3': translate('accountApi.slabThreeNudgeMsg')
@@ -65,7 +66,8 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   }, [isRefreshing])
 
   const onPressNudge = async(stages, referredName) => {
-    const title = typeof stages === 'string' ? stages : stages?.filter(item => item.status === 'active')[0].title
+    const activeStage = stages?.filter(item => item.status === 'active')[0]
+    const title = typeof stages === 'string' ? stages : activeStage.releaseMethod ? activeStage.releaseMethod : activeStage.title
     const referrerName = store.AuthStore.userNickname
     try {
       await Share.share({
