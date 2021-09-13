@@ -182,7 +182,7 @@ export class GetReferralList implements BaseApiHandler {
         } else if (item.activity_key === 'registration') {
           arr.push({
             key: item.activity_key,
-            title: 'PAN Verification',
+            title: 'DOC Verification',
             earned: item.bonus_earned,
             coinType: 'RCB',
             status: docStatus,

@@ -81,5 +81,9 @@ export const styles = StyleSheet.create({
   RenderCompleteStageEarnings: {
     fontSize: 10,
     color: colors.palette.black
-  }
+  },
+
+  MoneyImage: { width: 12, height: 12 },
+
+  StageIconsImage: { height: 15, width: 15 }
 })

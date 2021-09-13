@@ -31,7 +31,7 @@ const FILTERS = [
 ]
 
 const NUDGE_MESSAGE = {
-  'Pan Verification': translate('accountApi.panNudgeMsg'),
+  'DOC Verification': translate('accountApi.panNudgeMsg'),
   'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
   'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
   'Coin Slab 3': translate('accountApi.slabThreeNudgeMsg')
@@ -182,7 +182,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
               </View>
               <Text style={styles.ContentText}>Total Coins Earned</Text>
             </View>
-            {renderNudgeIcon(item.stages, item.name)}
+            {renderNudgeIcon(item.stages, item.referralName)}
             <AnimatedArrow shouldRotate={isExpended} />
           </>
         </TouchableOpacity>

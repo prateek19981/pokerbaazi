@@ -13,10 +13,9 @@ export interface FriendsInvitedProps {
 
 const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props => {
   const { data, onPressNudge, item } = props
-
   const renderPokeFriendsButton = title => {
     return (
-      <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.name)}>
+      <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.referralName)}>
         <Text style={styles.NudgeButtonText}>Poke Friend</Text>
       </TouchableOpacity>
     )
@@ -48,14 +47,14 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
         <Text style={styles.FriendReferralInfoHeading}>{DOC.releaseMethod === 'aadhaar' ? 'Aadhaar Verification' : 'PAN Verification Sign Up Bonus'}</Text>
         <View style={styles.RowCentered}>
           {DOC.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
-          <CustomImage source={images['image_money']} style={{ width: 12, height: 12 }} />
+          <CustomImage source={images['image_money']} style={styles.MoneyImage} />
           <Text style={styles.PANMissedText}>
             {' '}
             {DOC.earned} {DOC.coinType}
           </Text>
         </View>
         {DOC.status === 'active' && (
-          <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(PAN.title, item.name)}>
+          <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.title, item.referralName)}>
             <Text style={styles.NudgeButtonText}>Poke Friend</Text>
           </TouchableOpacity>
         )}
@@ -98,16 +97,16 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
         return (
           <>
             <Text style={styles.FriendsInvitedSubText}>Current Coins: </Text>
-            <CustomImage source={images['image_reward_icon']} style={{ height: 15, width: 15 }} />
+            <CustomImage source={images['image_reward_icon']} style={styles.StageIconsImage} />
             <Text style={styles.FriendsInvitedSubText}> {Math.floor(stage.totalCoins)} | Earning: </Text>
-            <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
+            <CustomImage source={images['image_money']} style={styles.StageIconsImage} />
           </>
         )
       case 'completed':
         return (
           <>
             <Text style={styles.FriendsInvitedSubText}>Earning: </Text>
-            <CustomImage source={images['image_money']} style={{ width: 15, height: 15 }} />
+            <CustomImage source={images['image_money']} style={styles.StageIconsImage} />
           </>
         )
       default:
