@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
-const TAB_WIDTH = 80
+const TAB_WIDTH = 100
 
 export const styles = StyleSheet.create({
 
