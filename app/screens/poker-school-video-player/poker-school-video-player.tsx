@@ -142,7 +142,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       <View style={styles.FX}>
-        <View style={{ backgroundColor: colors.palette.black00 }}>
+        <View style={styles.CustomYoutubeIframeView}>
           <CustomYoutubeIframe
             key={id}
             height={Device.horizontalScale(211)}

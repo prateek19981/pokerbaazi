@@ -47,7 +47,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
         isLoading
           ? <LoadProgress />
           : <ScrollView style={styles.Container}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={styles.TagView}>
               <Text style={styles.Tag}>{chapterDetails.gameType}</Text>
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
               <View style={styles.BlankView} />

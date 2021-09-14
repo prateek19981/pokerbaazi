@@ -16,6 +16,11 @@ export const styles = StyleSheet.create({
 
   Container: { flex: 1, marginTop: 20, paddingHorizontal: 17.5 } as ViewStyle,
 
+  TagView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
   Tag: {
     fontSize: 10,
     lineHeight: 20,

@@ -79,6 +79,14 @@ export const styles = StyleSheet.create({
     marginHorizontal: 4,
   } as ViewStyle,
 
+  ContentView: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContainingTextView: {
+    alignItems: 'center'
+  } as ViewStyle,
+
   ContainingText: {
     fontSize: 12,
     lineHeight: 24,

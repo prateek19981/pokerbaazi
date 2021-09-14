@@ -125,16 +125,16 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
             <ScrollView style={styles.Scroll}>
               <Text style={styles.ChapterContains}>{translate('pokerSchoolStatic.whatGet')}</Text>
               <View style={styles.ContentContainer}>
-                <View style={{ alignItems: 'center' }}>
+                <View style={styles.ContentView}>
                   <ChapterIcon size={22} />
                   <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} {translate('pokerSchoolStatic.chapter')}</Text>
                 </View>
 
-                <View style={{ alignItems: 'center' }}>
+                <View style={styles.ContainingTextView}>
                   <Video />
                   <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} {translate('pokerSchoolStatic.video')}</Text>
                 </View>
-                <View style={{ alignItems: 'center' }}>
+                <View style={styles.ContainingTextView}>
                   <QuizIcon />
                   <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
                 </View>
