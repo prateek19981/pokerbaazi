@@ -66,10 +66,10 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   }, [isRefreshing])
 
   const onPressNudge = async(stages, referredName) => {
-    const activeStage = stages?.filter(item => item.status === 'active')[0]
-    const title = typeof stages === 'string' ? stages : activeStage.releaseMethod ? activeStage.releaseMethod : activeStage.title
-    const referrerName = store.AuthStore.userNickname
     try {
+      const activeStage = typeof stages === 'string' ? stages : stages?.filter(item => item.status === 'active')[0]
+      const title = typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
+      const referrerName = store.AuthStore.userNickname
       await Share.share({
         message: NUDGE_MESSAGE[title].replace('__REFERRED_NAME__', referredName).replace('__REFERRER__', referrerName),
       })
