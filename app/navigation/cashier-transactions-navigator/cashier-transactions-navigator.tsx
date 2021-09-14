@@ -8,6 +8,7 @@ import { Tds } from '../../screens/cashier-transactions/components/tds/tds'
 import { Bonuses } from '../../screens/cashier-transactions/components/bonuses/bonuses'
 import { styles } from './cashier-transactions-navigator.styles'
 import { colors } from '@theme'
+import { FantasyCricket } from '../../screens/cashier-transactions/components/fantasy-cricket/fantasy-cricket'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -18,6 +19,7 @@ const tabs: any[] = [
   { name: 'Commission', component: Commissions, },
   { name: 'TDS', component: Tds, },
   { name: 'Bonus', component: Bonuses, },
+  { name: 'Fantasy Cricket', component: FantasyCricket, },
 ]
 
 export interface CashierTransactionsTopNavigatorProps {

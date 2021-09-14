@@ -35,6 +35,7 @@ export const WalletTransactionModel = types
     commissionsTransactions: [],
     tdsTransactions: [],
     bonusTransactions: [],
+    fantasyCricketTransactions: [],
     offset: {},
     limit: 10,
     totalPages: {},
@@ -111,6 +112,12 @@ export const WalletTransactionModel = types
           self.bonusTransactions = updatedTrans
         } else {
           self.bonusTransactions.push(...updatedTrans)
+        }
+      } else if (type === 'fantasy') {
+        if (self.offset[screenId] === 0) {
+          self.fantasyCricketTransactions = updatedTrans
+        } else {
+          self.fantasyCricketTransactions.push(...updatedTrans)
         }
       }
     }

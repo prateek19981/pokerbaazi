@@ -23,4 +23,8 @@ export const WalletTransactionTabs = {
     'transaction_type': 'bonus',
     'transaction_sub_type': 'all',
   },
+  fantasyCricket: {
+    'transaction_type': 'fantasy',
+    'transaction_sub_type': 'all',
+  },
 }
