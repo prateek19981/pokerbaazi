@@ -31,7 +31,7 @@ const FILTERS = [
 ]
 
 const NUDGE_MESSAGE = {
-  'pan': translate('accountApi.panNudgeMsg'),
+  'kyc': translate('accountApi.panNudgeMsg'),
   'aadhaar': translate('accountApi.aadhaarNudgeMsg'),
   'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
   'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
