@@ -25,10 +25,48 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
 
   transformResponse(response) {
     const responseObj = {
-      homeScreen: []
+      homeScreen: [],
+      homeScreenOrder: [],
+      homeScreenLiveStream: [],
+      homeScreenCourses: [],
+      homeScreenFreeLessons: [],
+      homeScreenQuizzes: [],
+      homeScreenBanners: [],
+      homeScreenFeeds: [],
     }
     if (typeof response !== 'string') {
-      responseObj.homeScreen = response
+      responseObj.homeScreen = response.data
+      response.data.forEach(sectionObj => Object.keys(sectionObj)
+        .forEach(sectionKey => {
+          if (sectionKey === 'LiveStream') {
+            responseObj.homeScreenLiveStream = sectionObj[sectionKey].data || []
+            responseObj.homeScreenLiveStream = responseObj.homeScreenLiveStream.map(liveStream => {
+              const videoId = liveStream.youtubeURL.split('v=')[1]
+              return { ...liveStream, videoId }
+            })
+          } else if (sectionKey === 'Feeds') {
+            responseObj.homeScreenFeeds = sectionObj[sectionKey].data || []
+          } else if (sectionKey === 'courses') {
+            responseObj.homeScreenCourses = sectionObj[sectionKey].data || []
+          } else if (sectionKey === 'FreeLesson') {
+            responseObj.homeScreenFreeLessons = sectionObj[sectionKey].data || []
+            responseObj.homeScreenFreeLessons = responseObj.homeScreenFreeLessons.map(freeLesson => {
+              const videoId = freeLesson.videoURL.split('v=')[1]
+              return { ...freeLesson, videoId }
+            })
+          } else if (sectionKey === 'quiz') {
+            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data || []
+          } else if (sectionKey === 'Banner') {
+            responseObj.homeScreenBanners = sectionObj[sectionKey].data || []
+          }
+        })
+      )
+      response.data.forEach(sectionList => Object.keys(sectionList)
+        .forEach(section => {
+          if (sectionList[section].data) {
+            responseObj.homeScreenOrder.push(section.toLowerCase())
+          }
+        }))
     }
     return responseObj
   }

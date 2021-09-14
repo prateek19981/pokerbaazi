@@ -44,7 +44,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
 
-  const { individualCourseDetail } = store.PokerSchoolStore.Courses
+  const { videos, individualCourseDetail } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -83,6 +83,10 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       isImage={true}
     />
   )
+
+  const watchNowHandler = () => {
+    Alert.alert('To be implement')
+  }
 
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
@@ -135,11 +139,14 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
                 </View>
               </View>
-              <Button title={'WATCH NOW'}
+              <Button
+                onPress={watchNowHandler}
+                title={'WATCH NOW'}
                 icon={<Icon name={'play'} color={colors.palette.blue28} style={styles.PlayIcon} />}
                 type={'outline'}
                 titleStyle={styles.ButtonTitle}
-                buttonStyle={styles.WatchButton} />
+                buttonStyle={styles.WatchButton}
+              />
               {
                 individualCourseDetail.chapter?.length
                   ? <View>

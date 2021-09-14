@@ -27,14 +27,39 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
 
   transformResponse(response) {
     const responseObj = {
-      chapterDetails: [],
+      chapterDetails: {},
       videos: [],
       quizzes: []
     }
 
     if (typeof response !== 'string') {
-      responseObj.chapterDetails = response.data[0]
-      response.data[0].videoAndQuiz.forEach(videoQuiz => {
+      const {
+        chapterId,
+        name,
+        description,
+        gameType,
+        audience,
+        thumbnail,
+        order
+      } = response.data[0]
+      const transformedVideoAndQuiz = response.data[0].videoAndQuiz.map(videoQuiz => {
+        if (videoQuiz.type === 'video') {
+          const videoId = videoQuiz.url.split('v=')[1]
+          return { ...videoQuiz, videoId }
+        }
+        return videoQuiz
+      })
+      responseObj.chapterDetails = {
+        chapterId,
+        name,
+        description,
+        gameType,
+        audience,
+        thumbnail,
+        order,
+        videoAndQuiz: transformedVideoAndQuiz
+      }
+      transformedVideoAndQuiz.forEach(videoQuiz => {
         if (videoQuiz.type === 'video') {
           responseObj.videos.push(videoQuiz)
         } else {
@@ -42,7 +67,6 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
         }
       })
     }
-
     return responseObj
   }
 }

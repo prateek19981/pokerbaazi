@@ -11,7 +11,7 @@ export const PokerSchoolCoursesModel = types
   .volatile(() => ({
     courses: [],
     freeLessons: [],
-    chapterDetails: [],
+    chapterDetails: {},
     individualCourseDetail: {
       courseId: '',
       name: '',
@@ -41,11 +41,6 @@ export const PokerSchoolCoursesModel = types
     getVideoStatus: (videoId) => {
       return self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed' ? StatusType.COMPLETED : StatusType.STARTED
     }
-  }))
-  .actions(self => ({
-    updateCourseDetailData: (data) => {
-      self.chapterDetails = data
-    },
   }))
   .actions(self => ({
 

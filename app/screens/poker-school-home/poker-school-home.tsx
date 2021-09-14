@@ -87,7 +87,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     id: lesson.lessonId,
     title: lesson.title,
     description: lesson.description,
-    videoURL: lesson.videoURL.split('v=')[1],
+    videoId: lesson.videoId,
     list: homeScreenFreeLessons,
   })
 
@@ -162,15 +162,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const Feeds = () => {
     return (
-      <>{
-        homeScreenFeeds.map((feeds) =>
-          <View key={feeds.id}>
-            <Text> {feeds.id} </Text>
-          </View>,
-        )
-      }
-      </>
-
+      <>{homeScreenFeeds.map((feeds) =>
+        <View key={feeds.id}>
+          <Text> {feeds.id} </Text>
+        </View>)
+      }</>
     )
   }
 

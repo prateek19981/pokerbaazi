@@ -26,7 +26,7 @@ export interface PokerSchoolVideoProps {
       id: string,
       title: string,
       description: string,
-      videoURL: string,
+      videoId: string,
       list: any[]
     }
   }
@@ -38,7 +38,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const navigation = useNavigation()
   const rootStore = useStores()
   const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
-  const { id, title, description, videoURL, list } = route?.params || {}
+  const { id, title, description, videoId, list } = route?.params || {}
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
@@ -87,16 +87,14 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const onPress = (item) => {
-    const url = item.url.split('v=')[1]
-    return (navigation.navigate('PokerSchoolVideoPlayer', {
+    navigation.navigate('PokerSchoolVideoPlayer', {
       id: item.id,
       title: item.title,
       description: item.description,
-      videoURL: url,
-      list: activeList,
+      videoId: item.videoId,
+      list: activeList
     })
-    ,
-    onHideModalHandler())
+    onHideModalHandler()
   }
 
   const onStateChange = useCallback(async (state) => {
@@ -134,6 +132,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   useEffect(() => {
     updateActiveVideoList(list)
   })
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -148,7 +147,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             key={id}
             height={Device.horizontalScale(211)}
             play={playing}
-            videoId={videoURL}
+            videoId={videoId}
             volume={10}
             onChangeState={onStateChange}
           />

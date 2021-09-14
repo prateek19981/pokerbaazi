@@ -30,7 +30,11 @@ export class GetSchoolFreeLessons implements BaseApiHandler {
       freeLessons: []
     }
     if (typeof response !== 'string') {
-      responseObj.freeLessons = response.data
+      const transformedData = response.data.map(video => {
+        const videoId = video.videoURL.split('v=')[1]
+        return { ...video, videoId }
+      })
+      responseObj.freeLessons = transformedData
     }
     return responseObj
   }

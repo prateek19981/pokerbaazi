@@ -78,12 +78,11 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
           <FilterButtonsMultple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>
             {filteredFeeds.map((item, index) => {
-              const url = item.youtubeURL.split('v=')[1]
               return (
                 <View key={index}>
                   <View style={styles.IframeContainer}>
                     <CustomYoutubeIframe height={Device.horizontalScale(211)}
-                      videoId={url}
+                      videoId={item.videoId}
                       key={index}
                       ref={playerRef[index]}
                       onChangeState={(event) => onChange(event, index)}
@@ -92,15 +91,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
                   </View>
 
                   <View style={styles.DescriptionContainer}>
-                    <Text numberOfLines={2} lineBreakMode={'tail'}>{item.title}
-                    </Text>
-                    <View style={styles.Description}>
-                      <Text style={styles.ViewsText}>
-                          3456 views
-                      </Text>
-                      <Text style={[styles.ViewsText, styles.MarginDot]}>·</Text>
-                      <Text style={styles.ViewsText}>2 days ago</Text>
-                    </View>
+                    <Text numberOfLines={2} lineBreakMode={'tail'}>{item.title}</Text>
                   </View>
                 </View>
               )

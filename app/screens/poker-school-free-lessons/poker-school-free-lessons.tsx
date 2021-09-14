@@ -48,7 +48,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     id: item.lessonId,
     title: item.title,
     description: item.description,
-    videoURL: item.videoURL.split('v=')[1],
+    videoId: item.videoId,
     list: freeLessons,
   })
 

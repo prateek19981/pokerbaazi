@@ -27,7 +27,11 @@ export class GetSchoolFeeds implements BaseApiHandler {
       feeds: []
     }
     if (typeof response !== 'string') {
-      responseObj.feeds = response.data
+      const transformedData = response.data.map(feed => {
+        const videoId = feed.youtubeURL.split('v=')[1]
+        return { ...feed, videoId }
+      })
+      responseObj.feeds = transformedData
     }
     return responseObj
   }
