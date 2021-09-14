@@ -243,37 +243,34 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
 
 export const initBranch = async (navigation, isLoggedIn) => {
   return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
-    // In Android params data is missing when app is in background and link is clicked
-    const installParams = await RNBranch.default.getFirstReferringParams() // params from original install
-    const _params = Device.isIOS ? params : installParams
     if (error) {
       console.error('Branch --> Error: ' + error)
       return
     }
     // params will never be null if error is null
 
-    if (_params['+non_branch_link']) {
-      const nonBranchUrl = _params['+non_branch_link']
+    if (params['+non_branch_link']) {
+      const nonBranchUrl = params['+non_branch_link']
       // Route non-Branch URL if appropriate.
       return
     }
 
-    // if (!_params['+clicked_branch_link']) {
-    //   // Indicates initialization success and some other conditions.
-    //   // No link was opened.
-    //   return
-    // }
+    if (!params['+clicked_branch_link']) {
+      // Indicates initialization success and some other conditions.
+      // No link was opened.
+      return
+    }
 
     // A Branch link was opened.
     // Route link based on data in params, e.g.
 
     // Get title and url for route
-    const title = _params.$og_title
-    const url = _params.$canonical_url
-    const image = _params.$og_image_url
+    const title = params.$og_title
+    const url = params.$canonical_url
+    const image = params.$og_image_url
 
     // Now push the view for this URL
-    handleBranchDeeplink(navigation, _params, isLoggedIn)
+    handleBranchDeeplink(navigation, params, isLoggedIn)
   })
 }
 
