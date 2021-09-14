@@ -44,7 +44,7 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
         key={DOC.title}
         style={DOC.status === 'active' ? styles.FriendReferralActiveStage : styles.FriendReferralInactiveStage}
       >
-        <Text style={styles.FriendReferralInfoHeading}>{DOC.releaseMethod === 'aadhaar' ? 'Aadhaar Verification' : 'PAN Verification Sign Up Bonus'}</Text>
+        <Text style={styles.FriendReferralInfoHeading}>{DOC.releaseMethod === 'aadhaar' ? 'Aadhaar Verification' : 'KYC Verification'}</Text>
         <View style={styles.RowCentered}>
           {DOC.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
           <CustomImage source={images['image_money']} style={styles.MoneyImage} />
