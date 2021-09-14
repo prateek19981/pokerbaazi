@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useMemo, useEffect } from 'react'
-import { Animated } from 'react-native'
+import { Animated, StyleSheet, ViewStyle } from 'react-native'
 
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -41,6 +41,14 @@ export interface BlocksCommonValues{
     seatsTaken: Animated.Value[]
   }
 }
+
+const styles = StyleSheet.create({
+  Container: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%'
+  } as ViewStyle
+})
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -188,7 +196,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     return table.pointsReady && (
       <Animated.View
         ref={blocksRef}
-        style={{ position: 'absolute', width: '100%', height: '100%', /* opacity: blocksCommonValues.animatedValues.opacity */ }}
+        // style={[styles.Container, {/* opacity: blocksCommonValues.animatedValues.opacity */ }]}
+        style={styles.Container}
         onLayout={onBlocksLayout}
       >
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}

@@ -257,7 +257,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const userInfo = userSeats.find(user => user.seatId === seatId)
     const { userId } = userInfo
 
-    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequest emojis to show in front in modal
+    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
       setEmojiData([...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }

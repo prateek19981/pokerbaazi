@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
@@ -35,7 +35,7 @@ interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey
 }
 
-const App: React.FunctionComponent = observer((props: AppProps) => {
+const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
@@ -44,7 +44,7 @@ const App: React.FunctionComponent = observer((props: AppProps) => {
   const [canRenderNav, setCanRenderNav] = useState(false) // #3 - Only render navigation after session has been checked.
 
   const starterRef = useRef<IntroScreenRef>()
-  const appNavRef = useRef<NavigationContainerRef>()
+  const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
@@ -260,7 +260,7 @@ const App: React.FunctionComponent = observer((props: AppProps) => {
     // with your own loading assets if you wish.
     if (!canRenderApp) return null
 
-    // On Android we use immersive mode, where action bar won't show. Veriable
+    // On Android we use immersive mode, where action bar won't show. Variable
     // initialWindowMetrics knows nothing about immersive mode and still thinks
     // action bar is there. So, we help it improve.
     if (Device.isAndroid) {
