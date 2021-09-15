@@ -155,7 +155,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             <View style={[styles.Row, { justifyContent: 'space-between' }]}>
               <CustomTouchableButton
                 viewStyle={[styles.WithdrawNowButton, styles.Button]}
-                onPress={() => handleNavigation('CashierWithdrawFunds')}
+                onPress={() => handleNavigation('CashierCommission')}
               >
                 <Text style={styles.ButtonText}>Withdraw Now</Text>
               </CustomTouchableButton>
@@ -267,7 +267,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           source={images['image_withdrawable_earnings']}
           style={[styles.FriendsEarningBanner, { height: getBannerHeight(2.253) }]}
         >
-          <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('CashierCoinEnquiry')}>
+          <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => handleNavigation('CashierCommission')}>
             <Text style={styles.ViewAllButtonText}>Check Now</Text>
             <CustomImage source={images['images_arrow_right']} width={22} height={15} />
           </TouchableOpacity>

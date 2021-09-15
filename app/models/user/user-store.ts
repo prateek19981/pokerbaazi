@@ -113,10 +113,10 @@ export const UserModel = types
     getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
       try {
         const result = yield Api.getCashierData(infoPrams)
-        const { personal_info: personalInfo, password, kyc } = result?.msg || {}
+        const { personalInformation, password, kyc } = result?.msg || {}
         const { activeMethod = "", kycRemainingStep = 4 } = kyc
-        if (personalInfo) {
-          self.personalInformation = personalInfo
+        if (personalInformation) {
+          self.personalInformation = personalInformation
         }
         self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
         self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)

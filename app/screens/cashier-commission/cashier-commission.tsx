@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
@@ -13,18 +13,19 @@ import { styles } from './cashier-commission.styles'
 import { DIALOG_STATE } from '@constants'
 import TDSIcon from './assets/tds-icon.svg'
 
-export interface CashierCommissionProps {}
+export interface CashierCommissionProps {
+  route?: any
+}
 
 const screenId = 'Cashier.Commission'
 
-export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer(() => {
+export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer((props) => {
   const store = useStores()
   const isTransferring = useRef(null)
-
   const navigation = useNavigation()
-
-  const [isLoading] = useState(false)
+  const [isLoading, setLoading] = useState(true)
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
+  const { fetchData = true } = props?.route?.params || {}
 
   const {
     kycRemainingSteps,
@@ -61,6 +62,17 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     fee = 0,
   } = tdsStore
 
+  useFocusEffect(useCallback(() => {
+    (async () => {
+      if (fetchData) {
+        setLoading(true)
+        await store.UserStore.getCashierRelatedData(screenId)
+        await store.CashierStore.getCashierData(screenId, true)
+      }
+      setLoading(false)
+    })()
+  }, []))
+
   const updateCashierData = () => {
     getCashierData(screenId)
   }
@@ -91,6 +103,27 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
+    if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.FAILURE,
+        header: 'accountApi.kycPendingHeader',
+        message: 'accountApi.kycPendingMessage',
+        note: null,
+        buttons: [
+          {
+            actionText: 'PROCEED',
+            action: () => { navigation.navigate('DrawerKycWrapper') },
+          },
+          {
+            actionText: 'CANCEL',
+            action: () => {},
+            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+          },
+        ]
+      })
+      return
+    }
     isTransferring.current = !isWithdraw
     await updateAmountToWithDraw(withdrawalAmount)
     await postWithdrawAmount(screenId, true, isTransferring.current)

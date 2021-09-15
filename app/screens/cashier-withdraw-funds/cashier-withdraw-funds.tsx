@@ -22,40 +22,54 @@ import { styles } from './cashier-withdraw-funds.styles'
 
 const screenId = "Withdraw.main"
 
-export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(() => {
+export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { totalCashBal, withdrawableBalance, lockedAmount, isLockedAmountDetailsLoading, isWithdrawableBalanceLoading } = store.LockedAmountStore
+  const { fetchData = true } = props?.route?.params || {}
+  const { totalBalance, withdrawableAmount, lockedAmount } = store.CashierStore
   const { withdrawDone, isPostWithdrawAmountLoading, isWithdrawAmountLoading, isTDSDialogOpen, tdsStore, isFraud } = store.WithDrawStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
-  const { kycRemainingSteps, personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
+  const { kycRemainingSteps, personalInformation } = store.UserStore
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
   const { showDialog } = store.ToasterStore
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
-  const timer = useRef(null)
-  const nextApiWait = useRef(null)
-
-  const onBlur = useCallback(() => {
-    timer.current = setTimeout(() => {
-      setLoading(true)
-    }, 500)
-  }, [])
-
-  const onUnmount = useCallback(() => {
-    timer.current && clearTimeout(timer.current)
-  }, [])
 
   useFocusEffect(useCallback(() => {
-    store.LockedAmountStore.getLockedAmountDetails(screenId)
-    store.LockedAmountStore.getWithDrawableBalance(screenId)
-    getProfileDetails(screenId, ['personal_info', 'account_detail'])
-    return onBlur
+    (async () => {
+      if (fetchData) {
+        setLoading(true)
+        await store.UserStore.getCashierRelatedData(screenId)
+        await store.CashierStore.getCashierData(screenId, true)
+      }
+      setLoading(false)
+    })()
   }, []))
 
   const onWithdraw = async () => {
     Keyboard.dismiss()
+    if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
+      showDialog({
+        id: screenId,
+        status: DIALOG_STATE.FAILURE,
+        header: 'accountApi.kycPendingHeader',
+        message: 'accountApi.kycPendingMessage',
+        note: null,
+        buttons: [
+          {
+            actionText: 'PROCEED',
+            action: () => { navigation.navigate('DrawerKycWrapper') },
+          },
+          {
+            actionText: 'CANCEL',
+            action: () => {},
+            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+          },
+        ]
+      })
+      return
+    }
     await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
     await store.WithDrawStore.postWithdrawAmount(screenId)
   }
@@ -69,7 +83,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     if (isOtpRequesting[screenId]) {
       otpRequest()
     }
-    return onUnmount
   }, [isOtpRequesting[screenId]])
 
   const onWithdrawDone = () => {
@@ -95,16 +108,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       onWithdrawDone()
     }
   }, [withdrawDone])
-
-  useEffect(() => {
-    if (!isLockedAmountDetailsLoading && !isWithdrawableBalanceLoading && !isLoadingProfileDetails) {
-      nextApiWait.current = setTimeout(() => {
-        setLoading(false)
-      }, 250)
-    } else if (nextApiWait.current) {
-      clearInterval(nextApiWait.current)
-    }
-  }, [isLockedAmountDetailsLoading, isWithdrawableBalanceLoading, isLoadingProfileDetails])
 
   const onOTPSubmit = (otp) => {
     otp && store.WithDrawStore.withdrawMoney(screenId, otp)
@@ -231,13 +234,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <View style={styles.ContentContainer}>
               <View style={styles.WithdrawalAvailableBalance}>
                 <Text style={styles.WithdrawalAvailableBalanceText1}>Withdrawable Balance</Text>
-                <Text style={styles.WithdrawalAvailableBalanceText2}>₹{convertNumberToCommasKLC(withdrawableBalance, false, true)}</Text>
+                <Text style={styles.WithdrawalAvailableBalanceText2}>₹{convertNumberToCommasKLC(withdrawableAmount, false, true)}</Text>
               </View>
               <CardView style={styles.WithdrawContainer}>
                 <BetterInput
                   placeholder={'Amount'}
                   descriptiveText={' '}
-                  maxLength={Math.max(withdrawableBalance.length, 6)}
+                  maxLength={Math.max(String(withdrawableAmount || '').length, 6)}
                   returnKeyType={'done'}
                   keyboardType={'number-pad'}
                   style={styles.WithdrawInput}
@@ -264,8 +267,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </TouchableOpacity>
               </CardView>
               <CardView style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
-                {infoItem('totalCash', 'Total Cash Balance', totalCashBal)}
-                {infoItem('withdrawBalance', 'Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') })}
+                {infoItem('totalCash', 'Total Cash Balance', totalBalance)}
+                {infoItem('withdrawBalance', 'Withdrawable Balance', withdrawableAmount, () => { navigation.navigate('CashierBalanceDetails') })}
                 {infoItem('lockedBalance', 'Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') }, openLockedAmountModal)}
                 <View style={[styles.BalanceDetails, { paddingBottom: 0 }]}>
                   <View style={styles.TotalCashTextContainer}>
