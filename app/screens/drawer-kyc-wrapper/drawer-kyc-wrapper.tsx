@@ -85,11 +85,14 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     if ((currentWebViewUrl || '').includes(config.AADHAAR_RETURN_URL)) {
       setLoading(true)
       const kyc = await getKycRemainingSteps(screenId)
-      const status = kyc?.docDetails?.address?.documentStatus
-      if (status === KycDocStatus.SUCCESS) {
-        navigation.navigate('PanVerifySuccessBonus')
+      const { documentStatus, documentComment } = kyc?.docDetails?.address || {}
+      if (documentStatus === KycDocStatus.SUCCESS) {
+        navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
       } else {
-        showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.aadharVerificationFail' })
+        showSnackbar(
+          { id: screenId, status: SNACKBAR_STATUS.ERROR, error: documentComment || 'accountApi.aadharVerificationFail' },
+          { translate: !documentComment }
+        )
         navigation.goBack()
       }
       setLoading(false)

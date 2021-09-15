@@ -17,7 +17,7 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
   const rootStore = useStores()
   const navigation = useNavigation()
   const { releaseDocument } = props.route.params || {}
-  const bonusReleaseDocType = (releaseDocument || 'PAN').toUpperCase()
+  const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
   const { getPendingBonus, totalBonusAmount } = rootStore.CashierStore
   const [isLoading, setLoading] = useState(true)
 

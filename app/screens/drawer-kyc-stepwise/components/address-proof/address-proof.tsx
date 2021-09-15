@@ -18,7 +18,7 @@ import { Device, validate, images } from '@utils'
 import {
   AddressButtonAndErrorText,
   addressDefaultForm,
-  addressValidationConstraints,
+  addressValidationConstraints, BonusReleaseDocType,
   formErrors,
   formReducer, KycDocStatus, KycScreenComponentKey,
   uploadDocConstraints,
@@ -53,7 +53,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     personalInformation,
     postDocDetails
   } = rootStore.UserStore
-  const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.ADDRESS]
+  const { documentStatus, documentComment, documentSubType } = kycInfo[KycScreenComponentKey.ADDRESS]
   const { userNickname } = rootStore.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
   const { activeMethod = "", addressDocuments: pickerItems } = kycRemainingSteps
@@ -191,7 +191,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     const status = kyc?.docDetails?.address?.documentStatus
     resetForm()
     if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
-      navigation.navigate('PanVerifySuccessBonus')
+      navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }
   }
 
@@ -323,6 +323,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     )
   }
 
+  const showSuccessScreen = (releaseDocument === BonusReleaseDocType.AADHAR && KycDocStatus.SUCCESS === documentStatus) ? documentSubType === BonusReleaseDocType.AADHAR : KycDocStatus.SUCCESS === documentStatus
+
   return (
     <View style={styles.Container}>
       {isHoverLoading && (
@@ -331,7 +333,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         </View>
       )}
       <View style={styles.Container}>
-        {KycDocStatus.SUCCESS === documentStatus ? (
+        {showSuccessScreen ? (
           <SuccessScreen/>
         ) : (
           <CardView style={styles.CardViewContainer}>

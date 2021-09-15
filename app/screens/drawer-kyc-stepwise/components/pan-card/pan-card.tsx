@@ -24,7 +24,7 @@ interface PanCardProps {
 }
 
 export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) => {
-  const { isSelectedKycType = false } = props || {}
+  const { isSelectedKycType = false, releaseDocument } = props || {}
   const rootStore = useStores()
   const navigation = useNavigation()
   const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps, postDocDetails, kycRemainingSteps } = rootStore.UserStore
@@ -122,7 +122,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     const kyc = await getKycRemainingSteps(screenId)
     const status = kyc?.docDetails?.pan?.documentStatus
     if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
-      navigation.navigate('PanVerifySuccessBonus')
+      navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }
     setIsLoading(false)
   }
