@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, FunctionComponent } from 'react'
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -14,7 +14,7 @@ import HandHistoryIcon from './assets/hand-history.svg'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { styles } from './lobby-drawer.styles'
 
-export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
+export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -31,14 +31,14 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   }, [])
 
   const handleOnPress = (item) => {
-    trackEventCleverTap(`social_media_${item.key}`, store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(`social_media_${item.key}_click`, store.AuthStore.userNickname, store.AuthStore.userId)
     Linking.openURL(item.redirectionUrl)
   }
 
   const renderSocialMediaIcons = () => {
     return socialMedia.map(item => (
       <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)}>
-        <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}></CustomImage>
+        <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
       </TouchableOpacity>
     ))
   }
@@ -68,18 +68,19 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
             style={styles.MenuItemText}>Deposit Offers</Text></TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && rewardsEnabled ? (
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
+        {
+          !Device.isFree && !Device.isSchool && rewardsEnabled
+            ? (<TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-          </TouchableOpacity>
-        ) : !Device.isFree && !Device.isSchool && (
+          </TouchableOpacity>)
+            : !Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
             <View style={styles.ComingSoonContainer}>
               <Text style={styles.ComingSoonText}>COMING SOON</Text>
             </View>
           </TouchableOpacity>
-        )}
+              )}
         {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
             style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
@@ -116,12 +117,16 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
 
       </ScrollView>
-      {socialMedia?.length ? (
-        <>
-          <Divider style={styles.Divider} />
-          <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
-        </>
-      ) : null}
+      {
+        socialMedia?.length
+          ? (
+            <>
+              <Divider style={styles.Divider} />
+              <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
+            </>
+            )
+          : null
+      }
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
