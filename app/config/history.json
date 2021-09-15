@@ -1,5 +1,24 @@
 [
   {
+    "time": "2021-09-15T02:29:52.194Z",
+    "version": "2.0.514+release.soft.force",
+    "changes": [
+      "Introducing the all new PokerBaazi referral program! Unlimited Invites. Unlimited!",
+      "Earn upto 1 Lac per friend",
+      "The party never stops on PokerBaazi!",
+      "We're turning 7 years old and have a massive surprise planned for you!",
+      "Fixed an issue where opening or closing a table would cause inconsistencies",
+      "Performance improvement while swiping between multiple tables"
+    ]
+  },
+  {
+    "time": "2021-09-14T17:14:52.099Z",
+    "version": "2.0.513+staging-test.soft",
+    "changes": [
+      "Fixed navigation delay issue"
+    ]
+  },
+  {
     "time": "2021-09-14T10:44:08.189Z",
     "version": "2.0.512+staging-prod.soft",
     "changes": [

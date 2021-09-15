@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native'
 import { styles } from './drawer-kyc-stepwise.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
-import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from './kyc-constants'
+import { KycScreenOrder, KycScreenComponentKey, KycDocStatus, BonusReleaseDocType } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
 import { Device } from '@utils'
 import { capitalize } from 'lodash'
@@ -70,7 +70,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
     if (kycType) {
       const { documentStatus } = kycInfo[kycType]
       const status = getTitleStatusText(documentStatus)
-      return `${capitalize(releaseDocument || kycType)} - ${status}`
+      return releaseDocument === BonusReleaseDocType.AADHAR ? capitalize(releaseDocument || kycType) : `${capitalize(releaseDocument || kycType)} - ${status}`
     } else {
       const status = kycRemainingSteps.kycStepStatus === KycDocStatus.KYC_NOT_STARTED ? 'Not started' : getTitleStatusText(kycRemainingSteps.kycStepStatus)
       return `KYC - ${status}`
