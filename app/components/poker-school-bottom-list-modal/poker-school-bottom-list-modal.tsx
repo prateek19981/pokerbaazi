@@ -36,7 +36,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         />
       )
     } else {
-      return <PokerSchoolLessonCard source={{ uri: item.thumbnail }}
+      return <PokerSchoolLessonCard source={item.thumbnail}
         lessonTitle={item.title}
         lessonNumber={item.audience}
         duration={item.duration}

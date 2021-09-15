@@ -39,7 +39,7 @@ export const PokerSchoolCoursesModel = types
     isUserDetailLoading: true,
   })).views(self => ({
     getVideoStatus: (videoId) => {
-      return self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed' ? StatusType.COMPLETED : StatusType.STARTED
+      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed')
     }
   }))
   .actions(self => ({

@@ -11,9 +11,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Thumbnail: {
-    height: 85,
-    width: 85,
-    borderRadius: 4,
+    height: '100%',
+    width: '100%',
   } as ImageStyle,
 
   DetailContainer: {
@@ -33,5 +32,24 @@ export const styles = StyleSheet.create({
     color: colors.palette.black41
   } as TextStyle,
 
-  ArrowContainer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginRight: 18 } as ViewStyle
+  ArrowContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginRight: 18
+  } as ViewStyle,
+
+  ImageContainer: {
+    // flex: 1,
+    height: 85,
+    width: 85,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  PlayIcon: {
+    position: 'absolute'
+  }
 })

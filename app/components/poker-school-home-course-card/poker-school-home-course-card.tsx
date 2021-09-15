@@ -1,10 +1,9 @@
-import React, { memo, } from 'react'
+import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 import { PokerSchoolHomeCourseCardProps } from './poker-school-home-course-card.props'
 import { styles } from './poker-school-home-course-card.style'
-import { CustomImage, } from '../custom-image'
-import { CustomImageBackground } from '../custom-image-background'
+import { CustomImage } from '../custom-image'
 
 export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeCourseCardProps> = memo((props: PokerSchoolHomeCourseCardProps) => {
   const {
@@ -14,7 +13,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
     quizCount,
     language,
     onPress,
-    thumbnailSource
+    thumbnailSource,
   } = props
 
   return (
@@ -22,7 +21,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
       <View style={styles.Container}>
         <View style={styles.FD}>
           <Text style={styles.ProficiencyTag}>{proficiency}</Text>
-          <View style={styles.FX}/>
+          <View style={styles.FX} />
         </View>
         <Text numberOfLines={2} style={styles.Title}>{title}</Text>
         <View style={styles.QuizCountContainer}>
@@ -30,7 +29,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
             size={12}
             color={colors.palette.grey41}
           />
-          <Text style={styles.QuizCount}>{videoCount} Videos | {quizCount} Quiz's</Text>
+          <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} | {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
         </View>
         <View style={styles.LanguageContainer}>
           <Icon name='languages'
@@ -39,14 +38,17 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
           />
           <Text style={styles.QuizCount}>{language}</Text>
         </View>
-        <CustomImageBackground source={{ uri: thumbnailSource }}
-          style={styles.Thumbnail} imageStyle={styles.BackGroundImage} ><Icon name='play'
+        <View style={styles.ImageContainer}>
+          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'}/>
+          <Icon name='play'
             size={18}
-            color= {colors.palette.white}
-          /></CustomImageBackground>
+            color={colors.palette.white}
+            style={styles.PlayIcon}
+          />
+        </View>
       </View>
-      <View style={styles.BottomLineOne}/>
-      <View style={styles.BottomLineTwo}/>
+      <View style={styles.BottomLineOne} />
+      <View style={styles.BottomLineTwo} />
     </TouchableOpacity>
   )
 })

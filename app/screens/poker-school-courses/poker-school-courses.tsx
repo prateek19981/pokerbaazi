@@ -64,7 +64,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
               {filteredCourses.map((item, index) => {
                 return <PokerSchoolCourseCard
                   key={index}
-                  source={{ uri: `${item.thumbnail}` }}
+                  source={item.thumbnail}
                   onPress={() => onPress(item)}
                   courseTitle={item.name}
                   quizCount={item.quizCount}

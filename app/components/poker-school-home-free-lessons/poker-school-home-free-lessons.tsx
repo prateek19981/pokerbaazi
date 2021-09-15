@@ -24,11 +24,14 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
   return (
     <View style={style}>
       <TouchableOpacity style={styles.MH} onPress={lesson} activeOpacity={0.6}>
-        <CustomImageBackground source={{ uri: thumbnailSource }}
-          style={styles.Thumbnail} imageStyle={styles.BackGroundImage} ><Icon name='play'
+        <View style={styles.ImageContainer}>
+          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'}/>
+          <Icon name='play'
             size={18}
             color={colors.palette.white}
-          /></CustomImageBackground>
+            style={styles.PlayIcon}
+          />
+        </View>
         <View style={styles.DetailContainer}>
           <View style={styles.TagContainer}>
             <Text style={styles.Tag}>{gameType}</Text>

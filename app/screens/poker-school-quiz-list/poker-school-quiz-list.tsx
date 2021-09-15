@@ -10,11 +10,9 @@ import { images } from '@utils'
 
 import { styles } from './poker-school-quiz-list.style'
 
-export interface PokerSchoolQuizProps {
-  title?: string
-}
+export interface PokerSchoolQuizListProps {}
 
-export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> = observer(() => {
+export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizListProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { quizzes } = rootStore.PokerSchoolStore.Courses

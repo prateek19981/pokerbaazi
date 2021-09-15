@@ -7,11 +7,8 @@ export const styles = StyleSheet.create({
   },
 
   Thumbnail: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 140,
-    width: 267,
-    borderRadius: 4
+    height: '100%',
+    width: '100%',
   } as ImageStyle,
 
   DetailContainer: {
@@ -45,7 +42,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
     fontSize: 10,
     lineHeight: 15,
-    textAlignVertical: 'center'
+    textAlignVertical: 'center',
   } as TextStyle,
 
   Title: {
@@ -55,9 +52,23 @@ export const styles = StyleSheet.create({
     marginLeft: 2,
     marginTop: 12,
     maxWidth: 267,
-
+    color: colors.palette.grey41,
   } as TextStyle,
 
-  BackGroundImage: { borderRadius: 4 } as ImageStyle,
-  TagContainer: { flexDirection: 'row' }
+  TagContainer: {
+    flexDirection: 'row',
+  },
+
+  ImageContainer: {
+    height: 140,
+    width: 267,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PlayIcon: {
+    position: 'absolute',
+  },
 })

@@ -75,7 +75,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           <ScrollView style={styles.ScrollContainer}>
             {filteredFreeLessonsData.map((item) => {
               return (
-                <PokerSchoolLessonCard source={{ uri: item.thumbnail }}
+                <PokerSchoolLessonCard source={item.thumbnail}
                   lessonTitle={item.title}
                   lessonNumber={item.audience}
                   duration={item.duration} key={item.lessonId}

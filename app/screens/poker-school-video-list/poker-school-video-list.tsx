@@ -41,7 +41,7 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
             lessonTitle={item.description}
             lessonNumber={item.title}
             duration={item.duration}
-            source={{ uri: item.thumbnail }}
+            source={item.thumbnail}
             videoStatus={store.PokerSchoolStore.Courses.getVideoStatus(item.id)}
             onPress={() => onPress(item)} />
         }

@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   MH: { marginHorizontal: 6, flex: 1 },
@@ -41,6 +42,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     flex: 1,
     marginTop: 15,
+    color: colors.palette.grey41,
   } as TextStyle,
 
   QuizCountContainer: {
@@ -60,15 +62,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 4,
+    marginBottom: 12
   } as ViewStyle,
 
   Thumbnail: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    resizeMode: 'contain',
-    width: 244,
-    height: 128,
-    marginTop: 12,
+    width: '100%',
+    height: '100%',
   } as ImageStyle,
 
   BottomLineOne: {
@@ -85,6 +84,17 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   } as ViewStyle,
 
-  BackGroundImage: { borderRadius: 4 } as ImageStyle,
+  ImageContainer: {
+    width: 244,
+    height: 128,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PlayIcon: {
+    position: 'absolute'
+  },
 
 })

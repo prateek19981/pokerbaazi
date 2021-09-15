@@ -676,6 +676,10 @@
     "chapter": "Chapter",
     "whatGet": "WHAT YOU’LL GET",
     "description": "DESCRIPTION",
-    "postVideoQuiz": "POST VIDEO QUIZ"
+    "postVideoQuiz": "POST VIDEO QUIZ",
+    "listHeading": "CHAPTER NAME",
+    "live": "LIVE",
+    "thankYou": "Thank You for Watching",
+    "next": "NEXT"
   }
 }

@@ -10,4 +10,5 @@ export interface PokerSchoolFeedsCardProps {
   isDisable?: boolean
   proficiency?: string,
   language?: string,
+  videoURL?: string,
 }

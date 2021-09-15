@@ -156,7 +156,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                           return (
                             <PokerSchoolCourseCard courseTitle={chapter.chapterName}
                               onPress={() => onPress(chapter)}
-                              source={{ uri: `${chapter.chapterThumbnail}` }}
+                              source={chapter.chapterThumbnail}
                               videoCount={chapter.videoCount}
                               quizCount={chapter.quizCount}
                               key={index}

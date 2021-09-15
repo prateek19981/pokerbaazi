@@ -683,6 +683,8 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.png')),
   'image_more_merrier': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/moremerrier.png')),
   'image_earn_more': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
+  'image_filled_star': getSource(require('../screens/poker-school-video-player/assets/star-filled.png')),
+  'image_unfilled_star': getSource(require('../screens/poker-school-video-player/assets/star-unfilled.png')),
 }
 
 export const initImages = () => {

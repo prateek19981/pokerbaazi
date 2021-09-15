@@ -9,19 +9,20 @@ export const styles = StyleSheet.create({
 
   IndicatorStyle: {
     backgroundColor: colors.palette.blue04,
+    height: 5
   },
 
   TabBarContentContainerStyle: {
     width: TAB_WIDTH,
     borderBottomColor: colors.palette.blue136,
-    borderBottomWidth: 2
+    borderBottomWidth: 5
   } as ViewStyle,
 
   LabelStyle: {
     fontSize: 12,
+    lineHeight: 18,
     fontFamily: fonts.regular,
-    justifyContent: 'center',
-    alignItems: 'center',
+    textAlign: 'center',
     width: TAB_WIDTH,
   },
 

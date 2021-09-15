@@ -7,6 +7,7 @@ import {
 import { PokerSchoolLessonCardProps } from './poker-school-lesson-card.props'
 import { styles } from './poker-school-lesson-card.style'
 import { CustomImage } from '../custom-image'
+import { colors, Icon } from '@theme'
 
 export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCardProps> = memo((props: PokerSchoolLessonCardProps) => {
   const {
@@ -20,13 +21,23 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
 
   return (
     <TouchableOpacity style={styles.Container} onPress={onPress}>
-      <CustomImage source={source}
-        style={styles.Thumbnail} />
+      <View style={styles.ImageContainer}>
+        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'cover'}/>
+        <Icon name='play'
+          size={18}
+          color={colors.palette.white}
+          style={styles.PlayIcon}
+        />
+      </View>
       <View style={styles.DetailContainer}>
         <Text numberOfLines={2} style={styles.LessonTitle}>{lessonTitle}</Text>
-        <Text style={styles.LessonNumber}>{lessonNumber}</Text>
-        <Text style={styles.Duration}>{duration}</Text>
-        <Text>{videoStatus}</Text>
+        <Text numberOfLines={1} style={styles.LessonNumber}>{lessonNumber}</Text>
+        <View style={styles.Status}>
+          <Text style={styles.Duration}>{duration}</Text>
+          <View style={styles.BlankView}/>
+          {videoStatus && <Icon name={'tick'} size={12} />}
+        </View>
+
       </View>
 
     </TouchableOpacity>

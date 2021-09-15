@@ -21,12 +21,18 @@ export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCar
 
   return (
     <TouchableOpacity style={styles.Container} onPress={onPress}>
-      <CustomImage source={source}
-        style={styles.Thumbnail} />
+      <View style={styles.ImageContainer}>
+        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'cover'}/>
+        <Icon name='play'
+          size={18}
+          color={colors.palette.white}
+          style={styles.PlayIcon}
+        />
+      </View>
       <View style={styles.DetailContainer}>
         <Text numberOfLines={2} style={styles.LessonTitle}>{courseTitle}</Text>
         <View style={styles.ArrowContainer}>
-          <Text style={styles.LessonNumber}>{videoCount} {translate('pokerSchoolStatic.video')} | {quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
+          <Text style={styles.LessonNumber}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} | {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
           <Icon name={'more-arrow'} size={12} color={colors.palette.black41} />
         </View>
       </View>

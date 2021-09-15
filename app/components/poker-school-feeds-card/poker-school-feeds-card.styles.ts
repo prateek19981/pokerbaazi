@@ -6,14 +6,23 @@ export const styles = StyleSheet.create({
   BGImage: {
     width: Device.screenWidth,
     height: 211,
-    justifyContent: 'flex-end',
   } as ImageStyle,
 
   DetailContainer: {
+    ...StyleSheet.absoluteFillObject,
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignContent: 'flex-end',
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  LiveContainer: {
+    position: 'absolute',
+    bottom: 0,
+    padding: 16,
+    paddingTop: 0,
+    alignItems: 'center',
+    flexDirection: 'row',
   } as ViewStyle,
 
   LiveText: {
@@ -21,7 +30,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10,
     lineHeight: 15,
-    alignSelf: 'center',
+    alignSelf: 'flex-end',
     paddingVertical: 4,
     paddingHorizontal: 9.5,
     borderRadius: 2,
@@ -43,7 +52,7 @@ export const styles = StyleSheet.create({
 
   TitleContainer: {
     paddingLeft: 20,
-    marginTop: 12
+    marginTop: 12,
   } as ViewStyle,
 
   Title: {
@@ -52,7 +61,7 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     fontFamily: fonts.regular,
     fontWeight: '600',
-    color: colors.palette.black06
+    color: colors.palette.black06,
   } as TextStyle,
 
   Tag: {
@@ -73,5 +82,38 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
   } as TextStyle,
 
-  TagContainer: { flexDirection: 'row' }
+  TagContainer: {
+    flexDirection: 'row',
+  },
+
+  Thumbnail: {
+    height: '100%',
+    width: '100%',
+  } as ImageStyle,
+
+  WatchingText: {
+    fontSize: 10,
+    lineHeight: 15,
+    fontWeight: '400',
+    color: colors.palette.white,
+  } as TextStyle,
+
+  BlankView: {
+    flex: 1,
+  } as ViewStyle,
+
+  YouTubeContainer: {
+    backgroundColor: colors.palette.black,
+  } as ViewStyle,
+
+  CoverDot: {
+    top: 0,
+    height: 50,
+    width: '100%',
+    position: 'absolute',
+  } as ViewStyle,
+
+  WebViewStyle: {
+    opacity: 0.99,
+  } as ViewStyle,
 })

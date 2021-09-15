@@ -81,6 +81,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PlaylistModalContainer: {
+    flex: 1,
     justifyContent: 'flex-end',
     bottom: 0
   } as ViewStyle,
@@ -128,6 +129,56 @@ export const styles = StyleSheet.create({
 
   PromotionCard: {
     marginVertical: 34
-  } as ViewStyle
+  } as ViewStyle,
+
+  ListHeaderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginRight: 35,
+    marginLeft: 25,
+    marginBottom: 20,
+    marginTop: 31.5
+  } as ViewStyle,
+
+  ListHeading: {
+    color: colors.palette.grey41,
+    opacity: 0.5,
+    fontWeight: '500',
+    fontSize: 12,
+    lineHeight: 20
+  } as TextStyle,
+
+  CrossIcon: {
+    opacity: 0.5
+  } as ViewStyle,
+
+  ThankYou: { lineHeight: 21.6, fontWeight: '500', fontSize: 18, textAlign: 'center', marginTop: 23.5 } as TextStyle,
+
+  StarContainer: {
+    flexDirection: 'row',
+    marginHorizontal: 76,
+    justifyContent: 'space-between',
+    marginVertical: 21,
+  } as ViewStyle,
+
+  IconStyle: { height: 25, width: 25 } as ViewStyle,
+
+  NextHeading: {
+    marginHorizontal: 25,
+    color: colors.palette.grey41,
+    fontSize: 12,
+    lineHeight: 20,
+    fontWeight: '500',
+    marginBottom: 16,
+  } as TextStyle,
+
+  NextItemContainer: { marginHorizontal: 22.5 },
+
+  PromotionContainer: {
+    marginHorizontal: 17.5,
+    marginVertical: 34,
+  } as ViewStyle,
+
+  WebView: { opacity: 0.99 }
 
 })

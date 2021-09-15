@@ -7,5 +7,5 @@ export interface PokerSchoolLessonCardProps {
   lessonTitle?: string,
   lessonNumber?: string,
   duration?: string,
-  videoStatus?: string,
+  videoStatus?: boolean,
 }
