@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { Divider, IconAvatar, CustomImage } from '@components'
 import { useStores } from '@models'
-import { Device, getDisplayVersion, images, isHermes } from '@utils'
+import { Device, getDisplayVersion, images, isHermes, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 
@@ -19,7 +19,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   const navigation = useNavigation()
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsEnabled } = store.AppStaticConfigStore
+  const { rewardsEnabled, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -29,6 +29,19 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
   }, [])
+
+  const handleOnPress = (item) => {
+    trackEventCleverTap(`social_media_${item.key}`, store.AuthStore.userNickname, store.AuthStore.userId)
+    Linking.openURL(item.redirectionUrl)
+  }
+
+  const renderSocialMediaIcons = () => {
+    return socialMedia.map(item => (
+      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)}>
+        <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}></CustomImage>
+      </TouchableOpacity>
+    ))
+  }
 
   return (
     <View style={styles.Container}>
@@ -101,8 +114,14 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}><Icon name={'table-drawer-exit'} size={20}/><Text
           style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
+
       </ScrollView>
-      <Divider style={styles.Divider}/>
+      {socialMedia?.length ? (
+        <>
+          <Divider style={styles.Divider} />
+          <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
+        </>
+      ) : null}
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}

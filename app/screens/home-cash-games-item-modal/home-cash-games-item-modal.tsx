@@ -9,7 +9,7 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
 
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -141,6 +141,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         isTouchable={true}
         onPress={async () => {
           if (store.PokerTables.canJoinTables || isOpenTable) {
+            if (Device.isFree) {
+              trackEventCleverTap(
+                translate('trackingEventNames.gameTableOpen'),
+                store.AuthStore.userNickname,
+                store.AuthStore.userId,
+              )
+            }
             navigateToTableNavigator(item)
           } else {
             Alert.alert(

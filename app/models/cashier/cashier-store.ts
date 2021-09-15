@@ -4,11 +4,14 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { translate } from '@translate'
+import { Device, trackEventCleverTap } from '@utils'
 
-export const CashierModel = types.model('CashierStore')
+export const CashierModel = types
+  .model('CashierStore')
   .extend(withRootStore)
   .props({
-    neverShowBonusModal: types.optional(types.boolean, false)
+    neverShowBonusModal: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     bonus: 0,
@@ -31,10 +34,10 @@ export const CashierModel = types.model('CashierStore')
     pendingBonuses: [],
     totalBonusAmount: 0,
     releaseDocument: '',
-    aadharDigilockerUrl: ''
+    aadharDigilockerUrl: '',
   }))
-  .actions((self) => ({
-    updateCashierDetails: (balances) => {
+  .actions(self => ({
+    updateCashierDetails: balances => {
       self.bonus = balances.real.bonus
       self.totalBalance = balances.real.total
       self.lockedAmount = balances.real.locked
@@ -88,29 +91,35 @@ export const CashierModel = types.model('CashierStore')
       self.signUpBonusType = ''
       self.pendingBonuses = []
       self.neverShowBonusModal = false
-    }
+    },
   }))
-  .actions((self) => ({
-    getCashierData: flow(function* (screenId: string, recalculateCoinCriteria = false, showFailedError = true) {
+  .actions(self => ({
+    getCashierData: flow(function*(screenId: string, recalculateCoinCriteria = false, showFailedError = true) {
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
-        const payload = [
-          { key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }
-        ]
+        const payload = [{ key: 'recalculate_coin_criteria', value: recalculateCoinCriteria }]
         const data = yield Api.getCashierBalances(payload)
         self.isLoading = false
         self.isBalanceInitiallyFetched = true
         if (data.msg.response) {
           self.updateCashierDetails(data.msg.response.data)
         } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.ERROR,
+            error: 'accountApi.getCashierBalancesFailed',
+          })
         }
       } catch (error) {
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
         if (showFailedError) {
-          self.rootStore.showApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierBalances' })
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'getCashierBalancesFailed',
+            sentryLogText: 'getCashierBalances',
+          })
         } else {
           Sentry.log(`Get cashier balances failed: ${error}`)
         }
@@ -121,7 +130,7 @@ export const CashierModel = types.model('CashierStore')
       try {
         const payload = [
           { key: 'bonus_type', value: bonusType },
-          { key: 'txn_status_type', value: txnStatusType }
+          { key: 'txn_status_type', value: txnStatusType },
         ]
         const { msg } = yield Api.getPendingBonus(payload)
         if (msg) {
@@ -129,18 +138,18 @@ export const CashierModel = types.model('CashierStore')
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          const { releaseDocument = '', aadharDigilockerUrl } = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
-          isInit && self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '', aadharDigilockerUrl || '')
+          const { releaseDocument = '', aadharDigilockerUrl } =
+            (self.pendingBonuses.filter(bonusItem => bonusItem.bonusType === 'signup') || [])[0] || {}
+          isInit &&
+            self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '', aadharDigilockerUrl || '')
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)
       }
-    })
-
+    }),
   }))
-  .actions((self) => ({
-
-    claimPracticeChips: flow(function* (screenId: string) {
+  .actions(self => ({
+    claimPracticeChips: flow(function*(screenId: string) {
       try {
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
@@ -148,10 +157,17 @@ export const CashierModel = types.model('CashierStore')
           id: screenId,
           status: DIALOG_STATE.SUCCESS,
           header: 'accountApi.practiceChipsClaimedHeader',
-          message: 'accountApi.practiceChipsClaimedMessage'
+          message: 'accountApi.practiceChipsClaimedMessage',
         })
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
+        if (Device.isFree) {
+          trackEventCleverTap(
+            translate('trackingEventNames.claimPracticeChips'),
+            self.rootStore.AuthStore.userNickname,
+            self.rootStore.AuthStore.userId,
+          )
+        }
       } catch (error) {
         if (error.code === 422095) {
           Sentry.log(`Claim practice chips: ${error}`)
@@ -160,15 +176,18 @@ export const CashierModel = types.model('CashierStore')
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.practiceChipsAlreadyClaimedHeader',
             message: 'accountApi.practiceChipsClaimedMessage',
-            note: 'accountApi.practiceChipsAlreadyClaimedMessage'
+            note: 'accountApi.practiceChipsAlreadyClaimedMessage',
           })
         } else {
-          self.rootStore.showApiError({ error, defaultError: 'practiceChipsClaimFailed', sentryLogText: 'claimPracticeChips' })
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'practiceChipsClaimFailed',
+            sentryLogText: 'claimPracticeChips',
+          })
         }
         self.isClaimingPracticeChips = false
       }
-    })
-
+    }),
   }))
 
 export type CashierStoreType = typeof CashierModel.Type;

@@ -280,7 +280,10 @@
     "rafMoreOptions": "raf_more_options",
     "rafWhatsapp": "raf_whatsapp",
     "rafCodeCopy": "raf_code_copy",
-    "fantasyClick": "fantasy_click"
+    "fantasyClick": "fantasy_click",
+    "claimPracticeChips": "claim_practice_chips",
+    "freeGamesClick": "free_games_click",
+    "gameTableOpen": "game_table_open"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

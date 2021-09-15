@@ -6,6 +6,7 @@ import { Api, Sentry } from '@services'
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
 import { registerScreen } from './static-auth-config'
+import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { apiErrorMessages } from './static-api-error-config'
 
@@ -16,8 +17,16 @@ export const AppStaticConfigData = {
   suggestedAddCashAmounts,
   registerScreen,
   mainBannersDefault,
-  apiErrorMessages
+  apiErrorMessages,
+  socialMedia
 }
+
+const SocialMedia = types.model('SocialMedia', {
+  key: types.string,
+  title: types.string,
+  imageUrl: types.string,
+  redirectionUrl: types.string
+})
 
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
@@ -29,6 +38,7 @@ export const AppStaticConfigModel = types
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
     rewardsEnabled: types.optional(types.boolean, false),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
+    socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia)
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -41,7 +51,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -49,7 +59,7 @@ export const AppStaticConfigModel = types
           self.mainBanners = mainBannersConfig
           self.registerScreen = registerScreenConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
-
+          self.socialMedia = socialLinkConfig
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)

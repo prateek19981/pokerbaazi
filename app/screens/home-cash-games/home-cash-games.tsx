@@ -7,7 +7,7 @@ import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCar
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { images } from '@utils'
+import { Device, images, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { GAME_LIST_TYPE } from '@constants'
 
@@ -91,6 +91,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }, [store.isLobbyConnected])
 
   useEffect(() => {
+    if (Device.isFree) {
+      trackEventCleverTap(
+        translate('trackingEventNames.freeGames'),
+        store.AuthStore.userNickname,
+        store.AuthStore.userId,
+      )
+    }
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }

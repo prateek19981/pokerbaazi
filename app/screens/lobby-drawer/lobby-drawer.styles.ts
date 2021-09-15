@@ -160,4 +160,28 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
   } as ImageStyle,
 
+  ConnectWithUs: {
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC,
+    marginTop: 16,
+    marginHorizontal: 24
+  },
+
+  IconContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-around",
+    flexWrap: "wrap",
+    marginHorizontal: 16,
+    paddingBottom: 7,
+    paddingTop: 14,
+  },
+
+  SocialMediaIcon: {
+    width: 30,
+    height: 30,
+    marginHorizontal: 8,
+  }
+
 })
