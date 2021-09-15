@@ -8,32 +8,42 @@ import { useStores } from '@models'
 import { styles } from './poker-school-bottom-list-modal.styles'
 import { PokerSchoolQuizCard } from '../poker-school-quiz-card/poker-school-quiz-card'
 import { PokerSchoolBottomListProps } from './poker-school-bottom-list-modal.props'
+import { PokerSchoolLessonCard } from '../poker-school-lesson-card'
 
 export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBottomListProps> = memo((props) => {
 
   const rootStore = useStores()
-  const { getQuizStatus } = rootStore.PokerSchoolStore.Quiz
   const { list, visible, onHideModal, nextScreen } = props
 
   const onModalHide = () => {
     onHideModal()
   }
 
-  const navigationHandler = (quizId) => {
-    nextScreen(quizId)
+  const navigationHandler = (nextItemId, nextItemType, quizType) => {
+    nextScreen(nextItemId, nextItemType, quizType)
     onModalHide()
   }
 
   const renderItem = ({ item }) => {
-    return (
-      <PokerSchoolQuizCard
-        title={item.quizTitle}
-        question={item.questionCount}
-        quizStatus={getQuizStatus(item.quizId)}
-        key={item.quizId}
-        onPress = {() => navigationHandler(item.quizId)}
+    if (item.type === 'quiz') {
+      return (
+        <PokerSchoolQuizCard
+          title={item.quizTitle}
+          question={item.questionCount}
+          quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
+          key={item.id}
+          onPress = { () => navigationHandler(item.id, item.type, 'chapter') }
+        />
+      )
+    } else {
+      return <PokerSchoolLessonCard source={{ uri: item.thumbnail }}
+        lessonTitle={item.title}
+        lessonNumber={item.audience}
+        duration={item.duration}
+        key={item.id}
+        onPress={() => navigationHandler(item.id, item.type, 'none')}
       />
-    )
+    }
   }
 
   return (
@@ -50,7 +60,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       contentContainerStyle={styles.PlaylistModal}
     >
       <FlatList
-        keyExtractor={item => item.quizId}
+        keyExtractor={item => item.id}
         data={list}
         renderItem={renderItem}
       />

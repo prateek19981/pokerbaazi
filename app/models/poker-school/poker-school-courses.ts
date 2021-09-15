@@ -26,12 +26,12 @@ export const PokerSchoolCoursesModel = types
     videos: [],
     quizzes: [],
     id: '',
-    quizId: '',
     freeLessonsFilters: [],
     coursesFilters: [],
     filteredFreeLessonsData: [],
     filteredCourses: [],
     activeList: [],
+    currentItem: {},
     nextItem: {},
     videoStatus: {},
     isVideoCompleted: false,
@@ -172,10 +172,21 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
+    setUserVideoViewedDuration(id, viewedDuration) {
+      self.videoStatus[id] = {
+        status: StatusType.STARTED,
+        userViewed: { viewedDuration }
+      }
+    },
+
     postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
       try {
         self.isVideoCompleted = true
         yield Api.postUserSchoolProgress(payload)
+        self.videoStatus[payload.componentId] = {
+          status: 'completed'
+        }
+        self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
       } catch (error) {
         self.isVideoCompleted = false
@@ -193,9 +204,19 @@ export const PokerSchoolCoursesModel = types
       self.activeList = list
     },
 
-    getNextItemFromActiveList(currentItem) {
-      const currentItemIndex = self.activeList.findIndex(item => item.id === currentItem)
-      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : null
+    getNextItemFromActiveList(currentItemId) {
+      const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)
+      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
     },
+
+    getCurrentItemFromActiveList(currentItemId) {
+      const currentItem = self.activeList.find(item => item.id === currentItemId)
+      if (currentItem?.type === 'quiz') return
+      self.currentItem = currentItem
+    },
+
+    getWatchNowItem() {
+      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
+    }
 
   }))

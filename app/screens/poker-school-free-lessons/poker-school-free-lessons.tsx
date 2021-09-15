@@ -44,13 +44,12 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     store.PokerSchoolStore.Courses.getFilteredFreeLessons(selectedFilter)
   }
 
-  const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: item.lessonId,
-    title: item.title,
-    description: item.description,
-    videoId: item.videoId,
-    list: freeLessons,
-  })
+  const onPress = (item, lessonList) => {
+    store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList)
+    navigation.navigate('PokerSchoolVideoPlayer', {
+      id: item.lessonId
+    })
+  }
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -80,7 +79,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                   lessonTitle={item.title}
                   lessonNumber={item.audience}
                   duration={item.duration} key={item.lessonId}
-                  onPress={() => onPress(item)
+                  onPress={() => onPress(item, freeLessons)
                   }
                 />
               )

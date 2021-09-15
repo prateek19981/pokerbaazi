@@ -35,6 +35,10 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
     })()
   }, [])
 
+  useEffect(() => {
+    store.PokerSchoolStore.Courses.updateActiveVideoList(chapterDetails.videoAndQuiz)
+  }, [chapterDetails])
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}

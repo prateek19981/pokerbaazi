@@ -43,8 +43,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
-
-  const { videos, individualCourseDetail } = store.PokerSchoolStore.Courses
+  const { individualCourseDetail } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -53,10 +52,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       setIsLoading(false)
     })()
   }, [])
-
-  useEffect(() => {
-    setNumLines(textShown ? undefined : 3)
-  }, [textShown])
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -73,7 +68,10 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const toggleTextShown = () => {
     setTextShown(!textShown)
   }
-  const onPress = (chapter) => navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
+
+  const onPress = (chapter) => {
+    navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
+  }
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -85,7 +83,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   )
 
   const watchNowHandler = () => {
-    Alert.alert('To be implement')
+    // navigation.navigate('PokerSchoolVideoPlayer')
+    store.PokerSchoolStore.Courses.getWatchNowItem()
   }
 
   return (
@@ -140,7 +139,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 </View>
               </View>
               <Button
-                onPress={watchNowHandler}
+                onPress={() => watchNowHandler()}
                 title={'WATCH NOW'}
                 icon={<Icon name={'play'} color={colors.palette.blue28} style={styles.PlayIcon} />}
                 type={'outline'}

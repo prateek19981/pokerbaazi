@@ -18,10 +18,9 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> 
   const navigation = useNavigation()
   const rootStore = useStores()
   const { quizzes } = rootStore.PokerSchoolStore.Courses
-  const { userQuizzesResponses, updateActiveList, getQuizStatus } = rootStore.PokerSchoolStore.Quiz
+  const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
-  const quizNavigationHandler = (quizId, list) => {
-    updateActiveList(list)
+  const quizNavigationHandler = (quizId) => {
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
     } else {
@@ -48,8 +47,8 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizProps> 
                 <PokerSchoolQuizCard
                   key={item.id}
                   title={item.quizTitle}
-                  quizStatus={getQuizStatus(item.id)}
-                  onPress={() => quizNavigationHandler(item.id, quizzes)}
+                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
+                  onPress={() => quizNavigationHandler(item.id)}
                   question={item.questionCount}
                   tileStyle={styles.tile}
                 />

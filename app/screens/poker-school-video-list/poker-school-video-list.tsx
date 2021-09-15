@@ -20,13 +20,9 @@ export const PokerSchoolVideoList: React.FunctionComponent<VideoListProps> = obs
   const navigation = useNavigation()
   const { videos, chapterDetails } = store.PokerSchoolStore.Courses
 
-  const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: item.id,
-    title: item.title,
-    description: item.description,
-    videoId: item.videoId,
-    list: chapterDetails.videoAndQuiz,
-  })
+  const onPress = (item) => {
+    navigation.navigate('PokerSchoolVideoPlayer', { id: item.id })
+  }
 
   const listEmptyComponent = () => (
     <GenericErrorLottie

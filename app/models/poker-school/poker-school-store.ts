@@ -36,7 +36,7 @@ const schoolRootStoreActions = (self) => {
           self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
         })
         videoProgress.forEach(video => {
-          self.appVideoProgress[video.videoId] = { status: video.status, userViewed: { ...video.userViewed } }
+          self.appVideoProgress[video.videoId] = { status: video.status }
         })
       })
     })

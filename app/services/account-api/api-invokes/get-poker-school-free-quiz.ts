@@ -23,7 +23,9 @@ export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
       quizzes: []
     }
     if (typeof response !== 'string') {
-      responseObj.quizzes = response
+      responseObj.quizzes = response.data.map(quiz => {
+        return { ...quiz, id: quiz.quizId, type: 'quiz' }
+      })
     }
     return responseObj
   }

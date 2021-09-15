@@ -32,11 +32,12 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const [isLoading, setIsLoading] = useState(true)
   const [isNextLoading, setIsNextLoading] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
-  const quizIdRef = useRef({ quizId: props.route.params?.quizId }).current
   const goBackRoute = props.route.params?.goBackRoute
+  const currentItemIdRef = useRef({ currentItemId: props.route.params?.quizId }).current
   const quizTypeRef = useRef({ quizType: props.route.params?.quizType }).current
 
-  const { questionnaireScore, questionnaireData, totalQuestions, activeList, nextItem, userQuizzesResponses } = store.PokerSchoolStore.Quiz
+  const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
+  const { activeList, nextItem } = store.PokerSchoolStore.Courses
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   const fetchData = async (quizId) => {
@@ -44,14 +45,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizTypeRef.quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
     }
-    store.PokerSchoolStore.Quiz.getNextItemFromActiveList(quizId)
+    store.PokerSchoolStore.Courses.getNextItemFromActiveList(quizId)
   }
 
   useEffect(() => {
     if (isFocused) {
       (async () => {
         setIsLoading(true)
-        await fetchData(quizIdRef.quizId)
+        await fetchData(currentItemIdRef.currentItemId)
         setIsLoading(false)
       })()
     }
@@ -97,19 +98,24 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     setIsNextLoading(false)
   }
 
-  const nextButtonHandler = async (currentQuizId) => {
-    if (currentQuizId === quizIdRef.quizId && (userQuizzesResponses[currentQuizId]?.status === 'completed')) return
-    quizIdRef.quizId = currentQuizId
-    await fetchNextButtonData(currentQuizId)
-    if (userQuizzesResponses[currentQuizId]?.status !== 'completed') {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentQuizId })
+  const nextButtonHandler = async (currentItemId, itemType, quizType) => {
+    if (itemType === 'video') {
+      console.log("videoId", currentItemId)
+      navigation.navigate('PokerSchoolVideoPlayer', { id: currentItemId })
+      return
+    }
+    if (currentItemId === currentItemIdRef.currentItemId && (userQuizzesResponses[currentItemId]?.status === 'completed')) return
+    currentItemIdRef.currentItemId = currentItemId
+    await fetchNextButtonData(currentItemId)
+    if (userQuizzesResponses[currentItemId]?.status !== 'completed') {
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId, quizType })
     }
   }
 
   const viewSolutionsHandler = () => {
     navigation.navigate('PokerSchoolQuestionnaire',
       {
-        quizId: quizIdRef.quizId,
+        quizId: currentItemIdRef.currentItemId,
         quizType: quizTypeRef.quizType,
         goBackRoute
       })
@@ -157,7 +163,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
-          onPress={() => nextButtonHandler(nextItem.quizId)}
+          onPress={() => nextButtonHandler(nextItem.id, nextItem.type, quizTypeRef.quizType)}
         /> : null}
         <Button
           title={'View Solutions'}
@@ -165,7 +171,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
           onPress={viewSolutionsHandler}
-          disabled={!userQuizzesResponses[quizIdRef.quizId]?.status || (userQuizzesResponses[quizIdRef.quizId]?.status !== 'completed')}
+          disabled={!userQuizzesResponses[currentItemIdRef.currentItemId]?.status || (userQuizzesResponses[currentItemIdRef.currentItemId]?.status !== 'completed')}
         />
       </View>
       {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>

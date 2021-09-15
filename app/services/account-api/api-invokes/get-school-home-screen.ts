@@ -52,10 +52,13 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
             responseObj.homeScreenFreeLessons = sectionObj[sectionKey].data || []
             responseObj.homeScreenFreeLessons = responseObj.homeScreenFreeLessons.map(freeLesson => {
               const videoId = freeLesson.videoURL.split('v=')[1]
-              return { ...freeLesson, videoId }
+              return { ...freeLesson, videoId, id: freeLesson.lessonId, type: 'video' }
             })
           } else if (sectionKey === 'quiz') {
             responseObj.homeScreenQuizzes = sectionObj[sectionKey].data || []
+            responseObj.homeScreenQuizzes = responseObj.homeScreenQuizzes.map(quiz => {
+              return { ...quiz, id: quiz.quizId, type: 'quiz' }
+            })
           } else if (sectionKey === 'Banner') {
             responseObj.homeScreenBanners = sectionObj[sectionKey].data || []
           }

@@ -25,8 +25,6 @@ export const PokerSchoolQuizModel = types
     isQuizSubmitted: false,
     freeQuizzes: [],
     quizStatus: {},
-    activeList: [],
-    nextItem: {},
   }))
   .views(self => ({
     getQuizStatus: (quizId) => {
@@ -64,7 +62,7 @@ export const PokerSchoolQuizModel = types
     fetchFreeQuizzes: flow(function* (screenId: string) {
       try {
         const resp = yield Api.getPokerSchoolFreeQuizzes()
-        self.freeQuizzes = resp.msg.quizzes.data
+        self.freeQuizzes = resp.msg.quizzes
       } catch (err) {
         const snackbarData = {
           id: screenId,
@@ -153,15 +151,5 @@ export const PokerSchoolQuizModel = types
         Sentry.log(`Post user data failed error: ${{ error: snackbarData }}`)
         self.rootStore.ToasterStore.showSnackbar(snackbarData)
       }
-    }),
-
-    updateActiveList(list) {
-      self.activeList = list
-    },
-
-    getNextItemFromActiveList(currentItem) {
-      const currentItemIndex = self.activeList.findIndex(item => item.quizId === currentItem)
-      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
-    },
-
+    })
   }))

@@ -40,5 +40,25 @@ export const styles = StyleSheet.create({
 
   ArrowIcon: {
     transform: [{ rotate: '-180deg' }]
-  } as ImageStyle
+  } as ImageStyle,
+
+  BottomTileThumbnail: {
+    height: 70,
+    width: 70
+  } as ViewStyle,
+
+  BottomTileTextContainer: {
+    flex: 1,
+    paddingHorizontal: 18
+  } as ViewStyle,
+
+  BottomTileTitle: {
+    fontSize: 10,
+    lineHeight: 12
+  } as TextStyle,
+
+  BottomTileDescription: {
+    fontSize: 14,
+    lineHeight: 16
+  } as TextStyle,
 })

@@ -54,7 +54,7 @@ export const styles = StyleSheet.create({
   ReadMore: {
     lineHeight: 20,
     fontSize: 12,
-    marginTop: 12,
+    // marginTop: 12,
     color: colors.palette.blue28
   } as TextStyle,
 
