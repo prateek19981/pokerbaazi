@@ -2,9 +2,9 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Linking, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import {
-  CustomImageBackground,
   BonusModal,
   CardView,
+  CustomImageBackground,
   CustomTouchableButton,
   LoadProgress,
   ScreenHeader,
@@ -17,14 +17,13 @@ import { Transactions } from './transaction-raf/transaction-raf'
 import { FriendsInvited } from './friends-invited/friends-invited'
 import { HowItWorks } from './how-it-works'
 import { styles } from './lobby-more-refer-a-friend.styles'
-import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
-import { base64OthersHindi, base64Others } from './assets'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 const screenId = 'Invite And Earn'
@@ -129,12 +128,9 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
         translate(`accountApi.branchShareReferDesktopUrl`),
       )
 
-      const imageUrl = shareTextInHindi ? base64OthersHindi : base64Others
-
       const shareOptions = {
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
-        ...(Device.isAndroid && { url: imageUrl }),
       }
 
       Share.open(shareOptions)
