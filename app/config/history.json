@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-09-14T17:14:52.099Z",
+    "version": "2.0.513+staging-test.soft",
+    "changes": [
+      "Fixed navigation delay issue"
+    ]
+  },
+  {
     "time": "2021-09-14T10:44:08.189Z",
     "version": "2.0.512+staging-prod.soft",
     "changes": [

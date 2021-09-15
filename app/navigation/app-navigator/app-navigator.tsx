@@ -1,5 +1,5 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, StatusBar, View, Animated, Easing } from 'react-native'
+import { Text, StatusBar, View, Animated } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
@@ -127,11 +127,11 @@ const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
 const MainStack = createNativeStackNavigator()
-const LobbyStack = createNativeStackNavigator()
-const LobbySchoolStack = createNativeStackNavigator()
+const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
+const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const LobbySchoolTabs = createBottomTabNavigator()
+const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
@@ -140,44 +140,44 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
   const shineAnim1 = useRef(new Animated.Value(-16))
 
-  const handleAnimation = (animation, value = 25, timing = 400): Animated.CompositeAnimation => {
-    return Animated.timing(animation.current, {
-      duration: timing,
-      toValue: value,
-      useNativeDriver: true,
-      easing: Easing.ease,
-    })
-  }
+  // const handleAnimation = (animation, value = 25, timing = 400): Animated.CompositeAnimation => {
+  //   return Animated.timing(animation.current, {
+  //     duration: timing,
+  //     toValue: value,
+  //     useNativeDriver: true,
+  //     easing: Easing.ease,
+  //   })
+  // }
 
-  const animationSequence = () => {
-    return [
-      handleAnimation(shineAnim1),
-      handleAnimation(shineAnim1, -16, 0),
-      handleAnimation(shineAnim1),
-      handleAnimation(shineAnim1, -16, 0),
-    ]
-  }
-
-  const startShineAnim = () => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.delay(1000),
-        ...animationSequence(),
-
-        Animated.delay(2000),
-        ...animationSequence(),
-
-        Animated.delay(2000),
-        ...animationSequence(),
-
-        Animated.delay(2000),
-      ]),
-    ).start()
-  }
-
-  useEffect(() => {
-    startShineAnim()
-  }, [])
+  // const animationSequence = () => {
+  //   return [
+  //     handleAnimation(shineAnim1),
+  //     handleAnimation(shineAnim1, -16, 0),
+  //     handleAnimation(shineAnim1),
+  //     handleAnimation(shineAnim1, -16, 0),
+  //   ]
+  // }
+  //
+  // const startShineAnim = () => {
+  //   Animated.loop(
+  //     Animated.sequence([
+  //       Animated.delay(1000),
+  //       ...animationSequence(),
+  //
+  //       Animated.delay(2000),
+  //       ...animationSequence(),
+  //
+  //       Animated.delay(2000),
+  //       ...animationSequence(),
+  //
+  //       Animated.delay(2000),
+  //     ]),
+  //   ).start()
+  // }
+  //
+  // useEffect(() => {
+  //   startShineAnim()
+  // }, [])
 
   const getRewardsIcon = (focused) => {
     return (
@@ -242,7 +242,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   )
 })
 
-const LobbySchoolTabsNavigator = observer((props) => {
+const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -293,7 +293,7 @@ const LobbyDrawerNavigator = observer((props) => {
 
 })
 
-const LobbyStackNavigator = observer((props) => {
+const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
 
@@ -406,16 +406,16 @@ const LobbyStackNavigator = observer((props) => {
   )
 })
 
-const LobbySchoolStackNavigator = observer((props) => {
+const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => {
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
       <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-        <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
-        <LobbyStack.Screen name='DrawerAccountSecurity' component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='DrawerChangePassword' component={DrawerChangePassword} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbySchoolStack.Screen name='DrawerAccountSecurity' component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='DrawerChangePassword' component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='PokerSchoolIndividualCourse' component={PokerSchoolIndividualCourse} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolChapter' component={PokerSchoolChapter} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolVideoPlayer' component={PokerSchoolVideoPlayer} options={styles.mainScreenConfig} />
@@ -423,8 +423,8 @@ const LobbySchoolStackNavigator = observer((props) => {
         <LobbySchoolStack.Screen name='PokerSchoolQuestionnaire' component={PokerSchoolQuestionnaire} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolScores' component={PokerSchoolScores} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolQuiz' component={PokerSchoolQuiz} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
       </LobbySchoolStack.Navigator>
     </>
   )
