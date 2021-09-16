@@ -87,7 +87,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                   <Text style={styles.ComingSoonText}>COMING SOON</Text>
                 </View>
               </TouchableOpacity>
-            )}
+              )}
         {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}>
             <Icon name={'lobby-drawer-my-career'} size={20}/>
@@ -155,7 +155,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <Divider style={styles.Divider} />
               <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
             </>
-          )
+            )
           : null
       }
       <TouchableOpacity
@@ -172,8 +172,8 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
           { Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']}/> }
           { Device.isAndroid && <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']}/> }
-          { isHermes && <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']}/> }
-          { !Device.isRelease && <CustomImage style={styles.AppVersionLogo} source={images['image_bug']}/> }
+          { Device.isDebug && isHermes && <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']}/> }
+          { Device.isDebug && <CustomImage style={styles.AppVersionLogo} source={images['image_bug']}/> }
         </View>
       </TouchableOpacity>
     </View>

@@ -15,8 +15,10 @@ export const FantasyGameModel = types
       try {
         const data = yield Api.getFantasyGameUrl()
         self.gameUrl = data?.msg?.url || ''
+        return true
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getFantasyGameUrl' })
+        self.rootStore.showApiError({ error, defaultError: 'somethingWentWrong', sentryLogText: 'getFantasyGameUrl' })
+        return false
       }
     }),
     clearGameUrl: () => {
