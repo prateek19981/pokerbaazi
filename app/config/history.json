@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-09-16T07:52:29.896Z",
+    "version": "2.0.516+staging-prod.hard.force",
+    "changes": [
+      "Fantasy cricket feature added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.516.apk"
+  },
+  {
     "time": "2021-09-16T03:50:50.514Z",
     "version": "2.0.515+staging-test.hard",
     "changes": [
