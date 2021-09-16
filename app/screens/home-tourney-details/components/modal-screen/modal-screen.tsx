@@ -41,7 +41,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
 
   const authDetails = store.AuthStore
   const { userBalance = 0, userPromoBalance = 0 } = authDetails
-  const myBalance = showPromoBalanceNotAllowedText ? userBalance : (userBalance - userPromoBalance)
+  const myBalance = showPromoBalanceNotAllowedText ? (userBalance - userPromoBalance) : userBalance
 
   const [isLoading, setLoading] = useState<boolean>(false)
   const [buttonDisabled, setButtonDisabled] = useState<boolean>(true)
@@ -123,13 +123,13 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                       <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                       <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                     </View>
-                  )
+                    )
                   : (
                     <View style={styles.BuyInRow}>
                       <Icon name={'my-tickets'} size={18} />
                       <Text style={styles.AmountText}>Ticket</Text>
                     </View>
-                  )}
+                    )}
                 <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
               </View>
 
