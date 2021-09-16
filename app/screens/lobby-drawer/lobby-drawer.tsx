@@ -71,16 +71,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {
           !Device.isFree && !Device.isSchool && rewardsEnabled
             ? (<TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('Rewards')} style={styles.Button}><Icon name={'footer-rewards-inactive'} size={20}/>
-            <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-          </TouchableOpacity>)
+              <Text style={styles.MenuItemText}>Rewards 2.0</Text>
+            </TouchableOpacity>)
             : !Device.isFree && !Device.isSchool && (
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20} />
-            <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-            <View style={styles.ComingSoonContainer}>
-              <Text style={styles.ComingSoonText}>COMING SOON</Text>
-            </View>
-          </TouchableOpacity>
-              )}
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20} />
+                <Text style={styles.MenuItemText}>Rewards 2.0</Text>
+                <View style={styles.ComingSoonContainer}>
+                  <Text style={styles.ComingSoonText}>COMING SOON</Text>
+                </View>
+              </TouchableOpacity>
+            )}
         {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
             style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
@@ -124,7 +124,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <Divider style={styles.Divider} />
               <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
             </>
-            )
+          )
           : null
       }
       <TouchableOpacity

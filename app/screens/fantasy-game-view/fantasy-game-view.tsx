@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { BackHandler, KeyboardAvoidingView, LogBox, View } from 'react-native'
+import { Alert, BackHandler, KeyboardAvoidingView, LogBox, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
@@ -34,9 +34,17 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     if (webviewCanGoBack.current) {
       const { goBack = () => {} } = webViewRef.current || {}
       goBack && goBack()
-      return true
+    } else {
+      Alert.alert("Hold on!", translate('commonMessages.exitFantasyCricket'), [
+        {
+          text: "Cancel",
+          onPress: () => null,
+          style: "cancel"
+        },
+        { text: "YES", onPress: () => navigation.goBack() }
+      ])
     }
-    return false
+    return true
   }
 
   useEffect(() => {

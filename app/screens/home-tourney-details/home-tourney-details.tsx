@@ -287,21 +287,21 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         {
           success
             ? !isLoading
-                ? <>
-              <View style={styles.NavigatorContainer}>
-                <HomeTourneyDetailsTopNavigator {...props}/>
-              </View>
-              {renderFooter()}
-            </>
-                : <LoadProgress />
+              ? <>
+                <View style={styles.NavigatorContainer}>
+                  <HomeTourneyDetailsTopNavigator {...props}/>
+                </View>
+                {renderFooter()}
+              </>
+              : <LoadProgress />
             : <GenericErrorLottie
-            title={translate(`pokerTable.miniTourneyFailed`)}
-            lottieSource={images['image_no_results']}
-            actionText={'Retry'}
-            onPress={getTourneyDetails}
-            isLottie={false}
-            isImage={true}
-          />
+              title={translate(`pokerTable.miniTourneyFailed`)}
+              lottieSource={images['image_no_results']}
+              actionText={'Retry'}
+              onPress={getTourneyDetails}
+              isLottie={false}
+              isImage={true}
+            />
         }
         <PokerModalCommon ref={commonModal} />
       </View>
