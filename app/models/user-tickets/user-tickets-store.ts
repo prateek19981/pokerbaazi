@@ -1,6 +1,5 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
 import { Api } from '../../services/account-api/network/api'
@@ -17,7 +16,7 @@ export const UserTicketsModel = types
   .model('UserTickets')
   .extend(withRootStore)
   .volatile(() => ({
-    offset: 0,
+    offset: {},
     showFilters: false,
     tournaments: {},
     pastTickets: [],
@@ -61,7 +60,7 @@ export const UserTicketsModel = types
         if (offset === 0) {
           self.offset[screenId] = offset
         } else {
-          self.offset[screenId] = self.offset[screenId] + offset
+          self.offset[screenId] = (self.offset[screenId] || 0) + offset
         }
         const params = [
           { key: 'type', value: type },

@@ -1,5 +1,22 @@
 [
   {
+    "time": "2021-09-16T14:47:03.745Z",
+    "version": "2.0.520+staging-prod.soft.force",
+    "changes": [
+      "Bug fixes"
+    ]
+  },
+  {
+    "time": "2021-09-16T13:45:40.791Z",
+    "version": "2.0.519+release.hard.force",
+    "changes": [
+      "Something fun is coming this T20 season with big rewards, stay tuned!",
+      "Bug Fixes and Improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.519.apk"
+  },
+  {
     "time": "2021-09-16T10:50:26.322Z",
     "version": "2.0.518+staging-prod.soft",
     "changes": [
