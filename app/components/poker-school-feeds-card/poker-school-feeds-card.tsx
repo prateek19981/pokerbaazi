@@ -4,11 +4,9 @@ import { colors, Icon } from '@theme'
 import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 import { Button } from '../rn-elements'
-import { CustomImageBackground } from '../custom-image-background'
 import { CustomImage } from '../custom-image'
 import { Device } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
-import { translate } from '@translate'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
   const {

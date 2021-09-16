@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { TouchableOpacity, View, Text, ScrollView, Alert } from 'react-native'
+import React, { FunctionComponent } from 'react'
+import { View, Text, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -10,7 +10,7 @@ import {
   PokerSchoolQuizCard,
   PokerSchoolPromotionalCard,
 } from '@components'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
@@ -44,7 +44,6 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   } = rootStore.PokerSchoolStore.Courses
 
   const quizNavigationHandler = (quizId, list) => {
-    updateActiveList(list)
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
     } else {
@@ -56,7 +55,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     id: item.id,
     title: item.title,
     description: item.description,
-    videoURL: item.url.split('v=')[1],
+    videoURL: item.url,
     list: activeList,
   })
 
@@ -99,7 +98,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
                     ? <PokerSchoolQuizCard title={nextItem.quizTitle}
                       question={nextItem.questionCount}
                       quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
-                      onPress={() => quizNavigationHandler(nextItem.quizId, activeList)}
+                      onPress={() => quizNavigationHandler(nextItem.id, activeList)}
                     /> : null}
             </View>
           </>}

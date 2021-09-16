@@ -27,7 +27,15 @@ export interface ModalScreenProps {
 }
 
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
-  const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType, showPromoBalanceNotAllowedText } = props
+  const {
+    tourney,
+    buyIn,
+    isUserRegistered,
+    setTourneyRegistration,
+    ticketAvailable,
+    tourneyCoinType,
+    showPromoBalanceNotAllowedText,
+  } = props
   const store = useStores()
   const modalRef = useRef(null)
 
@@ -154,5 +162,5 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
       </View>
     </SwipeModal>
   )
-})
+}),
 )

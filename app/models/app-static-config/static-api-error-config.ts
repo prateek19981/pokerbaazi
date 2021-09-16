@@ -195,6 +195,12 @@ export const apiErrorMessages = {
     "alreadyRedeemed": "Gift voucher is already redeemed",
     "promoCampaignExpired": "Campaign associated with this gift card is Expired"
   },
+  '500000': {
+    "fallbackMessage": 'Something went wrong. Please try again',
+  },
+  '500002': {
+    "fallbackMessage": 'Something went wrong. Please try again',
+  },
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",

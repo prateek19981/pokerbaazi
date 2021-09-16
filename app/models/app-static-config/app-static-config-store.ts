@@ -60,6 +60,7 @@ export const AppStaticConfigModel = types
           self.registerScreen = registerScreenConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
           self.socialMedia = socialLinkConfig
+          self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
