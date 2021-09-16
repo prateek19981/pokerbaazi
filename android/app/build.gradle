@@ -289,7 +289,7 @@ android {
         buildConfigField 'String', 'MODE', '"test"'
         buildConfigField 'String', 'BUILD_TYPE', '"staging"'
         buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PB-Fantasy"
+        resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
         resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
         resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
