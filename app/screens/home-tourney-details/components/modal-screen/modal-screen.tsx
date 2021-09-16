@@ -1,5 +1,5 @@
 import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 
 import { CustomImage, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -8,6 +8,7 @@ import { Icon } from '@theme'
 
 import { styles } from './modal-screen.styles'
 import { translate } from '@translate'
+import { CustomTouchableOpacity } from '../../../../components/custom-touchable-opacity'
 
 export interface ModalScreenProps {
   tourney: {
@@ -19,72 +20,75 @@ export interface ModalScreenProps {
   }
   buyIn: number
   isUserRegistered: boolean
-  setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5, arg6) => Promise<void>
+  setTourneyRegistration: (action, tourneyId, serverId, gameType, serverUrl, userName) => Promise<void>
   ticketAvailable: boolean
   tourneyCoinType: number
   showPromoBalanceNotAllowedText: boolean
 }
 
-export const HomeTourneyDetailsModal = memo(
-  forwardRef((props: ModalScreenProps, ref) => {
-    const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType, showPromoBalanceNotAllowedText } = props
-    const store = useStores()
-    const modalRef = useRef(null)
+export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
+  const { tourney, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tourneyCoinType, showPromoBalanceNotAllowedText } = props
+  const store = useStores()
+  const modalRef = useRef(null)
 
-    const authDetails = store.AuthStore
-    const { userBalance = 0, userPromoBalance = 0 } = authDetails
-    const myBalance = showPromoBalanceNotAllowedText ? userBalance : (userBalance - userPromoBalance)
+  const authDetails = store.AuthStore
+  const { userBalance = 0, userPromoBalance = 0 } = authDetails
+  const myBalance = showPromoBalanceNotAllowedText ? userBalance : (userBalance - userPromoBalance)
 
-    const [isLoading, setLoading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const [buttonDisabled, setButtonDisabled] = useState<boolean>(true)
 
-    let messageToBeDisplayed: string
-    let buttonText: string
-    let canRegisterOrUnregister: boolean
+  let messageToBeDisplayed: string
+  let buttonText: string
+  let canRegisterOrUnregister: boolean
 
-    if (isUserRegistered) {
-      messageToBeDisplayed = 'Are you sure you want to un-register?'
-      buttonText = 'UNREGISTER'
-      canRegisterOrUnregister = true
-    } else if (ticketAvailable) {
-      messageToBeDisplayed = 'Are you sure you want to register?'
-      buttonText = 'REGISTER'
-      canRegisterOrUnregister = true
-    } else {
-      if (tourneyCoinType === 1) {
-        if (userBalance >= buyIn) {
-          messageToBeDisplayed = 'Are you sure you want to register?'
-          buttonText = 'REGISTER'
-          canRegisterOrUnregister = true
-        } else {
-          messageToBeDisplayed = 'Your balance is insufficient to register'
-          buttonText = 'ADD CASH'
-          canRegisterOrUnregister = false
-        }
+  if (isUserRegistered) {
+    messageToBeDisplayed = 'Are you sure you want to un-register?'
+    buttonText = 'UNREGISTER'
+    canRegisterOrUnregister = true
+  } else if (ticketAvailable) {
+    messageToBeDisplayed = 'Are you sure you want to register?'
+    buttonText = 'REGISTER'
+    canRegisterOrUnregister = true
+  } else {
+    if (tourneyCoinType === 1) {
+      if (userBalance >= buyIn) {
+        messageToBeDisplayed = 'Are you sure you want to register?'
+        buttonText = 'REGISTER'
+        canRegisterOrUnregister = true
       } else {
-        messageToBeDisplayed = 'This tournament requires a ticket to register'
-        buttonText = 'TICKET UNAVAILABLE'
+        messageToBeDisplayed = 'Your balance is insufficient to register'
+        buttonText = 'ADD CASH'
         canRegisterOrUnregister = false
       }
+    } else {
+      messageToBeDisplayed = 'This tournament requires a ticket to register'
+      buttonText = 'TICKET UNAVAILABLE'
+      canRegisterOrUnregister = false
     }
+  }
 
-    const hide = () => {
-      modalRef.current && modalRef.current.hide()
-    }
-    const register = async () => {
-      const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
-      setLoading(true)
-      await setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
-      setLoading(false)
-      modalRef.current && modalRef.current.hide()
-    }
+  const hide = () => {
+    modalRef.current && modalRef.current.hide()
+  }
 
-    const show = () => {
-      modalRef.current && modalRef.current.show()
-    }
+  const show = () => {
+    setButtonDisabled(false)
+    modalRef.current && modalRef.current.show()
+  }
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+  const register = async () => {
+    setButtonDisabled(true)
+    const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
+    setLoading(true)
+    await setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
+    hide()
+    setLoading(false)
+  }
 
-    return (
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  return (
       <SwipeModal
         ref={modalRef}
         onBackdropPress={hide}
@@ -105,17 +109,19 @@ export const HomeTourneyDetailsModal = memo(
             <View style={styles.ContentContainer}>
               <View style={styles.BalanceView}>
                 <View style={styles.BuyInContainer}>
-                  {tourneyCoinType === 1 && !ticketAvailable ? (
+                  {tourneyCoinType === 1 && !ticketAvailable
+                    ? (
                     <View style={styles.BuyInRow}>
                       <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
                       <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                     </View>
-                  ) : (
+                      )
+                    : (
                     <View style={styles.BuyInRow}>
                       <Icon name={'my-tickets'} size={18} />
                       <Text style={styles.AmountText}>Ticket</Text>
                     </View>
-                  )}
+                      )}
                   <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
                 </View>
 
@@ -132,20 +138,21 @@ export const HomeTourneyDetailsModal = memo(
               {showPromoBalanceNotAllowedText && (
                 <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
               )}
-              <TouchableOpacity onPress={canRegisterOrUnregister ? register : hide} disabled={isLoading} style={styles.Button}>
-                {!isLoading ? (
-                  <Text style={styles.ButtonText}>
-                    {' '}
-                    {buttonText}{' '}
-                  </Text>
-                ) : (
-                  <ActivityIndicator color={'white'} />
-                )}
-              </TouchableOpacity>
+              <CustomTouchableOpacity
+                onPress={canRegisterOrUnregister ? register : hide}
+                disabled={isLoading || buttonDisabled}
+                style={styles.Button}
+              >
+                {
+                  !isLoading
+                    ? <Text style={styles.ButtonText}>{buttonText}</Text>
+                    : <ActivityIndicator color={'white'} />
+                }
+              </CustomTouchableOpacity>
             </View>
           </View>
         </View>
       </SwipeModal>
-    )
-  }),
+  )
+})
 )

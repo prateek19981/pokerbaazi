@@ -61,7 +61,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     success,
     isBonusChipsAllowed
   } = store.HomeTourneysDetails
-  const { personalInformation } = store.UserStore
 
   const shouldShowTicketAvailability = ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
 
@@ -285,25 +284,25 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       />
       <View style={styles.Container}>
         <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
-        {success ? (
-          !isLoading ? (
-            <>
+        {
+          success
+            ? !isLoading
+                ? <>
               <View style={styles.NavigatorContainer}>
                 <HomeTourneyDetailsTopNavigator {...props}/>
               </View>
               {renderFooter()}
             </>
-          ) : (
-            <LoadProgress />
-          ))
-          : <GenericErrorLottie
+                : <LoadProgress />
+            : <GenericErrorLottie
             title={translate(`pokerTable.miniTourneyFailed`)}
             lottieSource={images['image_no_results']}
             actionText={'Retry'}
             onPress={getTourneyDetails}
             isLottie={false}
             isImage={true}
-          />}
+          />
+        }
         <PokerModalCommon ref={commonModal} />
       </View>
     </>

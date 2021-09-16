@@ -1,5 +1,6 @@
 import { TouchableOpacityProps } from 'react-native'
 
 export interface CustomTouchableOpacityProps extends TouchableOpacityProps{
-  label: string
+  label?: string
+  debounceDelay?:number
 }
