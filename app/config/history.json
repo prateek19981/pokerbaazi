@@ -1,5 +1,15 @@
 [
   {
+    "time": "2021-09-16T03:50:50.514Z",
+    "version": "2.0.515+staging-test.hard",
+    "changes": [
+      "Splash updated",
+      "Fantasy game support added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.0.515.apk"
+  },
+  {
     "time": "2021-09-15T02:29:52.194Z",
     "version": "2.0.514+release.soft.force",
     "changes": [
