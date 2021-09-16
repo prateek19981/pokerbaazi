@@ -155,10 +155,10 @@ export const apiErrorMessages = {
     "partialMatchFoundWaitForOurResponse": "Partial match found. Wait for our response"
   },
   "422069": {
-    "fallbackMessage": "Oh-oh. Looks like selected document is invalid",
+    "fallbackMessage": "Oh-oh. Please select valid document type",
   },
   "422071": {
-    "fallbackMessage": "Oh-oh. Looks like selected document is invalid",
+    "fallbackMessage": "Oh-oh. Please select valid document type.",
   },
   "422072": {
     "fallbackMessage": "Unable to upload front image of document. Please try again",

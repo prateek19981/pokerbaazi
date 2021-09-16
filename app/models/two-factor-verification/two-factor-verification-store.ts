@@ -25,13 +25,7 @@ export const TwoFactorVerificationModel = types
         const data = yield Api.getTwoStepVerificationStatus()
         self.twoStepStatus = data.status
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.getTwoStepStatusFailed',
-        }
-        Sentry.log(`Get two step verification status: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getTwoStepStatusFailed', sentryLogText: 'getTwoStepVerificationStatus' })
       }
     }),
 
@@ -50,26 +44,12 @@ export const TwoFactorVerificationModel = types
           error: 'accountApi.updateTwoStepVerificationStatusSuccess',
         })
       } catch (error) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.updateTwoStepVerificationStatusFailed',
-        }
-        if (error.code === 422006) {
+        if ([422006, 422124, 422123].includes(error.code)) {
           self.setOtpError(true)
-        } else if (error.code === 422124) {
-          self.setOtpError(true)
-          snackbarData.error = 'accountApi.otpExpired'
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
-        } else if (error.code === 422123) {
-          self.setOtpError(true)
-          snackbarData.error = 'accountApi.otpVerificationExceeded'
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         } else {
           callback && callback()
-          Sentry.log(`Update two step verification status: ${{ error: snackbarData }}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
         }
+        self.rootStore.showApiError({ error, defaultError: 'updateTwoStepVerificationStatusFailed', sentryLogText: 'updateTwoStepVerificationStatus' })
       }
     })
   }))

@@ -46,13 +46,12 @@ export const RedeemGiftCardModel = types
       } catch (error) {
         self.isLoading = false
         self.isCodeVerified = false
+        const dynamicValues = {}
         if (error.code === 422104) {
-          self.redeemCardErrorMsg = `Resident of ${error.message} are restricted to make deposits`
-        } else if (error?.code === 422127) {
-          self.redeemCardErrorMsg = error?.message || 'Invalid gift card code'
-        } else {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: translate('accountApi.redeemGiftCardFailed') })
+          const state = error.message
+          dynamicValues["STATE_NAME"] = state
         }
+        self.rootStore.showApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })
       }
       self.isLoading = false
     })
