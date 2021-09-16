@@ -119,7 +119,7 @@ import {
   PokerSchoolFeeds,
   PokerSchoolQuestionnaire,
   PokerSchoolScores,
-  PokerSchoolQuiz,
+  PokerSchoolFreeQuizzes,
   PokerSchoolThankYou
 } from '@screens'
 import * as styles from './app-navigator.styles'
@@ -423,7 +423,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolFreeLessons' component={PokerSchoolFreeLessons} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolQuestionnaire' component={PokerSchoolQuestionnaire} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolScores' component={PokerSchoolScores} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='PokerSchoolQuiz' component={PokerSchoolQuiz} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolFreeQuizzes' component={PokerSchoolFreeQuizzes} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />

@@ -1,28 +1,31 @@
 import React from 'react'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { GenericErrorLottie, PokerSchoolQuizCard } from '@components'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, ScrollView } from '@utils'
 
-import { styles } from './poker-school-quiz-list.style'
+import { styles } from './poker-school-tab-quiz-list.style'
 
-export interface PokerSchoolQuizListProps {}
+export interface PokerSchoolTabQuizListProps {}
 
-export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizListProps> = observer(() => {
+export const PokerSchoolTabQuizList: React.FunctionComponent<PokerSchoolTabQuizListProps> = observer(() => {
+
   const navigation = useNavigation()
   const rootStore = useStores()
+
   const { quizzes } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const quizNavigationHandler = (quizId) => {
+    const routeParams = { goBackRoute: 'PokerSchoolChapter', quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
+      navigation.navigate('PokerSchoolScores', routeParams)
     } else {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId, quizType: 'chapter' })
+      navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
   }
 
@@ -58,5 +61,4 @@ export const PokerSchoolQuizList: React.FunctionComponent<PokerSchoolQuizListPro
     </View>
 
   )
-},
-)
+})

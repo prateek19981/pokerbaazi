@@ -45,9 +45,9 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const quizNavigationHandler = (quizId, list) => {
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
+      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId })
     } else {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId, quizType: 'chapter' })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId })
     }
   }
 

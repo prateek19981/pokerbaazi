@@ -19,8 +19,8 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
     onHideModal()
   }
 
-  const navigationHandler = (nextItemId, nextItemType, quizType) => {
-    nextScreen(nextItemId, nextItemType, quizType)
+  const navigationHandler = (nextItemId, nextItemType) => {
+    nextScreen(nextItemId, nextItemType)
     onModalHide()
   }
 
@@ -32,7 +32,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
           question={item.questionCount}
           quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
           key={item.id}
-          onPress = { () => navigationHandler(item.id, item.type, 'chapter') }
+          onPress = {() => navigationHandler(item.id, item.type)}
         />
       )
     } else {
@@ -41,7 +41,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         lessonNumber={item.audience}
         duration={item.duration}
         key={item.id}
-        onPress={() => navigationHandler(item.id, item.type, 'none')}
+        onPress={() => navigationHandler(item.id, item.type)}
       />
     }
   }

@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapter-navigator'
 
 import { styles } from './poker-school-chapter.style'
+import { isEmpty } from '@utils'
 
 export interface SchoolChapterProps {
   route: {
@@ -21,9 +22,12 @@ export interface SchoolChapterProps {
 const screenId = 'PokerSchoolChapter'
 
 export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observer(({ route }) => {
+
   const store = useStores()
+
   const [isLoading, setIsLoading] = useState(true)
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
+
   const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
@@ -36,7 +40,9 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   }, [])
 
   useEffect(() => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(chapterDetails.videoAndQuiz)
+    if (!isEmpty(chapterDetails)) {
+      store.PokerSchoolStore.Courses.updateActiveVideoList(chapterDetails.videoAndQuiz, 'chapter')
+    }
   }, [chapterDetails])
 
   return (
@@ -46,7 +52,8 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
         backButtonColor={colors.palette.black}
         title={chapterDetails.name}
         barStyle={'dark-content'}
-        backgroundColor={colors.palette.white} />
+        backgroundColor={colors.palette.white}
+      />
       {
         isLoading
           ? <LoadProgress />
@@ -66,6 +73,5 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
           </ScrollView>
       }
     </View>
-
   )
-},)
+})

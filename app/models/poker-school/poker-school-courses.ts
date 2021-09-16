@@ -31,6 +31,7 @@ export const PokerSchoolCoursesModel = types
     filteredFreeLessonsData: [],
     filteredCourses: [],
     activeList: [],
+    quizType: '',
     currentItem: {},
     nextItem: {},
     videoStatus: {},
@@ -200,8 +201,9 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-    updateActiveVideoList(list) {
+    updateActiveVideoList(list, quizType = 'none') {
       self.activeList = list
+      self.quizType = quizType
     },
 
     getNextItemFromActiveList(currentItemId) {
@@ -211,8 +213,10 @@ export const PokerSchoolCoursesModel = types
 
     getCurrentItemFromActiveList(currentItemId) {
       const currentItem = self.activeList.find(item => item.id === currentItemId)
-      if (currentItem?.type === 'quiz') return
-      self.currentItem = currentItem
+      if (currentItem.type === 'video') {
+        self.currentItem = currentItem
+      }
+      return currentItem
     },
 
     getWatchNowItem() {

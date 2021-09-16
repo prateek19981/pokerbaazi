@@ -3,19 +3,16 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { observer } from 'mobx-react-lite'
 
 import { colors } from '@theme'
-
-import { PokerSchoolQuizList } from '../../screens/poker-school-quiz-list/poker-school-quiz-list'
-import { PokerSchoolVideoList } from '../../screens/poker-school-video-list/poker-school-video-list'
-
 import { styles } from './poker-school-chapter-navigator.styles'
+import { PokerSchoolTabQuizList, PokerSchoolTabVideoList } from '../../screens/poker-school-chapter/components'
 
 const Tab = createMaterialTopTabNavigator()
 
 export interface SchoolChapterNavigatorProps {}
 
 const tabs: any[] = [
-  { name: 'VIDEOS', component: PokerSchoolVideoList, },
-  { name: 'QUIZ', component: PokerSchoolQuizList, },
+  { name: 'VIDEOS', component: PokerSchoolTabVideoList, },
+  { name: 'QUIZ', component: PokerSchoolTabQuizList, },
 ]
 
 export const PokerSchoolChapterNavigator: React.FunctionComponent<SchoolChapterNavigatorProps> = observer(() => {

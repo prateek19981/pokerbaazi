@@ -27,7 +27,13 @@ export class GetPokerSchoolChapterQuiz implements BaseApiHandler {
       totalQuestions: 0
     }
     if (typeof response !== 'string') {
-      responseObj.quiz = response.data[0].questions
+      responseObj.quiz = response.data[0].questions.map(question => {
+        if (question.video) {
+          const videoId = question.video.split('v=')[1]
+          return { ...question, videoId }
+        }
+        return { ...question }
+      })
       responseObj.quizId = response.data[0].quizId
       responseObj.totalQuestions = response.data[0].questions.length
     }

@@ -18,7 +18,6 @@ interface QuestionnaireProps {
     params: {
       quizId: string
       goBackRoute: string
-      quizType?: string
     }
   }
 }
@@ -32,11 +31,11 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   const quizId = props.route.params?.quizId
   const goBackRoute = props.route.params?.goBackRoute
-  const quizType = props.route.params?.quizType
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
   const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
+  const { quizType } = store.PokerSchoolStore.Courses
 
   const isShowSolution = userQuizzesResponses[quizId]?.status === 'completed'
   const quizStatus = userQuizzesResponses[quizId]?.status === 'completed' ? StatusType.COMPLETED : null

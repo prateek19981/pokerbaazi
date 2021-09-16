@@ -14,11 +14,15 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: { flex: 1, marginTop: 20, paddingHorizontal: 17.5 } as ViewStyle,
+  Container: {
+    flex: 1,
+    paddingHorizontal: 17.5
+  } as ViewStyle,
 
   TagView: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    marginTop: 20,
   } as ViewStyle,
 
   Tag: {

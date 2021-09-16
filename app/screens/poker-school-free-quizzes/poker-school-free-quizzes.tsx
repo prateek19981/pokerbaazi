@@ -9,13 +9,13 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-import { styles } from './poker-school-quiz.style'
+import { styles } from './poker-school-free-quizzes.style'
 
-const screenId = 'PokerSchoolQuiz'
+const screenId = 'PokerSchoolFreeQuizzes'
 
-export interface PokerSchoolQuizProps {}
+export interface PokerSchoolFreeQuizzesProps {}
 
-export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer(() => {
+export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
@@ -32,11 +32,11 @@ export const PokerSchoolQuiz: FunctionComponent<PokerSchoolQuizProps> = observer
   }, [])
 
   const quizNavigationHandler = (quizId, quizList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(quizList)
+    store.PokerSchoolStore.Courses.updateActiveVideoList(quizList, 'freeQuiz')
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolQuiz', quizId })
+      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     } else {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolQuiz', quizId })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     }
   }
 

@@ -44,11 +44,9 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     store.PokerSchoolStore.Courses.getFilteredFreeLessons(selectedFilter)
   }
 
-  const onPress = (item, lessonList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList)
-    navigation.navigate('PokerSchoolVideoPlayer', {
-      id: item.lessonId
-    })
+  const lessonNavigationHandler = (lessonId, lessonList) => {
+    store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList, 'chapter')
+    navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
   }
 
   const listEmptyComponent = () => (
@@ -79,7 +77,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                   lessonTitle={item.title}
                   lessonNumber={item.audience}
                   duration={item.duration} key={item.lessonId}
-                  onPress={() => onPress(item, freeLessons)
+                  onPress={() => lessonNavigationHandler(item.id, freeLessons)
                   }
                 />
               )

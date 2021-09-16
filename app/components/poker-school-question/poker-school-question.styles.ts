@@ -53,7 +53,9 @@ export const styles = StyleSheet.create({
   ImageContainer: {
     width: '100%',
     marginVertical: 40,
-    backgroundColor: colors.palette.black
+    backgroundColor: colors.palette.black,
+    borderRadius: 4,
+    overflow: 'hidden'
   } as ViewStyle,
 
   Image: {

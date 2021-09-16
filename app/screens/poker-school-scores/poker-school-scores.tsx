@@ -17,7 +17,6 @@ interface PokerSchoolScoresProps {
     params: {
       quizId: string,
       goBackRoute: string
-      quizType?: string
     }
   }
 }
@@ -34,15 +33,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const [isVisible, setIsVisible] = useState(false)
   const goBackRoute = props.route.params?.goBackRoute
   const currentItemIdRef = useRef({ currentItemId: props.route.params?.quizId }).current
-  const quizTypeRef = useRef({ quizType: props.route.params?.quizType }).current
 
   const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { activeList, nextItem } = store.PokerSchoolStore.Courses
+  const { activeList, nextItem, quizType } = store.PokerSchoolStore.Courses
   const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   const fetchData = async (quizId) => {
     if (userQuizzesResponses[quizId]?.status === 'completed') {
-      await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizTypeRef.quizType)
+      await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
     }
     store.PokerSchoolStore.Courses.getNextItemFromActiveList(quizId)
@@ -98,9 +96,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     setIsNextLoading(false)
   }
 
-  const nextButtonHandler = async (currentItemId, itemType, quizType) => {
+  const nextButtonHandler = async (currentItemId, itemType) => {
     if (itemType === 'video') {
-      console.log("videoId", currentItemId)
       navigation.navigate('PokerSchoolVideoPlayer', { id: currentItemId })
       return
     }
@@ -108,7 +105,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     currentItemIdRef.currentItemId = currentItemId
     await fetchNextButtonData(currentItemId)
     if (userQuizzesResponses[currentItemId]?.status !== 'completed') {
-      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId, quizType })
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId })
     }
   }
 
@@ -116,7 +113,6 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     navigation.navigate('PokerSchoolQuestionnaire',
       {
         quizId: currentItemIdRef.currentItemId,
-        quizType: quizTypeRef.quizType,
         goBackRoute
       })
   }
@@ -163,7 +159,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
-          onPress={() => nextButtonHandler(nextItem.id, nextItem.type, quizTypeRef.quizType)}
+          onPress={() => nextButtonHandler(nextItem.id, nextItem.type)}
         /> : null}
         <Button
           title={'View Solutions'}

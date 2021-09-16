@@ -72,7 +72,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const renderTinyItem = useRef(({ item }) => { return (<TinyCard preset={item} />) }).current
 
   const quizNavigationHandler = (quizId, quizList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(quizList)
+    store.PokerSchoolStore.Courses.updateActiveVideoList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
@@ -83,11 +83,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
 
-  const onPressFreeLesson = (lesson, lessonList) => {
+  const onPressFreeLesson = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList)
-    navigation.navigate('PokerSchoolVideoPlayer', {
-      id: lesson.lessonId
-    })
+    navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
   }
 
   const LiveStream = () => {
@@ -114,7 +112,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const QuizHome = () => {
     return (
       <>
-        <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolQuiz'} />
+        <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={styles.BlankView} />
           {
@@ -185,7 +183,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               duration={lesson.duration}
               gameType={lesson.gameType}
               audience={lesson.audience}
-              lesson={() => onPressFreeLesson(lesson, homeScreenFreeLessons)}
+              lesson={() => onPressFreeLesson(lesson.id, homeScreenFreeLessons)}
             />,
           )
           }
