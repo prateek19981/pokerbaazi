@@ -101,7 +101,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               proficiency={liveStream.tags[0]}
               language={liveStream.tags[1]}
               isActive={liveStream.isActive}
-              videoURL={liveStream.youtubeURL.split('v=')[1]}
+              videoURL={liveStream.videoId}
               broadcastDate={transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
               broadcastTime={transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
               thumbnailSource={liveStream.thumbnail}/>,
@@ -146,7 +146,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           {
             homeScreenCourses.map((course) =>
               <PokerSchoolHomeCourseCard title={course.name}
-                language={'English, Hindi'}
+                language={'English'}
                 thumbnailSource={course.thumbnail}
                 videoCount={course.videoCount}
                 quizCount={course.quizCount}

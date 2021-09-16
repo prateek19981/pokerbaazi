@@ -3,7 +3,6 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
     maxHeight: 115,
     alignContent: 'center',
     paddingVertical: 15,

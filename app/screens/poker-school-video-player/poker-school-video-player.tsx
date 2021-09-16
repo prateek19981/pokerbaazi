@@ -60,10 +60,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     activeList,
   } = rootStore.PokerSchoolStore.Courses
 
-  // const togglePlaying = useCallback(() => {
-  //   setPlaying((prev) => !prev)
-  // }, [])
-
   useEffect(() => {
     currentItemIdRef.currentItemId = currentItemId
     if (isFocused) {
@@ -139,6 +135,14 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }
 
+  const quizNavigationHandler = (quizId) => {
+    if (userQuizzesResponses[quizId]?.status === 'completed') {
+      navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
+    } else {
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolScores', quizId, quizType: 'chapter' })
+    }
+  }
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -185,8 +189,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
               </Text>
               <PokerSchoolQuizCard title={nextItem.quizTitle}
                 question={nextItem.questionCount}
-                quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
-                onPress={() => nextButtonHandler}
+                quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
+                onPress={() => quizNavigationHandler(nextItem.id)}
               /></> : null}
 
           {homeScreenBanners.length

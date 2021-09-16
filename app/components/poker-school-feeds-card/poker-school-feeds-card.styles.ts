@@ -13,16 +13,7 @@ export const styles = StyleSheet.create({
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-end',
-  } as ViewStyle,
-
-  LiveContainer: {
-    position: 'absolute',
-    bottom: 0,
-    padding: 16,
-    paddingTop: 0,
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignContent: 'flex-end',
   } as ViewStyle,
 
   LiveText: {
@@ -116,4 +107,11 @@ export const styles = StyleSheet.create({
   WebViewStyle: {
     opacity: 0.99,
   } as ViewStyle,
+
+  BroadCast: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '700',
+    color: colors.palette.white
+  } as ViewStyle
 })
