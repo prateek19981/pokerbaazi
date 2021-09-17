@@ -137,6 +137,12 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
   } as ViewStyle,
 
+  RecommendedImageContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: '2%'
+  } as ViewStyle,
+
   QuickPayButton: {
     height: 30,
     marginLeft: 14,

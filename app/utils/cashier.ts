@@ -1,4 +1,12 @@
-const payLogoImageName = (name = '', method = '') => {
+import cardType from 'credit-card-type'
+
+export const getCardType = (cardNo = '') => {
+  const defaultType = { type: '' }
+  const { type } = cardType((cardNo || '').substr(0, 4))[0] || defaultType
+  return type ? type.toUpperCase() : ''
+}
+
+export const payOptionImageName = (name = '', method = '') => {
   name = (name || '').toLowerCase()
   if (name.includes('axis')) return 'image_axis'
   else if (name.includes('icici')) return 'image_icici'
@@ -25,5 +33,3 @@ const payLogoImageName = (name = '', method = '') => {
     }
   }
 }
-
-export { payLogoImageName }

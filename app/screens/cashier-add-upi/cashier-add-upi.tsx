@@ -3,11 +3,10 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images, payOptionImageName } from '@utils'
 import { useStores } from '@models'
 import { Juspay } from '@services'
 
-import { payLogoImageName } from '../cashier-add-cash-method/constants'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
 export interface AddUpiProps {
@@ -65,11 +64,11 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const renderUpiApps = useCallback((item) => {
     const { appName } = item
-    const imgName = payLogoImageName(appName)
+    const imgName = payOptionImageName(appName)
     return (
       <View key={appName} style={styles.RecommendedContainer}>
         <View style={styles.MoreOptionWrapper}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+          <View style={styles.RecommendedImageContainer}>
             <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
             <Text style={styles.UpiAppName}>{appName}</Text>
           </View>

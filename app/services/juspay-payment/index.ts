@@ -2,7 +2,7 @@ import { NativeEventEmitter, NativeModules, Platform, BackHandler } from 'react-
 import HyperSdkReact from 'hyper-sdk-react'
 import { capitalize } from 'lodash'
 import { config } from '@config'
-import { CreditCard, Device } from '@utils'
+import { getCardType, Device } from '@utils'
 
 export class Juspay {
   /**
@@ -104,7 +104,7 @@ export class Juspay {
    * To creating instance and fetch the changes
    * @memberof Juspay
    */
-  init = (errorListner = () => {}, successListner = () => {}) => {
+  init = (errorListner: (data) => void, successListner: (data) => void) => {
     const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact)
     this.hyperEventListner = eventEmitter.addListener('HyperEvent', this.listner)
     BackHandler.addEventListener('hardwareBackPress', () => {
@@ -132,7 +132,7 @@ export class Juspay {
       action: "cardTxn",
       cardSecurityCode,
       endUrls: [config.PAYMENT_RETURN_URL],
-      paymentMethod: CreditCard.getCardType(cardNo),
+      paymentMethod: getCardType(cardNo),
       cardNumber: cardNo,
       cardExpMonth: expiryMonth,
       cardExpYear: expiryYear,
@@ -149,7 +149,7 @@ export class Juspay {
       cardSecurityCode,
       endUrls: [config.PAYMENT_RETURN_URL],
       cardToken,
-      paymentMethod: CreditCard.getCardType(cardNo)
+      paymentMethod: getCardType(cardNo)
     }
     return this.process(payload)
   }

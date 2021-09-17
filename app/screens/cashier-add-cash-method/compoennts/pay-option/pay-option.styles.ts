@@ -1,0 +1,58 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  BankImageConatiner: {
+    alignItems: 'center',
+    minWidth: 36,
+    height: 67
+  } as ViewStyle,
+
+  BankLogo: {
+    height: 36,
+    width: 36
+  } as ImageStyle,
+
+  BankNameText: {
+    marginVertical: 7,
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey8F,
+    position: 'absolute',
+    bottom: 0,
+    textAlign: 'center',
+    width: Device.screenWidth / 4,
+  } as TextStyle,
+
+  NetBankingContainer: {
+    backgroundColor: colors.palette.white,
+    paddingTop: 12,
+    paddingLeft: 20,
+    paddingRight: 15,
+    paddingBottom: 10
+  } as ViewStyle,
+
+  BanksWraper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderBottomColor: colors.palette.greyEB,
+    borderBottomWidth: 1,
+    paddingRight: 5,
+  } as ViewStyle,
+
+  MoreBankWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 12,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  MoreBankText: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67
+  } as TextStyle
+})

@@ -1,0 +1,95 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Device } from '@utils'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  AddedCardCVVContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  CVVTextContainer: {
+    height: 35,
+    width: Device.horizontalScale(65),
+    borderWidth: 1,
+    borderColor: colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: 0
+  } as ViewStyle,
+
+  PayButton: {
+    height: 35,
+    marginLeft: 14,
+    backgroundColor: colors.palette.green22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: Device.horizontalScale(194),
+    borderRadius: 2
+  } as ViewStyle,
+
+  PayButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    lineHeight: 20,
+  } as TextStyle,
+
+  AddedCardContainer: {
+    backgroundColor: colors.palette.white,
+    paddingVertical: 16,
+    marginLeft: 14,
+    marginRight: 18,
+    borderBottomColor: colors.palette.greyEB,
+    borderBottomWidth: 1
+  } as ViewStyle,
+
+  AddedCardInfoContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  CardNumberCntainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  CardImageContainer: {
+    minWidth: 40,
+    alignItems: 'center',
+    marginRight: 14
+  } as ViewStyle,
+
+  MasterCardImage: {
+    height: 18,
+    width: 30,
+    resizeMode: 'contain'
+  } as ImageStyle,
+
+  CardNumberText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.black153,
+    lineHeight: 20,
+  } as TextStyle,
+
+  RadioButton: {
+    height: 22,
+    width: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: colors.palette.greyBB,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CVVText: {
+    textAlign: 'center',
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black153,
+    height: 35,
+    width: Device.horizontalScale(65)
+  } as TextStyle,
+})
