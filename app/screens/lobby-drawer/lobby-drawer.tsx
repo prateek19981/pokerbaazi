@@ -87,7 +87,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                   <Text style={styles.ComingSoonText}>COMING SOON</Text>
                 </View>
               </TouchableOpacity>
-              )}
+            )}
         {!Device.isFree && !Device.isSchool && (
           <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => onPressNavigateToScreen('DrawerMyCareer')} style={styles.Button}>
             <Icon name={'lobby-drawer-my-career'} size={20}/>
@@ -155,7 +155,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <Divider style={styles.Divider} />
               <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
             </>
-            )
+          )
           : null
       }
       <TouchableOpacity

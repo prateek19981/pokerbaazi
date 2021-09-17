@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Alert, FlatList } from 'react-native'
+import { View, ScrollView, Alert, FlatList, RefreshControl } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -38,6 +38,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const flatListRef = React.useRef(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
 
   const {
     homeScreenOrder,
@@ -61,6 +62,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       setIsLoading(false)
     })()
   }, [])
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await store.PokerSchoolStore.fetchUserProgress(screenId)
+    await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
+    setRefreshing(false)
+  }
 
   useEffect(() => {
     return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
@@ -159,16 +167,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }
 
-  const Feeds = () => {
-    return (
-      <>{homeScreenFeeds.map((feeds) =>
-        <View key={feeds.id}>
-          <Text> {feeds.id} </Text>
-        </View>)
-      }</>
-    )
-  }
-
   const FreeLessonHome = () => {
     return (
       <>
@@ -214,8 +212,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return <FreeLessonHome />
       case 'banner':
         return <BannerHome />
-      case 'feeds':
-        return <Feeds />
       default:
         return null
     }
@@ -261,6 +257,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             data={homeScreenOrder}
             renderItem={renderItem}
             ListEmptyComponent={listEmptyComponent}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
           />
       }
     </View>

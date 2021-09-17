@@ -82,9 +82,12 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
     />
   )
 
-  const watchNowHandler = () => {
-    // navigation.navigate('PokerSchoolVideoPlayer')
-    store.PokerSchoolStore.Courses.getWatchNowItem()
+  const watchNowHandler = async() => {
+    const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
+    await store.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoToWatch.id)
+    await store.PokerSchoolStore.Courses.getNextItemFromActiveList(videoToWatch.id)
+    navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id })
+
   }
 
   return (

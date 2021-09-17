@@ -21,8 +21,9 @@ export const PokerSchoolCoursesModel = types
       chapterCount: 0,
       videoCount: 0,
       quizCount: 0,
-      chapters: [],
+      chapter: [],
     },
+    watchedVideoData: {},
     videos: [],
     quizzes: [],
     id: '',
@@ -149,6 +150,54 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
+    updateActiveList(list, quizType = 'none') {
+      self.activeList = list
+      self.quizType = quizType
+    },
+
+    getWatchedVideos: flow(function* (screenId: string) {
+      const watchedVideoData = {}
+      try {
+        self.rootStore.PokerSchoolStore.appProgress.userProgress.data.forEach(i => {
+          watchedVideoData[i.chapterProgress[0].chapterId] = {
+            watchedVideoIds: i.chapterProgress[0].videoProgress.map(_ => _.videoId),
+          }
+        })
+
+        let currentChapterId = null
+        let watchedVideoId = []
+        for (let i = 0; i < self.individualCourseDetail.chapter.length; i++) {
+          const temp = watchedVideoData[self.individualCourseDetail.chapter[i].chapterId]?.watchedVideoIds?.length
+          if (temp) {
+            if (temp === self.individualCourseDetail.chapter[i].videoCount) {
+              // do nothing
+            } else {
+              currentChapterId = self.individualCourseDetail.chapter[i].chapterId
+              watchedVideoId = watchedVideoData[self.individualCourseDetail.chapter[i].chapterId].watchedVideoIds
+              break
+            }
+          } else {
+            currentChapterId = self.individualCourseDetail.chapter[i].chapterId
+            break
+          }
+        }
+        const params = [
+          { key: 'chapterId', value: currentChapterId ?? self.individualCourseDetail.chapter[0].chapterId },
+        ]
+        self.videos = []
+        self.quizzes = []
+        const { msg } = yield Api.getSchoolChapterDetails(params)
+        self.chapterDetails = msg.chapterDetails
+        self.videos = msg.videos
+        self.quizzes = msg.quizzes
+        self.activeList = [...self.videos, ...self.quizzes]
+        const videoToWatch = self.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
+        return videoToWatch
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
+      }
+    }),
+
     setUserVideoViewedDuration(id, viewedDuration) {
       self.videoStatus[id] = {
         status: StatusType.STARTED,
@@ -171,10 +220,7 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-    updateActiveVideoList(list, quizType = 'none') {
-      self.activeList = list
-      self.quizType = quizType
-    },
+
 
     getNextItemFromActiveList(currentItemId) {
       const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)

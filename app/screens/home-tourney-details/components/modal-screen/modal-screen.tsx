@@ -162,5 +162,5 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
       </View>
     </SwipeModal>
   )
-}),
+})
 )

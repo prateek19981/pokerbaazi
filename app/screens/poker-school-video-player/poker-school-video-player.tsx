@@ -150,7 +150,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       />
       {isLoading ? <LoadProgress visible={true} /> : <><View style={styles.FX}>
         <View style={styles.CustomYoutubeIframeView}>
-          <CustomYoutubeIframe
+          {currentItem && <CustomYoutubeIframe
             webViewStyle={styles.WebView}
             webViewProps={{
               renderToHardwareTextureAndroid: true,
@@ -159,20 +159,20 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             }}
             height={Device.horizontalScale(211)}
             play={playing}
-            videoId={currentItem.videoId}
+            videoId={currentItem?.videoId}
             volume={10}
             onChangeState={onStateChange}
-          />
+          />}
         </View>
         <ScrollView style={styles.Scroll}>
           <Text numberOfLines={3}
-            style={styles.Title}>{currentItem.title}</Text>
+            style={styles.Title}>{currentItem?.title}</Text>
           <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
           <Text onTextLayout={onTextLayout}
             numberOfLines={numLines}
             style={styles.Description}
             ellipsizeMode='tail'>
-            {currentItem.description}
+            {currentItem?.description}
           </Text>
           {showMoreButton ? (
             <Text onPress={toggleTextShown} style={styles.ReadMore}>

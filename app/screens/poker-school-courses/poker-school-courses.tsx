@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, ScrollView, View } from 'react-native'
+import { Alert, RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -21,6 +21,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const store = useStores()
   const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
 
   const { coursesFilters, filteredCourses } = store.PokerSchoolStore.Courses
 
@@ -47,6 +48,12 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     />
   )
 
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)
+    setRefreshing(false)
+  }
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -60,7 +67,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         {isLoading ? <LoadProgress visible={true} />
           : filteredCourses.length ? <>
             <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />
-            <ScrollView style={styles.DataContainer}>
+            <ScrollView style={styles.DataContainer} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}>
               {filteredCourses.map((item, index) => {
                 return <PokerSchoolCourseCard
                   key={index}
