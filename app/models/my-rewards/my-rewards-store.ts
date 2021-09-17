@@ -182,14 +182,8 @@ export const MyRewardsModel = types
           self.rewardsStoreProducts = resp.msg.productsList
           self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
           // self.isStoreVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getStoreDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards store products: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getMyRewardsStoreProductsFailed', sentryLogText: 'getMyRewardsStoreProducts' })
         }
       }
     }),
@@ -268,7 +262,7 @@ export const MyRewardsModel = types
         const resp = yield Api.getMyRewardsStoreAddressModalStates(params)
         self.rewardStoreStates = resp.msg.statesList
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
+        self.rootStore.showApiError({ error, defaultError: 'getMyRewardsStoreProductsFailed', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
       }
     }),
 
@@ -289,14 +283,8 @@ export const MyRewardsModel = types
           self.rewardsHistoryTransactions = resp.msg.transactionsList
           self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
           // self.isHistoryVisited = true
-        } catch (err) {
-          const snackbarData = {
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.getHistoryDetailsFailed',
-          }
-          Sentry.log(`Fetch rewards history transactions: ${err}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        } catch (error) {
+          self.rootStore.showApiError({ error, defaultError: 'getMyRewardsHistoryTransactionsFailed', sentryLogText: 'getMyRewardsHistoryTransactions' })
         }
       }
     }),
@@ -308,7 +296,7 @@ export const MyRewardsModel = types
           self.rewardsHistoryCategories = resp.msg.categoriesList
           self.isHistoryVisited = true
         } catch (error) {
-          self.rootStore.showApiError({ error, defaultError: 'getHistoryDetailsFailed', sentryLogText: 'getMyRewardsHistoryCategories' })
+          self.rootStore.showApiError({ error, defaultError: 'getMyRewardsHistoryCategoriesFailed', sentryLogText: 'getMyRewardsHistoryCategories' })
         }
       }
     }),

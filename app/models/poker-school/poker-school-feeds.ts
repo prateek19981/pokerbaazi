@@ -50,14 +50,8 @@ export const PokerSchoolFeedsModel = types
         self.feeds = msg.feeds
         self.getFilteredFeeds()
         self.getFeedsFilters(self.feeds)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch school feeds list: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolFeedDetailsFailed', sentryLogText: 'getSchoolFeedDetails' })
       }
     }),
   }))

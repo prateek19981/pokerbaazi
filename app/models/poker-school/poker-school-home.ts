@@ -28,14 +28,8 @@ export const PokerSchoolHomeModel = types
         self.homeScreenBanners = msg.homeScreenBanners
         self.homeScreenFeeds = msg.homeScreenFeeds
         self.homeScreenOrder = msg.homeScreenOrder
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch school home screen data: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
       }
     }),
   }))

@@ -48,14 +48,8 @@ export const PokerSchoolQuizModel = types
         }
         self.questionnaire = resp.msg.quiz
         self.totalQuestions = resp.msg.totalQuestions
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch quiz data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolChapterFailed', sentryLogText: 'getPokerSchoolChapterQuiz|getPokerSchoolQuiz' })
       }
     }),
 
@@ -63,14 +57,8 @@ export const PokerSchoolQuizModel = types
       try {
         const resp = yield Api.getPokerSchoolFreeQuizzes()
         self.freeQuizzes = resp.msg.quizzes
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch quiz data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getPokerSchoolFreeQuizzes' })
       }
     }),
 
@@ -111,14 +99,8 @@ export const PokerSchoolQuizModel = types
             self.questionnaireData.push({ questionId: question.questionId, answer: AnswerType.SKIPPED })
           }
         })
-      } catch (err) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch quiz data: ${err}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getQuestionnaireScore' })
       }
     },
 
@@ -143,13 +125,7 @@ export const PokerSchoolQuizModel = types
         self.isQuizSubmitted = false
       } catch (error) {
         self.isQuizSubmitted = false
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.postUserDataFailed',
-        }
-        Sentry.log(`Post user data failed error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'postUserDataFailed', sentryLogText: 'postUserSchoolProgress' })
       }
     })
   }))

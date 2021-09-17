@@ -104,14 +104,8 @@ export const PokerSchoolCoursesModel = types
         self.courses = msg.courses
         self.getFilteredCourses()
         self.getCoursesFilters(self.courses)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch school courses list: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesFailed', sentryLogText: 'getSchoolCourses' })
       }
     }),
 
@@ -122,15 +116,9 @@ export const PokerSchoolCoursesModel = types
       try {
         const { msg } = yield Api.getSchoolCourseDetails(params)
         self.individualCourseDetail = msg.course
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
+      } catch (error) {
         self.isUserDetailLoading = false
-        Sentry.log(`Fetch school courses details: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
       }
     }),
 
@@ -140,14 +128,8 @@ export const PokerSchoolCoursesModel = types
         self.freeLessons = msg.freeLessons
         self.getFilteredFreeLessons()
         self.getFreeLessonsFilters(self.freeLessons)
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch free lessons list: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolFreeLessonsFailed', sentryLogText: 'getSchoolFreeLessons' })
       }
     }),
 
@@ -162,14 +144,8 @@ export const PokerSchoolCoursesModel = types
         self.chapterDetails = msg.chapterDetails
         self.videos = msg.videos
         self.quizzes = msg.quizzes
-      } catch (e) {
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.getDetailsFailed',
-        }
-        Sentry.log(`Fetch school chapters details: ${{ error: snackbarData, id: screenId }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
 
@@ -191,13 +167,7 @@ export const PokerSchoolCoursesModel = types
         self.isVideoCompleted = false
       } catch (error) {
         self.isVideoCompleted = false
-        const snackbarData = {
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'pokerSchoolApi.postUserDataFailed',
-        }
-        Sentry.log(`Post user data failed error: ${{ error: snackbarData }}`)
-        self.rootStore.ToasterStore.showSnackbar(snackbarData)
+        self.rootStore.showApiError({ error, defaultError: 'postUserSchoolProgressFailed', sentryLogText: 'postUserSchoolProgress' })
       }
     }),
 

@@ -96,13 +96,7 @@ const OFCLimitStore = types
             message: 'accountApi.pendingRequestToIncreaseDepositLimit',
           })
         } else {
-          let errorMsg = 'accountApi.postOfcLimitUpdateFailed'
-          if (error.code === 422026) {
-            errorMsg = 'accountApi.putDepositLimitDataAlreadyMaximumLimit'
-          }
-          const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: errorMsg }
-          Sentry.log(`Post OFC limit data error: ${{ error: snackbarData }}`)
-          self.rootStore.ToasterStore.showSnackbar(snackbarData)
+          self.rootStore.showApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
         }
         self.isLoading = false
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)

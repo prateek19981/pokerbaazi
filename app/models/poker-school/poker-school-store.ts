@@ -50,9 +50,7 @@ const schoolRootStoreActions = (self) => {
       self.Quiz.getSchoolQuizzesStatus()
       self.Courses.getSchoolVideosStatus()
     } catch (error) {
-      const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'pokerSchoolApi.getUserProgressFailed' }
-      Sentry.log(`Fetch user progress data: ${error}`)
-      self.rootStore.ToasterStore.showSnackbar(snackbarData)
+      self.rootStore.showApiError({ error, defaultError: 'getUserProgressFailed', sentryLogText: 'getPokerSchoolUserProgress' })
     }
   })
   return {
