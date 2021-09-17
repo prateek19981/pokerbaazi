@@ -23,7 +23,7 @@ export interface ModalScreenProps {
   setTourneyRegistration: (action, tourneyId, serverId, gameType, serverUrl, userName) => Promise<void>
   ticketAvailable: boolean
   tourneyCoinType: number
-  showPromoBalanceNotAllowedText: boolean
+  showPromoBalanceText: boolean
 }
 
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
@@ -34,14 +34,14 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     setTourneyRegistration,
     ticketAvailable,
     tourneyCoinType,
-    showPromoBalanceNotAllowedText,
+    showPromoBalanceText,
   } = props
   const store = useStores()
   const modalRef = useRef(null)
 
   const authDetails = store.AuthStore
   const { userBalance = 0, userPromoBalance = 0 } = authDetails
-  const myBalance = showPromoBalanceNotAllowedText ? (userBalance - userPromoBalance) : userBalance
+  const myBalance = showPromoBalanceText ? (userBalance - userPromoBalance) : userBalance
 
   const [isLoading, setLoading] = useState<boolean>(false)
   const [buttonDisabled, setButtonDisabled] = useState<boolean>(true)
@@ -143,7 +143,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                 <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
               </View>
             </View>
-            {showPromoBalanceNotAllowedText && (
+            {showPromoBalanceText && (
               <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
             )}
             <CustomTouchableOpacity

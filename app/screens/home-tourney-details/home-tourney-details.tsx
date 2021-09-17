@@ -73,11 +73,11 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     TOURNEY_DETAILS_STATUS.REGISTERED,
     TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
   ].includes(tourneyStatus)
-  const showPromoBalanceNotAllowedText = [
+  const canUserRegister = [
     TOURNEY_DETAILS_STATUS.REGISTER,
     TOURNEY_DETAILS_STATUS.LATE_REG,
     TOURNEY_DETAILS_STATUS.BUY_CHIPS
-  ].includes(tourneyStatus) && !isBonusChipsAllowed
+  ].includes(tourneyStatus)
 
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
@@ -223,7 +223,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
                   {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
                 </CustomTouchableButton>
-                {showPromoBalanceNotAllowedText && (
+                {canUserRegister && !isBonusChipsAllowed && (
                   <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
                 )}
               </View>
@@ -280,20 +280,21 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         setTourneyRegistration={store.HomeTourneysDetails.setTourneyRegistration}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
-        showPromoBalanceNotAllowedText={showPromoBalanceNotAllowedText}
+        showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}
       />
       <View style={styles.Container}>
         <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
         {
           success
             ? !isLoading
-              ? <>
-                <View style={styles.NavigatorContainer}>
-                  <HomeTourneyDetailsTopNavigator {...props}/>
-                </View>
-                {renderFooter()}
-              </>
-              : <LoadProgress />
+                ? (
+                  <>
+                    <View style={styles.NavigatorContainer}>
+                      <HomeTourneyDetailsTopNavigator {...props}/>
+                    </View>
+                    {renderFooter()}
+                  </>
+                  ) : <LoadProgress />
             : <GenericErrorLottie
               title={translate(`pokerTable.miniTourneyFailed`)}
               lottieSource={images['image_no_results']}
