@@ -32,7 +32,7 @@ ReactScreens.enableScreens()
 const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {
-  UIApplicationLaunchOptionsRemoteNotificationKey
+  UIApplicationLaunchOptionsRemoteNotificationKey?:any
 }
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {

@@ -22,7 +22,7 @@ const Timer: React.FunctionComponent<TimerProps> = (props) => {
   const calculateTimer = () => {
     const tempTime = moment(expiry).diff(moment())
     const duration = moment.duration(tempTime)
-    const finalTime = `${parseInt(duration.get('hours'))}:${parseInt(duration.get('minutes'))}:${parseInt(duration.get('seconds'))}`
+    const finalTime = `${duration.get('hours')}:${duration.get('minutes')}:${duration.get('seconds')}`
     setTimeout(() => {
       setTimer(finalTime)
     }, 1000)

@@ -67,7 +67,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
           <View style={styles.TournamentFeeDetails}>
             {
               tournamentBenefits && tournamentBenefits.length
-                ? tournamentBenefits.map((item, index) =>
+                ? tournamentBenefits.map((item:any, index) =>
                   <CardView
                     style={styles.TournamentFeeDetail}
                     key={`tournament-fee-weaver-${index}`}

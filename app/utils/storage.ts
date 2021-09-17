@@ -93,7 +93,7 @@ const load = async (
   options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<any | null> => {
   try {
-    let almostThere: null
+    let almostThere: string
     if (securely) {
       const checkValue = await RealSecureStorage.getItemAsync(key, options)
       if (checkValue) {

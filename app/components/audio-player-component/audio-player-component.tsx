@@ -24,7 +24,7 @@ let audioManager = null
 let audioAdapter = null
 let currentAudio = null
 
-export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props, ref) => {
+export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props:NpsMusicPlaceholderProps, ref) => {
 
   const store = useStores()
 

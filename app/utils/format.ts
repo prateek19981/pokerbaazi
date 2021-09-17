@@ -100,7 +100,7 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
 //   }
 // }
 
-export const convertNumberToCommasKLC = (value: number, forceKLC = false, forceComma = false, forceRound = false) => {
+export const convertNumberToCommasKLC = (value: number|string, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
     if (!isNumber(value)) {
       // value !== null && console.error('Not a number. Tried value: ', value)
@@ -146,7 +146,7 @@ export const getLastFourSession = () => {
 
   const sessions = []
   let y = 0
-  Array(NUMBER_OF_SESSION).fill(0).map(() => {
+  Array(NUMBER_OF_SESSION).fill(0).forEach(() => {
     sessions.push(`${Number(currentCentury)}${String((Number(currentYear) - y))}-${String((Number(currentYear) + 1) - y)}`)
     y += 1
   })

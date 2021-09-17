@@ -59,49 +59,37 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           {iconPosition === 'left' && (
             <>
               <Animated.View
-                style={[
-                  styles.NumberOfFiltersContainer,
-                  {
-                    opacity: animatedValue,
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, 1],
-                        }),
-                      },
-                    ],
-                  },
-                ]}
+                style={{
+                  opacity: animatedValue,
+                  transform: [
+                    {
+                      scale: animatedValue.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, 1],
+                      }),
+                    },
+                  ],
+                }}
               >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
+                <Text>{numberOfFilters}</Text>
               </Animated.View>
               <Animated.View
-                style={[
-                  styles.FilterOverlayIconContainer,
-                  {
-                    opacity: animatedValue.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 0],
-                    }),
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [1, 0],
-                        }),
-                      },
-                    ],
-                  },
-                ]}
+                style={{
+                  opacity: animatedValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [1, 0],
+                  }),
+                  transform: [
+                    {
+                      scale: animatedValue.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 0],
+                      }),
+                    },
+                  ],
+                }}
               >
-                <LobbyFilterIcon
-                  height={10}
-                  width={10}
-                  style={styles.FilterOverlayIcon}
-                />
+                <LobbyFilterIcon height={10} width={10} />
               </Animated.View>
             </>
           )}

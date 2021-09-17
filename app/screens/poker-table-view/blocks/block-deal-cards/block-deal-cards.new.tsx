@@ -18,7 +18,6 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const {
     id,
     seat,
-    face,
     cardRef,
     visibleToggle,
     visibleCount,
@@ -542,14 +541,14 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           seats[seat] && seats[seat].visible.setValue(1)
           Array(points.numberOfCards)
             .fill(0)
-            .map((_, cardIndex) => {
+            .forEach((_, cardIndex) => {
               const id = seat + cardIndex * points.numberOfSeats
               prev.push({ id, value: index + cardIndex * seatIndices.length })
             })
           return prev
         }, [])
         .sort((a, b) => a.value - b.value)
-        .map(({ id }) => {
+        .forEach(({ id }) => {
           const meta = metadata[id]
           if (meta) {
             meta.setCard(null, backDecktype)
@@ -589,11 +588,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
 
-      metadata
-        .filter(meta => meta.seatID === seatID)
-        .forEach(meta => {
-          // meta.cardRef.current && meta.cardRef.current.setDim(true, duration.DEAL_CARDS_DIM, time)
-        })
+      // metadata
+      //   .filter(meta => meta.seatID === seatID)
+      //   .forEach(meta => {
+      //     meta.cardRef.current && meta.cardRef.current.setDim(true, duration.DEAL_CARDS_DIM, time)
+      //   })
     }
 
     const showPercentage = useRef((winPercentage: string[], time: number | null) => {
