@@ -14,12 +14,12 @@ const Tab = createMaterialTopTabNavigator()
 
 const tabs: any[] = [
   { name: 'Deposits', component: Deposits, },
-  { name: 'Withdrawals', component: Withdrawals, },
-  { name: 'Rewards', component: Rewards, },
+  { name: 'Withdrawals', component: Withdrawals },
+  { name: 'Fantasy Cricket', component: FantasyCricket },
   { name: 'Commission', component: Commissions, },
-  { name: 'TDS', component: Tds, },
-  { name: 'Bonus', component: Bonuses, },
-  { name: 'Fantasy Cricket', component: FantasyCricket, },
+  { name: 'TDS', component: Tds },
+  { name: 'Bonus', component: Bonuses },
+  { name: 'Rewards', component: Rewards },
 ]
 
 export interface CashierTransactionsTopNavigatorProps {
