@@ -1,31 +1,12 @@
 import React, { FunctionComponent } from 'react'
-import { CardView, LoadProgress } from '@components'
-import { observer } from 'mobx-react-lite'
-import { styles } from './summary.styles'
 import { Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, LoadProgress } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 
-export const Summary: FunctionComponent = observer(() => {
-  const rootStore = useStores()
-  const { depositAmount, winnings, lockedAmount, withdrawableBalance, nonTaxableWithdrawalAmount, isWithdrawableBalanceLoading } = rootStore.LockedAmountStore
-
-  return (
-    <>
-      {isWithdrawableBalanceLoading ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <CardView style={styles.Conatiner}>
-          <Field title={'Deposit Balance'} amount={+depositAmount} />
-          <Field title={'Win Balance'} amount={+winnings} />
-          <Field title={'Locked Amount'} amount={+lockedAmount} />
-          <Field title={'Withdrawable'} description={'(Deposit + Win - Locked)'} amount={+withdrawableBalance} />
-          <Field title={'Non taxable withdrawal allowed'} amount={+nonTaxableWithdrawalAmount} />
-        </CardView>
-      )}
-    </>
-  )
-})
+import { styles } from './summary.styles'
 
 interface FieldProps {
   title: string
@@ -45,3 +26,24 @@ const Field = (props: FieldProps) => {
     </View>
   )
 }
+
+export const Summary: FunctionComponent = observer(() => {
+  const rootStore = useStores()
+  const { depositAmount, winnings, lockedAmount, withdrawableBalance, nonTaxableWithdrawalAmount, isWithdrawableBalanceLoading } = rootStore.LockedAmountStore
+
+  return (
+    <>
+      {isWithdrawableBalanceLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <CardView style={styles.Container}>
+          <Field title={'Deposit Balance'} amount={+depositAmount} />
+          <Field title={'Win Balance'} amount={+winnings} />
+          <Field title={'Locked Amount'} amount={+lockedAmount} />
+          <Field title={'Withdrawable'} description={'(Deposit + Win - Locked)'} amount={+withdrawableBalance} />
+          <Field title={'Non taxable withdrawal allowed'} amount={+nonTaxableWithdrawalAmount} />
+        </CardView>
+      )}
+    </>
+  )
+})

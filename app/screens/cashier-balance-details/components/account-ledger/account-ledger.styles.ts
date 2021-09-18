@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  Conatiner: {
+  Container: {
     marginHorizontal: 15,
     marginTop: 14
   } as ViewStyle,

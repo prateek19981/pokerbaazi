@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  Conatiner: {
+  Container: {
     marginTop: 8,
     marginHorizontal: 15,
     paddingHorizontal: 18,
