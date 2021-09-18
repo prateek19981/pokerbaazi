@@ -30,7 +30,7 @@ export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((pr
     topUpRef.current && topUpRef.current.show(gameState)
   }, [])
 
-  const showTopUpButton = !gameState.state.isTourney && table?.userSeated
+  const showTopUpButton = !gameState.state?.isTourney && table?.userSeated
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { StyleSheet, StatusBar } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -19,6 +19,12 @@ export const styles = StyleSheet.create({
   FantasyGameLoader: {
     width: 80,
     height: 80
+  },
+
+  FantasyGameLoaderText: {
+    marginTop: 20,
+    fontFamily: fonts.medium,
+    fontSize: 16,
   },
 
   StatusBarContainer: {

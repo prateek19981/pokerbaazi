@@ -56,7 +56,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenStat = useCallback(() => {
     const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-    if (gameState.state.isTourney) {
+    if (gameState.state?.isTourney) {
       if (!sharedComponents?.componentsRef?.miniTourney?.current) {
         Sentry.log(`Screen: poker-table-main, method: if handleOpenStat, ref: sharedComponents, refValue: ${sharedComponents}`)
       }
@@ -265,9 +265,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const tables = useMemo(() => {
-    return (!store.PokerTables.openTables.length) ? (
+    return (!store.PokerTables.openTables.length)
+      ? (
       <TableStub/>
-    ) : (
+        )
+      : (
       <PokerTableMainTopNavigator
         tabBar={props => (
           sharedComponents.tableTabs({
@@ -280,7 +282,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabs={store.PokerTables.openTables}
         renderTable={renderTable}
       />
-    )
+        )
   }, [store.PokerTables.openTables.length])
 
   return (

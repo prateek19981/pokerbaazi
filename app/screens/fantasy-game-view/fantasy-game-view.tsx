@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, KeyboardAvoidingView, LogBox, View } from 'react-native'
+import { Alert, BackHandler, KeyboardAvoidingView, LogBox, View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
@@ -118,6 +118,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     return (
       <View style={styles.Loader}>
         <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
+        <Text style={styles.FantasyGameLoaderText}>Loading Fantasy Cricket...</Text>
       </View>
     )
   }
