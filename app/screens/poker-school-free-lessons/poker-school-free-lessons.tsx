@@ -45,7 +45,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   }
 
   const lessonNavigationHandler = (lessonId, lessonList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList, 'chapter')
+    store.PokerSchoolStore.Courses.updateActiveList(lessonList, 'chapter')
     navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
   }
 

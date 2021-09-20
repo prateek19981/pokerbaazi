@@ -41,7 +41,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
 
   useEffect(() => {
     if (!isEmpty(chapterDetails)) {
-      store.PokerSchoolStore.Courses.updateActiveVideoList(chapterDetails.videoAndQuiz, 'chapter')
+      store.PokerSchoolStore.Courses.updateActiveList(chapterDetails.videoAndQuiz, 'chapter')
     }
   }, [chapterDetails])
 

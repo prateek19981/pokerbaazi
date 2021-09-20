@@ -80,7 +80,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const renderTinyItem = useRef(({ item }) => { return (<TinyCard preset={item} />) }).current
 
   const quizNavigationHandler = (quizId, quizList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(quizList, 'freeQuiz')
+    store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
@@ -92,7 +92,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
 
   const onPressFreeLesson = (lessonId, lessonList) => {
-    store.PokerSchoolStore.Courses.updateActiveVideoList(lessonList)
+    store.PokerSchoolStore.Courses.updateActiveList(lessonList)
     navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
   }
 
