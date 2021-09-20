@@ -25,6 +25,12 @@ export const PokerSchoolFeedsModel = types
         if (feed.audience) {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
         }
+        if (feed.tags?.tag1) {
+          tempFilters.push({ name: feed.tags.tag1.toLowerCase(), title: feed.tags.tag1, type: 'tags' })
+        }
+        if (feed.tags?.tag2) {
+          tempFilters.push({ name: feed.tags.tag2.toLowerCase(), title: feed.tags.tag2, type: 'tags' })
+        }
       })
       tempFilters = uniqBy(tempFilters, 'name')
       self.feedFilters.push(...tempFilters)
@@ -37,7 +43,7 @@ export const PokerSchoolFeedsModel = types
         return
       }
       filters.forEach(filter => {
-        tempFilters = [...tempFilters, ...self.feeds.filter((feed) => (feed.gameType.toLowerCase() === filter || feed.audience.toLowerCase() === filter))]
+        tempFilters = [...tempFilters, ...self.feeds.filter((feed) => (feed.gameType.toLowerCase() === filter || feed.audience.toLowerCase() === filter || feed.tags?.tag1.toLowerCase() === filter || feed.tags?.tag2.toLowerCase() === filter))]
       })
       self.filteredFeeds = uniqBy(tempFilters, 'feedId')
     },

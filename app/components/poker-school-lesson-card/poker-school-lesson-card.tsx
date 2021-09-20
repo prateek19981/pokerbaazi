@@ -35,7 +35,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
         <View style={styles.Status}>
           <Text style={styles.Duration}>{duration}</Text>
           <View style={styles.BlankView}/>
-          {videoStatus && <Icon name={'tick'} size={12} />}
+          {videoStatus && <Icon name={'tick-icon'} size={12} color={colors.palette.green22}/>}
         </View>
 
       </View>

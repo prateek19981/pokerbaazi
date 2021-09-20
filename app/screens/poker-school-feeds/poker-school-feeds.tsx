@@ -79,7 +79,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
           <ScrollView>
             {filteredFeeds.map((item, index) => {
               return (
-                <View key={index}>
+                <View key={index} style={styles.Container}>
                   <View style={styles.IframeContainer}>
                     <CustomYoutubeIframe height={Device.horizontalScale(211)}
                       videoId={item.videoId}

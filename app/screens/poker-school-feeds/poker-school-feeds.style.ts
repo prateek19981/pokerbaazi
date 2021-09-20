@@ -7,6 +7,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
+  Container: { marginBottom: 32 },
+
   HeaderContainer: {
     zIndex: 2,
     backgroundColor: colors.palette.white,
