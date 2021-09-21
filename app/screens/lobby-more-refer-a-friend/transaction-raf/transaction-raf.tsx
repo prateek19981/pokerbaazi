@@ -1,147 +1,76 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, FlatList, RefreshControl, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import moment from 'moment'
 import { translate } from '@translate'
 import { config } from '@config'
 
 import { styles } from './transaction-raf.styles'
+import { TransactionsProps } from './transaction-raf.props'
+import { TRANSACTION_FILTERS, TRANSACTION_ITEM_HEIGHT, TRANSACTION_LIMIT, TRANS_INITIAL_PAGE_NUM } from '@constants'
+import InviteBanner from '../invite-banner/invite-banner'
+import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
+import FilterButtons from '../components/filter-buttons/filter-buttons'
 
-const ANIMATION_DURATION = 250
-
-const ITEM_HEIGHT = 125
-
-export interface TransactionsProps {
-  onPressRCBIcon: () => void,
-  onPressCommissionIcon: () => void,
-  tabChange: (tabName) => void,
-  activeTab: string
-  isRefreshing: boolean
-  setRefreshing: (value) => void
-}
-
-export interface FilterButtonsProps {
-  filters?: Array<string>
-  filters1?: Array<string>
-  toggleIcon?: boolean
-  fetchReferralTransaction?: any
-}
-
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
-  const { filters = [], fetchReferralTransaction } = props
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
-  }))
-  const filterButton = filters.map(() => useRef(null))
-  return (
-    <View style={styles.Row}>
-      {filters.map((title, index) => {
-        const titleColor = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [colors.palette.grey9E, colors.palette.blue04],
-        })
-        const borderColor = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [colors.palette.grey9E, buttons[index].check[1] && colors.palette.blue04],
-        })
-
-        const iconWidth = buttons[index].value[0].interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 12 + 4],
-        })
-
-        const iconOpacity = buttons[index].value[0]
-
-        const iconScale = buttons[index].value[0]
-
-        const iconContainerStyle = {
-          width: iconWidth,
-          opacity: iconOpacity,
-          transform: [{ scale: iconScale }],
-        }
-
-        const handleFilterButtonPress = () => {
-          if (!buttons[index].check[0]) {
-            if (index === 0) {
-              fetchReferralTransaction('ReferralTransaction', 'new')
-            } else {
-              fetchReferralTransaction('ReferralTransaction', 'old')
-            }
-          }
-
-          buttons.map((item, i) => {
-            if (i === index) {
-              Animated.timing(buttons[index].value[0], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: buttons[index].check[0] ? 0 : 1,
-              }).start()
-              buttons[index].check[1](v => !v)
-            } else {
-              Animated.timing(buttons[i].value[0], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: 0,
-              }).start()
-              buttons[i].check[1](() => false)
-            }
-          })
-        }
-
-        return (
-          <TouchableOpacity
-            key={'button-' + index}
-            style={styles.ButtonContainer}
-            activeOpacity={0.75}
-            ref={filterButton[index]}
-            onPress={() => {
-              setTimeout(() => {
-                handleFilterButtonPress()
-              }, 0)
-            }}
-          >
-            <Animated.View style={styles.ButtonBackground}>
-              <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
-                <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <Icon
-                    name={'header-cross-filled'}
-                    size={13}
-                    style={styles.TableRoundButton}
-                    color={colors.palette.blue04}
-                  />
-                </Animated.View>
-              </Animated.View>
-            </Animated.View>
-          </TouchableOpacity>
-        )
-      })}
-    </View>
-  )
-})
-
-export const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
+const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
-  const { fetchReferralTransaction, referralTransaction } = store.ReferralStore
-  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab, setRefreshing, isRefreshing } = props
+  const [pageNum, setPageNum] = useState(TRANS_INITIAL_PAGE_NUM)
+  const {
+    fetchReferralTransaction,
+    referralTransaction,
+    totalRecords,
+    transactionSelectedFilter,
+    updateTransactionSelectedFilter,
+  } = store.ReferralStore
+  const headerComponentData = [
+    { section: 'topBanner' },
+    { section: 'tabs' },
+    { section: 'filters' },
+    { section: 'loader' },
+    { section: 'emptyList' },
+  ]
+  const data = [...headerComponentData, ...referralTransaction]
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const {
+    onPressCommissionIcon,
+    onPressRCBIcon,
+    tabChange,
+    activeTab,
+    setRefreshing,
+    isRefreshing,
+    onShare,
+    isRAFLoader,
+    setIsRAFLoader,
+    setActiveTab,
+    onRefresh,
+  } = props
 
   /**
    * Will show error for given key thrown by API call
    * */
 
+  const setPageToInititalNum = () => {
+    if (pageNum !== TRANS_INITIAL_PAGE_NUM) {
+      setPageNum(TRANS_INITIAL_PAGE_NUM)
+    }
+  }
+
   useEffect(() => {
     if (activeTab === 'Transactions') {
-      (async () => {
+      setPageToInititalNum()
+      ;(async () => {
         setIsLoading(true)
-        await fetchReferralTransaction('ReferralTransaction')
+        await fetchReferralTransaction(
+          translate(`inviteAndEarn.transactions.screenId`),
+          transactionSelectedFilter?.key,
+          TRANS_INITIAL_PAGE_NUM,
+        )
         setIsLoading(false)
       })()
     }
@@ -150,17 +79,45 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   useEffect(() => {
     if (isLoading) return
     if (isRefreshing) {
-      (async () => {
-        await fetchReferralTransaction('ReferralTransaction')
+      setPageToInititalNum()
+      updateTransactionSelectedFilter({})
+      ;(async () => {
+        await fetchReferralTransaction(
+          translate(`inviteAndEarn.transactions.screenId`),
+          transactionSelectedFilter?.key,
+          TRANS_INITIAL_PAGE_NUM,
+        )
         setRefreshing(false)
       })()
     }
   }, [isRefreshing])
 
+  const onEndReached = async () => {
+    if (isRefreshingFromBottom || totalRecords < TRANSACTION_LIMIT * (pageNum + 1)) return
+    setIsRefreshingFromBottom(true)
+    await fetchReferralTransaction(
+      translate(`inviteAndEarn.transactions.screenId`),
+      transactionSelectedFilter?.key,
+      pageNum + 1,
+    )
+    setIsRefreshingFromBottom(false)
+    setPageNum(pageNum + 1)
+  }
+
+  const listFooterComponent = () =>
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size="large"
+      />
+    ) : null
+
   const renderButton = (title, onPress) => {
     return (
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={styles.rightText}>{title} </Text>
+      <View style={styles.CoinTypeButton}>
+        <Text style={styles.RightText}>{title} </Text>
         <TouchableOpacity onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
           <Icon name="info-icon-big" color={colors.palette.blue67} size={10} />
         </TouchableOpacity>
@@ -168,79 +125,120 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     )
   }
 
-  const renderItem = useCallback((item, index) => {
+  const ListItem = useCallback(({ item }) => {
     return (
-      <CardView style={styles.CardContainer}>
-        <View style={styles.textContainer}>
-          <Text style={styles.leftText}>{item.referralName}</Text>
-        </View>
-        <View style={styles.CardContent}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.leftText}>{item.bonusType}</Text>
-            <Text style={styles.rightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+      <View style={styles.TransactionContainer}>
+        <CardView style={styles.CardContainer}>
+          <View style={styles.TextContainer}>
+            <Text style={styles.LeftText}>{item.referralName}</Text>
           </View>
+          <View style={styles.CardContent}>
+            <View style={styles.Flex}>
+              <Text style={styles.LeftText}>{item.bonusType}</Text>
+              <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+            </View>
 
-          <View style={styles.CashBalanceValue}>
-            <Text style={styles.BalanceText}>
-              {'\u20B9'} {item.bonusAmount}
-            </Text>
-            {item.coinType === 'RCB'
-              ? renderButton('RCB', onPressRCBIcon)
-              : renderButton('Commision Balance', onPressCommissionIcon)}
+            <View style={styles.CashBalanceValue}>
+              <Text style={styles.BalanceText}>
+                {'\u20B9'} {item.bonusAmount}
+              </Text>
+              {item.coinType === 'RCB'
+                ? renderButton('RCB', onPressRCBIcon)
+                : renderButton('Commision Balance', onPressCommissionIcon)}
+            </View>
           </View>
-        </View>
-      </CardView>
+        </CardView>
+      </View>
     )
   }, [])
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  const EmptyListComponent = () =>
+    !isLoading && data.length === headerComponentData.length ? (
+      <View style={styles.MV10}>
+        <GenericErrorLottie
+          title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
+          detail={translate(`emptyStateMessages.noInviteTransaction`)}
+          lottieSource={images['image_no_private_tables']}
+          isLottie={false}
+          isImage={true}
+          actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
+          onPress={() => {
+            tabChange('ReferAndEarn')
+          }}
+        />
+      </View>
+    ) : null
+
+  const handleFilterSelect = (checked, index) => {
+    setPageNum(TRANS_INITIAL_PAGE_NUM)
+    if (!checked) {
+      const filter = TRANSACTION_FILTERS[index]
+      updateTransactionSelectedFilter(filter)
+      fetchReferralTransaction(translate(`inviteAndEarn.transactions.screenId`), filter?.key, TRANS_INITIAL_PAGE_NUM)
+    } else {
+      updateTransactionSelectedFilter({})
+      fetchReferralTransaction(translate(`inviteAndEarn.transactions.screenId`), '', TRANS_INITIAL_PAGE_NUM)
+    }
   }
 
-  const listEmptyComponent = () => (
-    <View style={styles.MV10}>
-      <GenericErrorLottie
-        title={translate(`emptyStateMessages.noInviteTransactionHeading`)}
-        detail={translate(`emptyStateMessages.noInviteTransaction`)}
-        lottieSource={images['image_no_private_tables']}
-        isLottie={false}
-        isImage={true}
-        actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
-        onPress={() => {
-          tabChange('ReferAndEarn')
-        }}
-      />
-    </View>
-  )
+  const getFilters = () => {
+    return TRANSACTION_FILTERS.map((filter) => filter.label)
+  }
+
+  const renderItem = (item, index) => {
+    if (item.section === 'topBanner') {
+      return <InviteBanner onShare={onShare} />
+    } else if (item.section === 'tabs') {
+      return (
+        <ReferralTopNavigator
+          {...props}
+          setActiveTab={(tab) => setActiveTab(tab)}
+          activeTab={activeTab}
+          isRAFLoader={isRAFLoader}
+          setIsRAFLoader={setIsRAFLoader}
+        />
+      )
+    } else if (item.section === 'filters') {
+      return referralTransaction.length ? (
+        <View style={styles.FilterContainer}>
+          <FilterButtons
+            filters={getFilters()}
+            onPress={handleFilterSelect}
+            filterApplied={transactionSelectedFilter}
+          />
+        </View>
+      ) : null
+    } else if (item.section === 'loader') {
+      return isLoading && !isRefreshing ? (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress />
+        </View>
+      ) : null
+    } else if (item.section === 'emptyList') {
+      return <EmptyListComponent />
+    } else {
+      return <ListItem item={item} />
+    }
+  }
+
+  const getItemLayout = (data, index) => {
+    return { length: TRANSACTION_ITEM_HEIGHT, offset: TRANSACTION_ITEM_HEIGHT * index, index }
+  }
 
   return (
-    <>
-      <View style={styles.Container}>
-        <View style={styles.TransactionContainer}>
-          {isLoading && !isRefreshing ? (
-            <View style={styles.LoaderContainer}>
-              <LoadProgress />
-            </View>
-          ) : (
-            <>
-              {referralTransaction.length ? (
-                <FilterButtons
-                  filters={['Last 30 Days', 'Older Transactions']}
-                  fetchReferralTransaction={fetchReferralTransaction}
-                />
-              ) : null}
-              <FlatList
-                data={referralTransaction}
-                getItemLayout={getItemLayout}
-                renderItem={({ item, index }) => renderItem(item, index)}
-                keyExtractor={(item, index) => String(index)}
-                contentContainerStyle={{ paddingHorizontal: 3 }}
-                ListEmptyComponent={listEmptyComponent}
-              />
-            </>
-          )}
-        </View>
-      </View>
-    </>
+    <FlatList
+      data={data}
+      stickyHeaderIndices={[1]}
+      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+      getItemLayout={getItemLayout}
+      renderItem={({ item, index }) => renderItem(item, index)}
+      keyExtractor={(item, index) => String(index)}
+      contentContainerStyle={styles.FlatListContainer}
+      onEndReached={onEndReached}
+      ListFooterComponent={listFooterComponent}
+      onEndReachedThreshold={0.2}
+    />
   )
 })
+
+export default Transactions

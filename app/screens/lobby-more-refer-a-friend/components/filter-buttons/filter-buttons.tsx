@@ -1,21 +1,21 @@
-import React, { useRef, useState } from 'react'
-import { Animated, InteractionManager, TouchableOpacity, ScrollView } from 'react-native'
-import { observer } from 'mobx-react-lite'
+import React, { useRef, useState, memo } from 'react'
+import { Animated, TouchableOpacity, ScrollView } from 'react-native'
+
 import { colors, Icon } from '@theme'
+
 import { styles } from './filter-buttons.styles'
-export interface FilterButtonsProps {
-  filters?: Array<string>
-  onPress?: (checked, index) => void
-}
+import { FilterButtonsProps } from './filter-buttons.props'
+import { TRANSACTION_ANIMATION_DURATION } from '@constants'
 
-const ANIMATION_DURATION = 250
-
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
-  const { filters = [], onPress } = props
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
+const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) => {
+  const { filters = [], onPress, filterApplied } = props
+  const checkSelectedItem = (item) => {
+    return filterApplied?.label === item
+  }
+  const buttons = filters.map((item) => ({
+    check: useState(checkSelectedItem(item)),
+    value: useState(new Animated.Value(checkSelectedItem(item) ? 1 : 0)),
+    state: useState(checkSelectedItem(item)),
   }))
   const filterButton = filters.map(() => useRef(null))
   return (
@@ -46,28 +46,24 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         }
 
         const handleFilterButtonPress = () => {
-
           buttons.map((item, i) => {
             if (i === index) {
-              Animated.timing(buttons[index].value[0], {
-                duration: ANIMATION_DURATION,
+              Animated.timing(buttons[i].value[0], {
+                duration: TRANSACTION_ANIMATION_DURATION,
                 useNativeDriver: false,
-                toValue: buttons[index].check[0] ? 0 : 1,
+                toValue: buttons[i].check[0] ? 0 : 1,
               }).start()
-              buttons[index].check[1](v => !v)
+              buttons[i].check[1]((!buttons[i].check[0]))
             } else {
               Animated.timing(buttons[i].value[0], {
-                duration: ANIMATION_DURATION,
+                duration: TRANSACTION_ANIMATION_DURATION,
                 useNativeDriver: false,
                 toValue: 0,
               }).start()
-              buttons[i].check[1](() => false)
+              buttons[i].check[1](false)
             }
           })
-
-          InteractionManager.runAfterInteractions(() => {
-            onPress && onPress(buttons[index].check[0], index)
-          })
+          onPress(buttons[index].check[0], index)
         }
 
         return (
@@ -76,11 +72,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
             style={styles.ButtonContainer}
             activeOpacity={0.75}
             ref={filterButton[index]}
-            onPress={() => {
-              setTimeout(() => {
-                handleFilterButtonPress()
-              }, 0)
-            }}
+            onPress={handleFilterButtonPress}
           >
             <Animated.View style={styles.ButtonBackground}>
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
@@ -101,3 +93,5 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
     </ScrollView>
   )
 })
+
+export default FilterButtons

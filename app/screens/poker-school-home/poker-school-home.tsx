@@ -16,9 +16,9 @@ import {
   PokerSchoolHomeFreeLessons,
   PokerSchoolFeedsCard,
   PokerSchoolPromotionalCard,
-  HeaderSection, CustomYoutubeIframe, Text,
+  HeaderSection, Text,
 } from '@components'
-import { CustomSvg, DATE_FORMAT, Device, images, transformDateTime } from '@utils'
+import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 

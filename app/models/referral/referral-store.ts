@@ -1,45 +1,56 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
+import {
+  FRIENDS_INITIAL_PAGE_NUM,
+  FRIENDS_INVITED_LIMIT,
+  TRANSACTION_LIMIT,
+  TRANS_INITIAL_PAGE_NUM,
+} from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Sentry } from '@services'
 import moment from 'moment'
 
-const ReferralCodeTypes = types
-  .model('ReferralCodeTypes', {
-    referralCode: types.string,
-    friendsInvited: types.number,
-    invitationsLeft: types.number,
-    bonusLeft: types.number,
-    bonusEarned: types.number,
-    bonusBreakup: types.frozen({}),
-    rafStatus: types.string
-  })
+const ReferralCodeTypes = types.model('ReferralCodeTypes', {
+  referralCode: types.string,
+  friendsInvited: types.number,
+  invitationsLeft: types.number,
+  bonusLeft: types.number,
+  bonusEarned: types.number,
+  bonusBreakup: types.frozen({}),
+  rafStatus: types.string,
+})
 
-const ReferralListTypes = types
-  .model('ReferralListTypes', {
-    referralName: types.string,
-    totalMoneyEarned: types.number,
-    fTD: types.number,
-    kycStatus: types.string,
-    totalDeposit: types.number,
-  })
+const ReferralListTypes = types.model('ReferralListTypes', {
+  referralName: types.string,
+  totalMoneyEarned: types.number,
+  fTD: types.number,
+  kycStatus: types.string,
+  totalDeposit: types.number,
+})
 
-const ReferralTransactionTypes = types
-  .model('ReferralTransactionTypes', {
-    referralName: types.string,
-    bonusType: types.string,
-    bonusAmount: types.number,
-    date: types.string,
-  })
+const ReferralTransactionTypes = types.model('ReferralTransactionTypes', {
+  referralName: types.string,
+  bonusType: types.string,
+  bonusAmount: types.number,
+  date: types.string,
+})
+
+const FriendsSelectedFilterTypes = types.model('FriendsSelectedFilterTypes', {
+  label: types.string,
+  key: types.string,
+})
+
+const TransactionSelectedFilterTypes = types.model('TransactionSelectedFilterTypes', {
+  label: types.string,
+  key: types.string,
+})
 
 export const ReferralModel = types
-  .model('Referral', {
-  }).extend(withRootStore)
+  .model('Referral', {})
+  .extend(withRootStore)
   // .views((self) => ({}))
   .props({
-    showHowItWorksSection: true
+    showHowItWorksSection: true,
   })
   .volatile(() => ({
     /** @param referralCode: {ReferralCodeTypes} */
@@ -48,7 +59,12 @@ export const ReferralModel = types
     referralTransaction: [],
     /** @param referralList: {ReferralListTypes} */
     referralList: [],
-    shareTextInHindi: false
+    shareTextInHindi: false,
+    totalRecords: 0,
+    /** @param friendsSelectedFilter: {FriendsSelectedFilterTypes} */
+    friendsSelectedFilter: {},
+    /** @param transactionSelectedFilter: {TransactionSelectedFilterTypes} */
+    transactionSelectedFilter: {},
   }))
   .actions((self) => {
     const updateReferralCodeData = (data) => {
@@ -67,6 +83,18 @@ export const ReferralModel = types
       self.shareTextInHindi = value
     }
 
+    const updateTotalRecords = (value) => {
+      self.totalRecords = value
+    }
+
+    const updateFriendsSelectedFilter = (value) => {
+      self.friendsSelectedFilter = value
+    }
+
+    const updateTransactionSelectedFilter = (value) => {
+      self.transactionSelectedFilter = value
+    }
+
     const fetchReferralCode = flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getReferralCode()
@@ -77,16 +105,29 @@ export const ReferralModel = types
       }
     })
 
-    const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
+    const fetchReferralTransaction = flow(function*(screenId: string, tranxPeriod?: string, pageNum?: number) {
       const params = [
         { key: 'txn_period', value: tranxPeriod },
+        { key: 'limit', value: TRANSACTION_LIMIT },
+        { key: 'offset', value: pageNum },
       ]
       try {
         const { msg } = yield Api.getReferralTransactions(params)
-        const { referralTransaction } = msg
-        updateReferralTransactionData(referralTransaction)
+        const { referralTransaction, totalRecords } = msg
+        let updatedReferralList
+        if (pageNum === TRANS_INITIAL_PAGE_NUM) {
+          updatedReferralList = referralTransaction
+        } else {
+          updatedReferralList = [...self.referralTransaction, ...referralTransaction]
+        }
+        updateReferralTransactionData(updatedReferralList)
+        updateTotalRecords(totalRecords)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getReferralTransactionFailed', sentryLogText: 'getReferralTransactions' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getReferralTransactionFailed',
+          sentryLogText: 'getReferralTransactions',
+        })
       }
     })
 
@@ -102,18 +143,29 @@ export const ReferralModel = types
       } else if (filterCriteria === 'lowToHigh') {
         self.referralList = self.referralList.sort((a, b) => b.totalBonusEarned - a.totalBonusEarned)
       }
-
     }
 
-    const fetchReferralList = flow(function* (screenId: string, filterCriteria?: string) {
+    const fetchReferralList = flow(function*(screenId: string, filterCriteria?: string, pageNum?: number) {
       try {
         const params = []
         if (filterCriteria) {
           params.push({ key: 'sort_by', value: filterCriteria })
         }
+        params.push({ key: 'limit', value: FRIENDS_INVITED_LIMIT })
+        params.push({ key: 'offset', value: pageNum })
+
         const { msg } = yield Api.getReferralList(params)
-        const { referralList } = msg
-        updateReferralListData(referralList)
+        const { referralList, totalRecords } = msg
+
+        let updatedReferralList
+        if (pageNum === FRIENDS_INITIAL_PAGE_NUM) {
+          updatedReferralList = referralList
+        } else {
+          updatedReferralList = [...self.referralList, ...referralList]
+        }
+
+        updateReferralListData(updatedReferralList)
+        updateTotalRecords(totalRecords)
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getReferralListFailed', sentryLogText: 'getReferralList' })
       }
@@ -129,9 +181,13 @@ export const ReferralModel = types
       fetchReferralList,
       hideHowItWorksSection,
       filterFriendReferralList,
-      updateShareTextInHindi
+      updateShareTextInHindi,
+      updateReferralTransactionData,
+      updateReferralListData,
+      updateTotalRecords,
+      updateFriendsSelectedFilter,
+      updateTransactionSelectedFilter,
     }
-
   })
 
 export type LeaderboardStoreType = typeof ReferralModel.Type;

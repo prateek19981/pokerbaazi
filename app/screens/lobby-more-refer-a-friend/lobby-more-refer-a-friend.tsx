@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Linking, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import {
   BonusModal,
   CardView,
@@ -10,33 +10,24 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { ReferralTopNavigator } from '../../navigation/lobby-more-refer-a-friend-navigator'
-import { InviteBanner } from './invite-banner/invite-banner'
-import { ReferAndEarn } from './refer-&-earn/refer-&-earn'
-import { Transactions } from './transaction-raf/transaction-raf'
-import { FriendsInvited } from './friends-invited/friends-invited'
-import { HowItWorks } from './how-it-works'
-import { styles } from './lobby-more-refer-a-friend.styles'
+import ReferAndEarn from './refer-&-earn/refer-&-earn'
+import Transactions from './transaction-raf/transaction-raf'
+import FriendsInvited from './friends-invited/friends-invited'
+import HowItWorks from './how-it-works/how-it-works'
 import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, RAF_COMPONENT_HEIGHT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
+import { ReferralProps } from './lobby-more-refer-a-friend.props'
+import NotEligibleForInvite from './components/not-eligible-for-invite/not-eligible-for-invite'
+import EarnMoreModal from './components/earn-more-modal/earn-more-modal'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { styles } from './lobby-more-refer-a-friend.styles'
 
-const screenId = 'Invite And Earn'
-
-export interface ReferralProps {
-  route: {
-    params: {
-      tab?: string
-    }
-  }
-}
-
-export const Referral: React.FunctionComponent<ReferralProps> = observer(props => {
+export const Referral: React.FunctionComponent<ReferralProps> = observer((props) => {
   const store = useStores()
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
   const modalEarnMoreRef = useRef(null)
@@ -59,13 +50,16 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     useCallback(() => {
       if (activeTab === 'ReferAndEarn') {
         timerRef.current = setTimeout(() => {
-          trackEventCleverTap(translate('trackingEventNames.rafMoreOptions'), store.AuthStore.userNickname, store.AuthStore.userId)
+          trackEventCleverTap(
+            translate('trackingEventNames.rafMoreOptions'),
+            store.AuthStore.userNickname,
+            store.AuthStore.userId,
+          )
         }, 10000)
       }
       return () => {
         timerRef.current && clearTimeout(timerRef.current)
       }
-
     }, [activeTab]),
   )
 
@@ -76,10 +70,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   }, [])
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
+  const referShareMessage = translate(
+    shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`,
+  )
+    .replace('__REFERRAL_CODE__', referralCode.referralCode)
+    .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
   const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
@@ -96,7 +91,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
   const hideEarnMoreModal = () => modalEarnMoreRef.current.hide()
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
+    store.ToasterStore.showDialog({
+      id: translate('inviteAndEarn.RAFscreenId'),
+      status,
+      header,
+      message,
+      note,
+      buttons,
+    })
   }
 
   const onPressRCBIcon = () => {
@@ -111,7 +113,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     openDialog('accountApi.rafGameplayBonusInfoHeader', 'accountApi.rafGameplayBonusInfoMessage')
   }
 
-  const onTabChange = tabName => {
+  const onTabChange = (tabName) => {
     hideEarnMoreModal()
     setActiveTab(tabName)
   }
@@ -134,11 +136,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       }
 
       Share.open(shareOptions)
-        .then(res => {
+        .then((res) => {
           // TODO
           console.log(res)
         })
-        .catch(error => {
+        .catch((error) => {
           Sentry.log(`Share my app using refer and earn button: ${error}`)
         })
     } catch (error) {
@@ -153,12 +155,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           isRefreshing={isRefreshing}
           isRAFLoader={isRAFLoader}
           setRefreshing={setRefreshing}
+          setIsRAFLoader={setIsRAFLoader}
           activeTab={activeTab}
           openEarnMoreModal={openEarnMoreModal}
           tabChange={onTabChange}
           onShare={onShare}
           setActiveTab={setActiveTab}
           onPressRCBIcon={onPressRCBIcon}
+          onRefresh={onRefresh}
           onPressCommissionIcon={onPressCommissionIcon}
           onPressGameplayBonusIcon={onPressGameplayBonusIcon}
         />
@@ -174,6 +178,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           onPressRCBIcon={onPressRCBIcon}
           onPressCommissionIcon={onPressCommissionIcon}
           tabChange={onTabChange}
+          onShare={onShare}
+          isRAFLoader={isRAFLoader}
+          setIsRAFLoader={setIsRAFLoader}
+          setActiveTab={setActiveTab}
+          onRefresh={onRefresh}
         />
       ),
     },
@@ -185,13 +194,34 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
           setRefreshing={setRefreshing}
           activeTab={activeTab}
           tabChange={onTabChange}
+          isRAFLoader={isRAFLoader}
+          setIsRAFLoader={setIsRAFLoader}
+          setActiveTab={setActiveTab}
+          onRefresh={onRefresh}
+          onShare={onShare}
         />
       ),
     },
-    HowItWorks: { name: 'HowItWorks', component: <HowItWorks /> },
+    HowItWorks: {
+      name: 'HowItWorks',
+      component: (
+        <HowItWorks
+          activeTab={activeTab}
+          isRefreshing={isRefreshing}
+          isRAFLoader={isRAFLoader}
+          setIsRAFLoader={setIsRAFLoader}
+          setActiveTab={setActiveTab}
+          onRefresh={onRefresh}
+          onShare={onShare}
+        />
+      ),
+    },
   }
   const renderTabsComp = ({ item, index }) => (
-    <View style={{ display: item === activeTab ? 'flex' : 'none' }} key={`rewards-tabs-${index}`}>
+    <View
+      style={{ display: item === activeTab ? 'flex' : 'none', height: RAF_COMPONENT_HEIGHT }}
+      key={`rewards-tabs-${index}`}
+    >
       {tabs[item].component}
     </View>
   )
@@ -210,115 +240,80 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     })
   }
 
-  const sendEmail = () => Linking.openURL('mailto:support@pokerbaazi.com')
+  function renderRAFComponent() {
+    return referralCode.rafStatus === 'active' ? (
+      <>
+        {renderTabComponents()}
+        <EarnMoreModal
+          ref={modalEarnMoreRef}
+          hideEarnMoreModal={hideEarnMoreModal}
+          onTabChange={onTabChange}
+          onShare={onShare}
+        />
+        <SwipeModal
+          ref={modalEarnMoreRef}
+          onBackdropPress={hideEarnMoreModal}
+          onModalHide={hideEarnMoreModal}
+          showHeader={false}
+          animationOffset={-500}
+          containerStyle={styles.Modal}
+        >
+          <View style={styles.ModalContainer}>
+            {referralCode.friendsInvited > 0 && (
+              <CardView style={styles.ModalCard}>
+                <CustomImageBackground source={images['image_refer_nudge_illustration']} style={styles.ModalImage}>
+                  <CustomTouchableButton
+                    viewStyle={[styles.Button, styles.ModalNudgeButton]}
+                    onPress={() => onTabChange('Friends')}
+                  >
+                    <Text style={styles.ButtonText}>Poke Friend</Text>
+                  </CustomTouchableButton>
+                </CustomImageBackground>
+              </CardView>
+            )}
+            <CardView style={styles.ModalCard}>
+              <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
+                <CustomTouchableButton viewStyle={[styles.Button, styles.ModalInviteButton]} onPress={onShare}>
+                  <Text style={styles.ButtonText}>Invite Now</Text>
+                </CustomTouchableButton>
+              </CustomImageBackground>
+            </CardView>
+          </View>
+        </SwipeModal>
+        {/* <SwipeModal
+          ref={modalKycRef}
+          onBackdropPress={hideKYCModal}
+          onModalHide={hideKYCModal}
+          showHeader={false}
+          animationOffset={-500}
+          containerStyle={styles.Modal}
+        >
+          <View style={[styles.ModalContainer, styles.ModalKYCContainer]}>
+            <View style={styles.KYCInfo}>
+              <CustomImage source={images['images_refer_kyc']} style={styles.ModalKYCImage} />
+              <View>
+                <Text style={styles.ModalCardHeading}>Please Complete your KYC</Text>
+                <Text style={styles.ModalCardSubText} numberOfLines={4}>
+                  Hi! Please try to complete the KYC Process to enjoy all the transactions Without any problem.
+                </Text>
+              </View>
+            </View>
+            <TouchableOpacity style={[styles.Button, styles.ModalKYCButton]}>
+              <Text style={styles.ButtonText}>Complete KYC Process</Text>
+            </TouchableOpacity>
+          </View>
+        </SwipeModal> */}
+        <BonusModal />
+      </>
+    ) : (
+      <NotEligibleForInvite />
+    )
+  }
+
   return (
     <>
       <ScreenHeader title={'Invite & Earn'} onBackButtonPress={onBackButtonPress} />
-      {isLoading ? (
-        <LoadProgress visible={true} />
-      ) : (
-        <>
-          {referralCode.rafStatus === 'active' ? (
-            <>
-              <ScrollView
-                stickyHeaderIndices={[1]}
-                refreshControl={
-                  <RefreshControl
-                    // progressBackgroundColor={colors.palette.blue67}
-                    // colors={[colors.palette.red06]}
-                    // style={styles.RefreshControl}
-                    refreshing={isRefreshing}
-                    onRefresh={onRefresh}
-                  />
-                }
-              >
-                <InviteBanner onShare={onShare} />
-                <View>
-                  <ReferralTopNavigator
-                    {...props}
-                    setActiveTab={tab => setActiveTab(tab)}
-                    activeTab={activeTab}
-                    isRAFLoader={isRAFLoader}
-                    setIsRAFLoader={setIsRAFLoader}
-                  />
-                </View>
-                {renderTabComponents()}
-              </ScrollView>
-              <SwipeModal
-                ref={modalEarnMoreRef}
-                onBackdropPress={hideEarnMoreModal}
-                onModalHide={hideEarnMoreModal}
-                showHeader={false}
-                animationOffset={-500}
-                containerStyle={styles.Modal}
-              >
-                <View style={styles.ModalContainer}>
-                  {referralCode.friendsInvited > 0 && (
-                    <CardView style={styles.ModalCard}>
-                      <CustomImageBackground
-                        source={images['image_refer_nudge_illustration']}
-                        style={styles.ModalImage}
-                      >
-                        <CustomTouchableButton
-                          viewStyle={[styles.Button, styles.ModalNudgeButton]}
-                          onPress={() => onTabChange('Friends')}
-                        >
-                          <Text style={styles.ButtonText}>Poke Friend</Text>
-                        </CustomTouchableButton>
-                      </CustomImageBackground>
-                    </CardView>
-                  )}
-                  <CardView style={styles.ModalCard}>
-                    <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
-                      <CustomTouchableButton viewStyle={[styles.Button, styles.ModalInviteButton]} onPress={onShare}>
-                        <Text style={styles.ButtonText}>Invite Now</Text>
-                      </CustomTouchableButton>
-                    </CustomImageBackground>
-                  </CardView>
-                </View>
-              </SwipeModal>
-              {/* <SwipeModal */}
-              {/*  ref={modalKycRef} */}
-              {/*  onBackdropPress={hideKYCModal} */}
-              {/*  onModalHide={hideKYCModal} */}
-              {/*  showHeader={false} */}
-              {/*  animationOffset={-500} */}
-              {/*  containerStyle={styles.Modal} */}
-              {/* > */}
-              {/*  <View style={[styles.ModalContainer, styles.ModalKYCContainer]}> */}
-              {/*    <View style={styles.KYCInfo}> */}
-              {/*      <CustomImage source={images['images_refer_kyc']} style={styles.ModalKYCImage} /> */}
-              {/*      <View> */}
-              {/*        <Text style={styles.ModalCardHeading}>Please Complete your KYC</Text> */}
-              {/*        <Text style={styles.ModalCardSubText} numberOfLines={4}> */}
-              {/*          Hi! Please try to complete the KYC Process to enjoy all the transactions Without any problem. */}
-              {/*        </Text> */}
-              {/*      </View> */}
-              {/*    </View> */}
-              {/*    <TouchableOpacity style={[styles.Button, styles.ModalKYCButton]}> */}
-              {/*      <Text style={styles.ButtonText}>Complete KYC Process</Text> */}
-              {/*    </TouchableOpacity> */}
-              {/*  </View> */}
-              {/* </SwipeModal> */}
-              <BonusModal />
-            </>
-          ) : (
-            <View style={styles.BlockedUserContainer}>
-              <View style={styles.BlockedUserBlock}>
-                <Text style={styles.BlockedUserHeading}>You are not eligible for Invite and Earn</Text>
-                <View style={styles.RowCentered}>
-                  <Text>Please</Text>
-                  <Text style={styles.BlockedUserSupportText}> Contact Customer Support</Text>
-                </View>
-                <Text>in case if any queries at -</Text>
-                <TouchableOpacity onPress={sendEmail}>
-                  <Text style={styles.BlockedUserEmailText}>support@pokerbaazi.com</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-        </>
-      )}
+      {isLoading && !isRAFLoader ? <LoadProgress visible={true} /> : renderRAFComponent()}
     </>
   )
 })

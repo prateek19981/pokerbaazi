@@ -11,27 +11,19 @@ import { config } from '@config'
 import Share from 'react-native-share'
 import { Sentry } from '@services'
 import { base64WhatsappHindi, base64Whatsapp } from '../assets'
-
-interface InviteBannerProps {
-  onShare: () => void
-}
-
-const HIT_SLOP = {
-  top: 12,
-  bottom: 12,
-  right: 12,
-  left: 12
-}
+import { InviteBannerProps } from './invite-banner.props'
+import { TRANSACTION_HIT_SLOP } from '@constants'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer((props) => {
   const { onShare } = props
   const store = useStores()
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
-  const referShareMessage = translate(shareTextInHindi ? 'accountApi.referShareMessageHindiWhatsApp' : `accountApi.referShareMessageWhatsApp`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  ).replace('__REFERRER_NAME__', store.AuthStore.userNickname)
+  const referShareMessage = translate(
+    shareTextInHindi ? 'accountApi.referShareMessageHindiWhatsApp' : `accountApi.referShareMessageWhatsApp`,
+  )
+    .replace('__REFERRAL_CODE__', referralCode.referralCode)
+    .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
   const referShareTitle = translate(`accountApi.referShareTitle`)
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
@@ -46,12 +38,41 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onMoreOptionShare = () => {
-    trackEventCleverTap(translate('trackingEventNames.rafInviteAndEarn'), store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(
+      translate('trackingEventNames.rafInviteAndEarn'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+    )
     onShare()
   }
 
+  const shareOnAndroidDevice = shareOptions => {
+    Share.shareSingle(shareOptions)
+      .then(res => {
+        // TODO
+        console.log(res)
+      })
+      .catch(error => {
+        error && Sentry.log(`Share my app using refer and earn button: ${error}`)
+      })
+  }
+
+  const shareOnIOSDevice = url => {
+    const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
+    const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', url)
+    Linking.canOpenURL(finalWhatsAppUrl).then(supported => {
+      if (supported) {
+        Linking.openURL(finalWhatsAppUrl)
+      }
+    })
+  }
+
   const onWhatsAppShare = async () => {
-    trackEventCleverTap(translate('trackingEventNames.rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(
+      translate('trackingEventNames.rafWhatsapp'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+    )
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
@@ -72,28 +93,18 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     }
 
     if (Device.isAndroid) {
-      Share.shareSingle(shareOptions)
-        .then(res => {
-          // TODO
-          console.log(res)
-        })
-        .catch(error => {
-          error && Sentry.log(`Share my app using refer and earn button: ${error}`)
-        })
+      shareOnAndroidDevice(shareOptions)
     } else {
-      const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
-      const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
-      Linking.canOpenURL(finalWhatsAppUrl).then(supported => {
-        if (supported) {
-          Linking.openURL(finalWhatsAppUrl)
-        }
-      })
+      shareOnIOSDevice(branchObjectLink.url)
     }
-
   }
 
   const onCopyCode = async () => {
-    trackEventCleverTap(translate('trackingEventNames.rafCodeCopy'), store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(
+      translate('trackingEventNames.rafCodeCopy'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+    )
     await Clipboard.setString(referralCode.referralCode)
     setIsCopy(true)
   }
@@ -101,21 +112,22 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const shineAnim = useRef(new Animated.Value(-150))
 
   const startShineAnim = () => {
-    Animated.loop(Animated.sequence([
-      Animated.timing(shineAnim.current, {
-        duration: 1000,
-        toValue: Device.screenWidth / 2.25 + 50,
-        useNativeDriver: true,
-        easing: Easing.ease
-      }),
-      Animated.timing(shineAnim.current, {
-        duration: 1000,
-        toValue: -150,
-        useNativeDriver: true,
-        easing: Easing.ease
-      })
-    ])).start()
-
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(shineAnim.current, {
+          duration: 1000,
+          toValue: Device.screenWidth / 2.25 + 50,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }),
+        Animated.timing(shineAnim.current, {
+          duration: 1000,
+          toValue: -150,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }),
+      ]),
+    ).start()
   }
 
   useEffect(() => {
@@ -124,35 +136,23 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   return (
     <View style={styles.Container}>
-      <View
-        style={[
-          styles.Row,
-          styles.MT15
-        ]}
-      >
-        <CustomImage
-          resizeMode={"contain"}
-          source={images['image_refer_invite_banner']}
-          style={{
-            width: Device.screenWidth - Device.screenWidth / 1.6,
-            height: Device.screenWidth - Device.screenWidth / 1.6,
-          }}
-        />
+      <View style={styles.InnerContainer}>
+        <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteBanner} resizeMode={'contain'} />
         <View style={styles.InviteInfoBlock}>
-          <Text style={styles.InviteBannerBoldText}>Refer. Reward. Repeat.</Text>
-          <Text style={styles.InviteBannerText}>Invite your friends and</Text>
-          <Text style={styles.InviteBannerText}>Win upto 1 LAC per friend</Text>
+          <Text style={styles.InviteBannerBoldText}>{translate('inviteAndEarn.inviteBanner.heading')}</Text>
+          <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingOne')}</Text>
+          <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingTwo')}</Text>
           <View style={styles.HindiTextBlock}>
             <Switch
               value={shareTextInHindi}
-              onValueChange={value => updateShareTextInHindi(value)}
+              onValueChange={(value) => updateShareTextInHindi(value)}
               inActiveTrackColor={'grey'}
               activeTrackColor={'#19bcd4'}
               style={styles.Switch}
               thumbStyle={styles.SwitchThumb}
-              hitSlop={HIT_SLOP}
+              hitSlop={TRANSACTION_HIT_SLOP}
             />
-            <Text style={styles.HindiText}> हिंदी में शेयर करें</Text>
+            <Text style={styles.HindiText}> {translate('inviteAndEarn.inviteBanner.shareInHindiText')}</Text>
           </View>
         </View>
       </View>
@@ -168,14 +168,14 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
         </View>
       </TouchableOpacity>
       <View style={styles.ButtonBlock}>
-        <CustomTouchableButton viewStyle={[styles.MoreOptionButton]} onPress={onMoreOptionShare}>
+        <CustomTouchableButton viewStyle={styles.MoreOptionButton} onPress={onMoreOptionShare}>
           <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />
-          <Text style={styles.ButtonText}>More Options</Text>
+          <Text style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.moreOptionsButton')}</Text>
         </CustomTouchableButton>
 
-        <CustomTouchableButton viewStyle={[styles.WhatsAppButton]} onPress={onWhatsAppShare}>
+        <CustomTouchableButton viewStyle={styles.WhatsAppButton} onPress={onWhatsAppShare}>
           <CustomImage source={images['image_whatsapp_white']} style={styles.WhatsappIcon} />
-          <Text style={styles.ButtonText}>Whatsapp</Text>
+          <Text style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.whatsappButton')}</Text>
           <Animated.View
             style={[styles.ShineAnimation, { transform: [{ translateX: shineAnim.current }, { rotate: '20deg' }] }]}
           />
@@ -184,3 +184,5 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     </View>
   )
 })
+
+export default InviteBanner

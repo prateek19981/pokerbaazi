@@ -2,7 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-
   FriendReferralInfoBlock: {
     marginLeft: 11,
   } as ViewStyle,
@@ -83,7 +82,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
 
-  MoneyImage: { width: 12, height: 12 },
+  MoneyImage: {
+    width: 12,
+    height: 12
+  },
 
-  StageIconsImage: { height: 15, width: 15 }
+  Image: {
+    height: 15,
+    width: 15
+  },
 })

@@ -2,7 +2,6 @@ import { flow, types } from 'mobx-state-tree'
 import { get } from 'lodash'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
 
 import { Api } from '../../../services/account-api/network/api'
 import { TransactionData, TransactionDataType } from '../wallet-transaction-data-store'

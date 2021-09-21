@@ -2,7 +2,6 @@ import { types, flow } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Sentry } from '@services'
 
 export const TwoFactorVerificationModel = types
   .model('TwoFactorVerification')
@@ -29,7 +28,7 @@ export const TwoFactorVerificationModel = types
       }
     }),
 
-    updateTwoStepVerificationStatus: flow(function* (screenId: string, payload, callback: Function) {
+    updateTwoStepVerificationStatus: flow(function* (screenId: string, payload, callback: ()=> void) {
       try {
         const reqParams = {
           ...payload

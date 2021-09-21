@@ -1,18 +1,24 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+
   Row: {
     flexDirection: 'row',
-  } as ViewStyle,
-
+  },
   ButtonContainer: {
-    marginRight: 16,
+    margin: 8,
+    zIndex: 3,
   } as ViewStyle,
 
   ButtonBackground: {
     borderRadius: 6,
     overflow: 'hidden',
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  ButtonBackgroundChecked: {
+    borderColor: colors.palette.blue04,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
@@ -25,18 +31,23 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 7,
   } as ViewStyle,
 
+  ButtonBorderChecked: {
+    borderColor: colors.palette.blue04,
+  } as ViewStyle,
+
   TableButtonTitle: {
+    fontFamily: fonts.light,
     color: colors.palette.grey9E,
     lineHeight: 17,
     fontSize: 12,
-    marginVertical: 5,
+    paddingVertical: 5,
   } as TextStyle,
 
   IconContainer: {
-    width: 16,
+    width: 30,
   } as ViewStyle,
 
   TableRoundButton: {
     marginLeft: 3,
-  } as ViewStyle
+  }
 })

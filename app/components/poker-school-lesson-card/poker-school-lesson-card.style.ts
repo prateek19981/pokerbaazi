@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {

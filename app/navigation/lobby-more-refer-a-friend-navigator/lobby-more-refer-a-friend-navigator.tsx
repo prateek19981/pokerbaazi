@@ -2,6 +2,7 @@ import React from 'react'
 import { FlatList, Text, TouchableOpacity } from 'react-native'
 import { styles } from './lobby-more-refer-a-friend-navigator.styles'
 import { CardView } from '@components'
+import { useStores } from '@models'
 
 export interface ReferralTopNavigatorProps {
   setActiveTab: (tab) => void
@@ -10,19 +11,33 @@ export interface ReferralTopNavigatorProps {
   setIsRAFLoader: any
 }
 
-export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorProps> = (props) => {
+export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorProps> = props => {
+  const store = useStores()
   const { setActiveTab, activeTab, isRAFLoader, setIsRAFLoader } = props
+  const {
+    updateReferralTransactionData,
+    updateReferralListData,
+    updateTotalRecords,
+    updateTransactionSelectedFilter,
+    updateFriendsSelectedFilter,
+  } = store.ReferralStore
 
   const tabs = {
-    'ReferAndEarn': {
+    ReferAndEarn: {
       name: 'Invite and Earn',
     },
-    'Transactions': { name: 'Transactions' },
-    'Friends': { name: 'Friends Invited' },
-    'HowItWorks': { name: 'How It Works' },
+    Transactions: { name: 'Transactions' },
+    Friends: { name: 'Friends Invited' },
+    HowItWorks: { name: 'How It Works' },
   }
 
   const handleOnPress = item => {
+    if (activeTab === item) return
+    updateReferralTransactionData([])
+    updateReferralListData([])
+    updateTotalRecords(0)
+    updateTransactionSelectedFilter({})
+    updateFriendsSelectedFilter({})
     setActiveTab(item)
     if (!isRAFLoader) {
       setIsRAFLoader(true)
@@ -43,7 +58,7 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
   return (
     <CardView>
       <FlatList
-        keyExtractor={(item) => item}
+        keyExtractor={item => item}
         data={Object.keys(tabs)}
         renderItem={renderTab}
         horizontal={true}

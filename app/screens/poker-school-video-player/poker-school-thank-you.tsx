@@ -10,7 +10,7 @@ import {
   PokerSchoolQuizCard,
   PokerSchoolPromotionalCard,
 } from '@components'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
@@ -74,50 +74,63 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
+      <ScreenHeader
+        containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.grey41}
-        rightComponent={<Icon
-          name={'header-cross'}
-          size={24}
-          color={colors.palette.grey41}
-          onPress={() => navigation.navigate(goBackRoute)}
-        />}
+        rightComponent={
+          <Icon
+            name={'header-cross'}
+            size={24}
+            color={colors.palette.grey41}
+            onPress={() => navigation.navigate(goBackRoute)}
+          />
+        }
         barStyle={'dark-content'}
-        backgroundColor={colors.palette.white} />
+        backgroundColor={colors.palette.white}
+      />
       <View>
         <Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer}>
-          {
-            Object.keys(filled).map((i, index) => <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)}>
-              <CustomImage source={filled[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
-                style={styles.IconStyle} />
-            </TouchableOpacity>)
-          }
+          {Object.keys(filled).map((i, index) => (
+            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)}>
+              <CustomImage
+                source={filled[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
+                style={styles.IconStyle}
+              />
+            </TouchableOpacity>
+          ))}
         </View>
 
-        {nextItem !== null &&
-        <>
-          <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
-          <View style={styles.NextItemContainer}>
-            {nextItem?.type === 'video'
-              ? <PokerSchoolLessonCard
-                lessonTitle={nextItem.description}
-                lessonNumber={nextItem.title}
-                duration={nextItem.duration}
-                source={nextItem.thumbnail}
-                videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
-                onPress={() => onPress(nextItem)} /> : nextItem?.type === 'quiz'
-                  ? <PokerSchoolQuizCard title={nextItem.quizTitle}
-                    question={nextItem.questionCount}
-                    quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
-                    onPress={() => quizNavigationHandler(nextItem.id)}
-                  /> : null}
+        {nextItem !== null && (
+          <>
+            <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
+            <View style={styles.NextItemContainer}>
+              {nextItem?.type === 'video' ? (
+                <PokerSchoolLessonCard
+                  lessonTitle={nextItem.description}
+                  lessonNumber={nextItem.title}
+                  duration={nextItem.duration}
+                  source={nextItem.thumbnail}
+                  videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
+                  onPress={() => onPress(nextItem)}
+                />
+              ) : nextItem?.type === 'quiz' ? (
+                <PokerSchoolQuizCard
+                  title={nextItem.quizTitle}
+                  question={nextItem.questionCount}
+                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
+                  onPress={() => quizNavigationHandler(nextItem.id)}
+                />
+              ) : null}
+            </View>
+          </>
+        )}
+        {homeScreenBanners.length ? (
+          <View style={styles.PromotionContainer}>
+            <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
           </View>
-        </>}
-        {homeScreenBanners.length
-          ? <View style={styles.PromotionContainer}><PokerSchoolPromotionalCard data={homeScreenBanners}
-            onPress={() => Alert.alert('To be discuss')} /></View> : null}
+        ) : null}
       </View>
     </View>
   )

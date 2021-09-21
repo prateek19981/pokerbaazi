@@ -148,7 +148,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      {isLoading ? <LoadProgress visible={true} /> : <><View style={styles.FX}>
+      {
+        isLoading
+          ? <LoadProgress visible={true} />
+          : <><View style={styles.FX}>
         <View style={styles.CustomYoutubeIframeView}>
           {currentItem && <CustomYoutubeIframe
             webViewStyle={styles.WebView}
@@ -174,11 +177,13 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             ellipsizeMode='tail'>
             {currentItem?.description}
           </Text>
-          {showMoreButton ? (
+          {showMoreButton
+            ? (
             <Text onPress={toggleTextShown} style={styles.ReadMore}>
               {textShown ? 'Read Less' : 'Read More'}
             </Text>
-          ) : null}
+              )
+            : null}
           {nextItem?.type === 'quiz'
             ? <>
               <Text style={styles.PostVideoHeader}>
@@ -188,7 +193,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 question={nextItem.questionCount}
                 quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
                 onPress={() => quizNavigationHandler(nextItem.id)}
-              /></> : null}
+              /></>
+            : null}
 
           {homeScreenBanners.length
             ? <View style={styles.PromotionCard}>

@@ -2,16 +2,12 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    borderRadius: 8,
-    paddingBottom: 6
-  } as ViewStyle,
+const SCREEN_HEIGHT = Device.screenHeight
 
+export const styles = StyleSheet.create({
   LoaderContainer: {
     flex: 1,
-    height: Device.screenHeight - (Device.screenHeight / 1.5)
+    height:  SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.3)
   } as ViewStyle,
 
   FriendReferralStage: {
@@ -90,13 +86,25 @@ export const styles = StyleSheet.create({
   },
 
   FilterView: {
-    marginTop: 15,
-    marginBottom: 12,
-    marginLeft: 17
+    marginTop: 10,
+    marginBottom: 6,
+    paddingLeft: 10,
+    paddingRight: 20
   },
 
   MV10: {
     marginVertical: 15
   },
 
+  FlatListContainer: {
+    paddingBottom: 8,
+  },
+
+  StageContainer: {
+    marginTop: Device.isAndroid ? 4 : 2
+  },
+
+  ActivityIndicator: {
+    marginVertical: 20
+  } as ViewStyle,
 })

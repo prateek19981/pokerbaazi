@@ -38,7 +38,13 @@ export class GetReferralTransactions implements BaseApiHandler {
         coinType: item.coin_type
       }
     })
-    return { referralTransaction: referralTransaction || [] }
+
+    const resultantObject = {
+      referralTransaction: referralTransaction || [],
+      totalRecords: data.total_records
+    }
+
+    return { ...resultantObject }
   }
 
 }

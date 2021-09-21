@@ -670,10 +670,71 @@
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
     "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
-    "getUserProgressFailed": "Failed to fetch old progress. Please try again later",
+    "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
     "noDataFound": "Unable to fetch details. Please try again"
+  },
+  "inviteAndEarn": {
+    "RAFscreenId": "Invite And Earn",
+    "transactions": {
+      "screenId": "ReferralTransaction"
+    },
+    "referAndEarn":{
+      "inviteNow": "Invite Now",
+      "withdrawNow": "Withdraw Now",
+      "earnMore": "Earn More",
+      "bonusBreakupTitle": "Breakup of Bonus Earned",
+      "bonusEarned": "Bonus Earned"
+    },
+    "inviteBanner":{
+      "heading": "Refer. Reward. Repeat.",
+      "subHeadingOne": "Invite your friends and",
+      "subHeadingTwo": "Win upto 1 LAC per friend",
+      "shareInHindiText": "हिंदी में शेयर करें",
+      "moreOptionsButton": "More Options",
+      "whatsappButton": "Whatsapp"
+    },
+    "earnMore": {
+      "pokeFriendButton": "Poke Friend",
+      "inviteButton": "Invite Now"
+    },
+    "friendsInvited":{
+      "screenId": "ReferAndEarn",
+      "totalCoinsEarned": "Total Coins Earned",
+      "pokeFriendButton": "Poke Friend",
+      "activeStagePokeButton": "Poke Friend",
+      "missed": "Missed",
+      "currentCoins": "Current Coins",
+      "earning": "Earning",
+      "expectedEarning": "Expected Earning"
+    },
+    "howItWorks": {
+      "somethingWentWrong": "Something went wrong. Please try again later."
+    },
+    "banners":{
+      "bonusEarnedTitle": "The More, The Merrier",
+      "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
+      "bonusEarned": "Bonus Earned",
+      "friendsInvitedTitle": "Unlimited Earnings",
+      "friendsInvitedSubHeading": "Invite more, unlock more!",
+      "friendsInvited": "Friends Invited"
+    },
+    "hiw": {
+      "title": "How does it work?",
+      "sectionOneHeading": "Sign up Bonus",
+      "sectionOneDescription": "Earn 100 when your friends join PokerBaazi*",
+      "sectionOnefootNote": "*on Aadhaar Verification",
+      "sectionTwoHeading": "Performance Bonus",
+      "sectionTwoDescription": "Earn 100 when your friends join PokerBaazi*",
+      "gotIt": "Got it",
+      "tellMeMore": "Tell Me More"
+    },
+    "please": "Please",
+    "contactCustomerSupport": "Contact Customer Support",
+    "callForQueries": "in case if any queries at -",
+    "emailUsAt": "support@pokerbaazi.com",
+    "notEligibileHeading": "You are not eligible for Invite and Earn"
   },
   "pokerSchoolStatic": {
     "video": "Videos",

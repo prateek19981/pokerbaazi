@@ -2,6 +2,8 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const SCREEN_WIDTH = Device.screenWidth
+
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.blue67,
@@ -9,16 +11,14 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   },
 
-  Row: { flexDirection: 'row' },
+  InnerContainer: {
+    flexDirection: 'row',
+    marginVertical: 8,
+    alignItems:"center",
+  },
 
   InviteInfoBlock: {
     marginLeft: 12,
-    marginBottom: 12
-  },
-
-  BoldText: {
-    fontFamily: fonts.medium,
-    fontSize: 16
   },
 
   InviteBannerText: { color: colors.palette.white, fontSize: 16, fontFamily: fonts.medium, marginBottom: 4 },
@@ -37,9 +37,10 @@ export const styles = StyleSheet.create({
 
   SwitchThumb: { height: 15, width: 15, borderRadius: 15 / 2, margin: 2 },
 
-  MT20: { marginTop: 20 },
-
-  MT15: { marginTop: 15 },
+  InviteBanner: {
+    width: SCREEN_WIDTH - SCREEN_WIDTH / 1.6,
+    height: SCREEN_WIDTH - SCREEN_WIDTH / 1.6,
+  },
 
   InviteBannerBoldText: {
     color: colors.palette.white,

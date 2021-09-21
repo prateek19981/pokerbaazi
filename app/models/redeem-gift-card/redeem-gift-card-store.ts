@@ -1,8 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '@services'
-import { SNACKBAR_STATUS } from '@constants'
-import { translate } from '@translate'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -48,8 +46,7 @@ export const RedeemGiftCardModel = types
         self.isCodeVerified = false
         const dynamicValues = {}
         if (error.code === 422104) {
-          const state = error.message
-          dynamicValues["STATE_NAME"] = state
+          dynamicValues["STATE_NAME"] = error.message
         }
         self.rootStore.showApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })
       }

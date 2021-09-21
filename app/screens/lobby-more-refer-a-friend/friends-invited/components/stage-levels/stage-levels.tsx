@@ -4,19 +4,15 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import { styles } from './stage-levels.styles'
+import { translate } from '@translate'
+import { StageLevelProps } from './stage-levels.props'
 
-export interface FriendsInvitedProps {
-  data: any
-  onPressNudge: (title: string, name: string) => void
-  item: any
-}
-
-const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props => {
+const StageLevels: React.FunctionComponent<StageLevelProps> = observer(props => {
   const { data, onPressNudge, item } = props
   const renderPokeFriendsButton = title => {
     return (
       <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.referralName)}>
-        <Text style={styles.NudgeButtonText}>Poke Friend</Text>
+        <Text style={styles.NudgeButtonText}>{translate('inviteAndEarn.friendsInvited.pokeFriendButton')}</Text>
       </TouchableOpacity>
     )
   }
@@ -46,7 +42,9 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
       >
         <Text style={styles.FriendReferralInfoHeading}>{DOC.releaseMethod === 'aadhaar' ? 'Aadhaar Verification' : 'KYC Verification'}</Text>
         <View style={styles.RowCentered}>
-          {DOC.status === 'missed' && <Text style={styles.PANMissedText}>Missed </Text>}
+          {DOC.status === 'missed' && (
+            <Text style={styles.PANMissedText}>{translate('inviteAndEarn.friendsInvited.missed')} </Text>
+          )}
           <CustomImage source={images['image_money']} style={styles.MoneyImage} />
           <Text style={styles.PANMissedText}>
             {' '}
@@ -55,7 +53,7 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
         </View>
         {DOC.status === 'active' && (
           <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.releaseMethod, item.referralName)}>
-            <Text style={styles.NudgeButtonText}>Poke Friend</Text>
+            <Text style={styles.NudgeButtonText}>{translate('inviteAndEarn.friendsInvited.activeStagePokeButton')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -96,21 +94,26 @@ const StageLevels: React.FunctionComponent<FriendsInvitedProps> = observer(props
       case 'active':
         return (
           <>
-            <Text style={styles.FriendsInvitedSubText}>Current Coins: </Text>
-            <CustomImage source={images['image_reward_icon']} style={styles.StageIconsImage} />
-            <Text style={styles.FriendsInvitedSubText}> {Math.floor(stage.totalCoins)} | Earning: </Text>
-            <CustomImage source={images['image_money']} style={styles.StageIconsImage} />
+            <Text style={styles.FriendsInvitedSubText}>{translate('inviteAndEarn.friendsInvited.currentCoins')}: </Text>
+            <CustomImage source={images['image_reward_icon']} style={styles.Image} />
+            <Text style={styles.FriendsInvitedSubText}>
+              {' '}
+              {Math.floor(stage.totalCoins)} | {translate('inviteAndEarn.friendsInvited.earning')}:{' '}
+            </Text>
+            <CustomImage source={images['image_money']} style={styles.Image} />
           </>
         )
       case 'completed':
         return (
           <>
-            <Text style={styles.FriendsInvitedSubText}>Earning: </Text>
-            <CustomImage source={images['image_money']} style={styles.StageIconsImage} />
+            <Text style={styles.FriendsInvitedSubText}>{translate('inviteAndEarn.friendsInvited.earning')}: </Text>
+            <CustomImage source={images['image_money']} style={styles.Image} />
           </>
         )
       default:
-        return <Text style={styles.FriendsInvitedSubText}>Expected Earning:</Text>
+        return (
+          <Text style={styles.FriendsInvitedSubText}>{translate('inviteAndEarn.friendsInvited.expectedEarning')}:</Text>
+        )
     }
   }
 

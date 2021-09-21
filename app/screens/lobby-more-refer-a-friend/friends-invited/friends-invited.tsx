@@ -1,249 +1,329 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, FlatList, Share, Text, TouchableOpacity, View } from 'react-native'
+import React, { useEffect, useRef, useState, FunctionComponent, memo } from 'react'
+import {
+  ActivityIndicator,
+  Animated,
+  Easing,
+  FlatList,
+  RefreshControl,
+  Share,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { styles } from './friends-invited.styles'
 import moment from 'moment'
-import { FilterButtons } from './components/filter-buttons'
 import StageIndicators from './components/stage-indicators/stage-indicators'
 import StageLevels from './components/stage-levels/stage-levels'
+import { FriendsInvitedProps } from './friends-invited.props'
+import {
+  FRIENDS_INITIAL_PAGE_NUM,
+  FRIENDS_INVITED_FILTERS,
+  FRIENDS_INVITED_ITEM_HEIGHT,
+  FRIENDS_INVITED_LIMIT,
+  FRIENDS_INVITED_NUDGE_MESSAGE,
+} from '@constants'
+import InviteBanner from '../invite-banner/invite-banner'
+import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
+import FilterButtons from '../components/filter-buttons/filter-buttons'
 
-const ITEM_HEIGHT = 75
-
-export interface FriendsInvitedProps {
-  tabChange: (tabName) => void
-  activeTab: string
-  isRefreshing: boolean
-  setRefreshing: (value) => void
-}
-
-const screenId = 'ReferAndEarn'
-
-const FILTERS = [
-  { label: 'Invited 90 days ago', key: 'expired' },
-  { label: 'Earnings: High To Low', key: 'descending' },
-  { label: 'Earnings: Low To High', key: 'ascending' },
-]
-
-const NUDGE_MESSAGE = {
-  'kyc': translate('accountApi.panNudgeMsg'),
-  'aadhaar': translate('accountApi.aadhaarNudgeMsg'),
-  'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
-  'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
-  'Coin Slab 3': translate('accountApi.slabThreeNudgeMsg')
-}
-
-export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer((props) => {
+const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
-  const { fetchReferralList, referralList } = store.ReferralStore
-  const referList = referralList.map(item => item)
-  const { tabChange, activeTab, setRefreshing, isRefreshing } = props
+  const { fetchReferralList, referralList, totalRecords, friendsSelectedFilter, updateFriendsSelectedFilter } = store.ReferralStore
+  const referList = referralList.map((item) => item)
+  const headerComponentData = [
+    { section: 'topBanner' },
+    { section: 'tabs' },
+    { section: 'filters' },
+    { section: 'loader' },
+    { section: 'emptyList' },
+  ]
+  const data = [...headerComponentData, ...referList]
+  const [pageNum, setPageNum] = useState(FRIENDS_INITIAL_PAGE_NUM)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const {
+    tabChange,
+    activeTab,
+    setRefreshing,
+    isRefreshing,
+    onShare,
+    isRAFLoader,
+    setIsRAFLoader,
+    setActiveTab,
+    onRefresh,
+  } = props
+
+  const setPageToInititalNum = () => {
+    if (pageNum !== FRIENDS_INITIAL_PAGE_NUM) {
+      setPageNum(FRIENDS_INITIAL_PAGE_NUM)
+    }
+  }
 
   useEffect(() => {
     if (activeTab === 'Friends') {
-      (async () => {
+      setPageToInititalNum()
+      ;(async () => {
         setIsLoading(true)
-        await fetchReferralList(screenId)
+        await fetchReferralList(
+          translate('inviteAndEarn.friendsInvited.screenId'),
+          friendsSelectedFilter?.key,
+          FRIENDS_INITIAL_PAGE_NUM,
+        )
         setIsLoading(false)
       })()
     }
   }, [activeTab])
 
   useEffect(() => {
+    if (isLoading) return
     if (isRefreshing) {
-      if (isLoading) return
-      (async () => {
-        await fetchReferralList('ReferAndEarn')
+      setPageToInititalNum()
+      updateFriendsSelectedFilter({})
+      ;(async () => {
+        await fetchReferralList(
+          translate('inviteAndEarn.friendsInvited.screenId'),
+          friendsSelectedFilter?.key,
+          FRIENDS_INITIAL_PAGE_NUM,
+        )
         setRefreshing(false)
       })()
     }
   }, [isRefreshing])
 
-  const onPressNudge = async(stages, referredName) => {
+  const onPressNudge = async (stages, referredName) => {
     try {
-      const activeStage = typeof stages === 'string' ? stages : stages?.filter(item => item.status === 'active')[0]
-      const title = typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
+      const activeStage = typeof stages === 'string' ? stages : stages?.filter((item) => item.status === 'active')[0]
+      const title =
+        typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
       const referrerName = store.AuthStore.userNickname
       await Share.share({
-        message: NUDGE_MESSAGE[title].replace('__REFERRED_NAME__', referredName).replace('__REFERRER__', referrerName),
+        message: FRIENDS_INVITED_NUDGE_MESSAGE[title]
+          .replace('__REFERRED_NAME__', referredName)
+          .replace('__REFERRER__', referrerName),
       })
-    } catch (error) {
+    } catch (error) {}
+  }
+
+  const onEndReached = async () => {
+    if (isRefreshingFromBottom || totalRecords < FRIENDS_INVITED_LIMIT * (pageNum + 1)) return
+    setIsRefreshingFromBottom(true)
+    await fetchReferralList(translate('inviteAndEarn.friendsInvited.screenId'), friendsSelectedFilter?.key, pageNum + 1)
+    setIsRefreshingFromBottom(false)
+    setPageNum(pageNum + 1)
+  }
+
+  const listFooterComponent = () =>
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size="large"
+      />
+    ) : null
+
+  const getItemLayout = (data, index) => {
+    return { length: FRIENDS_INVITED_ITEM_HEIGHT, offset: FRIENDS_INVITED_ITEM_HEIGHT * index, index }
+  }
+
+  const EmptyListComponent = () =>
+    !isLoading && data.length === headerComponentData.length ? (
+      <View style={styles.MV10}>
+        <GenericErrorLottie
+          title={translate(`emptyStateMessages.noFriendInvitedHeading`)}
+          detail={translate(`emptyStateMessages.noFriendInvited`)}
+          lottieSource={images['image_no_private_tables']}
+          isLottie={false}
+          isImage={true}
+          actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
+          onPress={() => {
+            tabChange('ReferAndEarn')
+          }}
+        />
+      </View>
+    ) : null
+
+  const onPressFilterButtons = (checked, index) => {
+    setPageNum(FRIENDS_INITIAL_PAGE_NUM)
+    if (checked) {
+      updateFriendsSelectedFilter({})
+      fetchReferralList(translate('inviteAndEarn.friendsInvited.screenId'), '', FRIENDS_INITIAL_PAGE_NUM)
+    } else {
+      const filter = FRIENDS_INVITED_FILTERS[index]
+      updateFriendsSelectedFilter(filter)
+      fetchReferralList(translate('inviteAndEarn.friendsInvited.screenId'), filter?.key, FRIENDS_INITIAL_PAGE_NUM)
     }
+  }
+
+  const getFilters = () => {
+    return FRIENDS_INVITED_FILTERS.map((filter) => filter.label)
   }
 
   const RenderItem = ({ item }) => {
-    const [isExpended, setIsExpended] = useState(false)
-    const animatedValue = useRef(new Animated.Value(0)).current
-
-    const toggleArrow = () => {
-      setIsExpended(!isExpended)
-    }
-
-    const renderNudgeIcon = (stages, name) => {
-      return !isExpended ? (
-        <TouchableOpacity style={styles.NudgeButtonContainer} onPress={() => onPressNudge(stages, name)}>
-          <CustomImage source={images['image_refer_nudge_icon']} style={styles.ShareButton} />
-        </TouchableOpacity>
-      ) : (
-        <View style={styles.ShareButton} />
+    if (item.section === 'topBanner') {
+      return <InviteBanner onShare={onShare} />
+    } else if (item.section === 'tabs') {
+      return (
+        <ReferralTopNavigator
+          {...props}
+          setActiveTab={(tab) => setActiveTab(tab)}
+          activeTab={activeTab}
+          isRAFLoader={isRAFLoader}
+          setIsRAFLoader={setIsRAFLoader}
+        />
       )
-    }
+    } else if (item.section === 'filters') {
+      return (
+        <View style={styles.FilterView}>
+          <FilterButtons filters={getFilters()} onPress={onPressFilterButtons} filterApplied={friendsSelectedFilter}/>
+        </View>
+      )
+    } else if (item.section === 'loader') {
+      return isLoading && !isRefreshing ? (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress />
+        </View>
+      ) : null
+    } else if (item.section === 'emptyList') {
+      return <EmptyListComponent />
+    } else {
+      const [isExpended, setIsExpended] = useState(false)
+      const animatedValue = useRef(new Animated.Value(0)).current
 
-    const getNumberOfDays = (registrationDate) => {
-      const currentDate = moment(new Date()).utc(true)
-      const _registrationDate = moment(new Date(registrationDate))
-      return currentDate.diff(_registrationDate, 'days')
-    }
-
-    const AnimatedBox = ({ shouldShow }) => {
-      useEffect(() => {
-        Animated.timing(animatedValue, {
-          toValue: shouldShow ? 1 : 0,
-          duration: 250,
-          easing: Easing.linear,
-          useNativeDriver: false,
-        }).start()
-      }, [shouldShow])
-
-      if (!item.stages?.length) {
-        return null
+      const toggleArrow = () => {
+        setIsExpended(!isExpended)
       }
 
-      return (
-        <>
-          {
-            <Animated.View
-              style={[
-                styles.AnimationContainer,
-                { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 300] }) },
-                { opacity: animatedValue },
-              ]}
+      const renderNudgeIcon = (stages, name) => {
+        return !isExpended ? (
+          <TouchableOpacity style={styles.NudgeButtonContainer} onPress={() => onPressNudge(stages, name)}>
+            <CustomImage source={images['image_refer_nudge_icon']} style={styles.ShareButton} />
+          </TouchableOpacity>
+        ) : (
+          <View style={styles.ShareButton} />
+        )
+      }
+
+      const getNumberOfDays = (registrationDate) => {
+        const currentDate = moment(new Date()).utc(true)
+        const _registrationDate = moment(new Date(registrationDate))
+        return currentDate.diff(_registrationDate, 'days')
+      }
+
+      const AnimatedBox = ({ shouldShow }) => {
+        useEffect(() => {
+          Animated.timing(animatedValue, {
+            toValue: shouldShow ? 1 : 0,
+            duration: 250,
+            easing: Easing.linear,
+            useNativeDriver: false,
+          }).start()
+        }, [shouldShow])
+
+        if (!item.stages?.length) {
+          return null
+        }
+
+        return (
+          <Animated.View
+            style={[
+              styles.AnimationContainer,
+              { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 300] }) },
+              { opacity: animatedValue },
+            ]}
+          >
+            <View style={styles.FriendReferralStage}>
+              <View style={styles.StageContainer}>
+                <StageIndicators data={item.stages} />
+              </View>
+              <StageLevels data={item.stages} item={item} onPressNudge={onPressNudge} />
+            </View>
+          </Animated.View>
+        )
+      }
+      const AnimatedArrow = ({ shouldRotate }) => {
+        useEffect(() => {
+          Animated.timing(animatedValue, {
+            toValue: shouldRotate ? 1 : 0,
+            duration: 250,
+            easing: Easing.linear,
+            useNativeDriver: false,
+          }).start()
+        }, [shouldRotate])
+        return (
+          <Animated.View
+            style={{
+              transform: [
+                {
+                  rotate: animatedValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0deg', '180deg'],
+                  }),
+                },
+              ],
+            }}
+          >
+            <Icon name={'table-arrow-down'} size={10} />
+          </Animated.View>
+        )
+      }
+
+      const ListItem = memo(() => {
+        return (
+          <CardView style={styles.CardView}>
+            <TouchableOpacity
+              style={styles.ContentContainer}
+              onPress={toggleArrow}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             >
-              <View style={styles.FriendReferralStage}>
-                <View style={{ marginTop: Device.isAndroid ? 4 : 2 }}>
-                  <StageIndicators data={item.stages} />
+              <>
+                <View style={styles.TopContent}>
+                  <Text style={styles.ContentValue}>{item.referralName}</Text>
+                  <View style={styles.RowCentered}>
+                    <Text style={styles.ContentText}>{item.mobile} |</Text>
+                    <Text style={styles.NoOfDaysText}> {getNumberOfDays(item.registrationDate)} Days</Text>
+                  </View>
                 </View>
-                <StageLevels data={item.stages} item={item} onPressNudge={onPressNudge} />
-              </View>
-            </Animated.View>
-          }
-        </>
-      )
-    }
-    const AnimatedArrow = ({ shouldRotate }) => {
-      useEffect(() => {
-        Animated.timing(animatedValue, {
-          toValue: shouldRotate ? 1 : 0,
-          duration: 250,
-          easing: Easing.linear,
-          useNativeDriver: false,
-        }).start()
-      }, [shouldRotate])
-      return (
-        <Animated.View
-          style={{
-            transform: [
-              {
-                rotate: animatedValue.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: ['0deg', '180deg'],
-                }),
-              },
-            ],
-          }}
-        >
-          <Icon name={'table-arrow-down'} size={10} />
-        </Animated.View>
-      )
-    }
-    return (
-      <CardView style={styles.CardView}>
-        <TouchableOpacity
-          style={styles.ContentContainer}
-          onPress={toggleArrow}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        >
-          <>
-            <View style={styles.TopContent}>
-              <Text style={styles.ContentValue}>{item.referralName}</Text>
-              <View style={styles.RowCentered}>
-                <Text style={styles.ContentText}>{item.mobile} |</Text>
-                <Text style={styles.NoOfDaysText}> {getNumberOfDays(item.registrationDate)} Days</Text>
-              </View>
-            </View>
-            <View style={styles.MiddleContent}>
-              <View style={styles.RowCentered}>
-                <CustomImage source={images['image_money_earned']} style={styles.MoneyEarned} />
-                <Text style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</Text>
-              </View>
-              <Text style={styles.ContentText}>Total Coins Earned</Text>
-            </View>
-            {renderNudgeIcon(item.stages, item.referralName)}
-            <AnimatedArrow shouldRotate={isExpended} />
-          </>
-        </TouchableOpacity>
-        <AnimatedBox shouldShow={isExpended} />
-      </CardView>
-    )
-  }
-
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
-  const listEmptyComponent = () => (
-    <View style={styles.MV10}>
-      <GenericErrorLottie
-        title={translate(`emptyStateMessages.noFriendInvitedHeading`)}
-        detail={translate(`emptyStateMessages.noFriendInvited`)}
-        lottieSource={images['image_no_private_tables']}
-        isLottie={false}
-        isImage={true}
-        actionText={translate(`emptyStateMessages.inviteFriendsActionText`)}
-        onPress={() => {
-          tabChange('ReferAndEarn')
-        }}
-      />
-    </View>
-  )
-
-  const onPressFilterButtons = async(checked, index) => {
-    if (checked) {
-      await fetchReferralList('ReferAndEarn')
-    } else {
-      await fetchReferralList('ReferAndEarn', FILTERS[index]?.key)
+                <View style={styles.MiddleContent}>
+                  <View style={styles.RowCentered}>
+                    <CustomImage source={images['image_money_earned']} style={styles.MoneyEarned} />
+                    <Text style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</Text>
+                  </View>
+                  <Text style={styles.ContentText}>{translate('inviteAndEarn.friendsInvited.totalCoinsEarned')}</Text>
+                </View>
+                {renderNudgeIcon(item.stages, item.referralName)}
+                <AnimatedArrow shouldRotate={isExpended} />
+              </>
+            </TouchableOpacity>
+            <AnimatedBox shouldShow={isExpended} />
+          </CardView>
+        )
+      })
+      return <ListItem />
     }
   }
 
   return (
-    <View style={styles.Container}>
-      {isLoading && !isRefreshing ? (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress />
-        </View>
-      ) : (
-        <>
-          <View style={styles.FilterView}>
-            <FilterButtons filters={FILTERS.map(filter => filter.label)} onPress={onPressFilterButtons} />
-          </View>
-          <FlatList
-            data={referList}
-            // onRefresh={onRefresh}
-            getItemLayout={getItemLayout}
-            // refreshing={isRefreshing}
-            renderItem={({ item }) => <RenderItem item={item} />}
-            keyExtractor={(item, index) => String(index)}
-            contentContainerStyle={{ paddingBottom: 0 }}
-            ListEmptyComponent={listEmptyComponent}
-          />
-        </>
-      )}
-    </View>
+    <FlatList
+      data={data}
+      getItemLayout={getItemLayout}
+      stickyHeaderIndices={[1]}
+      renderItem={({ item }) => <RenderItem item={item} />}
+      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+      keyExtractor={(item, index) => String(index)}
+      contentContainerStyle={styles.FlatListContainer}
+      onEndReached={onEndReached}
+      ListFooterComponent={listFooterComponent}
+      onEndReachedThreshold={0.2}
+    />
   )
 })
+
+export default FriendsInvited

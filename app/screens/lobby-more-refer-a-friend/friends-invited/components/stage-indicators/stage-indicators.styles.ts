@@ -7,17 +7,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  Indicator: {
-    height: 12,
-    width: 12,
-    borderRadius: 6
-  } as ViewStyle,
-
   PendingStageIndicator: {
     backgroundColor: colors.palette.yellow42
   } as ViewStyle,
 
   StageReachedIndicator: {
+    height: 12,
+    width: 12,
+    borderRadius: 6,
     backgroundColor: colors.palette.green22,
   } as ViewStyle,
 
@@ -32,6 +29,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActiveIndicator: {
+    height: 12,
+    width: 12,
+    borderRadius: 6,
     backgroundColor: colors.palette.red49
   } as ViewStyle,
 
@@ -51,10 +51,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CurrentLineIndicator: {
-    height: 55
+    height: 55,
+    width: 2,
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   InactiveIndicator: {
+    height: 12,
+    width: 12,
+    borderRadius: 6,
     borderColor: colors.palette.greyF2,
     borderWidth: 1
   } as ViewStyle,
