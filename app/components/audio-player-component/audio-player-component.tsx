@@ -29,7 +29,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   const store = useStores()
 
-  const { playerType = 'mini', audio,  isMainPlayer = false, onPress } = props
+  const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
   const { title, isPlaying, forcePause, stop, totalDuration, currentTime } = store.AudioPlayerStore
   const { isSpecialAnthemEnabled } = store.AppStaticConfigStore
   const isAppMinimized = store.isAppMinimized

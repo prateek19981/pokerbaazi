@@ -283,7 +283,10 @@
     "fantasyClick": "fantasy_click",
     "claimPracticeChips": "claim_practice_chips",
     "freeGamesClick": "free_games_click",
-    "gameTableOpen": "game_table_open"
+    "gameTableOpen": "game_table_open",
+    "addCashSuccess": "add_cash_success",
+    "cashGameJoined": "cash_game_joined",
+    "tournamentJoined": "tournament_joined"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

@@ -7,7 +7,7 @@ const SCREEN_HEIGHT = Device.screenHeight
 export const styles = StyleSheet.create({
   LoaderContainer: {
     flex: 1,
-    height:  SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.5)
+    height: SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.5)
   } as ViewStyle,
 
   TransactionContainer: {

@@ -1,11 +1,10 @@
-import { types, getParent, flow } from 'mobx-state-tree'
+import { flow, getParent, types } from 'mobx-state-tree'
 
 import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import moment from 'moment'
-import { Sentry } from '@services'
 import { withRootStore } from '../../../extensions/with-root-store'
 
 const options = types.model('options', {

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Alert, FlatList, RefreshControl } from 'react-native'
+import { Alert, FlatList, RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,16 +7,16 @@ import {
   CardView,
   Carousel,
   GenericErrorLottie,
+  HeaderSection,
   LoadProgress,
   Pagination,
+  PokerSchoolFeedsCard,
+  PokerSchoolHomeCourseCard,
+  PokerSchoolHomeFreeLessons,
+  PokerSchoolPromotionalCard,
+  PokerSchoolQuizCard,
   ScreenHeader,
   StatusBar,
-  PokerSchoolHomeCourseCard,
-  PokerSchoolQuizCard,
-  PokerSchoolHomeFreeLessons,
-  PokerSchoolFeedsCard,
-  PokerSchoolPromotionalCard,
-  HeaderSection, Text,
 } from '@components'
 import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors } from '@theme'

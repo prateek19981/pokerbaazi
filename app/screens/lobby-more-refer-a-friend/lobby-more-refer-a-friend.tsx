@@ -14,7 +14,7 @@ import ReferAndEarn from './refer-&-earn/refer-&-earn'
 import Transactions from './transaction-raf/transaction-raf'
 import FriendsInvited from './friends-invited/friends-invited'
 import HowItWorks from './how-it-works/how-it-works'
-import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { generateBranchObjectLink, images, trackEventCleverTap, trackCustomEventFB } from '@utils'
 import { DIALOG_STATE, RAF_COMPONENT_HEIGHT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -117,7 +117,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
     hideEarnMoreModal()
     setActiveTab(tabName)
   }
-  const onShare = async () => {
+  const onShare = async (trackEvent = false) => {
     try {
       hideEarnMoreModal()
       const branchObjectLink = await generateBranchObjectLink(
@@ -139,6 +139,9 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
         .then((res) => {
           // TODO
           console.log(res)
+          if (trackEvent && res.success && res.message.toLowerCase().includes('whatsapp')) {
+            trackCustomEventFB(translate('rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
+          }
         })
         .catch((error) => {
           Sentry.log(`Share my app using refer and earn button: ${error}`)
@@ -280,29 +283,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
             </CardView>
           </View>
         </SwipeModal>
-        {/* <SwipeModal
-          ref={modalKycRef}
-          onBackdropPress={hideKYCModal}
-          onModalHide={hideKYCModal}
-          showHeader={false}
-          animationOffset={-500}
-          containerStyle={styles.Modal}
-        >
-          <View style={[styles.ModalContainer, styles.ModalKYCContainer]}>
-            <View style={styles.KYCInfo}>
-              <CustomImage source={images['images_refer_kyc']} style={styles.ModalKYCImage} />
-              <View>
-                <Text style={styles.ModalCardHeading}>Please Complete your KYC</Text>
-                <Text style={styles.ModalCardSubText} numberOfLines={4}>
-                  Hi! Please try to complete the KYC Process to enjoy all the transactions Without any problem.
-                </Text>
-              </View>
-            </View>
-            <TouchableOpacity style={[styles.Button, styles.ModalKYCButton]}>
-              <Text style={styles.ButtonText}>Complete KYC Process</Text>
-            </TouchableOpacity>
-          </View>
-        </SwipeModal> */}
         <BonusModal />
       </>
     ) : (

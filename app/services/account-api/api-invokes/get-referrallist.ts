@@ -105,10 +105,10 @@ export class GetReferralList implements BaseApiHandler {
     })
 
     const resultantObject = {
-      referralList: referralList || [], 
+      referralList: referralList || [],
       totalRecords: data.total_records
     }
-    
+
     return { ...resultantObject }
   }
 }

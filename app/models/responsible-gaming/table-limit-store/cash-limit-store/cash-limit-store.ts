@@ -4,7 +4,6 @@ import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
 import moment from 'moment'
 import { withRootStore } from '../../../extensions/with-root-store'
 

@@ -35,7 +35,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
 
   useEffect(() => {
     if (activeTab === 'ReferAndEarn' && isRAFLoader) {
-      ;(async () => {
+      (async () => {
         setIsLoading(true)
         await fetchReferralCode('ReferAndEarn')
         setIsLoading(false)
@@ -45,7 +45,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
 
   useEffect(() => {
     if (isRefreshing) {
-      ;(async () => {
+      (async () => {
         await fetchReferralCode('ReferAndEarn')
         setRefreshing(false)
       })()
@@ -68,7 +68,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
 
   const renderInviteNowButton = () => {
     return (
-      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={onShare}>
+      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(true)}>
         <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
       </CustomTouchableButton>
     )
@@ -116,7 +116,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
           setIsRAFLoader={setIsRAFLoader}
         />
       </View>
-      
+
       {isLoading && !isRefreshing ? (
         <View style={styles.LoaderContainer}>
           <LoadProgress />

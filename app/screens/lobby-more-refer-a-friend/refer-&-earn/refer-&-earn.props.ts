@@ -1,7 +1,7 @@
 export interface ReferAndEarnProps {
   openEarnMoreModal: () => void
   tabChange: (tabName) => void
-  onShare: () => void
+  onShare: (trackEvent:boolean) => void
   setActiveTab: (tab) => void
   onPressRCBIcon: () => void
   onPressCommissionIcon: () => void

@@ -10,6 +10,7 @@ import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 import { RNBranch } from './rn-branch'
+import { RNFbsdk } from './rn-fbsdk'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
@@ -381,4 +382,9 @@ export const trackCustomEvent = (authDetails: any, eventName: string, eventData:
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
+}
+
+export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
+  const deviceParams = await getCommonParams()
+  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
 }

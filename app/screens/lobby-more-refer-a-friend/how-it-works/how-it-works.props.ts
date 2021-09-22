@@ -7,4 +7,3 @@ export interface HowItWorksProps {
     isRefreshing: boolean
     activeTab: string
 }
-  

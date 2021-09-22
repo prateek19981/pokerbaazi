@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   InnerContainer: {
     flexDirection: 'row',
     marginVertical: 8,
-    alignItems:"center",
+    alignItems: "center",
   },
 
   InviteInfoBlock: {

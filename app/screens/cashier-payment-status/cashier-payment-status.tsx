@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, trackCustomEventFB } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -65,6 +65,12 @@ export const CashierPaymentStatus = observer(() => {
     fetchPaymentStatus(screenId)
   }, [])
 
+  useEffect(() => {
+    if (paymentStatus === PAYEMTN_STATUS.SUCESS) {
+      trackCustomEventFB(translate('trackingEventNames.addCashSuccess'), rootStore.AuthStore.userNickname, rootStore.AuthStore.userId)
+    }
+  }, [paymentStatus])
+
   const onTryAgain = () => {
     updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
@@ -93,15 +99,19 @@ export const CashierPaymentStatus = observer(() => {
         title={paymentStatus ? `Payment  ${paymentStatus}` : 'Updating status'}
         leftComponent={<View/>}
       />
-      {isGettingPaymentStatus ? (
+      {isGettingPaymentStatus
+        ? (
         <LoadProgress visible={true}/>
-      ) : (
+          )
+        : (
         <View style={styles.FullFlex}>
-          {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
+          {paymentStatus === PAYEMTN_STATUS.SUCESS
+            ? (
             <View style={styles.CenterFlex}>
               <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
             </View>
-          ) : (
+              )
+            : (
             <View style={styles.Container}>
               <CardView style={styles.RefernceCard}>
                 <PaymentReceipt/>
@@ -124,7 +134,7 @@ export const CashierPaymentStatus = observer(() => {
                 })}
               </CardView>
             </View>
-          )}
+              )}
           {(paymentStatus === PAYEMTN_STATUS.SUCESS && !!depositCode) && (
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
@@ -155,7 +165,8 @@ export const CashierPaymentStatus = observer(() => {
               )}
             </View>
           )}
-          {isFtd && isRcbExist ? (
+          {isFtd && isRcbExist
+            ? (
             <View>
               <View style={styles.FtdImageContainer}>
                 <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage}/>
@@ -179,13 +190,16 @@ export const CashierPaymentStatus = observer(() => {
                 </TouchableOpacity>
               </View>
             </View>
-          ) : (
+              )
+            : (
             <View style={styles.ButtonWrapper}>
-              {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
+              {paymentStatus === PAYEMTN_STATUS.SUCESS
+                ? (
                 <TouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
                   <Text style={styles.LobbyButtonText}>CASHIER</Text>
                 </TouchableOpacity>
-              ) : (
+                  )
+                : (
                 <>
                   <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
                     <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
@@ -199,11 +213,11 @@ export const CashierPaymentStatus = observer(() => {
                     </TouchableOpacity>
                   </View>
                 </>
-              )}
+                  )}
             </View>
-          )}
+              )}
         </View>
-      )}
+          )}
     </View>
   )
 })

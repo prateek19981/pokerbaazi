@@ -1,10 +1,18 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Alert, RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader, StatusBar, FilterButtons, GenericErrorLottie, PokerSchoolPromotionalCard, PokerSchoolCourseCard } from '@components'
-import { colors, Icon } from '@theme'
+import {
+  FilterButtons,
+  GenericErrorLottie,
+  LoadProgress,
+  PokerSchoolCourseCard,
+  PokerSchoolPromotionalCard,
+  ScreenHeader,
+  StatusBar,
+} from '@components'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-courses.style'

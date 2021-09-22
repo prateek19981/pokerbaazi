@@ -1,9 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import uniqBy from 'lodash/uniqBy'
-
-import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
-import { Sentry } from '@services'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const PokerSchoolFeedsModel = types
