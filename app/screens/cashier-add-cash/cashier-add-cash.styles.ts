@@ -329,6 +329,24 @@ export const styles = StyleSheet.create({
     lineHeight: 12,
   } as TextStyle,
 
+
+  completeKYCButton: {
+    height: 21,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 2,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    marginRight: 25
+  },
+
+  completeKYCText: {
+    color: colors.palette.blue04,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+  },
+
   FirstDetailView: {
     marginRight: 11,
     marginLeft: 12,
@@ -352,6 +370,7 @@ export const styles = StyleSheet.create({
     marginLeft: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     height: 17,
   } as ViewStyle,
 
@@ -556,4 +575,9 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     justifyContent: 'flex-end'
   } as ViewStyle,
+
+  Row: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  }
 })

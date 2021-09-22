@@ -86,6 +86,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }, [couponApplied])
 
+  const navigateTo =(screenName)=>{
+    navigation.navigate(screenName)
+  }
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     const fullName = name.trim().split(" ")
@@ -216,12 +220,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const goToOffers = () => { navigation.push('CashierOffers') }
-  const goToDepositLimits = () => { navigation.navigate('ResponsibleGaming') }
-
   const offersAndPromotionsCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={()=> navigateTo('CashierOffers')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
             <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
@@ -240,7 +241,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToDepositLimits}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={()=> navigateTo('ResponsibleGaming')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
             <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
@@ -388,9 +389,27 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               </View>
               <View style={styles.ThirdDetailView}>
                 <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
-                <Text style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && {
-                  color: colors.palette.yellow00
-                }]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
+                <View style={styles.Row}>
+                  {kycRemainingSteps.kycRemainingStep ? (
+                    <TouchableOpacity
+                      onPress={()=> navigateTo('DrawerKyc')}
+                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                      style={styles.completeKYCButton}
+                    >
+                      <Text style={styles.completeKYCText}>COMPLETE KYC</Text>
+                    </TouchableOpacity>
+                  ) : null}
+                  <Text
+                    style={[
+                      styles.GreenText,
+                      !!kycRemainingSteps.kycRemainingStep && {
+                        color: colors.palette.yellow00,
+                      },
+                    ]}
+                  >
+                    {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
+                  </Text>
+                </View>
               </View>
             </CardView>
             {offersAndPromotionsCard()}
