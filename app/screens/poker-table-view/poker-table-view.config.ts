@@ -165,6 +165,8 @@ export const Z_INDEX_MODALS = {
 
   REBUY: 17,
 
+  HAND_STRENGTH_METER: 17,
+
   BOUNTY: 19,
 
   WINNER: 19,

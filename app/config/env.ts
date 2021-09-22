@@ -93,6 +93,7 @@ export default {
     commonModal: enableViewModals || false,
     dealAction: enableViewModals || false,
     pokerModalDeal: enableViewModals || false,
+    pokerModalMeter: enableViewModals || false,
 
     // Common Modals
     pokerModalMenu: enableMainModals || false,

@@ -58,7 +58,7 @@ export const useGameSharedComponents = function() {
     commonModal: useRef<Modal>(null),
     buyIn: useRef<Modal>(null),
     desk: useRef(new Array(3).fill(null)),
-    background: useRef(new Array(3).fill(null))
+    background: useRef(new Array(3).fill(null)),
   }
 
   const modals = useMemo(() => (

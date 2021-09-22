@@ -203,7 +203,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
-      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.reset()
+      modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
 
       if (prvHandId) {
         gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
@@ -416,10 +416,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
         if (params.handStrength) {
           blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
-          blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
+          modals.handStrengthMeter.current && modals.handStrengthMeter.current.update(params.handStrength)
         } else {
           blocks.handStrength.current && blocks.handStrength.current.hide()
-          blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.reset()
+          modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
         }
       }
 
@@ -500,17 +500,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-hand-strength-meter-show') {
       if (store.PokerTables.isShowHandStrengthSelected) {
-        blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.show(params.handStrength)
+        modals.handStrengthMeter.current && modals.handStrengthMeter.current.show(params.handStrength)
       }
     }
 
     else if (event === 'table-player-hand-strength-meter-hide') {
-      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
+      modals.handStrengthMeter.current && modals.handStrengthMeter.current.hide()
     }
 
     else if (event === 'table-player-hand-strength-meter-update') {
       if (store.PokerTables.isShowHandStrengthSelected) {
-        blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.update(params.handStrength)
+        modals.handStrengthMeter.current && modals.handStrengthMeter.current.update(params.handStrength)
       }
     }
 

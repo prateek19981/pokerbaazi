@@ -23,6 +23,7 @@ import { Sentry } from '@services'
 import { PokerModalDealAction } from '../../poker-modal-deal-action/poker-modal-deal-action'
 import { PokerModalDeal } from '../../poker-modal-deal/poker-modal-deal'
 import { PokerModalDealMessage } from '../../poker-modal-deal-message/poker-modal-deal-message'
+import { PokerModalHandStrengthMeter } from '../../poker-modal-hand-strength-meter/poker-modal-hand-strength-meter'
 
 interface Blocks {
   show: (...args) => void
@@ -52,7 +53,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     buyIn: useRef<Blocks>(null),
     dealAction: useRef<Blocks>(null),
     deal: useRef<Blocks>(null),
-    dealMessage: useRef<Blocks>(null)
+    dealMessage: useRef<Blocks>(null),
+    handStrengthMeter: useRef(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -101,6 +103,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.reBuyModal && isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {config.ENABLED_MODALS.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter ref={modals.handStrengthMeter}/>}
     </>
   ), [])
 
