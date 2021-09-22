@@ -1,8 +1,5 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
-
 import { PokerSchoolQuizModel } from './poker-school-quiz'
 import { PokerSchoolCoursesModel } from './poker-school-courses'
 import { PokerSchoolHomeModel } from './poker-school-home'
@@ -21,8 +18,8 @@ const schoolRootStoreProps = {
 
 const schoolRootStoreVolatileProps = () => ({
   appProgress: [],
-  appVideoProgress: {},
   appQuizProgress: {},
+  appVideoProgress: {},
 })
 
 const schoolRootStoreActions = (self) => {
@@ -53,8 +50,15 @@ const schoolRootStoreActions = (self) => {
       self.rootStore.showApiError({ error, defaultError: 'getUserProgressFailed', sentryLogText: 'getPokerSchoolUserProgress' })
     }
   })
+
+  const clearUserSchoolData = () => {
+    self.Quiz.clearQuizzesData()
+    self.Courses.clearVideosData()
+  }
+
   return {
-    fetchUserProgress
+    fetchUserProgress,
+    clearUserSchoolData
   }
 }
 

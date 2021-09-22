@@ -39,10 +39,6 @@ export const PokerSchoolCoursesModel = types
     isVideoCompleted: false,
     totalRecords: 0,
     isUserDetailLoading: true,
-  })).views(self => ({
-    getVideoStatus: (videoId) => {
-      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed')
-    }
   }))
   .actions(self => ({
 
@@ -99,6 +95,10 @@ export const PokerSchoolCoursesModel = types
 
   }))
   .actions(self => ({
+    getVideoStatus: (videoId) => {
+      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed')
+    },
+
     fetchCoursesList: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getSchoolCourses()
@@ -201,7 +201,7 @@ export const PokerSchoolCoursesModel = types
     setUserVideoViewedDuration(id, viewedDuration) {
       self.videoStatus[id] = {
         status: StatusType.STARTED,
-        userViewed: { viewedDuration }
+        userViewed: viewedDuration
       }
     },
 
@@ -220,7 +220,9 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-
+    clearVideosData() {
+      self.videoStatus = {}
+    },
 
     getNextItemFromActiveList(currentItemId) {
       const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)
@@ -234,9 +236,4 @@ export const PokerSchoolCoursesModel = types
       }
       return currentItem
     },
-
-    getWatchNowItem() {
-      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
-    }
-
   }))

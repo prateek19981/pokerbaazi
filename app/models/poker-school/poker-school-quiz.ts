@@ -1,8 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { AnswerType, SNACKBAR_STATUS, StatusType } from '@constants'
-import { Sentry } from '@services'
-
+import { AnswerType, StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -26,14 +24,13 @@ export const PokerSchoolQuizModel = types
     freeQuizzes: [],
     quizStatus: {},
   }))
-  .views(self => ({
+  .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === 'completed' ? StatusType.COMPLETED
         : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
           : StatusType.STARTED
     },
-  }))
-  .actions((self) => ({
+
     fetchQuestionnaire: flow(function* (screenId: string, quizId: string, quizType = 'freeQuiz') {
       try {
         self.quizId = quizId
@@ -72,6 +69,10 @@ export const PokerSchoolQuizModel = types
 
     getSchoolQuizzesStatus() {
       self.userQuizzesResponses = self.rootStore.PokerSchoolStore.appQuizProgress
+    },
+
+    clearQuizzesData() {
+      self.userQuizzesResponses = {}
     },
 
     getQuestionnaireScore(screenId: string, quizId: string) {

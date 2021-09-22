@@ -292,6 +292,7 @@ const authSessionActions = (self) => ({
     self.rootStore.MyRewardStore.clearStatusBenefitData()
     self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
+    self.rootStore.PokerSchoolStore.clearUserSchoolData()
   }),
 
   logout: flow(function* () {

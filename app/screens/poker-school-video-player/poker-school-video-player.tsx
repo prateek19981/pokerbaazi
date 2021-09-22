@@ -21,11 +21,7 @@ import { translate } from '@translate'
 export interface PokerSchoolVideoProps {
   route: {
     params: {
-      id: string,
-      title: string,
-      description: string,
-      videoId: string,
-      list: any[]
+      id: string
     }
   }
 }
@@ -40,6 +36,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const [isVisible, setIsVisible] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const playerRef = useRef(null)
 
   const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { videoStatus, currentItem } = rootStore.PokerSchoolStore.Courses
@@ -58,6 +55,11 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setTextShown(!textShown)
   }
 
+  const videoElapsedDuration = async () => {
+    const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
+    rootStore.PokerSchoolStore.Courses.setUserVideoViewedDuration(currentItem?.videoId, elapsedSec.toFixed(1))
+  }
+
   useEffect(() => {
     if (isFocused) {
       (async () => {
@@ -68,6 +70,11 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         setIsLoading(false)
       })()
     }
+
+    return () => {
+      videoElapsedDuration()
+    }
+
   }, [isFocused])
 
   useEffect(() => {
@@ -88,9 +95,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const onStateChange = useCallback(async (state) => {
+    videoElapsedDuration()
     if (state === 'ended') {
       setPlaying(false)
-      {
+      if (videoStatus[currentItemId]?.status !== 'completed') {
         const payload = {
           'componentId': currentItemId,
           'componentType': 'video',
@@ -99,8 +107,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           },
         }
         await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
-        navigation.navigate('PokerSchoolThankYou', { nextItem: nextItem, goBackRoute: 'PokerSchoolChapter' })
       }
+      navigation.navigate('PokerSchoolThankYou', { nextItem: nextItem, goBackRoute: 'PokerSchoolVideoPlayer' })
     }
   }, [])
 
@@ -113,6 +121,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const nextButtonHandler = (currentItemId, itemType) => {
     if (currentItemId === currentItemIdRef.currentItemId && (videoStatus[currentItemId]?.status === 'completed')) return
+    (async () => videoElapsedDuration())()
     fetchNextButtonData(currentItemId)
     if (itemType === 'quiz') {
       const routeParams = {
@@ -132,6 +141,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const quizNavigationHandler = (quizId) => {
+    (async () => videoElapsedDuration())()
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolChapter', quizId, quizType: 'chapter' })
     } else {
@@ -160,6 +170,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
               androidLayerType:
                 Platform.OS === 'android' && Platform.Version <= 22 ? 'hardware' : 'none',
             }}
+            ref={playerRef}
             height={Device.horizontalScale(211)}
             play={playing}
             videoId={currentItem?.videoId}
@@ -203,16 +214,16 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             : null}
         </ScrollView>
       </View>
+      <PokerSchoolBottomTile
+        item={nextItem}
+        onPress={onShowModalHandler}
+      />
       </>}
       <PokerSchoolBottomListModal
         list={activeList}
         visible={isVisible}
         onHideModal={onHideModalHandler}
         nextScreen={nextButtonHandler}
-      />
-      <PokerSchoolBottomTile
-        item={nextItem}
-        onPress={onShowModalHandler}
       />
     </View>
   )
