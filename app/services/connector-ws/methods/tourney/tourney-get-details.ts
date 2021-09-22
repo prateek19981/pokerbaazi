@@ -114,7 +114,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       playerCount: this.parseInt(childTourney.tournamentPlayerCount),
       winAmount: this.parseFloat(childTourney.tournamentWinAmount),
       status: this.parseInt(childTourney.tournamentStatus),
-      buyIn: this.parseInt(childTourney.buyIn),
+      buyIn: this.parseInt(childTourney.buyIn) + this.parseFloat(childTourney.entryFee),
       entryFee: this.parseFloat(childTourney.entryFee),
       tourneyName: this.parseString(childTourney.tournamentName),
       startTime: this.parseInt(childTourney.tournamentStartTime),
