@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignContent: 'flex-end',
+    alignItems: 'flex-end',
   } as ViewStyle,
 
   LiveText: {

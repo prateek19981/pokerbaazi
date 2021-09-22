@@ -9,59 +9,54 @@ import { Device } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
+  const [playing, setPlaying] = useState(true)
+
   const {
-    action = () => null,
     thumbnailSource,
     broadcastDate,
     broadcastTime,
     title,
     isActive = false,
-    isDisable = true,
     proficiency,
     language,
     videoURL,
   } = props
 
-  const [playing, setPlaying] = useState(true)
   const onStateChange = useCallback(async (state) => {
     if (state === 'ended') {
       setPlaying(true)
     }
   }, [])
-  const UpComingEvent = () => <View>
-    <TouchableOpacity activeOpacity={isDisable ? 1 : 0.6} onPress={action} disabled={isDisable}>
-      <View style={styles.BGImage}>
-        <CustomImage
-          style={styles.Thumbnail}
-          resizeMode={'cover'}
-          source={{ uri: thumbnailSource }}
-        />
-        <View style={styles.DetailContainer}>
-          <View>
-            <Text style={{ color: colors.palette.white }}>{broadcastDate}</Text>
-            <Text style={{ color: colors.palette.white }}>{broadcastTime}</Text>
-          </View>
-          <>
-            <Button
-              title='Set Remainder'
-              type='outline'
-              buttonStyle={styles.RemainderButton}
-              titleStyle={styles.RemainderText}
-              icon={<Icon name='header-notification'
-                size={12}
-                color='white'
-              />}
 
-              iconRight={false}
-            />
-          </>
-
+  const UpComingEvent = () =>
+    <View style={styles.BGImage}>
+      <CustomImage
+        style={styles.Thumbnail}
+        resizeMode={'cover'}
+        source={{ uri: thumbnailSource }}
+      />
+      <View style={styles.DetailContainer}>
+        <View>
+          <Text style={styles.BroadCast}>{broadcastDate}</Text>
+          <Text style={styles.BroadCast}>{broadcastTime}</Text>
         </View>
+        <>
+          <Button
+            title='Set Reminder'
+            type='outline'
+            buttonStyle={styles.RemainderButton}
+            titleStyle={styles.RemainderText}
+            icon={<Icon name='header-notification'
+              size={12}
+              color='white'
+            />}
+
+            iconRight={false}
+          />
+        </>
+
       </View>
-
-    </TouchableOpacity>
-
-  </View>
+    </View>
 
   const LiveEvent = () => <View style={styles.YouTubeContainer}>
     <CustomYoutubeIframe

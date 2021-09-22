@@ -70,7 +70,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         title={'Feed'}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
-        showBackButton={false}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress />
