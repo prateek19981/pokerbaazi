@@ -18,7 +18,7 @@ export const CustomImagePicker = memo((props: CustomImagePickerProps) => {
     })
   }
 
-  const throttlePickerImageHandler = debounce(() => pickerHandler(), 1000)
+  const throttlePickerImageHandler = debounce(() => pickerHandler(), 100)
 
   return <TouchableOpacity
     onPress={throttlePickerImageHandler}
