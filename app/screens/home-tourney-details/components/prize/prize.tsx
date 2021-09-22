@@ -33,8 +33,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   )
 
   const renderItem = useCallback(({ item }) => {
-    const winPercent = `(${fixedToDecimal((Number(item.amount) / Number(prizeAmount)) * 100, 2, false)}%)`
-    const isTicket = parentTourneyDetails?.length && Number(item.amount) === 1
     return (
       <View style={styles.ItemContainer}>
         <CardView
@@ -69,7 +67,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             </Tooltip>
           </View>
 
-          {isTicket
+          {item.isPrizeTicket
             ? (
               <View style={styles.ThirdItemRowContent}>
                 <Icon name={'my-tickets'} size={16} color={colors.palette.black} style={styles.MoneyIconStyle} />
@@ -85,7 +83,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                   false,
                   true,
                 )}`}</Text>
-                <Text style={styles.TextPrimaryPercent}>{`${`${winPercent}` || ''}`}</Text>
+                <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 2, false)}%)`}</Text>
               </View>
             )
           }
@@ -132,8 +130,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   }
 
   const renderListFooter = () => {
-    const winPercent = `(${fixedToDecimal((Number(currentUser.amount) / Number(prizeAmount)) * 100, 2, false)}%)`
-    const isTicket = parentTourneyDetails?.length && Number(currentUser.amount) === 1
     return (
       <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
         <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
@@ -156,7 +152,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           <View style={styles.SecondItemRowContent}>
             <Text style={styles.LinearGradientText}>{currentUser.userName || '-'}</Text>
           </View>
-          {isTicket
+          {currentUser.isPrizeTicket
             ? (
               <View style={styles.ThirdItemRowContent}>
                 <Icon name={'my-tickets'} size={16} color={colors.palette.white} style={styles.MoneyIconStyle} />
@@ -172,7 +168,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                   false,
                   true,
                 )}`}</Text>
-                <Text style={styles.LinearGradientPercent}>{`${`${winPercent}` || ''}`}</Text>
+                <Text style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 2, false)}%)`}</Text>
               </View>
             )
           }

@@ -382,11 +382,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public parseInt(value, defaultValue = 0): number {
-    return (value === undefined || value === null) ? defaultValue : parseInt(value)
+    return (value === undefined || value === null || isNaN(parseInt(value))) ? defaultValue : parseInt(value)
   }
 
   public parseFloat(value, defaultValue = 0.0): number {
-    return (value === undefined || value === null) ? defaultValue : parseFloat(value)
+    return (value === undefined || value === null || isNaN(parseFloat(value))) ? defaultValue : parseFloat(value)
   }
 
   public parseString(value, defaultValue = ''): string {
