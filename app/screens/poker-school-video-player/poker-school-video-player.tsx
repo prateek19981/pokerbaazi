@@ -162,63 +162,63 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         isLoading
           ? <LoadProgress visible={true} />
           : <><View style={styles.FX}>
-        <View style={styles.CustomYoutubeIframeView}>
-          {currentItem && <CustomYoutubeIframe
-            webViewStyle={styles.WebView}
-            webViewProps={{
-              renderToHardwareTextureAndroid: true,
-              androidLayerType:
+            <View style={styles.CustomYoutubeIframeView}>
+              {currentItem && <CustomYoutubeIframe
+                webViewStyle={styles.WebView}
+                webViewProps={{
+                  renderToHardwareTextureAndroid: true,
+                  androidLayerType:
                 Platform.OS === 'android' && Platform.Version <= 22 ? 'hardware' : 'none',
-            }}
-            ref={playerRef}
-            height={Device.horizontalScale(211)}
-            play={playing}
-            videoId={currentItem?.videoId}
-            volume={10}
-            onChangeState={onStateChange}
-          />}
-        </View>
-        <ScrollView style={styles.Scroll}>
-          <Text numberOfLines={3}
-            style={styles.Title}>{currentItem?.title}</Text>
-          <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
-          <Text onTextLayout={onTextLayout}
-            numberOfLines={numLines}
-            style={styles.Description}
-            ellipsizeMode='tail'>
-            {currentItem?.description}
-          </Text>
-          {showMoreButton
-            ? (
-            <Text onPress={toggleTextShown} style={styles.ReadMore}>
-              {textShown ? 'Read Less' : 'Read More'}
-            </Text>
-              )
-            : null}
-          {nextItem?.type === 'quiz'
-            ? <>
-              <Text style={styles.PostVideoHeader}>
-                {translate('pokerSchoolStatic.postVideoQuiz')}
-              </Text>
-              <PokerSchoolQuizCard title={nextItem.quizTitle}
-                question={nextItem.questionCount}
-                quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
-                onPress={() => quizNavigationHandler(nextItem.id)}
-              /></>
-            : null}
-
-          {homeScreenBanners.length
-            ? <View style={styles.PromotionCard}>
-              <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+                }}
+                ref={playerRef}
+                height={Device.horizontalScale(211)}
+                play={playing}
+                videoId={currentItem?.videoId}
+                volume={10}
+                onChangeState={onStateChange}
+              />}
             </View>
-            : null}
-        </ScrollView>
-      </View>
-      <PokerSchoolBottomTile
-        item={nextItem}
-        onPress={onShowModalHandler}
-      />
-      </>}
+            <ScrollView style={styles.Scroll}>
+              <Text numberOfLines={3}
+                style={styles.Title}>{currentItem?.title}</Text>
+              <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
+              <Text onTextLayout={onTextLayout}
+                numberOfLines={numLines}
+                style={styles.Description}
+                ellipsizeMode='tail'>
+                {currentItem?.description}
+              </Text>
+              {showMoreButton
+                ? (
+                  <Text onPress={toggleTextShown} style={styles.ReadMore}>
+                    {textShown ? 'Read Less' : 'Read More'}
+                  </Text>
+                )
+                : null}
+              {nextItem?.type === 'quiz'
+                ? <>
+                  <Text style={styles.PostVideoHeader}>
+                    {translate('pokerSchoolStatic.postVideoQuiz')}
+                  </Text>
+                  <PokerSchoolQuizCard title={nextItem.quizTitle}
+                    question={nextItem.questionCount}
+                    quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
+                    onPress={() => quizNavigationHandler(nextItem.id)}
+                  /></>
+                : null}
+
+              {homeScreenBanners.length
+                ? <View style={styles.PromotionCard}>
+                  <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+                </View>
+                : null}
+            </ScrollView>
+          </View>
+          <PokerSchoolBottomTile
+            item={nextItem}
+            onPress={onShowModalHandler}
+          />
+          </>}
       <PokerSchoolBottomListModal
         list={activeList}
         visible={isVisible}

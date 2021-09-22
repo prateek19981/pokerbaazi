@@ -14,18 +14,26 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContentContainer: {
-    marginTop: 12,
-    marginHorizontal: 18,
-    marginBottom: 10
+    flexGrow: 1,
+    paddingTop: 12,
+    paddingHorizontal: 18,
   } as ViewStyle,
 
-  ItemSeparator: {
+  AbsoluteLoader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  Tile: {
     marginVertical: 6
   } as ViewStyle,
 
   PromotionalCardContainer: {
-    marginHorizontal: 18,
     marginTop: 14,
     marginBottom: 36
+  } as ViewStyle,
+
+  EmptyStateMessage: {
+    flex: 1
   } as ViewStyle,
 })
