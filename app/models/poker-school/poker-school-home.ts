@@ -11,6 +11,7 @@ const initialState = {
   homeScreenBanners: [],
   homeScreenFeeds: [],
   homeScreenOrder: [],
+  isPlaying: true
 }
 
 export const PokerSchoolHomeModel = types
@@ -37,6 +38,9 @@ export const PokerSchoolHomeModel = types
       Object.keys(initialState).forEach(key => {
         self[key] = initialState[key]
       })
-    }
+    },
 
+    setPlayer: (player) => {
+      self.isPlaying = player
+    }
   }))

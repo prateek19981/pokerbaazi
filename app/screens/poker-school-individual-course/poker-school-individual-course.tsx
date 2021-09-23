@@ -157,6 +157,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {
                           return (
+                            chapter.videoCount !== 0 &&
                             <PokerSchoolCourseCard courseTitle={chapter.chapterName}
                               onPress={() => onPress(chapter)}
                               source={chapter.chapterThumbnail}

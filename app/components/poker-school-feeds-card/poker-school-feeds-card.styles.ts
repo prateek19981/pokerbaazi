@@ -3,9 +3,16 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  MainContainer: {
+    paddingBottom: 20
+  } as ViewStyle,
+
   BGImage: {
     width: Device.screenWidth,
     height: 211,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ImageStyle,
 
   DetailContainer: {

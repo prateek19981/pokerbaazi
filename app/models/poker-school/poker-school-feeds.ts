@@ -18,16 +18,16 @@ export const PokerSchoolFeedsModel = types
       let tempFilters = []
       self.feedFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       feeds.forEach(feed => {
-        if (feed.gameType) {
+        if (feed?.gameType !== 'null') {
           tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType, type: 'gameType' })
         }
-        if (feed.audience) {
+        if (feed?.audience !== 'null') {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
         }
-        if (feed.tags?.tag1) {
+        if (feed?.tags?.tag1 !== 'null') {
           tempFilters.push({ name: feed.tags.tag1.toLowerCase(), title: feed.tags.tag1, type: 'tags' })
         }
-        if (feed.tags?.tag2) {
+        if (feed?.tags?.tag2 !== 'null') {
           tempFilters.push({ name: feed.tags.tag2.toLowerCase(), title: feed.tags.tag2, type: 'tags' })
         }
       })

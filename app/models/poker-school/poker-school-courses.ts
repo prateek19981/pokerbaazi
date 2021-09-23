@@ -46,7 +46,7 @@ export const PokerSchoolCoursesModel = types
       let tempFilters = []
       self.coursesFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       courses.forEach(course => {
-        if (course.type) {
+        if (course?.type !== 'null') {
           tempFilters.push({ name: course.type.toLowerCase(), title: course.type, type: 'type' })
         }
       })
@@ -78,10 +78,10 @@ export const PokerSchoolCoursesModel = types
       self.freeLessonsFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       let tempFilters = []
       freeLessons.forEach(freeLesson => {
-        if (freeLesson.gameType) {
+        if (freeLesson?.gameType !== 'null') {
           tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType, type: 'gameType' })
         }
-        if (freeLesson.audience) {
+        if (freeLesson?.audience !== 'null') {
           tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })
         }
       })
@@ -237,4 +237,9 @@ export const PokerSchoolCoursesModel = types
       }
       return currentItem
     },
+
+    getWatchNowItem() {
+      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
+    }
+
   }))

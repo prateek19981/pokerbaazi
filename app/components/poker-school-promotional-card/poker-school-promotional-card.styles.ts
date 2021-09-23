@@ -60,5 +60,9 @@ export const styles = StyleSheet.create({
 
   ArrowIcon: {
     transform: [{ rotate: '-180deg' }]
-  } as ImageStyle
+  } as ImageStyle,
+
+  ImageDesign: {
+    borderRadius: 10
+  } as ImageStyle,
 })
