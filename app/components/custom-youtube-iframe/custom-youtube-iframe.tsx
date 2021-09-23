@@ -1,28 +1,31 @@
-import React, { useImperativeHandle, useRef } from 'react'
+import React, { useImperativeHandle, useRef, forwardRef } from 'react'
 import YoutubeIframe from 'react-native-youtube-iframe'
+import { WebViewProps } from 'react-native-webview'
+
+import { Device } from '@utils'
 
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
-import { Device } from '@utils'
 import { styles } from './custom-youtube-iframe.styles'
 
-export const CustomYoutubeIframe = React.forwardRef((props: CustomYoutubeIframeProps, ref) => {
+const webViewConfig : WebViewProps = {
+  renderToHardwareTextureAndroid: true,
+  androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
+}
+
+export const CustomYoutubeIframe = forwardRef((props: CustomYoutubeIframeProps, ref) => {
 
   const playerRef = useRef(null)
 
   const captureDuration = async () => {
-    const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
-    return elapsedSec
+    // this is a promise. dont forget to await
+    return await playerRef.current.getCurrentTime()
   }
 
   useImperativeHandle(ref, () => ({ captureDuration }))
 
   return <YoutubeIframe
     webViewStyle={styles.WebView}
-    webViewProps={{
-      renderToHardwareTextureAndroid: true,
-      androidLayerType:
-        Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
-    }}
+    webViewProps={webViewConfig}
     volume={10}
     ref={playerRef}
     {...props}
