@@ -16,11 +16,13 @@ const schoolRootStoreProps = {
   Feeds: types.optional(PokerSchoolFeedsModel, {}),
 }
 
-const schoolRootStoreVolatileProps = () => ({
+const initialState = {
   appProgress: [],
   appQuizProgress: {},
   appVideoProgress: {},
-})
+}
+
+const schoolRootStoreVolatileProps = () => initialState
 
 const schoolRootStoreActions = (self) => {
 
@@ -51,9 +53,18 @@ const schoolRootStoreActions = (self) => {
     }
   })
 
+  const clearUserProgressData = () => {
+    Object.keys(initialState).forEach(key => {
+      self[key] = initialState[key]
+    })
+  }
+
   const clearUserSchoolData = () => {
     self.Quiz.clearQuizzesData()
     self.Courses.clearVideosData()
+    self.Feeds.clearFeedsData()
+    self.Home.clearHomeData()
+    clearUserProgressData()
   }
 
   return {

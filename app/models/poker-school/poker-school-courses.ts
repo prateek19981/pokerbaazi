@@ -1,47 +1,47 @@
 import { flow, types } from 'mobx-state-tree'
-import { SNACKBAR_STATUS, StatusType } from '@constants'
-import { Sentry } from '@services'
+import { StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
 
+const initialState = {
+  courses: [],
+  freeLessons: [],
+  chapterDetails: {},
+  individualCourseDetail: {
+    courseId: '',
+    name: '',
+    description: '',
+    type: '',
+    thumbnail: '',
+    chapterCount: 0,
+    videoCount: 0,
+    quizCount: 0,
+    chapter: [],
+  },
+  watchedVideoData: {},
+  videos: [],
+  quizzes: [],
+  id: '',
+  freeLessonsFilters: [],
+  coursesFilters: [],
+  filteredFreeLessonsData: [],
+  filteredCourses: [],
+  activeList: [],
+  quizType: '',
+  currentItem: {},
+  nextItem: {},
+  videoStatus: {},
+  isVideoCompleted: false,
+  totalRecords: 0,
+  isUserDetailLoading: true,
+}
+
 export const PokerSchoolCoursesModel = types
   .model('PokerSchoolCourses')
   .extend(withRootStore)
-  .volatile(() => ({
-    courses: [],
-    freeLessons: [],
-    chapterDetails: {},
-    individualCourseDetail: {
-      courseId: '',
-      name: '',
-      description: '',
-      type: '',
-      thumbnail: '',
-      chapterCount: 0,
-      videoCount: 0,
-      quizCount: 0,
-      chapter: [],
-    },
-    watchedVideoData: {},
-    videos: [],
-    quizzes: [],
-    id: '',
-    freeLessonsFilters: [],
-    coursesFilters: [],
-    filteredFreeLessonsData: [],
-    filteredCourses: [],
-    activeList: [],
-    quizType: '',
-    currentItem: {},
-    nextItem: {},
-    videoStatus: {},
-    isVideoCompleted: false,
-    totalRecords: 0,
-    isUserDetailLoading: true,
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
-
     getCoursesFilters(courses) {
       let tempFilters = []
       self.coursesFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
@@ -90,7 +90,7 @@ export const PokerSchoolCoursesModel = types
     },
 
     getSchoolVideosStatus() {
-      self.videoStatus = self.rootStore.PokerSchoolStore.appVideoProgress
+      self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
     },
 
   }))
@@ -221,7 +221,9 @@ export const PokerSchoolCoursesModel = types
     }),
 
     clearVideosData() {
-      self.videoStatus = {}
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
     },
 
     getNextItemFromActiveList(currentItemId) {

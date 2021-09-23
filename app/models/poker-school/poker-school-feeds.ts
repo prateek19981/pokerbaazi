@@ -3,14 +3,16 @@ import uniqBy from 'lodash/uniqBy'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
+const initialState = {
+  feeds: [],
+  feedFilters: [],
+  filteredFeeds: [],
+  totalRecords: 0,
+}
+
 export const PokerSchoolFeedsModel = types
   .model('PokerSchoolFeeds', {}).extend(withRootStore)
-  .volatile(() => ({
-    feeds: [],
-    feedFilters: [],
-    filteredFeeds: [],
-    totalRecords: 0,
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
     getFeedsFilters(feeds) {
       let tempFilters = []
@@ -57,4 +59,11 @@ export const PokerSchoolFeedsModel = types
         self.rootStore.showApiError({ error, defaultError: 'getSchoolFeedDetailsFailed', sentryLogText: 'getSchoolFeedDetails' })
       }
     }),
+
+    clearFeedsData: () => {
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
+    }
+
   }))
