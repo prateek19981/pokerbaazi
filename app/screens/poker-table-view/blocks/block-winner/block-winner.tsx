@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } fr
 import { Animated, TextInput } from 'react-native'
 
 import { CustomImage, LottieView, AnimatedFastImage } from '@components'
-import { Device, hash, sin } from '@utils'
+import { Device, hash, sin, createAnimatedComponentForwardingRef } from '@utils'
 
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import assets from './block-winner.assets'
@@ -18,21 +18,6 @@ const uniq = (a, key) => {
   return a.filter(function(item) {
     const target = item[key]
     return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
-  })
-}
-
-function createAnimatedComponentForwardingRef<P, S>(Component: React.ComponentClass<P, S>) {
-  return forwardRef<React.Component<P, S>, P>((props, ref) => {
-    class Wrapper extends React.Component<P, S> {
-      render() {
-        return <Component {...this.props} ref={ref} />
-      }
-    }
-
-    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
-    // @ts-ignore
-    return <AnimatedWrapper {...props} />
-
   })
 }
 
@@ -253,7 +238,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
       {background}
       <Animated.View
         ref={meta.winTheButtonContainer}
-        style={[styles.LottieContainer, {
+        style={[styles.WinTheButtonLottieContainer, {
           opacity: Animated.multiply(isWinTheButton, fadeIn),
           transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
         }]}>

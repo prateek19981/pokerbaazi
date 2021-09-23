@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, use
 import { Animated, Easing, TextInput, ViewStyle } from 'react-native'
 
 import { IconChip, IconChipTypes } from '@components'
-import { Device, interpolate, isNumber } from '@utils'
+import { Device, interpolate, isNumber, createAnimatedComponentForwardingRef } from '@utils'
 
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
@@ -43,21 +43,6 @@ const getChipType = index => {
     default:
       return IconChipTypes.Default
   }
-}
-
-function createAnimatedComponentForwardingRef<P, S>(Component: React.ComponentClass<P, S>) {
-  return forwardRef<React.Component<P, S>, P>((props, ref) => {
-    class Wrapper extends React.Component<P, S> {
-      render() {
-        return <Component {...this.props} ref={ref} />
-      }
-    }
-
-    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
-    // @ts-ignore
-    return <AnimatedWrapper {...props} />
-
-  })
 }
 
 const AnimatedTextInput = createAnimatedComponentForwardingRef(TextInput)
@@ -429,9 +414,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             ),
           )
           animations.update.start(() => {
-            currentChips.update.map(value => {
+            currentChips.update.forEach(value => {
               value.setValue(duration.MOVE_CHIPS_BUMP_START)
-
             })
           })
         }
