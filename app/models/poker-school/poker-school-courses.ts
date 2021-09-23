@@ -191,8 +191,7 @@ export const PokerSchoolCoursesModel = types
         self.videos = msg.videos
         self.quizzes = msg.quizzes
         self.activeList = [...self.videos, ...self.quizzes]
-        const videoToWatch = self.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
-        return videoToWatch
+        return self.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }

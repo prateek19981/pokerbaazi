@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, Alert, Platform } from 'react-native'
+import { View, Text, ScrollView, Alert } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -11,12 +11,12 @@ import {
   PokerSchoolPromotionalCard, PokerSchoolBottomListModal, LoadProgress,
 } from '@components'
 
-import { Device } from '@utils'
 import { colors } from '@theme'
 
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import { Device } from '@utils'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -35,7 +35,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const rootStore = useStores()
 
   const [isVisible, setIsVisible] = useState(false)
-  const [playing, setPlaying] = useState(false)
   const playerRef = useRef(null)
 
   const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
@@ -56,7 +55,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const videoElapsedDuration = async () => {
-    const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
+    const elapsedSec = playerRef.current.captureDuration()
     rootStore.PokerSchoolStore.Courses.setUserVideoViewedDuration(currentItem?.videoId, elapsedSec.toFixed(1))
   }
 
@@ -97,7 +96,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const onStateChange = useCallback(async (state) => {
     videoElapsedDuration()
     if (state === 'ended') {
-      setPlaying(false)
       if (videoStatus[currentItemId]?.status !== 'completed') {
         const payload = {
           'componentId': currentItemId,
@@ -162,20 +160,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         isLoading
           ? <LoadProgress visible={true} />
           : <><View style={styles.FX}>
-            <View style={styles.CustomYoutubeIframeView}>
+            <View style={styles.VideoContainer}>
               {currentItem && <CustomYoutubeIframe
-                webViewStyle={styles.WebView}
-                webViewProps={{
-                  renderToHardwareTextureAndroid: true,
-                  androidLayerType:
-                Platform.OS === 'android' && Platform.Version <= 22 ? 'hardware' : 'none',
-                }}
                 ref={playerRef}
-                height={Device.horizontalScale(211)}
-                play={playing}
                 videoId={currentItem?.videoId}
-                volume={10}
                 onChangeState={onStateChange}
+                height={Device.horizontalScale(211)}
               />}
             </View>
             <ScrollView style={styles.Scroll}>

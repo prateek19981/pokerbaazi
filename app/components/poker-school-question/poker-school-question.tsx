@@ -204,11 +204,9 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         <View style={styles.ImageContainer}>
           {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
             : currentQuestion.videoId ? <CustomYoutubeIframe
-              height={Device.verticalScale(126)}
+              height={Device.horizontalScale(211)}
               play={false}
               videoId={currentQuestion.videoId}
-              volume={10}
-              initialPlayerParams={{ loop: false }}
             /> : null }
         </View>
         <View style={styles.OptionsContainer}>

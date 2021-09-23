@@ -62,12 +62,6 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   const LiveEvent = () => <View style={styles.YouTubeContainer}>
     <CustomYoutubeIframe
-      webViewStyle={styles.WebViewStyle}
-      webViewProps={{
-        renderToHardwareTextureAndroid: true,
-        androidLayerType:
-          Platform.OS === 'android' && Platform.Version <= 22 ? 'hardware' : 'none',
-      }}
       height={Device.horizontalScale(211)}
       play={playing}
       videoId={videoURL}

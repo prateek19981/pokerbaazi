@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  CustomYoutubeIframeView: {
+  VideoContainer: {
     backgroundColor: colors.palette.black00
   },
 
