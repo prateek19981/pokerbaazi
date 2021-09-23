@@ -52,6 +52,7 @@ const PokerModalBuyInComponent = memo(
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
+    const promoBalanceText = useRef<TextInput>(null)
     const messageCode = useRef(0)
     const { personalInformation } = store.UserStore
 
@@ -123,6 +124,10 @@ const PokerModalBuyInComponent = memo(
 
     const setMaxBuyInRef = useRef(value => {
       maxBuyInText.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setPromoBalanceText = useRef(value => {
+      promoBalanceText.current.setNativeProps({ text: `${value}` })
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -244,7 +249,8 @@ const PokerModalBuyInComponent = memo(
       setReserveTimer,
       setBuyInData,
       setBalance,
-      setMessageCode
+      setMessageCode,
+      setPromoBalanceText
     }))
 
     return (
@@ -347,7 +353,7 @@ const PokerModalBuyInComponent = memo(
               <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
               </TouchableOpacity>
-
+              <TextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.BuyinErrorMessageContainer}>
@@ -508,6 +514,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     joinGameInPressed.current = false
     buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage('')
+    if (gameState.state?.isPrivateTable) {
+      buyInModalRef.current && buyInModalRef.current.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
+    } else {
+      buyInModalRef.current && buyInModalRef.current.setPromoBalanceText('')
+    }
 
     const {
       gameBigBlind,

@@ -268,6 +268,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
               : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
             }
           </TouchableOpacity>
+          <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
           <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
         </CardView>
       </ScrollView>

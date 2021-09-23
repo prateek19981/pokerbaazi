@@ -118,6 +118,15 @@ export const styles = StyleSheet.create({
     includeFontPadding: false
   } as TextStyle,
 
+  PromoBalanceText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    includeFontPadding: false,
+    textAlign: 'center',
+    marginBottom: 55
+  } as TextStyle,
+
   CheckBoxImage: {
     height: 20,
     width: 20,
@@ -265,7 +274,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'center',
     marginTop: 20,
-    marginBottom: 70,
+    marginBottom: 15,
   } as ViewStyle,
 
   ErrorButton: {
