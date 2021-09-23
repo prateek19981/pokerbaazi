@@ -579,6 +579,8 @@ PODS:
     - React-Core
   - RNBootSplash (3.1.2):
     - React-Core
+  - RNCalendarEvents (2.2.0):
+    - React
   - RNCAsyncStorage (1.15.5):
     - React-Core
   - RNCClipboard (1.5.1):
@@ -761,6 +763,7 @@ DEPENDENCIES:
   - rn-update-apk (from `../node_modules/rn-update-apk`)
   - RNAudioRecorderPlayer (from `../node_modules/react-native-audio-recorder-player`)
   - RNBootSplash (from `../node_modules/react-native-bootsplash`)
+  - RNCalendarEvents (from `../node_modules/react-native-calendar-events`)
   - "RNCAsyncStorage (from `../node_modules/@react-native-async-storage/async-storage`)"
   - "RNCClipboard (from `../node_modules/@react-native-community/clipboard`)"
   - "RNCMaskedView (from `../node_modules/@react-native-masked-view/masked-view`)"
@@ -959,6 +962,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-audio-recorder-player"
   RNBootSplash:
     :path: "../node_modules/react-native-bootsplash"
+  RNCalendarEvents:
+    :path: "../node_modules/react-native-calendar-events"
   RNCAsyncStorage:
     :path: "../node_modules/@react-native-async-storage/async-storage"
   RNCClipboard:
@@ -1118,6 +1123,7 @@ SPEC CHECKSUMS:
   rn-update-apk: 88d620e5044f18d7ee248484e338e4d2f96d0e69
   RNAudioRecorderPlayer: fb4e3260a7befde6fc1c76d885d84bb7fb74838c
   RNBootSplash: 8bb01ddbcb6c65f7271f15a5c6e61397166503a5
+  RNCalendarEvents: 99a07d9a74a62b5b423d8c9df04dc0b8f8b94faf
   RNCAsyncStorage: 8324611026e8dc3706f829953aa6e3899f581589
   RNCClipboard: 5e299c6df8e0c98f3d7416b86ae563d3a9f768a3
   RNCMaskedView: 138134c4d8a9421b4f2bf39055a79aa05c2d47b1

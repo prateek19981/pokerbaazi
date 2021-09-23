@@ -108,8 +108,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               language={liveStream.tags[1]}
               isActive={liveStream.isActive}
               videoURL={liveStream.videoId}
-              broadcastDate={transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
-              broadcastTime={transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
+              broadcastDate={liveStream.dateTime} // transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
+              broadcastTime={liveStream.dateTime} // transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
               thumbnailSource={liveStream.thumbnail}/>,
           )
         }

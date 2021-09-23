@@ -120,7 +120,7 @@ import {
   PokerSchoolQuestionnaire,
   PokerSchoolScores,
   PokerSchoolFreeQuizzes,
-  PokerSchoolThankYou
+  PokerSchoolThankYou,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 

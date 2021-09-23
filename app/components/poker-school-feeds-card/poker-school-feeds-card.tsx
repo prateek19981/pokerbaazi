@@ -5,8 +5,9 @@ import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 import { Button } from '../rn-elements'
 import { CustomImage } from '../custom-image'
-import { Device } from '@utils'
+import { DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
+import { Reminder } from '@services'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
   const [playing, setPlaying] = useState(true)
@@ -37,15 +38,16 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       />
       <View style={styles.DetailContainer}>
         <View>
-          <Text style={styles.BroadCast}>{broadcastDate}</Text>
-          <Text style={styles.BroadCast}>{broadcastTime}</Text>
+          <Text style={{ color: colors.palette.white }}>{transformDateTime(broadcastDate, '', DATE_FORMAT.DD_MMM_YYYY)}</Text>
+          <Text style={{ color: colors.palette.white }}>{transformDateTime(broadcastTime, '', DATE_FORMAT.h_mm_A)}</Text>
         </View>
         <>
           <Button
-            title='Set Reminder'
+            title='Set Remainder'
             type='outline'
             buttonStyle={styles.RemainderButton}
             titleStyle={styles.RemainderText}
+            onPress={() => Reminder.getInstance().setReminder({ eventDate: broadcastDate, eventTitle: title, _isUpdate: false })}
             icon={<Icon name='header-notification'
               size={12}
               color='white'
