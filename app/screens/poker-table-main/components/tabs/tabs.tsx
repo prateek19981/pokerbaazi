@@ -295,7 +295,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         <TouchableOpacity
           activeOpacity={1}
           style={styles.Button}
-          onPress={() => { onJoinSimilarPress && onJoinSimilarPress() }}>
+          onPress={onJoinSimilarPress}>
           <CustomImage
             style={styles.PokerTableTabsButtonImage}
             source={images['image_table_switch_normal']}
