@@ -64,7 +64,7 @@ const PokerModalTopupComponent = memo(
     const emoticonRef = useRef<View>(null)
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
-
+    const promoBalanceText = useRef<TextInput>(null)
     const balanceTextRef = useRef<TextInput>(null)
     const { personalInformation } = store.UserStore
 
@@ -75,6 +75,10 @@ const PokerModalTopupComponent = memo(
       sliderContent: '',
       override: false,
       errorCode: 0,
+    }).current
+
+    const setPromoBalanceText = useRef(value => {
+      promoBalanceText.current.setNativeProps({ text: `${value}` })
     }).current
 
     const setBalance = useRef(balance => {
@@ -191,6 +195,7 @@ const PokerModalTopupComponent = memo(
       setIsLoading,
       setBalance,
       setTopUpData,
+      setPromoBalanceText
     }))
 
     const validateTopUpAmount = () => {
@@ -331,6 +336,7 @@ const PokerModalTopupComponent = memo(
                 >
                   <Text style={styles.TopUpButtonText}>Top-up</Text>
                 </TouchableOpacity>
+                <TextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
           </View>
@@ -464,7 +470,13 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     topUpModalRef.current && topUpModalRef.current.show()
 
     currGameState.current = gameState
-    const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
+    const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable } = gameState.state || { }
+
+    if (isPrivateTable) {
+      topUpModalRef.current && topUpModalRef.current.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
+    } else {
+      topUpModalRef.current && topUpModalRef.current.setPromoBalanceText('')
+    }
 
     setData({
       gameBigBlind,
