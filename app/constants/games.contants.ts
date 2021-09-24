@@ -20,3 +20,21 @@ export enum LOBBY_TYPE {
   OFC = 10,
   SNG = 3
 }
+
+export enum GAME_ID {
+  PLO_4 = 2,
+  PLO_5 = 17,
+  PLO_6 = 20
+}
+
+export enum NUMBER_OF_CARDS {
+  PLO_4 = 4,
+  PLO_5 = 5,
+  PLO_6 = 6,
+  HOLD_EM = 2
+}
+
+export enum COIN_TYPE {
+  PRACTICE = 2,
+  CASH = 1
+}

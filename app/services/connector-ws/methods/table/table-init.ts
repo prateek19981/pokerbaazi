@@ -1,6 +1,7 @@
 import { Sentry } from '../../../sentry'
 import { TableConnector } from '../../connector'
 import { translate } from '@translate'
+import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -520,13 +521,14 @@ function getGameStateInfo(this: TableConnector, response: any) {
   const bounty = this.parseInt(source.bounty)
   const isProgressiveBounty = this.parseBool(bounty === 2)
 
-  let gameNumberOfCards = 2
-  if (gameId === 2) gameNumberOfCards = 4
-  if (gameId === 17) gameNumberOfCards = 5
+  let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
+  if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
+  if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
+  if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
 
   const isPrivateTable = this.parseBool(source.privateTable)
-  const isPracticeGame = this.parseInt(source.coinType) === 2
-  const isCashGame = this.parseInt(source.coinType) === 1
+  const isPracticeGame = this.parseInt(source.coinType) === COIN_TYPE.PRACTICE
+  const isCashGame = this.parseInt(source.coinType) === COIN_TYPE.CASH
 
   return {
     availableExtraTime: this.parseInt(source.availableExtraTime),
