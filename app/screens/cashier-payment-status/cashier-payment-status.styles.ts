@@ -174,7 +174,6 @@ export const styles = StyleSheet.create({
     height: Device.horizontalScale(160),
     flexDirection: 'row',
     marginHorizontal: 16,
-    marginBottom: 24
   } as ViewStyle,
 
   FdtTextContainer: {
@@ -249,5 +248,38 @@ export const styles = StyleSheet.create({
     height: 20,
     width: 20,
     marginTop: 2
-  } as ImageStyle
+  } as ImageStyle,
+
+  DisclaimerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginBottom: 20
+  } as ViewStyle,
+
+  NoteContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 5,
+    marginBottom: 15,
+    marginTop: 7,
+    backgroundColor: colors.palette.greyEDE,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.palette.goldFB,
+    borderRadius: 2,
+    alignItems: 'center',
+    paddingVertical: 5,
+  } as ViewStyle,
+
+  NoteBold: {
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+    paddingHorizontal: 5
+  } as TextStyle,
+
+  Note: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+    marginRight: 15
+  }
 })

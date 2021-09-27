@@ -180,6 +180,12 @@ export const CashierPaymentStatus = observer(() => {
                   </Text>
                 </View>
               </View>
+              <View style={styles.DisclaimerContainer}>
+                <View style={styles.NoteContainer}>
+                  <Text style={styles.NoteBold}>{translate('bonusModal.note')}:</Text>
+                  <Text numberOfLines={1} style={styles.Note}>{translate('bonusModal.disclaimer')}</Text>
+                </View>
+              </View>
               <View style={styles.FtdButtonContainer}>
                 <TouchableOpacity onPress={onToCashier} style={styles.FtdCashierButton}>
                   <Text style={styles.FtdCashierButtonText}>CASHIER</Text>
