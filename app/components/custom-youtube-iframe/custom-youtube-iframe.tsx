@@ -1,4 +1,5 @@
-import React, { useImperativeHandle, useRef, forwardRef } from 'react'
+import React, { useEffect, useRef } from 'react'
+
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
 
@@ -7,29 +8,53 @@ import { Device } from '@utils'
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
 import { styles } from './custom-youtube-iframe.styles'
 
-const webViewConfig : WebViewProps = {
-  renderToHardwareTextureAndroid: true,
-  androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
-}
-
-export const CustomYoutubeIframe = forwardRef((props: CustomYoutubeIframeProps, ref) => {
-
-  const playerRef = useRef(null)
-
-  const captureDuration = async () => {
-    // this is a promise. dont forget to await
-    return await playerRef.current.getCurrentTime()
+export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
+  const webViewConfig : WebViewProps = {
+    renderToHardwareTextureAndroid: true,
+    androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
   }
 
-  useImperativeHandle(ref, () => ({ captureDuration }))
+  const { onChangeStateCustom, onVideoProgress, ...rest } = props
+  const playerRef = useRef(null)
+  const intervalRef = useRef({ interval: null }).current
+
+  const addVideoProgressListener = () => {
+    intervalRef.interval = setInterval(async () => {
+      const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
+      onVideoProgress(elapsedSec)
+    }, 2000)
+  }
+
+  const removeVideoProgressListener = () => {
+    intervalRef.interval && clearInterval(intervalRef.interval)
+  }
+
+  useEffect(() => {
+    removeVideoProgressListener()
+  }, [props.videoId])
+
+  const onStateChange = async (state) => {
+    if (onVideoProgress) {
+      if (state === 'playing') {
+        addVideoProgressListener()
+      } else {
+        removeVideoProgressListener()
+      }
+    }
+    onChangeStateCustom(state)
+  }
 
   return <YoutubeIframe
     webViewStyle={styles.WebView}
     webViewProps={webViewConfig}
     volume={10}
+    height={Device.horizontalScale(211)}
     ref={playerRef}
-    {...props}
+    onChangeState={onStateChange}
+    {...rest}
   />
-})
+}
+
+export const CustomYoutubeIframe = React.memo(CustomYoutubePlayer)
 
 export * from 'react-native-youtube-iframe'

@@ -184,22 +184,19 @@ export const PokerSchoolCoursesModel = types
         const params = [
           { key: 'chapterId', value: currentChapterId ?? self.individualCourseDetail.chapter[0].chapterId },
         ]
-        self.videos = []
-        self.quizzes = []
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
-        self.videos = msg.videos
-        self.quizzes = msg.quizzes
-        self.activeList = [...self.videos, ...self.quizzes]
-        return self.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
+        self.activeList = msg.chapterDetails.videoAndQuiz
+        self.quizType = 'chapter'
+        return msg.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
 
-    setUserVideoViewedDuration(id, viewedDuration) {
-      self.videoStatus[id] = {
-        status: StatusType.STARTED,
+    setUserVideoViewedDuration(videoId, viewedDuration) {
+      self.videoStatus[videoId] = {
+        ...self.videoStatus[videoId],
         userViewed: viewedDuration
       }
     },

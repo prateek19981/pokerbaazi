@@ -1,7 +1,26 @@
-import { YoutubeIframeProps } from 'react-native-youtube-iframe'
+export interface CustomYoutubeIframeProps {
+  /**
+   * Specifies the YouTube Video ID of the video to be played.
+   */
+  videoId: string;
 
-export interface CustomYoutubeIframeProps extends YoutubeIframeProps {}
+  /**
+   * Flag to tell the player to play or pause the video.
+   */
+  play?: boolean;
 
-export interface CustomYoutubeIframeRef {
-  captureDuration?: () => void;
+  /**
+   * callback for when the player's state changes.
+   */
+  onChangeState?: (event: string) => void;
+
+  /**
+   * callback for capturing video elapsed duration
+   */
+  onVideoProgress?: (eventData) => void;
+
+  /**
+   * callback for when the player's state changes.
+   */
+  onChangeStateCustom?: (event: string) => void;
 }

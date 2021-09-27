@@ -60,7 +60,6 @@ export const styles = StyleSheet.create({
 
   Image: {
     width: '100%',
-    // height: '100%',
     height: 156,
     borderRadius: 10
   } as ImageStyle,

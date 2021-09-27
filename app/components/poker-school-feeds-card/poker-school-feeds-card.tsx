@@ -69,10 +69,9 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   const LiveEvent = () => <View style={styles.YouTubeContainer}>
     <CustomYoutubeIframe
-      height={Device.horizontalScale(211)}
       play={isPlaying}
       videoId={videoURL}
-      onChangeState={onStateChange}
+      onChangeStateCustom={onStateChange}
     />
     <TouchableOpacity
       // TouchableOpacity to "steal" taps

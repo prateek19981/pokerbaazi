@@ -39,12 +39,10 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
   const [filled, setFilled] = useState({ 1: false, 2: false, 3: false, 4: false, 5: false })
 
-  const {
-    nextItem
-  } = rootStore.PokerSchoolStore.Courses
+  const { nextItem } = rootStore.PokerSchoolStore.Courses
 
   const quizNavigationHandler = (quizId) => {
-    const routeParams = { goBackRoute: 'PokerSchoolChapter', quizId }
+    const routeParams = { goBackRoute: 'PokerSchoolThankYou', quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
@@ -52,8 +50,8 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     }
   }
 
-  const onPress = (item) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: item.id
+  const videoNavigationHandler = (videoId) => navigation.navigate('PokerSchoolVideoPlayer', {
+    id: videoId
   })
 
   const ratingHandler = (star) => {
@@ -113,7 +111,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
                   duration={nextItem.duration}
                   source={nextItem.thumbnail}
                   videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
-                  onPress={() => onPress(nextItem)}
+                  onPress={() => videoNavigationHandler(nextItem.id)}
                 />
               ) : nextItem?.type === 'quiz' ? (
                 <PokerSchoolQuizCard

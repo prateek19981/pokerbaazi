@@ -18,7 +18,7 @@ import {
   ScreenHeader,
   StatusBar,
 } from '@components'
-import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { CustomSvg, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -45,7 +45,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenLiveStream,
     homeScreenCourses,
     homeScreenFreeLessons,
-    homeScreenFeeds,
     homeScreenQuizzes,
     homeScreenBanners,
   } = store.PokerSchoolStore.Home
