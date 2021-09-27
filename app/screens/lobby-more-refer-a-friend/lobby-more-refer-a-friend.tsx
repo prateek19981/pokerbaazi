@@ -17,7 +17,7 @@ import { Transactions } from './transaction-raf/transaction-raf'
 import { FriendsInvited } from './friends-invited/friends-invited'
 import { HowItWorks } from './how-it-works'
 import { styles } from './lobby-more-refer-a-friend.styles'
-import { generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { generateBranchObjectLink, images, trackCustomEventFB, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -57,9 +57,19 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
 
   useFocusEffect(
     useCallback(() => {
+      trackEventCleverTap(
+        translate('trackingEventNames.rafInviteAndEarn'),
+        store.AuthStore.userNickname,
+        store.AuthStore.userId,
+      )
+    }, []),
+  )
+
+  useFocusEffect(
+    useCallback(() => {
       if (activeTab === 'ReferAndEarn') {
         timerRef.current = setTimeout(() => {
-          trackEventCleverTap(translate('trackingEventNames.rafMoreOptions'), store.AuthStore.userNickname, store.AuthStore.userId)
+          trackEventCleverTap(translate('trackingEventNames.rafInviteAndEarn10'), store.AuthStore.userNickname, store.AuthStore.userId)
         }, 10000)
       }
       return () => {
@@ -115,7 +125,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
     hideEarnMoreModal()
     setActiveTab(tabName)
   }
-  const onShare = async () => {
+  const onShare = async (trackEvent = false) => {
     try {
       hideEarnMoreModal()
       const branchObjectLink = await generateBranchObjectLink(
@@ -134,17 +144,21 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
       }
 
       Share.open(shareOptions)
-        .then(res => {
+        .then((res) => {
           // TODO
           console.log(res)
+          if (trackEvent && res.success && res.message.toLowerCase().includes('whatsapp')) {
+            trackCustomEventFB(translate('rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
+          }
         })
-        .catch(error => {
+        .catch((error) => {
           Sentry.log(`Share my app using refer and earn button: ${error}`)
         })
     } catch (error) {
       Sentry.log(`Share my app using refer and earn button: ${error}`)
     }
   }
+
   const tabs = {
     ReferAndEarn: {
       name: 'ReferAndEarn',

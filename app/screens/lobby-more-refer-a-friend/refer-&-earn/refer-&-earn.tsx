@@ -14,7 +14,7 @@ import MaskGroupIcon from "./assets/mask-group.svg"
 export interface ReferAndEarnProps {
   openEarnMoreModal: () => void
   tabChange: (tabName) => void
-  onShare: () => void
+  onShare: (trackEvents:boolean) => void
   setActiveTab: (tab) => void
   onPressRCBIcon: () => void
   onPressCommissionIcon: () => void
@@ -234,7 +234,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
           </>
         )}
 
-        <CustomTouchableButton viewStyle={[styles.NudgeButton, styles.Button]} onPress={onShare}>
+        <CustomTouchableButton viewStyle={[styles.NudgeButton, styles.Button]} onPress={() => onShare(true)}>
           <Text style={styles.ButtonText}>Invite Now</Text>
         </CustomTouchableButton>
 

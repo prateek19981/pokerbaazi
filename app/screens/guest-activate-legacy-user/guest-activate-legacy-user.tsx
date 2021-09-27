@@ -70,7 +70,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }
@@ -84,7 +84,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true} />
             </View>
-          )
+            )
           : (
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
               <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>

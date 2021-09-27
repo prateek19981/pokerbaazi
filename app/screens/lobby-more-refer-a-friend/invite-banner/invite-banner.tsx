@@ -46,7 +46,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onMoreOptionShare = () => {
-    trackEventCleverTap(translate('trackingEventNames.rafInviteAndEarn'), store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(translate('trackingEventNames.rafMoreOptions'), store.AuthStore.userNickname, store.AuthStore.userId)
     onShare()
   }
 

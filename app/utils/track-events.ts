@@ -10,6 +10,7 @@ import { Sentry } from '../services/sentry'
 import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 import { RNBranch } from './rn-branch'
+import { RNFbsdk } from './rn-fbsdk'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
@@ -188,6 +189,7 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
 
 }
 
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export const trackEventCleverTap = async(eventName, userName, userId) => {
   const deviceParams = await getCommonParams()
   const timeStamp = Date.now()
@@ -233,7 +235,6 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     campaign: campaign,
   }
   const controlParams = {
-    // eslint-disable-next-line @typescript-eslint/camelcase
     $desktop_url: desktopUrl
   }
   // generateShortUrl is defined as void but it is returning URL object
@@ -381,4 +382,9 @@ export const trackCustomEvent = (authDetails: any, eventName: string, eventData:
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
+}
+
+export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
+  const deviceParams = await getCommonParams()
+  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
 }

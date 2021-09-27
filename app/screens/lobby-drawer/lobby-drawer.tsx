@@ -161,7 +161,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       <TouchableOpacity
         style={styles.HelpContainer}
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        onPress={() => { navigation.navigate('BrowserView', { uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' }) }}
+        onPress={() => { navigation.navigate('BrowserView', { uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk', showHeader: false }) }}
       >
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20}/>

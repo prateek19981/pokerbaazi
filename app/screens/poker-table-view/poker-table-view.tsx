@@ -19,6 +19,8 @@ import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
+import { translate } from '@translate'
+import { trackCustomEventFB } from '@utils'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -254,6 +256,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
 
         table.setHideBlocker(true)
+
+        const eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+        trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, { roomId: table.roomId })
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 
