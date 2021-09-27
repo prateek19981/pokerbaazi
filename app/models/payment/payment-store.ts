@@ -19,7 +19,8 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   depositCodeDesc: types.maybeNull(types.string),
   bonusStatus: types.maybeNull(types.string),
   releaseDocument: types.maybeNull(types.string),
-  aadharDigilockerUrl: types.maybeNull(types.string)
+  aadharDigilockerUrl: types.maybeNull(types.string),
+  releaseMessage: types.maybeNull(types.string),
 })
 
 const JuspayOrderInfo = types.model('', {

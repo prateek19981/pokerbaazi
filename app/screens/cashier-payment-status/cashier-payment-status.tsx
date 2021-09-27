@@ -15,6 +15,7 @@ import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
 import { translate } from '@translate'
+import { DIALOG_STATE } from '@constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -52,7 +53,7 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -80,7 +81,19 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    if (releaseMessage) {
+      rootStore.ToasterStore.showDialog({
+        status: DIALOG_STATE.REQUESTED,
+        header: translate('accountApi.ftdHeader'),
+        message: releaseMessage,
+        note: null,
+        buttons: []
+      }, {
+        translate: false
+      })
+    } else {
+      navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    }
   }
 
   const goToFaq = () => {
