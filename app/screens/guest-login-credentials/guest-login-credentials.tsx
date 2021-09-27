@@ -40,6 +40,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
   const store = useStores()
   const authDetails = store.AuthStore
+  const { addListenForOTP } = store.OtpStore;
   const [emailUsername, setEmailUsername] = useState('')
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -66,6 +67,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
         setErrorMsgForPassword(error.password[0])
       }
     } else {
+      addListenForOTP()
       submitDetails(emailUsername, password)
     }
   }

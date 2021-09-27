@@ -4,6 +4,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
+import { useStores } from '@models'
 
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
@@ -33,6 +34,8 @@ const signInConstraints = {
 }
 
 export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = ({ route, navigation }) => {
+  const store = useStores()
+  const { addListenForOTP } = store.OtpStore;
 
   const { activateCreds } = route.params
   const { isLoading, loadingInit, submitDetails, initActivateLegacyUser, userInfo } = useActivateLegacyUserHook(activateCreds)
@@ -57,6 +60,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
     if (error && error.mobile) {
       error.mobile && setErrorMsgForMobile(error.mobile[0])
     } else {
+      addListenForOTP()
       submitDetails(mobile)
     }
   }

@@ -4,6 +4,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Sentry } from '@services'
 import { API_OK } from '../../services/account-api/network/api-constants'
+import { OTPReader } from '@utils'
 
 const OtpStore = types
   .model('OtpStore', {}).extend(withRootStore)
@@ -13,6 +14,24 @@ const OtpStore = types
     otpError: false,
     sendingOTP: false,
     listenForOtp: false,
+    otp: '',
+    isListenForOtp: false,
+  }))
+  .actions((self) => ({
+    setOTP: (otp: string) => {
+      self.otp = otp;
+    },
+  }))
+  .actions((self) => ({
+    addListenForOTP: () => {
+      !self.isListenForOtp && OTPReader.startListeningForOtp(self.setOTP)
+      self.isListenForOtp = true;
+    },
+    removeListenForOTP:() => {
+      OTPReader.removeListener()
+      self.isListenForOtp = false;
+      self.otp = '';
+    }
   }))
   .actions((self) => {
     // to set otp error state
@@ -45,6 +64,7 @@ const OtpStore = types
       payload = { 'send_to': 'both', ...payload }
 
       try {
+        self.addListenForOTP()
         self.sendingOTP = true
         setListenForOtp(true)
         otpRequestStatus(screenId, false)
