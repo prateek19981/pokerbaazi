@@ -65,7 +65,6 @@
     "react-native/no-inline-styles": 1,
     "react-native/sort-styles": 0,
     "space-before-function-paren": 0,
-    "multiline-ternary": 0,
     "@typescript-eslint/ban-ts-ignore": 0,
     "@typescript-eslint/indent": 0,
     "@typescript-eslint/explicit-member-accessibility": 0,
