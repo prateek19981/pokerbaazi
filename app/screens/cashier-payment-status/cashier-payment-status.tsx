@@ -14,8 +14,8 @@ import paymentPending from './assets/payment-pending.json'
 import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
-import { BonusReleaseDocType, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 import { translate } from '@translate'
+import { DIALOG_STATE } from '@constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -53,7 +53,7 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -81,7 +81,19 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    if (releaseMessage) {
+      rootStore.ToasterStore.showDialog({
+        status: DIALOG_STATE.REQUESTED,
+        header: translate('accountApi.ftdHeader'),
+        message: releaseMessage,
+        note: null,
+        buttons: []
+      }, {
+        translate: false
+      })
+    } else {
+      navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    }
   }
 
   const goToFaq = () => {
@@ -179,6 +191,12 @@ export const CashierPaymentStatus = observer(() => {
                     <Text style={[styles.VerifyPanDescText, styles.BoldText]}>{translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}</Text>
                     {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
                   </Text>
+                </View>
+              </View>
+              <View style={styles.DisclaimerContainer}>
+                <View style={styles.NoteContainer}>
+                  <Text style={styles.NoteBold}>{translate('bonusModal.note')}:</Text>
+                  <Text numberOfLines={1} style={styles.Note}>{translate('bonusModal.disclaimer')}</Text>
                 </View>
               </View>
               <View style={styles.FtdButtonContainer}>

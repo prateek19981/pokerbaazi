@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Image, InteractionManager, ScrollView, Text, View } from 'react-native'
+import { Image, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
@@ -9,6 +9,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
+import { config } from '@config'
 
 const screenId = 'KYC'
 
@@ -180,14 +181,14 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }
 
   const goToFaqs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/faq',
+      uri: config.STATIC_SCREENS.FAQ,
       title: 'FAQ',
     })
   }

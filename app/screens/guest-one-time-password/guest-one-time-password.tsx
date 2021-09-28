@@ -157,7 +157,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   const navigation = useNavigation()
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }

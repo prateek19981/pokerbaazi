@@ -16,7 +16,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }

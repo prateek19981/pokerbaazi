@@ -189,6 +189,7 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
 
 }
 
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export const trackEventCleverTap = async(eventName, userName, userId) => {
   const deviceParams = await getCommonParams()
   const timeStamp = Date.now()
@@ -234,7 +235,6 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
     campaign: campaign,
   }
   const controlParams = {
-    // eslint-disable-next-line @typescript-eslint/camelcase
     $desktop_url: desktopUrl
   }
   // generateShortUrl is defined as void but it is returning URL object

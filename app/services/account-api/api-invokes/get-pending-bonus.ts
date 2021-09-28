@@ -36,7 +36,8 @@ export class GetPendingBonus implements BaseApiHandler {
           tourneyStartDate: tourney.expiry_date
         })) || [],
         releaseDocument: bonusItem.release_document || '',
-        aadharDigilockerUrl: bonusItem.digilocker_url || ''
+        aadharDigilockerUrl: bonusItem.digilocker_url || '',
+        releaseMessage: bonusItem.release_message || ''
       }
     })
     return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount }

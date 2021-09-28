@@ -13,9 +13,8 @@ import { config } from '@config'
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
 import { styles } from './cashier-add-cash.styles'
-import { BonusReleaseDocType, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 
-export interface CashierMain {}
+export interface CashierMainProps {}
 
 const screenId = 'CashierMain'
 
@@ -77,7 +76,7 @@ const getTitle = (bonusType) => {
   }
 }
 
-export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
+export const CashierMain: React.FunctionComponent<CashierMainProps> = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
@@ -221,22 +220,44 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     navigation.navigate('CashierAddCash')
   }
 
-  const onPendingBonusInfoIconPress = (bonusType) => {
+  const getBonusText = (bonusType) => {
     switch (bonusType) {
       case 'ftd':
-        openDialog('accountApi.ftdHeader', 'accountApi.ftdMessage')
-        break
+        return { header: 'accountApi.ftdHeader', message: 'accountApi.ftdMessage' }
       case 'signup':
-        openDialog('accountApi.signupHeader', 'accountApi.signupMessage')
-        break
+        return { header: 'accountApi.signupHeader', message: 'accountApi.signupMessage' }
       case 'voucher':
-        openDialog('accountApi.voucherHeader', 'accountApi.voucherMessage')
-        break
+        return { header: 'accountApi.voucherHeader', message: 'accountApi.voucherMessage' }
+      default: return { header: '', message: '' }
     }
   }
+
+  const onPendingBonusInfoIconPress = (bonusType) => {
+    const { header, message } = getBonusText(bonusType)
+    if (header && message) {
+      openDialog(header, message)
+    }
+  }
+
   const onBonusItemClaimPress = (bonusItem) => {
-    const { releaseDocument, aadharDigilockerUrl } = bonusItem
-    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType } = bonusItem
+    if (releaseMessage) {
+      const { header } = getBonusText(bonusType)
+      if (header) {
+        store.ToasterStore.showDialog({
+          id: screenId,
+          status: DIALOG_STATE.REQUESTED,
+          header: translate(header),
+          message: releaseMessage,
+          note: null,
+          buttons: []
+        }, {
+          translate: false
+        })
+      }
+    } else {
+      navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    }
   }
 
   const RightHeaderComponent = () => (
@@ -322,7 +343,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const CommissionBalanceSection = () => {
-    return !commission || commission <= 0 ? null : (
+    return !commission || commission <= 0
+      ? null
+      : (
       <>
         <CardView style={styles.CardViewCommission}>
           <View style={styles.CardViewContentContainer}>
@@ -364,7 +387,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           {/* </View> */}
         </CardView>
       </>
-    )
+        )
   }
 
   const OtherBalanceSection = () => {

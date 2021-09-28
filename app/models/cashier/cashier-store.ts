@@ -34,7 +34,9 @@ export const CashierModel = types
     pendingBonuses: [],
     totalBonusAmount: 0,
     releaseDocument: '',
+    bonusType: '',
     aadharDigilockerUrl: '',
+    bonusModalData: {}
   }))
   .actions(self => ({
     updateCashierDetails: balances => {
@@ -54,17 +56,19 @@ export const CashierModel = types
       self.signUpBonusAmount = amount
     },
 
-    setRedeemBonusModal: (value: boolean, releaseDocument?: string, aadharDigilockerUrl?: string) => {
+    setRedeemBonusModal: (value: boolean, bonusType: string, releaseDocument?: string, aadharDigilockerUrl?: string) => {
       self.showRedeemBonusModal = value
       self.releaseDocument = releaseDocument
+      self.bonusType = bonusType
       self.aadharDigilockerUrl = aadharDigilockerUrl
     },
 
-    setShowBonusModal: (value: boolean, releaseDocument?: string, aadharDigilockerUrl?: string) => {
+    setShowBonusModal: (value: boolean, bonusModalData?: any) => {
       if (self.showBonusModal !== value) {
         self.showBonusModal = value && !self.neverShowBonusModal
-        self.releaseDocument = releaseDocument
-        self.aadharDigilockerUrl = aadharDigilockerUrl
+      }
+      if (value) {
+        self.bonusModalData = bonusModalData
       }
     },
 
@@ -138,10 +142,10 @@ export const CashierModel = types
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          const { releaseDocument = '', aadharDigilockerUrl } =
+          const signupBonusInfo =
             (self.pendingBonuses.filter(bonusItem => bonusItem.bonusType === 'signup') || [])[0] || {}
           isInit &&
-            self.setShowBonusModal(msg.showBonusModal || false, releaseDocument || '', aadharDigilockerUrl || '')
+            self.setShowBonusModal(msg.showBonusModal || false, { ...signupBonusInfo, bonusAmount: msg.signUpBonusAmount || 0 })
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)

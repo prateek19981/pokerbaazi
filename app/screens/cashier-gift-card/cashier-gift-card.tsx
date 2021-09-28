@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
+import { BonusType } from '@constants'
 
 const screenId = 'CashierGiftCard'
 
@@ -25,7 +26,7 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
     redeemCardErrorMsg,
     reset
   } = store.RedeemGiftCardStore
-  const { setRedeemBonusModal, setRedeemBonusAmount } = store.CashierStore
+  const { setShowBonusModal } = store.CashierStore
   const [cardNo, setCardNo] = useState('')
   const navigation = useNavigation()
   useEffect(() => {
@@ -36,8 +37,11 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
           status: 'success',
         })
       } else {
-        setRedeemBonusAmount(redeemedGiftCard?.bonusAmount)
-        setRedeemBonusModal(true, redeemedGiftCard?.releaseDocument, redeemedGiftCard?.aadharDigilockerUrl)
+        setShowBonusModal(true, {
+          ...redeemedGiftCard,
+          bonusAmount: redeemedGiftCard?.bonusAmount || 0,
+          bonusType: BonusType.VOUCHER
+        })
       }
     }
     if (redeemCardErrorMsg) {

@@ -48,6 +48,16 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
 
   useFocusEffect(
     useCallback(() => {
+      trackEventCleverTap(
+        translate('trackingEventNames.rafInviteAndEarn'),
+        store.AuthStore.userNickname,
+        store.AuthStore.userId,
+      )
+    }, []),
+  )
+
+  useFocusEffect(
+    useCallback(() => {
       if (activeTab === 'ReferAndEarn') {
         timerRef.current = setTimeout(() => {
           trackEventCleverTap(
@@ -150,6 +160,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
       Sentry.log(`Share my app using refer and earn button: ${error}`)
     }
   }
+
   const tabs = {
     ReferAndEarn: {
       name: 'ReferAndEarn',

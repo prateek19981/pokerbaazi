@@ -39,7 +39,8 @@ export class GetPaymentStatus implements BaseApiHandler {
       rcb: data.deposit_code_offers?.rcb || '',
       bonusStatus: data.bonus_status || '',
       releaseDocument: data.release_document || '',
-      aadharDigilockerUrl: data.digilocker_url || ''
+      aadharDigilockerUrl: data.digilocker_url || '',
+      releaseMessage: data.release_message || '',
     }
   }
 }

@@ -13,28 +13,52 @@ import { Button, CheckBox } from '../rn-elements'
 import { styles } from './bonus-modal.styles'
 import { translate } from '@translate'
 import { BonusReleaseDocType, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
+import { BonusType, DIALOG_STATE } from '@constants'
 
 export const BonusModal: FunctionComponent = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
 
-  const { showBonusModal, neverShowBonusModal, signUpBonusAmount, showRedeemBonusModal, releaseDocument } = store.CashierStore
+  const { showBonusModal, neverShowBonusModal, bonusModalData } = store.CashierStore
+  const { releaseDocument, bonusAmount, bonusType } = bonusModalData || {}
   const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
   const closeBannerModal = useRef(() => {
-    if (store.CashierStore.showRedeemBonusModal) {
-      store.CashierStore.setRedeemBonusModal(false, store.CashierStore.releaseDocument)
-    } else {
-      store.CashierStore.setShowBonusModal(false, store.CashierStore.releaseDocument)
-    }
+    store.CashierStore.setShowBonusModal(false)
     trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
+  const getBonusText = useRef((bonusType) => {
+    switch (bonusType) {
+      case BonusType.FTD:
+        return { header: 'accountApi.ftdHeader', message: 'accountApi.ftdMessage' }
+      case BonusType.SIGN_UP:
+        return { header: 'accountApi.signupHeader', message: 'accountApi.signupMessage' }
+      case BonusType.VOUCHER:
+        return { header: 'accountApi.voucherHeader', message: 'accountApi.voucherMessage' }
+      default: return { header: '', message: '' }
+    }
+  }).current
+
   const onButtonPress = useRef(() => {
-    const releaseDocument = store.CashierStore.releaseDocument
-    const aadharDigilockerUrl = store.CashierStore.aadharDigilockerUrl
+    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType } = store.CashierStore.bonusModalData
     closeBannerModal()
-    navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    if (releaseMessage) {
+      const { header } = getBonusText(bonusType)
+      if (header) {
+        store.ToasterStore.showDialog({
+          status: DIALOG_STATE.REQUESTED,
+          header: translate(header),
+          message: releaseMessage,
+          note: null,
+          buttons: []
+        }, {
+          translate: false
+        })
+      }
+    } else {
+      navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+    }
     trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
@@ -45,7 +69,7 @@ export const BonusModal: FunctionComponent = observer(() => {
       showHeader={false}
       animationOffset={-350}
       containerStyle={styles.Modal}
-      isVisible={showBonusModal || showRedeemBonusModal}
+      isVisible={showBonusModal}
     >
       <View style={styles.Container}>
         <View style={styles.DragButton}/>
@@ -55,15 +79,15 @@ export const BonusModal: FunctionComponent = observer(() => {
 
             <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', bonusReleaseDocType)}
               <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
-              {translate('bonusModal.bonus').replace('__BONUS__', signUpBonusAmount)}
+              {translate('bonusModal.bonus').replace('__BONUS__', bonusAmount)}
             </Text>
 
             <Text style={styles.DescriptionText}>
-              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', signUpBonusAmount)}</Text>
+              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', bonusAmount)}</Text>
               {translate('bonusModal.willBeCredited').replace('__DOC__', bonusReleaseDocType)}
             </Text>
 
-            {!showRedeemBonusModal && (
+            {(bonusType === BonusType.SIGN_UP) && (
               <CheckBox
                 checked={neverShowBonusModal}
                 title={translate('bonusModal.neverShow')}
