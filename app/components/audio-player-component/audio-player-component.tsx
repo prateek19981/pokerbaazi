@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { useEffect, useImperativeHandle, useRef } from 'react'
 import { Easing, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,10 +12,10 @@ import { CustomImage } from '../custom-image'
 
 import { styles } from './audio-player-component.style'
 
-interface NpsMusicPlaceholderProps {
+interface MusicPlaceholderProps {
   playerType?: "mini" | 'large' | 'hidden'
   audio?: SoundType
-  loops?: number,
+  loops?: number
   tag?: string
   isMainPlayer?: boolean
   onPress?: () => void
@@ -25,14 +25,15 @@ let audioManager = null
 let audioAdapter = null
 let currentAudio = null
 
-export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props:NpsMusicPlaceholderProps, ref) => {
+export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
+
   const { title, isPlaying, forcePause, stop, totalDuration, currentTime } = store.AudioPlayerStore
-  const { isSpecialAnthemEnabled } = store.AppStaticConfigStore
   const isAppMinimized = store.isAppMinimized
+  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const isHidden = playerType === 'hidden'
   const isMiniPlayer = playerType === 'mini'
@@ -111,7 +112,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useEffect(() => {
     (async() => {
-      if (audio && audio !== currentAudio && isSpecialAnthemEnabled) {
+      if (audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) {
         currentAudio = audio
         await loadAudio()
       }
@@ -131,6 +132,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     if (isMainPlayer) {
       store.AudioPlayerStore.setPlaying(true)
     }
+
     return () => {
       removeProgressListener()
       if (isMainPlayer) {
@@ -143,7 +145,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 
-  if (isHidden || !isSpecialAnthemEnabled) {
+  if (isHidden || !specialThemeAnthemConfig?.enabled) {
     return null
   } else if (isMiniPlayer) {
     return (
