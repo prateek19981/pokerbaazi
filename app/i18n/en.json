@@ -687,5 +687,8 @@
     "live": "LIVE",
     "thankYou": "Thank You for Watching",
     "next": "NEXT"
+  },
+  "mediaPlayer": {
+    "audio": "endBossAnthem"
   }
 }

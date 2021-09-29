@@ -3,7 +3,17 @@ import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacit
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Carousel, CustomImage, HeaderAddCashButton, IconHeader, Pagination, ScreenHeader, TinyCarousel, } from '@components'
+import {
+  AudioPlayerComponent,
+  CardView,
+  Carousel,
+  CustomImage,
+  HeaderAddCashButton,
+  IconHeader,
+  Pagination,
+  ScreenHeader,
+  TinyCarousel,
+} from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -217,7 +227,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       }
     </View>
   )
-  const getCenterComponent = () => null
+  const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
 
   const paymentNudge = () => {
     return (

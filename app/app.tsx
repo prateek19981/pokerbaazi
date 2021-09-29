@@ -4,7 +4,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
@@ -26,6 +26,7 @@ import { Sentry, CleverTap } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import '@translate'
+import { translate } from '@translate'
 
 ReactScreens.enableScreens()
 
@@ -291,6 +292,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             <Toaster />
             <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
             <ScreenshotShareModal ref={screenshotShareModalRef} />
+            <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
           </CustomSafeAreaAssets.SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>

@@ -18,6 +18,7 @@ export const sounds = {
   turn: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
   river: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
   raiseBar: { file: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
+  endBossAnthem: { file: require('../screens/lobby-home/sounds/endboss-theme.mp3'), title: 'End Boss', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
