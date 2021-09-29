@@ -38,7 +38,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
-  const tests = useGameTests(table, points, modals)
+  const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
 
   const handleHandHistory = useCallback(() => {
     handHistory.current && handHistory.current.show(gameState)
