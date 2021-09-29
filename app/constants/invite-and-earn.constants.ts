@@ -36,7 +36,8 @@ export const FRIENDS_INVITED_FILTERS = [
 ]
 
 export const FRIENDS_INVITED_NUDGE_MESSAGE = {
-  'Pan Verification': translate('accountApi.panNudgeMsg'),
+  'kyc': translate('accountApi.panNudgeMsg'),
+  'aadhaar': translate('accountApi.aadhaarNudgeMsg'),
   'Coin Slab 1': translate('accountApi.slabOneNudgeMsg'),
   'Coin Slab 2': translate('accountApi.slabTwoNudgeMsg'),
   'Coin Slab 3': translate('accountApi.slabThreeNudgeMsg'),

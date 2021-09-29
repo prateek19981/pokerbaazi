@@ -45,7 +45,7 @@ const StageIndicators: React.FunctionComponent<StageIndicatorProps> = observer(p
           </View>
         ) : (
           <View style={styles.AlignItemCenter}>
-            <View style={styles[PAN_STATUS[i.status]]} />
+            <View style={[styles.StageReachedIndicator, styles[PAN_STATUS[i.status]]]} />
             <View style={[styles.LineIndicator, styles[PAN_STATUS[i.status]]]} />
           </View>
         )}

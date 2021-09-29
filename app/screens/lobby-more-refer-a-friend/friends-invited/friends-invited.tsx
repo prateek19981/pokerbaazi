@@ -104,7 +104,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       const title =
         typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
       const referrerName = store.AuthStore.userNickname
-      
+
       await Share.share({
         message: FRIENDS_INVITED_NUDGE_MESSAGE[title]
           .replace('__REFERRED_NAME__', referredName)
