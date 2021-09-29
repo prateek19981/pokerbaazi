@@ -97,7 +97,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     }
   }
 
-  const saveQuestionResponseHandler = (answers: object) => {
+  const saveQuestionResponseHandler = (answers) => {
     store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
   }
 

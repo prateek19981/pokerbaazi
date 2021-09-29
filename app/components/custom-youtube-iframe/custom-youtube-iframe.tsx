@@ -12,6 +12,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   const webViewConfig : WebViewProps = {
     renderToHardwareTextureAndroid: true,
     androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
+    startInLoadingState: true
   }
 
   const { onChangeStateCustom, onVideoProgress, ...rest } = props
@@ -30,7 +31,9 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   useEffect(() => {
-    removeVideoProgressListener()
+    if (props.videoId) {
+      removeVideoProgressListener()
+    }
   }, [props.videoId])
 
   const onStateChange = async (state) => {

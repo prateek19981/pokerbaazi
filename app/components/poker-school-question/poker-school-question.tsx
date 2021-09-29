@@ -187,54 +187,51 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
 
   return (
     <View style={styles.Container}>
-      <View style={styles.ContentContainer}>
-        <View style={styles.QuestionHeader}>
-          <View style={styles.QuestionNumberContainer}>
-            <Text style={styles.QuestionNumberText}>Question {questionNumber}/</Text>
-            <Text style={styles.TotalQuestionsText}>{totalQuestions}</Text>
-          </View>
-          {!userRecordedAnswers[currentQuestion.questionId] ? <Icon name={'header-cross'}
-            size={18}
-            color={colors.palette.grey65}
-            onPress={() => navigation.goBack()} /> : null}
+      <View style={styles.QuestionHeader}>
+        <View style={styles.QuestionNumberContainer}>
+          <Text style={styles.QuestionNumberText}>Question {questionNumber}/</Text>
+          <Text style={styles.TotalQuestionsText}>{totalQuestions}</Text>
         </View>
-        <View style={styles.QuestionTextContainer}>
-          <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
-        </View>
-        <View style={styles.ImageContainer}>
-          {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
-            : currentQuestion.videoId ? <CustomYoutubeIframe
-              play={false}
-              videoId={currentQuestion.videoId}
-            /> : null }
-        </View>
-        <View style={styles.OptionsContainer}>
-          {/* Options */}
-          {renderOptions(currentQuestion.options)}
-        </View>
-        {(isShowSolution && currentQuestion.solution) ? (<View style={styles.SolutionContainer}>
-          <Text style={styles.SolutionHeading}>Solution</Text>
-          <Text style={styles.SolutionText}>{currentQuestion.solution}</Text>
-        </View>) : null}
-        <View style={styles.BottomButtons}>
-          <Button
-            type='solid'
-            icon={<Icon name={'poker-school-arrow-icon'} size={22} color={colors.palette.grey65} />}
-            containerStyle={styles.BackButtonContainer}
-            buttonStyle={styles.BackButton}
-            onPress={prevButtonHandler}
-          />
-          <Button
-            title={getButtonTitle()}
-            type='solid'
-            containerStyle={styles.ButtonContainer}
-            buttonStyle={[styles.Button, getButtonTheme()]}
-            titleStyle={[styles.ButtonText, { color: isEmpty(userAnswers) && isEmpty(correctOptions) ? colors.palette.blue04 : colors.palette.white }]}
-            onPress={submitHandler.bind(null, getButtonTitle())}
-            disabled={currentQuestion.isMandatory && isEmpty(userAnswers)}
-            disabledStyle={styles.ButtonDisabled}
-          />
-        </View>
+        {!userRecordedAnswers[currentQuestion.questionId] ? <Icon name={'header-cross'}
+          size={18}
+          color={colors.palette.grey65}
+          onPress={() => navigation.goBack()} /> : null}
+      </View>
+      <View style={styles.QuestionTextContainer}>
+        <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
+      </View>
+      <View style={styles.ImageContainer}>
+        {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
+          : currentQuestion.videoId ? <CustomYoutubeIframe
+            videoId={currentQuestion.videoId}
+          /> : null}
+      </View>
+      <View style={styles.OptionsContainer}>
+        {/* Options */}
+        {renderOptions(currentQuestion.options)}
+      </View>
+      {(isShowSolution && currentQuestion.solution) ? (<View style={styles.SolutionContainer}>
+        <Text style={styles.SolutionHeading}>Solution</Text>
+        <Text style={styles.SolutionText}>{currentQuestion.solution}</Text>
+      </View>) : null}
+      <View style={styles.BottomButtons}>
+        <Button
+          type='solid'
+          icon={<Icon name={'poker-school-arrow-icon'} size={22} color={colors.palette.grey65} />}
+          containerStyle={styles.BackButtonContainer}
+          buttonStyle={styles.BackButton}
+          onPress={prevButtonHandler}
+        />
+        <Button
+          title={getButtonTitle()}
+          type='solid'
+          containerStyle={styles.ButtonContainer}
+          buttonStyle={[styles.Button, getButtonTheme()]}
+          titleStyle={[styles.ButtonText, { color: isEmpty(userAnswers) && isEmpty(correctOptions) ? colors.palette.blue04 : colors.palette.white }]}
+          onPress={submitHandler.bind(null, getButtonTitle())}
+          disabled={currentQuestion.isMandatory && isEmpty(userAnswers)}
+          disabledStyle={styles.ButtonDisabled}
+        />
       </View>
     </View>
   )

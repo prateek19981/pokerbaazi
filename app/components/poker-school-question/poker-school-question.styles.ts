@@ -4,12 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white
-  } as ViewStyle,
-
-  ContentContainer: {
-    flex: 1,
-    paddingHorizontal: 22
+    paddingHorizontal: 22,
   } as ViewStyle,
 
   QuestionHeader: {
@@ -20,13 +15,13 @@ export const styles = StyleSheet.create({
 
   QuestionNumberContainer: {
     flexDirection: 'row',
-    paddingRight: 10,
   } as ViewStyle,
 
   QuestionNumberText: {
     fontFamily: fonts.regular,
     fontWeight: '600',
     fontSize: 14,
+    lineHeight: 16,
     color: colors.palette.grey65
   } as TextStyle,
 
@@ -34,8 +29,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontWeight: '400',
     fontSize: 12,
-    lineHeight: 18,
-    color: colors.palette.grey65
+    lineHeight: 16,
+    color: colors.palette.grey65,
+    alignContent: 'flex-end'
   } as TextStyle,
 
   QuestionTextContainer: {

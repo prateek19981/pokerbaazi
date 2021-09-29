@@ -29,7 +29,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
-  const playerRef = useRef<YoutubeIframeRef[]>([])
 
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
@@ -82,7 +81,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
                   <View style={styles.IframeContainer}>
                     <CustomYoutubeIframe
                       videoId={item.videoId}
-                      ref={playerRef[index]}
                       onChangeStateCustom={(event) => onChange(event, index)}
                       play={index === playing}
                     />
