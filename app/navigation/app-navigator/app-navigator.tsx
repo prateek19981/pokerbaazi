@@ -495,6 +495,6 @@ const DebugTabsNavigator = (props) => {
   )
 }
 
-export const RootNavigator = Device.isDebug
+export const RootNavigator = !Device.isDebug
   ? DebugTabsNavigator
   : MainStackNavigator

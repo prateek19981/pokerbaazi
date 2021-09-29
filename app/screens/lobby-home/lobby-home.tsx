@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View, NativeModules } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -22,7 +22,6 @@ import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
-import { CleverTap, Sentry } from '@services'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -98,30 +97,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
+      if (Device.isAndroid) {
+        NativeModules.CTNotification.readOnceAsync(data => {
+          if (data) {
+            const item = JSON.parse(data.data)
+            deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+          }
+        })
+      }
+
       if (iosNotification) {
         deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
         Storage.remove('IOS_NOTIFICATION', false)
       }
-
-      CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
-        try {
-          if (event?.data) {
-            const item = JSON.parse(event.data)
-            if (item) {
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
-            }
-            if (Device.isIOS) {
-              Sentry.log(`IOS ClevertapNotification : ${event.data}`)
-            }
-          }
-        } catch (e) {
-          console.log('Error CleverTapPushNotificationClicked', e)
-        }
-      })
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
-      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
     }
   }, [])
 
