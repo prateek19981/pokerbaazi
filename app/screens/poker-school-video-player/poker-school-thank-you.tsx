@@ -71,7 +71,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <ScreenHeader
         containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
@@ -116,6 +116,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
               ) : nextItem?.type === 'quiz' ? (
                 <PokerSchoolQuizCard
                   title={nextItem.quizTitle}
+                  containerStyle={styles.QuizTile}
                   question={nextItem.questionCount}
                   quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
                   onPress={() => quizNavigationHandler(nextItem.id)}
@@ -125,9 +126,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
           </>
         )}
         {homeScreenBanners.length ? (
-          <View style={styles.PromotionContainer}>
-            <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
-          </View>
+            <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
         ) : null}
       </View>
     </View>

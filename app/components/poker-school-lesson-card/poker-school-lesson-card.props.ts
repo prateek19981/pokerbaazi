@@ -8,4 +8,5 @@ export interface PokerSchoolLessonCardProps {
   lessonNumber?: string,
   duration?: string,
   videoStatus?: boolean,
+  containerStyle?: StyleProp<ViewStyle>
 }

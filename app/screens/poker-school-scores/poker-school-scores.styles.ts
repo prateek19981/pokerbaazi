@@ -186,9 +186,9 @@ export const styles = StyleSheet.create({
     lineHeight: 20
   } as TextStyle,
 
-  PromotionalCardContainer: {
-    marginHorizontal: 18,
+  PromotionalCard: {
+    marginHorizontal: 17.5,
     marginTop: 24,
-    marginBottom: 36
+    marginBottom: 29
   } as ViewStyle,
 })

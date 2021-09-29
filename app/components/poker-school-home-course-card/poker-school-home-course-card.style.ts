@@ -3,14 +3,22 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  MH: { marginHorizontal: 6, flex: 1 },
   Container: {
+    flex: 1,
+    marginHorizontal: 6,
+  } as ViewStyle,
+
+  InnerContainer: {
     flex: 1,
     width: 268,
     backgroundColor: colors.palette.greyEBF,
     alignContent: 'center',
     borderRadius: 4,
     padding: 12,
+  } as ViewStyle,
+
+  ProficiencyContainer: {
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   ProficiencyTag: {
@@ -31,10 +39,6 @@ export const styles = StyleSheet.create({
     borderRadius: 2,
     color: colors.palette.grey41,
   } as TextStyle,
-
-  FD: { flexDirection: 'row' },
-
-  FX: { flex: 1 },
 
   Title: {
     fontWeight: '500',

@@ -11,6 +11,15 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  ImageContainer: {
+    height: 85,
+    width: 85,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   Thumbnail: {
     height: '100%',
     width: '100%',
@@ -38,15 +47,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black41,
     marginTop: 12,
   } as TextStyle,
-
-  ImageContainer: {
-    height: 85,
-    width: 85,
-    borderRadius: 4,
-    overflow: 'hidden',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
 
   PlayIcon: {
     position: 'absolute',

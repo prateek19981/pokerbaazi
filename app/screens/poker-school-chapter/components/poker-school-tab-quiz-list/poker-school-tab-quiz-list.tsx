@@ -51,7 +51,7 @@ export const PokerSchoolTabQuizList: React.FunctionComponent<PokerSchoolTabQuizL
                   quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
                   onPress={() => quizNavigationHandler(item.id)}
                   question={item.questionCount}
-                  tileStyle={styles.tile}
+                  containerStyle={styles.QuizTile}
                 />
               )
             })

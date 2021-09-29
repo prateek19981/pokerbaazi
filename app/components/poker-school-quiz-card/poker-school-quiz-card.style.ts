@@ -2,19 +2,12 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  QuizContainer: {
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    paddingLeft: 13.1,
-    paddingRight: 10.6,
-    paddingVertical: 12.74,
-    borderRadius: 10,
-    margin: 2,
+  Container: {
+    paddingHorizontal: 13,
+    paddingVertical: 13,
+    borderWidth: 1,
+    borderColor: colors.palette.black02
+    // margin: 2,
   } as ViewStyle,
 
   InnerContainer: {
@@ -23,9 +16,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   } as ViewStyle,
 
+  ImageContainer: {
+    height: 85,
+    width: 85,
+  } as ViewStyle,
+
   Image: {
-    height: 83.52,
-    width: 83.52,
+    height: '100%',
+    width: '100%',
   } as ImageStyle,
 
   DetailContainer: {

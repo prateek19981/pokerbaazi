@@ -83,7 +83,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
               )
             })}
             {homeScreenBanners.length
-              ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
+              ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
           </ScrollView>
         </> : <View style={styles.EmptyStateMessage}>
           {listEmptyComponent()}

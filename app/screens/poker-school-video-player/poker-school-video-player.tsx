@@ -8,7 +8,9 @@ import {
   CustomYoutubeIframe,
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
-  PokerSchoolPromotionalCard, PokerSchoolBottomListModal, LoadProgress,
+  PokerSchoolPromotionalCard,
+  PokerSchoolBottomListModal,
+  LoadProgress,
 } from '@components'
 
 import { colors } from '@theme'
@@ -130,7 +132,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -141,7 +143,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       {
         isLoading
           ? <LoadProgress visible={true} />
-          : <><View style={styles.FX}>
+          : <><View style={styles.InnerContainer}>
             <View style={styles.VideoContainer}>
               <CustomYoutubeIframe
                 videoId={currentItem.videoId}
@@ -149,7 +151,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 onChangeStateCustom = {onChangeStateCustom}
               />
             </View>
-            <ScrollView style={styles.Scroll}>
+            <ScrollView style={styles.ContentContainer}>
               <Text numberOfLines={3}
                 style={styles.Title}>{currentItem.title}</Text>
               <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
@@ -171,7 +173,9 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                   <Text style={styles.PostVideoHeader}>
                     {translate('pokerSchoolStatic.postVideoQuiz')}
                   </Text>
-                  <PokerSchoolQuizCard title={nextItem.quizTitle}
+                  <PokerSchoolQuizCard
+                    title={nextItem.quizTitle}
+                    containerStyle={styles.QuizTile}
                     question={nextItem.questionCount}
                     quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
                     onPress={() => quizNavigationHandler(nextItem.id)}
@@ -179,10 +183,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 : null}
 
               {homeScreenBanners.length
-                ? <View style={styles.PromotionCard}>
-                  <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
-                </View>
-                : null}
+                ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
           </View>
           <PokerSchoolBottomTile

@@ -170,7 +170,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   : null
               }
               {homeScreenBanners.length
-                ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
+                ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
             </ScrollView>
           </View> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

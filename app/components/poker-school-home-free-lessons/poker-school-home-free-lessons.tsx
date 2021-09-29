@@ -18,30 +18,27 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
     audience,
     duration,
     title,
-    style,
   } = props
 
   return (
-    <View style={style}>
-      <TouchableOpacity style={styles.MH} onPress={lesson} activeOpacity={0.6}>
-        <View style={styles.ImageContainer}>
-          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'}/>
-          <Icon name='play'
-            size={18}
-            color={colors.palette.white}
-            style={styles.PlayIcon}
-          />
+    <TouchableOpacity style={styles.Container} onPress={lesson} activeOpacity={0.6}>
+      <View style={styles.ImageContainer}>
+        <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
+        <Icon name='play'
+          size={18}
+          color={colors.palette.white}
+          style={styles.PlayIcon}
+        />
+      </View>
+      <View style={styles.DetailContainer}>
+        <View style={styles.TagContainer}>
+          <Text style={styles.Tag}>{gameType}</Text>
+          <Text style={styles.Tag}>{audience}</Text>
         </View>
-        <View style={styles.DetailContainer}>
-          <View style={styles.TagContainer}>
-            <Text style={styles.Tag}>{gameType}</Text>
-            <Text style={styles.Tag}>{audience}</Text>
-          </View>
-          <Text style={styles.Duration}>{duration}</Text>
-        </View>
-        <Text numberOfLines={2}
-          style={styles.Title}>{title}</Text>
-      </TouchableOpacity>
-    </View>
+        <Text style={styles.Duration}>{duration}</Text>
+      </View>
+      <Text numberOfLines={2}
+        style={styles.Title}>{title}</Text>
+    </TouchableOpacity>
   )
 })

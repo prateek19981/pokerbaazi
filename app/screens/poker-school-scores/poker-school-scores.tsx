@@ -170,9 +170,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           disabled={!userQuizzesResponses[currentItemIdRef.currentItemId]?.status || (userQuizzesResponses[currentItemIdRef.currentItemId]?.status !== 'completed')}
         />
       </View>
-      {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler} />
-      </View> : null}
+      {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler} /> : null}
     </ScrollView>
     <PokerSchoolBottomListModal
       list={activeList}

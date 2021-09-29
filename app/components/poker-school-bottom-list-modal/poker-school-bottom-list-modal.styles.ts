@@ -9,13 +9,11 @@ export const styles = StyleSheet.create({
 
   Container: {
     justifyContent: 'flex-end',
-    bottom: 0
   } as ViewStyle,
 
   PlaylistModal: {
     height: Device.screenHeight - Device.verticalScale(211),
     backgroundColor: colors.palette.white,
-    bottom: 0,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -24,4 +22,21 @@ export const styles = StyleSheet.create({
     width: 70
   } as ImageStyle,
 
+  ContentContainer: {
+    marginHorizontal: 25,
+  } as ViewStyle,
+
+  ListItemSeparator: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.grey4E4,
+  } as ViewStyle,
+
+  QuizTile: {
+    borderWidth: 0,
+    paddingHorizontal: 2
+  } as ViewStyle,
+
+  LessonCard: {
+    borderBottomWidth: 0
+  } as ViewStyle
 })

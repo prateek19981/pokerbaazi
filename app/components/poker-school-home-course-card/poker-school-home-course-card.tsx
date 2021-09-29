@@ -17,11 +17,10 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
   } = props
 
   return (
-    <TouchableOpacity style={styles.MH} onPress={onPress} activeOpacity={0.6}>
-      <View style={styles.Container}>
-        <View style={styles.FD}>
+    <TouchableOpacity style={styles.Container} onPress={onPress} activeOpacity={0.6}>
+      <View style={styles.InnerContainer}>
+        <View style={styles.ProficiencyContainer}>
           <Text style={styles.ProficiencyTag}>{proficiency}</Text>
-          <View style={styles.FX} />
         </View>
         <Text numberOfLines={2} style={styles.Title}>{title}</Text>
         <View style={styles.QuizCountContainer}>

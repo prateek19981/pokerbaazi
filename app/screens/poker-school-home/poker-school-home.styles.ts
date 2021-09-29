@@ -58,7 +58,6 @@ export const styles = StyleSheet.create({
 
   Container: {
     backgroundColor: colors.palette.white,
-    // paddingBottom: 10,
     flex: 1,
   } as ViewStyle,
 
@@ -181,21 +180,26 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BlankView: {
-    marginLeft: 18
+    marginLeft: 12
   } as ViewStyle,
 
   ListContentContainer: {
     paddingBottom: 10
   } as ViewStyle,
 
-  BannerContainer: {
+  ScrollView: {
+    marginHorizontal: 12
+  } as ViewStyle,
+
+  PromotionalCard: {
     marginHorizontal: 18,
     marginTop: 34,
     marginBottom: 29
   } as ViewStyle,
 
   QuizTile: {
-    marginRight: 12
+    marginHorizontal: 6,
+    borderRadius: 10
   } as ViewStyle
 
 })

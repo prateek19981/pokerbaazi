@@ -120,15 +120,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return (
       <>
         <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={styles.BlankView} />
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {
             homeScreenQuizzes.map((quizzes) =>
               <PokerSchoolQuizCard title={quizzes.quizTitle}
                 question={quizzes.questionCount}
                 quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
                 key={quizzes.quizId}
-                tileStyle={styles.QuizTile}
+                containerStyle={styles.QuizTile}
                 onPress={() => quizNavigationHandler(quizzes.quizId, homeScreenQuizzes)}
               />,
             )
@@ -146,8 +145,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           persistentScrollbar={true}
-          focusable={true}>
-          <View style={styles.BlankView} />
+          focusable={true}
+          style={styles.ScrollView}
+        >
           {
             homeScreenCourses.map((course) => {
               return course.videoCount !== 0 &&
@@ -172,8 +172,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return (
       <>
         <HeaderSection title={'Free Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={styles.BlankView} />
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {homeScreenFreeLessons.map((lesson) =>
             <PokerSchoolHomeFreeLessons
               key={lesson.lessonId}
@@ -193,9 +192,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const BannerHome = () => {
     return (
-      <View style={styles.BannerContainer}>
-        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
-      </View>
+        <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
     )
   }
 

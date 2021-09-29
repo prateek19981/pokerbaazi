@@ -25,12 +25,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Tile: {
-    marginVertical: 6
+    marginVertical: 6,
+    borderRadius: 10
   } as ViewStyle,
 
-  PromotionalCardContainer: {
+  PromotionalCard: {
     marginTop: 14,
-    marginBottom: 36
+    marginBottom: 29
   } as ViewStyle,
 
   EmptyStateMessage: {

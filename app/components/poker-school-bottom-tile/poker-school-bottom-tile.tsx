@@ -11,12 +11,11 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
 
   const { onPress, item } = props
 
-  return <View>
-    <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
+  return <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
       <View style={styles.ContentContainer}>
-        {item.type === 'quiz' ? (<><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} />
-          <Text style={styles.Title} ellipsizeMode={'tail'}>{item.quizTitle}</Text></>) : (<><CustomImage source={{ uri: item.thumbnail }}
-          style={styles.BottomTileThumbnail} />
+        {item.type === 'quiz' ? (<><View style={styles.BottomTileThumbnail}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'} /></View>
+          <Text style={styles.Title} ellipsizeMode={'tail'}>{item.quizTitle}</Text></>) : (<><View style={styles.BottomTileThumbnail}><CustomImage source={{ uri: item.thumbnail }}
+            style={styles.Image} resizeMode={'stretch'}/></View>
         <View style={styles.BottomTileTextContainer}>
           <Text numberOfLines={2} style={styles.BottomTileTitle}>
           Next: {item.title}
@@ -29,5 +28,4 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
       </View>
       <Icon name={'table-arrow-down'} style={styles.ArrowIcon} />
     </TouchableOpacity>
-  </View>
 }

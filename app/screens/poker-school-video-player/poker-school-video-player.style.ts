@@ -1,9 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     flexGrow: 1,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
@@ -15,15 +14,15 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  FX: {
+  InnerContainer: {
     flex: 1,
-  },
+  } as ViewStyle,
 
   VideoContainer: {
     backgroundColor: colors.palette.black00
-  },
+  } as ViewStyle,
 
-  Scroll: {
+  ContentContainer: {
     flex: 1,
     paddingHorizontal: 17,
     marginTop: 22
@@ -54,7 +53,6 @@ export const styles = StyleSheet.create({
   ReadMore: {
     lineHeight: 20,
     fontSize: 12,
-    // marginTop: 12,
     color: colors.palette.blue28
   } as TextStyle,
 
@@ -66,93 +64,22 @@ export const styles = StyleSheet.create({
     marginBottom: 16
   } as TextStyle,
 
-  StickyBottomTile: {
-    alignItems: 'center',
-    backgroundColor: colors.palette.greyE1,
-    flexDirection: 'row',
-    width: Device.screenWidth,
-    bottom: 0,
-  } as ViewStyle,
-
-  PlaylistModal: {
-    height: Device.screenHeight - (Device.horizontalScale(211) + 50 + 21),
-    backgroundColor: colors.palette.white,
-    bottom: 0,
-  } as ViewStyle,
-
-  PlaylistModalContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    bottom: 0
-  } as ViewStyle,
-
   QuizTile: {
-    shadowOpacity: 0,
-    shadowRadius: 0,
-    elevation: 0,
-    paddingLeft: 0,
-    paddingRight: 0,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.grey4E4,
-  },
-
-  ModalStyle: { bottom: 0 },
-
-  BottomTileThumbnail: {
-    height: 70,
-    width: 70
+    borderRadius: 10
   } as ViewStyle,
 
-  BottomTileTextContainer: {
-    flex: 1,
-    paddingHorizontal: 18
+  PromotionalCard: {
+    marginHorizontal: 0.5,
+    marginVertical: 29,
   } as ViewStyle,
 
-  BottomTileTitle: {
-    fontSize: 10,
-    lineHeight: 12
-  } as TextStyle,
-
-  BottomTileDescription: {
-    fontSize: 14,
-    lineHeight: 16
-  } as TextStyle,
-
-  BottomTileIcon: {
-    marginRight: 20,
-    transform: [{ rotate: '-180deg' }]
-  } as ViewStyle,
-
-  TileListingScroll: {
-    paddingHorizontal: 25
-  } as ViewStyle,
-
-  PromotionCard: {
-    marginVertical: 34
-  } as ViewStyle,
-
-  ListHeaderContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginRight: 35,
-    marginLeft: 25,
-    marginBottom: 20,
-    marginTop: 31.5
-  } as ViewStyle,
-
-  ListHeading: {
-    color: colors.palette.grey41,
-    opacity: 0.5,
+  ThankYou: {
+    lineHeight: 21.6,
     fontWeight: '500',
-    fontSize: 12,
-    lineHeight: 20
+    fontSize: 18,
+    textAlign: 'center',
+    marginTop: 23.5
   } as TextStyle,
-
-  CrossIcon: {
-    opacity: 0.5
-  } as ViewStyle,
-
-  ThankYou: { lineHeight: 21.6, fontWeight: '500', fontSize: 18, textAlign: 'center', marginTop: 23.5 } as TextStyle,
 
   StarContainer: {
     flexDirection: 'row',
@@ -161,7 +88,9 @@ export const styles = StyleSheet.create({
     marginVertical: 21,
   } as ViewStyle,
 
-  IconStyle: { height: 25, width: 25 } as ViewStyle,
+  IconStyle: { height: 25,
+    width: 25
+  } as ViewStyle,
 
   NextHeading: {
     marginHorizontal: 25,
@@ -172,13 +101,8 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
   } as TextStyle,
 
-  NextItemContainer: { marginHorizontal: 22.5 },
-
-  PromotionContainer: {
-    marginHorizontal: 17.5,
-    marginVertical: 34,
+  NextItemContainer: {
+    marginHorizontal: 22.5
   } as ViewStyle,
-
-  WebView: { opacity: 0.99 }
 
 })

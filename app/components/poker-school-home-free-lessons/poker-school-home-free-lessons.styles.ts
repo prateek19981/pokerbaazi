@@ -2,9 +2,18 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  MH: {
+  Container: {
     marginHorizontal: 6,
   },
+
+  ImageContainer: {
+    height: 140,
+    width: 267,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 
   Thumbnail: {
     height: '100%',
@@ -58,15 +67,6 @@ export const styles = StyleSheet.create({
   TagContainer: {
     flexDirection: 'row',
   },
-
-  ImageContainer: {
-    height: 140,
-    width: 267,
-    borderRadius: 4,
-    overflow: 'hidden',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
 
   PlayIcon: {
     position: 'absolute',
