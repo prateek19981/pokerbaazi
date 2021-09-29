@@ -49,21 +49,16 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(props =
 
   useEffect(() => {
     (async () => {
-      setIsLoading(true)
-      await fetchReferralCode('ReferAndEarn')
-      setIsLoading(false)
-    })()
-  }, [])
-
-  useFocusEffect(
-    useCallback(() => {
       trackEventCleverTap(
         translate('trackingEventNames.rafInviteAndEarn'),
         store.AuthStore.userNickname,
         store.AuthStore.userId,
       )
-    }, []),
-  )
+      setIsLoading(true)
+      await fetchReferralCode('ReferAndEarn')
+      setIsLoading(false)
+    })()
+  }, [])
 
   useFocusEffect(
     useCallback(() => {

@@ -22,7 +22,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
-import { CleverTap } from '@services'
+import { CleverTap, Sentry } from '@services'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -109,6 +109,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             const item = JSON.parse(event.data)
             if (item) {
               deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+            }
+            if (Device.isIOS) {
+              Sentry.log(`IOS ClevertapNotification : ${event.data}`)
             }
           }
         } catch (e) {
