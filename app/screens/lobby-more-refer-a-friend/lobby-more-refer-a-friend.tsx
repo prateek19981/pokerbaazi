@@ -14,8 +14,7 @@ import { observer } from 'mobx-react-lite'
 import { ReferralProps } from './lobby-more-refer-a-friend.props'
 import { useNavigation } from '@react-navigation/native'
 
-export const Referral: React.FunctionComponent<ReferralProps> = observer((props) => {
-  console.log("RERENDERED")
+export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const store = useStores()
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
   const navigation = useNavigation()

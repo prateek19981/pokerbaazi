@@ -95,12 +95,12 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   }, [currentTime, totalDuration])
 
   useEffect(() => {
-    if (isPlaying && !forcePause && !isAppMinimized) {
+    if (isPlaying && !forcePause && !isAppMinimized && specialThemeAnthemConfig?.enabled) {
       playAudio()
     } else {
       pauseAudio()
     }
-  }, [isPlaying, forcePause, isAppMinimized])
+  }, [isPlaying, forcePause, isAppMinimized, specialThemeAnthemConfig?.enabled])
 
   useEffect(() => {
     if (isMiniPlayer && isPlaying && !forcePause) {
@@ -121,12 +121,12 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
 
   useEffect(() => {
     (async() => {
-      if (stop) {
+      if (stop || !specialThemeAnthemConfig?.enabled) {
         await stopAudio()
         store.AudioPlayerStore.setStop(false)
       }
     })()
-  }, [stop])
+  }, [stop, specialThemeAnthemConfig?.enabled])
 
   useEffect(() => {
     if (isMainPlayer) {
