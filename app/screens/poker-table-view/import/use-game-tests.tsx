@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
 
 })
 
-export const useGameTests = function(table: PokerTableView, points, modals) {
+export const useGameTests = (table: PokerTableView, points, blocks, modals, sharedComponents, tableIndex) => {
   const themeId = useRef(0)
 
   const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal') => {
@@ -77,11 +77,16 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
     table.c.fireAnimationEvent('table-update-theme', { tableThemeId: themeId.current })
   }
 
+  const testTabCards = () => {
+    sharedComponents.tabs.current.showTabCards(tableIndex, ['AS', '2H', '3D', '4C', '5S', '6H'])
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
     // testTourneyWinner('normal')
-    testTableThemes()
+    // testTableThemes()
+    testTabCards()
   }, [])
 
   const renderButtons = useCallback(() => {

@@ -35,7 +35,11 @@ export const styles = StyleSheet.create({
     fontSize: 30,
     includeFontPadding: false,
   },
-  separatorTxt: {
+  Seperator: {
+    width: 20, 
+    height: 60
+  },
+  SeparatorTxt: {
     backgroundColor: colors.palette.transparent,
     fontFamily: fonts.bold,
     color: colors.palette.white,

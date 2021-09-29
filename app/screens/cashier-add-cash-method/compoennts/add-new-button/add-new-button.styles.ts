@@ -57,5 +57,9 @@ export const styles = StyleSheet.create({
     height: 12,
     width: 37,
     marginRight: 10
-  } as ImageStyle
+  } as ImageStyle,
+
+  Flex: {
+    flex: 1
+  }
 })

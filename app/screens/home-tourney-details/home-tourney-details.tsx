@@ -260,7 +260,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   )
 
   const getCenterComponent = () => (
-    <View style={{ width: 270 }}>
+    <View style={styles.CenterComponent}>
       <Text
         numberOfLines={1}
         style={[styles.HeaderTitleText, tourney.tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}

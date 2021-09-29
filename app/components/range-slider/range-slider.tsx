@@ -466,7 +466,7 @@ export const RangeSlider = React.memo(
             }}
           >
             <TapGestureHandler enabled={!_disabled && type === 'value'} onHandlerStateChange={onTapGestureEvent}>
-              <Animated.View style={{ flex: 1 }}>
+              <Animated.View style={styles.Flex}>
                 <Animated.View
                   style={{
                     position: 'absolute',

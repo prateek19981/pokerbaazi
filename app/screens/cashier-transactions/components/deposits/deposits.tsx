@@ -50,7 +50,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer((
           <Text style={styles.RightText}>{moment(item.date).format('MMM D, yyyy hh:mmA')}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={{ }}>
+          <View>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
             <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
               <Text style={styles.LeftTextStatus}>{item.status}</Text>

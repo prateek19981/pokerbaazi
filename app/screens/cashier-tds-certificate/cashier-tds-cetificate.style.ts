@@ -189,5 +189,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.white
+  },
+
+  Flex: {
+    flex: 1
   }
 })

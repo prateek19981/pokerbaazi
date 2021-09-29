@@ -170,4 +170,8 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
   } as TextStyle,
+
+  H30: {
+    height: 30
+  }
 })

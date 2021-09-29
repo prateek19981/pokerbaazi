@@ -16,7 +16,7 @@ export const FilterButtonsMultple: React.FunctionComponent<FilterButtonsMultiple
   return (
     <View style={styles.ScrollViewContainer}>
       <ScrollView style={style} horizontal={true} overScrollMode={'always'} showsHorizontalScrollIndicator={false}>
-        <View style={{ width: 25 }}/>
+        <View style={styles.spacing}/>
         {filters.map((el, index) => {
           const titleColor = buttons[index].interpolate({
             inputRange: [0, 1],

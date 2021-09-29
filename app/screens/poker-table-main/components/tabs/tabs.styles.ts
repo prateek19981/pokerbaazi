@@ -112,6 +112,12 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
+  TabCardPLO6: {
+    width: 14 * Device.tableScale,
+    marginRight: -4 * Device.tableScale,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
   LoaderBlockStyle: {
     height: 50,
     width: 100

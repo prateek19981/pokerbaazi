@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
+import { styles } from './responsible-gaming.styles'
 
 const screenId = 'ResponsibleGaming'
 
@@ -34,7 +35,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.Flex}>
       <ScreenHeader
         title={'Responsible Gaming'}
         rightComponent={

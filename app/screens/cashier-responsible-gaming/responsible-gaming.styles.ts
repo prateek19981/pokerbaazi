@@ -21,4 +21,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: TAB_WIDTH,
   },
+
+  Flex: {
+    flex: 1
+  }
 })

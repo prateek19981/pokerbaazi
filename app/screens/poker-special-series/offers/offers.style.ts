@@ -63,6 +63,7 @@ export const styles = StyleSheet.create({
     width: 100,
     flexDirection: 'row',
     justifyContent: 'space-around',
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   ContainerItemsSecondFlexStart: {
@@ -242,5 +243,14 @@ export const styles = StyleSheet.create({
     height: 15,
     marginRight: 3,
     tintColor: colors.palette.black
-  } as ImageStyle
+  } as ImageStyle,
+
+  FeaturedText: {
+    fontSize: 12,
+    color: colors.palette.white,
+  },
+
+  InfoIcon: {
+    marginLeft: 6
+  }
 })

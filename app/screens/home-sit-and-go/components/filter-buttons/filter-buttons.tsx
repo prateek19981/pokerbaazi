@@ -92,7 +92,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             overScrollMode={'always'}
             showsHorizontalScrollIndicator={false}
           >
-            <View style={{ width: 16 }}/>
+            <View style={styles.FilterButtonsWrapper}/>
             {filters.map(({ title, name }, index) => {
               const animatedValue = buttons[index]
 

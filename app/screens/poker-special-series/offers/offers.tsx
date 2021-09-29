@@ -57,20 +57,8 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
         <CardView>
           <View style={styles.SecondCardContainer}>
             {item.featured ? (
-              <View
-                style={[
-                  styles.RegistrationTextContainer,
-                  { backgroundColor: colors.palette.blue04 },
-                ]}
-              >
-                <Text
-                  style={{
-                    fontSize: 12,
-                    color: colors.palette.white,
-                  }}
-                >
-                  Featured
-                </Text>
+              <View style={styles.RegistrationTextContainer}>
+                <Text style={styles.FeaturedText}>Featured</Text>
               </View>
             ) : null}
             <View style={styles.CouponCodeContainer}>
@@ -84,17 +72,12 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
                 height={customProps.dropDownHeight}
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
-
               >
                 <View style={styles.CouponCode}>
-                  <CustomImage
-                    resizeMode={'contain'}
-                    style={styles.CouponIcon}
-                    source={images['image_offer']}
-                  />
+                  <CustomImage resizeMode={'contain'} style={styles.CouponIcon} source={images['image_offer']} />
                   <Text style={styles.TextMinion}>{item.offerName}</Text>
 
-                  <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                  <Icon name={'info-icon-big'} size={14} style={styles.InfoIcon} color={colors.palette.greyA2} />
                 </View>
               </Tooltip>
             </View>
@@ -170,7 +153,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
           {offers.banners && <TinyCarousel tournamentBanners={offers.banners} />}
           <FlatList
             data={offers?.items || []}
-            renderItem={({ item, index }) => renderItem(item, index)}
+            renderItem={({ item }) => renderItem(item)}
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={styles.FlatListContentContainer}
             getItemLayout={getItemLayout}

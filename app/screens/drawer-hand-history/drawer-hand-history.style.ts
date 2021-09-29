@@ -26,4 +26,7 @@ export const styles = StyleSheet.create({
     width: TAB_WIDTH,
   },
 
+  Flex: {
+    flex: 1
+  }
 })

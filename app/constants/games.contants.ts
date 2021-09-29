@@ -22,6 +22,7 @@ export enum LOBBY_TYPE {
 }
 
 export enum GAME_ID {
+  HOLD_EM = 1,
   PLO_4 = 2,
   PLO_5 = 17,
   PLO_6 = 20

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Button, CheckBox, Input, Text } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
@@ -10,6 +10,25 @@ import { colors, Icon } from '@theme'
 declare const module
 
 const bigBlind = 0.1
+
+const styles = StyleSheet.create({
+  Row: {
+    flexDirection: 'row',
+  },
+  Checkbox: {
+    width: 90,
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: colors.palette.transparent,
+  },
+  TestButton: {
+    alignSelf: 'center',
+    width: 295,
+  },
+  ContainerStyle: {
+    width: '50%'
+  }
+})
 
 storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
 
@@ -30,9 +49,9 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
     <Story>
       <UseCase text={'convertNumberToCommasKLC'}>
 
-        <View style={{ flexDirection: 'row' }}>
+        <View style={styles.Row}>
 
-          <Input label="value" containerStyle={{ width: '50%' }} onChangeText={value => setValue(parseFloat(value))} />
+          <Input label="value" containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
           <Text h4 style={{ width: '50%', alignSelf: 'center', textAlign: 'center', paddingBottom: 16, color: result ? colors.palette.green00 : colors.palette.whiteAD }}>
             {result || '(no result)'}
           </Text>
@@ -45,7 +64,7 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
             uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
             checked={forceKLC}
             onPress={() => setForceKLC(!forceKLC)}
-            containerStyle={{ width: 90, padding: 0, borderWidth: 0, backgroundColor: colors.palette.transparent }}
+            containerStyle={styles.Checkbox}
             title={'KLC'}
           />
 
@@ -54,7 +73,7 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
             uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
             checked={forceComma}
             onPress={() => setForceComma(!forceComma)}
-            containerStyle={{ width: 90, padding: 0, borderWidth: 0, backgroundColor: colors.palette.transparent }}
+            containerStyle={styles.Checkbox}
             title={'Comma'}
           />
 
@@ -63,7 +82,7 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
             uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
             checked={forceRound}
             onPress={() => setForceRound(!forceRound)}
-            containerStyle={{ width: 90, padding: 0, borderWidth: 0, backgroundColor: colors.palette.transparent }}
+            containerStyle={styles.Checkbox}
             title={'Round'}
           />
 
@@ -72,7 +91,7 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
             uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
             checked={forceBB}
             onPress={() => setForceBB(!forceBB)}
-            containerStyle={{ width: 90, padding: 0, borderWidth: 0, backgroundColor: colors.palette.transparent }}
+            containerStyle={styles.Checkbox}
             title={'BB'}
           />
 
@@ -80,7 +99,7 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
 
         <Button
           title="Test"
-          containerStyle={{ alignSelf: 'center', width: 295 }}
+          containerStyle={styles.TestButton}
           onPress={testMoneyConversion}
         />
 

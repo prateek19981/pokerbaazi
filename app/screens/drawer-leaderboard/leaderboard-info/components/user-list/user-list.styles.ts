@@ -77,14 +77,20 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
   } as ViewStyle,
 
+  PrizeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   PrizeCardContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   PrizeRankText: {
-    marginLeft: 8
+    marginLeft: 8,
   } as TextStyle,
 
   LeaderboardBadgeIcon: {
@@ -280,12 +286,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.white,
     height: 55,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+  },
+  LICImage96: {
+    width: 96,
+    height: 96,
+  },
+  LICImage112: {
+    width: 112,
+    height: 112,
   },
   InsuranceImage: {
     width: 24,
     height: 24,
-    marginRight: 16
+    marginRight: 16,
   },
   QuestionImage: {
     width: 12,
@@ -295,38 +309,38 @@ export const styles = StyleSheet.create({
   LICText: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    color: colors.palette.greyD4D
+    color: colors.palette.greyD4D,
   },
   LICSubText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.grey777
+    color: colors.palette.grey777,
   },
   LICWinnerSide: {
-    top: 50
+    top: 50,
   },
   LICPrizeText: {
     fontSize: 14,
-    fontFamily: fonts.bold
+    fontFamily: fonts.bold,
   },
   LICFirstPlacePrizeText: {
-    color: colors.palette.yellowA6
+    color: colors.palette.yellowA6,
   },
   LICSecondPlacePrizeText: {
     marginTop: 9,
-    color: colors.palette.grey58
+    color: colors.palette.grey58,
   },
   LICThirdPlacePrizeText: {
     marginTop: 9,
-    color: colors.palette.brown99
+    color: colors.palette.brown99,
   },
   LICScoreText: {
     fontSize: 10,
-    color: colors.palette.grey57
+    color: colors.palette.grey57,
   },
   ScoreBlock: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 8
-  }
+    marginRight: 8,
+  },
 })

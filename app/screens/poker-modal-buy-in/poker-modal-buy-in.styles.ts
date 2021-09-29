@@ -375,6 +375,10 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     width: 350,
     alignSelf: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  H40: {
+    height: 40
+  }
 
 })

@@ -13,9 +13,9 @@ import { Sentry } from '@services'
 import { base64WhatsappHindi, base64Whatsapp } from '../assets'
 import { InviteBannerProps } from './invite-banner.props'
 import { TRANSACTION_HIT_SLOP } from '@constants'
+import { onShare } from '../components/share/share'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer((props) => {
-  const { onShare } = props
   const store = useStores()
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
@@ -43,7 +43,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       store.AuthStore.userNickname,
       store.AuthStore.userId,
     )
-    onShare()
+    onShare(store)
   }
 
   const shareOnAndroidDevice = shareOptions => {

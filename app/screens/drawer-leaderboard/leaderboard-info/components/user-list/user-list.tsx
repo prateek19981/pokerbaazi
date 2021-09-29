@@ -79,7 +79,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
           <Text style={[styles.TextParagraph, styles.PrizeRankText]}>#{rank}</Text>
         )}
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+      <View style={styles.PrizeContainer}>
         <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
         {prize === '' ? (
           <Text style={styles.TextPrimaryLevel}>{'\u20B9'} 0</Text>
@@ -291,7 +291,7 @@ const UserListComponent = forwardRef(
                 navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
               }}
             >
-              <CustomImage source={images['image_lic_2']} style={{ width: 96, height: 96 }} />
+              <CustomImage source={images['image_lic_2']} style={styles.LICImage96} />
               {topUsers['rank2'].prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (
@@ -318,7 +318,7 @@ const UserListComponent = forwardRef(
                 navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
               }}
             >
-              <CustomImage source={images['image_lic_1']} style={{ width: 112, height: 112 }} />
+              <CustomImage source={images['image_lic_1']} style={styles.LICImage112} />
               {topUsers['rank1'].prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (
@@ -345,7 +345,7 @@ const UserListComponent = forwardRef(
                 navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
               }}
             >
-              <CustomImage source={images['image_lic_3']} style={{ width: 96, height: 96 }} />
+              <CustomImage source={images['image_lic_3']} style={styles.LICImage96} />
               {topUsers['rank3'].prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (

@@ -170,7 +170,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             />
           </View>
 
-          <View ref={timerContainerRef} style={{ display: 'none' }}>
+          <View ref={timerContainerRef} style={styles.Hidden}>
             <CircularProgress
               ref={circularProgressRef}
               rotation={0}

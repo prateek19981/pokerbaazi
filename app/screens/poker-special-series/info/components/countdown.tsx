@@ -107,8 +107,8 @@ const CountDown = ({ timeLeft, onFinish }) => {
 
   const renderSeparator = () => {
     return (
-      <View style={{ width: 20, height: 60 }}>
-        <Text style={styles.separatorTxt}>{':'}</Text>
+      <View style={styles.Seperator}>
+        <Text style={styles.SeparatorTxt}>{':'}</Text>
       </View>
     )
   }

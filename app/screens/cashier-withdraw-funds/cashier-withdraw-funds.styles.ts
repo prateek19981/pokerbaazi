@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    bottom: 0
+    bottom: 0,
   } as ViewStyle,
   Container: {
     flex: 1,
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
     color: colors.palette.black933,
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     padding: 14,
     paddingBottom: 26,
     marginBottom: 16,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
   WithdrawInput: {
     color: colors.palette.blue67,
@@ -98,7 +98,7 @@ export const styles = StyleSheet.create({
   ButtonTextContainer: {
     marginLeft: 10,
     flexDirection: 'column',
-    flex: 1
+    flex: 1,
   },
   WithdrawalInputBox: {
     color: colors.palette.blue04,
@@ -112,13 +112,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
     paddingVertical: 16,
-    marginHorizontal: 8
+    marginHorizontal: 8,
   } as ViewStyle,
   WithdrawalButtonText: {
     color: colors.palette.white,
     textAlign: 'center',
     fontFamily: fonts.regular,
-    fontSize: 16
+    fontSize: 16,
   } as TextStyle,
   BalanceDetailsContainer: {
     backgroundColor: colors.palette.white,
@@ -171,7 +171,7 @@ export const styles = StyleSheet.create({
     height: 66,
     paddingHorizontal: 10,
     paddingVertical: 20,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
   OtherGreyStaticText: {
     color: colors.palette.greyFC,
@@ -189,7 +189,7 @@ export const styles = StyleSheet.create({
   ArrowContainer: {
     width: 18,
     height: 24,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
   Arrow: {
     borderColor: colors.palette.greyA2,
@@ -237,16 +237,26 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyDB,
     height: 1,
     borderRadius: 2,
-    marginVertical: 4
+    marginVertical: 4,
   } as ViewStyle,
 
   CancelKYCButton: {
     backgroundColor: colors.palette.white,
     borderWidth: 2,
-    borderColor: colors.palette.blue67
+    borderColor: colors.palette.blue67,
   } as ViewStyle,
 
   CancelKYCText: {
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
   } as TextStyle,
+  WithdrawalCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  Wrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
 })

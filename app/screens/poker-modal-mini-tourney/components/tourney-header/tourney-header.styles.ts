@@ -3,6 +3,9 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  Flex: {
+    flex: 1
+  },
   Arrow: {
     fontFamily: fonts.regular,
     color: colors.palette.white,

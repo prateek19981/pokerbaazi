@@ -18,7 +18,7 @@ export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, on
       <View style={styles.FullFex}>
         {tabs.map(({ Tab, props }, index) => {
           return (
-            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={{ height: '100%' }} >
+            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={styles.Tab} >
               <Tab {...props} />
             </View>
           )

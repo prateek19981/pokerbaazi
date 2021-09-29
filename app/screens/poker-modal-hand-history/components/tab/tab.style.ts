@@ -2,6 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  Tab: {
+    height: '100%'
+  },
+  
   TabBar: {
     flex: 1,
     alignItems: 'center',

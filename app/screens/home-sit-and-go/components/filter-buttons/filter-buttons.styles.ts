@@ -96,4 +96,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 10,
     zIndex: 1,
   } as ViewStyle,
+
+  FilterButtonsWrapper: {
+    width: 16
+  }
 })

@@ -57,7 +57,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <View style={{ }}>
+            <View>
               <Text style={styles.LeftTextType}>{item.subType.substring(0, 25)}</Text>
               <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
                 <Text style={styles.LeftTextStatus}>{item.status}</Text>

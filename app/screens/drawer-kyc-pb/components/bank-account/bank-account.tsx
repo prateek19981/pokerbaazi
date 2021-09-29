@@ -209,7 +209,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
       <View style={styles.NoteTextView}>
         <Text style={styles.NoteText}>
           Note:{' '}
-          <Text style={{ ...styles.NoteText, color: colors.palette.redD5 }}>
+          <Text style={styles.NoteText}>
             Account holder name of the bank and the name mentioned in your profile should be the same
           </Text>{' '}
         </Text>

@@ -461,4 +461,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  Flex: {
+    flex: 1
+  }
+
 })

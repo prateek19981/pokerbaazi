@@ -7,13 +7,11 @@ import { useStores } from '@models'
 export interface ReferralTopNavigatorProps {
   setActiveTab: (tab) => void
   activeTab: string
-  isRAFLoader: boolean
-  setIsRAFLoader: any
 }
 
 export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorProps> = props => {
   const store = useStores()
-  const { setActiveTab, activeTab, isRAFLoader, setIsRAFLoader } = props
+  const { setActiveTab, activeTab } = props
   const {
     updateReferralTransactionData,
     updateReferralListData,
@@ -39,9 +37,6 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
     updateTransactionSelectedFilter({})
     updateFriendsSelectedFilter({})
     setActiveTab(item)
-    if (!isRAFLoader) {
-      setIsRAFLoader(true)
-    }
   }
 
   const renderTab = ({ item }) => {

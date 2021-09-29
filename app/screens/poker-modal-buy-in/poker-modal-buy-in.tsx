@@ -299,7 +299,7 @@ const PokerModalBuyInComponent = memo(
                     </Text>
                   </TouchableOpacity>
                 </View>
-                <View style={{ height: 40 }}>
+                <View style={styles.H40}>
                   <CircularProgress
                     ref={circularProgressRef}
                     rotation={0}

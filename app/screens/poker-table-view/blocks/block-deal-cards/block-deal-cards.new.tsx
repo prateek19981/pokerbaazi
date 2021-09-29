@@ -229,7 +229,6 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
             // key={`card-${key}`}
             cardRef={cardRef}
             type={'turn'}
-            style={{}}
             shadow={anim.shadow}
             scaleRatio={scaleRatio}
             perspective={perspective}

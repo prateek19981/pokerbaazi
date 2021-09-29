@@ -185,4 +185,7 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.REBUY
   } as ViewStyle,
 
+  Hidden: {
+    display: 'none'
+  }
 })

@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { Alert, TouchableOpacity, Text } from 'react-native'
+import { Alert, TouchableOpacity, Text, StyleSheet } from 'react-native'
 import { RNBranch } from '@utils'
 import { Box } from '../components/box'
-
+import { styles } from '../check-services.styles'
 export interface BranchServiceProps {
 }
 
@@ -28,7 +28,7 @@ export const BranchService: React.FunctionComponent<BranchServiceProps> = () => 
           activeOpacity={0.3}
           accessibilityRole="button"
         >
-          <Text style={{ textAlign: 'right' }}>Send Event</Text>
+          <Text style={styles.SendEvent}>Send Event</Text>
         </TouchableOpacity>
       )}
     />

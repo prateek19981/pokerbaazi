@@ -4,7 +4,7 @@ import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react
 import { IconCard, LottieView, CustomImage, AnimatedFastImage } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { GameVariants } from '@constants'
+import { GAME_ID, GameVariants } from '@constants'
 
 import loader from './assets/table-tab-loader.json'
 import { TabsProps } from './tabs.props'
@@ -186,7 +186,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
       tabInfo.gameId = gameId
       tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
-      tabInfo.tabCardsRef.forEach(card => card.setNativeProps({ style: gameId === 1 ? styles.TabCard : styles.TabCardPLO }))
+      tabInfo.tabCardsRef.forEach(card => {
+        card.setNativeProps({
+          style: gameId === GAME_ID.HOLD_EM
+            ? styles.TabCard
+            : gameId === GAME_ID.PLO_6
+              ? styles.TabCardPLO6
+              : styles.TabCardPLO
+        })
+      })
     }
   }).current
 

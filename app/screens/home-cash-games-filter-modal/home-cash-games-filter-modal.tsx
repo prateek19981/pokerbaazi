@@ -226,7 +226,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }} />
+        <View style={styles.Flex} />
       </TouchableWithoutFeedback>
       <View style={styles.CloseButtonContainer}>
         <View style={styles.CloseHandleContainer} />

@@ -140,7 +140,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
           <Text style={styles.rightText}>{item.date}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={{ flex: 1 }}>
+          <View style={styles.Flex}>
             <Text style={styles.leftText}>{item.subType}</Text>
             <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>

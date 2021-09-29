@@ -4,19 +4,19 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   FullFlex: {
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   Container: {
     flex: 1,
     alignSelf: 'center',
-    marginTop: 12
+    marginTop: 12,
   } as ViewStyle,
 
   CenterFlex: {
     flex: 1,
     justifyContent: 'center',
-    alignSelf: 'center'
+    alignSelf: 'center',
   } as ViewStyle,
 
   RefernceCard: {
@@ -26,25 +26,25 @@ export const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 15,
     width: Device.screenWidth - 30,
-    marginBottom: 15
+    marginBottom: 15,
   } as ViewStyle,
 
   PaymentInfoContainer: {
     width: Device.screenWidth - 30,
     marginBottom: 15,
     paddingHorizontal: 11,
-    paddingVertical: 7
+    paddingVertical: 7,
   } as ViewStyle,
 
   InfoWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 8
+    paddingVertical: 8,
   } as ViewStyle,
 
   Border: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.palette.greyA2
+    borderTopColor: colors.palette.greyA2,
   } as ViewStyle,
 
   Title: {
@@ -76,12 +76,12 @@ export const styles = StyleSheet.create({
     lineHeight: 14,
     color: colors.palette.whiteAD,
     marginHorizontal: 50,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   LottieView: {
     height: Device.horizontalScale(360),
-    width: Device.horizontalScale(360)
+    width: Device.horizontalScale(360),
   } as ViewStyle,
 
   ButtonWrapper: {
@@ -91,12 +91,12 @@ export const styles = StyleSheet.create({
 
   SuccessInfoContainer: {
     marginHorizontal: 15,
-    marginBottom: 35
+    marginBottom: 35,
   } as ViewStyle,
 
   DataFieldWrapper: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   StartPlayingButton: {
@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.palette.black00,
-    marginBottom: 6
+    marginBottom: 6,
   } as TextStyle,
 
   BonusText: {
@@ -146,7 +146,7 @@ export const styles = StyleSheet.create({
   StartPlayingText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.white
+    color: colors.palette.white,
   } as TextStyle,
 
   LobbyButton: {
@@ -157,23 +157,23 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    // flex: 1,
   } as ViewStyle,
 
   LeftSpace: {
-    marginLeft: 12
+    marginLeft: 12,
   } as ViewStyle,
 
   LobbyButtonText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
   } as TextStyle,
 
   FtdImageContainer: {
     height: Device.horizontalScale(160),
     flexDirection: 'row',
     marginHorizontal: 16,
+    marginBottom: 24,
   } as ViewStyle,
 
   FdtTextContainer: {
@@ -184,7 +184,7 @@ export const styles = StyleSheet.create({
 
   FtdImage: {
     height: Device.horizontalScale(160),
-    width: Device.horizontalScale(160)
+    width: Device.horizontalScale(160),
   } as ImageStyle,
 
   FtdButtonContainer: {
@@ -196,7 +196,7 @@ export const styles = StyleSheet.create({
   FtdCashierButtonText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
   } as TextStyle,
 
   FtdCashierButton: {
@@ -207,13 +207,13 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.horizontalScale(128)
+    width: Device.horizontalScale(128),
   } as ViewStyle,
 
   FtdPanButtonText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.white,
   } as TextStyle,
 
   FtdPanButton: {
@@ -230,25 +230,53 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 18,
     color: colors.palette.black00,
-    lineHeight: 24
+    lineHeight: 24,
   } as TextStyle,
 
   VerifyPanDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.grey777,
-    lineHeight: 15
+    lineHeight: 15,
   } as TextStyle,
 
   BoldText: {
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   CashIcon: {
     height: 20,
     width: 20,
-    marginTop: 2
+    marginTop: 2,
   } as ImageStyle,
+
+  InnerContainer: {
+    flexDirection: 'row',
+    marginTop: 15,
+  },
+
+  FaqButton:{
+    flex: 1,
+    height: 35,
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 1,
+    borderColor: colors.palette.blue67,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  PaymentStatusButton:{
+    flex: 1,
+    marginLeft: 12,
+    height: 35,
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 1,
+    borderColor: colors.palette.blue67,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 
   DisclaimerContainer: {
     flexDirection: 'row',

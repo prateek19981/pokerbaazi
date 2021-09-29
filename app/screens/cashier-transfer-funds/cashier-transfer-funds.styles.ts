@@ -2,6 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  Row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
   Flex: {
     flex: 1,
   },
@@ -17,7 +21,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
     color: colors.palette.black27,
@@ -33,7 +37,7 @@ export const styles = StyleSheet.create({
     padding: 14,
     paddingBottom: 26,
     marginBottom: 16,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
   ButtonIconPosition: {
     marginLeft: 6,
@@ -72,7 +76,7 @@ export const styles = StyleSheet.create({
   ArrowContainer: {
     width: 18,
     height: 24,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
   Arrow: {
     borderColor: colors.palette.greyA2,
@@ -84,4 +88,9 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 0,
     transform: [{ rotate: '-45deg' }],
   } as TextStyle,
+  WithdrawalCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
 })

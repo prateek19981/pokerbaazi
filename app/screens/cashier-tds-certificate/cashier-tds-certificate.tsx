@@ -253,7 +253,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.Flex}>
       <ScreenHeader title={customProps.title} />
       <View style={styles.LeaderboardInfoSection}>
         <Text style={styles.LeaderboardInfoText}>{translate(`tdsCertificate.tdsTitle`).replace('YEAR', financialYear)}</Text>

@@ -287,7 +287,8 @@
     "gameTableOpen": "game_table_open",
     "addCashSuccess": "add_cash_success",
     "cashGameJoined": "cash_game_joined",
-    "tournamentJoined": "tournament_joined"
+    "tournamentJoined": "tournament_joined",
+    "rafScreenOpen": "raf_screen_open"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

@@ -108,7 +108,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
               <Text style={styles.UserHistoryInfo}>{dataName.location || 'N/A'}</Text>
             </View>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={styles.Row}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                 Since </Text>
