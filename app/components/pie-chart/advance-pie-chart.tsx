@@ -24,7 +24,6 @@ export const AdvancePieChart: React.FunctionComponent<PieChartProps> = (props) =
     total += Number(item)
     return { label: ' ', y: Number(item) }
   })
-  console.log(total, segmentPercents)
   return (
     <View style={[styles.Container, containerStyle, { height, width }]}>
       <VictoryPie
