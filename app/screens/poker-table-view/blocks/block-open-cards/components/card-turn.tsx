@@ -35,8 +35,8 @@ function CardTurn({
 
   const { faceTransform, backTransform, opacity } = useMemo(() => {
     const rotateY = _animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: ['0deg', '180deg']
+      inputRange: [0, 1, 1.5, 2],
+      outputRange: ['0deg', '180deg', '270deg', '360deg']
     })
 
     const scale = translateZ(
@@ -78,6 +78,11 @@ function CardTurn({
     backCardRef.current.setIcon('CB', backDeckType)
   }, [])
 
+  const setIcons = useCallback((frontIcon: string, backIcon: string, frontDeckType?: string, backDeckType?: string) => {
+    frontCardRef.current.setIcon(frontIcon, frontDeckType)
+    backCardRef.current.setIcon(backIcon, backDeckType)
+  }, [])
+
   const setDeckType = useCallback((frontDeckType: string, backDeckType: string) => {
     frontCardRef.current.setDeckType(frontDeckType)
     backCardRef.current.setDeckType(backDeckType)
@@ -87,7 +92,7 @@ function CardTurn({
     frontCardRef.current.setHighlight(highlight)
   }, [])
 
-  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType, setHighlight }))
+  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType, setHighlight, setIcons }))
 
   return (
     <Animated.View style={[styles.card, shadow, size, style]}>

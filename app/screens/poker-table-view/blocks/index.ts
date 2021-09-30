@@ -1,4 +1,5 @@
 export * from './block-chat-bubble/block-chat-bubble'
+export * from './block-deal-cards/block-deal-cards.new'
 export * from './block-dealer/block-dealer'
 export * from './block-emoji/block-emoji'
 export * from './block-move-chips/block-move-chips'

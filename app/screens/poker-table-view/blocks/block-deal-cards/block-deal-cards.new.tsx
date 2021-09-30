@@ -33,7 +33,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     showAllPercentages,
     onCardPress,
     showCardSelected,
-    showCardDetails
+    showCardDetails,
+    face
   } = props
 
   const start = 0.5
@@ -116,10 +117,9 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       }),
     )
 
-    const flipAnimationValue = isOpen.interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [0, 0, 1],
-      extrapolate: 'clamp',
+    const flipAnimationValue = Animated.add(Animated.multiply(moveEnd, Animated.multiply(seat.open, openAllCards)), Animated.multiply(seat.isCurrentUser, Animated.multiply(1, face.cardUpdated))).interpolate({
+      inputRange: [0, 0.5, 1, 1.5, 2],
+      outputRange: [0, 0, 1, 1, 2],
     })
 
     const cardTranslateX = Animated.subtract(
@@ -297,13 +297,25 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           const cardRef = { current: null }
           const percentageRef: {current: TextInput} = { current: null }
           const showCardIconRef = { current: null }
-          const face = { current: null }
+          const face = { current: null, cardUpdated: new Animated.Value(0) }
           const showCardSelected = { current: false } // State of card whether card is selected to show at game end or not
 
           const setCard = (icon?: string, cardType?: string) => {
             if (cardRef.current) {
               face.current = icon
               cardRef.current.setIcon(icon || 'CB', cardType)
+            }
+          }
+
+          const resetUpdatedCard = () => {
+            face.cardUpdated.setValue(0)
+          }
+
+          const updateCard = (frontIcon: string, backIcon: string, cardType?: string) => {
+            if (cardRef.current) {
+              face.current = frontIcon
+              cardRef.current.setIcons(frontIcon || 'CB', backIcon || 'CB', cardType)
+              face.cardUpdated.setValue(1)
             }
           }
 
@@ -319,7 +331,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             percentageRef,
             showCardIconRef,
             setCard,
+            updateCard,
             updateDeckType,
+            resetUpdatedCard,
             face,
             cardNumber,
             showCardSelected,
@@ -357,6 +371,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           meta.showCardIconRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           meta.showCardSelected.current = false
           meta.setCard(null)
+          meta.resetUpdatedCard()
         }
       })
     }
@@ -375,7 +390,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             meta: metadata[cardId],
             seatId: info.seatId,
           }
-        }).filter(card => card.meta && !card.meta.face.current && card.face !== 'CB')
+        }).filter(card => card.meta && (card.seatId === userCurrentSeatId || (!card.meta.face.current && card.face !== 'CB')))
         return (!cards.length || !meta)
           ? total
           : total.concat({
@@ -389,10 +404,17 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const open = (animationValue: Animated.Value, shouldSetAnimationValue?: boolean) => {
 
         openSeats.reduce((total, { current, cards, meta }) => {
-          if ((animationValue === openAllCards) && current) { meta.isCurrentUser.setValue(1); meta.currentUser = true }
+          if ((animationValue === openAllCards) && current) {
+            meta.isCurrentUser.setValue(1)
+            meta.currentUser = true
+          }
           return total.concat(cards)
         }, [])
-          .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
+          .forEach(({ meta, face }) => {
+            if (!(meta?.face?.current && meta?.face?.current !== face)) {
+              meta.setCard(face, frontDeckType)
+            }
+          })
 
         if (isNumber(time) && time < durationCards) {
           if (time > 0 && shouldSetAnimationValue) animationValue.setValue(time / durationCards)
@@ -419,10 +441,17 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
 
       if (openSeats.length) {
-        const animationValue = (openSeats.length === 1 && openSeats[0].current) ? openSeats[0].meta.isCurrentUser : openAllCards
+        const animationValue = openAllCards
         onOpenAnimationStart && onOpenAnimationStart()
 
-        openSeats.forEach(seat => seat.meta.open.setValue(1))
+        openSeats.forEach(seat => {
+          seat.cards.forEach(({ meta, face }) => {
+            if (meta?.face?.current && meta?.face?.current !== face) {
+              meta.updateCard(meta?.face?.current, face, frontDeckType)
+            }
+          })
+          seat.meta.open.setValue(1)
+        })
 
         if (isNumber(time) && time < duration.DEAL_CARDS_SCALE) {
 

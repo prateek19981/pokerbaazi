@@ -255,7 +255,7 @@ export const styles = StyleSheet.create({
     marginTop: 15,
   },
 
-  FaqButton:{
+  FaqButton: {
     flex: 1,
     height: 35,
     backgroundColor: colors.palette.transparent,
@@ -266,7 +266,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  PaymentStatusButton:{
+  PaymentStatusButton: {
     flex: 1,
     marginLeft: 12,
     height: 35,
