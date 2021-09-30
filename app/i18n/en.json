@@ -454,7 +454,22 @@
     "buyInTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table",
     "serverMaintenanceMessage": "Cash games will be going under maintenance for a short while. You may close this table",
     "serverMaintenanceHeader": "Server Maintenance",
-    "playerNotesUpdateFail": "There was an error saving your note. Please try again in sometime"
+    "playerNotesUpdateFail": "There was an error saving your note. Please try again in sometime",
+    "mySessionStats": "My Session Stats",
+    "flopsSeen": "Flops Seen : __FLOPS_SEEN__",
+    "handsWon": "Hands Won :  __HANDS_WON__",
+    "player": "Player",
+    "winnings": "Winnings",
+    "gameResults": "Game Results",
+    "antiBankingTime": "Anti Banking Time: __TIME__ mins",
+    "onSB": "On SB",
+    "onBB": "On BB",
+    "others": "Others",
+    "showdown": "Showdown",
+    "noShowdown": "No Showdown",
+    "handsPlayed": "Hands Played",
+    "statsOnlyForCurrentSeatedPlayers": "Stats only for current seated players",
+    "noStatsAvailable": "No Stats Available"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",

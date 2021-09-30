@@ -437,7 +437,7 @@ const SwitchTabsNavigator = observer((props) => {
     <SwitchTabs.Navigator
       screenOptions={{ lazy: false, swipeEnabled: false }}
       backBehavior={'none'}
-      removeClippedSubviews={false}
+      // removeClippedSubviews={false}
       tabBar={() => null}
       {...props}
     >
@@ -495,6 +495,6 @@ const DebugTabsNavigator = (props) => {
   )
 }
 
-export const RootNavigator = !Device.isDebug
+export const RootNavigator = Device.isDebug
   ? DebugTabsNavigator
   : MainStackNavigator
