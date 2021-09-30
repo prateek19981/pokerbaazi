@@ -94,6 +94,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
+        isOnFire: this.parseBool(user.isOnFire),
         location,
         seatId,
         state,

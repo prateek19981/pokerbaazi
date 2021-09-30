@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
   ImageContainer: {
     height: seatAvatarRadius,
     width: seatAvatarRadius,
-    zIndex: Z_INDEX_BLOCKS.PLAYER
+    zIndex: Z_INDEX_BLOCKS.PLAYER,
   } as ViewStyle,
 
   BadgeContainer: {
@@ -65,6 +65,14 @@ export const styles = StyleSheet.create({
     width: seatAvatarRadius,
     alignItems: 'center',
     justifyContent: 'center'
+  } as ViewStyle,
+
+  FireRimImage: {
+    position: 'absolute',
+    height: seatAvatarRadius + 10,
+    width: seatAvatarRadius + 10,
+    top: -5,
+    left: -4
   } as ViewStyle,
 
   AvatarInner: {

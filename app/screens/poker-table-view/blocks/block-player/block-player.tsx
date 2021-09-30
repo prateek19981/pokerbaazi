@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View, ViewStyle } from 'react-native'
 
 import { colors } from '@theme'
@@ -167,6 +167,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
           </Animated.View>
 
         </CustomImageBackground>
+        <CustomImage ref={playerRef.fireRimRef} source={images['image_fire_rim']} style={styles.FireRimImage}/>
       </Animated.View>
 
       {/* ---------------------> Badge <---------------------- */}
@@ -225,7 +226,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         balanceRef: { current: null }, // User's balance in badge
         containerRef: { current: null }, // Badge container
         noteIndicatorRef: { current: null }, // User badge notes indicator
-        blackoutRef: { current: null } // Black overlay
+        blackoutRef: { current: null }, // Black overlay
+        fireRimRef: { current: null } // Avatar background/rim
       }
 
       const visible = blocksCommonValues.animatedValues.seatsTaken[index] // Manage visibility of whole block
@@ -318,6 +320,10 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current && playerRef.avatarRef.current.setIcon(getAvatarIcon(avatarId)) }
 
+      const setUserOnFire = (onFire: boolean) => {
+        playerRef.fireRimRef.current && playerRef.fireRimRef.current.setNativeProps({ opacity: onFire ? 1 : 0 })
+      }
+
       return {
         playerRef,
         statusAnimated,
@@ -330,7 +336,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         statusName,
         setName,
         setBalance,
-        setBorderColor
+        setBorderColor,
+        setUserOnFire
       }
     }), [points])
 
@@ -643,16 +650,17 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.setAvatar(user.avatarId)
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
+          meta.setUserOnFire(user.isOnFire)
         }
       })
     }
 
-    const updateAvatar = useRef((user) => {
+    const updateAvatar = (user) => {
       const meta = metadata[user.seatId]
       if (meta) {
         meta.setAvatar(user.avatarId)
       }
-    }).current
+    }
 
     const balance = (amounts = []) => {
       amounts.forEach(({ seatId, balance }) => {
@@ -667,7 +675,21 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes)
     }
 
-    useImperativeHandle(ref, () => ({ init, show, hide, status, clean, updateAvatar, balance, updateBorder }))
+    const setOnFire = (seatIds = []) => {
+      metadata.forEach((meta, seatId) => meta.setUserOnFire(seatIds.includes(seatId)))
+    }
+
+    useImperativeHandle(ref, () => ({
+      init,
+      show,
+      hide,
+      status,
+      clean,
+      updateAvatar,
+      balance,
+      updateBorder,
+      setOnFire
+    }))
 
     return (
       <>
