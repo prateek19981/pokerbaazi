@@ -42,25 +42,15 @@ const execCommand = function(command) {
 }
 
 async function updateBundleSplash() {
-  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen.jpg -q 80 resize 510`)
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen@2x.jpg -q 80 resize 1020`,
-  )
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen@3x.jpg -q 80 resize 1530`,
-  )
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen.jpg resize 510`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen@2x.jpg resize 1020`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${appStarterAssetsPath}/splash-screen@3x.jpg resize 1530`)
 }
 
 async function updateAndroidSplash() {
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-mdpi/bootsplash_logo.jpg -q 80 resize 510`,
-  )
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-hdpi/bootsplash_logo.jpg -q 80 resize 1020`,
-  )
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-xhdpi/bootsplash_logo.jpg -q 80 resize 1530`,
-  )
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-mdpi/bootsplash_logo.jpg resize 510`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-hdpi/bootsplash_logo.jpg resize 1020`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${androidResDirectory}/mipmap-xhdpi/bootsplash_logo.jpg resize 1530`)
 }
 
 async function pascalCaseToHyphenSeperated(str) {
@@ -75,31 +65,17 @@ async function updateIOSSplash(previousIosSplashName, newIosSplashName) {
   await execCommand(`rm ${iosImageDirectory}/${previousIosSplashName}.imageset/${previousSplashImage}@2x.jpg`)
   await execCommand(`rm ${iosImageDirectory}/${previousIosSplashName}.imageset/${previousSplashImage}@3x.jpg`)
 
-  await execCommand(
-    `sed -i '' -e 's/${previousSplashImage}/${newSplashImage}/g' ${iosImageDirectory}/${previousIosSplashName}.imageset/Contents.json`,
-  )
-  await execCommand(
-    `sed -i '' -e 's/${previousIosSplashName}/${newIosSplashName}/g' ${iosDirectory}/${previousIosSplashName}.storyboard`,
-  )
+  await execCommand(`sed -i '' -e 's/${previousSplashImage}/${newSplashImage}/g' ${iosImageDirectory}/${previousIosSplashName}.imageset/Contents.json`)
+  await execCommand(`sed -i '' -e 's/${previousIosSplashName}/${newIosSplashName}/g' ${iosDirectory}/${previousIosSplashName}.storyboard`)
   await execCommand(`sed -i '' -e 's/${previousIosSplashName}/${newIosSplashName}/g' ${iosAppDelegateFile}`)
   await execCommand(`sed -i '' -e 's/${previousIosSplashName}/${newIosSplashName}/g' ${iosPbxprojDirectory}`)
 
-  await execCommand(
-    `mv ${iosImageDirectory}/${previousIosSplashName}.imageset ${iosImageDirectory}/${newIosSplashName}.imageset`,
-  )
-  await execCommand(
-    `mv ${iosDirectory}/${previousIosSplashName}.storyboard ${iosDirectory}/${newIosSplashName}.storyboard`,
-  )
+  await execCommand(`mv ${iosImageDirectory}/${previousIosSplashName}.imageset ${iosImageDirectory}/${newIosSplashName}.imageset`)
+  await execCommand(`mv ${iosDirectory}/${previousIosSplashName}.storyboard ${iosDirectory}/${newIosSplashName}.storyboard`)
 
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}.jpg  -q 80 resize 510`,
-  )
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}@2x.jpg -q 80 resize 1020`,
-  )
-  await execCommand(
-    `npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}@3x.jpg  -q 80 resize 1530`,
-  )
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}.jpg resize 510`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}@2x.jpg resize 1020`)
+  await execCommand(`npx sharp -i ${sourceSplashScreen} -o ${iosImageDirectory}/${newIosSplashName}.imageset/${newSplashImage}@3x.jpg resize 1530`)
 }
 
 async function getPreviousIosSplash() {
@@ -195,12 +171,17 @@ async function enquireUser() {
 async function saveChanges() {
   console.log('SAVING CHANGES')
   if (config.confirm) {
-    const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
+    const progressFeedback = setInterval(() => process.stdout.write(' . '), 1000)
 
-    process.stdout.write(chalk.bold('  Working, please wait '))
+    process.stdout.write(chalk.bold(' Updating bundle splash '))
     await updateBundleSplash()
+
+    process.stdout.write(chalk.bold(' Updating android splash '))
     await updateAndroidSplash()
+
+    process.stdout.write(chalk.bold(' Updating ios splash '))
     await updateIOSSplash(config.previousIosSplashName, config.newIosSplashName)
+
     clearInterval(progressFeedback)
   }
 
