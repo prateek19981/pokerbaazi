@@ -69,6 +69,7 @@ export const styles = StyleSheet.create({
 
   FireRimImage: {
     position: 'absolute',
+    opacity: 0,
     height: seatAvatarRadius + 10,
     width: seatAvatarRadius + 10,
     top: -5,
