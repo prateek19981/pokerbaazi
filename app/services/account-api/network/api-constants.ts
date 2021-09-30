@@ -93,6 +93,7 @@ export const API_PATH = {
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
   REDEEM_GIFT_CARD: '/user/voucher/redeem',
   FANTASY_GAME_LOGIN: '/user/bb-pb-auth',
+  USER_SIGNIN_CREDS: '/oauth/user/signin/creds',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',

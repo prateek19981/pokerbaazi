@@ -1,11 +1,11 @@
 /**
  * Provides the functionality and API calls to the back end server
  * */
-import { Observable, of } from "rxjs"
+import { Observable, of, from } from "rxjs"
 import { ajax } from "rxjs/ajax"
 import { catchError, map, mergeMap } from "rxjs/operators"
 import { OauthApiError } from './oauth-errors'
-import { makeFirebaseSession, sendOTP, validateAjaxResp } from "./util"
+import { makeFirebaseSession, sendOTP, validateAjaxResp, validateReponse } from './util'
 import { API_NOT_IMPLEMENTED, MFA_REQUIRED, SDK_API_UNKOWN_SERVER_ERROR } from "./oauth-errors/err-codes"
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from "./config"
 import { config } from '@config'
@@ -13,7 +13,8 @@ import { CheckUser } from "./types/others/check-user"
 import { SignInCredentials } from "./types/sign-in/sign-in-credentials"
 import { SignUpCredentials } from "./types/sign-up/sign-up-credentials"
 import { MfaChannels } from "./types/others/mfa-helper"
-import { signInMfaRequiredType, SignUpFlowTypes } from "./api-types"
+import { signInMfaRequiredType, SignUpFlowTypes } from './api-types'
+import { Api } from '@services'
 
 /**
  * Signs in the user with the credentials
@@ -42,16 +43,8 @@ export function signInCreds(creds: SignInCredentials): Observable<SignUpFlowType
         (creds.firebase_token && SERVER_MFA_SUPPORT === "custom")
   )
     throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, API_NOT_IMPLEMENTED.errMessage)
-
-  return ajax({
-    url: `${config.AUTH_URL}/oauth/user/signin/creds`,
-    method: "post",
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(creds)
-  }).pipe(
-    mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
+  return from(Api.postUserSigninCreds(creds)).pipe(
+    mergeMap(_ => makeFirebaseSession(validateReponse<string>(_.msg).data)),
     catchError((err) => {
 
       // this is an API error

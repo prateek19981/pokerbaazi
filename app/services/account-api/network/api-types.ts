@@ -22,10 +22,18 @@ export interface BaseApiHandler {
 export interface ObjectInterface {
   [key: string]: any;
 }
-
+export interface Response<K>{
+  'api_version': string;
+  'api_code': number;
+  'status': "ok"|"not-ok";
+  'data': K;
+  'errCode': number,
+  'errMessage': string
+}
 export type APIResult = { kind: ApiConstants.API_TYPE_OK; msg: ObjectInterface };
 export type GetUserResult = { kind: ApiConstants.API_TYPE_OK; user: User };
 export type DefaultResult = { kind: ApiConstants.API_TYPE_OK; msg: '' };
+export type AuthResult = { kind: ApiConstants.API_TYPE_OK; msg: Response<string> };
 
 export type UserExistsResponse = {
   kind: ApiConstants.API_TYPE_OK;

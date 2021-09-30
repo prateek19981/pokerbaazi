@@ -104,6 +104,7 @@ import { GetPokerSchoolFreeQuizzes } from '../api-invokes/get-poker-school-free-
 import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
 import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapter-quiz'
+import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
 
 /**
  * Manages all requests to the API.
@@ -854,5 +855,12 @@ export class Api {
    */
   static async getFantasyGameUrl(): Promise<Types.DefaultResult> {
     return new GetFantasyGameUrl().invoke()
+  }
+
+  /**
+   * Post User sign-in creds
+   */
+  static async postUserSigninCreds(payload) {
+    return new PostUserSigninCreds().invoke(payload)
   }
 }
