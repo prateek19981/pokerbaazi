@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 12.74,
     borderRadius: 10,
     margin: 2,
-    // marginHorizontal: 6
   } as ViewStyle,
 
   InnerContainer: {

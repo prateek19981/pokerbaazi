@@ -1,52 +1,52 @@
 import { flow, types } from 'mobx-state-tree'
-import { SNACKBAR_STATUS, StatusType } from '@constants'
-import { Sentry } from '@services'
+import { StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
 
+const initialState = {
+  courses: [],
+  freeLessons: [],
+  chapterDetails: {},
+  individualCourseDetail: {
+    courseId: '',
+    name: '',
+    description: '',
+    type: '',
+    thumbnail: '',
+    chapterCount: 0,
+    videoCount: 0,
+    quizCount: 0,
+    chapter: [],
+  },
+  watchedVideoData: {},
+  videos: [],
+  quizzes: [],
+  id: '',
+  freeLessonsFilters: [],
+  coursesFilters: [],
+  filteredFreeLessonsData: [],
+  filteredCourses: [],
+  activeList: [],
+  quizType: '',
+  currentItem: {},
+  nextItem: {},
+  videoStatus: {},
+  isVideoCompleted: false,
+  totalRecords: 0,
+  isUserDetailLoading: true,
+}
+
 export const PokerSchoolCoursesModel = types
   .model('PokerSchoolCourses')
   .extend(withRootStore)
-  .volatile(() => ({
-    courses: [],
-    freeLessons: [],
-    chapterDetails: {},
-    individualCourseDetail: {
-      courseId: '',
-      name: '',
-      description: '',
-      type: '',
-      thumbnail: '',
-      chapterCount: 0,
-      videoCount: 0,
-      quizCount: 0,
-      chapter: [],
-    },
-    watchedVideoData: {},
-    videos: [],
-    quizzes: [],
-    id: '',
-    freeLessonsFilters: [],
-    coursesFilters: [],
-    filteredFreeLessonsData: [],
-    filteredCourses: [],
-    activeList: [],
-    quizType: '',
-    currentItem: {},
-    nextItem: {},
-    videoStatus: {},
-    isVideoCompleted: false,
-    totalRecords: 0,
-    isUserDetailLoading: true,
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
-
     getCoursesFilters(courses) {
       let tempFilters = []
       self.coursesFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       courses.forEach(course => {
-        if (course.type) {
+        if (course?.type !== 'null') {
           tempFilters.push({ name: course.type.toLowerCase(), title: course.type, type: 'type' })
         }
       })
@@ -78,10 +78,10 @@ export const PokerSchoolCoursesModel = types
       self.freeLessonsFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       let tempFilters = []
       freeLessons.forEach(freeLesson => {
-        if (freeLesson.gameType) {
+        if (freeLesson?.gameType !== 'null') {
           tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType, type: 'gameType' })
         }
-        if (freeLesson.audience) {
+        if (freeLesson?.audience !== 'null') {
           tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })
         }
       })
@@ -90,7 +90,7 @@ export const PokerSchoolCoursesModel = types
     },
 
     getSchoolVideosStatus() {
-      self.videoStatus = self.rootStore.PokerSchoolStore.appVideoProgress
+      self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
     },
 
   }))
@@ -184,23 +184,19 @@ export const PokerSchoolCoursesModel = types
         const params = [
           { key: 'chapterId', value: currentChapterId ?? self.individualCourseDetail.chapter[0].chapterId },
         ]
-        self.videos = []
-        self.quizzes = []
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
-        self.videos = msg.videos
-        self.quizzes = msg.quizzes
-        self.activeList = [...self.videos, ...self.quizzes]
-        const videoToWatch = self.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
-        return videoToWatch
+        self.activeList = msg.chapterDetails.videoAndQuiz
+        self.quizType = 'chapter'
+        return msg.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
 
-    setUserVideoViewedDuration(id, viewedDuration) {
-      self.videoStatus[id] = {
-        status: StatusType.STARTED,
+    setUserVideoViewedDuration(videoId, viewedDuration) {
+      self.videoStatus[videoId] = {
+        ...self.videoStatus[videoId],
         userViewed: viewedDuration
       }
     },
@@ -221,7 +217,9 @@ export const PokerSchoolCoursesModel = types
     }),
 
     clearVideosData() {
-      self.videoStatus = {}
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
     },
 
     getNextItemFromActiveList(currentItemId) {
@@ -236,4 +234,9 @@ export const PokerSchoolCoursesModel = types
       }
       return currentItem
     },
+
+    getWatchNowItem() {
+      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
+    }
+
   }))

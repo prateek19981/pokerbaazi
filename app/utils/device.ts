@@ -284,25 +284,25 @@ initializeTable()
 AccessibilityInfo.addEventListener('screenReaderChanged', handleScreenReaderChanged)
 
 Dimensions.addEventListener('change', updateConstants)
-
-const ED = require('expo-device')
-const UA = [
-  `${ED.modelName} `,
-  `${ED.manufacturer} `,
-  `${ED.brand} (`,
-  `${Platform.OS} `,
-  `${ED.osVersion}; Build/`,
-  `${ED.osBuildId};)`,
-]
-console.log(JSON.stringify(UA, null, 2))
-console.log(Device.model)
-console.log(DeviceInfo.getBrand())
-console.log(DeviceInfo.getManufacturerSync())
-console.log(DeviceInfo.getBuildIdSync())
-console.log(DeviceInfo.getSystemName())
-
-console.log(Device.systemVersion)
-console.log(DeviceInfo.getVersion())
+//
+// const ED = require('expo-device')
+// const UA = [
+//   `${ED.modelName} `,
+//   `${ED.manufacturer} `,
+//   `${ED.brand} (`,
+//   `${Platform.OS} `,
+//   `${ED.osVersion}; Build/`,
+//   `${ED.osBuildId};)`,
+// ]
+// console.log(JSON.stringify(UA, null, 2))
+// console.log(Device.model)
+// console.log(DeviceInfo.getBrand())
+// console.log(DeviceInfo.getManufacturerSync())
+// console.log(DeviceInfo.getBuildIdSync())
+// console.log(DeviceInfo.getSystemName())
+//
+// console.log(Device.systemVersion)
+// console.log(DeviceInfo.getVersion())
 
 // Object.keys(DeviceInfo).forEach((key) => {
 //   const result = DeviceInfo[key]()

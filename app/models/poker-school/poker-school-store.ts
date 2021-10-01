@@ -16,15 +16,17 @@ const schoolRootStoreProps = {
   Feeds: types.optional(PokerSchoolFeedsModel, {}),
 }
 
-const schoolRootStoreVolatileProps = () => ({
+const initialState = {
   appProgress: [],
   appQuizProgress: {},
   appVideoProgress: {},
-})
+}
 
-const schoolRootStoreActions = (self) => {
+const schoolRootStoreVolatileProps = () => initialState
 
-  const getSchoolUserProgress = (userProgress = []) => {
+const schoolRootStoreActions = (self) => ({
+
+  getSchoolUserProgress: (userProgress = []) => {
     userProgress.forEach(progress => {
       const { chapterProgress } = progress
       chapterProgress.forEach(chapter => {
@@ -37,30 +39,34 @@ const schoolRootStoreActions = (self) => {
         })
       })
     })
-  }
+  },
 
-  const fetchUserProgress = flow(function* (screenId) {
+  fetchUserProgress: flow(function* (screenId) {
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
-      getSchoolUserProgress(resp.msg.userProgress?.data)
+      self.getSchoolUserProgress(resp.msg.userProgress?.data)
       self.Quiz.getSchoolQuizzesStatus()
       self.Courses.getSchoolVideosStatus()
     } catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'getUserProgressFailed', sentryLogText: 'getPokerSchoolUserProgress' })
     }
-  })
+  }),
 
-  const clearUserSchoolData = () => {
+  clearUserProgressData: () => {
+    Object.keys(initialState).forEach(key => {
+      self[key] = initialState[key]
+    })
+  },
+
+  clearUserSchoolData: () => {
     self.Quiz.clearQuizzesData()
     self.Courses.clearVideosData()
+    self.Feeds.clearFeedsData()
+    self.Home.clearHomeData()
+    self.clearUserProgressData()
   }
-
-  return {
-    fetchUserProgress,
-    clearUserSchoolData
-  }
-}
+})
 
 export const PokerSchoolModel = types
   .model('PokerSchoolStore')

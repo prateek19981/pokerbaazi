@@ -4,26 +4,28 @@ import { AnswerType, StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
+const initialState = {
+  questionnaire: [],
+  totalQuestions: 0,
+  quizId: '',
+  userQuizzesResponses: {},
+  questionnaireScore: {
+    [AnswerType.CORRECT]: 0,
+    [AnswerType.WRONG]: 0,
+    [AnswerType.SKIPPED]: 0,
+  },
+  questionnaireData: [],
+  isQuizSubmitted: false,
+  freeQuizzes: [],
+  quizStatus: {},
+}
+
 export const PokerSchoolQuizModel = types
   .model('PokerSchoolQuiz', {
     // userResponses: types.frozen({})
   })
   .extend(withRootStore)
-  .volatile(() => ({
-    questionnaire: [],
-    totalQuestions: 0,
-    quizId: '',
-    userQuizzesResponses: {},
-    questionnaireScore: {
-      [AnswerType.CORRECT]: 0,
-      [AnswerType.WRONG]: 0,
-      [AnswerType.SKIPPED]: 0,
-    },
-    questionnaireData: [],
-    isQuizSubmitted: false,
-    freeQuizzes: [],
-    quizStatus: {},
-  }))
+  .volatile(() => initialState)
   .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === 'completed' ? StatusType.COMPLETED
@@ -68,11 +70,13 @@ export const PokerSchoolQuizModel = types
     },
 
     getSchoolQuizzesStatus() {
-      self.userQuizzesResponses = self.rootStore.PokerSchoolStore.appQuizProgress
+      self.userQuizzesResponses = { ...self.userQuizzesResponses, ...self.rootStore.PokerSchoolStore.appQuizProgress }
     },
 
     clearQuizzesData() {
-      self.userQuizzesResponses = {}
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
     },
 
     getQuestionnaireScore(screenId: string, quizId: string) {

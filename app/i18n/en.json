@@ -277,6 +277,7 @@
     "buttonClick": "button_click",
     "templateChatMsg": "template_chat_message_posted",
     "rafInviteAndEarn": "raf_invite_and_earn",
+    "rafInviteAndEarn10": "raf_invite_and_earn_user_stayed_10s",
     "rafMoreOptions": "raf_more_options",
     "rafWhatsapp": "raf_whatsapp",
     "rafCodeCopy": "raf_code_copy",

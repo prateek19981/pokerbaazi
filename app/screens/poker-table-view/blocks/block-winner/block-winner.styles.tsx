@@ -5,8 +5,12 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const height = 70
 const width = 70
-const lottieHeight = height + 20
-const lottieWidth = width + 20
+
+const winTheButtonLottieHeight = height + 20
+const winTheButtonLottieWidth = width + 20
+
+const winnerLottieHeight = height + 50
+const winnerLottieWidth = width + 50
 
 export const styles = StyleSheet.create({
   Container: {
@@ -17,9 +21,11 @@ export const styles = StyleSheet.create({
     height: height * Device.tableScale,
     justifyContent: 'center',
   } as ViewStyle,
+
   CloudBlob: {
     ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
+
   Particle: {
     position: 'absolute',
     width: 10 * Device.tableScale,
@@ -28,6 +34,7 @@ export const styles = StyleSheet.create({
     top: (-10 / 2) * Device.tableScale + Device.tableHeight / 2,
     zIndex: Z_INDEX_BLOCKS.WINNER_PARTICLES,
   } as ImageStyle,
+
   WinnerImage: {
     height: 120 * Device.tableScale,
     left: -25 * Device.tableScale,
@@ -36,6 +43,7 @@ export const styles = StyleSheet.create({
     width: 120 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.WINNER_IMAGE,
   } as ImageStyle,
+
   WinnerImageAnim: {
     position: 'absolute',
     left: (-25 - width / 2) * Device.tableScale + Device.tableWidth / 2,
@@ -62,12 +70,21 @@ export const styles = StyleSheet.create({
     zIndex: 5,
   } as TextStyle,
 
-  LottieContainer: {
+  WinnerLottieContainer: {
+    position: 'absolute',
+    zIndex: Z_INDEX_BLOCKS.WINNER_IMAGE,
+    left: (-winnerLottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-winnerLottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
+    width: winnerLottieWidth * Device.tableScale,
+    height: winnerLottieHeight * Device.tableScale,
+  } as ViewStyle,
+
+  WinTheButtonLottieContainer: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
-    left: (-lottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: (-lottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
-    width: lottieWidth * Device.tableScale,
-    height: lottieHeight * Device.tableScale,
+    left: (-winTheButtonLottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-winnerLottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
+    width: winTheButtonLottieWidth * Device.tableScale,
+    height: winTheButtonLottieHeight * Device.tableScale,
   } as ViewStyle
 })

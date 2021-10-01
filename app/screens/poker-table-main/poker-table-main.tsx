@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
@@ -19,8 +19,6 @@ import { PokerTableMainTopNavigator } from '../../navigation/poker-table-main-na
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
-
-const MAXIMUM_TABLES = 3
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
@@ -76,7 +74,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    if (store.PokerTables.openTables.length < MAXIMUM_TABLES) {
+    if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
       if (gameState.state?.isFreeRollTourney) {
         navigation.navigate('HomePracticeGames', { from: 'PokerTable' })

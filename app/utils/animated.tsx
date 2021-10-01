@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { forwardRef } from 'react'
 import { Animated } from 'react-native'
 
 const { subtract, multiply, divide, add, modulo } = Animated
@@ -33,3 +33,19 @@ export const interpolate = (animatedValue, {
     )
   )
 )
+
+export function createAnimatedComponentForwardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+  return forwardRef<React.Component<P, S>, P>((props, ref) => {
+    class Wrapper extends React.Component<P, S> {
+      render() {
+        return <Component {...this.props} ref={ref} />
+      }
+    }
+
+    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
+    return <AnimatedWrapper {...props} />
+
+  })
+}

@@ -1,7 +1,8 @@
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { OTPReader, secureMail, secureMobileNo } from '@utils'
+import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
@@ -25,16 +26,16 @@ interface OtpProps {
   isOpen?: boolean
 }
 
-export const Otp: Component<OtpProps> = memo(props => {
+export const Otp: Component<OtpProps> = memo(observer(props => {
   const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const rootStore = useStores()
-  const { listenForOtp } = rootStore.OtpStore
+  const { listenForOtp, otp: storeOTP, setOTP } = rootStore.OtpStore
   const autoFocus = React.useRef(null)
   const [hasFocus, setHasFocus] = useState(false)
   const setFocus = gotFocus => {
     setHasFocus(gotFocus)
   }
-  const [value, setValue] = useState('')
+  const [value, setValue] = useState(storeOTP || '')
   const [errorMsg, setErrorMsg] = useState(message)
 
   const changeText = value => {
@@ -50,25 +51,14 @@ export const Otp: Component<OtpProps> = memo(props => {
     }
   }, [value, isFocused])
 
-  const listenOTP = () => {
-    OTPReader.startListeningForOtp((otp) => {
-      changeText(otp)
-    })
-  }
-
   useEffect(() => {
-    if (listenForOtp) {
-      listenOTP()
-    } else {
-      OTPReader.removeListener()
-    }
-  }, [listenForOtp])
-
-  useEffect(() => {
-    return () => {
-      OTPReader.removeListener()
-    }
+    return () => setOTP('')
   }, [])
+
+  useEffect(() => {
+    storeOTP && changeText(storeOTP)
+  }, [storeOTP])
+
 
   useEffect(() => {
     setErrorMsg(message)
@@ -92,7 +82,7 @@ export const Otp: Component<OtpProps> = memo(props => {
         if (isFocused) {
           autoFocus.current.focus()
         } else {
-          setValue('')
+          // setValue('')
           // Keyboard.dismiss()
         }
       })
@@ -145,7 +135,7 @@ export const Otp: Component<OtpProps> = memo(props => {
       {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
     </View>
   )
-})
+}))
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
   const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
@@ -154,6 +144,13 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
   const [otp, setOTP] = useState('')
   const [message, setMessage] = useState('')
   const [resetOTP, setResetOTP] = useState(false)
+
+  const rootStore = useStores()
+  const { removeListenForOTP } = rootStore.OtpStore
+
+  useEffect(() => {
+    return () => removeListenForOTP();
+  }, [])
 
   let timerInterval
   useEffect(() => {
@@ -201,6 +198,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
   }
 
   const onModalClose = () => {
+    removeListenForOTP();
     setMessage('')
     onClose()
     setResetOTP(prevState => !prevState)

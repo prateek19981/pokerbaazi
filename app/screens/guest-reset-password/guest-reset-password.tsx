@@ -86,7 +86,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const rootStore = useStores()
 
-  const { requestOtp } = rootStore.OtpStore
+  const { requestOtp, removeListenForOTP } = rootStore.OtpStore
   const { userId } = props.route.params
   const [timerValue, setTimerValue] = useState(25)
   const [otp, setOtp] = useState('')
@@ -104,6 +104,10 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       clearTimeout(timerInterval)
     }
   }, [timerValue])
+
+  useEffect(() => {
+    return () => removeListenForOTP()
+  }, [])
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {

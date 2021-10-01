@@ -1,0 +1,280 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { Text, ScrollView, TouchableOpacity } from 'react-native'
+import { SfsConnector } from '../../../app/services/connector-sfs'
+import { storiesOf } from '@storybook/react-native'
+import { Button } from '@components'
+import getLobbyDetails from '../../../app/services/connector-sfs/methods/game-table/get-lobby-details'
+import * as CONSTANTS from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
+import * as SFS2X from 'sfs2x-api'
+
+storiesOf('New Game Engine', module).add('New Game Engine', () => {
+  const sfsConnector = useRef(null)
+  const [responseData, setRespData] = useState([])
+  const [zoom, setZoomList] = useState([])
+  const [cashList, setCashList] = useState([])
+
+  function onConnectionLost(evtParams) {
+    const reason = evtParams.reason
+    if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
+      if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
+        console.error('A disconnection occurred due to inactivity')
+      } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
+        console.error('You have been kicked by the moderator')
+      } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
+        console.error('You have been banned by the moderator')
+      } else {
+        console.error('A disconnection occurred due to unknown reason; please check the server log')
+      }
+    } else {
+    }
+  }
+
+  function getConnection(evtParams: any) {
+    console.log(evtParams, 'evtParamss story')
+    if (evtParams.success) {
+      sfsConnector.current.loginRequest('user789', 'test123')
+      console.info('Connected to SmartFoxServer 2X!')
+    } else {
+      console.info('Connection failed. Is the server running at all?')
+    }
+  }
+  function parseResponse(eventName, params) {
+    try {
+      const parsedResult = JSON.parse(params.getUtfString('data'))
+      console.info(eventName, parsedResult)
+      // setRespData([...responseData, JSON.stringify(parsedResult, null, 2)])
+      if (eventName === 'lobby.lobby_details') {
+        const data = Object.values(parsedResult.configData['1']['1'])
+        setZoomList([...parsedResult.mainLobbyZoomSharedData['11']['1'], ...data])
+      } else if (eventName === CONSTANTS.LOBBY_ROOM_DETAILS) {
+        setCashList(parsedResult.roomList)
+      }
+      // eventObj.emit(eventName, [{ ...parsedResult }])
+    } catch (err) {
+      console.error('Error in parseResponse method: ', err)
+    }
+  }
+  function handleExtensionResponse(evtParams: any) {
+    console.log('HanldeExistingResp', evtParams.cmd)
+    switch (evtParams.cmd) {
+      case CONSTANTS.ROOM_DETAILS_REQUEST:
+        parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
+        break
+
+      case CONSTANTS.GAME_INIT_REQUEST:
+        parseResponse(CONSTANTS.GAME_INIT, evtParams.params)
+        break
+
+      case CONSTANTS.SEAT_INFO_REQUEST:
+        parseResponse(CONSTANTS.SEAT_INFO, evtParams.params)
+        break
+
+      case CONSTANTS.POT_INFO_REQUEST:
+        parseResponse(CONSTANTS.POT_INFO, evtParams.params)
+        break
+
+      case CONSTANTS.SEAT_REQUEST:
+        parseResponse(CONSTANTS.SEAT, evtParams.params)
+        break
+
+      case CONSTANTS.GAME_START_REQUEST:
+        parseResponse(CONSTANTS.GAME_START, evtParams.params)
+        break
+
+      case CONSTANTS.HOLE_CARDS_REQUEST:
+        parseResponse(CONSTANTS.HOLE_CARDS, evtParams.params)
+        break
+
+      case CONSTANTS.USER_TURN_REQUEST:
+        parseResponse(CONSTANTS.USER_TURN, evtParams.params)
+        break
+
+      case CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST:
+        parseResponse(CONSTANTS.ADVANCE_PLAYER_ACTION, evtParams.params)
+        break
+
+      case CONSTANTS.DEALER_CARDS_REQUEST:
+        parseResponse(CONSTANTS.DEALER_CARDS, evtParams.params)
+        break
+
+      case CONSTANTS.WINNER_INFO_REQUEST:
+        parseResponse(CONSTANTS.WINNER_INFO, evtParams.params)
+        break
+
+      case CONSTANTS.GAME_READY_REQUEST:
+        parseResponse(CONSTANTS.GAME_READY, evtParams.params)
+        break
+
+      case CONSTANTS.HAND_STRENGTH_REQUEST:
+        parseResponse(CONSTANTS.HAND_STRENGTH, evtParams.params)
+        break
+
+      case CONSTANTS.WAIT_LIST_STATUS_REQUEST:
+        parseResponse(CONSTANTS.WAIT_LIST_STATUS, evtParams.params)
+        break
+
+      case CONSTANTS.PLAYER_INFO_REQUEST:
+        parseResponse(CONSTANTS.PLAYER_INFO, evtParams.params)
+        break
+
+      case CONSTANTS.REQUEST_STATUS_REQUEST:
+        parseResponse(CONSTANTS.REQUEST_STATUS, evtParams.params)
+        break
+
+      case CONSTANTS.RESERVE_SEAT_REQUEST:
+        parseResponse(CONSTANTS.RESERVE_SEAT, evtParams.params)
+        break
+
+      case CONSTANTS.TAKE_SEAT_REQUEST:
+        parseResponse(CONSTANTS.TAKE_SEAT, evtParams.params)
+        break
+
+      case CONSTANTS.LEAVE_SEAT_REQUEST:
+        parseResponse(CONSTANTS.LEAVE_SEAT, evtParams.params)
+        break
+
+      case CONSTANTS.TOPUP_LOAD_REQUEST:
+        parseResponse(CONSTANTS.TOPUP_LOAD, evtParams.params)
+        break
+
+      case CONSTANTS.TOPUP_REQUEST:
+        parseResponse(CONSTANTS.TOPUP, evtParams.params)
+        break
+
+      case CONSTANTS.CHATING_REQUEST:
+        parseResponse(CONSTANTS.CHATTING, evtParams.params)
+        break
+
+      case CONSTANTS.SMILY_REQUEST:
+        parseResponse(CONSTANTS.SMILY, evtParams.params)
+        break
+
+      case CONSTANTS.USERS_PROFIT_LOSS_REQUEST:
+        parseResponse(CONSTANTS.USER_PROFIT_LOSS, evtParams.params)
+        break
+
+      case CONSTANTS.USER_STATISTICS_REQUEST:
+        parseResponse(CONSTANTS.USER_STATISTICS, evtParams.params)
+        break
+
+      case CONSTANTS.SITOUT_REQUEST:
+        parseResponse(CONSTANTS.SITOUT, evtParams.params)
+        break
+
+      case CONSTANTS.WAITING_LIST_REQUEST:
+        parseResponse(CONSTANTS.WAITING_LIST, evtParams.params)
+        break
+
+      case CONSTANTS.SHOW_CARDS_REQUEST:
+        parseResponse(CONSTANTS.SHOW_CARDS, evtParams.params)
+        break
+
+      case CONSTANTS.AUTO_POST_BB_REQUEST:
+        parseResponse(CONSTANTS.AUTO_POST_BB, evtParams.params)
+        break
+
+      case CONSTANTS.USER_ACTION_REQUEST:
+        parseResponse(CONSTANTS.USER_ACTION, evtParams.params)
+        break
+
+      case CONSTANTS.RIT_REQUEST:
+        parseResponse(CONSTANTS.RIT, evtParams.params)
+        break
+
+      case CONSTANTS.PLAYER_NOTES_REQUEST:
+        parseResponse(CONSTANTS.PLAYER_NOTES, evtParams.params)
+        break
+
+      case CONSTANTS.STRADDE_REQUEST:
+        parseResponse(CONSTANTS.STRADDLE, evtParams.params)
+        break
+
+      case CONSTANTS.JOIN_GAME_REQUEST:
+        parseResponse(CONSTANTS.JOIN, evtParams.params)
+        break
+
+      case CONSTANTS.QUIT_TABLE_REQUEST:
+        parseResponse(CONSTANTS.QUIT_TABLE, evtParams.params)
+        break
+
+      case CONSTANTS.LOBBY_REQUEST_STATUS:
+        console.info('lobby.request_status', evtParams.params)
+        break
+
+      case CONSTANTS.LOBBY_DUMMY_REQUEST:
+        console.info('lobby.request_dummy')
+        break
+
+      case CONSTANTS.LOBBY_DETAILS:
+        parseResponse(CONSTANTS.LOBBY_DETAILS, evtParams.params)
+        break
+
+      case 'lobby.roomDetails':
+        parseResponse('lobby.roomDetails', evtParams.params)
+    }
+  }
+  useEffect(() => {
+    sfsConnector.current = new SfsConnector()
+    sfsConnector.current.initSFS(getConnection, onConnectionLost, handleExtensionResponse)
+    return () => {
+      sfsConnector.current.removeAllListeners()
+    }
+  }, [])
+  const getZoomDetails = () => {
+    sfsConnector.current.getLobbyDetails(11)
+  }
+
+  const chatMessage = () => {
+    sfsConnector.current.chatRequest('test')
+  }
+
+  const onJoinRoom = (roomName) => {
+    // sfsConnector.current.joinRoomRequest(roomName)
+    sfsConnector.current.getRoomDetails(roomName)
+  }
+
+  const leaveGame = () => {
+    sfsConnector.current.leaveZoomGameRequest(sfsConnector.current.sfs.lastJoinedRoom)
+  }
+
+  return (
+    <ScrollView nestedScrollEnabled={true}>
+      <Button title={'Get Zoom lobby details'} onPress={getZoomDetails} />
+      <Button title={'Chat Message'} onPress={chatMessage} />
+      <Button title={'Leave Game'} onPress={leaveGame} />
+      {/* <ScrollView style={{ height: 400, borderWidth: 1 }}> */}
+      {/* {responseData.map((item, i) => ( */}
+      {/*  <Text key={i}>{item}</Text> */}
+      {/* ))} */}
+      {/* </ScrollView> */}
+      <ScrollView style={{ height: 400, borderWidth: 1 }}>
+        {zoom.map((item, i) => (
+          <TouchableOpacity
+            onPress={() => onJoinRoom(item.roomName || item.configId)}
+            key={item.roomName || i}
+            style={{ borderWidth: 1, justifyContent: 'center', alignItems: 'center' }}
+          >
+            <Text>
+              {item.roomName || item.gameVarient}-{item.smallBlind} / {item.bigBlind} -{' '}
+              {item.joinedUserCount || item.numberOfUsers} {item.minSize}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      <ScrollView style={{ height: 400, borderWidth: 1, marginTop: 10 }}>
+        {cashList.map((item, i) => (
+          <TouchableOpacity
+            onPress={() => onJoinRoom(item.roomName)}
+            key={item.roomName || i}
+            style={{ borderWidth: 1, justifyContent: 'center', alignItems: 'center' }}
+          >
+            <Text>
+              {item.roomName}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+    </ScrollView>
+  )
+})

@@ -37,7 +37,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const activeTabsCount = useRef(0)
   const positionAnimationEnabled = useRef(new Animated.Value(1)).current
-  const tabCards = new Array(5).fill('')
+  const tabCards = new Array(6).fill('')
   const tabsRange = new Array(maximumTabs).fill(0).map((_, i) => i)
   const tabsInfo = useRef<TabsInfoRef[]>(tabsRange.map((tabIndex) => ({
     active: false,
@@ -295,7 +295,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         <TouchableOpacity
           activeOpacity={1}
           style={styles.Button}
-          onPress={() => { onJoinSimilarPress && onJoinSimilarPress() }}>
+          onPress={onJoinSimilarPress}>
           <CustomImage
             style={styles.PokerTableTabsButtonImage}
             source={images['image_table_switch_normal']}

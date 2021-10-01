@@ -84,10 +84,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   const watchNowHandler = async() => {
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
-    await store.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoToWatch.id)
-    await store.PokerSchoolStore.Courses.getNextItemFromActiveList(videoToWatch.id)
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id })
-
   }
 
   return (
@@ -157,6 +154,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {
                           return (
+                            chapter.videoCount !== 0 &&
                             <PokerSchoolCourseCard courseTitle={chapter.chapterName}
                               onPress={() => onPress(chapter)}
                               source={chapter.chapterThumbnail}

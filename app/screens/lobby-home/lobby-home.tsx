@@ -23,6 +23,7 @@ import { DIALOG_STATE } from '@constants'
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
 import { CleverTap } from '@services'
+import { SfsConnector } from '../../services/connector-sfs'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -91,6 +92,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       store.CashierStore.getPendingBonus(true)
+
+      const connector = new SfsConnector()
+      connector.initSFS()
 
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])

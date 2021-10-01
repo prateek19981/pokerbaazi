@@ -2,18 +2,21 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
+const initialState = {
+  homeScreen: [],
+  homeScreenLiveStream: [],
+  homeScreenCourses: [],
+  homeScreenFreeLessons: [],
+  homeScreenQuizzes: [],
+  homeScreenBanners: [],
+  homeScreenFeeds: [],
+  homeScreenOrder: [],
+  isPlaying: true
+}
+
 export const PokerSchoolHomeModel = types
   .model('PokerSchoolHome', {}).extend(withRootStore)
-  .volatile(() => ({
-    homeScreen: [],
-    homeScreenLiveStream: [],
-    homeScreenCourses: [],
-    homeScreenFreeLessons: [],
-    homeScreenQuizzes: [],
-    homeScreenBanners: [],
-    homeScreenFeeds: [],
-    homeScreenOrder: [],
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
     fetchSchoolHomeScreen: flow(function* (screenId: string) {
       try {
@@ -30,4 +33,14 @@ export const PokerSchoolHomeModel = types
         self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
       }
     }),
+
+    clearHomeData: () => {
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
+    },
+
+    setPlayer: (player) => {
+      self.isPlaying = player
+    }
   }))

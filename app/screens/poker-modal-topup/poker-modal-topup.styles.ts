@@ -148,12 +148,21 @@ export const styles = StyleSheet.create({
 
   TopUpButtonContainer: {
     marginTop: 20,
-    marginBottom: 70,
+    marginBottom: 15,
   },
   TopUpButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.regular,
+  },
+  PromoBalanceText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    includeFontPadding: false,
+    textAlign: 'center',
+    marginBottom: 50,
+    marginTop: 5
   },
   TopUpInput: {
     height: 35,

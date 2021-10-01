@@ -18,7 +18,7 @@ import {
   ScreenHeader,
   StatusBar,
 } from '@components'
-import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { CustomSvg, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -45,7 +45,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenLiveStream,
     homeScreenCourses,
     homeScreenFreeLessons,
-    homeScreenFeeds,
     homeScreenQuizzes,
     homeScreenBanners,
   } = store.PokerSchoolStore.Home
@@ -101,16 +100,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       <>
         {
           homeScreenLiveStream.map((liveStream) =>
-            <PokerSchoolFeedsCard
-              key={liveStream.streamId}
-              title={liveStream.title}
-              proficiency={liveStream.tags[0]}
-              language={liveStream.tags[1]}
-              isActive={liveStream.isActive}
-              videoURL={liveStream.videoId}
-              broadcastDate={transformDateTime(liveStream.dateTime, DATE_FORMAT.dddd_MMMM_Do_YYYY, DATE_FORMAT.DD_MMM_YYYY)}
-              broadcastTime={transformDateTime(liveStream.dateTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)}
-              thumbnailSource={liveStream.thumbnail}/>,
+            liveStream.isActive &&
+                  <PokerSchoolFeedsCard
+                    key={liveStream.streamId}
+                    title={liveStream.title}
+                    proficiency={liveStream.tags[0]}
+                    language={liveStream.tags[1]}
+                    videoURL={liveStream.videoId}
+                    broadcastDate={liveStream.dateTime}
+                    broadcastTime={liveStream.dateTime}
+                    thumbnailSource={liveStream.thumbnail} />,
           )
         }
       </>
@@ -150,16 +149,18 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           focusable={true}>
           <View style={styles.BlankView} />
           {
-            homeScreenCourses.map((course) =>
-              <PokerSchoolHomeCourseCard title={course.name}
-                language={'English'}
-                thumbnailSource={course.thumbnail}
-                videoCount={course.videoCount}
-                quizCount={course.quizCount}
-                proficiency={course.type}
-                onPress={() => onPressHomeCourse(course)}
-                key={course.courseId}
-              />
+            homeScreenCourses.map((course) => {
+              return course.videoCount !== 0 &&
+                  <PokerSchoolHomeCourseCard title={course.name}
+                    language={'English'}
+                    thumbnailSource={course.thumbnail}
+                    videoCount={course.videoCount}
+                    quizCount={course.quizCount}
+                    proficiency={course.type}
+                    onPress={() => onPressHomeCourse(course)}
+                    key={course.courseId}
+                  />
+            },
             )
           }
         </ScrollView>

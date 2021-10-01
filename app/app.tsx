@@ -25,7 +25,6 @@ import {
 import { Sentry, CleverTap } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
-import '@translate'
 import { translate } from '@translate'
 
 ReactScreens.enableScreens()

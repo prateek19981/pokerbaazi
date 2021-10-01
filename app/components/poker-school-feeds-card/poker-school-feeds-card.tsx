@@ -1,22 +1,24 @@
-import React, { memo, useCallback, useState } from 'react'
+import React, { memo, useCallback, useEffect, useState } from 'react'
 import { Platform, Text, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 import { Button } from '../rn-elements'
 import { CustomImage } from '../custom-image'
-import { Device } from '@utils'
+import { DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
+import { Reminder } from '@services'
+import { useStores } from '@models'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
   const [playing, setPlaying] = useState(true)
-
+  const rootStore = useStores()
+  const { isPlaying } = rootStore.PokerSchoolStore.Home
   const {
     thumbnailSource,
     broadcastDate,
     broadcastTime,
     title,
-    isActive = false,
     proficiency,
     language,
     videoURL,
@@ -24,7 +26,13 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   const onStateChange = useCallback(async (state) => {
     if (state === 'ended') {
-      setPlaying(true)
+      setPlaying(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      rootStore.PokerSchoolStore.Home.setPlayer(false)
     }
   }, [])
 
@@ -37,8 +45,8 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       />
       <View style={styles.DetailContainer}>
         <View>
-          <Text style={styles.BroadCast}>{broadcastDate}</Text>
-          <Text style={styles.BroadCast}>{broadcastTime}</Text>
+          <Text style={styles.BroadCast}>{transformDateTime(broadcastDate, '', DATE_FORMAT.DD_MMM_YYYY)}</Text>
+          <Text style={styles.BroadCast}>{transformDateTime(broadcastTime, '', DATE_FORMAT.h_mm_A)}</Text>
         </View>
         <>
           <Button
@@ -46,6 +54,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
             type='outline'
             buttonStyle={styles.RemainderButton}
             titleStyle={styles.RemainderText}
+            onPress={() => Reminder.getInstance().setReminder({ eventDate: broadcastDate, eventTitle: title, _isUpdate: false })}
             icon={<Icon name='header-notification'
               size={12}
               color='white'
@@ -60,16 +69,9 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   const LiveEvent = () => <View style={styles.YouTubeContainer}>
     <CustomYoutubeIframe
-      webViewStyle={styles.WebViewStyle}
-      webViewProps={{
-        renderToHardwareTextureAndroid: true,
-        androidLayerType:
-          Platform.OS === 'android' && Platform.Version <= 22 ? 'hardware' : 'none',
-      }}
-      height={Device.horizontalScale(211)}
-      play={playing}
+      play={isPlaying}
       videoId={videoURL}
-      onChangeState={onStateChange}
+      onChangeStateCustom={onStateChange}
     />
     <TouchableOpacity
       // TouchableOpacity to "steal" taps
@@ -79,8 +81,8 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
   </View>
 
   return (
-    <View>
-      {isActive ? <LiveEvent /> : <UpComingEvent />}
+    <View style={styles.MainContainer}>
+      {videoURL?.length > 0 ? <LiveEvent /> : <UpComingEvent/>}
       <View style={styles.TitleContainer}>
         <View style={styles.TagContainer}>
           <Text style={styles.Tag}>{proficiency}</Text>

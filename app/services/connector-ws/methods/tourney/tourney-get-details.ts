@@ -21,21 +21,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealDone = this.parseBool(source.dealMakingProcessed)
   data.isBonusChipsAllowed = this.parseBool(1)
 
-  if (source.tournamentWinnerList) {
-    data.prizeList = source.tournamentWinnerList.map(winner => ({
-      rank: this.parseInt(winner.rank),
-      userName: this.parseString(winner.userName),
-      userId: this.parseInt(winner.userId),
-      amount: this.parseFloat(winner.prizeDetails?.split(' ')[0]),
-      dealDone: this.parseBool(winner.dealMakingAccepted)
-    }))
-  } else {
-    data.prizeList = source.tournamentPriceList.map(prize => ({
-      rank: this.parseString(prize.lable),
-      amount: this.parseFloat(prize.value?.split(' ')[0])
-    }))
-  }
-
   data.playerEntriesList = source.tournamentPlayerList.map(entry => ({
     rank: this.parseInt(entry.rank),
     walletAmount: this.parseFloat(entry.walletAmount),
@@ -143,6 +128,31 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       serverUrl: this.parseString(source.parentTournamentDetails.serverURL),
       serverId: this.parseInt(source.parentTournamentDetails.serverId),
       tourneyId: this.parseInt(source.parentTournamentDetails.id)
+    })
+  }
+
+  if (source.tournamentWinnerList) {
+    data.prizeList = source.tournamentWinnerList.map(winner => {
+      const prizeAmount = this.parseFloat(winner.prizeDetails?.split(' ')[0])
+      return ({
+        rank: this.parseInt(winner.rank),
+        userName: this.parseString(winner.userName),
+        userId: this.parseInt(winner.userId),
+        amount: prizeAmount,
+        dealDone: this.parseBool(winner.dealMakingAccepted),
+        isPrizeTicket: prizeAmount === 0 || (data.parentTourneyDetails?.length && prizeAmount === 1),
+        winPercent: this.parseFloat((prizeAmount / data.prizeAmount) * 100)
+      })
+    })
+  } else {
+    data.prizeList = source.tournamentPriceList.map(prize => {
+      const prizeAmount = this.parseFloat(prize.value?.split(' ')[0])
+      return ({
+        amount: prizeAmount,
+        rank: this.parseString(prize.lable),
+        isPrizeTicket: prizeAmount === 0 || (data.parentTourneyDetails?.length && prizeAmount === 1),
+        winPercent: this.parseFloat((prizeAmount / data.prizeAmount) * 100)
+      })
     })
   }
 

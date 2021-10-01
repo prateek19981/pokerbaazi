@@ -1,6 +1,7 @@
 import { images } from '@utils'
 
 import winTheButtonLottie from './assets/win-the-button-lottie.json'
+import winnerLottie from './assets/winner-lottie.json'
 
 const assets = {
   streaksBottom: images['image_streaks_bottom'],
@@ -16,6 +17,7 @@ const assets = {
     images['image_star_5'],
     images['image_star_6'],
   ],
-  winTheButtonLottie: winTheButtonLottie
+  winTheButtonLottie: winTheButtonLottie,
+  winnerLottie: winnerLottie
 }
 export default assets

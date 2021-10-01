@@ -58,8 +58,16 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey90,
-    marginTop: 15,
     textAlign: 'center'
+  } as TextStyle,
+
+  BonusNotAllowedText: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    marginTop: 15,
+    marginBottom: 4,
+    color: colors.palette.red06
   } as TextStyle,
 
   Title: {

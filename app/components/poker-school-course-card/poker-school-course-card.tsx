@@ -19,6 +19,7 @@ export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCar
     quizCount,
   } = props
 
+  const quizCountText = <Text style={styles.LessonNumber}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
   return (
     <TouchableOpacity style={styles.Container} onPress={onPress}>
       <View style={styles.ImageContainer}>
@@ -32,7 +33,7 @@ export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCar
       <View style={styles.DetailContainer}>
         <Text numberOfLines={2} style={styles.LessonTitle}>{courseTitle}</Text>
         <View style={styles.ArrowContainer}>
-          <Text style={styles.LessonNumber}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} | {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
+          <Text style={styles.LessonNumber}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount !== 0 && quizCountText} </Text>
           <Icon name={'more-arrow'} size={12} color={colors.palette.black41} />
         </View>
       </View>

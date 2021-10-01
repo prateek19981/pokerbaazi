@@ -52,6 +52,10 @@ import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 //   waitingListRequest,
 // } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
+import getLobbyDetails from './methods/game-table/get-lobby-details'
+import joinZoomGameRequest from './methods/game-table/join-zoom-game-request'
+import leaveZoomGameRequest from './methods/game-table/leave-zoom-game-request'
+import getRoomDetails from './methods/game-table/get-room-details'
 
 export class SfsConnector {
   sfs: any = null
@@ -79,11 +83,42 @@ export class SfsConnector {
   joinGameRequestAfterSitOut = joinGameRequestAfterSitOut
   quitTableRequest = quitTableRequest
   lobbyDummyRequest = lobbyDummyRequest
+  getLobbyDetails = getLobbyDetails
+  joinZoomGameRequest = joinZoomGameRequest
+  leaveZoomGameRequest = leaveZoomGameRequest
+  getRoomDetails = getRoomDetails
 
-  async initSFS() {
+  initSFS(onConnection?, onConnectionLost?, handleExtensionResponse?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
-    this.sfs = await new SFS2X.SmartFox({})
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+    const _onConnection = onConnection || this.getConnection
+    const _onConnectionLost = onConnectionLost || this.onConnectionLost
+    const _handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
+    const config = {
+      host: "3.7.76.141",
+      port: 8080,
+      zone: "PokerGame",
+      debug: true
+    }
+
+    // Create SmartFox client instance
+    this.sfs = new SFS2X.SmartFox(config)
+
+    // Add event listeners
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, _onConnection, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, _onConnectionLost, this)
+    // this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
+    // this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
+    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, _handleExtensionResponse, this)
+
+    // Connect to SFS2X
+    this.sfs.connect()
+  }
+
+  getInstance() {
+    if (!this.sfs) {
+      this.initSFS()
+    }
+    return this.sfs
   }
 
   removeAllListeners() {
@@ -111,7 +146,9 @@ export class SfsConnector {
   }
 
   getConnection(evtParams: any) {
+    console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
+      this.loginRequest('user789', 'test123')
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
@@ -119,7 +156,7 @@ export class SfsConnector {
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful!')
+    console.info('Login successful!', evtParams)
   }
 
   onLoginError(evtParams: any) {
@@ -134,6 +171,7 @@ export class SfsConnector {
 
   onRoomJoined(evtParams: any) {
     console.info('onRoomJoined called ', evtParams.room._name)
+    this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)
@@ -156,6 +194,7 @@ export class SfsConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    console.log('HanldeExistingResp', evtParams)
     switch (evtParams.cmd) {
       case CONSTANTS.ROOM_DETAILS_REQUEST:
         this.parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
@@ -303,6 +342,10 @@ export class SfsConnector {
 
       case CONSTANTS.LOBBY_DUMMY_REQUEST:
         console.info('lobby.request_dummy')
+        break
+
+      case 'lobby.lobby_details':
+        this.parseResponse('lobby.lobby_details', evtParams.params)
         break
     }
   }

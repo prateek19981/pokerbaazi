@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
+import { useStores } from '@models'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
@@ -28,7 +29,8 @@ const signInConstraints = {
 }
 
 export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberProps> = observer((props) => {
-
+  const rootStore = useStores()
+  const { addListenForOTP } = rootStore.OtpStore
   const { isLoading, submitDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
@@ -39,6 +41,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
     if (error && error.mobile) {
       error.mobile && setErrorMsgForMobile(error.mobile[0])
     } else {
+      addListenForOTP()
       submitDetails(mobile)
     }
   }

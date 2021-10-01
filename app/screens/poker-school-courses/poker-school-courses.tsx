@@ -77,7 +77,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
             <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />
             <ScrollView style={styles.DataContainer} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}>
               {filteredCourses.map((item, index) => {
-                return <PokerSchoolCourseCard
+                return item.videoCount !== 0 && <PokerSchoolCourseCard
                   key={index}
                   source={item.thumbnail}
                   onPress={() => onPress(item)}

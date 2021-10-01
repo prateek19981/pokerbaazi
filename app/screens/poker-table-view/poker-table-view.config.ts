@@ -133,6 +133,8 @@ export const Z_INDEX_BLOCKS = {
 
   HAND_STRENGTH_METER: 17,
 
+  SHOW_CARD_EYE_ICON: 11
+
 }
 
 export const Z_INDEX_MODALS = {

@@ -3,29 +3,31 @@ import uniqBy from 'lodash/uniqBy'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
+const initialState = {
+  feeds: [],
+  feedFilters: [],
+  filteredFeeds: [],
+  totalRecords: 0,
+}
+
 export const PokerSchoolFeedsModel = types
   .model('PokerSchoolFeeds', {}).extend(withRootStore)
-  .volatile(() => ({
-    feeds: [],
-    feedFilters: [],
-    filteredFeeds: [],
-    totalRecords: 0,
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
     getFeedsFilters(feeds) {
       let tempFilters = []
       self.feedFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       feeds.forEach(feed => {
-        if (feed.gameType) {
+        if (feed?.gameType !== 'null') {
           tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType, type: 'gameType' })
         }
-        if (feed.audience) {
+        if (feed?.audience !== 'null') {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
         }
-        if (feed.tags?.tag1) {
+        if (feed?.tags?.tag1 !== 'null') {
           tempFilters.push({ name: feed.tags.tag1.toLowerCase(), title: feed.tags.tag1, type: 'tags' })
         }
-        if (feed.tags?.tag2) {
+        if (feed?.tags?.tag2 !== 'null') {
           tempFilters.push({ name: feed.tags.tag2.toLowerCase(), title: feed.tags.tag2, type: 'tags' })
         }
       })
@@ -57,4 +59,11 @@ export const PokerSchoolFeedsModel = types
         self.rootStore.showApiError({ error, defaultError: 'getSchoolFeedDetailsFailed', sentryLogText: 'getSchoolFeedDetails' })
       }
     }),
+
+    clearFeedsData: () => {
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
+    }
+
   }))

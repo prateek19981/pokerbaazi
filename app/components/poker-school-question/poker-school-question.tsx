@@ -6,7 +6,7 @@ import { Button } from '../rn-elements'
 import { CardView } from '../card-view'
 import { LottieView } from '../lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
-import { Device, isEmpty } from '@utils'
+import { isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { StatusType } from '@constants'
 
@@ -204,11 +204,8 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         <View style={styles.ImageContainer}>
           {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
             : currentQuestion.videoId ? <CustomYoutubeIframe
-              height={Device.verticalScale(126)}
               play={false}
               videoId={currentQuestion.videoId}
-              volume={10}
-              initialPlayerParams={{ loop: false }}
             /> : null }
         </View>
         <View style={styles.OptionsContainer}>

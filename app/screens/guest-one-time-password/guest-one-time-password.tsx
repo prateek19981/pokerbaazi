@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
 import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { config } from '@config'
-import { FlowType, MfaType, OTPReader } from '@utils'
+import { FlowType, MfaType } from '@utils'
+import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
@@ -47,18 +49,13 @@ export const Otp = (props) => {
     setErrorMsg('')
   }
 
-  const listenOTP = () => {
-    OTPReader.startListeningForOtp((otp) => {
-      changeText(otp)
-    })
-  }
+  useEffect(() => {
+    return () => props.setOTP('')
+  }, [])
 
   useEffect(() => {
-    listenOTP()
-    return () => {
-      OTPReader.removeListener()
-    }
-  }, [])
+    props.otp && changeText(props.otp);
+  }, [props.otp])
 
   const isFocus = (index) => {
     return hasFocus && index === value.length
@@ -150,7 +147,9 @@ export const Otp = (props) => {
   )
 }
 
-export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = ({ route }) => {
+export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const rootStore = useStores()
+  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore;
   const [timerValue, setTimerValue] = useState(25)
   const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
   const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
@@ -158,7 +157,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   const navigation = useNavigation()
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
+      uri: config.STATIC_SCREENS.SUPPORT,
       title: 'Contact Us',
     })
   }
@@ -174,6 +173,10 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
       clearTimeout(timerInterval)
     }
   }, [timerValue])
+
+  useEffect(() => {
+    return () => removeListenForOTP();
+  }, [])
 
   const onResendOtpPress = () => {
     setTimerValue(25)
@@ -195,7 +198,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
               <Text>{`OTP sent to ${phoneNo}`}</Text>
             </View>
             <CardView style={styles.OtpContainer}>
-              <Otp onSubmit={submit} />
+              <Otp onSubmit={submit} otp={otp} setOTP={setOTP} />
             </CardView>
             <View style={styles.MiddleContainer}>
               <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
@@ -222,4 +225,4 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
       </KeyboardAvoidingView>
     </View>
   )
-}
+})

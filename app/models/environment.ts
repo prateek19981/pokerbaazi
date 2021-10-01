@@ -1,5 +1,6 @@
 import { LobbyConnector, LoginConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
 import { config } from '@config'
+import { SfsConnector } from '../services/connector-sfs'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 
@@ -9,6 +10,7 @@ export class Environment {
   loginConnector: LoginConnector
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
+  sfsConnector: SfsConnector
 
   constructor() {
     if (__DEV__)
@@ -60,6 +62,13 @@ export class Environment {
       }
     }
     return this.tourneyConnector
+  }
+
+  getSfsConnector() {
+    if (!this.sfsConnector) {
+      this.sfsConnector = new SfsConnector()
+    }
+    return this.sfsConnector
   }
 
   async setup() {

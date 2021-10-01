@@ -20,10 +20,14 @@ export const STRADDE_REQUEST = 'game.straddle'
 export const ADVANCE_PLAYER_ACTION_REQUEST = 'game.advance_player_action'
 export const JOIN_GAME_REQUEST = 'game.join'
 export const QUIT_TABLE_REQUEST = 'game.quit_table'
+export const LOBBY_DETAILS = 'lobby.lobby_details'
+export const ZOOM_JOIN_GAME = 'zoomlobby.join_game'
+export const ZOOM_LEAVE_GAME = 'zoomgame.leave_game'
+export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
 
 /** Auto responses from server **/
 
-export const ROOM_DETAILS_REQUEST = 'lobby.roomDetails'
+export const ROOM_DETAILS_REQUEST = 'lobby.room_details'
 export const GAME_INIT_REQUEST = 'game.game_init'
 export const SEAT_INFO_REQUEST = 'game.seatInfo'
 export const POT_INFO_REQUEST = 'game.potInfo'
@@ -152,4 +156,7 @@ export const events = [
   BACK_ACTION,
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
+  ZOOM_JOIN_GAME,
+  ZOOM_LEAVE_GAME,
+  LOBBY_ROOM_DETAILS
 ]

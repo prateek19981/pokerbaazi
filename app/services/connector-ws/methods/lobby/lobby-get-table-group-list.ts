@@ -39,7 +39,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   const result = { success: true, list: [] }
   if (source.tournamentGroupingDetails) {
     const data = source.tournamentGroupingDetails
-
+    console.log(JSON.stringify(data,null,2))
     Object.values(data).forEach((tourneyList: any[]) => {
       tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0)
         .forEach(tourney => {

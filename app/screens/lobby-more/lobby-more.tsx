@@ -11,12 +11,12 @@ import { config } from '@config'
 
 import { styles } from '../lobby-more/lobby-more.styles'
 
-export interface LobbyMore {}
+export interface LobbyMoreProps {}
 const options = [
   { title: "Invite Friends, Earn Money", iconName: "more-invite", navigateTo: "Referral", navigationParams: {} },
   { title: "How To Play Poker", iconName: "table-hands", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
   { title: "Responsible Gaming", iconName: "more-responsible", navigateTo: "ResponsibleGaming", navigationParams: {} },
-  { title: "Helpdesk", iconName: "lobby-drawer-help-desk", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk' } },
+  { title: "Helpdesk", iconName: "lobby-drawer-help-desk", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.HELP_DESK, title: 'Helpdesk', showHeader: false } },
   { title: "PokerBaazi School", iconName: "more-school", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.POKERBAAZI_SCHOOL, title: 'PokerBaazi School' } },
   { title: "Security & Privacy Policy", iconName: "more-security", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.SECURITY_PP, title: 'Security & Privacy Policy' } },
   { title: "RNG Certification", iconName: "more-certification", navigateTo: "BrowserView", navigationParams: { uri: config.STATIC_SCREENS.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
@@ -28,7 +28,7 @@ const options = [
 
 const ITEM_HEIGHT = 57
 
-export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
+export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR

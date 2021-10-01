@@ -10,9 +10,10 @@ export const PokerSchoolPromotionalCard: React.FunctionComponent<PokerSchoolProm
 
   return <View style={styles.Container}>
     {data.map((card) => {
-      return <TouchableOpacity key={card.bannerId} activeOpacity={0.6} onPress={onPress}><ImageBackground
+      return <TouchableOpacity key={card.bannerId} activeOpacity={0.6} onPress={onPress} style={styles.Card}><ImageBackground
         resizeMode={'stretch'}
         source={{ uri: card.image }}
+        imageStyle={styles.ImageDesign}
         style={styles.BackgroundImage}
       /></TouchableOpacity>
     })}

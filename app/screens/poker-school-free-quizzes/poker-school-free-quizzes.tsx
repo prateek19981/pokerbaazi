@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, FlatList, Alert } from 'react-native'
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { View, Alert, RefreshControl } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,7 +7,7 @@ import { GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuizCard, Po
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 
@@ -22,14 +22,25 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const { freeQuizzes, userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const fetchData = async () => {
+    await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
+  }
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
+      await fetchData()
       setIsLoading(false)
     })()
   }, [])
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await fetchData()
+    setRefreshing(false)
+  }
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
@@ -40,18 +51,6 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
     }
   }
 
-  const renderItem = useCallback(({ item }) => {
-    return (
-      <PokerSchoolQuizCard
-        title={item.quizTitle}
-        question={item.questionCount}
-        quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
-        key={item.quizId}
-        onPress = {() => quizNavigationHandler(item.quizId, freeQuizzes)}
-      />
-    )
-  }, [freeQuizzes])
-
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
@@ -60,12 +59,6 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       isImage={true}
     />
   )
-
-  const listItemSeparator = () => {
-    return (
-      <View style={styles.ItemSeparator}/>
-    )
-  }
 
   const appBannerHandler = () => {
     Alert.alert('To be discussed')
@@ -80,17 +73,23 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
-      {isLoading ? <LoadProgress visible={true}/> : <View><FlatList
-        contentContainerStyle={styles.ListContentContainer}
-        keyExtractor={(item) => item.quizId}
-        data={freeQuizzes}
-        renderItem={renderItem}
-        ListEmptyComponent={listEmptyComponent}
-        ItemSeparatorComponent={listItemSeparator}
-      />
-      {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
-      </View> : null}</View>}
+      <ScrollView
+        contentContainerStyle={styles.Container}
+        style={styles.ListContentContainer}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+      >
+        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : freeQuizzes.length ? <>{freeQuizzes.map(item => <PokerSchoolQuizCard
+          tileStyle={styles.Tile}
+          title={item.quizTitle}
+          question={item.questionCount}
+          quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
+          key={item.quizId}
+          onPress={() => quizNavigationHandler(item.quizId, freeQuizzes)}
+        />)}
+        {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
+          <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
+        </View> : null}</> : <View style={styles.EmptyStateMessage}>
+          {listEmptyComponent()}</View>}</ScrollView>
     </View>
   )
 })

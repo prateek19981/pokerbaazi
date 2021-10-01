@@ -3,13 +3,19 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+  } as ViewStyle,
+
+  Card: {
+    height: 156,
+    borderRadius: 15,
+    overflow: 'hidden',
+    marginVertical: 6,
   } as ViewStyle,
 
   BackgroundImage: {
-    height: 156,
     width: '100%',
-    marginVertical: 6,
+    height: '100%',
   } as ViewStyle,
 
   ContentContainer: {
@@ -54,5 +60,9 @@ export const styles = StyleSheet.create({
 
   ArrowIcon: {
     transform: [{ rotate: '-180deg' }]
-  } as ImageStyle
+  } as ImageStyle,
+
+  ImageDesign: {
+    borderRadius: 10
+  } as ImageStyle,
 })

@@ -64,6 +64,6 @@ export const getDurationFromNow = (date) => {
 }
 
 export const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
-  const dateTime = moment(inputDateTime, inputFormat)
+  const dateTime = inputFormat ? moment(inputDateTime, inputFormat) : moment(new Date(inputDateTime))
   return dateTime.format(outputFormat)
 }
