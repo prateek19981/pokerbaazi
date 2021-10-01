@@ -117,7 +117,15 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       }),
     )
 
-    const flipAnimationValue = Animated.add(Animated.multiply(moveEnd, Animated.multiply(seat.open, openAllCards)), Animated.multiply(seat.isCurrentUser, Animated.multiply(1, face.cardUpdated))).interpolate({
+    const initialFlipAnimatedValue = Animated.add(Animated.multiply(moveEnd, Animated.multiply(seat.open, openAllCards)), seat.isAlreadyOpen).interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp'
+    })
+
+    const updatedCardFlipAnimatedValue = Animated.multiply(face.cardUpdated, Animated.multiply(moveEnd, Animated.multiply(seat.open, openAllCards)))
+
+    const flipAnimationValue = Animated.add(initialFlipAnimatedValue, updatedCardFlipAnimatedValue).interpolate({
       inputRange: [0, 0.5, 1, 1.5, 2],
       outputRange: [0, 0, 1, 1, 2],
     })
