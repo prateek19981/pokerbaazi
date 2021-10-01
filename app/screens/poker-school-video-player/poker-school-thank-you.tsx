@@ -51,7 +51,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   }
 
   const videoNavigationHandler = (videoId) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: videoId
+    id: videoId,
   })
 
   const ratingHandler = (star) => {
@@ -125,9 +125,9 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
             </View>
           </>
         )}
-        {homeScreenBanners.length ? (
-            <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
-        ) : null}
+        {/* {homeScreenBanners.length ? ( */}
+        {/*    <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
+        {/* ) : null} */}
       </View>
     </View>
   )

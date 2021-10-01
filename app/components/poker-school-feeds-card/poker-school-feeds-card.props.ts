@@ -11,4 +11,6 @@ export interface PokerSchoolFeedsCardProps {
   proficiency?: string,
   language?: string,
   videoURL?: string,
+  streamId?: string,
+  setShowModal?: (state) => void
 }

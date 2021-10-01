@@ -72,6 +72,8 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         renderItem={renderItem}
         contentContainerStyle={styles.ContentContainer}
         ItemSeparatorComponent={listItemSeparator}
+        ListHeaderComponent={listItemSeparator}
+        ListFooterComponent={listItemSeparator}
       />
     </SwipeModal>
   )

@@ -67,7 +67,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
             <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator />
             </View>
-            {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromoCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+            {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromoCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
           </ScrollView>
       }
     </View>

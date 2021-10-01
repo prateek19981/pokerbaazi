@@ -1,7 +1,6 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-
-import { Icon } from '@theme'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
+import { Alert, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { colors, Icon } from '@theme'
 import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 import { Button } from '../rn-elements'
@@ -15,7 +14,9 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
   const [playing, setPlaying] = useState(true)
   const rootStore = useStores()
   const { isPlaying } = rootStore.PokerSchoolStore.Home
+  const [showError, setShowError] = useState(false)
   const {
+    streamId,
     thumbnailSource,
     broadcastDate,
     broadcastTime,
@@ -23,6 +24,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     proficiency,
     language,
     videoURL,
+    setShowModal,
   } = props
 
   const onStateChange = useCallback(async (state) => {
@@ -37,6 +39,20 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     }
   }, [])
 
+  const BroadCastDate = transformDateTime(broadcastDate, '', DATE_FORMAT.DD_MMM_YYYY)
+  const BroadCastTime = transformDateTime(broadcastTime, '', DATE_FORMAT.h_mm_A)
+
+  const onSetReminder = async () => {
+    const result = await Reminder.getInstance().setReminder({
+      eventDate: broadcastDate,
+      eventTitle: title,
+      streamId: streamId,
+      _isUpdate: true,
+    })
+    const eventResult = { result, broadcastDate }
+    setShowModal(eventResult)
+  }
+
   const UpComingEvent = () =>
     <View style={styles.UpcomingEventContainer}>
       <CustomImage
@@ -46,8 +62,8 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       />
       <View style={styles.DetailContainer}>
         <View>
-          <Text style={styles.BroadCast}>{transformDateTime(broadcastDate, '', DATE_FORMAT.DD_MMM_YYYY)}</Text>
-          <Text style={styles.BroadCast}>{transformDateTime(broadcastTime, '', DATE_FORMAT.h_mm_A)}</Text>
+          <Text style={styles.BroadCast}>{BroadCastDate}</Text>
+          <Text style={styles.BroadCast}>{BroadCastTime}</Text>
         </View>
         <>
           <Button
@@ -55,7 +71,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
             type='outline'
             buttonStyle={styles.RemainderButton}
             titleStyle={styles.RemainderText}
-            onPress={() => Reminder.getInstance().setReminder({ eventDate: broadcastDate, eventTitle: title, _isUpdate: false })}
+            onPress={onSetReminder}
             icon={<Icon name='header-notification'
               size={12}
               color='white'

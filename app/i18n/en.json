@@ -766,7 +766,14 @@
     "listHeading": "CHAPTER NAME",
     "live": "LIVE",
     "thankYou": "Thank You for Watching",
-    "next": "NEXT"
+    "next": "NEXT",
+    "reminderAlreadySet": "Reminder already set!",
+    "reminderNotSet": "Reminder not set!",
+    "reminderSetSuccessfully": "Reminder set Successfully!",
+    "reminderSetSuccessfullyFor": "Reminder set successfully for __Time__",
+    "reminderCantBeSetAtThisTime": "Reminder can’t be set at this time. Please try again later.",
+    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__"
+
   },
   "mediaPlayer": {
     "audio": "endBossAnthem"

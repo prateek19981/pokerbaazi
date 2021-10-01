@@ -85,8 +85,8 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
                   quizCount={item.quizCount}
                   videoCount={item.videoCount} />
               })}
-              {homeScreenBanners.length
-                ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              {/* {homeScreenBanners.length */}
+              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
             </ScrollView>
           </> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

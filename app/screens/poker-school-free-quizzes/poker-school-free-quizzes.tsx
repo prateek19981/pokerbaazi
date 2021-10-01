@@ -86,7 +86,8 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
           key={item.quizId}
           onPress={() => quizNavigationHandler(item.quizId, freeQuizzes)}
         />)}
-        {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null}</> : <View style={styles.EmptyStateMessage}>
+        {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
+        </> : <View style={styles.EmptyStateMessage}>
           {listEmptyComponent()}</View>}</ScrollView>
     </View>
   )

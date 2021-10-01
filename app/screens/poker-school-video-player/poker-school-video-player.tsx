@@ -8,7 +8,6 @@ import {
   CustomYoutubeIframe,
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
-  PokerSchoolPromotionalCard,
   PokerSchoolBottomListModal,
   LoadProgress,
 } from '@components'
@@ -182,8 +181,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                   /></>
                 : null}
 
-              {homeScreenBanners.length
-                ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              {/* {homeScreenBanners.length */}
+              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
             </ScrollView>
           </View>
           <PokerSchoolBottomTile

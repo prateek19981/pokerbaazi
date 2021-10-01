@@ -8,7 +8,7 @@ import { styles } from './filter-button-multiple.styles'
 
 const ANIMATION_DURATION = 150
 
-export const FilterButtonsMultple: React.FunctionComponent<FilterButtonsMultipleProps> = memo((props) => {
+export const FilterButtonsMultiple: React.FunctionComponent<FilterButtonsMultipleProps> = memo((props) => {
   const { filters = [], setDataFilter, style } = props
   const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
   const filterRef = useRef({ filter: ['all'] }).current

@@ -84,6 +84,9 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   const watchNowHandler = async() => {
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
+    // await store.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoToWatch.id)
+    //
+    // await store.PokerSchoolStore.Courses.getNextItemFromActiveList(videoToWatch.id)
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id })
   }
 
@@ -168,8 +171,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   </View>
                   : null
               }
-              {homeScreenBanners.length
-                ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+              {/* {homeScreenBanners.length */}
+              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
             </ScrollView>
           </View> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

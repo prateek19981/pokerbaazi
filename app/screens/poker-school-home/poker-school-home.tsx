@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, FlatList, RefreshControl, ScrollView, View } from 'react-native'
+import { Alert, FlatList, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -16,9 +16,9 @@ import {
   PokerSchoolPromotionalCard,
   PokerSchoolQuizCard,
   ScreenHeader,
-  StatusBar,
+  StatusBar, SwipeModal,
 } from '@components'
-import { CustomSvg, images } from '@utils'
+import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -26,6 +26,10 @@ import { TinyCard } from '../lobby-home/components'
 
 import { styles, tinyCarousel } from './poker-school-home.styles'
 import { translate } from '@translate'
+
+import ReminderAlreadySet from './assets/reminder-already-set.svg'
+import ReminderError from './assets/reminder-error.svg'
+import ReminderSuccess from './assets/reminder-success.svg'
 
 export interface SchoolHomeProps {}
 
@@ -39,6 +43,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const flatListRef = React.useRef(null)
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [modalStatus, setModalStatus] = useState(null)
 
   const {
     homeScreenOrder,
@@ -95,21 +100,24 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
   }
 
-  const LiveStream = () => {
+  const LiveStream = (props) => {
+    const { setShowModal } = props
     return (
       <>
         {
           homeScreenLiveStream.map((liveStream) =>
             liveStream.isActive &&
-                  <PokerSchoolFeedsCard
-                    key={liveStream.streamId}
-                    title={liveStream.title}
-                    proficiency={liveStream.tags[0]}
-                    language={liveStream.tags[1]}
-                    videoURL={liveStream.videoId}
-                    broadcastDate={liveStream.dateTime}
-                    broadcastTime={liveStream.dateTime}
-                    thumbnailSource={liveStream.thumbnail} />,
+            <PokerSchoolFeedsCard
+              setShowModal={setShowModal}
+              streamId={liveStream.streamId}
+              key={liveStream.streamId}
+              title={liveStream.title}
+              proficiency={liveStream.tags[0]}
+              language={liveStream.tags[1]}
+              videoURL={liveStream.videoId}
+              broadcastDate={liveStream.dateTime}
+              broadcastTime={liveStream.dateTime}
+              thumbnailSource={liveStream.thumbnail} />,
           )
         }
       </>
@@ -192,8 +200,50 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const BannerHome = () => {
     return (
-        <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
+      <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard}
+        data={homeScreenBanners}
+        onPress={() => Alert.alert('To be discuss')} />
     )
+  }
+
+  const getReminderPopUpIcon = (status) => {
+    switch (status) {
+      case 'none':
+        return <ReminderAlreadySet height={76} width={76} />
+      case 'failure':
+        return <ReminderError height={76} width={76} />
+      case 'success':
+        return <ReminderSuccess height={76} width={76} />
+      default:
+        return <ReminderError height={76} width={76} />
+    }
+  }
+
+  const getReminderPopUpText = (status) => {
+    switch (status?.result) {
+      case 'none':
+        return {
+          header: translate(`pokerSchoolStatic.reminderAlreadySet`),
+          message: translate(`pokerSchoolStatic.thisReminderHasAlreadyBeenSetFor`)
+            .replace('__Time__',
+              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+            ),
+        }
+      case 'failure':
+        return {
+          header: translate(`pokerSchoolStatic.reminderNotSet`),
+          message: translate(`pokerSchoolStatic.reminderCantBeSetAtThisTime`),
+        }
+      case 'success':
+        return {
+          header: translate(`pokerSchoolStatic.reminderSetSuccessfully`),
+          message: translate(`pokerSchoolStatic.reminderSetSuccessfullyFor`).replace('__Time__',
+            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+          ),
+        }
+      default:
+        return { header: '', message: '' }
+    }
   }
 
   const renderItem = (
@@ -201,7 +251,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   ) => {
     switch (item) {
       case 'livestream':
-        return <LiveStream />
+        return <LiveStream setShowModal={setModalStatus} />
       case 'quiz':
         return <QuizHome />
       case 'courses':
@@ -255,9 +305,37 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             data={homeScreenOrder}
             renderItem={renderItem}
             ListEmptyComponent={listEmptyComponent}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           />
       }
+      <SwipeModal
+        isVisible={['none', 'success', 'failure'].includes(modalStatus?.result)}
+        onBackdropPress={() => { setModalStatus(null) }}
+        slideDirection={'top'}
+        onModalHide={() => { setModalStatus(null) }}
+        animationOffset={-500}
+        showHeader={false}
+        backdropColor={null}
+      >
+        <View>
+          <View style={styles.AlertIconContainer}>
+            {getReminderPopUpIcon(modalStatus?.result)}
+          </View>
+          <View style={styles.AlertInfoContainer}>
+            <View style={styles.InfoContainer}>
+              <Text style={styles.TitleText}>{getReminderPopUpText(modalStatus).header}</Text>
+              <Text style={styles.InfoText}>{getReminderPopUpText(modalStatus).message}</Text>
+              <View style={styles.ButtonWrapper}>
+                <TouchableOpacity onPress={() => setModalStatus(null)}
+                  style={[styles.ButtonContainer, styles.ButtonsBetweenMargin]}>
+                  <Text style={styles.ButtonText}>OKAY</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+
+      </SwipeModal>
     </View>
   )
 })

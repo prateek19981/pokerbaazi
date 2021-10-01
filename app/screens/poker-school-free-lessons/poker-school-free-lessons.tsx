@@ -8,7 +8,7 @@ import {
   CustomSafeAreaView,
   LoadProgress,
   ScreenHeader,
-  FilterButtonsMultple,
+  FilterButtonsMultiple,
   PokerSchoolPromotionalCard,
   PokerSchoolLessonCard,
   GenericErrorLottie,
@@ -69,7 +69,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       {isLoading
         ? <LoadProgress />
         : filteredFreeLessonsData.length ? <>
-          <FilterButtonsMultple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView style={styles.ScrollContainer}>
             {filteredFreeLessonsData.map((item) => {
               return (
@@ -82,8 +82,8 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 />
               )
             })}
-            {homeScreenBanners.length
-              ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null}
+            {/* {homeScreenBanners.length */}
+            {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
           </ScrollView>
         </> : <View style={styles.EmptyStateMessage}>
           {listEmptyComponent()}

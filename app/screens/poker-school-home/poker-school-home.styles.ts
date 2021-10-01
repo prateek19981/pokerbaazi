@@ -52,4 +52,84 @@ export const styles = StyleSheet.create({
     marginHorizontal: 6,
     borderRadius: 10
   } as ViewStyle,
+
+  /*
+  styling for popup
+  */
+
+  AlertIconContainer: {
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    zIndex: 1,
+  } as ViewStyle,
+
+  AlertInfoContainer: {
+    marginTop: 38,
+    alignItems: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    borderRadius: 16,
+  } as ViewStyle,
+
+  InfoContainer: {
+    alignItems: 'center',
+    marginTop: 52,
+    marginBottom: 23,
+    marginHorizontal: 24,
+    minHeight: Device.verticalScale(100),
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  TitleText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black00,
+    fontSize: 18,
+    lineHeight: 24,
+    marginBottom: 19,
+    textAlign: 'center',
+  } as TextStyle,
+
+  InfoText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC,
+    fontSize: 15,
+    lineHeight: 21,
+    marginBottom: 29,
+    marginHorizontal: 16,
+    textAlign: 'center',
+  } as TextStyle,
+
+  NoteText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.redC6B,
+    fontSize: 10,
+    lineHeight: 13,
+    marginBottom: 11,
+    textAlign: 'center',
+  } as TextStyle,
+
+  ButtonWrapper: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  ButtonsBetweenMargin: {
+    // marginHorizontal: 24,
+  } as ViewStyle,
+
+  ButtonContainer: {
+    height: 40,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    backgroundColor: colors.palette.blue04,
+  } as ViewStyle,
+
+  ButtonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 16,
+  } as TextStyle,
 })

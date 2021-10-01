@@ -9,7 +9,7 @@ import {
   ScreenHeader,
   StatusBar,
   CustomYoutubeIframe,
-  FilterButtonsMultple,
+  FilterButtonsMultiple,
   GenericErrorLottie,
 } from '@components'
 import { Device, images } from '@utils'
@@ -72,7 +72,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress />
         : filteredFeeds.length ? <>
-          <FilterButtonsMultple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>
             {filteredFeeds.map((item, index) => {
               return (
