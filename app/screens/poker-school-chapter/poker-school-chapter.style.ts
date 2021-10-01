@@ -40,9 +40,23 @@ export const styles = StyleSheet.create({
     marginRight: 12,
   } as TextStyle,
 
-  Title: { fontSize: 16, fontFamily: fonts.medium, marginTop: 16 } as TextStyle,
-  BlankView: { flex: 1 } as ViewStyle,
-  TabNavigator: { height: 430 } as ViewStyle,
-  PromoCard: { marginBottom: 29, marginTop: 24 } as ViewStyle,
+  BlankView: {
+    flex: 1
+  } as ViewStyle,
+
+  Title: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    marginTop: 16
+  } as TextStyle,
+
+  TabNavigator: {
+    height: 430
+  } as ViewStyle,
+
+  PromoCard: {
+    marginBottom: 29,
+    marginTop: 24
+  } as ViewStyle,
 
 })

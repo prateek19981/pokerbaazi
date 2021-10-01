@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 10,
     borderWidth: 1,
-    height: 56,
+    minHeight: 56,
     marginVertical: 6
   },
 
@@ -108,6 +108,12 @@ export const styles = StyleSheet.create({
     marginLeft: 15,
     backgroundColor: colors.palette.blue4506,
     borderRadius: 12
+  } as ViewStyle,
+
+  OptionsTextContainer: {
+    flex: 1,
+    paddingVertical: 16,
+    paddingRight: 10
   } as ViewStyle,
 
   OptionNumberText: {

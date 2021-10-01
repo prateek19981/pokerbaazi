@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     marginHorizontal: 6,
-  },
+  } as ViewStyle,
 
   ImageContainer: {
     height: 140,
@@ -20,6 +20,10 @@ export const styles = StyleSheet.create({
     width: '100%',
   } as ImageStyle,
 
+  PlayIcon: {
+    position: 'absolute',
+  } as ViewStyle,
+
   DetailContainer: {
     flexDirection: 'row',
     marginLeft: 2,
@@ -27,6 +31,10 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     marginTop: 9,
     alignItems: 'center',
+  } as ViewStyle,
+
+  TagContainer: {
+    flexDirection: 'row',
   } as ViewStyle,
 
   Tag: {
@@ -63,12 +71,4 @@ export const styles = StyleSheet.create({
     maxWidth: 267,
     color: colors.palette.grey41,
   } as TextStyle,
-
-  TagContainer: {
-    flexDirection: 'row',
-  },
-
-  PlayIcon: {
-    position: 'absolute',
-  },
 })

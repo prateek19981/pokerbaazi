@@ -7,7 +7,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 13,
     borderWidth: 1,
     borderColor: colors.palette.black02
-    // margin: 2,
   } as ViewStyle,
 
   InnerContainer: {

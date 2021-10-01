@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+
 import { PokerSchoolLessonCardProps } from './poker-school-lesson-card.props'
 import { styles } from './poker-school-lesson-card.style'
 import { CustomImage } from '../custom-image'

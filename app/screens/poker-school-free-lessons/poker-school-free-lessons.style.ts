@@ -16,16 +16,18 @@ export const styles = StyleSheet.create({
 
   Filter: {
     paddingVertical: 15
-  },
+  } as ViewStyle,
 
-  ScrollContainer: { paddingHorizontal: 25 },
-
-  EmptyStateMessage: {
-    flex: 1
+  ScrollContainer: {
+    paddingHorizontal: 25
   } as ViewStyle,
 
   PromotionalCard: {
     marginBottom: 29,
     marginTop: 34
+  } as ViewStyle,
+
+  EmptyStateMessage: {
+    flex: 1
   } as ViewStyle,
 })

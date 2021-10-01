@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { View, ScrollView, Text } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -9,7 +9,6 @@ import {
   ScreenHeader,
   StatusBar,
   CustomYoutubeIframe,
-  YoutubeIframeRef,
   FilterButtonsMultple,
   GenericErrorLottie,
 } from '@components'

@@ -1,10 +1,11 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
-import { PokerSchoolHeaderProps } from './poker-school-header.props'
 import { useNavigation } from '@react-navigation/core'
-import { styles } from './poker-school-header.style'
 
-const PokerSchoolHeader: React.FunctionComponent<PokerSchoolHeaderProps> = (props) => {
+import { PokerSchoolHomeCardsHeaderProps } from './poker-school-home-cards-header.props'
+import { styles } from './poker-school-home-cards-header.style'
+
+const PokerSchoolHomeCardsHeader: React.FunctionComponent<PokerSchoolHomeCardsHeaderProps> = (props) => {
   const { title, navigationScreen, style } = props
   const navigation = useNavigation()
   return (
@@ -16,4 +17,4 @@ const PokerSchoolHeader: React.FunctionComponent<PokerSchoolHeaderProps> = (prop
   )
 }
 
-export const HeaderSection = memo(PokerSchoolHeader)
+export const HeaderSection = memo(PokerSchoolHomeCardsHeader)

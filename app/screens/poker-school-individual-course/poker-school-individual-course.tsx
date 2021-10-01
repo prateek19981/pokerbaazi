@@ -102,7 +102,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
-                <View style={styles.BlankView} />
               </View>
               <Text numberOfLines={2}
                 lineBreakMode={'tail'}

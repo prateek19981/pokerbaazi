@@ -99,6 +99,6 @@ export const styles = StyleSheet.create({
 
   PlayIcon: {
     position: 'absolute'
-  },
+  } as ViewStyle,
 
 })

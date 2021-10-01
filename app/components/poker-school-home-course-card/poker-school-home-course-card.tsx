@@ -1,5 +1,6 @@
 import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
+
 import { colors, Icon } from '@theme'
 import { PokerSchoolHomeCourseCardProps } from './poker-school-home-course-card.props'
 import { styles } from './poker-school-home-course-card.style'

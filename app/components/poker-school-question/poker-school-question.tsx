@@ -181,7 +181,11 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       <View style={[styles.OptionNumber, getOptionsNumberTheme(option.optionId)[1]]}>
         {getOptionLabel(option)}
       </View>
-      <Text style={styles.OptionsText}>{option.optionValue}</Text>
+      <View style={styles.OptionsTextContainer}>
+        <Text style={styles.OptionsText}>
+          {option.optionValue}
+      </Text>
+      </View>
     </CardView>)
   }
 

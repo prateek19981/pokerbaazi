@@ -25,6 +25,10 @@ export const styles = StyleSheet.create({
     width: '100%',
   } as ImageStyle,
 
+  PlayIcon: {
+    position: 'absolute',
+  } as ViewStyle,
+
   DetailContainer: {
     flex: 1,
     marginLeft: 15,
@@ -41,23 +45,19 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey99,
   } as TextStyle,
 
-  Duration: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.palette.black41,
-    marginTop: 12,
-  } as TextStyle,
-
-  PlayIcon: {
-    position: 'absolute',
-  } as ViewStyle,
-
   Status: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'center',
     paddingRight: 10
   } as ViewStyle,
+
+  Duration: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.palette.black41,
+    marginTop: 12,
+  } as TextStyle,
 
   BlankView: { flex: 1 } as ViewStyle
 })

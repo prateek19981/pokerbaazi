@@ -7,7 +7,6 @@ import {
 import { PokerSchoolHomeFreeLessonsProps } from './poker-school-home-free-lessons.props'
 import { styles } from './poker-school-home-free-lessons.styles'
 import { CustomImage } from '../custom-image'
-import { CustomImageBackground } from '../custom-image-background'
 import { colors, Icon } from '@theme'
 
 export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHomeFreeLessonsProps> = memo((props: PokerSchoolHomeFreeLessonsProps) => {

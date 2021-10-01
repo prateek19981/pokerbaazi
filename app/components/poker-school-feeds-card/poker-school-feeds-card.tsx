@@ -1,11 +1,12 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { Platform, Text, TouchableOpacity, View } from 'react-native'
-import { colors, Icon } from '@theme'
+import { Text, TouchableOpacity, View } from 'react-native'
+
+import { Icon } from '@theme'
 import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 import { Button } from '../rn-elements'
 import { CustomImage } from '../custom-image'
-import { DATE_FORMAT, Device, transformDateTime } from '@utils'
+import { DATE_FORMAT, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { Reminder } from '@services'
 import { useStores } from '@models'
@@ -37,7 +38,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
   }, [])
 
   const UpComingEvent = () =>
-    <View style={styles.BGImage}>
+    <View style={styles.UpcomingEventContainer}>
       <CustomImage
         style={styles.Thumbnail}
         resizeMode={'cover'}
@@ -81,7 +82,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
   </View>
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       {videoURL?.length > 0 ? <LiveEvent /> : <UpComingEvent/>}
       <View style={styles.TitleContainer}>
         <View style={styles.TagContainer}>
