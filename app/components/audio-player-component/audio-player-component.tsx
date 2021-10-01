@@ -31,8 +31,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
 
-  const { title, isPlaying, forcePause, stop, totalDuration, currentTime } = store.AudioPlayerStore
-  const isAppMinimized = store.isAppMinimized
+  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime } = store.AudioPlayerStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const isHidden = playerType === 'hidden'
@@ -95,20 +94,17 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   }, [currentTime, totalDuration])
 
   useEffect(() => {
-    if (isPlaying && !forcePause && !isAppMinimized && specialThemeAnthemConfig?.enabled) {
+    if (shouldPlayAudio) {
       playAudio()
+      if (isMiniPlayer) {
+        addProgressListener()
+      } else {
+        removeProgressListener()
+      }
     } else {
       pauseAudio()
     }
-  }, [isPlaying, forcePause, isAppMinimized, specialThemeAnthemConfig?.enabled])
-
-  useEffect(() => {
-    if (isMiniPlayer && isPlaying && !forcePause) {
-      addProgressListener()
-    } else {
-      removeProgressListener()
-    }
-  }, [isMiniPlayer, isPlaying, forcePause])
+  }, [isMiniPlayer, shouldPlayAudio])
 
   useEffect(() => {
     (async() => {
@@ -121,12 +117,12 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
 
   useEffect(() => {
     (async() => {
-      if (stop || !specialThemeAnthemConfig?.enabled) {
+      if (stop) {
         await stopAudio()
         store.AudioPlayerStore.setStop(false)
       }
     })()
-  }, [stop, specialThemeAnthemConfig?.enabled])
+  }, [stop])
 
   useEffect(() => {
     if (isMainPlayer) {
