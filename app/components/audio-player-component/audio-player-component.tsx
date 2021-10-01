@@ -13,7 +13,7 @@ import { CustomImage } from '../custom-image'
 import { styles } from './audio-player-component.style'
 
 interface MusicPlaceholderProps {
-  playerType?: "mini" | 'large' | 'hidden'
+  playerType?: 'mini' | 'large' | 'hidden'
   audio?: SoundType
   loops?: number
   tag?: string
@@ -76,7 +76,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   const addProgressListener = () => {
     if (!progressInterval.current) {
       progressInterval.current = setInterval(async() => {
-        const progress = Math.round(await audioManager?.getProgress() as number)
+        const progress = Math.round((await audioManager?.getProgress()) as number)
         store.AudioPlayerStore.setCurrentTime(progress)
       }, 1000)
     }
@@ -102,6 +102,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
         removeProgressListener()
       }
     } else {
+      removeProgressListener()
       pauseAudio()
     }
   }, [isMiniPlayer, shouldPlayAudio])
@@ -146,22 +147,31 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   } else if (isMiniPlayer) {
     return (
       <View style={styles.ContainerMini}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={togglePlayingStatus} style={styles.CircularWrapper}>
+        <TouchableOpacity
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          onPress={togglePlayingStatus}
+          style={styles.CircularWrapper}
+        >
           <View style={styles.MusicControlButton}>
-            <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
+            <CustomImage
+              source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
+              style={styles.MusicControlIcon}
+            />
           </View>
           <CircularProgress
             size={28}
             width={2}
             fill={0}
             rotation={0}
-            ref={(ref) => { animatedCircularRef.current = ref }}
+            ref={(ref) => {
+              animatedCircularRef.current = ref
+            }}
             style={styles.AnimatedProgress}
             tintColor={colors.palette.orange}
             backgroundColor={colors.palette.whiteO1}
           />
         </TouchableOpacity>
-        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress} >
+        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress}>
           <Text style={styles.TitleTextMini}>{title}</Text>
         </TouchableOpacity>
       </View>
@@ -171,14 +181,17 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
       <View style={styles.ContainerLarge}>
         <View style={styles.SpecialSeriesMusicElement}>
           <View style={styles.BlurView}>
-            <View style={styles.IconWrapper} >
+            <View style={styles.IconWrapper}>
               <View style={styles.IconView}>
                 <CustomImage source={images[audioManager?.getIcon()]} style={styles.Icon} />
               </View>
               <Text style={styles.TitleTextLarge}>{title}</Text>
             </View>
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
-              <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicBiggerControlIcon} />
+              <CustomImage
+                source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
+                style={styles.MusicBiggerControlIcon}
+              />
             </TouchableOpacity>
           </View>
         </View>
