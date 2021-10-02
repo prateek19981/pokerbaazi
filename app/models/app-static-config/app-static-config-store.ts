@@ -10,6 +10,7 @@ import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
+import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -20,7 +21,8 @@ export const AppStaticConfigData = {
   mainBannersDefault,
   apiErrorMessages,
   socialMedia,
-  specialThemeAnthemConfig
+  specialThemeAnthemConfig,
+  satelliteDescriptionDialog
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -41,7 +43,8 @@ export const AppStaticConfigModel = types
     rewardsEnabled: types.optional(types.boolean, false),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
-    specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig)
+    specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
+    satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog)
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -63,6 +66,7 @@ export const AppStaticConfigModel = types
           self.registerScreen = registerScreenConfig
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
+          self.specialThemeAnthemConfig = AppStaticConfigData.satelliteDescriptionDialog
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
         }

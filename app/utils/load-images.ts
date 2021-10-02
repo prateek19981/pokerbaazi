@@ -75,6 +75,7 @@ export const images = {
   'image_star': getSource(require('../screens/home-tourney-details/assets/star.png')),
   'image_tables': getSource(require('../screens/home-tourney-details/assets/tables.png')),
   'image_user': getSource(require('../screens/home-tourney-details/assets/user.png')),
+  'light_bulb': getSource(require('../screens/home-tourney-details/assets/light-bulb.png')),
   'image_bug': getSource(require('../screens/lobby-drawer/assets/bug.png')),
   'image_bounty_won': getSource(require('../screens/poker-modal-winner/assets/bounty-won-image.png')),
   'image_bounty_ko': getSource(require('../screens/poker-modal-winner/assets/bounty-knocked-out-image.png')),

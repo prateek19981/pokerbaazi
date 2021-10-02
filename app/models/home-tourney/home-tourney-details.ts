@@ -53,7 +53,8 @@ const initialState = {
   success: true,
   dealMakingEnabled: false,
   dealMakingContinue: false,
-  dealDone: false
+  dealDone: false,
+  showSatelliteNudge: true
 }
 
 export const HomeTourneyDetailsModel = types
@@ -85,6 +86,10 @@ export const HomeTourneyDetailsModel = types
 
     setLoading: (value: boolean) => {
       self.isLoading !== value && (self.isLoading = value)
+    },
+
+    setShowStatusSatelliteNudge: (value: boolean) => {
+      self.showSatelliteNudge = value
     },
   }))
   .actions(self => {

@@ -9,7 +9,7 @@ import {
   Carousel,
   CustomImage,
   HeaderAddCashButton,
-  IconHeader,
+  IconHeader, Nudge,
   Pagination,
   ScreenHeader,
   TinyCarousel,
@@ -224,30 +224,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
 
-  const paymentNudge = () => {
-    return (
-      <View style={styles.NudgeContainer}>
-        <View style={styles.NudgeWrapper}>
-          <View style={styles.CenteredRow}>
-            <CustomImage source={images['image_payment_nudge_icon']} style={styles.NudgeImage}/>
-          </View>
-          <View style={styles.NudgeTextContainer}>
-            <Text style={styles.PaymentNudgeTitle}>Add cash and head to the felts</Text>
-            <Text style={styles.PaymentNudgeDesc}>Top-up your cash balance now!</Text>
-          </View>
-          <View style={styles.CenteredRow}>
-            <TouchableOpacity onPress={onRetryFailedPayment} style={styles.RetryButtonContainer}>
-              <Text style={styles.RetryButtonText}>RETRY NOW</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.CloseIcon} onPress={store.PaymentStore.clearLastTransaction}>
-              <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    )
-  }
-
   return (
     <View style={styles.Container}>
       <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
@@ -302,7 +278,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
+      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
+        <Nudge
+          title={'Add cash and head to the felts'}
+          description={'Top-up your cash balance now!'}
+          actionText={'RETRY NOW'}
+          onAction={onRetryFailedPayment}
+          onClose={store.PaymentStore.clearLastTransaction}
+        />
+      )}
     </View>
   )
 })

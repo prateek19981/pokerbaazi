@@ -3,12 +3,12 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
+import { CardView, CustomImage, LinearGradientProgress, Nudge, Tooltip } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { TourneyType } from '@constants'
+import { DIALOG_STATE, TourneyType } from '@constants'
 import { config } from '@config'
 
 import { styles } from './details.styles'
@@ -72,8 +72,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     tourneyMaxEntries,
     isEntryTicket,
     dealDone,
-    tournamentMinPlayers
+    tournamentMinPlayers,
+    satelliteTourneyCount,
+    setShowStatusSatelliteNudge,
+    showSatelliteNudge
   } = store.HomeTourneysDetails
+  const { satelliteDescriptionDialog } = store.AppStaticConfigStore
+
+  const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
 
   const tooltipRef = useRef(null)
   const upArrowRef = useRef(null)
@@ -269,131 +275,156 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     </CardView>
   )
 
+  const openSatelliteExplanation = () => {
+    const { header, message } = satelliteDescriptionDialog
+    if (header && message) {
+      store.ToasterStore.showDialog({
+        status: DIALOG_STATE.NONE,
+        header,
+        messageList: message,
+      })
+    }
+  }
+
   return (
-    <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
-      {!isLoading && isMount && (
-        <ScrollView>
-          <View style={styles.ContentContainer}>
-            {renderTime()}
-            <CardView style={styles.FirstCardContainer}>
-              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={isEntryTicket}>
-                <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
-                  <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
+    <View style={styles.Container}>
+      <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
+        {!isLoading && isMount && (
+          <ScrollView>
+            <View style={styles.ContentContainer}>
+              {renderTime()}
+              <CardView style={styles.FirstCardContainer}>
+                <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={isEntryTicket}>
+                  <View style={styles.RowContainerCentered}>
+                    <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                    <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
+                      {
+                        isEntryTicket
+                          ? `(${translate('tourney.ticket')})`
+                          : convertNumberToCommasKLC(Number(buyIn), true, false, true)
+                      }
+                    </Text>
+                  </View>
+                  <View style={styles.RowContainerCentered}>
+                    <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
                     {
-                      isEntryTicket
-                        ? `(${translate('tourney.ticket')})`
-                        : convertNumberToCommasKLC(Number(buyIn), true, false, true)
+                      !isEntryTicket &&
+                      <View>
+                        {renderBreakIn()}
+                        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                      </View>
                     }
-                  </Text>
+                  </View>
+                </TouchableOpacity>
+                <View style={styles.ContainerItemsCenter}>
+                  <View style={styles.RowContainerCentered}>
+                    <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
+                    <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
+                  </View>
+                  <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
                 </View>
-                <View style={styles.RowContainerCentered}>
-                  <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
-                  {
-                    !isEntryTicket &&
-                    <View>
-                      {renderBreakIn()}
-                      <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                    </View>
-                  }
+                <View style={styles.ContainerItemsFlexEnd}>
+                  <View style={styles.RowContainerCentered}>
+                    <CustomImage source={images['image_user']} style={styles.IconStyle} />
+                    <Text style={styles.TextHeadline}>{entrants}</Text>
+                  </View>
+                  <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
+                </View>
+              </CardView>
+              <CardView style={styles.SecondCardContainer}>
+                <View style={styles.RowContainer}>
+                  <View style={styles.ContainerItemsFlexEnd}>
+                    <Text style={styles.TextMinion}>Starting Stack</Text>
+                  </View>
+                  <View style={styles.CircleContainer}>
+                    <View style={styles.Circle} />
+                  </View>
+                  <View style={styles.ContainerItemsFlexStart}>
+                    <Text style={styles.TextMinion}>Average Stack</Text>
+                  </View>
+                </View>
+                <View style={styles.RowContainer}>
+                  <View style={styles.ContainerItemsFlexEnd}>
+                    <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</Text>
+                  </View>
+                  <View style={styles.InsertView} />
+                  <View style={styles.ContainerItemsFlexStart}>
+                    <Text style={styles.TextParagraph}>
+                      {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.BreakInContainer}>
+                  <Text style={styles.TextMinion}>Break in</Text>
+                  <View style={styles.RowContainerCentered}>
+                    <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
+                    <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
+                  </View>
+                </View>
+                <View style={styles.RowContainer}>
+                  <View style={styles.ContainerItemsFlexEnd}>
+                    {isAddOnAvailable ? (
+                      <Text style={styles.TextMinion}>Re-buys</Text>
+                    ) : (
+                      <Text style={styles.TextMinion}>Re-entries</Text>
+                    )}
+                  </View>
+                  <View style={styles.CircleContainer}>
+                    <View style={styles.Circle} />
+                  </View>
+                  <View style={styles.ContainerItemsFlexStart}>
+                    <Text style={styles.TextMinion}>Addons</Text>
+                  </View>
+                </View>
+
+                <View style={styles.RowContainer}>
+                  <View style={styles.ContainerItemsFlexEnd}>
+                    <Text style={styles.TextParagraph}>
+                      {reBuyInCount} until level {rebuyEndLevel}
+                    </Text>
+                  </View>
+                  <View style={styles.InsertView} />
+                  <View style={styles.ContainerItemsFlexStart}>
+                    <Text style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</Text>
+                  </View>
+                </View>
+              </CardView>
+              {parentTourneyDetails.map(tourney => (
+                <TouchableOpacity
+                  key={tourney.tourneyId}
+                  onPress={() => onTourneyPress(tourney)}
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                  style={styles.FirstBottomButton}
+                >
+                  <View style={styles.FirstBottomButtonContentContainer}>
+                    <Text style={styles.LinkText}>Satellite to {tourney.tourneyName}</Text>
+                    <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
+                  </View>
+                </TouchableOpacity>
+              ))}
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
+                <View style={styles.SecondBottomButtonContentContainer}>
+                  <Text style={styles.LinkText}> Blind Structure </Text>
+                  <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
                 </View>
               </TouchableOpacity>
-              <View style={styles.ContainerItemsCenter}>
-                <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
-                </View>
-                <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
-              </View>
-              <View style={styles.ContainerItemsFlexEnd}>
-                <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images['image_user']} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{entrants}</Text>
-                </View>
-                <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
-              </View>
-            </CardView>
-            <CardView style={styles.SecondCardContainer}>
-              <View style={styles.RowContainer}>
-                <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextMinion}>Starting Stack</Text>
-                </View>
-                <View style={styles.CircleContainer}>
-                  <View style={styles.Circle} />
-                </View>
-                <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextMinion}>Average Stack</Text>
-                </View>
-              </View>
-              <View style={styles.RowContainer}>
-                <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</Text>
-                </View>
-                <View style={styles.InsertView} />
-                <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextParagraph}>
-                    {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
-                  </Text>
-                </View>
-              </View>
-              <View style={styles.BreakInContainer}>
-                <Text style={styles.TextMinion}>Break in</Text>
-                <View style={styles.RowContainerCentered}>
-                  <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
-                  <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
-                </View>
-              </View>
-              <View style={styles.RowContainer}>
-                <View style={styles.ContainerItemsFlexEnd}>
-                  {isAddOnAvailable ? (
-                    <Text style={styles.TextMinion}>Re-buys</Text>
-                  ) : (
-                    <Text style={styles.TextMinion}>Re-entries</Text>
-                  )}
-                </View>
-                <View style={styles.CircleContainer}>
-                  <View style={styles.Circle} />
-                </View>
-                <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextMinion}>Addons</Text>
-                </View>
-              </View>
-
-              <View style={styles.RowContainer}>
-                <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>
-                    {reBuyInCount} until level {rebuyEndLevel}
-                  </Text>
-                </View>
-                <View style={styles.InsertView} />
-                <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</Text>
-                </View>
-              </View>
-            </CardView>
-            {parentTourneyDetails.map(tourney => (
-              <TouchableOpacity
-                key={tourney.tourneyId}
-                onPress={() => onTourneyPress(tourney)}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.FirstBottomButton}
-              >
-                <View style={styles.FirstBottomButtonContentContainer}>
-                  <Text style={styles.LinkText}>Satellite to {tourney.tourneyName}</Text>
-                  <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
-                </View>
-              </TouchableOpacity>
-            ))}
-
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
-              <View style={styles.SecondBottomButtonContentContainer}>
-                <Text style={styles.LinkText}> Blind Structure </Text>
-                <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
-              </View>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
+            </View>
+          </ScrollView>
+        )}
+      </ScrollView>
+      {!isLoading && isMount && satelliteNudgeStatus && (
+        <Nudge
+          icon={'light_bulb'}
+          title={'What is a satellite tournament?'}
+          description={'Compete and qualify for next level or main.'}
+          actionText={'VIEW MORE'}
+          onAction={openSatelliteExplanation}
+          onClose={() => {
+            setSatelliteNudgeStatus(false)
+            setShowStatusSatelliteNudge(false)
+          }}
+        />
       )}
-    </ScrollView>
+    </View>
   )
 })
