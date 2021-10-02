@@ -1,5 +1,4 @@
 import { flow, types } from 'mobx-state-tree'
-import { StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
@@ -35,6 +34,12 @@ const initialState = {
   isVideoCompleted: false,
   totalRecords: 0,
   isUserDetailLoading: true,
+  ratings: {
+    individualRating: 0,
+    globalRating: 0,
+    videoId: ''
+  },
+  starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
 }
 
 export const PokerSchoolCoursesModel = types
@@ -93,6 +98,20 @@ export const PokerSchoolCoursesModel = types
       self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
     },
 
+    fetchVideoRating: flow(function* (screenId: string, videoId: string) {
+      const params = [
+        { key: 'videoId', value: videoId },
+      ]
+      try {
+        const { msg } = yield Api.getSchoolVideoRating(params)
+        self.ratings = msg.ratingsData
+        for (let i = 1; i <= self.ratings.individualRating; i++) {
+          self.starRating[i] = true
+        }
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getVideoRatingFailed', sentryLogText: 'getVideoRating' })
+      }
+    }),
   }))
   .actions(self => ({
     getVideoStatus: (videoId) => {
@@ -235,8 +254,21 @@ export const PokerSchoolCoursesModel = types
       return currentItem
     },
 
-    getWatchNowItem() {
-      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
-    }
+    postVideoRating: flow(function* (screenId: string, payload: any) {
+      try {
+        yield Api.postSchoolVideoRating(payload)
+        yield self.fetchVideoRating(screenId, payload.videoId)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
+      }
+    }),
 
+    resetRating: () => {
+      self.ratings = {
+        individualRating: 0,
+        globalRating: 0,
+        videoId: ''
+      }
+      self.starRating = { 1: false, 2: false, 3: false, 4: false, 5: false }
+    }
   }))

@@ -14,6 +14,11 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
+  AbsoluteLoader: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1
+  } as ViewStyle,
+
   InnerContainer: {
     flex: 1,
   } as ViewStyle,
@@ -80,6 +85,11 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 23.5
   } as TextStyle,
+
+  ThankYouPromotionalCard: {
+    marginHorizontal: 17.5,
+    marginVertical: 29,
+  } as ViewStyle,
 
   StarContainer: {
     flexDirection: 'row',

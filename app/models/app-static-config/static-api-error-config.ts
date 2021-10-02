@@ -284,5 +284,7 @@ export const apiErrorMessages = {
     "postUserSchoolProgressFailed": "Unable to submit your responses. Please try gain or contact support",
     "getMyRewardsStoreProductsFailed": "Unable to fetch details. Please try again or contact support",
     "getMyRewardsHistoryTransactionsFailed": "Unable to fetch details. Please try again or contact support",
+    "getVideoRatingFailed": "Unable to fetch details. Please try again or contact support",
+    "postVideoRatingFailed": "Failed to update ratings. Please try again"
   }
 }

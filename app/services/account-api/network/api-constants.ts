@@ -122,6 +122,8 @@ export const API_PATH = {
   SCHOOL_HOME_SCREEN: '/homepage',
   SCHOOL_FREE_LESSONS: '/freevideos',
   SCHOOL_FEEDS_DETAILS: '/feeds',
+  RETRIEVE_VIDEO_RATING: '/getuserfeedback',
+  POST_VIDEO_RATING: '/postuserfeedback',
 }
 
 // Axios config

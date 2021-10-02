@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { View, Text, Alert, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -9,6 +9,7 @@ import {
   PokerSchoolLessonCard,
   PokerSchoolQuizCard,
   PokerSchoolPromotionalCard,
+  LoadProgress,
 } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
@@ -25,6 +26,7 @@ export interface PokerSchoolThankYouProps {
     params: {
       nextItem: any
       goBackRoute: string
+      videoId: string
     }
   }
 }
@@ -34,40 +36,49 @@ const screenId = 'PokerSchoolThankYou'
 export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = observer(({ route }) => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
+
   const goBackRoute = route.params?.goBackRoute
+  const videoId = route.params?.videoId
+
+  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
-  const [filled, setFilled] = useState({ 1: false, 2: false, 3: false, 4: false, 5: false })
 
-  const { nextItem } = rootStore.PokerSchoolStore.Courses
+  const [isLoading, setIsLoading] = useState(true)
 
-  const quizNavigationHandler = (quizId) => {
+  const { nextItem, starRating, ratings, fetchVideoRating, postVideoRating, resetRating } = rootStore.PokerSchoolStore.Courses
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await fetchVideoRating(screenId, videoId)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      resetRating()
+    }
+  }, [])
+
+  const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = { goBackRoute: 'PokerSchoolThankYou', quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
-  }
+  }, [userQuizzesResponses])
 
-  const videoNavigationHandler = (videoId) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: videoId,
-  })
+  const videoNavigationHandler = useCallback((videoId) =>
+    navigation.navigate('PokerSchoolVideoPlayer', {
+      id: videoId
+    }), [])
 
-  const ratingHandler = (star) => {
-    const tempRating = {
-      1: true,
-      2: false,
-      3: false,
-      4: false,
-      5: false,
+  const ratingHandler = async (rating) => {
+    const payload = {
+      videoId: videoId,
+      individualRating: rating
     }
-    if (star > 1) {
-      for (let i = 1; i <= star; i++) {
-        tempRating[i] = true
-      }
-    }
-    setFilled(tempRating)
+    await postVideoRating(screenId, payload)
   }
 
   return (
@@ -87,13 +98,13 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      <View>
-        <Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
+      <View style={styles.InnerContainer}>
+        {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer}>
-          {Object.keys(filled).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)}>
+          {Object.keys(starRating).map((i, index) => (
+            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={!!ratings.individualRating}>
               <CustomImage
-                source={filled[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
+                source={starRating[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
                 style={styles.IconStyle}
               />
             </TouchableOpacity>
@@ -127,7 +138,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         )}
         {/* {homeScreenBanners.length ? ( */}
         {/*    <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
-        {/* ) : null} */}
+        {/* ) : null} */}</>}
       </View>
     </View>
   )
