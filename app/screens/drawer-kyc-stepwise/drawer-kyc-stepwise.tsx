@@ -25,7 +25,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const store = useStores()
   const { kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
 
-  const { kycType, releaseDocument } = props?.route?.params || {}
+  const { kycType, releaseDocument, isEditable = false } = props?.route?.params || {}
   const [isAbsoluteLoading, setIsAbsoluteLoading] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(kycType ? KycScreenOrder[kycType] : 0)
 
@@ -54,7 +54,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const getComponents = (currentIndex) => {
     const key = Object.entries(KycScreenOrder).filter(([_, index]) => index === currentIndex)[0][0]
     const Component = ScreenComponent[key]
-    return <Component isSelectedKycType={key === kycType} releaseDocument={releaseDocument}/>
+    return <Component isSelectedKycType={key === kycType} releaseDocument={releaseDocument} isEditable={isEditable}/>
   }
 
   const getTitleStatusText = (status) => {
@@ -67,7 +67,9 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   }
 
   const getTitleText = () => {
-    if (kycType) {
+    if (isEditable) {
+      return "CHANGE BANK DETAILS"
+    } else if (kycType) {
       const { documentStatus } = kycInfo[kycType]
       const status = getTitleStatusText(documentStatus)
       return releaseDocument === BonusReleaseDocType.AADHAR ? capitalize(releaseDocument || kycType) : `${capitalize(releaseDocument || kycType)} - ${status}`

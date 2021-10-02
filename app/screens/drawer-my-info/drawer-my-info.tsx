@@ -19,6 +19,7 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 
 import { styles } from './drawer-my-info.styles'
+import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 
 const GENDERS = [
   {
@@ -184,6 +185,14 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     {account.bankName ? <Field label={'Bank'}
                       value={account.bankName}/> : null}
                     <Field label={'Account'}
+                      onPress={() => {
+                        navigation.navigate('DrawerKycWrapper', {
+                          releaseDocument: BonusReleaseDocType.BANK,
+                          aadharDigilockerUrl: '',
+                          isEditable: true,
+                        })
+                      }}
+                      actionText="Edit"
                       value={account.accountNumber}/>
                     <Field label={'IFSC'}
                       value={account.ifscCode}/>

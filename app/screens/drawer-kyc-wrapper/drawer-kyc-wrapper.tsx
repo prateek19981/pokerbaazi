@@ -23,7 +23,7 @@ interface DrawerKycWrapperProps {
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { releaseDocument, aadharDigilockerUrl } = props?.route?.params || {}
+  const { releaseDocument, aadharDigilockerUrl, isEditable } = props?.route?.params || {}
   const { kycRemainingSteps: kyc, getKycRemainingSteps, getProfileDetails } = store.UserStore
   const { showSnackbar } = store.ToasterStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
@@ -65,13 +65,13 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   const getKycComponent = () => {
     const { kycType } = getKycType()
     if (emailIndependentDoc.includes(releaseDocument)) {
-      const route = { params: { releaseDocument, kycType } }
+      const route = { params: { releaseDocument, kycType, isEditable } }
       return <DrawerKycStepwise route={route} />
     } else if (kycRemainingStep === 4) {
       return <CashierVerifyAccount/>
     } else {
       if (activeMethod === 'invoid-stepwise' || kycType) {
-        const route = { params: { releaseDocument, kycType } }
+        const route = { params: { releaseDocument, kycType, isEditable } }
         return <DrawerKycStepwise route={route} />
       } else if (activeMethod === 'invoid') {
         return <DrawerKyc/>
@@ -121,7 +121,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
 
   return (
     <View style={styles.Container}>
-      {isLoading && <ScreenHeader title={'KYC'} />}
+      {isLoading && <ScreenHeader title={isEditable ? 'CHANGE BANK DETAILS' : 'KYC'} />}
       {isLoading && <LoadProgress visible={isLoading}/>}
       {!isLoading && getKycComponent()}
     </View>

@@ -32,6 +32,7 @@ export enum KycDocStatus {
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
   FAILED = 'failed',
+  UPDATE = 'update',
   PENDING = 'review'
 }
 
@@ -78,6 +79,10 @@ export const BankButtonAndErrorText = (status) => {
     case KycDocStatus.PENDING: return {
       buttonText: 'Retry Bank Verification',
       errorText: 'Your bank details are being verified.'
+    }
+    case KycDocStatus.UPDATE: return {
+      buttonText: 'VERIFY AND UPDATE BANK DETAILS',
+      errorText: ''
     }
     default: return {
       buttonText: 'Verify Bank Details',
