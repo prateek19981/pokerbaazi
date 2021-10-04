@@ -19,7 +19,6 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 
 import { styles } from './drawer-my-info.styles'
-import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 
 const GENDERS = [
   {
@@ -44,6 +43,39 @@ const GENDERS = [
 
 const screenId = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
+
+interface FieldProps {
+  label: string,
+  value: string,
+  onPress?: any,
+  actionText?: string,
+  actionCompleted?: boolean
+  lowSpace?: boolean
+}
+
+const Field = memo((props: FieldProps) => {
+  const {
+    label = '',
+    value = '',
+    onPress = undefined,
+    actionText = '',
+    actionCompleted = false,
+    lowSpace = false,
+  } = props
+  return (
+    <View style={[styles.PersonalInfoContainers, lowSpace && styles.AddressSpace]}>
+      <Text style={styles.Label}>{label}</Text>
+      <View style={styles.FieldActionContainer}>
+        <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
+        {onPress && (
+          <TouchableOpacity onPress={onPress}>
+            <Text style={[styles.VerifyText, actionCompleted && { color: colors.palette.green22 }]}>{actionText}</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
+  )
+})
 
 export interface DrawerMyInfoProps {
   route?: any
@@ -147,8 +179,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   value={
                     personalInformation.dateOfBirth
                       ? (personalInformation.dateOfBirth !== '0000-00-00'
-                        ? moment(personalInformation.dateOfBirth).format('ll')
-                        : '')
+                          ? moment(personalInformation.dateOfBirth).format('ll')
+                          : '')
                       : ''}
                 />
             }
@@ -178,57 +210,34 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             !Device.isFree && !Device.isSchool &&
               <>
                 <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
-                <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
-                  {kycRemainingSteps.kycRemainingStep === 0 ? (
-                      <>
-                        <View style={styles.BankBlock}>
-                          <Field
-                            label={'Account'}
-                            value={account.accountNumber}
-                          />
-                          {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
-                          <Field label={'IFSC'} value={account.ifscCode} />
-                          <Button
-                            title="CHANGE BANK DETAILS"
-                            type="clear"
-                            raised={true}
-                            buttonStyle={styles.ContainerButton}
-                            titleStyle={styles.ButtonText}
-                            onPress={() => {
-                              navigation.navigate('DrawerKycWrapper', {
-                                releaseDocument: BonusReleaseDocType.BANK,
-                                aadharDigilockerUrl: '',
-                                isEditable: true,
-                              })
-                            }}
-                          />
-                        </View>
-                        <View style={styles.HorizontalLine} />
-                        <View style={styles.AddressBlock}>
-                          <Field label={'PAN'} value={panCard.panNumber} />
-                          <Field
-                            lowSpace={true}
-                            label={'Residential Address'}
-                            value={`${
-                              addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none'
-                                ? addressProof.address.addressFirst
-                                : ''
-                            } ${
-                              addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none'
-                                ? addressProof.address.addressSecond
-                                : ''
-                            }`}
-                          />
-                          <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-                          <Field
-                            lowSpace={true}
-                            label={'City'}
-                            value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}
-                          />
-                          <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
-                        </View>
-                      </>
-                  ) : (<><View style={styles.VerifyKyc}>
+                <CardView style={styles.Form}>
+                  {kycRemainingSteps.kycRemainingStep === 0 ? (<View style={styles.AddressBlock}>
+                    <Field label={'PAN'}
+                      value={panCard.panNumber}/>
+                    {account.bankName ? <Field label={'Bank'}
+                      value={account.bankName}/> : null}
+                    <Field label={'Account'}
+                      // onPress={() => {
+                      //   navigation.navigate('DrawerKycWrapper', {
+                      //     releaseDocument: BonusReleaseDocType.BANK,
+                      //     aadharDigilockerUrl: '',
+                      //     isEditable: true,
+                      //   })
+                      // }}
+                      // actionText="Edit"
+                      value={account.accountNumber}/>
+                    <Field label={'IFSC'}
+                      value={account.ifscCode}/>
+                    <Field lowSpace={true}
+                      label={'Residential Address'}
+                      value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`}/>
+                    <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode}/>
+                    <Field lowSpace={true}
+                      label={'City'}
+                      value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}/>
+                    <Field lowSpace={true} label={'State'} value={addressProof.address.state}/>
+                  </View>)
+                    : (<><View style={styles.VerifyKyc}>
                       <View style={styles.Note}>
                         <Text style={[styles.ContactText, {
                           color: colors.palette.grey9E,
@@ -253,38 +262,5 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           }
         </ScrollView>}
     </CustomSafeAreaView>
-  )
-})
-
-interface FieldProps {
-  label: string,
-  value: string,
-  onPress?: any,
-  actionText?: string,
-  actionCompleted?: boolean
-  lowSpace?: boolean
-}
-
-const Field = memo((props: FieldProps) => {
-  const {
-    label = '',
-    value = '',
-    onPress = undefined,
-    actionText = '',
-    actionCompleted = false,
-    lowSpace = false,
-  } = props
-  return (
-    <View style={[styles.PersonalInfoContainers, lowSpace && styles.AddressSpace]}>
-      <Text style={styles.Label}>{label}</Text>
-      <View style={styles.FieldActionContainer}>
-        <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
-        {onPress && (
-          <TouchableOpacity onPress={onPress}>
-            <Text style={[styles.VerifyText, actionCompleted && { color: colors.palette.green22 }]}>{actionText}</Text>
-          </TouchableOpacity>
-        )}
-      </View>
-    </View>
   )
 })

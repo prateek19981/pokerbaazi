@@ -192,33 +192,6 @@ export const styles = StyleSheet.create({
 
   AddressBlock: {
     flex: 1,
-    paddingBottom: 20,
-    paddingHorizontal: 17,
-  } as ViewStyle,
-
-  BankBlock: {
-    paddingHorizontal: 17,
-  } as ViewStyle,
-
-  NoHorizontalPadding: {
-    paddingHorizontal: 0,
-  } as ViewStyle,
-
-  ContainerButton: {
-    paddingTop: 9,
-    paddingBottom: 17,
-  } as ViewStyle,
-
-  ButtonText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.blue04,
-    fontSize: 12,
-    lineHeight: 17,
-  } as TextStyle,
-
-  HorizontalLine: {
-    height: 1,
-    backgroundColor: colors.palette.greyBEB,
-    marginBottom: 8,
-  } as ViewStyle,
+    paddingBottom: 10
+  } as ViewStyle
 })
