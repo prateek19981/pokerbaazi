@@ -9,8 +9,8 @@ const width = 70
 const winTheButtonLottieHeight = height + 20
 const winTheButtonLottieWidth = width + 20
 
-const winnerLottieHeight = height + 50
-const winnerLottieWidth = width + 50
+const winnerLottieHeight = height + 90
+const winnerLottieWidth = width + 90
 
 export const styles = StyleSheet.create({
   Container: {
