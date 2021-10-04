@@ -53,14 +53,16 @@ const initialState = {
   success: true,
   dealMakingEnabled: false,
   dealMakingContinue: false,
-  dealDone: false,
-  showSatelliteNudge: true
+  dealDone: false
 }
 
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
   .volatile(() => initialState)
+  .volatile(() => ({
+    showSatelliteNudge: true
+  }))
   .views(self => ({
     get isVisible() {
       return !!self.regMessage
