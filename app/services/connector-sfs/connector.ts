@@ -59,6 +59,7 @@ import getRoomDetails from './methods/game-table/get-room-details'
 
 export class SfsConnector {
   sfs: any = null
+  sfs2 = null
   sessionId = null
   makeConnectionRequest = makeConnectionRequest
   loginRequest = loginRequest
@@ -162,10 +163,8 @@ export class SfsConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful!')
-    const sessionId = evtParams.data._dataHolder.get('data').value.sessionId
-    console.log(sessionId,'sessionId',evtParams.data._dataHolder.get('data').value, JSON.parse(evtParams.data._dataHolder.get('data').value))
+    const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
     this.setSessionId(sessionId)
-    // console.info(parsedResult)
   }
 
   onLoginError(evtParams: any) {

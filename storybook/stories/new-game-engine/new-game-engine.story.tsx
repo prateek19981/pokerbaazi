@@ -227,9 +227,12 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     sfsConnector.current.chatRequest('test')
   }
 
-  const onJoinRoom = (roomName) => {
-    sfsConnector.current.joinRoomRequest(roomName)
-    // sfsConnector.current.getRoomDetails(roomName)
+  const onJoinRoom = (roomName, joinRoom = true) => {
+    if (joinRoom) {
+      sfsConnector.current.joinRoomRequest(roomName)
+    } else {
+      sfsConnector.current.getRoomDetails(roomName)
+    }
   }
 
   const leaveGame = () => {
@@ -249,7 +252,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       <ScrollView style={{ height: 400, borderWidth: 1 }}>
         {zoom.map((item, i) => (
           <TouchableOpacity
-            onPress={() => onJoinRoom(item.roomName || item.configId)}
+            onPress={() => onJoinRoom(item.roomName || item.configId, !!item.roomName)}
             key={item.roomName || i}
             style={{ borderWidth: 1, justifyContent: 'center', alignItems: 'center' }}
           >
