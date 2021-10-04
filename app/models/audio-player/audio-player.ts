@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
-import { withRootStore } from '@models'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AudioPlayerModel = types
   .model({})

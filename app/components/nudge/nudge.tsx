@@ -1,9 +1,12 @@
+import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './nudge.style'
-import { CustomImage } from '@components'
+
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
-import React from 'react'
+
+import { CustomImage } from '../custom-image'
+
+import { styles } from './nudge.style'
 
 interface NudgeProps {
   icon?: string,
