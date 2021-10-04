@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './prize-list.styles'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
+import { translate } from '@translate'
 
 const ITEM_HEIGHT = 40
 
@@ -12,7 +13,8 @@ const getItemData = (item, isWinnerList) => {
   const value = isWinnerList ? `${item.winAmount}` : item.value
 
   const [money, percents] = typeof value === 'string' ? value.split(' ') : [0, 0]
-  return { position, title, money, percents }
+  const isTicket = isNaN(+money) || ((value || '').toLowerCase()).includes('ticket')
+  return { position, title, money, percents, isTicket }
 }
 
 const ListHeader = () => {
@@ -37,12 +39,16 @@ export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
   const list = isWinnerList ? winnerList : prizeList
 
   const renderItems = ({ item }) => {
-    const { position, money, percents } = getItemData(item, isWinnerList)
+    const { position, money, percents, isTicket } = getItemData(item, isWinnerList)
     return (
       <TouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
         <Text style={styles.TableDetails}>{position}</Text>
         <Text style={styles.TableDetails}>
-          {`${convertNumberToCommasKLC(+money, true, false, true)} ${percents || ''}`}
+          {isTicket ? (
+            translate('tourney.ticket')
+          ) : (
+            `${convertNumberToCommasKLC(+money, true, false, true)} ${percents || ''}`
+          )}
         </Text>
       </TouchableOpacity>
     )
