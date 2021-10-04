@@ -388,6 +388,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.timestamp = null
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
+  gameState.isChatBlocked = false
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

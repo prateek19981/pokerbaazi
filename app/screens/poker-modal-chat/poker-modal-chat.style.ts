@@ -272,6 +272,43 @@ export const styles = StyleSheet.create({
     marginLeft: 0,
   },
 
+  ReplySection: {
+    // position: 'absolute',
+    // bottom: 0,
+    display: 'none'
+  },
+
+  ChatBlock: {
+    height: 84,
+    display: 'none',
+    backgroundColor: colors.palette.black00,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingBottom: 24
+  },
+
+  BlockSignImage: {
+    height: 24,
+    width: 24,
+    marginHorizontal: 14
+  },
+
+  ChatBlockContainer: {
+  },
+
+  BlockTitle: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.white,
+    marginBottom: 3
+  },
+
+  BlockDescription: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.white,
+  },
+
   ReplyContainer: {
     height: 48,
     backgroundColor: colors.palette.blue1C,

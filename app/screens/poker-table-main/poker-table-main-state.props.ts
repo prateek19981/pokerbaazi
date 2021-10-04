@@ -365,4 +365,6 @@ export interface PokerTableState {
   isSng: boolean
 
   isFreeRollTourney: boolean
+
+  isChatBlocked: boolean
 }
