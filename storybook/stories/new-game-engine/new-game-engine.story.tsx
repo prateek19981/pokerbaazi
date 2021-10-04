@@ -3,7 +3,6 @@ import { Text, ScrollView, TouchableOpacity } from 'react-native'
 import { SfsConnector } from '../../../app/services/connector-sfs'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from '@components'
-import getLobbyDetails from '../../../app/services/connector-sfs/methods/game-table/get-lobby-details'
 import * as CONSTANTS from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
 
@@ -44,7 +43,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       console.info(eventName, parsedResult)
       // setRespData([...responseData, JSON.stringify(parsedResult, null, 2)])
       if (eventName === 'lobby.lobby_details') {
-        const data = Object.values(parsedResult.configData['1']['1'])
+        const data = parsedResult.configData['1'] ? Object.values(parsedResult.configData['1']['1']) : []
         setZoomList([...parsedResult.mainLobbyZoomSharedData['11']['1'], ...data])
       } else if (eventName === CONSTANTS.LOBBY_ROOM_DETAILS) {
         setCashList(parsedResult.roomList)
@@ -229,8 +228,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
 
   const onJoinRoom = (roomName) => {
-    // sfsConnector.current.joinRoomRequest(roomName)
-    sfsConnector.current.getRoomDetails(roomName)
+    sfsConnector.current.joinRoomRequest(roomName)
+    // sfsConnector.current.getRoomDetails(roomName)
   }
 
   const leaveGame = () => {
