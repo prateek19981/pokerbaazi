@@ -39,6 +39,10 @@ elif [[ $1 == "android" ]]; then
 
   COMMAND="${COMMAND} --variant ${VARIANT}"
 
+  ANDROID_SIMULATOR_STRING=$(eval "$ANDROID_SDK_HOME/emulator/emulator -list-avds")
+  ANDROID_SIMULATOR=${ANDROID_SIMULATOR_STRING%$'\n'*}
+  eval "$ANDROID_SDK_HOME/emulator/emulator -avd ${ANDROID_SIMULATOR} > /dev/null 2>&1 &"
+
 fi
 
 echo "npx react-native $COMMAND"
