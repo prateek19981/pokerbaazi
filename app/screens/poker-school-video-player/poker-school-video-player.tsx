@@ -9,6 +9,7 @@ import {
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
   PokerSchoolBottomListModal,
+  LoadProgress,
 } from '@components'
 
 import { colors } from '@theme'
@@ -40,6 +41,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const { id: currentItemId } = props.route?.params || {}
   const { goBackRoute } = props.route?.params || {}
 
+  const [isLoading, setIsLoading] = useState(true)
   const [isVisible, setIsVisible] = useState(false)
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
@@ -74,7 +76,9 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   useEffect(() => {
+    setIsLoading(true)
     fetchData(currentItemId)
+    setIsLoading(false)
   }, [props.route?.params])
 
   const onVideoProgress = useCallback(async (currentVideoProgress) => {
@@ -126,7 +130,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      <View style={styles.InnerContainer}>
+      {isLoading ? <LoadProgress visible={true}/> : <><View style={styles.InnerContainer}>
         <View style={styles.VideoContainer}>
           <CustomYoutubeIframe
             videoId={currentItem.videoId}
@@ -169,10 +173,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
         </ScrollView>
       </View>
-      <PokerSchoolBottomTile
-        item={nextItem}
-        onPress={onShowModalHandler}
-      />
+        <PokerSchoolBottomTile
+          item={nextItem}
+          onPress={onShowModalHandler}
+        /></>}
       <PokerSchoolBottomListModal
         list={activeList}
         visible={isVisible}
