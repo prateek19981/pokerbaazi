@@ -98,7 +98,8 @@ export const styles = StyleSheet.create({
     marginVertical: 21,
   } as ViewStyle,
 
-  IconStyle: { height: 25,
+  IconStyle: {
+    height: 25,
     width: 25
   } as ViewStyle,
 

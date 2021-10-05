@@ -45,7 +45,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     store.PokerSchoolStore.Courses.getFilteredCourses(selectedFilter)
   }
 
-  const onPress = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+  const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -80,7 +80,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
                 return item.videoCount !== 0 && <PokerSchoolCourseCard
                   key={index}
                   source={item.thumbnail}
-                  onPress={() => onPress(item)}
+                  onPress={() => onPressCourseCard(item)}
                   courseTitle={item.name}
                   quizCount={item.quizCount}
                   videoCount={item.videoCount} />

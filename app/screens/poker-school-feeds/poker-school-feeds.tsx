@@ -70,7 +70,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <LoadProgress />
+      {isLoading ? <LoadProgress visible={true}/>
         : filteredFeeds.length ? <>
           <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>

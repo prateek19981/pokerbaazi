@@ -13,7 +13,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
     // TODO: define request type.
     const result = await ApiService.getInstance().get(API_PATH.SCHOOL_HOME_SCREEN, {
       baseURL: config.SCHOOL_API,
-      transformResponse: this.transformResponse
+      transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
@@ -55,14 +55,14 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
               return { ...freeLesson, videoId, id: freeLesson.lessonId, type: 'video' }
             })
           } else if (sectionKey === 'quiz') {
-            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data || []
+            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data.filter(item => Number(item.questionCount) !== 0) || []
             responseObj.homeScreenQuizzes = responseObj.homeScreenQuizzes.map(quiz => {
               return { ...quiz, id: quiz.quizId, type: 'quiz' }
             })
           } else if (sectionKey === 'Banner') {
             responseObj.homeScreenBanners = sectionObj[sectionKey].data || []
           }
-        })
+        }),
       )
       response.data.forEach(sectionList => Object.keys(sectionList)
         .forEach(section => {

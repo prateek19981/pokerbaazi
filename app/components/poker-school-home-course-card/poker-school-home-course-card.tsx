@@ -17,6 +17,8 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
     thumbnailSource,
   } = props
 
+  const quizCountText = <Text style={styles.QuizCount}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
+
   return (
     <TouchableOpacity style={styles.Container} onPress={onPress} activeOpacity={0.6}>
       <View style={styles.InnerContainer}>
@@ -29,7 +31,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
             size={12}
             color={colors.palette.grey41}
           />
-          <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} | {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
+          <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount !== 0 && quizCountText}</Text>
         </View>
         <View style={styles.LanguageContainer}>
           <Icon name='languages'

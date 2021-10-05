@@ -1,6 +1,5 @@
 import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler } from '../network/api-types'
-
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
 
@@ -28,7 +27,7 @@ export class GetSchoolCourses implements BaseApiHandler {
       courses: []
     }
     if (typeof response !== 'string') {
-      responseObj.courses = response.data
+      responseObj.courses = response.data.filter(item => item.videoCount !== 0)
     }
     return responseObj
   }
