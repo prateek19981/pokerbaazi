@@ -19,6 +19,7 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 
 import { styles } from './drawer-my-info.styles'
+import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 
 const GENDERS = [
   {
@@ -210,34 +211,57 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             !Device.isFree && !Device.isSchool &&
               <>
                 <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
-                <CardView style={styles.Form}>
-                  {kycRemainingSteps.kycRemainingStep === 0 ? (<View style={styles.AddressBlock}>
-                    <Field label={'PAN'}
-                      value={panCard.panNumber}/>
-                    {account.bankName ? <Field label={'Bank'}
-                      value={account.bankName}/> : null}
-                    <Field label={'Account'}
-                      // onPress={() => {
-                      //   navigation.navigate('DrawerKycWrapper', {
-                      //     releaseDocument: BonusReleaseDocType.BANK,
-                      //     aadharDigilockerUrl: '',
-                      //     isEditable: true,
-                      //   })
-                      // }}
-                      // actionText="Edit"
-                      value={account.accountNumber}/>
-                    <Field label={'IFSC'}
-                      value={account.ifscCode}/>
-                    <Field lowSpace={true}
-                      label={'Residential Address'}
-                      value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`}/>
-                    <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode}/>
-                    <Field lowSpace={true}
-                      label={'City'}
-                      value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}/>
-                    <Field lowSpace={true} label={'State'} value={addressProof.address.state}/>
-                  </View>)
-                    : (<><View style={styles.VerifyKyc}>
+                <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
+                  {kycRemainingSteps.kycRemainingStep === 0 ? (
+                      <>
+                        <View style={styles.BankBlock}>
+                          <Field
+                            label={'Account'}
+                            value={account.accountNumber}
+                          />
+                          {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
+                          <Field label={'IFSC'} value={account.ifscCode} />
+                          <Button
+                            title="CHANGE BANK DETAILS"
+                            type="clear"
+                            raised={true}
+                            buttonStyle={styles.ContainerButton}
+                            titleStyle={styles.ButtonText}
+                            onPress={() => {
+                              navigation.navigate('DrawerKycWrapper', {
+                                releaseDocument: BonusReleaseDocType.BANK,
+                                aadharDigilockerUrl: '',
+                                isEditable: true,
+                              })
+                            }}
+                          />
+                        </View>
+                        <View style={styles.HorizontalLine} />
+                        <View style={styles.AddressBlock}>
+                          <Field label={'PAN'} value={panCard.panNumber} />
+                          <Field
+                            lowSpace={true}
+                            label={'Residential Address'}
+                            value={`${
+                              addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none'
+                                ? addressProof.address.addressFirst
+                                : ''
+                            } ${
+                              addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none'
+                                ? addressProof.address.addressSecond
+                                : ''
+                            }`}
+                          />
+                          <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
+                          <Field
+                            lowSpace={true}
+                            label={'City'}
+                            value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}
+                          />
+                          <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
+                        </View>
+                      </>
+                  ) : (<><View style={styles.VerifyKyc}>
                       <View style={styles.Note}>
                         <Text style={[styles.ContactText, {
                           color: colors.palette.grey9E,
