@@ -237,7 +237,8 @@ export const styles = StyleSheet.create({
 
   AddressBlock: {
     flex: 1,
-    paddingBottom: 10,
+    paddingBottom: 20,
+    paddingHorizontal: 17,
   } as ViewStyle,
 
   OTPTextContainer: {
@@ -302,6 +303,11 @@ export const styles = StyleSheet.create({
 
   NoHorizontalPadding: {
     paddingHorizontal: 0,
+  } as ViewStyle,
+
+  ChangeBankButton: {
+    paddingTop: 9,
+    paddingBottom: 17,
   } as ViewStyle,
 
   ButtonText: {

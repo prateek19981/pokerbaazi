@@ -441,7 +441,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                             title="CHANGE BANK DETAILS"
                             type="clear"
                             raised={true}
-                            buttonStyle={styles.ContainerButton}
+                            buttonStyle={styles.ChangeBankButton}
                             titleStyle={styles.ButtonText}
                             onPress={() => {
                               navigation.navigate('DrawerKycWrapper', {
