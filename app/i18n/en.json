@@ -17,6 +17,14 @@
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "updateProfileNote": "Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or",
+    "customerCareLink": "Note: Click here to chat with a customer care representative",
+    "completeKyc":"COMPLETE KYC NOW",
+    "changeBankDetails":"CHANGE BANK DETAILS",
+    "knockOffKyc": "Knock off your KYC now!",
+    "enterOtp": "Enter the OTP you received on ",
+    "otpTimerMsg": "Didn't receive OTP ? Request for a new one in",
+    "futurePokerMove": "So you can make those future poker moves.",
     "getTwoStepStatusFailed": "Unable to fetch details. Please try again or contact support",
     "updateTwoStepVerificationStatusSuccess": "Your 2FA status was updated successfully",
     "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
@@ -264,6 +272,7 @@
     "slabTwoNudgeMsg": "__REFERRER__ thinks you're doing great on PokerBaazi and it’s time to step up your game! Explore game variants like Texas Hold’em and Pot Limit Omaha to expand your game and earnings!",
     "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level.",
     "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time"
+
   },
 
   "authApi": {

@@ -74,6 +74,20 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
   } as TextStyle,
 
+  PokerNoteText: {
+    color: colors.palette.grey9E,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+  } as TextStyle,
+
+  KnockOffText: {
+    fontSize: 12,
+  } as TextStyle,
+
+  FormPadding: {
+    paddingBottom: 23
+  } as ViewStyle,
+
   NoteText: {
     fontSize: 10,
     textAlign: 'center',
@@ -127,6 +141,14 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
     lineHeight: 17,
     color: colors.palette.blue67,
+  } as TextStyle,
+
+  GreyText: {
+    color: colors.palette.greyC9,
+  } as TextStyle,
+
+  GreenText: {
+    color: colors.palette.green22,
   } as TextStyle,
 
   GetOtpText: {

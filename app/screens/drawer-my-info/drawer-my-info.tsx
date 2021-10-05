@@ -30,6 +30,7 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { styles } from './drawer-my-info.styles'
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
+import { translate } from '@translate'
 
 const GENDERS = [
   {
@@ -111,7 +112,7 @@ const Field = memo((props: FieldProps) => {
         }
         {showResendButton && onPress && (
           <TouchableOpacity onPress={() => onPress(newMobile)}>
-            <Text style={[styles.VerifyText, isDialogOpen ? { color: colors.palette.greyC9 } : actionCompleted && { color: colors.palette.green22 }]}>{actionText}</Text>
+            <Text style={[styles.VerifyText, isDialogOpen ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -203,13 +204,13 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
       <View style={styles.OTPTextContainer}>
         {timerValue > 0 ? (
           <View style={styles.TimerContainer}>
-            <Text style={styles.OtpText}>Didn't receive OTP ? Request for a new one in</Text>
+            <Text style={styles.OtpText}>{translate('accountApi.otpTimerMsg')}</Text>
             <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
           </View>
         ) : null}
       </View>
       <View style={styles.OTPContainer}>
-        <Text style={styles.OtpText}>Enter the OTP you received on Mobile</Text>
+        <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Mobile</Text>
         <Otp isFocused={visible}
           onOTPFilled={otpReceived}
           message={message}
@@ -220,7 +221,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
           showEmailOTPOption ? (
             <View>
               <View style={styles.OtpPartition}></View>
-              <Text style={styles.OtpText}>Enter the OTP you received on Email</Text>
+              <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
               <Otp isFocused={visible}
                 onOTPFilled={emailOtpReceived}
                 message={message}
@@ -330,7 +331,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </TouchableOpacity>
           </View> : null}
           <Text style={styles.HeadingText}>Personal Information</Text>
-          <CardView style={[styles.Form, { paddingBottom: 23 }]}>
+          <CardView style={[styles.Form, styles.FormPadding]}>
             <View style={styles.AvatarWrapper}>
               <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
                 <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
@@ -425,80 +426,81 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           </CardView>
           {
             !Device.isFree && !Device.isSchool &&
-              <>
-                <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
-                <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
-                  {kycRemainingSteps.kycRemainingStep === 0 ? (
-                      <>
-                        <View style={styles.BankBlock}>
-                          <Field
-                            label={'Account'}
-                            value={account.accountNumber}
-                          />
-                          {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
-                          <Field label={'IFSC'} value={account.ifscCode} />
-                          <Button
-                            title="CHANGE BANK DETAILS"
-                            type="clear"
-                            raised={true}
-                            buttonStyle={styles.ChangeBankButton}
-                            titleStyle={styles.ButtonText}
-                            onPress={() => {
-                              navigation.navigate('DrawerKycWrapper', {
-                                releaseDocument: BonusReleaseDocType.BANK,
-                                aadharDigilockerUrl: '',
-                                isEditable: true,
-                              })
-                            }}
-                          />
-                        </View>
-                        <View style={styles.HorizontalLine} />
-                        <View style={styles.AddressBlock}>
-                          <Field label={'PAN'} value={panCard.panNumber} />
-                          <Field
-                            lowSpace={true}
-                            label={'Residential Address'}
-                            value={`${
-                              addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none'
-                                ? addressProof.address.addressFirst
-                                : ''
-                            } ${
-                              addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none'
-                                ? addressProof.address.addressSecond
-                                : ''
-                            }`}
-                          />
-                          <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-                          <Field
-                            lowSpace={true}
-                            label={'City'}
-                            value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}
-                          />
-                          <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
-                        </View>
-                      </>
-                  ) : (<><View style={styles.VerifyKyc}>
-                      <View style={styles.Note}>
-                        <Text style={[styles.ContactText, {
-                          color: colors.palette.grey9E,
-                          fontFamily: fonts.regular,
-                          fontSize: 12
-                        }]}>So you can make those future poker moves.</Text>
-                        <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>Knock
-                          off your KYC now!</Text></TouchableOpacity></View>
-                      <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}><Text
-                        style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
-                    </View></>)
-                  }
-                </CardView>
-                <Text style={styles.NoteText}>
-                  Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
-                </Text>
-                <TouchableOpacity style={styles.Link}
-                  onPress={() => { navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.CHAT_WITH_US, title: 'Helpdesk' }) }}>
-                  <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
-                </TouchableOpacity>
-              </>
+            <>
+              <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
+              <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
+                {kycRemainingSteps.kycRemainingStep === 0 ? (
+                  <>
+                    <View style={styles.BankBlock}>
+                      <Field
+                        label={'Account'}
+                        value={account.accountNumber}
+                      />
+                      {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
+                      <Field label={'IFSC'} value={account.ifscCode} />
+                      <Button
+                        title={translate('accountApi.changeBankDetails')}
+                        type='clear'
+                        raised={true}
+                        buttonStyle={styles.ContainerButton}
+                        titleStyle={styles.ButtonText}
+                        onPress={() => {
+                          navigation.navigate('DrawerKycWrapper', {
+                            releaseDocument: BonusReleaseDocType.BANK,
+                            aadharDigilockerUrl: '',
+                            isEditable: true,
+                          })
+                        }}
+                      />
+                    </View>
+                    <View style={styles.HorizontalLine} />
+                    <View style={styles.AddressBlock}>
+                      <Field label={'PAN'} value={panCard.panNumber} />
+                      <Field
+                        lowSpace={true}
+                        label={'Residential Address'}
+                        value={`${
+                          addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none'
+                            ? addressProof.address.addressFirst
+                            : ''
+                        } ${
+                          addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none'
+                            ? addressProof.address.addressSecond
+                            : ''
+                        }`}
+                      />
+                      <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
+                      <Field
+                        lowSpace={true}
+                        label={'City'}
+                        value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}
+                      />
+                      <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
+                    </View>
+                  </>
+                ) : (<><View style={styles.VerifyKyc}>
+                  <View style={styles.Note}>
+                    <Text style={[styles.ContactText, styles.PokerNoteText]}>{translate('accountApi.futurePokerMove')}</Text>
+                    <TouchableOpacity onPress={navigationHandler}>
+                      <Text style={[styles.ContactText, styles.KnockOffText]}>{translate('accountApi.knockOffKyc')}</Text>
+                    </TouchableOpacity></View>
+                  <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}>
+                    <Text style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</Text>
+                  </TouchableOpacity>
+                </View></>)
+                }
+              </CardView>
+              <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote')}</Text>
+              <TouchableOpacity style={styles.Link}
+                onPress={() => {
+                  navigation.navigate('BrowserView', {
+                    uri: config.STATIC_SCREENS.CHAT_WITH_US,
+                    title: 'Helpdesk',
+                  })
+                }}>
+                <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
+              </TouchableOpacity>
+            </>
           }
         </ScrollView>}
     </CustomSafeAreaView>
