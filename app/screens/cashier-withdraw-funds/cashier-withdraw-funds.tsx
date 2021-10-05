@@ -127,7 +127,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const goToBalanceMechanics = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BALANCE_MECHANICS, title: 'Balance Mechanics' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BALANCE_MECHANICS, title: 'Balance Mechanics', showHeader: false })
   }
 
   const openLockedAmountModal = () => {
