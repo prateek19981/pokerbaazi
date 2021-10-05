@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
 
   MessageListContainer: {
     width: '100%',
-    maxHeight: Device.verticalScale(200)
+    maxHeight: Device.verticalScale(300)
   } as ViewStyle,
 
   ListItemWrapper: {
@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ListItemLabelText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.greyB3,
     fontSize: 12,
     marginBottom: 3
