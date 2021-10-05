@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
   AvatarIcon: {
     position: 'absolute',
     bottom: 0,
-    right: 15
+    right: 15,
   } as ViewStyle,
 
   ContactText: {
@@ -98,6 +98,24 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyBF,
   } as ViewStyle,
 
+  FieldLabelContainer: {
+    flex: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  EditButtonContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  LabelEditText: {
+    marginLeft: 4,
+    textAlign: 'left',
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.blue04,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   FieldActionContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -109,6 +127,14 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
     lineHeight: 17,
     color: colors.palette.blue67,
+  } as TextStyle,
+
+  GetOtpText: {
+    fontSize: 12,
+    textAlign: 'right',
+    lineHeight: 17,
+    color: colors.palette.blue67,
+    marginTop: 6,
   } as TextStyle,
 
   HeadingText: {
@@ -148,6 +174,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  InputLabel: {
+    textAlign: 'left',
+    fontSize: 15,
+    lineHeight: 16,
+    color: colors.palette.black161,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   InfoText: {
     textAlign: 'left',
     fontSize: 14,
@@ -157,6 +191,17 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as TextStyle,
 
+  InputText: {
+    fontSize: 14,
+    lineHeight: 16,
+    paddingRight: 5,
+    textAlign: 'left',
+    color: colors.palette.black00,
+    flex: 1,
+  } as TextStyle,
+
+  InputContainer: { margin: 0 },
+
   Loader: {
     zIndex: 1,
     ...StyleSheet.absoluteFillObject,
@@ -165,7 +210,7 @@ export const styles = StyleSheet.create({
   VerifyKyc: {
     flex: 1,
     height: 231,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   ScreenHeader: {
@@ -173,27 +218,82 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Note: {
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   CompleteNow: {
     color: colors.palette.blue04,
     fontSize: 12,
     fontFamily: fonts.medium,
-    textAlign: 'center'
+    textAlign: 'center',
   } as ViewStyle,
 
   CompleteNowContainer: {
     position: 'absolute',
     bottom: 24,
     left: 0,
-    right: 0
+    right: 0,
   } as ViewStyle,
 
   AddressBlock: {
     flex: 1,
-    paddingBottom: 20,
-    paddingHorizontal: 17,
+    paddingBottom: 10,
+  } as ViewStyle,
+
+  OTPTextContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TimerContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  OtpText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey8B,
+    textAlign: 'center',
+  } as TextStyle,
+
+  OtpPartition: {
+    height: 0.7,
+    backgroundColor: colors.palette.whiteEA,
+    marginTop: 21,
+    marginBottom: 15
+  } as ViewStyle,
+
+  TimerText: {
+    color: colors.palette.redC2,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    width: 70,
+  } as TextStyle,
+
+  ResendOtpText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+  } as TextStyle,
+
+  ContainerSubmitButton: {
+    paddingVertical: 20,
+    paddingHorizontal: 100,
+  } as ViewStyle,
+
+  ContainerButton: {
+    height: 32,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.blue04,
+    borderWidth: 1,
+    paddingTop: 9,
+    paddingBottom: 17,
   } as ViewStyle,
 
   BankBlock: {
@@ -204,17 +304,16 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
   } as ViewStyle,
 
-  ContainerButton: {
-    paddingTop: 9,
-    paddingBottom: 17,
-  } as ViewStyle,
-
   ButtonText: {
     fontFamily: fonts.regular,
     color: colors.palette.blue04,
     fontSize: 12,
     lineHeight: 17,
   } as TextStyle,
+
+  OTPContainer: {
+    // paddingVertical: 10,
+  } as ViewStyle,
 
   HorizontalLine: {
     height: 1,
