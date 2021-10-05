@@ -177,6 +177,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         navigation.navigate(navigatingScreens.browser, {
           uri: config.STATIC_SCREENS.FAQ,
           title: 'View All',
+          showHeader: false
         })
       }}>
         <Text style={styles.ViewAllText}>View All</Text>

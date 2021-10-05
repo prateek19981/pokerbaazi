@@ -11,7 +11,7 @@ export interface FaqsProps {}
 export const Faqs: React.FunctionComponent<FaqsProps> = () => {
   return (
     <View style={styles.Container}>
-      <ProgressWebView source={{ uri: config.STATIC_SCREENS.REWARDS_FAQ }} />
+      <ProgressWebView source={{ uri: config.STATIC_SCREENS.REWARDS_FAQ, showHeader: false }} />
     </View>
   )
 }

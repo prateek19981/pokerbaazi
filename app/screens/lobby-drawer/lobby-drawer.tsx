@@ -234,6 +234,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           navigation.navigate('BrowserView', {
             uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK,
             title: 'Helpdesk',
+            showHeader: false
           })
         }}
       >
