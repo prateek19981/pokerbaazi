@@ -179,7 +179,7 @@ export class SfsConnector {
 
   onRoomJoined(evtParams: any) {
     console.info('onRoomJoined called ', evtParams.room._name)
-    this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
+    // this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)

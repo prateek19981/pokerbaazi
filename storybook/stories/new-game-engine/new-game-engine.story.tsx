@@ -5,6 +5,7 @@ import { storiesOf } from '@storybook/react-native'
 import { Button } from '@components'
 import * as CONSTANTS from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
+import { CHATING_REQUEST, TAKE_SEAT_REQUEST } from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 
 storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const sfsConnector = useRef(null)
@@ -217,6 +218,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     sfsConnector.current.initSFS(getConnection, onConnectionLost, handleExtensionResponse)
     return () => {
       sfsConnector.current.removeAllListeners()
+      sfsConnector.current.sfs2.removeAllListeners()
     }
   }, [])
   const getZoomDetails = () => {
@@ -224,12 +226,102 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
 
   const chatMessage = () => {
-    sfsConnector.current.chatRequest('test')
+    const data = new SFS2X.SFSObject()
+    const params = JSON.stringify({
+      message: 'test test',
+    })
+    data.putUtfString('data', params)
+    sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(CHATING_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom))
+  }
+
+  const onLogin = (evtparams) => {
+    console.log('on login sfs2', evtparams)
+  }
+  const onLoginError = () => {
+    console.log('Login Error')
+  }
+
+  const onConnection = (evtParams) => {
+    console.log(evtParams, 'evtParamss')
+    if (evtParams.success) {
+      const data = new SFS2X.SFSObject()
+      const res = JSON.stringify({
+        userName: 'user789',
+        password: 'test123',
+        sessionId: sfsConnector.current.sessionId,
+        userId: 0,
+      })
+      data.putUtfString('data', res)
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this)
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this)
+      sfsConnector.current.sfs2.send(new SFS2X.LoginRequest('user789', 'test123', data))
+      console.info('Connected to SmartFoxServer 2X!')
+    } else {
+      console.info('Connection failed. Is the server running at all?')
+    }
+  }
+
+  const _onConnectionLost = (evtParams) => {
+    const reason = evtParams.reason
+    if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
+      if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
+        console.error('A disconnection occurred due to inactivity sfws2')
+      } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
+        console.error('You have been kicked by the moderator sfs2')
+      } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
+        console.error('You have been banned by the moderator sfs2')
+      } else {
+        console.error('A disconnection occurred due to unknown reason; please check the server log sfs2')
+      }
+    } else {
+    }
+  }
+  const connectToOtherServer = () => {
+    if (!sfsConnector.current.sfs2) {
+      const config = {
+        host: "3.7.76.141",
+        port: 8081,
+        zone: "PokerGame",
+        debug: true
+      }
+
+      // Create SmartFox client instance
+      sfsConnector.current.sfs2 = new SFS2X.SmartFox(config)
+
+      // Add event listeners
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.CONNECTION, onConnection, this)
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, _onConnectionLost, this)
+      // sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
+      // sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, handleExtensionResponse, this)
+
+      // Connect to SFS2X
+      sfsConnector.current.sfs2.connect()
+    }
+  }
+
+  const onRoomJoined = (evt) => {
+    console.log("room joined", evt)
+    const data = new SFS2X.SFSObject()
+    const params = JSON.stringify({
+      seatId: 5,
+      buyinAmount: 20,
+    })
+    data.putUtfString('data', params)
+    sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(TAKE_SEAT_REQUEST, data, evt.room))
+  }
+
+  const onRoomJoinError = () => {
+    console.log('not joining')
   }
 
   const onJoinRoom = (roomName, joinRoom = true) => {
+    connectToOtherServer()
     if (joinRoom) {
-      sfsConnector.current.joinRoomRequest(roomName)
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
+      sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
+      sfsConnector.current.sfs2.send(new SFS2X.JoinRoomRequest(roomName))
+      // sfsConnector.current.joinRoomRequest(roomName)
     } else {
       sfsConnector.current.getRoomDetails(roomName)
     }
