@@ -262,7 +262,7 @@ export const styles = StyleSheet.create({
     height: 0.7,
     backgroundColor: colors.palette.whiteEA,
     marginTop: 21,
-    marginBottom: 15
+    marginBottom: 15,
   } as ViewStyle,
 
   TimerText: {
@@ -292,8 +292,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderColor: colors.palette.blue04,
     borderWidth: 1,
-    paddingTop: 9,
-    paddingBottom: 17,
+    paddingVertical: 1,
+    // paddingBottom: 17,
   } as ViewStyle,
 
   BankBlock: {
@@ -308,11 +308,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.blue04,
     fontSize: 12,
-    lineHeight: 17,
+    lineHeight: 19,
   } as TextStyle,
 
   OTPContainer: {
-    // paddingVertical: 10,
+    marginTop: 20,
   } as ViewStyle,
 
   HorizontalLine: {

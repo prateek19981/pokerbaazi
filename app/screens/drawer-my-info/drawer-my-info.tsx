@@ -199,7 +199,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
   }
 
   return (
-    <View style={styles.OTPContainer}>
+    <View>
       <View style={styles.OTPTextContainer}>
         {timerValue > 0 ? (
           <View style={styles.TimerContainer}>
@@ -208,7 +208,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
           </View>
         ) : null}
       </View>
-      <View style={{ marginTop: 20 }}>
+      <View style={styles.OTPContainer}>
         <Text style={styles.OtpText}>Enter the OTP you received on Mobile</Text>
         <Otp isFocused={visible}
           onOTPFilled={otpReceived}
