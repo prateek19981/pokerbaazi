@@ -276,12 +276,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   )
 
   const openSatelliteExplanation = () => {
-    const { header, message } = satelliteDescriptionDialog
-    if (header && message) {
+    const { header, messages } = satelliteDescriptionDialog
+    if (header && messages) {
       store.ToasterStore.showDialog({
         status: DIALOG_STATE.NONE,
         header,
-        messageList: message,
+        messageList: messages,
       })
     }
   }
@@ -415,8 +415,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
       {!isLoading && isMount && satelliteNudgeStatus && (
         <Nudge
           icon={'light_bulb'}
-          title={'What is a satellite tournament?'}
-          description={'Compete and qualify for next level or main.'}
+          title={'What are Satellites & Flights?'}
+          description={'Know how to win more for less'}
           actionText={'VIEW MORE'}
           onAction={openSatelliteExplanation}
           onClose={() => {
