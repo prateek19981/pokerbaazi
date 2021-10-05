@@ -60,7 +60,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   }, [])
 
   const quizNavigationHandler = useCallback((quizId) => {
-    const routeParams = { goBackRoute: 'PokerSchoolThankYou', quizId }
+    const routeParams = { goBackRoute, quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
@@ -70,6 +70,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const videoNavigationHandler = useCallback((videoId) =>
     navigation.navigate('PokerSchoolVideoPlayer', {
+      goBackRoute,
       id: videoId
     }), [])
 
@@ -129,7 +130,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
                   title={nextItem.quizTitle}
                   containerStyle={styles.QuizTile}
                   question={nextItem.questionCount}
-                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
+                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
                   onPress={() => quizNavigationHandler(nextItem.id)}
                 />
               ) : null}
@@ -137,7 +138,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
           </>
         )}
         {/* {homeScreenBanners.length ? ( */}
-        {/*    <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
+        {/*    <PokerSchoolPromotionalCard containerStyle={styles.ThankYouPromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
         {/* ) : null} */}</>}
       </View>
     </View>

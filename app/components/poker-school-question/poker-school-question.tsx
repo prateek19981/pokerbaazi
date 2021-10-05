@@ -23,7 +23,7 @@ enum borderValues {
 export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionProps> = props => {
 
   const navigation = useNavigation()
-  const { currentQuestion, isMultiSelect, questionNumber, totalQuestions, nextQuestion, prevQuestion, saveQuestionResponse, userRecordedAnswers, isShowSolution, quizStatus } = props
+  const { currentQuestion, isMultiSelect, questionNumber, totalQuestions, nextQuestion, prevQuestion, saveQuestionResponse, userRecordedAnswers, isShowSolution, quizStatus, goBackRoute } = props
   const [userAnswers, setUserAnswers] = useState({})
   const [correctOptions, setCorrectOptions] = useState(null)
   const [isPlayLottie, setIsPlayLottie] = useState(false)
@@ -199,7 +199,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         {!userRecordedAnswers[currentQuestion.questionId] ? <Icon name={'header-cross'}
           size={18}
           color={colors.palette.grey65}
-          onPress={() => navigation.goBack()} /> : null}
+          onPress={() => navigation.navigate(goBackRoute)} /> : null}
       </View>
       <View style={styles.QuestionTextContainer}>
         <Text style={styles.QuestionText}>{currentQuestion.question}</Text>

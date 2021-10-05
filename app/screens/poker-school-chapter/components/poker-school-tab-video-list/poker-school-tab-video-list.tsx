@@ -19,7 +19,7 @@ export const PokerSchoolTabVideoList: React.FunctionComponent<PokerSchoolTabVide
   const { videos } = store.PokerSchoolStore.Courses
 
   const videoNavigationHandler = (id) => {
-    navigation.navigate('PokerSchoolVideoPlayer', { id })
+    navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolChapter', id })
   }
 
   const listEmptyComponent = () => (

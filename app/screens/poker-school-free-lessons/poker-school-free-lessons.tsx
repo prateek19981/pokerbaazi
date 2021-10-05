@@ -46,7 +46,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
 
   const lessonNavigationHandler = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList, 'chapter')
-    navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
+    navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolFreeLessons', id: lessonId })
   }
 
   const listEmptyComponent = () => (

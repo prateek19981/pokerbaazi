@@ -97,7 +97,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const onPressFreeLesson = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList)
-    navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
+    navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolHome', id: lessonId })
   }
 
   const LiveStream = (props) => {

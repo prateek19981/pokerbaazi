@@ -37,7 +37,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const navigation = useNavigation()
   const store = useStores()
   const { homeScreenBanners } = store.PokerSchoolStore.Home
-  const courseId = route.params.courseId
+  const courseId = route.params?.courseId
 
   const [isLoading, setIsLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
@@ -84,10 +84,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   const watchNowHandler = async() => {
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
-    // await store.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoToWatch.id)
-    //
-    // await store.PokerSchoolStore.Courses.getNextItemFromActiveList(videoToWatch.id)
-    navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id })
+    navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
 
   return (

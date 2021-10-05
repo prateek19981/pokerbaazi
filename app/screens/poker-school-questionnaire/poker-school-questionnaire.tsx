@@ -136,6 +136,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
                 userRecordedAnswers={userQuizzesResponses[quizId] ? userQuizzesResponses[quizId].userAnswers : {} }
                 isShowSolution={isShowSolution}
                 quizStatus={quizStatus}
+                goBackRoute = {goBackRoute}
               />
               : <View style={styles.EmptyStateMessage}>
                 <Icon

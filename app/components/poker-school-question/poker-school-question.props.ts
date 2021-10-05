@@ -9,4 +9,5 @@ export interface PokerSchoolQuestionProps {
   userRecordedAnswers: any
   isShowSolution: boolean
   quizStatus: string
+  goBackRoute: string
 }

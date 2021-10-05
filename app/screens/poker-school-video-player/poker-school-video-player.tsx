@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { View, Text, ScrollView, Alert } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -9,7 +9,6 @@ import {
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
   PokerSchoolBottomListModal,
-  LoadProgress,
 } from '@components'
 
 import { colors } from '@theme'
@@ -21,7 +20,8 @@ import { translate } from '@translate'
 export interface PokerSchoolVideoProps {
   route: {
     params: {
-      id: string
+      id: string,
+      goBackRoute: string
     }
   }
 }
@@ -31,23 +31,19 @@ const screenId = 'PokerSchoolVideoPlayer'
 export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = observer((props) => {
 
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
   const rootStore = useStores()
 
   const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
-  const { videoStatus, currentItem } = rootStore.PokerSchoolStore.Courses
+  const { videoStatus, currentItem, nextItem, activeList } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
-  const { nextItem, activeList } = rootStore.PokerSchoolStore.Courses
 
   const { id: currentItemId } = props.route?.params || {}
+  const { goBackRoute } = props.route?.params || {}
 
-  const [isLoading, setIsLoading] = useState(true)
   const [isVisible, setIsVisible] = useState(false)
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
-
-  const currentItemIdRef = useRef({ currentItemId: currentItemId }).current
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -78,25 +74,18 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   useEffect(() => {
-    if (isFocused) {
-      (async () => {
-        setIsLoading(true)
-        if (currentItemId) currentItemIdRef.currentItemId = currentItemId
-        await fetchData(currentItemIdRef.currentItemId)
-        setIsLoading(false)
-      })()
-    }
-  }, [isFocused])
+    fetchData(currentItemId)
+  }, [props.route?.params])
 
   const onVideoProgress = useCallback(async (currentVideoProgress) => {
-    rootStore.PokerSchoolStore.Courses.setUserVideoViewedDuration(currentItemIdRef.currentItemId, currentVideoProgress.toFixed(1))
-  }, [currentItemIdRef.currentItemId])
+    rootStore.PokerSchoolStore.Courses.setUserVideoViewedDuration(currentItemId, currentVideoProgress.toFixed(1))
+  }, [currentItemId])
 
   const onChangeStateCustom = useCallback(async (state) => {
     if (state === 'ended') {
-      if (videoStatus[currentItemIdRef.currentItemId]?.status !== 'completed') {
+      if (videoStatus[currentItemId]?.status !== 'completed') {
         const payload = {
-          'componentId': currentItemIdRef.currentItemId,
+          'componentId': currentItemId,
           'componentType': 'video',
           'progressData': {
             'status': 'completed',
@@ -104,13 +93,13 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         }
         await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
       }
-      navigation.navigate('PokerSchoolThankYou', { goBackRoute: 'PokerSchoolVideoPlayer', videoId: currentItemIdRef.currentItemId })
+      navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemId })
     }
-  }, [currentItemIdRef.currentItemId])
+  }, [currentItemId])
 
   const quizNavigationHandler = (quizId) => {
     const routeParams = {
-      goBackRoute: 'PokerSchoolVideoPlayer',
+      goBackRoute,
       quizId,
     }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
@@ -121,12 +110,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const bottomListNavigationHandler = (currentItemId, itemType) => {
-    if (currentItemId === currentItemIdRef.currentItemId) return
     if (itemType === 'quiz') {
       quizNavigationHandler(currentItemId)
     } else {
       fetchData(currentItemId)
-      currentItemIdRef.currentItemId = currentItemId
     }
   }
 
@@ -139,57 +126,53 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      {
-        isLoading
-          ? <LoadProgress visible={true} />
-          : <><View style={styles.InnerContainer}>
-            <View style={styles.VideoContainer}>
-              <CustomYoutubeIframe
-                videoId={currentItem.videoId}
-                onVideoProgress={onVideoProgress}
-                onChangeStateCustom = {onChangeStateCustom}
-              />
-            </View>
-            <ScrollView style={styles.ContentContainer}>
-              <Text numberOfLines={3}
-                style={styles.Title}>{currentItem.title}</Text>
-              <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
-              <Text onTextLayout={onTextLayout}
-                numberOfLines={numLines}
-                style={styles.Description}
-                ellipsizeMode='tail'>
-                {currentItem.description}
-              </Text>
-              {showMoreButton
-                ? (
-                  <Text onPress={toggleTextShown} style={styles.ReadMore}>
-                    {textShown ? 'Read Less' : 'Read More'}
-                  </Text>
-                  )
-                : null}
-              {nextItem.type === 'quiz'
-                ? <>
-                  <Text style={styles.PostVideoHeader}>
-                    {translate('pokerSchoolStatic.postVideoQuiz')}
-                  </Text>
-                  <PokerSchoolQuizCard
-                    title={nextItem.quizTitle}
-                    containerStyle={styles.QuizTile}
-                    question={nextItem.questionCount}
-                    quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
-                    onPress={() => quizNavigationHandler(nextItem.id)}
-                  /></>
-                : null}
-
-              {/* {homeScreenBanners.length */}
-              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
-            </ScrollView>
-          </View>
-          <PokerSchoolBottomTile
-            item={nextItem}
-            onPress={onShowModalHandler}
+      <View style={styles.InnerContainer}>
+        <View style={styles.VideoContainer}>
+          <CustomYoutubeIframe
+            videoId={currentItem.videoId}
+            onVideoProgress={onVideoProgress}
+            onChangeStateCustom={onChangeStateCustom}
           />
-          </>}
+        </View>
+        <ScrollView style={styles.ContentContainer}>
+          <Text numberOfLines={3}
+            style={styles.Title}>{currentItem.title}</Text>
+          <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
+          <Text onTextLayout={onTextLayout}
+            numberOfLines={numLines}
+            style={styles.Description}
+            ellipsizeMode='tail'>
+            {currentItem.description}
+          </Text>
+          {showMoreButton
+            ? (
+              <Text onPress={toggleTextShown} style={styles.ReadMore}>
+                {textShown ? 'Read Less' : 'Read More'}
+              </Text>
+              )
+            : null}
+          {nextItem.type === 'quiz'
+            ? <>
+              <Text style={styles.PostVideoHeader}>
+                {translate('pokerSchoolStatic.postVideoQuiz')}
+              </Text>
+              <PokerSchoolQuizCard
+                title={nextItem.quizTitle}
+                containerStyle={styles.QuizTile}
+                question={nextItem.questionCount}
+                quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
+                onPress={() => quizNavigationHandler(nextItem.id)}
+              /></>
+            : null}
+
+          {/* {homeScreenBanners.length */}
+          {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
+        </ScrollView>
+      </View>
+      <PokerSchoolBottomTile
+        item={nextItem}
+        onPress={onShowModalHandler}
+      />
       <PokerSchoolBottomListModal
         list={activeList}
         visible={isVisible}
