@@ -1,15 +1,13 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
-
-import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, FlatList, images } from '@utils'
 import { useStores } from '@models'
+import { convertNumberToCommasKLC, FlatList } from '@utils'
+import { ActivityIndicator, Text, View } from 'react-native'
+import { styles } from './poker-modal-stats.styles'
+import { GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
-
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import { styles } from './poker-modal-stats.styles'
+import { Sentry } from '@services'
 
 interface PokerModalStatsComponentProps {
   username: string
@@ -27,72 +25,11 @@ interface PokerModalStatsComponentProps {
 
 const ITEM_HEIGHT = 40
 
-const getPercent = (value:number, total:number, decimalPlaces?:number) => {
+const getPercent = (value, total) => {
   if (total && value && total > 0 && value > 0) {
-    const percentValue = (value / total) * 100
-    if (decimalPlaces || decimalPlaces === 0) {
-      return +(percentValue.toFixed(decimalPlaces))
-    } else {
-      return percentValue
-    }
+    return (value / total) * 100
   }
   return 0
-}
-
-const ChartSection = (props) => {
-  const {
-    chartData,
-    headerTitle,
-    numberOfPlayedHands = -1
-  } = props
-  return (
-  <>
-    <View style={styles.ListHeaderContainer}>
-      <Text style={styles.ListHeaderTextCenter}>{headerTitle}</Text>
-    </View>
-    <View style={styles.Session}>
-      <View style={styles.PieChartContainer}>
-
-        <CustomImage
-          style = {styles.OuterRingImage}
-          source={images['image_stats_outer_ring']}
-        />
-        <PieChart
-          type={'advance'}
-          radius={35}
-          strokeWidth={15}
-          zoomFactor={20}
-          segmentPercents={chartData.map(item => item.valueInPercent)}
-          segmentColors={chartData.map(item => item.color)}
-        />
-      </View>
-
-      <View style={styles.CheckBox}>
-        {
-          chartData.map(item => (
-            <View style={styles.SB} key={item.label}>
-              <View style={[styles.ContentSB, { backgroundColor: item.color }]} />
-              <Text style={styles.PieChartDescriptionText}>
-                {item.label} : {
-                (item.valueInPercent || item.valueInPercent === 0)
-                  ? `${item.valueInPercent}%`
-                  : '-'
-              }
-              </Text>
-            </View>
-          ))
-        }
-        {
-          (numberOfPlayedHands > -1)
-            ? < Text style={styles.HandsPlayedText}>
-              {`${translate('pokerTable.handsPlayed')} : ${numberOfPlayedHands ?? '-'}`}
-              </Text>
-            : null
-        }
-      </View>
-    </View>
-  </>
-  )
 }
 
 const PokerModalStatsComponent = memo(
@@ -113,7 +50,6 @@ const PokerModalStatsComponent = memo(
     } = props
 
     const {
-      wonHands,
       flopSeen,
       flopSeenOnBB,
       flopSeenOnSB,
@@ -126,37 +62,6 @@ const PokerModalStatsComponent = memo(
     const gameStatsModalRef = useRef(null)
     const mainContainerRef = useRef<View>(null)
 
-    const flopSeenData = [
-      {
-        label: translate('pokerTable.onSB'),
-        valueInPercent: getPercent(flopSeenOnSB, flopSeen, 0),
-        color: colors.palette.green8B,
-      },
-      {
-        label: translate('pokerTable.onBB'),
-        valueInPercent: getPercent(flopSeenOnBB, flopSeen, 0),
-        color: colors.palette.orange43,
-      },
-      {
-        label: translate('pokerTable.others'),
-        valueInPercent: getPercent(flopSeenOther, flopSeen, 0),
-        color: colors.palette.red4E
-      },
-    ]
-
-    const totalDown = showDown + noShowDown
-
-    const handsWonData = [
-      {
-        label: translate('pokerTable.showdown'),
-        valueInPercent: getPercent(showDown, totalDown, 0),
-        color: colors.palette.green8B,
-      }, {
-        label: translate('pokerTable.noShowdown'),
-        valueInPercent: getPercent(noShowDown, totalDown, 0),
-        color: colors.palette.orange43,
-      },
-    ]
     const show = () => {
       if (!gameStatsModalRef?.current) {
         Sentry.log(`Screen: poker-modal-stats, method: show, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
@@ -170,16 +75,6 @@ const PokerModalStatsComponent = memo(
       }
       gameStatsModalRef.current && gameStatsModalRef.current.hide()
     }
-
-    const onModalHide = useRef(() => {
-      if (!gameStatsModalRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-stats, method: onModalHide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`,
-        )
-      }
-      gameStatsModalRef.current && gameStatsModalRef.current.hide()
-      onHide()
-    }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -214,17 +109,29 @@ const PokerModalStatsComponent = memo(
 
     const footerComponent = () => {
       return !profitLossData.length ? null : (
-        <Text style={styles.HelperText}>
-          {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
-        </Text>
+        <Text style={styles.HelperText}>Stats only for current seated players</Text>
       )
     }
+
+    const totalDown = showDown + noShowDown
+
+    const onModalHide = useRef(() => {
+      if (!gameStatsModalRef?.current) {
+        Sentry.log(
+          `Screen: poker-modal-stats, method: onModalHide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`,
+        )
+      }
+      gameStatsModalRef.current && gameStatsModalRef.current.hide()
+      onHide()
+    }).current
 
     return (
       <SwipeModal
         ref={gameStatsModalRef}
         tag={'PokerModalGameTableStats'}
-        onBackdropPress={hide}
+        onBackdropPress={() => {
+          hide()
+        }}
         onModalHide={onModalHide}
         showHeader={false}
         horizontal={true}
@@ -244,22 +151,18 @@ const PokerModalStatsComponent = memo(
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
               <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <Text style={styles.HeaderText}>
-                {translate('pokerTable.gameResults')}
-              </Text>
+              <Text style={styles.HeaderText}>Game Results</Text>
             </View>
-            <Text style={styles.AntiBankingTimeText}>
-              {translate('pokerTable.antiBankingTime').replace('__TIME__', time)}
-            </Text>
+            <Text style={styles.AntiBankingTimeText}>Anti Banking Time: {time} mins</Text>
             <View style={[styles.ListHeaderContainer, styles.PV8]}>
               <Text numberOfLines={1} style={styles.ListHeaderTextLeft}>
-                {translate('pokerTable.player')}
+                Player
               </Text>
               <Text numberOfLines={1} style={styles.ListHeaderTextRight}>
-                {translate('pokerTable.buyIn')}
+                Buy-in
               </Text>
               <Text numberOfLines={1} style={styles.ListHeaderTextRight}>
-                {translate('pokerTable.winnings')}
+                Winnings
               </Text>
             </View>
             <View style={styles.StatsContainer}>
@@ -283,35 +186,77 @@ const PokerModalStatsComponent = memo(
           </View>
 
           <View style={styles.SessionStatsContainer}>
-            <View style={styles.HeaderContainer}>
-              <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <Text style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</Text>
+            <Text style={[styles.HeaderText, styles.MV10]}>My Session Stats</Text>
+            <View style={styles.ListHeaderContainer}>
+              <Text style={styles.ListHeaderTextCenter}>Flops Seen</Text>
+              <Text style={styles.ListHeaderTextCenter}>Hands Won</Text>
             </View>
             {isSeated ? (
               <>
-                <ChartSection
-                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', flopSeen)}
-                  chartData={flopSeenData}
-                />
-                <ChartSection
-                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', wonHands)}
-                  chartData={handsWonData}
-                  numberOfPlayedHands={numberOfPlayedHands}
-                />
+                <View>
+                  <View style={styles.Session}>
+                    <View style={styles.Section}>
+                      <PieChart
+                        radius={35}
+                        strokeWidth={5}
+                        segmentPercents={[
+                          getPercent(flopSeenOnSB, flopSeen),
+                          getPercent(flopSeenOnBB, flopSeen),
+                          getPercent(flopSeenOther, flopSeen),
+                        ]}
+                        gaugeText={flopSeen ?? '-'}
+                        segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
+                        gaugeTextStyle={styles.GaugeText}
+                      />
+
+                      <View style={styles.CheckBoxContainer}>
+                        <View style={styles.CheckBox}>
+                          <View style={styles.ContentSB} />
+                          <Text style={styles.PieChartDescriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
+                        </View>
+
+                        <View style={styles.CheckBox}>
+                          <View style={styles.ContentBB} />
+                          <Text style={styles.PieChartDescriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
+                        </View>
+
+                        <View style={styles.CheckBox}>
+                          <View style={styles.ContentOthers} />
+                          <Text style={styles.PieChartDescriptionText}>Others : {flopSeenOther ?? '-'}</Text>
+                        </View>
+                      </View>
+                    </View>
+                    <View style={styles.Section}>
+                      <PieChart
+                        radius={35}
+                        strokeWidth={5}
+                        segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
+                        gaugeText={totalDown ?? '-'}
+                        segmentColors={[colors.palette.green8B, colors.palette.orange43]}
+                        gaugeTextStyle={styles.GaugeText}
+                      />
+                      <View style={styles.CheckBoxContainer}>
+                        <View style={styles.CheckBox}>
+                          <View style={styles.ContentSB} />
+                          <Text style={styles.PieChartDescriptionText}>Showdown : {showDown ?? '-'}</Text>
+                        </View>
+                        <View style={styles.CheckBox}>
+                          <View style={styles.ContentBB} />
+                          <Text style={styles.PieChartDescriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
+                        </View>
+                      </View>
+                    </View>
+                  </View>
+                  <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
+                </View>
               </>
             ) : (
-              <View style={styles.EmptyStatsContainer}>
-                <View style={styles.ListHeaderContainer}>
-                  <Text style={styles.ListHeaderTextCenter}>
-                    {translate('pokerTable.noStatsAvailable')}
-                  </Text>
-                </View>
-                <GenericErrorLottie
-                  detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
-                  isLottie={false}
-                  isImage={false}
-                />
-              </View>
+              <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
+                // lottieSource={NoItemsLottie}
+                isLottie={false}
+                isImage={false}
+              />
             )}
           </View>
         </View>
@@ -344,7 +289,8 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   const isDataReceived = useRef(false)
 
   const loaderHide = () => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderContainerRef.current &&
+      loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
   }
 
