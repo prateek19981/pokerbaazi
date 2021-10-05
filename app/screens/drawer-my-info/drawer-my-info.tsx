@@ -116,7 +116,6 @@ const Field = memo((props: FieldProps) => {
           </TouchableOpacity>
         )}
       </View>
-
     </View>
   )
 })
@@ -260,6 +259,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const [showResendButton, setShowResendButton] = useState(true)
   const [resetTimer, setTimer] = useState(false)
   const [newMobile, setNewMobile] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
   const [isUpdatingPhoneNumber, setIsUpdatingPhoneNumber] = useState(false)
@@ -352,6 +352,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionCompleted={!isUpdatingPhoneNumber}
               onPress={(text) => {
                 if (String(text) !== String(personalInformation.mobile)) {
+                  setErrorMsg('')
                   setNewMobile(text)
                   const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
                   requestOtp(screenId, payload)
@@ -359,6 +360,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   setShowResendButton(false)
                   isUpdatingPhoneNumber && toggleOTPDialog(screenId, true)
                   // setIsUpdatingPhoneNumber(false)
+                } else {
+                  setErrorMsg(translate('accountApi.mobileErrorMsg'))
                 }
               }}
               showEditOption={!isUpdatingPhoneNumber}
@@ -367,6 +370,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               isDialogOpen={isOTPDialogOpen[screenId]}
               showResendButton={showResendButton}
             />
+            {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
             {isOTPDialogOpen[screenId] &&
             <OtpComponent enabled={true} showEmailOTPOption={showEmailOTPOption}
               showResendButton={() => {
@@ -397,8 +401,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 value={
                   personalInformation.dateOfBirth
                     ? (personalInformation.dateOfBirth !== '0000-00-00'
-                        ? moment(personalInformation.dateOfBirth).format('ll')
-                        : '')
+                      ? moment(personalInformation.dateOfBirth).format('ll')
+                      : '')
                     : ''}
               />
             }
@@ -442,7 +446,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         title={translate('accountApi.changeBankDetails')}
                         type='clear'
                         raised={true}
-                        buttonStyle={styles.ContainerButton}
+                        buttonStyle={styles.ChangeBankButton}
                         titleStyle={styles.ButtonText}
                         onPress={() => {
                           navigation.navigate('DrawerKycWrapper', {

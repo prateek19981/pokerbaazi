@@ -348,4 +348,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyBEB,
     marginBottom: 8,
   } as ViewStyle,
+
+  ErrorText: {
+    color: colors.palette.redAE,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textAlign: 'left',
+    marginTop: -10,
+  } as TextStyle,
 })
