@@ -1,17 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Text, ScrollView, TouchableOpacity } from 'react-native'
+import { Text, ScrollView, TouchableOpacity, TextInput, View } from 'react-native'
 import { SfsConnector } from '../../../app/services/connector-sfs'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from '@components'
 import * as CONSTANTS from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
 import { CHATING_REQUEST, TAKE_SEAT_REQUEST } from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
+import { styles } from './new-game-engine.styles'
 
 storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const sfsConnector = useRef(null)
   const [responseData, setRespData] = useState([])
   const [zoom, setZoomList] = useState([])
   const [cashList, setCashList] = useState([])
+  const [showTable, setShowTable] = useState(false)
 
   function onConnectionLost(evtParams) {
     const reason = evtParams.reason
@@ -231,7 +233,9 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       message: 'test test',
     })
     data.putUtfString('data', params)
-    sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(CHATING_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom))
+    sfsConnector.current.sfs2.send(
+      new SFS2X.ExtensionRequest(CHATING_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom),
+    )
   }
 
   const onLogin = (evtparams) => {
@@ -279,10 +283,10 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const connectToOtherServer = () => {
     if (!sfsConnector.current.sfs2) {
       const config = {
-        host: "3.7.76.141",
+        host: '3.7.76.141',
         port: 8081,
-        zone: "PokerGame",
-        debug: true
+        zone: 'PokerGame',
+        debug: true,
       }
 
       // Create SmartFox client instance
@@ -301,14 +305,14 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
 
   const onRoomJoined = (evt) => {
-    console.log("room joined", evt)
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      seatId: 5,
-      buyinAmount: 20,
-    })
-    data.putUtfString('data', params)
-    sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(TAKE_SEAT_REQUEST, data, evt.room))
+    setShowTable(true)
+    // const data = new SFS2X.SFSObject()
+    // const params = JSON.stringify({
+    //   seatId: 5,
+    //   buyinAmount: 20,
+    // })
+    // data.putUtfString('data', params)
+    // sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(TAKE_SEAT_REQUEST, data, evt.room))
   }
 
   const onRoomJoinError = () => {
@@ -331,44 +335,154 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     sfsConnector.current.leaveZoomGameRequest(sfsConnector.current.sfs.lastJoinedRoom)
   }
 
+  const TableRenderer = () => {
+    if (!showTable) {
+      return null
+    }
+    const [buyInAmount, setBuyInAmount] = useState('')
+    const [raisedAmount, setRaisedAmount] = useState('')
+    const [showButtons, setShowButtons] = useState(true)
+    const [showRaiseButtons, setShowRaiseButtons] = useState(false)
+
+    const handleChangeBuyInAmount = (value) => {
+      if (!isNaN(+value)) {
+        setBuyInAmount(value)
+      }
+    }
+    const handleBuyIn = () => {
+      if (buyInAmount) {
+        setShowButtons(true)
+      }
+    }
+    const renderButton = (title, cb) => {
+      return (
+        <TouchableOpacity onPress={() => cb()}>
+          <Text style={styles.TableButton}>{title}</Text>
+        </TouchableOpacity>
+      )
+    }
+    const hideRaiseButtons = () => {
+      setShowRaiseButtons(false)
+    }
+    const handleRaisedValue = () => {
+      // Handle Raise value
+      setShowRaiseButtons(false)
+    }
+    const changeRaisedAmount = (value) => {
+      if (value) {
+        setRaisedAmount(value)
+      }
+    }
+    const renderAddUserButton = () => {
+      return (
+        <TouchableOpacity>
+          <View style={styles.AddUserButton}>
+            <Text style={styles.AddButton}>+</Text>
+          </View>
+        </TouchableOpacity>
+      )
+    }
+    return (
+      <ScrollView style={styles.TableContainer}>
+        <>
+          <View style={styles.Center}>
+            {renderAddUserButton()}
+            <View style={styles.Row}>
+              {renderAddUserButton()}
+              {renderAddUserButton()}
+            </View>
+            <View style={styles.Row}>
+              {renderAddUserButton()}
+              {renderAddUserButton()}
+            </View>
+            {renderAddUserButton()}
+          </View>
+          {showButtons ? (
+            showRaiseButtons ? (
+              <>
+                <View style={styles.Flex}>
+                  <TextInput
+                    placeholder="Enter Amount"
+                    value={raisedAmount}
+                    onChangeText={changeRaisedAmount}
+                    maxLength={5}
+                    keyboardType="numeric"
+                    style={styles.RaisedAmountInput}
+                  />
+                  {renderButton('Raise', handleRaisedValue)}
+                  {renderButton('Cancel', hideRaiseButtons)}
+                </View>
+
+                <View style={styles.Flex}>
+                  {renderButton('1/2Pot', handleRaisedValue)}
+                  {renderButton('3/4Pot', handleRaisedValue)}
+                  {renderButton('Pot', handleRaisedValue)}
+                </View>
+              </>
+            ) : (
+              <View style={styles.Center}>
+                <TextInput
+                  placeholder="Enter Buy-in amount"
+                  value={buyInAmount}
+                  onChangeText={handleChangeBuyInAmount}
+                  maxLength={5}
+                  keyboardType="numeric"
+                  style={styles.BuyInInput}
+                />
+                <TouchableOpacity onPress={() => handleBuyIn()}>
+                  <Text style={styles.BuyInButton}>Buy-in</Text>
+                </TouchableOpacity>
+              </View>
+            )
+          ) : (
+            <View style={styles.Flex}>
+              {renderButton('Fold', () => null)}
+              {renderButton('Check', () => null)}
+              {renderButton('Raise', () => setShowRaiseButtons(true))}
+            </View>
+          )}
+        </>
+      </ScrollView>
+    )
+  }
+
   return (
     <ScrollView nestedScrollEnabled={true}>
-      <Button title={'Get Zoom lobby details'} onPress={getZoomDetails} />
-      <Button title={'Chat Message'} onPress={chatMessage} />
-      <Button title={'Leave Game'} onPress={leaveGame} />
+      <Button style={styles.HeaderButton} title={'Get Zoom lobby details'} onPress={getZoomDetails} />
+      <Button style={styles.HeaderButton} title={'Chat Message'} onPress={chatMessage} />
+      <Button style={styles.HeaderButton} title={'Leave Game'} onPress={leaveGame} />
       {/* <ScrollView style={{ height: 400, borderWidth: 1 }}> */}
       {/* {responseData.map((item, i) => ( */}
       {/*  <Text key={i}>{item}</Text> */}
       {/* ))} */}
       {/* </ScrollView> */}
-      <ScrollView style={{ height: 400, borderWidth: 1 }}>
-        {zoom.map((item, i) => (
-          <TouchableOpacity
-            onPress={() => onJoinRoom(item.roomName || item.configId, !!item.roomName)}
-            key={item.roomName || i}
-            style={{ borderWidth: 1, justifyContent: 'center', alignItems: 'center' }}
-          >
-            <Text>
-              {item.roomName || item.gameVarient}-{item.smallBlind} / {item.bigBlind} -{' '}
-              {item.joinedUserCount || item.numberOfUsers} {item.minSize}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+      {zoom.length ? (
+        <ScrollView style={styles.ZoomListContainer}>
+          {zoom.map((item, i) => (
+            <TouchableOpacity
+              onPress={() => onJoinRoom(item.roomName || item.configId, !!item.roomName)}
+              key={item.roomName || i}
+              style={styles.Button}
+            >
+              <Text>
+                {item.roomName || item.gameVarient}-{item.smallBlind} / {item.bigBlind} -{' '}
+                {item.joinedUserCount || item.numOfUsers} {item.minSize}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      ) : null}
+      {cashList.length ? (
+        <ScrollView style={styles.CashListContainer}>
+          {cashList.map((item, i) => (
+            <TouchableOpacity onPress={() => onJoinRoom(item.roomName)} key={item.roomName || i} style={styles.Button}>
+              <Text>{item.roomName}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      ) : null}
 
-      <ScrollView style={{ height: 400, borderWidth: 1, marginTop: 10 }}>
-        {cashList.map((item, i) => (
-          <TouchableOpacity
-            onPress={() => onJoinRoom(item.roomName)}
-            key={item.roomName || i}
-            style={{ borderWidth: 1, justifyContent: 'center', alignItems: 'center' }}
-          >
-            <Text>
-              {item.roomName}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+      <TableRenderer />
     </ScrollView>
   )
 })
