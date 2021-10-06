@@ -231,7 +231,7 @@ const PokerModalStatsComponent = memo(
                         radius={35}
                         strokeWidth={5}
                         segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
-                        gaugeText={totalDown ?? '-'}
+                        gaugeText={isNaN(totalDown) ? '-' : totalDown}
                         segmentColors={[colors.palette.green8B, colors.palette.orange43]}
                         gaugeTextStyle={styles.GaugeText}
                       />
