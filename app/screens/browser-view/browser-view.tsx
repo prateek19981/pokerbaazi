@@ -44,7 +44,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     //   'Non-serializable values were found in the navigation state'
     // ])
 
-    store.AudioPlayerStore.setForcePause(true)
     return () => {
       store.AudioPlayerStore.setForcePause(false)
     }
@@ -58,7 +57,16 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const handleBrowserMessage = (message) => {
     try {
-      deeplinkNavigate(navigation, JSON.parse(message), true).then(() => {})
+      const params = JSON.parse(message)
+
+      if ('videoIsPlaying' in params) {
+        store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
+      }
+
+      if (params.redirectionType) {
+        deeplinkNavigate(navigation, params, true).then(() => {})
+
+      }
     } catch (error) {
       Sentry.log(`Error in handling webview post message: ${error}`)
     }
