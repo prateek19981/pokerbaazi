@@ -65,6 +65,7 @@ const PokerModalTopupComponent = memo(
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
     const promoBalanceText = useRef<TextInput>(null)
+    const promoBalanceTextErrorCase = useRef<TextInput>(null)
     const balanceTextRef = useRef<TextInput>(null)
     const { personalInformation } = store.UserStore
 
@@ -79,6 +80,7 @@ const PokerModalTopupComponent = memo(
 
     const setPromoBalanceText = useRef(value => {
       promoBalanceText.current.setNativeProps({ text: `${value}` })
+      promoBalanceTextErrorCase.current.setNativeProps({ text: `${value}` })
     }).current
 
     const setBalance = useRef(balance => {
@@ -383,6 +385,7 @@ const PokerModalTopupComponent = memo(
                 <Text style={styles.TopUpButtonText}>ADD CASH</Text>
               </TouchableOpacity>
             </View>
+            <TextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
           </View>
           <View ref={loaderContainerRef} style={styles.LoaderContainer}>
             <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />

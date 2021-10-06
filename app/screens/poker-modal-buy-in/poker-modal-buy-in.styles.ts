@@ -243,6 +243,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 20,
+    marginBottom: 4
   },
 
   CloseErrorButton: {
@@ -261,6 +262,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.regular,
+  },
+
+  AddCashButtonContainer: {
+    alignItems: 'center'
   },
 
   BuyInButton: {

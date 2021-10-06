@@ -53,6 +53,7 @@ const PokerModalBuyInComponent = memo(
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
     const promoBalanceText = useRef<TextInput>(null)
+    const promoBalanceTextErrorCase = useRef<TextInput>(null)
     const messageCode = useRef(0)
     const { personalInformation } = store.UserStore
 
@@ -128,6 +129,7 @@ const PokerModalBuyInComponent = memo(
 
     const setPromoBalanceText = useRef(value => {
       promoBalanceText.current.setNativeProps({ text: `${value}` })
+      promoBalanceTextErrorCase.current.setNativeProps({ text: `${value}` })
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -376,11 +378,16 @@ const PokerModalBuyInComponent = memo(
             />
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
-                  <Text style={styles.AddCashButtonText}>
-                    {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                  </Text>
-                </TouchableOpacity>
+                <View style={styles.AddCashButtonContainer}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
+                    <Text style={styles.AddCashButtonText}>
+                      {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    </Text>
+                  </TouchableOpacity>
+                  {!Device.isFree && (
+                    <TextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
+                  )}
+                </View>
               </View>
               <View ref={closeButtonRef}>
                 <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CloseErrorButton} onPress={hide}>
