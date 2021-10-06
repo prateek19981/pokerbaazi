@@ -24,7 +24,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     title,
     showHeader = true,
     headerColor = colors.palette.blue04,
-    onNavigationStateChange = () => {},
+    onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
     onBackButtonPress
@@ -39,12 +39,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   }
 
   useEffect(() => {
-    LogBox.ignoreLogs([
-      'Non-serializable values were found in the navigation state'
-    ])
-    if (uri.includes('youtube')) {
-      store.AudioPlayerStore.setForcePause(true)
-    }
+    // LogBox.ignoreLogs([
+    //   'Non-serializable values were found in the navigation state'
+    // ])
+    
+    store.AudioPlayerStore.setForcePause(true)
     return () => {
       store.AudioPlayerStore.setForcePause(false)
     }
