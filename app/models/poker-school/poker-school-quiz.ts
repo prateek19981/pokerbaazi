@@ -25,7 +25,21 @@ export const PokerSchoolQuizModel = types
     // userResponses: types.frozen({})
   })
   .extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => ({
+    questionnaire: [],
+    totalQuestions: 0,
+    quizId: '',
+    userQuizzesResponses: {},
+    questionnaireScore: {
+      [AnswerType.CORRECT]: 0,
+      [AnswerType.WRONG]: 0,
+      [AnswerType.SKIPPED]: 0,
+    },
+    questionnaireData: [],
+    isQuizSubmitted: false,
+    freeQuizzes: [],
+    quizStatus: {},
+  }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === 'completed' ? StatusType.COMPLETED

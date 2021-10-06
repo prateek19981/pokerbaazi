@@ -45,7 +45,44 @@ const initialState = {
 export const PokerSchoolCoursesModel = types
   .model('PokerSchoolCourses')
   .extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => ({
+    courses: [],
+    freeLessons: [],
+    chapterDetails: {},
+    individualCourseDetail: {
+      courseId: '',
+      name: '',
+      description: '',
+      type: '',
+      thumbnail: '',
+      chapterCount: 0,
+      videoCount: 0,
+      quizCount: 0,
+      chapter: [],
+    },
+    watchedVideoData: {},
+    videos: [],
+    quizzes: [],
+    id: '',
+    freeLessonsFilters: [],
+    coursesFilters: [],
+    filteredFreeLessonsData: [],
+    filteredCourses: [],
+    activeList: [],
+    quizType: '',
+    currentItem: {},
+    nextItem: {},
+    videoStatus: {},
+    isVideoCompleted: false,
+    totalRecords: 0,
+    isUserDetailLoading: true,
+    ratings: {
+      individualRating: 0,
+      globalRating: 0,
+      videoId: ''
+    },
+    starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
+  }))
   .actions(self => ({
     getCoursesFilters(courses) {
       let tempFilters = []
@@ -177,7 +214,7 @@ export const PokerSchoolCoursesModel = types
     getWatchedVideos: flow(function* (screenId: string) {
       const watchedVideoData = {}
       try {
-        self.rootStore.PokerSchoolStore.appProgress.userProgress.data.forEach(i => {
+        self.rootStore.PokerSchoolStore.appProgress.userProgress.forEach(i => {
           watchedVideoData[i.chapterProgress[0].chapterId] = {
             watchedVideoIds: i.chapterProgress[0].videoProgress.map(_ => _.videoId),
           }

@@ -96,6 +96,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           },
         }
         await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
+        await rootStore.PokerSchoolStore.fetchUserProgress(screenId)
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemId })
     }

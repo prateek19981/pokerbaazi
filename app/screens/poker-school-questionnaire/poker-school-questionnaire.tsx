@@ -89,6 +89,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           'userAnswers': userQuizzesResponses[quizId].userAnswers
         }
         await store.PokerSchoolStore.Quiz.postUserSchoolProgress(screenId, payload)
+        await store.PokerSchoolStore.fetchUserProgress(screenId)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }
       setCurrentQuestionIndex(0)
