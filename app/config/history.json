@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-10-06T13:35:28.742Z",
+    "version": "2.0.538+staging-prod.soft.force",
+    "changes": [
+      "Support url updated"
+    ]
+  },
+  {
     "time": "2021-10-06T09:56:17.217Z",
     "version": "2.0.537+staging-prod.soft",
     "changes": [
