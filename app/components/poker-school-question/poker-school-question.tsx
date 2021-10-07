@@ -20,13 +20,15 @@ enum borderValues {
   solid = 'solid'
 }
 
-export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionProps> = props => {
+export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionProps> = React.memo((props) => {
 
   const navigation = useNavigation()
-  const { currentQuestion, isMultiSelect, questionNumber, totalQuestions, nextQuestion, prevQuestion, saveQuestionResponse, userRecordedAnswers, isShowSolution, quizStatus, goBackRoute } = props
+
   const [userAnswers, setUserAnswers] = useState({})
   const [correctOptions, setCorrectOptions] = useState(null)
   const [isPlayLottie, setIsPlayLottie] = useState(false)
+
+  const { currentQuestion, isMultiSelect, questionNumber, totalQuestions, nextQuestion, prevQuestion, saveQuestionResponse, userRecordedAnswers, isShowSolution, quizStatus, goBackRoute } = props
 
   useEffect(() => {
     if (currentQuestion.questionId in userRecordedAnswers) {
@@ -49,8 +51,10 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       return
     }
 
-    setUserAnswers({})
-    setCorrectOptions(null)
+    if (submitType !== 'SUBMIT QUIZ') {
+      setUserAnswers({})
+      setCorrectOptions(null)
+    }
     nextQuestion()
   }
 
@@ -239,4 +243,4 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       </View>
     </View>
   )
-}
+})

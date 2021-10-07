@@ -51,13 +51,13 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setNumLines(textShown ? undefined : 3)
   }, [textShown])
 
-  const onHideModalHandler = () => {
+  const onHideModalHandler = useCallback(() => {
     setIsVisible(false)
-  }
+  }, [])
 
-  const onShowModalHandler = () => {
+  const onShowModalHandler = useCallback(() => {
     setIsVisible(true)
-  }
+  }, [])
 
   const onTextLayout = useCallback((e) => {
     if (e.nativeEvent.lines.length > 3 && !textShown) {
@@ -102,7 +102,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [currentItemId])
 
-  const quizNavigationHandler = (quizId) => {
+  const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = {
       goBackRoute,
       quizId,
@@ -112,15 +112,15 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
-  }
+  }, [])
 
-  const bottomListNavigationHandler = (currentItemId, itemType) => {
+  const bottomListNavigationHandler = useCallback((currentItemId, itemType) => {
     if (itemType === 'quiz') {
       quizNavigationHandler(currentItemId)
     } else {
       fetchData(currentItemId)
     }
-  }
+  }, [])
 
   return (
     <View style={styles.Container}>

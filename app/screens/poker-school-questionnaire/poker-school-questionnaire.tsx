@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
@@ -67,15 +67,15 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     }
   }, [questionnaire])
 
-  const prevQuestionHandler = () => {
+  const prevQuestionHandler = useCallback(() => {
     if (currentQuestionIndex === 0) {
       navigation.goBack()
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex - 1)
     }
-  }
+  }, [currentQuestionIndex])
 
-  const nextQuestionHandler = async () => {
+  const nextQuestionHandler = useCallback(async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
       if (isShowSolution) {
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
@@ -96,11 +96,11 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
-  }
+  }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])
 
-  const saveQuestionResponseHandler = (answers) => {
+  const saveQuestionResponseHandler = useCallback((answers) => {
     store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
-  }
+  }, [])
 
   const listEmptyComponent = () => (
     <GenericErrorLottie

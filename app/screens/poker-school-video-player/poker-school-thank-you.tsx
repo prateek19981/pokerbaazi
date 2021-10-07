@@ -45,17 +45,17 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const [isLoading, setIsLoading] = useState(true)
 
-  const { nextItem, starRating, ratings, fetchVideoRating, postVideoRating, resetRating } = rootStore.PokerSchoolStore.Courses
+  const { nextItem, starRating, ratings } = rootStore.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchVideoRating(screenId, videoId)
+      await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
       setIsLoading(false)
     })()
 
     return () => {
-      resetRating()
+      rootStore.PokerSchoolStore.Courses.resetRating()
     }
   }, [])
 
@@ -79,7 +79,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
       videoId: videoId,
       individualRating: rating
     }
-    await postVideoRating(screenId, payload)
+    await rootStore.PokerSchoolStore.Courses.postVideoRating(screenId, payload)
   }
 
   return (
