@@ -17,6 +17,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   } as ViewStyle,
 
+  EmptyStatsContainer: {
+    height: 250
+  } as ViewStyle,
+
   Modal: {
     zIndex: Z_INDEX_MODALS.STATS
   } as ViewStyle,
@@ -155,7 +159,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     marginTop: 4,
-    marginLeft: 30,
   } as TextStyle,
 
   GaugeText: {
@@ -178,21 +181,16 @@ export const styles = StyleSheet.create({
 
   Session: {
     flexDirection: 'row',
-    marginVertical: 10,
-  } as ViewStyle,
-
-  Section: {
-    flex: 1,
-    alignItems: 'center',
-    paddingHorizontal: 30,
-  } as ViewStyle,
-
-  CheckBoxContainer: {
-    marginTop: 10,
-    width: '100%'
+    marginLeft: 16,
+    marginVertical: 5,
   } as ViewStyle,
 
   CheckBox: {
+    marginLeft: 10,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  SB: {
     flexDirection: 'row',
     marginVertical: 5,
     alignItems: 'center',
@@ -201,7 +199,6 @@ export const styles = StyleSheet.create({
   ContentSB: {
     width: 11,
     height: 11,
-    backgroundColor: colors.palette.green8B,
     marginRight: 5,
   } as ViewStyle,
 
@@ -227,7 +224,18 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
   } as ViewStyle,
 
-  SessionStatsContainer: {
-    height: 290
+  SessionStatsContainer: {},
+
+  PieChartContainer: {
+    width: 150,
+    height: 150,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  OuterRingImage: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute'
   }
 })
