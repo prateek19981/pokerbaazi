@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     marginTop: 40,
     paddingTop: 10,
     paddingBottom: 10,
-    marginBottom: 20
+    marginBottom: 20,
   },
   TableButton: {
     borderWidth: 1,
@@ -60,19 +60,28 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 50,
     alignItems: 'center',
-    justifyContent:"center"
+    justifyContent: 'center',
   },
   Row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '50%',
-    marginVertical: 10,
+    alignItems:"center",
+    width: '60%',
+    marginVertical: 20,
   },
   Center: {
     alignItems: 'center',
-    marginVertical: 10
+    marginVertical: 10,
   },
   AddButton: {
-    fontSize: 20
+    fontSize: 20,
+  },
+  UserInfo: {
+    borderWidth: 1,
+    borderRadius: 4,
+    textAlign: "center",
+    paddingVertical: 2,
+    alignItems:"center",
+    paddingHorizontal: 8
   },
 })

@@ -5,8 +5,9 @@ import { storiesOf } from '@storybook/react-native'
 import { Button } from '@components'
 import * as CONSTANTS from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
-import { CHATING_REQUEST, TAKE_SEAT_REQUEST } from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
+import { CHATING_REQUEST } from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import { styles } from './new-game-engine.styles'
+import { Device } from '@utils'
 
 storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const sfsConnector = useRef(null)
@@ -14,6 +15,16 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const [zoom, setZoomList] = useState([])
   const [cashList, setCashList] = useState([])
   const [showTable, setShowTable] = useState(false)
+  const [reservedSeat, setReservedSeat] = useState(null)
+  const [seatInfo, setSeatInfo] = useState(null)
+
+  // TABLE STATES
+  const [buyInAmount, setBuyInAmount] = useState(reservedSeat?.minBuyin?.toString() || '')
+  const [raisedAmount, setRaisedAmount] = useState('')
+  const [showButtons, setShowButtons] = useState(false)
+  const [showRaiseButtons, setShowRaiseButtons] = useState(false)
+  const [buyInPopup, showBuyInPopup] = useState(reservedSeat ? true : false)
+  const [seatId, setSeatId] = useState(reservedSeat?.reserveTimer ? reservedSeat?.seatId : null)
 
   function onConnectionLost(evtParams) {
     const reason = evtParams.reason
@@ -34,7 +45,11 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   function getConnection(evtParams: any) {
     console.log(evtParams, 'evtParamss story')
     if (evtParams.success) {
-      sfsConnector.current.loginRequest('user789', 'test123')
+      if (Device.isAndroid) {
+        sfsConnector.current.loginRequest('user735', 'test123')
+      } else {
+        sfsConnector.current.loginRequest('user789', 'test123')
+      }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
@@ -50,6 +65,15 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         setZoomList([...parsedResult.mainLobbyZoomSharedData['11']['1'], ...data])
       } else if (eventName === CONSTANTS.LOBBY_ROOM_DETAILS) {
         setCashList(parsedResult.roomList)
+      } else if (eventName === 'reserveSeat') {
+        setReservedSeat(parsedResult)
+      } else if (eventName === 'seatInfo') {
+        const response = parsedResult.seatResponseDataList
+        let updatedResp = {}
+        for (let i = 0; i < response.length; i++) {
+          updatedResp[response[i].seatId] = response[i]
+        }
+        setSeatInfo(updatedResp)
       }
       // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (err) {
@@ -241,24 +265,36 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const onLogin = (evtparams) => {
     console.log('on login sfs2', evtparams)
   }
-  const onLoginError = () => {
-    console.log('Login Error')
+  const onLoginError = (err) => {
+    console.log('Login Error', err)
   }
 
   const onConnection = (evtParams) => {
     console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
       const data = new SFS2X.SFSObject()
-      const res = JSON.stringify({
+      let res = JSON.stringify({
         userName: 'user789',
         password: 'test123',
         sessionId: sfsConnector.current.sessionId,
         userId: 0,
       })
+      if (Device.isAndroid) {
+        res = JSON.stringify({
+          userName: 'user735',
+          password: 'test123',
+          sessionId: sfsConnector.current.sessionId,
+          userId: 0,
+        })
+      }
       data.putUtfString('data', res)
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this)
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this)
-      sfsConnector.current.sfs2.send(new SFS2X.LoginRequest('user789', 'test123', data))
+      if (Device.isAndroid) {
+        sfsConnector.current.sfs2.send(new SFS2X.LoginRequest('user735', 'test123', data))
+      } else {
+        sfsConnector.current.sfs2.send(new SFS2X.LoginRequest('user789', 'test123', data))
+      }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
@@ -295,8 +331,6 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       // Add event listeners
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.CONNECTION, onConnection, this)
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, _onConnectionLost, this)
-      // sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
-      // sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, handleExtensionResponse, this)
 
       // Connect to SFS2X
@@ -306,13 +340,6 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
 
   const onRoomJoined = (evt) => {
     setShowTable(true)
-    // const data = new SFS2X.SFSObject()
-    // const params = JSON.stringify({
-    //   seatId: 5,
-    //   buyinAmount: 20,
-    // })
-    // data.putUtfString('data', params)
-    // sfsConnector.current.sfs2.send(new SFS2X.ExtensionRequest(TAKE_SEAT_REQUEST, data, evt.room))
   }
 
   const onRoomJoinError = () => {
@@ -339,19 +366,26 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     if (!showTable) {
       return null
     }
-    const [buyInAmount, setBuyInAmount] = useState('')
-    const [raisedAmount, setRaisedAmount] = useState('')
-    const [showButtons, setShowButtons] = useState(true)
-    const [showRaiseButtons, setShowRaiseButtons] = useState(false)
 
     const handleChangeBuyInAmount = (value) => {
-      if (!isNaN(+value)) {
+      if (!isNaN(+value) && value < reservedSeat.maxBuyin) {
         setBuyInAmount(value)
       }
     }
     const handleBuyIn = () => {
       if (buyInAmount) {
+        showBuyInPopup(false)
         setShowButtons(true)
+
+        const data = new SFS2X.SFSObject()
+        const params = JSON.stringify({
+          seatId: seatId,
+          buyinAmount: buyInAmount,
+        })
+        data.putUtfString('data', params)
+        sfsConnector.current.sfs2.send(
+          new SFS2X.ExtensionRequest(CONSTANTS.TAKE_SEAT_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom),
+        )
       }
     }
     const renderButton = (title, cb) => {
@@ -362,86 +396,135 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       )
     }
     const hideRaiseButtons = () => {
-      setShowRaiseButtons(false)
+      setShowRaiseButtons(true)
     }
     const handleRaisedValue = () => {
       // Handle Raise value
       setShowRaiseButtons(false)
+      setShowButtons(true)
+    }
+    const handleShowRaiseButtons = () => {
+      setShowRaiseButtons(true)
+      setShowButtons(false)
+    }
+    const handleReserveSeat = (seatId) => {
+      setSeatId(seatId)
+      showBuyInPopup(true)
+      const data = new SFS2X.SFSObject()
+      const params = JSON.stringify({
+        seatId,
+        reserveAnySeat: false,
+        reserve: true,
+      })
+      data.putUtfString('data', params)
+      sfsConnector.current.sfs2.send(
+        new SFS2X.ExtensionRequest(CONSTANTS.RESERVE_SEAT_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom),
+      )
     }
     const changeRaisedAmount = (value) => {
       if (value) {
         setRaisedAmount(value)
       }
     }
-    const renderAddUserButton = () => {
+
+    const renderAddUserButton = (index) => {
       return (
-        <TouchableOpacity>
-          <View style={styles.AddUserButton}>
-            <Text style={styles.AddButton}>+</Text>
-          </View>
+        <TouchableOpacity onPress={() => handleReserveSeat(index)}>
+          {seatInfo[index] ? (
+            <View style={styles.UserInfo}>
+              <Text>{seatInfo[index].userName}</Text>
+              <Text>{seatInfo[index].userChips}</Text>
+            </View>
+          ) : (
+            <View style={styles.AddUserButton}>
+              <Text style={styles.AddButton}>+</Text>
+            </View>
+          )}
         </TouchableOpacity>
       )
     }
+    const isEven = (seat) => {
+      return seat % 2 === 0
+    }
+    const renderSeats = (totalSeats) => {
+      if (!totalSeats) {
+        return null
+      }
+      const seats = []
+      let sittings = Math.floor(totalSeats / 2) - (isEven(totalSeats) ? 1 : 0)
+      if (totalSeats >= 1) {
+        seats.push(renderAddUserButton(1))
+      }
+      for (let i = 1; i <= sittings * 2; i += 2) {
+        seats.push(
+          <View style={styles.Row}>
+            {renderAddUserButton(i + 1)}
+            {renderAddUserButton(i + 2)}
+          </View>,
+        )
+      }
+      if (totalSeats >= 2 && isEven(totalSeats)) {
+        seats.push(renderAddUserButton(totalSeats))
+      }
+      return seats
+    }
+
     return (
       <ScrollView style={styles.TableContainer}>
         <>
-          <View style={styles.Center}>
-            {renderAddUserButton()}
-            <View style={styles.Row}>
-              {renderAddUserButton()}
-              {renderAddUserButton()}
+          <View style={styles.Center}>{renderSeats(8)}</View>
+          {buyInPopup && reservedSeat?.reserveTimer ? (
+            <View style={styles.Center}>
+              <TextInput
+                placeholder="Enter Buy-in amount"
+                value={buyInAmount}
+                onChangeText={handleChangeBuyInAmount}
+                keyboardType="numeric"
+                style={styles.BuyInInput}
+              />
+              <TouchableOpacity onPress={() => handleBuyIn()}>
+                <Text style={styles.BuyInButton}>Buy-in</Text>
+              </TouchableOpacity>
+              <Text>(Max Buy-in Amount = {reservedSeat.maxBuyin})</Text>
             </View>
-            <View style={styles.Row}>
-              {renderAddUserButton()}
-              {renderAddUserButton()}
-            </View>
-            {renderAddUserButton()}
-          </View>
-          {showButtons ? (
-            showRaiseButtons ? (
-              <>
-                <View style={styles.Flex}>
-                  <TextInput
-                    placeholder="Enter Amount"
-                    value={raisedAmount}
-                    onChangeText={changeRaisedAmount}
-                    maxLength={5}
-                    keyboardType="numeric"
-                    style={styles.RaisedAmountInput}
-                  />
-                  {renderButton('Raise', handleRaisedValue)}
-                  {renderButton('Cancel', hideRaiseButtons)}
-                </View>
-
-                <View style={styles.Flex}>
-                  {renderButton('1/2Pot', handleRaisedValue)}
-                  {renderButton('3/4Pot', handleRaisedValue)}
-                  {renderButton('Pot', handleRaisedValue)}
-                </View>
-              </>
-            ) : (
-              <View style={styles.Center}>
-                <TextInput
-                  placeholder="Enter Buy-in amount"
-                  value={buyInAmount}
-                  onChangeText={handleChangeBuyInAmount}
-                  maxLength={5}
-                  keyboardType="numeric"
-                  style={styles.BuyInInput}
-                />
-                <TouchableOpacity onPress={() => handleBuyIn()}>
-                  <Text style={styles.BuyInButton}>Buy-in</Text>
-                </TouchableOpacity>
-              </View>
-            )
-          ) : (
+          ) : null}
+          {/* {takeSeat && (
             <View style={styles.Flex}>
-              {renderButton('Fold', () => null)}
-              {renderButton('Check', () => null)}
-              {renderButton('Raise', () => setShowRaiseButtons(true))}
+              {renderButton('Post Blinds', handleTakeSeat)}
+              {renderButton('Waiting For Blinds', handleTakeSeat)}
             </View>
-          )}
+          )} */}
         </>
+
+        {showRaiseButtons && (
+          <>
+            <View style={styles.Flex}>
+              <TextInput
+                placeholder="Enter Amount"
+                value={raisedAmount}
+                onChangeText={changeRaisedAmount}
+                maxLength={5}
+                keyboardType="numeric"
+                style={styles.RaisedAmountInput}
+              />
+              {renderButton('Raise', handleRaisedValue)}
+              {renderButton('Cancel', hideRaiseButtons)}
+            </View>
+
+            <View style={styles.Flex}>
+              {renderButton('1/2Pot', handleRaisedValue)}
+              {renderButton('3/4Pot', handleRaisedValue)}
+              {renderButton('Pot', handleRaisedValue)}
+            </View>
+          </>
+        )}
+        {showButtons && (
+          <View style={styles.Flex}>
+            {renderButton('Fold', () => null)}
+            {renderButton('Check', () => null)}
+            {renderButton('Raise', handleShowRaiseButtons)}
+          </View>
+        )}
       </ScrollView>
     )
   }

@@ -56,6 +56,7 @@ import getLobbyDetails from './methods/game-table/get-lobby-details'
 import joinZoomGameRequest from './methods/game-table/join-zoom-game-request'
 import leaveZoomGameRequest from './methods/game-table/leave-zoom-game-request'
 import getRoomDetails from './methods/game-table/get-room-details'
+import { Device } from '@utils'
 
 export class SfsConnector {
   sfs: any = null
@@ -96,10 +97,10 @@ export class SfsConnector {
     const _onConnectionLost = onConnectionLost || this.onConnectionLost
     const _handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
     const config = {
-      host: "3.7.76.141",
+      host: '3.7.76.141',
       port: 8080,
-      zone: "PokerGame",
-      debug: true
+      zone: 'PokerGame',
+      debug: true,
     }
 
     // Create SmartFox client instance
@@ -154,7 +155,11 @@ export class SfsConnector {
   getConnection(evtParams: any) {
     console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
-      this.loginRequest('user789', 'test123')
+      if (Device.isAndroid) {
+        this.loginRequest('user735', 'test123')
+      } else {
+        this.loginRequest('user789', 'test123')
+      }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
@@ -162,8 +167,8 @@ export class SfsConnector {
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful!')
     const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+    console.info('Login successful!')
     this.setSessionId(sessionId)
   }
 
@@ -172,7 +177,7 @@ export class SfsConnector {
   }
 
   onJoinSecondRoom(evtParams) {
-    console.info("onJoinSecondRoom method called ", evtParams.room._name)
+    console.info('onJoinSecondRoom method called ', evtParams.room._name)
     const room = evtParams.room
     // eventObj.emit('roomData', room)
   }
