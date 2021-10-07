@@ -30,6 +30,7 @@ import { translate } from '@translate'
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
 import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
+import { DialogStatus } from '@constants'
 
 export interface SchoolHomeProps {}
 
@@ -307,7 +308,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           />
       }
       <SwipeModal
-        isVisible={['none', 'success', 'failure'].includes(modalStatus?.result)}
+        isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE].includes(modalStatus?.result)}
         onBackdropPress={() => { setModalStatus(null) }}
         slideDirection={'top'}
         onModalHide={() => { setModalStatus(null) }}
@@ -326,7 +327,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <View style={styles.ButtonWrapper}>
                 <TouchableOpacity onPress={() => setModalStatus(null)}
                   style={[styles.ButtonContainer, styles.ButtonsBetweenMargin]}>
-                  <Text style={styles.ButtonText}>OKAY</Text>
+                  <Text style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</Text>
                 </TouchableOpacity>
               </View>
             </View>

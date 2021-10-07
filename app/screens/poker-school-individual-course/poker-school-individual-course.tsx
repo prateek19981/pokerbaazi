@@ -92,7 +92,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'Courses'}
+        title={translate(`pokerSchoolStatic.courses`)}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {
@@ -139,7 +139,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               </View>
               <Button
                 onPress={() => watchNowHandler()}
-                title={'WATCH NOW'}
+                title={translate(`pokerSchoolStatic.watchNow`)}
                 icon={<Icon name={'play'} color={colors.palette.blue28} style={styles.PlayIcon} />}
                 type={'outline'}
                 titleStyle={styles.ButtonTitle}

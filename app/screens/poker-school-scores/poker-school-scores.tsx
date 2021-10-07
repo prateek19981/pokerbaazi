@@ -7,6 +7,7 @@ import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSc
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { AnswerType } from '@constants'
+import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-scores.styles'
@@ -145,15 +146,15 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         color={colors.palette.white}
         onPress={() => navigation.navigate(goBackRoute)}
       />
-      <Text style={styles.ScoreText}>Score</Text>
+      <Text style={styles.ScoreText}>{translate(`pokerSchoolStatic.score`)}</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{questionnaireScore.CORRECT}</Text>
       </View>
-      <Text style={styles.OutOfText}>Out of {totalQuestions}</Text>
+      <Text style={styles.OutOfText}>{translate(`pokerSchoolStatic.outOfTotalQuestions`).replace('__TotalQuestion__', totalQuestions)}</Text>
     </View>
     <View style={styles.Divider} />
     <ScrollView>
-      <Text style={styles.QuestionAnalysisText}>QUESTION ANALYSIS</Text>
+      <Text style={styles.QuestionAnalysisText}>{translate(`pokerSchoolStatic.questionAnalysis`)}</Text>
       <View style={styles.ScoreCardContainer}>
         {getUserAnswers().map((item, index) => <View key={index} style={styles.ScoreCards}>{item}</View>)}
       </View>
@@ -166,14 +167,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       </View>
       <View style={[styles.Buttons, { justifyContent: !isEmpty(nextItem) ? 'space-between' : 'center' }]}>
         {!isEmpty(nextItem) ? <Button
-          title={'NEXT'}
+          title={translate(`pokerSchoolStatic.next`)}
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
           onPress={() => nextButtonHandler(nextItem.id, nextItem.type)}
         /> : null}
         <Button
-          title={'View Solutions'}
+          title={translate(`pokerSchoolStatic.viewSolutions`)}
           type='solid'
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}

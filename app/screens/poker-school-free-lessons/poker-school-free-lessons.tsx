@@ -62,7 +62,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'All Free Lessons'}
+        title={translate(`pokerSchoolStatic.allFreeLessons`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />

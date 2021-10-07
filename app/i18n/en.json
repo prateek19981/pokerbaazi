@@ -767,6 +767,18 @@
     "notEligibileHeading": "You are not eligible for Invite and Earn"
   },
   "pokerSchoolStatic": {
+    "questionAnalysis": "QUESTION ANALYSIS",
+    "outOfTotalQuestions": "Out of __TotalQuestion__",
+    "score": "Score",
+    "viewSolutions": "View Solutions",
+    "watchNow": "WATCH NOW",
+    "tryAgain": "Try again",
+    "courses": "Course",
+    "okay": "OKAY",
+    "quiz": "Quiz",
+    "allFreeLessons": "All Free Lessons",
+    "feed": "Feed",
+    "allCourses": "All Courses",
     "video": "Videos",
     "quizzes": "Quizzes",
     "chapter": "Chapter",

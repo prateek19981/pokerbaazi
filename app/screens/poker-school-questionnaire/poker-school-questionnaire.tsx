@@ -108,7 +108,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
-      actionText={'Try again'}
+      actionText={translate(`pokerSchoolStatic.tryAgain`)}
       onPress={fetchData}
     />
   )

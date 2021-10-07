@@ -65,7 +65,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'Feed'}
+        title={translate(`pokerSchoolStatic.feed`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
