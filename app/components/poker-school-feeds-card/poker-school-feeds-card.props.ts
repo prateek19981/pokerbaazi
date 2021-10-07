@@ -1,3 +1,5 @@
+import { ViewStyle } from 'react-native'
+
 export interface PokerSchoolFeedsCardProps {
   action?: () => void,
   thumbnailSource?: any,
@@ -13,4 +15,5 @@ export interface PokerSchoolFeedsCardProps {
   videoURL?: string,
   streamId?: string,
   setShowModal?: (state) => void
+  containerStyle: ViewStyle
 }

@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, FlatList, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -100,14 +100,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolHome', id: lessonId })
   }
 
-  const LiveStream = (props) => {
+  const LiveStream = useCallback((props) => {
     const { setShowModal } = props
+
     return (
       <>
         {
-          homeScreenLiveStream.map((liveStream) =>
+          homeScreenLiveStream.map((liveStream, index) =>
             liveStream.isActive &&
             <PokerSchoolFeedsCard
+              containerStyle={homeScreenLiveStream.length === index + 1 ? null : styles.FeedsCard}
               setShowModal={setShowModal}
               streamId={liveStream.streamId}
               key={liveStream.streamId}
@@ -122,9 +124,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         }
       </>
     )
-  }
+  }, [homeScreenLiveStream])
 
-  const QuizHome = () => {
+  const QuizHome = useCallback(() => {
     return (
       <>
         <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
@@ -143,9 +145,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </ScrollView>
       </>
     )
-  }
+  }, [homeScreenQuizzes])
 
-  const CourseHome = () => {
+  const CourseHome = useCallback(() => {
     return (
       <>
         <HeaderSection title={'Courses'} navigationScreen={'PokerSchoolCourses'} />
@@ -168,15 +170,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                     onPress={() => onPressHomeCourse(course)}
                     key={course.courseId}
                   />
-            },
-            )
+            })
           }
         </ScrollView>
       </>
     )
-  }
+  },[homeScreenCourses])
 
-  const FreeLessonHome = () => {
+  const FreeLessonHome = useCallback(() => {
     return (
       <>
         <HeaderSection title={'Free Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
@@ -191,20 +192,19 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               audience={lesson.audience}
               lesson={() => onPressFreeLesson(lesson.id, homeScreenFreeLessons)}
             />,
-          )
-          }
+          )}
         </ScrollView>
       </>
     )
-  }
+  },[homeScreenFreeLessons])
 
-  const BannerHome = () => {
+  const BannerHome = useCallback(() => {
     return (
       <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard}
         data={homeScreenBanners}
         onPress={() => Alert.alert('To be discuss')} />
     )
-  }
+  }, [homeScreenBanners])
 
   const getReminderPopUpIcon = (status) => {
     switch (status) {
@@ -246,9 +246,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
-  const renderItem = (
-    { item },
-  ) => {
+  const renderItem = ({ item }) => {
     switch (item) {
       case 'livestream':
         return <LiveStream setShowModal={setModalStatus} />
@@ -274,26 +272,25 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     />
   )
 
+  const listItemSeparator = () => {
+    return <View style={styles.ListItemSeparator}/>
+  }
+
   return (
     <View style={styles.Container}>
       <CustomSvg.Svg height='160' width='100%' style={styles.BackgroundImage}>
         <CustomSvg.Ellipse cx='50%' cy='70' rx='70%' ry='110' fill={colors.palette.blue04} />
       </CustomSvg.Svg>
-
       <ScreenHeader avatarImage={avatarImage} />
-
       {isFocused ? <StatusBar barStyle={'light-content'} /> : null}
-
       <CardView style={styles.Card}>
-        {
-          <Carousel
-            width={tinyCarousel.width}
-            itemWidth={tinyCarousel.width}
-            data={tinyCarouselData}
-            renderItem={renderTinyItem}
-            renderPagination={renderTinyPagination}
-          />
-        }
+        <Carousel
+          width={tinyCarousel.width}
+          itemWidth={tinyCarousel.width}
+          data={tinyCarouselData}
+          renderItem={renderTinyItem}
+          renderPagination={renderTinyPagination}
+        />
       </CardView>
       {
         isLoading
@@ -306,6 +303,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             renderItem={renderItem}
             ListEmptyComponent={listEmptyComponent}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+            ItemSeparatorComponent={listItemSeparator}
           />
       }
       <SwipeModal
@@ -334,7 +332,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             </View>
           </View>
         </View>
-
       </SwipeModal>
     </View>
   )

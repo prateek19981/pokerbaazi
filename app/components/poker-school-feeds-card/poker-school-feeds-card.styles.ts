@@ -4,7 +4,6 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    paddingBottom: 20
   } as ViewStyle,
 
   TitleContainer: {

@@ -11,10 +11,13 @@ import { Reminder } from '@services'
 import { useStores } from '@models'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
-  const [playing, setPlaying] = useState(true)
+
   const rootStore = useStores()
+
+  const [playing, setPlaying] = useState(true)
+
   const { isPlaying } = rootStore.PokerSchoolStore.Home
-  const [showError, setShowError] = useState(false)
+
   const {
     streamId,
     thumbnailSource,
@@ -25,6 +28,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     language,
     videoURL,
     setShowModal,
+    containerStyle
   } = props
 
   const onStateChange = useCallback(async (state) => {
@@ -65,26 +69,23 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
           <Text style={styles.BroadCast}>{BroadCastDate}</Text>
           <Text style={styles.BroadCast}>{BroadCastTime}</Text>
         </View>
-        <>
-          <Button
-            title='Set Reminder'
-            type='outline'
-            buttonStyle={styles.RemainderButton}
-            titleStyle={styles.RemainderText}
-            onPress={onSetReminder}
-            icon={<Icon name='header-notification'
-              size={12}
-              color='white'
-            />}
+        <Button
+          title='Set Reminder'
+          type='outline'
+          buttonStyle={styles.RemainderButton}
+          titleStyle={styles.RemainderText}
+          onPress={onSetReminder}
+          icon={<Icon name='header-notification'
+            size={12}
+            color='white'
+          />}
 
-            iconRight={false}
-          />
-        </>
-
+          iconRight={false}
+        />
       </View>
     </View>
 
-  const LiveEvent = () => <View style={styles.YouTubeContainer}>
+  const LiveEvent = React.memo((props) => <View style={styles.YouTubeContainer}>
     <CustomYoutubeIframe
       play={isPlaying}
       videoId={videoURL}
@@ -95,10 +96,10 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       // just cover the top 3 dots
       style={styles.CoverDot}
     />
-  </View>
+  </View>)
 
   return (
-    <View style={styles.Container}>
+    <View style={[styles.Container, containerStyle]}>
       {videoURL?.length > 0 ? <LiveEvent /> : <UpComingEvent/>}
       <View style={styles.TitleContainer}>
         <View style={styles.TagContainer}>

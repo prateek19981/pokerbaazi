@@ -38,14 +38,20 @@ export const styles = StyleSheet.create({
     paddingBottom: 10
   } as ViewStyle,
 
+  ListItemSeparator: {
+    marginBottom: 34
+  } as ViewStyle,
+
   ScrollView: {
     marginHorizontal: 12
   } as ViewStyle,
 
+  FeedsCard: {
+    paddingBottom: 20
+  } as ViewStyle,
+
   PromotionalCard: {
     marginHorizontal: 18,
-    marginTop: 34,
-    marginBottom: 29
   } as ViewStyle,
 
   QuizTile: {

@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    marginTop: 34,
     paddingBottom: 16,
     alignItems: 'center',
   } as ViewStyle,
