@@ -17,6 +17,7 @@
 		5494BAEF26B198ED00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
 		5494BAF326B198ED00A262D5 /* CleverTapNotification.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
+		54AA154D27109A4C00297375 /* PokerSchoolSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */; };
 		71853BAD2ED26A2517C196E6 /* libPods-NewPokerBase-CleverTapNotification.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 699BAB08E7D21EC0F5A5358E /* libPods-NewPokerBase-CleverTapNotification.a */; };
 		8474A30225C01FE600F49131 /* EndBossTourneySplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* EndBossTourneySplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
@@ -69,6 +70,7 @@
 		37E334862586364A00268BED /* generate-bridging-header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "generate-bridging-header.swift"; sourceTree = "<group>"; };
 		3F6328CBBBC88B06C5891798 /* Pods-NewPokerBase-CleverTapNotification.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.debugtestschool.xcconfig"; sourceTree = "<group>"; };
 		4E6074C183DC504620A124B1 /* Pods-NewPokerBase.stagingprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingprod.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingprod.xcconfig"; sourceTree = "<group>"; };
+		542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerSchoolSplash.storyboard; path = NewPokerBase/PokerSchoolSplash.storyboard; sourceTree = "<group>"; };
 		5433C387262A757C001A2DC3 /* HanselModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HanselModule.h; sourceTree = "<group>"; };
 		5433C389262A75F6001A2DC3 /* HanselModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HanselModule.m; sourceTree = "<group>"; };
 		5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CleverTapNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -137,6 +139,7 @@
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
+				542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */,
 				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				37E334862586364A00268BED /* generate-bridging-header.swift */,
@@ -329,6 +332,7 @@
 				8474A30225C01FE600F49131 /* EndBossTourneySplash.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
+				54AA154D27109A4C00297375 /* PokerSchoolSplash.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

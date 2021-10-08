@@ -7,7 +7,6 @@ const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 const getSplashImage = () => {
   if (Device.isFree) {
     return getSource(require('../screens/app-starter/assets/splash-screen-free.jpg'))
-
   } else if (Device.isSchool) {
     return getSource(require('../screens/app-starter/assets/splash-screen-school.jpg'))
   }

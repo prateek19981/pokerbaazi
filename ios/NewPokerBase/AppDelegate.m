@@ -123,7 +123,17 @@ static void InitializeFlipper(UIApplication *application) {
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-  [RNBootSplash initWithStoryboard:@"EndBossTourneySplash" rootView:rootView];
+
+  // App splash screen handling.
+  NSBundle *mainBundle = [NSBundle mainBundle];
+  NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
+
+  if([appType isEqualToString : @"school"]){
+    [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
+  } else {
+    [RNBootSplash initWithStoryboard:@"EndBossTourneySplash" rootView:rootView];
+  }
+
   [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];
 
   return YES;
