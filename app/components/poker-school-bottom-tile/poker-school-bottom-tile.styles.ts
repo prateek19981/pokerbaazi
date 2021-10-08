@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
 
   BottomTileTextContainer: {
     flex: 1,
-    paddingHorizontal: 18
+    marginLeft: 18,
   } as ViewStyle,
 
   BottomTileTitle: {

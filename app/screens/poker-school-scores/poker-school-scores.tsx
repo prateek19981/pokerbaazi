@@ -136,7 +136,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
       width='100%'
       style={styles.BackgroundImage}>
-      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 40} rx='70%' ry='110' fill={colors.palette.blue04} />
+      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 30} rx='70%' ry='110' fill={colors.palette.blue04} />
     </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>

@@ -6,6 +6,7 @@ import { CustomImage } from '../custom-image'
 
 import { styles } from './poker-school-bottom-tile.styles'
 import { PokerSchoolBottomTileProps } from './poker-school-bottom-tile.props'
+import { translate } from '@translate'
 
 export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTileProps> = props => {
 
@@ -13,15 +14,12 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
 
   return <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
       <View style={styles.ContentContainer}>
-        {item.type === 'quiz' ? (<><View style={styles.BottomTileThumbnail}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'} /></View>
-          <Text style={styles.Title} ellipsizeMode={'tail'}>{item.quizTitle}</Text></>) : (<><View style={styles.BottomTileThumbnail}><CustomImage source={{ uri: item.thumbnail }}
+        {item.type === 'quiz' ? (<><View style={styles.BottomTileThumbnail}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'stretch'} /></View>
+          <View style={styles.BottomTileTextContainer}><Text style={styles.BottomTileTitle} numberOfLines={2} ellipsizeMode={'tail'}>{translate(`pokerSchoolStatic.next`)}: {item.quizTitle}</Text></View></>) : (<><View style={styles.BottomTileThumbnail}><CustomImage source={{ uri: item.thumbnail }}
             style={styles.Image} resizeMode={'stretch'}/></View>
         <View style={styles.BottomTileTextContainer}>
           <Text numberOfLines={2} style={styles.BottomTileTitle}>
-          Next: {item.title}
-          </Text>
-          <Text numberOfLines={2} style={styles.BottomTileDescription}>
-            {item.description}
+            {translate(`pokerSchoolStatic.next`)}: {item.title}
           </Text>
         </View></>
         )}

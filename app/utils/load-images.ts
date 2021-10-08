@@ -10,7 +10,6 @@ const getSplashImage = () => {
 
   } else if (Device.isSchool) {
     return getSource(require('../screens/app-starter/assets/splash-screen-school.jpg'))
-
   }
   return getSource(require('../screens/app-starter/assets/splash-screen.jpg'))
 }
