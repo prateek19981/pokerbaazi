@@ -18,6 +18,6 @@ export * from './block-winner/block-winner'
 
 // NEW TABLE ANIMATION - TO BE ENABLED FOR STAGING BUILD
 
-// export * from './block-deal-cards/block-deal-cards.new'
-// export * from './block-timing/block-timing.new'
-// export * from './block-winner/block-winner.new'
+export * from './block-deal-cards/block-deal-cards.new'
+export * from './block-timing/block-timing.new'
+export * from './block-winner/block-winner.new'

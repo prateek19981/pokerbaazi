@@ -110,7 +110,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
   )
 })
 
-export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
+export const BlockWinnerNew: React.FunctionComponent<BlockWinnerProps> = memo(
   forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
     const { points, duration, onStartAnimationStart, onStartAnimationEnd } = props
 

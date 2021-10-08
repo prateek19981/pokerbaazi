@@ -251,7 +251,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   )
 })
 
-export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
+export const BlockDealCardsNew: FunctionComponent<DealCardsProps> = memo(
   forwardRef((props, ref) => {
     const {
       points,
