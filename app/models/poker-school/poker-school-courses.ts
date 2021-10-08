@@ -145,8 +145,10 @@ export const PokerSchoolCoursesModel = types
         for (let i = 1; i <= self.ratings.individualRating; i++) {
           self.starRating[i] = true
         }
+        return self.starRating
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getVideoRatingFailed', sentryLogText: 'getVideoRating' })
+        return self.starRating
       }
     }),
   }))
@@ -295,8 +297,10 @@ export const PokerSchoolCoursesModel = types
       try {
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
+        return true
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
+        return false
       }
     }),
 

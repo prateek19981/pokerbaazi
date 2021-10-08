@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
-import { FlatList, View } from 'react-native'
+import { View } from 'react-native'
 
+import { FlatList } from '@utils'
 import { colors } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'

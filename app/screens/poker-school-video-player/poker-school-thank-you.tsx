@@ -4,19 +4,19 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomImage,
   ScreenHeader,
   PokerSchoolLessonCard,
   PokerSchoolQuizCard,
   PokerSchoolPromotionalCard,
   LoadProgress,
 } from '@components'
-import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import StarFilled from './assets/star-filled.svg'
+import StarUnfilled from './assets/star-unfilled.svg'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -46,11 +46,13 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   const [isLoading, setIsLoading] = useState(true)
 
   const { nextItem, starRating, ratings } = rootStore.PokerSchoolStore.Courses
+  const [userRating, setUserRating] = useState(starRating)
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
+      const rating = await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
+      setUserRating(rating)
       setIsLoading(false)
     })()
 
@@ -75,11 +77,16 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     }), [])
 
   const ratingHandler = async (rating) => {
+    for (let i = 1; i <= rating; i++) {
+      userRating[i] = true
+    }
+    setUserRating(userRating)
     const payload = {
       videoId: videoId,
       individualRating: rating
     }
-    await rootStore.PokerSchoolStore.Courses.postVideoRating(screenId, payload)
+    const result = await rootStore.PokerSchoolStore.Courses.postVideoRating(screenId, payload)
+    if (!result) setUserRating(starRating)
   }
 
   return (
@@ -102,16 +109,12 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
       <View style={styles.InnerContainer}>
         {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer}>
-          {Object.keys(starRating).map((i, index) => (
+          {Object.keys(userRating).map((i, index) => (
             <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={!!ratings.individualRating}>
-              <CustomImage
-                source={starRating[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
-                style={styles.IconStyle}
-              />
+              {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
             </TouchableOpacity>
           ))}
         </View>
-
         {nextItem !== null && (
           <>
             <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>

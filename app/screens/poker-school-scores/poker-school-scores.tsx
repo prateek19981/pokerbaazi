@@ -142,7 +142,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     <View style={styles.ScoreContainer}>
       <Icon name={'header-cross'}
         style={styles.CrossIcon}
-        size={18}
+        size={25}
         color={colors.palette.white}
         onPress={() => navigation.navigate(goBackRoute)}
       />

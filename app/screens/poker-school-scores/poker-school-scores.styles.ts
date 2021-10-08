@@ -22,7 +22,8 @@ export const styles = StyleSheet.create({
 
   CrossIcon: {
     position: 'absolute',
-    right: 10
+    right: 10,
+    top: -10
   } as ViewStyle,
 
   ScoreText: {
