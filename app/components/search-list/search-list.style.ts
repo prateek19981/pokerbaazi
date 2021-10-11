@@ -33,7 +33,8 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     height: 80,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   Button: {

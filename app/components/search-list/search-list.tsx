@@ -3,6 +3,7 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 import debounce from 'lodash/debounce'
 import { styles } from './search-list.style'
+import { Button } from '../index'
 
 const ITEM_HEIGHT = 56
 
@@ -66,9 +67,15 @@ export const SearchList: React.FunctionComponent<SearchListProps> = (props) => {
         getItemLayout={getItemLayout}
       />
       <View style={styles.ButtonContainer}>
-        <TouchableOpacity style={styles.Button} onPress={() => { onProceed(selectedItem) }}>
-          <Text style={styles.ButtonText}>Proceed</Text>
-        </TouchableOpacity>
+        <Button
+          title='Proceed'
+          type='solid'
+          raised={true}
+          disabled={!selectedItem.label}
+          buttonStyle={styles.Button}
+          titleStyle={styles.ButtonText}
+          onPress={() => { onProceed(selectedItem) }}
+        />
       </View>
     </View>
   )

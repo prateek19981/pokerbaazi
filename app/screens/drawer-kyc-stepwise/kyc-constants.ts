@@ -166,7 +166,7 @@ export const addressValidationConstraints = {
   documentNumber: {
     length: {
       minimum: 10,
-      maximum: 15,
+      maximum: 17,
       message: '^Invalid document number',
     },
   },

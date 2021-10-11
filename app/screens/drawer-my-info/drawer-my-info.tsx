@@ -228,13 +228,13 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       value={account.accountNumber}/>
                     <Field label={'IFSC'}
                       value={account.ifscCode}/>
-                    <Field lowSpace={true}
-                      label={'Residential Address'}
-                      value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`}/>
-                    <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode}/>
-                    <Field lowSpace={true}
-                      label={'City'}
-                      value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}/>
+                    {/*<Field lowSpace={true}*/}
+                    {/*  label={'Residential Address'}*/}
+                    {/*  value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`}/>*/}
+                    {/*<Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode}/>*/}
+                    {/*<Field lowSpace={true}*/}
+                    {/*  label={'City'}*/}
+                    {/*  value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}/>*/}
                     <Field lowSpace={true} label={'State'} value={addressProof.address.state}/>
                   </View>)
                     : (<><View style={styles.VerifyKyc}>
