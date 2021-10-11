@@ -43,6 +43,11 @@ export const UserModel = types
       }
     },
 
+    updateSelectedStateName: (state) => {
+      const updatedAddress = { ...self.addressProof.address, state }
+      self.addressProof = { ...self.addressProof, address: updatedAddress }
+    },
+
     updateKycScreenData: function (screen, data) {
       const updatedConfig = { [screen]: { ...self.kycInfo[screen], ...data } }
       self.kycInfo = { ...self.kycInfo, ...updatedConfig }
@@ -107,7 +112,6 @@ export const UserModel = types
     resetData: () => {
       self.isLoadingProfileDetails = true
     }
-
   }))
   .actions(self => ({
     getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
@@ -147,12 +151,12 @@ export const UserModel = types
         self.isLoadingKYCDetails = true
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-        const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
+        const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message, stateName } = data.msg
 
         const hanselProfilePayload: any = {}
         hanselProfilePayload[USER_PROFILE.KYC_STATUS] = kycRemainingStep === 0 ? 'DONE' : 'NOT DONE'
         updateUserProfileHansel(hanselProfilePayload)
-
+        self.updateSelectedStateName(stateName)
         self.kycRemainingSteps = {
           ...self.kycRemainingSteps,
           kycRemainingStep,
@@ -173,6 +177,16 @@ export const UserModel = types
         self.rootStore.showApiError({ error, defaultError: 'getKycRemainingStepsFailed', sentryLogText: 'getKycStatus' })
       }
       return null
+    }),
+
+    getStatesList: flow(function* (screenId: string) {
+      try {
+        const result = yield Api.getStatesList()
+        const { states } = result?.msg || {}
+        self.states = states
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
+      }
     })
   }))
   .actions(self => ({
@@ -215,13 +229,11 @@ export const UserModel = types
     /**
      *  Update user personal info along with other profile screen data
      */
-    updateProfileDetails: flow(function* (screenId: string, payload: object, setAvatar?: Function) {
+    updateProfileDetails: flow(function* (screenId: string, payload: object, setAvatar?: Function, fetchData?: any) {
       try {
         self.isUpdatingProfileDetails = true
-
         yield Api.postProfileDetails(payload)
-        const profileDetails = yield self.getProfileDetails(screenId, ['personal_info'])
-
+        const profileDetails = yield self.getProfileDetails(screenId, fetchData || ['personal_info'])
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
@@ -248,10 +260,11 @@ export const UserModel = types
           setAvatar(profileDetails)
           self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
         }
-
+        return profileDetails
       } catch (error) {
         self.isUpdatingProfileDetails = false
         self.rootStore.showApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
+        return null
       }
     }),
 

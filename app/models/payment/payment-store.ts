@@ -21,6 +21,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   releaseDocument: types.maybeNull(types.string),
   aadharDigilockerUrl: types.maybeNull(types.string),
   releaseMessage: types.maybeNull(types.string),
+  userSelectedState: types.maybeNull(types.string),
 })
 
 const JuspayOrderInfo = types.model('', {
@@ -315,6 +316,7 @@ export const PaymentModel = types
           ...self.lastTransaction,
           paymentStatus: self.paymentStatusInfo?.paymentStatus
         }
+        self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
         self.isGettingPaymentStatus = false
       } catch (error) {
         self.isGettingPaymentStatus = false

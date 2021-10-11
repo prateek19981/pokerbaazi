@@ -7,14 +7,14 @@ import { getQueryString } from '@utils'
 export class GetPendingBonus implements BaseApiHandler {
 
   transformResponse = (result) => {
-    const data = result?.response?.data
+    const { list, state_data: stateData } = result?.response?.data || {}
 
     let showBonusModal = false
     let signUpBonusAmount = 0
     let signUpBonusType = ''
     let totalBonusAmount = 0
 
-    const pendingBonuses = data?.map((bonusItem) => {
+    const pendingBonuses = list?.map((bonusItem) => {
 
       if (bonusItem.bonus_type === 'signup' && bonusItem.benefits && bonusItem.benefits.amount > 0) {
         showBonusModal = !!bonusItem.days_left
@@ -40,7 +40,7 @@ export class GetPendingBonus implements BaseApiHandler {
         releaseMessage: bonusItem.release_message || ''
       }
     })
-    return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount }
+    return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount, userSelectedState: stateData?.state_name || '' }
   }
 
   /**

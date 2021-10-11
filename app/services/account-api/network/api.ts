@@ -107,6 +107,7 @@ import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapt
 import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
 import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video-rating'
 import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
+import { GetStatesList } from '../api-invokes/get-state-list'
 
 /**
  * Manages all requests to the API.
@@ -878,5 +879,12 @@ export class Api {
    */
   static async postUserSigninCreds(payload) {
     return new PostUserSigninCreds().invoke(payload)
+  }
+
+  /**
+   * Get Banned and non-banned states
+   */
+  static async getStatesList(): Promise<Types.DefaultResult> {
+    return new GetStatesList().invoke()
   }
 }

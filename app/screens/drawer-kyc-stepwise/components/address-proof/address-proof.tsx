@@ -36,6 +36,7 @@ interface AddressProofProps {
 }
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }
+const DEFAULT_STATE_OPTION = { label: 'Where are you from?', value: '' }
 const screenId = 'KycAddressProof'
 
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer((props) => {
@@ -51,7 +52,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     getProfileDetails,
     addressProof,
     personalInformation,
-    postDocDetails
+    postDocDetails,
+    states
   } = rootStore.UserStore
   const { documentStatus, documentComment, documentSubType } = kycInfo[KycScreenComponentKey.ADDRESS]
   const { userNickname } = rootStore.AuthStore
@@ -61,6 +63,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const [backImage, setBackImage] = useState({ uri: '', size: 0 })
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
   const [show, setShow] = useState(false)
+  const [showState, setShowState] = useState(false)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
   const [isHoverLoading, setIsHoverLoading] = useState(false)
@@ -79,7 +82,13 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       // const pickValue = pickerItems[text]
       dispatch({ value: releaseDocument, input: 'documentType', errorMsg: '' })
     }
-  }, [releaseDocument])
+    if (addressProof?.address?.state) {
+      const selectedState = states.filter((state) => (state?.label === addressProof?.address?.state))[0] || {}
+      if (selectedState?.value) {
+        dispatch({ value: selectedState?.value, input: 'stateName', errorMsg: '' })
+      }
+    }
+  }, [releaseDocument, addressProof?.address?.state, states])
 
   useEffect(() => {
     const docType = formState.inputValues.documentType
@@ -115,6 +124,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       addressValidationConstraints,
       {
         documentType: formState.inputValues.documentType,
+        stateName: formState.inputValues.stateName,
         documentNumber: formState.inputValues.documentNumber,
         frontImageName: formState.inputValues.frontImageName,
         backImageName: formState.inputValues.backImageName,
@@ -122,7 +132,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       }
     )
 
-    if (errors && (errors.documentType || errors.documentNumber || errors.frontImageName || errors.backImageName)) {
+    if (errors && (errors.documentType || errors.documentNumber || errors.frontImageName || errors.backImageName || errors.stateName)) {
       for (const error in errors) {
         dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
       }
@@ -160,9 +170,12 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const getInitPayload = ({ frontImageName, backImageName }) => {
+    const selectedState = states.filter((state) => (state?.value === formState.inputValues.stateName))[0] || {}
     const payload = {
       'doc_type': 'address',
-      'doc_sub_type': formState.inputValues.documentType === 'voter_id' ? 'voter' : formState.inputValues.documentType
+      'doc_sub_type': formState.inputValues.documentType === 'voter_id' ? 'voter' : formState.inputValues.documentType,
+      'state': selectedState?.label || '',
+      'state_id': selectedState?.value || ''
     }
     if (!isAadhaarSelected) {
       payload['doc_no'] = formState.inputValues.documentNumber
@@ -275,7 +288,10 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
-    if (inputIdentifier === 'documentType') {
+    if (inputIdentifier === 'stateName') {
+      const pickValue = states[text]?.value
+      dispatch({ value: pickValue, input: inputIdentifier, errorMsg: '' })
+    } else if (inputIdentifier === 'documentType') {
       const pickValue = pickerItems[text]
       dispatch({ value: pickValue.value, input: inputIdentifier, errorMsg: '' })
     } else {
@@ -286,6 +302,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const pickerText = pickerItems.filter((item) => item?.value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
+  const selectedState = (states.filter((state) => state?.value === formState.inputValues.stateName)[0])?.label || DEFAULT_STATE_OPTION.label
 
   const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
 
@@ -332,7 +349,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
           <LoadProgress visible={true}/>
         </View>
       )}
-      <View style={styles.Container}>
+      <View style={{}}>
         {showSuccessScreen ? (
           <SuccessScreen/>
         ) : (
@@ -356,6 +373,22 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
               ) : (
                 <Text style={styles.DocumentTypeText}>Select a document type</Text>
+              )}
+            </View>
+            <View style={styles.StatePickerContainer}>
+              <Text style={styles.DocumentTypeText}>Select state</Text>
+              <View>
+                <PickerText
+                  disabled={false}
+                  text={selectedState || DEFAULT_STATE_OPTION.label}
+                  style={{ pickerText: styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
+                  onPress={() => setShowState(true)}
+                />
+              </View>
+              {formState.inputValidities.documentType ? (
+                <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
+              ) : (
+                <Text style={styles.DocumentTypeText}>Select your residential state</Text>
               )}
             </View>
             <Animated.View style={{
@@ -448,6 +481,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                     !formState.inputValues.documentNumber ||
                     !formState.inputValues.frontImageName ||
                     !formState.inputValues.backImageName ||
+                    !formState.inputValues.stateName ||
                     isLoading
                   )
                 }
@@ -461,26 +495,50 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         )}
       </View>
       {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
-      {!show && <KycFooter />}
-      <CustomPicker
-        items={pickerItems || []}
-        done={'Done'}
-        prompt={DEFAULT_OPTION.label}
-        isVisible={show}
-        selectedValue={formState.inputValues.documentType}
-        onValueChange={(value, itemIndex) => {
-          textChangeHandler('documentType', itemIndex)
-          setSelectedIndexPicker(itemIndex)
-          Device.isAndroid && setShow(false)
-        }}
-        onBackdropPress={() => setShow(false)}
-        showPickerText={true}
-        onPress={() => {
-          textChangeHandler('documentType', selectedIndexPicker)
-          setShow(false)
-        }}
-        text={pickerText}
-      />
+      <View style={styles.Container}/>
+      {!(show || showState) && <KycFooter />}
+      {show && (
+        <CustomPicker
+          items={pickerItems || []}
+          done={'Done'}
+          prompt={DEFAULT_OPTION.label}
+          isVisible={show}
+          selectedValue={formState.inputValues.documentType}
+          onValueChange={(value, itemIndex) => {
+            textChangeHandler('documentType', itemIndex)
+            setSelectedIndexPicker(itemIndex)
+            Device.isAndroid && setShow(false)
+          }}
+          onBackdropPress={() => setShow(false)}
+          showPickerText={true}
+          onPress={() => {
+            textChangeHandler('documentType', selectedIndexPicker)
+            setShow(false)
+          }}
+          text={pickerText}
+        />
+      )}
+      {showState && (
+        <CustomPicker
+          items={states || []}
+          done={'Done'}
+          prompt={DEFAULT_OPTION.label}
+          isVisible={showState}
+          selectedValue={formState.inputValues.stateName}
+          onValueChange={(value, itemIndex) => {
+            textChangeHandler('stateName', itemIndex)
+            setSelectedIndexPicker(itemIndex)
+            Device.isAndroid && setShowState(false)
+          }}
+          onBackdropPress={() => setShowState(false)}
+          showPickerText={true}
+          onPress={() => {
+            textChangeHandler('stateName', selectedIndexPicker)
+            setShowState(false)
+          }}
+          text={selectedState}
+        />
+      )}
       <RNDateTimePickerModal
         date={new Date()}
         customCancelButtonIOS={() => null}

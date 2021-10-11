@@ -146,6 +146,7 @@ export const CashierModel = types
             (self.pendingBonuses.filter(bonusItem => bonusItem.bonusType === 'signup') || [])[0] || {}
           isInit &&
             self.setShowBonusModal(msg.showBonusModal || false, { ...signupBonusInfo, bonusAmount: msg.signUpBonusAmount || 0 })
+          self.rootStore.UserStore.updateSelectedStateName(msg?.userSelectedState)
         }
       } catch (error) {
         Sentry.log(`Get bonus data failed: ${error}`)

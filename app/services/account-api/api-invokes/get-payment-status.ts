@@ -41,6 +41,7 @@ export class GetPaymentStatus implements BaseApiHandler {
       releaseDocument: data.release_document || '',
       aadharDigilockerUrl: data.digilocker_url || '',
       releaseMessage: data.release_message || '',
+      userSelectedState: data?.state_data?.state_name || ''
     }
   }
 }

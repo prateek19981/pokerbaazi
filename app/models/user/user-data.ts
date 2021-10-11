@@ -116,6 +116,8 @@ export const userInitialData = {
     },
   },
   kycButton: KYC_BUTTON.START,
+  states: [],
+  selectedStateName: ''
 }
 
 export const UserStoreData = {
