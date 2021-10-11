@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-10-11T09:29:43.268Z",
+    "version": "2.0.541+staging-prod.soft",
+    "changes": [
+      "Updated KYC flow"
+    ]
+  },
+  {
     "time": "2021-10-11T09:05:32.055Z",
     "version": "2.0.540+staging-test.soft",
     "changes": [
