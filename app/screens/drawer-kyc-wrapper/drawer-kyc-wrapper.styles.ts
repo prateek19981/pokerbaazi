@@ -6,6 +6,17 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: Device.tableTabsTop + 40,
+    bottom: 0
+  } as ViewStyle,
+
   LoaderContainer: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 9,

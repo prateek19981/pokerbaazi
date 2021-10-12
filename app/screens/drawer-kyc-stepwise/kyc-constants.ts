@@ -98,6 +98,7 @@ export const addressDefaultForm = {
     frontImageName: '',
     backImageName: '',
     dob: '',
+    stateName: ''
   },
   inputValidities: {
     documentType: '',
@@ -105,6 +106,7 @@ export const addressDefaultForm = {
     frontImageName: '',
     backImageName: '',
     dob: '',
+    stateName: ''
   },
 }
 
@@ -155,10 +157,16 @@ export const addressValidationConstraints = {
       message: '^Invalid document type',
     },
   },
+  stateName: {
+    presence: {
+      allowEmpty: false,
+      message: '^Invalid state name',
+    },
+  },
   documentNumber: {
     length: {
       minimum: 10,
-      maximum: 15,
+      maximum: 17,
       message: '^Invalid document number',
     },
   },

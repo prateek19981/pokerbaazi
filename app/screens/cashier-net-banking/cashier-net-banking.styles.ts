@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF2,
-    paddingBottom: 20
   } as ViewStyle,
 
   FullFlex: {

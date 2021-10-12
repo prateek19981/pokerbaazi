@@ -400,9 +400,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 label={'DATE OF BIRTH'}
                 value={
                   personalInformation.dateOfBirth
-                    ? (personalInformation.dateOfBirth !== '0000-00-00'
-                      ? moment(personalInformation.dateOfBirth).format('ll')
-                      : '')
+                    ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '')
                     : ''}
               />
             }
@@ -460,25 +458,25 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>
                       <Field label={'PAN'} value={panCard.panNumber} />
-                      <Field
-                        lowSpace={true}
-                        label={'Residential Address'}
-                        value={`${
-                          addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none'
-                            ? addressProof.address.addressFirst
-                            : ''
-                        } ${
-                          addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none'
-                            ? addressProof.address.addressSecond
-                            : ''
-                        }`}
-                      />
-                      <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-                      <Field
-                        lowSpace={true}
-                        label={'City'}
-                        value={addressProof.address.city !== 'none' ? addressProof.address.city : ''}
-                      />
+                      {/* <Field */}
+                      {/*  lowSpace={true} */}
+                      {/*  label={'Residential Address'} */}
+                      {/*  value={`${ */}
+                      {/*    addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' */}
+                      {/*      ? addressProof.address.addressFirst */}
+                      {/*      : '' */}
+                      {/*  } ${ */}
+                      {/*    addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' */}
+                      {/*      ? addressProof.address.addressSecond */}
+                      {/*      : '' */}
+                      {/*  }`} */}
+                      {/* /> */}
+                      {/* <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} /> */}
+                      {/* <Field */}
+                      {/*  lowSpace={true} */}
+                      {/*  label={'City'} */}
+                      {/*  value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} */}
+                      {/* /> */}
                       <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
                     </View>
                   </>
