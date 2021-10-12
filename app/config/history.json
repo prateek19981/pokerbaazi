@@ -1,30 +1,16 @@
 [
   {
+    "time": "2021-10-12T06:40:13.028Z",
+    "version": "2.0.544+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-10-11T12:11:23.881Z",
     "version": "2.0.543+staging-prod.soft",
     "changes": [
       "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2021-10-11T11:49:21.839Z",
-    "version": "2.0.542+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2021-10-11T09:29:43.268Z",
-    "version": "2.0.541+staging-prod.soft",
-    "changes": [
-      "Updated KYC flow"
-    ]
-  },
-  {
-    "time": "2021-10-11T09:05:32.055Z",
-    "version": "2.0.540+staging-test.soft",
-    "changes": [
-      "Updated KYC flow"
     ]
   },
   {
