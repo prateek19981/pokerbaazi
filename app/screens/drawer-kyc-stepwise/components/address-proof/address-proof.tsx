@@ -36,7 +36,7 @@ interface AddressProofProps {
 }
 
 const DEFAULT_OPTION = { label: 'Select', value: '' }
-const DEFAULT_STATE_OPTION = { label: 'Where are you from?', value: '' }
+const DEFAULT_STATE_OPTION = { label: 'Select state', value: '' }
 const screenId = 'KycAddressProof'
 
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer((props) => {
@@ -376,7 +376,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               )}
             </View>
             <View style={styles.StatePickerContainer}>
-              <Text style={styles.DocumentTypeText}>Select state</Text>
+              <Text style={styles.DocumentTypeText}>State</Text>
               <View>
                 <PickerText
                   disabled={false}
@@ -387,9 +387,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               </View>
               {formState.inputValidities.documentType ? (
                 <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
-              ) : (
-                <Text style={styles.DocumentTypeText}>Select your residential state</Text>
-              )}
+              ) : null // <Text style={styles.DocumentTypeText}>Select your residential state</Text>
+              }
             </View>
             <Animated.View style={{
               height: animatedValue.interpolate({
