@@ -107,6 +107,7 @@ export class SfsConnector {
     this.sfs = new SFS2X.SmartFox(config)
 
     // Add event listeners
+    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
     this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, _onConnection, this)
     this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, _onConnectionLost, this)
     // this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
@@ -155,7 +156,7 @@ export class SfsConnector {
   getConnection(evtParams: any) {
     console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
-      if (Device.isAndroid) {
+      if (!Device.isAndroid) {
         this.loginRequest('user735', 'test123')
       } else {
         this.loginRequest('user789', 'test123')
@@ -167,9 +168,14 @@ export class SfsConnector {
   }
 
   onLogin(evtParams: any) {
-    const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
     console.info('Login successful!')
+    this.sfs.enableLagMonitor(true, 3)
+    const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
     this.setSessionId(sessionId)
+  }
+  onPingPong() {
+    this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
+    console.log('PING PONG')
   }
 
   onLoginError(evtParams: any) {

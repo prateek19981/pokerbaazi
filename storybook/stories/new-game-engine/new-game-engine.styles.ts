@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
   Row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems:"center",
+    alignItems: 'center',
     width: '60%',
     marginVertical: 20,
   },
@@ -79,9 +79,42 @@ export const styles = StyleSheet.create({
   UserInfo: {
     borderWidth: 1,
     borderRadius: 4,
-    textAlign: "center",
+    textAlign: 'center',
     paddingVertical: 2,
-    alignItems:"center",
-    paddingHorizontal: 8
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  EmptyButton: {
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+  },
+  Timer: {
+    flexDirection: 'row',
+    width: 30,
+    height: 30,
+    borderRadius: 50,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    marginRight: 10,
+  },
+  CommonButton: {
+    alignSelf: 'flex-start',
+    marginLeft: 10,
+  },
+  Left: {
+    flexDirection: 'row',
+    flexWrap: "wrap",
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  Seperator: {
+    width: '100%',
+    borderWidth: 0.5,
+    marginTop: 10,
+    marginBottom: 20,
   },
 })
