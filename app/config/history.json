@@ -1,21 +1,7 @@
 [
   {
-    "time": "2021-10-12T06:50:15.739Z",
-    "version": "2.0.545+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2021-10-12T06:40:13.028Z",
-    "version": "2.0.544+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2021-10-06T14:13:36.713Z",
-    "version": "2.0.539+release.hard.force",
+    "time": "2021-10-12T14:47:57.028Z",
+    "version": "2.0.550+release.hard.force",
     "changes": [
       "India's biggest standalone tournament is back! Make your move to become the EndBoss and win from a guaranteed prize pool of 5CR Check out the theme on the app and start your journey",
       "Your questions will be answered! Help is just a click away with our brand new FAQ page - redesigned to fix any issue you face in an instant!",
@@ -23,18 +9,18 @@
       "We've made the experience smoother and faster by improving upon the system's already world-class performance!"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.539.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.550.apk"
   },
   {
-    "time": "2021-10-06T13:35:28.742Z",
-    "version": "2.0.538+staging-prod.soft.force",
+    "time": "2021-10-12T13:28:02.027Z",
+    "version": "2.0.549+staging-test.soft",
     "changes": [
-      "Support url updated"
+      "Bug fixes & improvements"
     ]
   },
   {
-    "time": "2021-10-06T09:38:44.609Z",
-    "version": "2.0.536+staging-test.soft.force",
+    "time": "2021-10-12T10:03:28.732Z",
+    "version": "2.0.547+staging-prod.soft",
     "changes": [
       "Bug fixes & improvements"
     ]

@@ -7,6 +7,10 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  SuccessContainer: {
+    minHeight: 400
+  } as ViewStyle,
+
   Loader: StyleSheet.absoluteFill as ViewStyle,
 
   CardViewContainer: {

@@ -392,7 +392,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 <View style={styles.Row}>
                   {kycRemainingSteps.kycRemainingStep ? (
                     <TouchableOpacity
-                      onPress={()=> navigateTo('DrawerKyc')}
+                      onPress={() => navigation.navigate('DrawerKycWrapper')}
                       activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                       style={styles.completeKYCButton}
                     >

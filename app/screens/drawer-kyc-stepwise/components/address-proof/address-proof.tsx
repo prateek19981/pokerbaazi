@@ -328,15 +328,17 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const SuccessScreen = () => {
     return (
-      <SuccessInfo
-        title={'Address Details'}
-        data={[
-          { label: 'Full Name', value: `${personalInformation?.firstName || ''} ${personalInformation?.lastName || ''}` },
-          { label: 'City', value: addressProof?.address?.city || 'NA' },
-          { label: 'Address proof Document Type', value: addressProof?.documents?.documentType || 'NA' },
-          { label: 'Address proof Document Number', value: addressProof?.documents?.documentNumber || 'NA' },
-        ]}
-      />
+      <View style={styles.SuccessContainer}>
+        <SuccessInfo
+          title={'Address Details'}
+          data={[
+            { label: 'Full Name', value: `${personalInformation?.firstName || ''} ${personalInformation?.lastName || ''}` },
+            { label: 'State', value: addressProof?.address?.state || 'NA' },
+            { label: 'Address proof Document Type', value: addressProof?.documents?.documentType || 'NA' },
+            { label: 'Address proof Document Number', value: addressProof?.documents?.documentNumber || 'NA' },
+          ]}
+        />
+      </View>
     )
   }
 
