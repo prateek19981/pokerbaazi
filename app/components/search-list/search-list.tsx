@@ -3,7 +3,7 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 import debounce from 'lodash/debounce'
 import { styles } from './search-list.style'
-import { Button } from '../index'
+import { Button } from '../rn-elements'
 
 const ITEM_HEIGHT = 56
 
