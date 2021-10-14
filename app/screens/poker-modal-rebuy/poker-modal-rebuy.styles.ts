@@ -182,7 +182,7 @@ export const styles = StyleSheet.create({
   },
 
   ModalStyle: {
-    zIndex: Z_INDEX_MODALS.REBUY
+    zIndex: Z_INDEX_MODALS.RE_BUY
   } as ViewStyle,
 
   Hidden: {

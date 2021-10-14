@@ -15,7 +15,7 @@ import { InviteBannerProps } from './invite-banner.props'
 import { TRANSACTION_HIT_SLOP } from '@constants'
 import { onShare } from '../components/share/share'
 
-export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer((props) => {
+export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer(() => {
   const store = useStores()
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
@@ -48,10 +48,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   const shareOnAndroidDevice = shareOptions => {
     Share.shareSingle(shareOptions)
-      .then(res => {
-        // TODO
-        console.log(res)
-      })
+      .then(res => res)
       .catch(error => {
         error && Sentry.log(`Share my app using refer and earn button: ${error}`)
       })

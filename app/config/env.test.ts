@@ -1,13 +1,15 @@
+const QA_SERVER : 'qa' | 'qa2' = 'qa2'
+
 export const coreEnv = {
 
   // Authentication environment
   AUTH_ENV: 'qa',
 
-  API_BASE_URL: 'https://qamain.alphabetabox.com',
+  API_BASE_URL: `https://${QA_SERVER}main.alphabetabox.com`,
 
   // Old connector
-  OLD_LOBBY: 'wss://qamain.alphabetabox.com',
-  OLD_TABLE: 'wss://qacash.alphabetabox.com',
+  OLD_LOBBY: `wss://${QA_SERVER}main.alphabetabox.com`,
+  OLD_TABLE: `wss://${QA_SERVER}cash.alphabetabox.com`,
 
   // My career statistics api end point
   CAREER_STATS_API: 'https://nxtgenapiqa.alphabetabox.com/ps/stats',

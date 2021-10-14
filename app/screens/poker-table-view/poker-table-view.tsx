@@ -59,7 +59,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     prevRoomId.current = table?.roomId
     console.log(Date.now(), 'PokerTableView - MOUNT')
 
-    return async () => {
+    return () => {
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
 

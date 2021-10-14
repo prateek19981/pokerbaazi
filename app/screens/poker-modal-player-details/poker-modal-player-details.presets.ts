@@ -1,67 +1,40 @@
-import emojiLottie1 from './assets/emoji-lotties/1-emoji-lottie.json'
-import emojiLottie2 from './assets/emoji-lotties/2-emoji-lottie.json'
-import emojiLottie3 from './assets/emoji-lotties/3-emoji-lottie.json'
-import emojiLottie4 from './assets/emoji-lotties/4-emoji-lottie.json'
-import emojiLottie5 from './assets/emoji-lotties/5-emoji-lottie.json'
-import emojiLottie6 from './assets/emoji-lotties/6-emoji-lottie.json'
-import emojiLottie7 from './assets/emoji-lotties/7-emoji-lottie.json'
-import emojiLottie8 from './assets/emoji-lotties/8-emoji-lottie.json'
-import emojiLottie9 from './assets/emoji-lotties/9-emoji-lottie.json'
-import emojiLottie10 from './assets/emoji-lotties/10-emoji-lottie.json'
-import emojiLottie11 from './assets/emoji-lotties/11-emoji-lottie.json'
-import emojiLottie12 from './assets/emoji-lotties/12-emoji-lottie.json'
-import emojiLottie13 from './assets/emoji-lotties/13-emoji-lottie.json'
-import emojiLottie14 from './assets/emoji-lotties/14-emoji-lottie.json'
-import emojiLottie15 from './assets/emoji-lotties/15-emoji-lottie.json'
-import emojiLottie16 from './assets/emoji-lotties/16-emoji-lottie.json'
-import emojiLottie17 from './assets/emoji-lotties/17-emoji-lottie.json'
-import emojiLottie18 from './assets/emoji-lotties/18-emoji-lottie.json'
-import emojiLottie19 from './assets/emoji-lotties/19-emoji-lottie.json'
-import emojiLottie20 from './assets/emoji-lotties/20-emoji-lottie.json'
 import { images } from '@utils'
-
-const emoji1 = images['1_emoji_image']
-const emoji2 = images['2_emoji_image']
-const emoji3 = images['3_emoji_image']
-const emoji4 = images['4_emoji_image']
-const emoji5 = images['5_emoji_image']
-const emoji6 = images['6_emoji_image']
-const emoji7 = images['7_emoji_image']
-const emoji8 = images['8_emoji_image']
-const emoji9 = images['9_emoji_image']
-const emoji10 = images['10_emoji_image']
-const emoji11 = images['11_emoji_image']
-const emoji12 = images['12_emoji_image']
-const emoji13 = images['13_emoji_image']
-const emoji14 = images['14_emoji_image']
-const emoji15 = images['15_emoji_image']
-const emoji16 = images['16_emoji_image']
-const emoji17 = images['17_emoji_image']
-const emoji18 = images['18_emoji_image']
-const emoji19 = images['19_emoji_image']
-const emoji20 = images['20_emoji_image']
+import { Emoji, ThrowingEmoji } from './assets/emoji-lotties'
 
 export default {
-  lottie: [
-    { source: emojiLottie1, image: emoji1, id: 0, },
-    { source: emojiLottie2, image: emoji2, id: 1, },
-    { source: emojiLottie3, image: emoji3, id: 2, },
-    { source: emojiLottie4, image: emoji4, id: 3, },
-    { source: emojiLottie5, image: emoji5, id: 4, },
-    { source: emojiLottie6, image: emoji6, id: 5, },
-    { source: emojiLottie7, image: emoji7, id: 6, },
-    { source: emojiLottie8, image: emoji8, id: 7, },
-    { source: emojiLottie9, image: emoji9, id: 8, },
-    { source: emojiLottie10, image: emoji10, id: 9, },
-    { source: emojiLottie11, image: emoji11, id: 10, },
-    { source: emojiLottie12, image: emoji12, id: 11, },
-    { source: emojiLottie13, image: emoji13, id: 12, },
-    { source: emojiLottie14, image: emoji14, id: 13, },
-    { source: emojiLottie15, image: emoji15, id: 14, },
-    { source: emojiLottie16, image: emoji16, id: 15, },
-    { source: emojiLottie17, image: emoji17, id: 16, },
-    { source: emojiLottie18, image: emoji18, id: 17, },
-    { source: emojiLottie19, image: emoji19, id: 18, },
-    { source: emojiLottie20, image: emoji20, id: 19, },
+  lotties: [
+    { source: Emoji.lottie0, image: images['emoji_image_0'], id: 0 },
+    { source: Emoji.lottie1, image: images['emoji_image_1'], id: 1 },
+    { source: Emoji.lottie2, image: images['emoji_image_2'], id: 2 },
+    { source: Emoji.lottie3, image: images['emoji_image_3'], id: 3 },
+    { source: Emoji.lottie4, image: images['emoji_image_4'], id: 4 },
+    { source: Emoji.lottie5, image: images['emoji_image_5'], id: 5 },
+    { source: Emoji.lottie6, image: images['emoji_image_6'], id: 6 },
+    { source: Emoji.lottie7, image: images['emoji_image_7'], id: 7 },
+    { source: Emoji.lottie8, image: images['emoji_image_8'], id: 8 },
+    { source: Emoji.lottie9, image: images['emoji_image_9'], id: 9 },
+    { source: Emoji.lottie10, image: images['emoji_image_10'], id: 10 },
+    { source: Emoji.lottie11, image: images['emoji_image_11'], id: 11 },
+    { source: Emoji.lottie12, image: images['emoji_image_12'], id: 12 },
+    { source: Emoji.lottie13, image: images['emoji_image_13'], id: 13 },
+    { source: Emoji.lottie14, image: images['emoji_image_14'], id: 14 },
+    { source: Emoji.lottie15, image: images['emoji_image_15'], id: 15 },
+    { source: Emoji.lottie16, image: images['emoji_image_16'], id: 16 },
+    { source: Emoji.lottie17, image: images['emoji_image_17'], id: 17 },
+    { source: Emoji.lottie18, image: images['emoji_image_18'], id: 18 },
+    { source: Emoji.lottie19, image: images['emoji_image_19'], id: 19 }
   ],
+
+  throwingObjects: [
+    { source: ThrowingEmoji.lottie100, image: images['emoji_image_100'], id: 100 },
+    { source: ThrowingEmoji.lottie101, image: images['emoji_image_101'], id: 101 },
+    { source: ThrowingEmoji.lottie102, image: images['emoji_image_102'], id: 102 },
+    { source: ThrowingEmoji.lottie103, image: images['emoji_image_103'], id: 103 },
+    { source: ThrowingEmoji.lottie104, image: images['emoji_image_104'], id: 104 },
+    { source: ThrowingEmoji.lottie105, image: images['emoji_image_105'], id: 105 },
+    { source: ThrowingEmoji.lottie106, image: images['emoji_image_106'], id: 106 },
+    { source: ThrowingEmoji.lottie107, image: images['emoji_image_107'], id: 107 },
+    { source: ThrowingEmoji.lottie108, image: images['emoji_image_108'], id: 108 },
+    { source: ThrowingEmoji.lottie109, image: images['emoji_image_109'], id: 109 },
+  ]
 }
