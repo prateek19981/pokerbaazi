@@ -90,12 +90,15 @@ export class SfsConnector {
   joinZoomGameRequest = joinZoomGameRequest
   leaveZoomGameRequest = leaveZoomGameRequest
   getRoomDetails = getRoomDetails
+  _onConnection = null
+  _onConnectionLost = null
+  _handleExtensionResponse = null
 
   initSFS(onConnection?, onConnectionLost?, handleExtensionResponse?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
-    const _onConnection = onConnection || this.getConnection
-    const _onConnectionLost = onConnectionLost || this.onConnectionLost
-    const _handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
+    this._onConnection = onConnection || this.getConnection
+    this._onConnectionLost = onConnectionLost || this.onConnectionLost
+    this._handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
     const config = {
       host: '3.7.76.141',
       port: 8080,
@@ -107,12 +110,13 @@ export class SfsConnector {
     this.sfs = new SFS2X.SmartFox(config)
 
     // Add event listeners
-    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, _onConnection, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, _onConnectionLost, this)
+    // Add event listeners
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
     // this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
     // this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, _handleExtensionResponse, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
 
     // Connect to SFS2X
     this.sfs.connect()
@@ -130,7 +134,13 @@ export class SfsConnector {
   }
 
   removeAllListeners() {
-    this.sfs.removeAllListeners()
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
+    this.sfs.enableLagMonitor(false)
   }
 
   removeEventListeners(eventName, listenerName) {
@@ -173,6 +183,7 @@ export class SfsConnector {
     const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
     this.setSessionId(sessionId)
   }
+
   onPingPong() {
     this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
     console.log('PING PONG')

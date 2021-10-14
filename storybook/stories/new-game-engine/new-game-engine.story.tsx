@@ -266,14 +266,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         parseResponse('lobby.roomDetails', evtParams.params)
     }
   }
-  useEffect(() => {
-    sfsConnector.current = new SfsConnector()
-    sfsConnector.current.initSFS(getConnection, onConnectionLost, handleExtensionResponse)
-    return () => {
-      sfsConnector.current.removeAllListeners()
-      sfsConnector.current.sfs2.removeAllListeners()
-    }
-  }, [])
+
   const getZoomDetails = () => {
     sfsConnector.current.getLobbyDetails(11)
   }
@@ -395,6 +388,26 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       sfsConnector.current.getRoomDetails(roomName)
     }
   }
+
+  const sfs2AllListeners = () => {
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.CONNECTION, onConnection, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, onConnectionLost, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.PING_PONG, onPingPong, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, handleExtensionResponse, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
+    sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
+    sfsConnector.current.sfs2.enableLagMonitor(false)
+  }
+  useEffect(() => {
+    sfsConnector.current = new SfsConnector()
+    sfsConnector.current.initSFS(getConnection, onConnectionLost, handleExtensionResponse)
+    return () => {
+      sfsConnector.current.removeAllListeners()
+      sfs2AllListeners()
+    }
+  }, [])
 
   const leaveGame = () => {
     sfsConnector.current.leaveZoomGameRequest(sfsConnector.current.sfs.lastJoinedRoom)
