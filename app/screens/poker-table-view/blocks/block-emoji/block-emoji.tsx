@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, TouchableOpacity } from 'react-native'
 import { LottieView } from '@components'
-// FIXME: Animation should not depend on modal preset
+
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
@@ -14,8 +14,8 @@ const Emoji = memo(
     const { point, seatId, onPressEmoji } = props
 
     const [emojiSource, setEmojiSource] = useState({
-      lottieSource: Preset.lottie[0].source,
-      stubImage: Preset.lottie[0].image,
+      lottieSource: Preset.lotties[0].source,
+      stubImage: Preset.lotties[0].image,
       selfEmoji: false,
     })
 
@@ -33,9 +33,10 @@ const Emoji = memo(
 
     const setEmojiId = useCallback(
       (id, selfEmoji) => {
+        const lottie = Preset.lotties.find(lottie => lottie.id === id)
         setEmojiSource({
-          lottieSource: Preset.lottie[id]?.source || Preset.lottie[0].source,
-          stubImage: Preset.lottie[id]?.image || Preset.lottie[0].image,
+          lottieSource: lottie?.source || Preset.lotties[0].source,
+          stubImage: lottie?.image || Preset.lotties[0].image,
           selfEmoji,
         })
       },

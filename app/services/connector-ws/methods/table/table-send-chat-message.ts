@@ -1,5 +1,6 @@
 import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
+import { Sentry } from '../../../sentry'
 
 function getMessagePath(voiceMessage, username) {
   if (voiceMessage) {
@@ -71,7 +72,7 @@ async function sendChatMessage(this: TableConnector, chatData) {
     )
     return response.ChatMessageResponse
   } catch (e) {
-    console.log(e)
+    Sentry.log(e)
   }
 }
 

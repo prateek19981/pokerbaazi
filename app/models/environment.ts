@@ -1,4 +1,4 @@
-import { LobbyConnector, LoginConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
+import { LobbyConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
 import { config } from '@config'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
@@ -6,20 +6,12 @@ const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 export class Environment {
 
   reactotron: typeof ReactotronDev
-  loginConnector: LoginConnector
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
 
   constructor() {
     if (__DEV__)
       this.reactotron = new ReactotronDev()
-  }
-
-  getLoginConnector(authToken) {
-    if (!this.loginConnector && authToken) {
-      this.loginConnector = new LoginConnector(config, authToken)
-    }
-    return this.loginConnector
   }
 
   getLobbyConnector(sessionData) {

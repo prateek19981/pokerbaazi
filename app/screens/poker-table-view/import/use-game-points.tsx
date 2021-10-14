@@ -201,6 +201,8 @@ export interface PlayerPoints {
 
   shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean, tableShifting?: boolean) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
+  moveThrowingObject?: (fromSeatIndex: number, toSeatIndex: number, speed:number, onComplete? : (...args) => void) => void,
+  resetThrowingObject?: (seatId: number) => void,
 
   renderTestPoints?: () => JSX.Element,
   renderPerimeterPoints?: () => JSX.Element,
@@ -211,6 +213,8 @@ export interface PlayerPoints {
 
   seatOffset?: Animated.Value,
   seatOpacity?: Animated.Value,
+
+  seats?: AnimatedPoint[],
   playerImages?: AnimatedPoint[],
   playerBadges?: AnimatedPoint[],
   playerSeats?: AnimatedPoint[],
@@ -218,6 +222,7 @@ export interface PlayerPoints {
   playerChips?: AnimatedPoint[],
   playerChatBubbles?: AnimatedPoint[],
   playerChatBubblesDownArrow?: AnimatedPoint[],
+  throwObjects?: AnimatedPoint[],
 
   timing?: AnimatedPoint[],
   winner?: AnimatedPoint[],
@@ -253,6 +258,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const createSeatBoundPositions = () => {
     const seats = []
     const playerImages = []
+    const objects = []
+    const throwObjects = []
     const chips = []
     const playerChips = []
 
@@ -271,13 +278,20 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             seats.forEach((seat, index) => {
               const seatIndex = (seatShift + index) % playerPoints.length
               const seatValue = playerPoints[seatIndex]
+
               seat.x.setValue(points[seatValue].x)
               seat.y.setValue(points[seatValue].y)
+
+              const object = objects[index]
+              object.x.setValue(points[seatValue].x)
+              object.y.setValue(points[seatValue].y)
 
               const chip = chips[index]
               chip.x.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x)
               chip.y.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y)
+
             })
+
             ref.current.timing.forEach((point) => {
               const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
               const seatValue = playerPoints[seatIndex]
@@ -352,6 +366,57 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       }
     }
 
+    const moveThrowingObject = (fromSeatIndex, toSeatIndex, speed = 1, onComplete?) => {
+      const fromSeat = (fromSeatIndex + seatShift) % playerPoints.length
+      const fromSeatValue = playerPoints[fromSeat]
+      const object = objects[fromSeatIndex]
+
+      const toSeat = (toSeatIndex + seatShift) % playerPoints.length
+      const toSeatValue = playerPoints[toSeat]
+
+      const startPoint = points[fromSeatValue]
+      const endPoint = points[toSeatValue]
+
+      const distance = getDistanceBetweenPoints(startPoint.x, startPoint.y, endPoint.x, endPoint.y)
+
+      const duration = (distance / speed)
+
+      if (speed) {
+
+        Animated.parallel([
+          Animated.timing(object.x, {
+            toValue: endPoint.x,
+            duration: duration,
+            useNativeDriver: true,
+            easing: Easing.inOut(Easing.ease),
+          }),
+
+          Animated.timing(object.y, {
+            toValue: endPoint.y,
+            duration: duration,
+            useNativeDriver: true,
+            easing: Easing.inOut(Easing.ease),
+          })
+        ]).start(onComplete)
+
+      } else {
+
+        object.x.setValue(endPoint.x)
+        object.y.setValue(endPoint.y)
+        onComplete && onComplete()
+
+      }
+    }
+
+    const resetThrowingObject = (seatId) => {
+      const seatIndex = (seatId + seatShift) % playerPoints.length
+      const seatValue = playerPoints[seatIndex]
+
+      const object = objects[seatId]
+      object.x.setValue(points[seatValue].x)
+      object.y.setValue(points[seatValue].y)
+    }
+
     // Loop through seat indices
     //
     for (let seatIndex = 0; seatIndex < playerPoints.length; seatIndex++) {
@@ -365,6 +430,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       const seatX = new Animated.Value(points[seatValue].x)
       const seatY = new Animated.Value(points[seatValue].y)
 
+      // Throw object
+      //
+      const emojiX = new Animated.Value(points[seatValue].y)
+      const emojiY = new Animated.Value(points[seatValue].y)
+
       // Move chips
       //
       const chipX = new Animated.Value(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x)
@@ -373,14 +443,22 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       seats.push({ x: seatX, y: seatY })
       playerImages.push({ x: Animated.multiply(seatX, seatRadius), y: Animated.multiply(seatY, seatRadius) })
 
+      objects.push({ x: emojiX, y: emojiY })
+      throwObjects.push({ x: Animated.multiply(emojiX, seatRadius), y: Animated.multiply(emojiY, seatRadius) })
+
       chips.push({ x: chipX, y: chipY })
       playerChips.push({ x: Animated.multiply(chipX, seatRadius), y: Animated.multiply(chipY, seatRadius) })
+
     }
 
     return {
       shiftSeats,
+      moveThrowingObject,
+      resetThrowingObject,
       playerImages,
+      throwObjects,
       playerChips,
+      seats,
     }
   }
 
@@ -511,13 +589,17 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.renderTestPoints = renderTestPoints
   ref.current.renderPerimeterPoints = renderPerimeterPoints
   ref.current.shiftSeats = seatBoundPositions.shiftSeats
+  ref.current.moveThrowingObject = seatBoundPositions.moveThrowingObject
+  ref.current.resetThrowingObject = seatBoundPositions.resetThrowingObject
 
+  ref.current.seats = seatBoundPositions.seats
   ref.current.playerImages = seatBoundPositions.playerImages
   ref.current.playerBadges = seatBoundPositions.playerImages
   ref.current.playerSeats = seatBoundPositions.playerImages
   ref.current.playerCards = seatBoundPositions.playerImages
   ref.current.playerChips = seatBoundPositions.playerChips
   ref.current.playerChatBubbles = seatBoundPositions.playerImages
+  ref.current.throwObjects = seatBoundPositions.throwObjects
 
   ref.current.shiftPoint = floatingPositions.shiftPoint
   ref.current.timing = floatingPositions.timing

@@ -1,17 +1,20 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TextInput } from 'react-native'
+
+import { convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { NotesInput } from './poker-modal-player-notes'
-import { PlayerInfo } from './poker-modal-player-info'
-import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '@translate'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
-import Preset from './poker-modal-player-details.presets'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
-import { convertNumberToCommasKLC } from '@utils'
+
+import { PlayerInfo } from './poker-modal-player-info'
+import { NotesInput } from './poker-modal-player-notes'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import Preset from './poker-modal-player-details.presets'
+
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const colorLiterals = [
   colors.palette.white,
@@ -68,21 +71,23 @@ const modalContentKeys = {
   }
 }
 
-interface PokerModalPlayerDetails {
+interface PokerModalPlayerDetailsProps {
   componentsRef: SharedComponentsRef
 }
 
 interface PokerModalPlayerDetailsRef {
-  show: (seatId: number, gameState) => void,
+  show: (seatId: number, gameState) => void
   hide: () => void
 }
 
-export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref: ForwardedRef<PokerModalPlayerDetailsRef>) => {
+export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetailsProps, ref: ForwardedRef<PokerModalPlayerDetailsRef>) => {
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
-  const emojis = [...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`])
+  const emojis = [...Preset.lotties].sort(
+    (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
+  )
   const [emojiData, setEmojiData] = useState(emojis)
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
@@ -94,7 +99,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const colorRefs = useRef([]).current
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
-  const lottiesRef = useRef([]).current
   const commonModal = useRef(null)
   const { playerUserNotes } = useGameState()
 
@@ -214,19 +218,22 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   }, [])
 
-  const emojiHandler = useCallback(async (emojiId) => {
-    // Not able to access table.c inside for some reason, it shows table.c is undefined/null
-    // table.c.sendEmoji(emojiId)
+  const onEmojiPress = useCallback((emojiId: number) => {
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
-    await store.PokerTables.activeTable.c.sendEmoji(emojiId)
+    store.PokerTables.activeTable.c.sendEmoji(emojiId)
+  }, [store.PokerTables.activeTable])
 
+  const onThrowingObjectPress = useCallback((objectId: number) => {
+    hide()
+    const userSeatId = currGameState.current.state.userSeatId
+    store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)
   }, [store.PokerTables.activeTable])
 
   const setData = (userInfo, isOpponent, isAnonymous = false) => {
-    const { userId, username, level, avatarId, location, device, stake } = userInfo || { }
-    const { isTourney, gameBigBlind } = currGameState.current.state
-    const _stake = convertNumberToCommasKLC(stake, false, true, false)
+    const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
+    const { isTourney, gameBigBlind, userSeated } = currGameState.current.state
+    const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
     playerInfoModalRef.current.setPlayerInfoData({
@@ -238,8 +245,10 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       avatarId,
       isOpponent,
       isAnonymous,
-      stake: _stake,
-      stakeInBB
+      stake,
+      stakeInBB,
+      stakeInKLC,
+      throwingObjectsEnabled: !userSeated
     })
     currentUserId.current = userId
     notesInputModalRef.current.setUserName(username)
@@ -259,7 +268,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
-      setEmojiData([...Preset.lottie].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
+      setEmojiData([...Preset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
     setData(userInfo, seatId !== userSeatId, gameAnonymous)
@@ -293,28 +302,29 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <>
-      <PlayerInfo
-        ref={playerInfoModalRef}
-        hideModal={hide}
-        editPlayerNotes={editPlayerNotes}
-        colorLiterals={colorLiterals}
-        onPressColorTag={onColorTagPress}
-        emojiHandler={emojiHandler}
-        emojiData={emojiData}
-        playerNoteTextRef={playerNoteTextRef}
-        colorRefs={colorRefs}
-        lottiesRef={lottiesRef}
-        onInfoIconPress={onInfoIconPress}
-      />
-      <NotesInput
-        ref={notesInputModalRef}
-        showPlayerInfo={showPlayerInfo}
-        setPlayerNote={setPlayerNote}
-        playerNotesHandler={onSavePlayerNotePress}
-        playerNoteRef={playerNoteRef}
-      />
-      <PokerModalCommon ref={commonModal} />
-    </>
+      <>
+        <PlayerInfo
+          ref={playerInfoModalRef}
+          hideModal={hide}
+          editPlayerNotes={editPlayerNotes}
+          colorLiterals={colorLiterals}
+          onPressColorTag={onColorTagPress}
+          onEmojiPress={onEmojiPress}
+          onThrowingObjectPress={onThrowingObjectPress}
+          emojiData={emojiData}
+          playerNoteTextRef={playerNoteTextRef}
+          colorRefs={colorRefs}
+          onInfoIconPress={onInfoIconPress}
+          throwingObjects={Preset.throwingObjects}
+        />
+        <NotesInput
+          ref={notesInputModalRef}
+          showPlayerInfo={showPlayerInfo}
+          setPlayerNote={setPlayerNote}
+          playerNotesHandler={onSavePlayerNotePress}
+          playerNoteRef={playerNoteRef}
+        />
+        <PokerModalCommon ref={commonModal} />
+      </>
   )
 })

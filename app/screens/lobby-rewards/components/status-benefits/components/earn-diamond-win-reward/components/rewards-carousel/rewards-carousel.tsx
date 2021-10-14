@@ -45,7 +45,7 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
         .then(() => {})
         .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
-      console.log("Error", err)
+      Sentry.log("Error", err)
     })
   }).current
 

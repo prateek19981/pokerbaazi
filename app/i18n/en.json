@@ -479,7 +479,8 @@
     "noShowdown": "No Showdown",
     "handsPlayed": "Hands Played",
     "statsOnlyForCurrentSeatedPlayers": "Stats only for current seated players",
-    "noStatsAvailable": "No Stats Available"
+    "noStatsAvailable": "No Stats Available",
+    "freeTrial": "*1 Month Free Trial"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",

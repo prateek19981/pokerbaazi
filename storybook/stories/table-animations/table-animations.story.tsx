@@ -14,7 +14,8 @@ import {
   BlockWinner,
   BlockBountyChips,
   BlockHandStrengthMeter,
-  handStrengthDetails
+  handStrengthDetails,
+  BlockThrowObjects,
 } from '../../../app/screens/poker-table-view/blocks'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 import { UseCase } from '../../views'
@@ -25,21 +26,69 @@ import { BlockPlayer } from '../../../app/screens/poker-table-view/blocks/block-
 import { styles } from './table-animations.styles'
 
 const cards = [
-  'AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', '10S', 'JS', 'QS', 'KS',
-  'AH', '2H', '3H', '4H', '5H', '6H', '7H', '8H', '9H', '10H', 'JH', 'QH', 'KH',
-  'AC', '2C', '3C', '4C', '5C', '6C', '7C', '8C', '9C', '10C', 'JC', 'QC', 'KC',
-  'AD', '2D', '3D', '4D', '5D', '6D', '7D', '8D', '9D', '10D', 'JD', 'QD', 'KD',
+  'AS',
+  '2S',
+  '3S',
+  '4S',
+  '5S',
+  '6S',
+  '7S',
+  '8S',
+  '9S',
+  '10S',
+  'JS',
+  'QS',
+  'KS',
+  'AH',
+  '2H',
+  '3H',
+  '4H',
+  '5H',
+  '6H',
+  '7H',
+  '8H',
+  '9H',
+  '10H',
+  'JH',
+  'QH',
+  'KH',
+  'AC',
+  '2C',
+  '3C',
+  '4C',
+  '5C',
+  '6C',
+  '7C',
+  '8C',
+  '9C',
+  '10C',
+  'JC',
+  'QC',
+  'KC',
+  'AD',
+  '2D',
+  '3D',
+  '4D',
+  '5D',
+  '6D',
+  '7D',
+  '8D',
+  '9D',
+  '10D',
+  'JD',
+  'QD',
+  'KD',
 ]
 
 const userInfo = {
-  "avatarId": 1,
-  "cards": ["CB", "CB"],
-  "level": "SOLDIER",
-  "seatId": 1,
-  "stake": 28.46,
-  "state": "waitingForBlinds",
-  "userId": 1631253,
-  "username": "user871",
+  avatarId: 1,
+  cards: ['CB', 'CB'],
+  level: 'SOLDIER',
+  seatId: 1,
+  stake: 28.46,
+  state: 'waitingForBlinds',
+  userId: 1631253,
+  username: 'user871',
 }
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -52,18 +101,19 @@ const randomUnique = (prev, min, max) => {
 }
 const numberOfSeats = 8
 const numberOfCards = 5
-const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
-  const number = randomUnique(prev, 0, numberOfSeats - 1)
-  prev.push(number)
-  return prev
-}, [])
+const seatIds = Array(numberOfSeats)
+  .fill(0)
+  .reduce((prev) => {
+    const number = randomUnique(prev, 0, numberOfSeats - 1)
+    prev.push(number)
+    return prev
+  }, [])
 
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: seatId }, { seatId }))
 
 // const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'disconnectedTime', 'waitingForBlinds', 'sitOut', 'Reserved', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
-
   const chipRef = useRef(null)
   const spinnerRef = useRef(null)
   const playerRef = useRef(null)
@@ -74,20 +124,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const chatBubbleRef = useRef(null)
   const bountyChipsRef = useRef(null)
   const handStrengthMeter = useRef(null)
+  const blockThrowObjectsRef = useRef(null)
 
   const blocksCommonValues = useRef({
     values: {
       isTourney: false,
       currentUserSeated: false,
       isAnonymousTable: false,
-      seatsTaken: []
+      seatsTaken: [],
     },
     animatedValues: {
       isTourney: new Animated.Value(0),
       opacity: new Animated.Value(0),
       currentUserSeated: new Animated.Value(0),
-      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
-    }
+      seatsTaken: new Array(8).fill(0).map((_) => new Animated.Value(0)),
+    },
   }).current
 
   const [ready, setReady] = useState(false)
@@ -96,14 +147,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const winnerRefs = useRef(null)
 
   const winnerShow = (time, isWinTheButton = false) => {
-    winnerRefs.current.show(
-      time,
-      [
-        { seatId: 1, winnerProfit: 100, isWinTheButton: isWinTheButton },
-        { seatId: 2, winnerProfit: 200, isWinTheButton: isWinTheButton },
-        { seatId: 4, winnerProfit: 400, isWinTheButton: isWinTheButton },
-      ]
-    )
+    winnerRefs.current.show(time, [
+      { seatId: 1, winnerProfit: 100, isWinTheButton: isWinTheButton },
+      { seatId: 2, winnerProfit: 200, isWinTheButton: isWinTheButton },
+      { seatId: 4, winnerProfit: 400, isWinTheButton: isWinTheButton },
+    ])
   }
   const winnerHide = (time) => {
     winnerRefs.current.hide(time)
@@ -157,38 +205,51 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const chipsBet = (time, multiplier = 1) => {
-    chipRef.current && chipRef.current.betChips(time, [{
-      seatId: 0,
-      amount: 5 * multiplier,
-    }, {
-      seatId: 1,
-      amount: 50 * multiplier,
-    }, {
-      seatId: 2,
-      amount: 100 * multiplier,
-    }, {
-      seatId: 3,
-      amount: 1000 * multiplier,
-    }, {
-      seatId: 4,
-      amount: 10000 * multiplier,
-    }, {
-      seatId: 5,
-      amount: 100000 * multiplier,
-    }, {
-      seatId: 6,
-      amount: 100000 * multiplier,
-    }, {
-      seatId: 7,
-      amount: 100000 * multiplier,
-    }])
+    chipRef.current &&
+      chipRef.current.betChips(time, [
+        {
+          seatId: 0,
+          amount: 5 * multiplier,
+        },
+        {
+          seatId: 1,
+          amount: 50 * multiplier,
+        },
+        {
+          seatId: 2,
+          amount: 100 * multiplier,
+        },
+        {
+          seatId: 3,
+          amount: 1000 * multiplier,
+        },
+        {
+          seatId: 4,
+          amount: 10000 * multiplier,
+        },
+        {
+          seatId: 5,
+          amount: 100000 * multiplier,
+        },
+        {
+          seatId: 6,
+          amount: 100000 * multiplier,
+        },
+        {
+          seatId: 7,
+          amount: 100000 * multiplier,
+        },
+      ])
   }
 
   const chipsWin = (time) => {
-    chipRef.current.winChips(time, seatIds.map(seatId => ({
-      seatId,
-      amount: 100
-    })),)
+    chipRef.current.winChips(
+      time,
+      seatIds.map((seatId) => ({
+        seatId,
+        amount: 100,
+      })),
+    )
   }
 
   const onPlayerPress = (user) => {
@@ -196,21 +257,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const bountyChips = () => {
-    bountyChipsRef.current && bountyChipsRef.current.show([
-      { showBounty: true, bountyAmount: '88.88K', seatId: 0 },
-      { showBounty: true, bountyAmount: '88.88K', seatId: 1 },
-      { showBounty: true, bountyAmount: 3000, seatId: 2 },
-      { showBounty: true, bountyAmount: 4000, seatId: 3 },
-      { showBounty: true, bountyAmount: 5000, seatId: 4 },
-      { showBounty: true, bountyAmount: 6000, seatId: 5 },
-      { showBounty: true, bountyAmount: 5000, seatId: 6 },
-      { showBounty: true, bountyAmount: 6000, seatId: 7 },
-    ])
+    bountyChipsRef.current &&
+      bountyChipsRef.current.show([
+        { showBounty: true, bountyAmount: '88.88K', seatId: 0 },
+        { showBounty: true, bountyAmount: '88.88K', seatId: 1 },
+        { showBounty: true, bountyAmount: 3000, seatId: 2 },
+        { showBounty: true, bountyAmount: 4000, seatId: 3 },
+        { showBounty: true, bountyAmount: 5000, seatId: 4 },
+        { showBounty: true, bountyAmount: 6000, seatId: 5 },
+        { showBounty: true, bountyAmount: 5000, seatId: 6 },
+        { showBounty: true, bountyAmount: 6000, seatId: 7 },
+      ])
   }
 
   useEffect(() => {
     if (!ready) {
-
       points.initialize(numberOfSeats, numberOfCards, 500)
       points.shiftSeats(0, 0)
       points.shiftPoint(0, points.timing[0])
@@ -233,24 +294,35 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         // }])
         // cardsBetRef.current.open(1250, cardsArr.slice(0, 5))
       }, 0)
-
     }
   }, [points, ready])
 
   const TableBlocks = () => {
     return (
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
-        <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage
+          style={styles.TableBackground}
+          source={assets.Desk['classic']}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
         <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
         <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
         <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
         <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
-        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
+        <BlockPlayer
+          ref={playerRef}
+          points={points}
+          onPress={onPlayerPress}
+          duration={DURATION_BLOCKS}
+          blocksCommonValues={blocksCommonValues}
+        />
         <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
         <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} />
         <BlockChatBubble ref={chatBubbleRef} points={points} />
         <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
         <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} />
+        <BlockThrowObjects ref={blockThrowObjectsRef} duration={DURATION_BLOCKS} points={points} />
         {/* {points && points.renderTestPoints()} */}
         {/* {points && points.renderPerimeterPoints()} */}
       </CustomImageBackground>
@@ -272,7 +344,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'50%'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, users)}
+            onPress={() => dealCardsRef.current.dealCards((numberOfSeats * numberOfCards * 75) / 2, users)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -289,10 +361,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             title={'Open Cards'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => {
-              dealCardsRef.current.openCards(0, users.map((user, i) => ({
-                ...user,
-                cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
-              })))
+              dealCardsRef.current.openCards(
+                0,
+                users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
+                })),
+              )
             }}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -300,20 +375,32 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'50%'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => dealCardsRef.current.openCards(150, users.map((user, i) => ({
-              ...user,
-              cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
-            })), 0)}
+            onPress={() =>
+              dealCardsRef.current.openCards(
+                150,
+                users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
+                })),
+                0,
+              )
+            }
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'null'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => dealCardsRef.current.openCards(null, users.map((user, i) => ({
-              ...user,
-              cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
-            })), 0)}
+            onPress={() =>
+              dealCardsRef.current.openCards(
+                null,
+                users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
+                })),
+                0,
+              )
+            }
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -322,16 +409,20 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           title="Highlight"
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
-          onPress={() => dealCardsRef.current.highlightCards(0, [{
-            seatId: 3,
-            userCards: ['3S', '4S'],
-            userWinCards: ['3S', '4S'],
-          },
-          {
-            seatId: 1,
-            userCards: ['3S', '4S'],
-            userWinCards: ['3S', '4S'],
-          }])}
+          onPress={() =>
+            dealCardsRef.current.highlightCards(0, [
+              {
+                seatId: 3,
+                userCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
+              },
+              {
+                seatId: 1,
+                userCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
+              },
+            ])
+          }
           containerStyle={styles.ButtonContainer}
         />
         <View style={styles.Column}>
@@ -382,7 +473,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Show'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => { dealCardsRef.current.showPercentage({ 0: '0', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60', }, 0) }}
+            onPress={() => {
+              dealCardsRef.current.showPercentage(
+                { 0: '0', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' },
+                0,
+              )
+            }}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -390,14 +486,24 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'50%'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => dealCardsRef.current.showPercentage({ 0: '50', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' }, 37) }
+            onPress={() =>
+              dealCardsRef.current.showPercentage(
+                { 0: '50', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' },
+                37,
+              )
+            }
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'null'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => dealCardsRef.current.showPercentage({ 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7' }, null)}
+            onPress={() =>
+              dealCardsRef.current.showPercentage(
+                { 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7' },
+                null,
+              )
+            }
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -442,18 +548,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           />
         </View>
         <View style={styles.Column}>
-          {
-            handStrengthDetails.map((handStrength, index) => {
-              return (<Button
+          {handStrengthDetails.map((handStrength, index) => {
+            return (
+              <Button
                 key={`hand-strength-${index + 1}`}
                 title={`${index + 1}`}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 onPress={() => handStrengthMeter.current.update(handStrength.rank)}
                 containerStyle={styles.ButtonContainer}
-              />)
-            })
-          }
+              />
+            )
+          })}
         </View>
       </UseCase>
     )
@@ -490,7 +596,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             title="Turn"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => { cardsBetRef.current.open(0, cards.slice(0, 4)) }}
+            onPress={() => {
+              cardsBetRef.current.open(0, cards.slice(0, 4))
+            }}
             containerStyle={styles.ButtonContainer}
           />
           <Button
@@ -828,7 +936,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-        </View><View style={styles.Column}>
+        </View>
+        <View style={styles.Column}>
           <Button
             title="none"
             onPress={() => onToggleStatus(0, 'none')}
@@ -876,9 +985,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <Button
           title="balance"
-          onPress={() => playerBadgeRef.current.balance([
-            { seatId: seatIds[1], balance: 100 }
-          ])}
+          onPress={() => playerBadgeRef.current.balance([{ seatId: seatIds[1], balance: 100 }])}
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           containerStyle={styles.ButtonContainer}
@@ -898,18 +1005,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return (
       <UseCase text="Should spin seats">
         <View style={styles.Column}>
-          {
-            new Array(numberOfSeats - 1).fill(0).map((v, i) =>
-              <Button
-                key={`shift-${i}`}
-                title={`${i + 1}`}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.SpinButton}
-                onPress={() => points.shiftSeats(i + 1, 500)}
-                containerStyle={styles.ButtonContainer}
-              />
-            )
-          }
+          {new Array(numberOfSeats - 1).fill(0).map((v, i) => (
+            <Button
+              key={`shift-${i}`}
+              title={`${i + 1}`}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.SpinButton}
+              onPress={() => points.shiftSeats(i + 1, 500)}
+              containerStyle={styles.ButtonContainer}
+            />
+          ))}
         </View>
         {/* <View style={styles.Column}> */}
         {/*  { */}
@@ -1031,7 +1136,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const BetChipsUseCase = () => {
     return (
-
       <UseCase text={'Should play bet chips animation'}>
         <View style={styles.Column}>
           <Button
@@ -1106,12 +1210,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           title="Update stacks"
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
-          onPress={() => chipRef.current.updatePotsAmounts(0,
-            {
+          onPress={() =>
+            chipRef.current.updatePotsAmounts(0, {
               pots: new Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
-              potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000))
-            }
-          )}
+              potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+            })
+          }
           containerStyle={styles.ButtonContainer}
         />
         <Button
@@ -1159,18 +1263,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return (
       <UseCase text={'Should play spinner animation'}>
         <View style={styles.Column}>
-          {
-            new Array(numberOfSeats).fill(0).map((v, i) =>
-              <Button
-                key={`spin-${i}`}
-                title={`${i}`}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.SpinButton}
-                onPress={() => spinner(0, i)}
-                containerStyle={styles.ButtonContainer}
-              />
-            )
-          }
+          {users.map((_, i) => (
+            <Button
+              key={`spin-${i}`}
+              title={`${i}`}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.SpinButton}
+              onPress={() => spinner(0, i)}
+              containerStyle={styles.ButtonContainer}
+            />
+          ))}
         </View>
         <View style={styles.Column}>
           <Button
@@ -1202,7 +1304,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           onPress={() => spinnerAbort()}
           containerStyle={styles.ButtonContainer}
         />
-
       </UseCase>
     )
   }
@@ -1248,18 +1349,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return (
       <UseCase text="Should show chat bubble">
         <View style={styles.Column}>
-          {
-            new Array(numberOfSeats).fill(0).map((v, i) =>
-              <Button
-                key={`shift-${i}`}
-                title={`${i}`}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.SpinButton}
-                onPress={() => chatBubbleRef.current.show(i, 'Hello')}
-                containerStyle={styles.ButtonContainer}
-              />
-            )
-          }
+          {users.map((_, i) => (
+            <Button
+              key={`shift-${i}`}
+              title={`${i}`}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.SpinButton}
+              onPress={() => chatBubbleRef.current.show(i, 'Hello')}
+              containerStyle={styles.ButtonContainer}
+            />
+          ))}
         </View>
       </UseCase>
     )
@@ -1304,26 +1403,53 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     )
   }
 
-  return ready && (
-    <View style={styles.Container}>
-      <TableBlocks/>
-      <View style={styles.Buttons}>
-        <ScrollView>
-          <DealCardsUseCase/>
-          <SeatsSpinUseCase/>
-          <BetChipsUseCase/>
-          <WinningPercentageUseCase/>
-          <HandStrengthUseCase/>
-          <TableCardsUseCase/>
-          <PlayerUseCase/>
-          <WinnerAnimationUseCase/>
-          <WinTheButtonAnimationUseCase/>
-          <SpinnerUseCase/>
-          <DealerUseCase/>
-          <ChatBubbleUseCase/>
-          <UpdateCommonValuesUseCase/>
-        </ScrollView>
+  const ThrowEmojiUseCase = () => {
+    return (
+      <UseCase text="Should throw emoji from one player to another">
+        {users.map((_, row) => (
+          <View style={styles.Column} key={`throw-${row}`}>
+            {users.map((_, col) =>
+              row === col ? null : (
+                <Button
+                  key={`throw-${row}-${col}`}
+                  title={`${row}-${col}`}
+                  titleStyle={styles.TableButtonTitle}
+                  buttonStyle={styles.SpinButton}
+                  onPress={() => blockThrowObjectsRef.current?.show(row, col, 1)}
+                  containerStyle={styles.ButtonContainer}
+                  disabled={row === col}
+                />
+              ),
+            )}
+          </View>
+        ))}
+      </UseCase>
+    )
+  }
+
+  return (
+    ready && (
+      <View style={styles.Container}>
+        <TableBlocks />
+        <View style={styles.Buttons}>
+          <ScrollView>
+            <DealCardsUseCase />
+            <SeatsSpinUseCase />
+            <BetChipsUseCase />
+            <WinningPercentageUseCase />
+            <HandStrengthUseCase />
+            <TableCardsUseCase />
+            <PlayerUseCase />
+            <WinnerAnimationUseCase />
+            <WinTheButtonAnimationUseCase />
+            <SpinnerUseCase />
+            <DealerUseCase />
+            <ChatBubbleUseCase />
+            <UpdateCommonValuesUseCase />
+            <ThrowEmojiUseCase />
+          </ScrollView>
+        </View>
       </View>
-    </View>
+    )
   )
 })

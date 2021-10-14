@@ -46,7 +46,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
    * Will show error for given key thrown by API call
    * */
 
-  const setPageToInititalNum = () => {
+  const setPageToInitialNum = () => {
     if (pageNum !== TRANS_INITIAL_PAGE_NUM) {
       setPageNum(TRANS_INITIAL_PAGE_NUM)
     }
@@ -54,7 +54,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
 
   useEffect(() => {
     if (activeTab === 'Transactions') {
-      setPageToInititalNum()
+      setPageToInitialNum()
       ;(async () => {
         setIsLoading(true)
         await fetchReferralTransaction(
@@ -70,7 +70,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
   useEffect(() => {
     if (isLoading) return
     if (pageRefresh) {
-      setPageToInititalNum()
+      setPageToInitialNum()
       updateTransactionSelectedFilter({})
       ;(async () => {
         await fetchReferralTransaction(
@@ -180,7 +180,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     return TRANSACTION_FILTERS.map((filter) => filter.label)
   }
 
-  const renderItem = (item, index) => {
+  const renderItem = ({ item }) => {
     if (item.section === 'topBanner') {
       return <InviteBanner />
     } else if (item.section === 'tabs') {
@@ -226,7 +226,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
       stickyHeaderIndices={[1]}
       refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
       getItemLayout={getItemLayout}
-      renderItem={({ item, index }) => renderItem(item, index)}
+      renderItem={renderItem}
       keyExtractor={(item, index) => String(index)}
       contentContainerStyle={styles.FlatListContainer}
       onEndReached={onEndReached}

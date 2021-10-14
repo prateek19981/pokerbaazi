@@ -6,8 +6,8 @@ export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
     flex: 1,
-    // justifyContent: 'space-between',
   },
+
   PlayerIconStyle: {
     position: 'absolute',
     zIndex: 3,
@@ -300,7 +300,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grey42,
     borderRadius: 4,
     margin: Device.horizontalScale(5),
-    height: Device.verticalScale(102),
   } as ViewStyle,
 
   NotesPlaceholder: {
@@ -310,7 +309,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginHorizontal: Device.horizontalScale(10),
     marginVertical: Device.verticalScale(5),
-    minHeight: Device.verticalScale(92)
+    minHeight: Device.verticalScale(50)
   } as TextStyle,
 
   ColorContainer: {
@@ -353,6 +352,11 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
   } as TextStyle,
 
+  ThrowingObjectsContainer: {
+    backgroundColor: colors.palette.black1C,
+    height: Device.verticalScale(219),
+  } as ViewStyle,
+
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
     height: 219,
@@ -388,9 +392,23 @@ export const styles = StyleSheet.create({
     right: 0,
   } as ViewStyle,
 
+  FreeTrialText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.grey9A,
+    paddingHorizontal: Device.horizontalScale(10),
+    marginBottom: Device.verticalScale(5)
+  } as TextStyle,
+
+  ThrowObjectIcon: {
+    height: Device.horizontalScale(50),
+    width: Device.horizontalScale(50),
+    marginVertical: Device.verticalScale(5),
+    marginHorizontal: Device.horizontalScale(5)
+  } as ImageStyle,
+
   LottieIcon: {
-    height: 72,
-    width: 72,
+    height: Device.horizontalScale(72),
+    width: Device.horizontalScale(72)
   } as ImageStyle,
 
   NotesInputContainer: {

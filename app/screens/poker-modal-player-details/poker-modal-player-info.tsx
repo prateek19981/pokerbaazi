@@ -8,8 +8,7 @@ import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { Sentry } from '@services'
 import { config } from '@config'
-
-const ITEM_HEIGHT = 72
+import { translate } from '@translate'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -18,10 +17,11 @@ interface PlayerInfoProps {
   colorLiterals: any
   onPressColorTag: any
   colorRefs: any
-  lottiesRef: any
-  emojiHandler: any
+  onEmojiPress: any
+  onThrowingObjectPress: any
   onInfoIconPress: any
   emojiData: any
+  throwingObjects: any[]
 }
 
 interface PlayerInfoData {
@@ -31,8 +31,10 @@ interface PlayerInfoData {
   avatarId: number,
   isOpponent: boolean,
   isAnonymous: boolean,
+  throwingObjectsEnabled: boolean,
   device: string
   stake: string | number
+  stakeInKLC: string|number
   stakeInBB: string
 }
 
@@ -82,6 +84,47 @@ const tournamentStats = [
 
 const tabs = ['Game Stats', 'Tournament Stats']
 
+interface ProgressBarProps { }
+
+interface ProgressBarRef {
+  updateShowDownProgress: (data) => void
+}
+
+const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<ProgressBarRef>) => {
+  const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
+  const progressWidth = Device.horizontalScale(270)
+  const updateShowDownProgress = useRef((data) => {
+    const isData = Object.keys(data).length !== 0
+    setProgress({
+      wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
+      wonShowDownProgress: isData ? data.wsd * (data.wtsd / 100) * progressWidth / 100 : 0
+    })
+  }).current
+
+  useImperativeHandle(ref, () => ({ updateShowDownProgress }))
+
+  return (
+    <View>
+      <RNProgress.Bar
+        progress={progress.wentToShowDownProgress}
+        color={colors.palette.yellow42}
+        borderColor={colors.palette.black}
+        unfilledColor={colors.palette.black}
+        width={progressWidth}
+        height={7}
+      />
+      <View style={styles.OverlappedProgressView}>
+        <RNProgress.Bar
+          progress={1}
+          color={colors.palette.blueE3}
+          width={progress.wonShowDownProgress}
+          height={5}
+        />
+      </View>
+    </View>
+  )
+}))
+
 export const PlayerInfo = memo(
   forwardRef((props: PlayerInfoProps, ref: ForwardedRef <PlayerInfoRef>) => {
     const {
@@ -91,15 +134,17 @@ export const PlayerInfo = memo(
       colorRefs,
       playerNoteTextRef,
       editPlayerNotes,
-      lottiesRef,
-      emojiHandler,
+      onEmojiPress,
       emojiData,
-      onInfoIconPress
+      throwingObjects,
+      onInfoIconPress,
+      onThrowingObjectPress
     } = props
 
     const playerInfoModalRef = useRef(null)
     const avatarRef = useRef(null)
     const lottiesViewRef = useRef(null)
+    const throwingObjectsRef = useRef(null)
     const opponentViewRef = useRef(null)
     const editAvatarRef = useRef(null)
     const userNameRef = useRef(null)
@@ -122,10 +167,11 @@ export const PlayerInfo = memo(
       userLocationRef.current.setNativeProps({ text: location })
     }).current
 
-    const setIsOpponent = useRef((isOpponent: boolean, isAnonymous: boolean) => {
+    const setIsOpponent = useRef((isOpponent: boolean, isAnonymous: boolean, throwingObjectsEnabled: boolean) => {
       opponentViewRef.current && opponentViewRef.current.setNativeProps({ display: (isOpponent && !isAnonymous) ? 'flex' : 'none' })
       editAvatarRef.current && editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
       lottiesViewRef.current && lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
+      throwingObjectsRef.current && throwingObjectsRef.current.setNativeProps({ display: (isOpponent && throwingObjectsEnabled) ? 'flex' : 'none' })
     }).current
 
     const statsData = useMemo(() => statsInfo.map((item, index) => {
@@ -204,7 +250,7 @@ export const PlayerInfo = memo(
       userNameRef.current.setNativeProps({ text: infoData.username })
 
       // Setting whether the user is opponent and anonymous or not
-      setIsOpponent(infoData.isOpponent, infoData.isAnonymous)
+      setIsOpponent(infoData.isOpponent, infoData.isAnonymous, infoData.throwingObjectsEnabled)
 
       // Setting user level
       userLevelRef.current.setNativeProps({ text: '' }) // ?? Why always empty
@@ -220,7 +266,7 @@ export const PlayerInfo = memo(
       avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId))
 
       // Setting user stake
-      stakeRef.current.setNativeProps({ text: `₹${infoData.stake}` })
+      stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
       stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
     }).current
@@ -241,7 +287,7 @@ export const PlayerInfo = memo(
 
     useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStatisticsData }))
 
-    const colorTag = () => (
+    const ColorTags = () => (
       <View style={styles.ColorContainer}>
         {colorLiterals.map((colour, index) => (
           <TouchableOpacity
@@ -266,19 +312,33 @@ export const PlayerInfo = memo(
       </View>
     )
 
-    const renderItem = ({ item, index }) => {
+    const renderThrowingObjectItem = ({ item }) => {
       return (
-        <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => { emojiHandler(item.id) }}>
-          <CustomImage ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
+        <TouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
+          <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
         </TouchableOpacity>
-      ) }
+      )
+    }
 
-    const renderOpponent = () => (
-      <View ref={opponentViewRef}>
-        <View style={styles.NotesHeader}>
-          <Text style={styles.UserDetailText}>Player Notes</Text>
+    const ThrowingObjects = () => {
+      return (
+        <View ref={throwingObjectsRef}>
+          <FlatList
+            horizontal={true}
+            data={throwingObjects}
+            renderItem={renderThrowingObjectItem}
+            keyExtractor={item => `${item.id}`}
+            showsHorizontalScrollIndicator={false}
+          />
+          <Text style={styles.FreeTrialText}>{translate('pokerTable.freeTrial')}</Text>
         </View>
+      )
+    }
+
+    const OpponentDetails = () => (
+      <View ref={opponentViewRef}>
         <View style={styles.NotesContainer}>
+          <ThrowingObjects/>
           <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
             <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
               <TextInput
@@ -294,27 +354,33 @@ export const PlayerInfo = memo(
               />
             </TouchableOpacity>
           </ScrollView>
-          {colorTag()}
+          <ColorTags/>
           <Text style={styles.StaticText}>You can color tag this player</Text>
         </View>
       </View>
     )
 
-    const getItemLayout = (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    }
-    const renderLotties = () =>
-      (<FlatList
-        ref={lottiesViewRef}
-        data={emojiData}
-        numColumns={4}
-        renderItem={renderItem}
-        keyExtractor={item => item.id.toString()}
-        maxToRenderPerBatch={8}
-        style={styles.LottieContainer}
-        getItemLayout={getItemLayout}
-      />
+    const renderItem = ({ item }) => {
+      return (
+      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
+        <CustomImage style={styles.LottieIcon} source={item.image} />
+      </TouchableOpacity>
       )
+    }
+
+    const Emojis = () => {
+      return (
+        <FlatList
+          ref={lottiesViewRef}
+          data={emojiData}
+          numColumns={4}
+          renderItem={renderItem}
+          keyExtractor={item => `${item.id}`}
+          maxToRenderPerBatch={8}
+          style={styles.LottieContainer}
+        />
+      )
+    }
 
     const showDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
@@ -418,51 +484,10 @@ export const PlayerInfo = memo(
               )
             })}
           </View>
-          {renderOpponent()}
-          {renderLotties()}
+          <OpponentDetails/>
+          <Emojis/>
         </View>
       </SwipeModal>
     )
   }),
 )
-
-interface ProgressBarProps { }
-
-interface ProgressBarRef {
-  updateShowDownProgress: (data) => void
-}
-
-const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<ProgressBarRef>) => {
-  const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
-  const progressWidth = Device.horizontalScale(270)
-  const updateShowDownProgress = useRef((data) => {
-    const isData = Object.keys(data).length !== 0
-    setProgress({
-      wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
-      wonShowDownProgress: isData ? data.wsd * (data.wtsd / 100) * progressWidth / 100 : 0
-    })
-  }).current
-
-  useImperativeHandle(ref, () => ({ updateShowDownProgress }))
-
-  return (
-    <View>
-      <RNProgress.Bar
-        progress={progress.wentToShowDownProgress}
-        color={colors.palette.yellow42}
-        borderColor={colors.palette.black}
-        unfilledColor={colors.palette.black}
-        width={progressWidth}
-        height={7}
-      />
-      <View style={styles.OverlappedProgressView}>
-        <RNProgress.Bar
-          progress={1}
-          color={colors.palette.blueE3}
-          width={progress.wonShowDownProgress}
-          height={5}
-        />
-      </View>
-    </View>
-  )
-}))

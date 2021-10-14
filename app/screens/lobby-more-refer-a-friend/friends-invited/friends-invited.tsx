@@ -1,27 +1,16 @@
 import React, { useEffect, useRef, useState, FunctionComponent, memo, useCallback } from 'react'
-import {
-  ActivityIndicator,
-  Animated,
-  Easing,
-  FlatList,
-  RefreshControl,
-  Share,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
-import { styles } from './friends-invited.styles'
-import moment from 'moment'
-import StageIndicators from './components/stage-indicators/stage-indicators'
-import StageLevels from './components/stage-levels/stage-levels'
-import { FriendsInvitedProps } from './friends-invited.props'
+import { Sentry } from '@services'
+
 import {
   FRIENDS_INITIAL_PAGE_NUM,
   FRIENDS_INVITED_FILTERS,
@@ -29,10 +18,15 @@ import {
   FRIENDS_INVITED_LIMIT,
   FRIENDS_INVITED_NUDGE_MESSAGE,
 } from '@constants'
+
+import StageIndicators from './components/stage-indicators/stage-indicators'
+import StageLevels from './components/stage-levels/stage-levels'
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import FilterButtons from '../components/filter-buttons/filter-buttons'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
+import { FriendsInvitedProps } from './friends-invited.props'
+import { styles } from './friends-invited.styles'
 
 const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
@@ -51,13 +45,9 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   const data = [...headerComponentData, ...referList]
   const [pageNum, setPageNum] = useState(FRIENDS_INITIAL_PAGE_NUM)
   const { referralCode } = store.ReferralStore
-  const {
-    tabChange,
-    activeTab,
-    setActiveTab,
-  } = props
+  const { tabChange, activeTab, setActiveTab } = props
 
-  const setPageToInititalNum = () => {
+  const setPageToInitialNum = () => {
     if (pageNum !== FRIENDS_INITIAL_PAGE_NUM) {
       setPageNum(FRIENDS_INITIAL_PAGE_NUM)
     }
@@ -65,7 +55,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
 
   useEffect(() => {
     if (activeTab === 'Friends') {
-      setPageToInititalNum()
+      setPageToInitialNum()
       ;(async () => {
         setIsLoading(true)
         await fetchReferralList(
@@ -81,7 +71,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   useEffect(() => {
     if (isLoading) return
     if (pageRefresh) {
-      setPageToInititalNum()
+      setPageToInitialNum()
       updateFriendsSelectedFilter({})
       ;(async () => {
         await fetchReferralList(
@@ -111,7 +101,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
           .replace('__REFERRER__', referrerName),
       })
     } catch (error) {
-      console.log(error)
+      Sentry.log(error)
     }
   }
 
@@ -171,6 +161,10 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   }
 
   const RenderItem = ({ item }) => {
+
+    const [isExpended, setIsExpended] = useState(false)
+    const animatedValue = useRef(new Animated.Value(0)).current
+
     if (item.section === 'topBanner') {
       return <InviteBanner />
     } else if (item.section === 'tabs') {
@@ -196,9 +190,6 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
     } else if (item.section === 'emptyList') {
       return <EmptyListComponent />
     } else {
-      const [isExpended, setIsExpended] = useState(false)
-      const animatedValue = useRef(new Animated.Value(0)).current
-
       const toggleArrow = () => {
         setIsExpended(!isExpended)
       }

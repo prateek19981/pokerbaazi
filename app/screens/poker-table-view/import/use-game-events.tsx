@@ -765,6 +765,18 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
     }
 
+    else if (event === 'table-throw-objects-show') {
+      blocks.throwObjects.current && blocks.throwObjects.current.show(params.fromSeatId, params.toSeatId, params.objectId)
+    }
+
+    else if (event === 'table-throw-objects-hide') {
+      blocks.throwObjects.current && blocks.throwObjects.current.hide(params.seatId)
+    }
+
+    else if (event === 'table-throw-objects-message') {
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `${params.message}` }, { translate: false })
+    }
+
   }, [table, gameState])
 
   return {

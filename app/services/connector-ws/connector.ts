@@ -5,8 +5,6 @@ import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
 import { Device, hash } from '@utils'
 
-import loginAuthenticate from './methods/login/login-authenticate'
-
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
@@ -83,6 +81,7 @@ import tableGetFinalTable from './methods/table/table-get-final-table'
 import tableDealMakingButton from './methods/table/table-get-deal-making'
 import tableDealMakingAction from './methods/table/table-deal-making-action'
 import tableGetPromotionalMessage from './methods/table/table-get-promotional-message'
+import tableThrowObject from './methods/table/table-throw-object'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -462,11 +461,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       const headers = ''
       const request = { url: url || 'EmptyResponseAction', method, headers }
       const response = { body: body || {}, status, headers }
-      try {
-        console.tron.apiResponse(request, response, duration)
-      } catch (error) {
-        console.log(`Reactotron Error : ${method}-${url} : ${error}`)
-      }
+      console.tron.apiResponse(request, response, duration)
     }
   }
 
@@ -479,35 +474,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   //     try {
   //       console.tron.apiResponse(request, response, duration)
   //     } catch (error) {
-  //       console.log(`Reactotron Error : ${method}-${url} : ${error}`)
   //     }
   //   }
   // }
 
   public abstract getTag(): string
-
-}
-
-export class LoginConnector extends BaseConnector {
-  public getTag(): string {
-    return 'LoginConnector'
-  }
-
-  authenticate = loginAuthenticate.requestMethod
-
-  private readonly _authToken: string
-
-  constructor(config, authToken: string) {
-    super(config)
-    this._authToken = authToken
-  }
-
-  connect(): SocketClient {
-    const config = this.getConfig()
-    const params = { query: { cookie: 'authToken=' + this._authToken } }
-    const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    return this.socketOpen(url, params)
-  }
 
 }
 
@@ -592,6 +563,7 @@ export class TableConnector extends BaseConnector {
   reserveSeat = tableReserveSeat.requestMethod
   sendChatMessage = tableSendChatMessage.requestMethod
   sendEmoji = tableSendEmoji.requestMethod
+  throwObject = tableThrowObject.requestMethod
   setUserAdvanceAction = tableSetUserAdvanceAction.requestMethod
   setWaitForBigBlindState = tableSetWaitForBigBlindState.requestMethod
   topUpUserChips = tableTopUpUserChips.requestMethod
@@ -692,7 +664,8 @@ export class TableConnector extends BaseConnector {
       'ThemeEngineResponse': tableGetFinalTable,
       'DealResponse': tableDealMakingButton,
       'DealProcessResponse': tableDealMakingAction,
-      'PromotionalMessageResponse': tableGetPromotionalMessage
+      'PromotionalMessageResponse': tableGetPromotionalMessage,
+      'ThrowObjectResponse': tableThrowObject
     }
   }
 
