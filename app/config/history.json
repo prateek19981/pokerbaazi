@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-10-14T07:30:07.305Z",
+    "version": "2.0.552+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-10-14T07:14:54.688Z",
     "version": "2.0.551+staging-test.soft",
     "changes": [
@@ -17,13 +24,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.550.apk"
-  },
-  {
-    "time": "2021-10-12T10:03:28.732Z",
-    "version": "2.0.547+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
   },
   {
     "time": "2021-10-05T05:15:48.094Z",
