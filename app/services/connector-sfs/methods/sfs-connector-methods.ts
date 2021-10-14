@@ -24,6 +24,7 @@ export const LOBBY_DETAILS = 'lobby.lobby_details'
 export const ZOOM_JOIN_GAME = 'zoomlobby.join_game'
 export const ZOOM_LEAVE_GAME = 'zoomgame.leave_game'
 export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
+export const GAME_HAND_HISTORY = 'game.hand_history'
 
 /** Auto responses from server **/
 

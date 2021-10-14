@@ -9,6 +9,7 @@ import { CHATING_REQUEST } from '../../../app/services/connector-sfs/methods/sfs
 import { styles } from './new-game-engine.styles'
 import { Device } from '@utils'
 import { useCallback } from 'react'
+import { useMemo } from 'react'
 
 const ACTIONS_ID = {
   3: 'Check',
@@ -18,23 +19,21 @@ const ACTIONS_ID = {
 
 storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const sfsConnector = useRef(null)
-  const [responseData, setRespData] = useState([])
   const [zoom, setZoomList] = useState([])
   const [cashList, setCashList] = useState([])
   const [showTable, setShowTable] = useState(false)
   const [reservedSeat, setReservedSeat] = useState(null)
   const [seatInfo, setSeatInfo] = useState(null)
-  const [takeSeat, setTakeSeat] = useState(null)
   const [userName, setUserName] = useState(null)
 
   // TABLE STATES
-  const [raisedAmount, setRaisedAmount] = useState('')
   const [showButtons, setShowButtons] = useState(false)
   const [showRaiseButtons, setShowRaiseButtons] = useState(false)
   const [buyInPopup, showBuyInPopup] = useState(reservedSeat ? true : false)
   const [seatId, setSeatId] = useState(reservedSeat?.reserveTimer ? reservedSeat?.seatId : null)
   const [IsSeated, setIsSeated] = useState(null)
   const [checkUserTurn, setCheckUserTurn] = useState(null)
+  const [raisedAmount, setRaisedAmount] = useState('')
   const [potValue, setPotValue] = useState(null)
   const [seats, setTotalSeats] = useState(1)
   const [advancePlayerAction, setAdvancePlayerAction] = useState(null)
@@ -94,8 +93,6 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
           updatedResp[response[i].seatId] = response[i]
         }
         setSeatInfo(updatedResp)
-      } else if (eventName === 'takeSeat') {
-        setTakeSeat(parsedResult)
       } else if (eventName === 'seat') {
         setIsSeated(parsedResult)
       } else if (eventName === 'lastUserTurnDetails') {
@@ -386,8 +383,10 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     console.log('not joining', err)
   }
 
-  const onJoinRoom = (roomName, seats, joinRoom = true) => {
-    setTotalSeats(seats)
+  const onJoinRoom = (roomName, numOfSeats, joinRoom = true) => {
+    if (seats !== numOfSeats) {
+      setTotalSeats(numOfSeats)
+    }
     connectToOtherServer()
     if (joinRoom) {
       sfsConnector.current.sfs2.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
@@ -410,7 +409,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   const TableRenderer = useCallback(() => {
     const [buyInAmount, setBuyInAmount] = useState(reservedSeat?.minBuyin?.toString() || '')
     const [initialTimerValue, setInitialTimerValue] = useState(null)
-    // const [timer, setTimer] = useState(initialTimerValue)
+    // const [timer, setTimer] = useState(null)
 
     if (!showTable) {
       return null
@@ -420,21 +419,23 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     //   setTimer(initialTimerValue)
     // }, [initialTimerValue])
 
+    // useEffect(() => {
+    //   if (checkUserTurn?.turnTime && checkUserTurn?.turnTime !== initialTimerValue) {
+    //     setInitialTimerValue(checkUserTurn?.turnTime)
+    //   }
+    // }, [checkUserTurn])
+
+    // useEffect(() => {
+    //   if (timer) {
+    //     setTimeout(() => setTimer((v) => v - 1), 1000)
+    //   }
+    // }, [timer])
+
     useEffect(() => {
       if (checkCurrentUser(checkUserTurn?.whoseTurn) && selectedAdvanceAction) {
         callUserAction(selectedAdvanceAction)
       }
     }, [checkCurrentUser])
-
-    useEffect(() => {
-      if (checkUserTurn?.turnTime !== initialTimerValue) {
-        setInitialTimerValue(checkUserTurn?.turnTime)
-      }
-    }, [checkUserTurn])
-
-    // useEffect(() => {
-    //   timer > 0 && setTimeout(() => setTimer(timer - 1), 1000)
-    // }, [timer])
 
     const handleChangeBuyInAmount = (value) => {
       if (!isNaN(+value) && value <= reservedSeat?.maxBuyin) {
@@ -460,31 +461,41 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         )
       }
     }
-    const renderButton = (title, cb) => {
+    const getValue = (value) => {
+      return value && Array.isArray ? '[' + value.map((item) => item).join(',') + ']' : null
+    }
+    const renderButton = (title, cb, value?) => {
       return (
         <TouchableOpacity onPress={() => cb()}>
           <Text
             style={[
               styles.TableButton,
-              { color: selectedAdvanceAction && ACTIONS_ID[selectedAdvanceAction] === title ? 'blue' : 'black' },
+              {
+                color: selectedAdvanceAction && ACTIONS_ID[selectedAdvanceAction] === title ? 'blue' : 'black',
+                borderColor: selectedAdvanceAction && ACTIONS_ID[selectedAdvanceAction] === title ? 'blue' : 'black',
+              },
             ]}
           >
-            {title}
+            {title} {getValue(value)}
           </Text>
         </TouchableOpacity>
       )
     }
     const hideRaiseButtons = () => {
       setShowRaiseButtons(false)
+      setShowButtons(true)
     }
     const handleRaisedValue = () => {
-      // Handle Raise value
-      setShowRaiseButtons(false)
-      setShowButtons(true)
+      if (raisedAmount && raisedAmount >= checkUserTurn?.userTurnOptions?.[5][0]) {
+        // Handle Raise value
+        setShowRaiseButtons(false)
+        setShowButtons(true)
+      }
     }
     const handleShowRaiseButtons = () => {
       setShowRaiseButtons(true)
       setShowButtons(false)
+      setRaisedAmount(checkUserTurn?.userTurnOptions?.[5][0].toString())
     }
     const handleReserveSeat = (seatId) => {
       setSeatId(seatId)
@@ -500,8 +511,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         new SFS2X.ExtensionRequest(CONSTANTS.RESERVE_SEAT_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom),
       )
     }
-    const changeRaisedAmount = (value) => {
-      if (value) {
+    const changeRaisedAmount = (value, upperValue) => {
+      if (!value || value <= upperValue) {
         setRaisedAmount(value)
       }
     }
@@ -534,28 +545,29 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     const isEven = (seat) => {
       return seat % 2 === 0
     }
-    const renderSeats = (totalSeats) => {
-      if (!totalSeats) {
+    const renderSeats = useMemo(() => {
+      if (!seats) {
         return null
       }
-      const seats = []
-      let sittings = Math.floor(totalSeats / 2) - (isEven(totalSeats) ? 1 : 0)
-      if (totalSeats >= 1) {
-        seats.push(renderAddUserButton(1))
+      const totall = []
+      let sittings = Math.floor(seats / 2) - (isEven(seats) ? 1 : 0)
+      if (seats >= 1) {
+        totall.push(renderAddUserButton(1))
       }
       for (let i = 1; i <= sittings * 2; i += 2) {
-        seats.push(
+        totall.push(
           <View style={styles.Row}>
             {renderAddUserButton(i + 1)}
             {renderAddUserButton(i + 2)}
           </View>,
         )
       }
-      if (totalSeats >= 2 && isEven(totalSeats)) {
-        seats.push(renderAddUserButton(totalSeats))
+      if (seats >= 2 && isEven(seats)) {
+        totall.push(renderAddUserButton(seats))
       }
-      return seats
-    }
+      return totall
+    }, [])
+
     const callUserAction = (id, potValue?) => {
       setSelectedAdvanceAction(null)
 
@@ -570,7 +582,11 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       )
     }
     const handleAdvanceActions = (actionId) => {
-      setSelectedAdvanceAction(actionId)
+      if (selectedAdvanceAction === actionId) {
+        setSelectedAdvanceAction(null)
+      } else {
+        setSelectedAdvanceAction(actionId)
+      }
     }
     const quitTable = () => {
       setShowQuitTable(false)
@@ -608,10 +624,9 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     }
     const handHistory = () => {
       const data = new SFS2X.SFSObject()
-      const params = JSON.stringify({})
-      data.putUtfString('data', params)
+      // data.putUtfString('data', params)
       sfsConnector.current.sfs2.send(
-        new SFS2X.ExtensionRequest(CONSTANTS.GAME_HAND_HISTORY, data, sfsConnector.current.sfs2.lastJoinedRoom),
+        new SFS2X.ExtensionRequest(CONSTANTS.GAME_HAND_HISTORY, null, sfsConnector.current.sfs2.lastJoinedRoom),
       )
     }
     const userStats = () => {
@@ -624,18 +639,18 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     }
     const handStrength = () => {
       const data = new SFS2X.SFSObject()
-      const params = JSON.stringify({})
-      data.putUtfString('data', params)
+      // const params = JSON.stringify(null)
+      // data.putUtfString('data', params)
       sfsConnector.current.sfs2.send(
-        new SFS2X.ExtensionRequest(CONSTANTS.HAND_STRENGTH_REQUEST, data, sfsConnector.current.sfs2.lastJoinedRoom),
+        new SFS2X.ExtensionRequest(CONSTANTS.HAND_STRENGTH_REQUEST, null, sfsConnector.current.sfs2.lastJoinedRoom),
       )
     }
 
     return (
       <ScrollView style={styles.TableContainer}>
         <>
-          {/* {console.log('timer', timer && checkCurrentUser(checkUserTurn?.whoseTurn))} */}
-          {/* {timer && checkCurrentUser(checkUserTurn?.whoseTurn) ? (
+          {/* {console.log('timer', timer)}
+          {timer && checkCurrentUser(checkUserTurn?.whoseTurn) ? (
             <View style={styles.Timer}>
               <Text>{timer}</Text>
             </View>
@@ -658,7 +673,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
             </>
           )}
 
-          <View style={styles.Center}>{renderSeats(seats)}</View>
+          {seats && <View style={styles.Center}>{renderSeats}</View>}
+
           {buyInPopup && reservedSeat?.reserveTimer ? (
             <View style={styles.Center}>
               <TextInput
@@ -682,7 +698,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
               <TextInput
                 placeholder="Enter Amount"
                 value={raisedAmount}
-                onChangeText={changeRaisedAmount}
+                onChangeText={(value) => changeRaisedAmount(value, checkUserTurn?.userTurnOptions?.[5][1])}
                 maxLength={5}
                 keyboardType="numeric"
                 style={styles.RaisedAmountInput}
@@ -698,16 +714,20 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
             </View>
           </>
         ) : null}
+
         {showButtons && checkCurrentUser(checkUserTurn?.whoseTurn) ? (
           <View style={styles.Flex}>
             <>
-              {checkUserTurn?.userTurnOptions?.hasOwnProperty(4) && renderButton('Call', () => callUserAction(4))}
+              {checkUserTurn?.userTurnOptions?.hasOwnProperty(4) &&
+                renderButton('Call', () => callUserAction(4), checkUserTurn?.userTurnOptions?.[4])}
               {renderButton('Fold', () => callUserAction(7))}
               {checkUserTurn?.userTurnOptions?.hasOwnProperty(3) && renderButton('Check', () => callUserAction(3))}
-              {checkUserTurn?.userTurnOptions?.hasOwnProperty(5) && renderButton('Raise', handleShowRaiseButtons)}
+              {checkUserTurn?.userTurnOptions?.hasOwnProperty(5) &&
+                renderButton('Raise', handleShowRaiseButtons, checkUserTurn?.userTurnOptions?.[5])}
             </>
           </View>
         ) : null}
+        
         <View style={styles.Flex}>
           {advancePlayerAction?.userTurnOptions?.hasOwnProperty(3) && !checkCurrentUser(checkUserTurn?.whoseTurn)
             ? renderButton('Check', () => handleAdvanceActions(3))
