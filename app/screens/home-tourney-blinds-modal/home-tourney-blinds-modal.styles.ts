@@ -96,4 +96,12 @@ export const styles = StyleSheet.create({
     height: 250,
   } as ViewStyle,
 
+  H45: {
+    height: 45
+  },
+
+  H55: {
+    height: 55
+  }
+
 })

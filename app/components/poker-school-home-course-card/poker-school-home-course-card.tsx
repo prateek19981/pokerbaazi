@@ -1,5 +1,6 @@
 import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
+
 import { colors, Icon } from '@theme'
 import { PokerSchoolHomeCourseCardProps } from './poker-school-home-course-card.props'
 import { styles } from './poker-school-home-course-card.style'
@@ -16,12 +17,13 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
     thumbnailSource,
   } = props
 
+  const quizCountText = <Text style={styles.QuizCount}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
+
   return (
-    <TouchableOpacity style={styles.MH} onPress={onPress} activeOpacity={0.6}>
-      <View style={styles.Container}>
-        <View style={styles.FD}>
+    <TouchableOpacity style={styles.Container} onPress={onPress} activeOpacity={0.6}>
+      <View style={styles.InnerContainer}>
+        <View style={styles.ProficiencyContainer}>
           <Text style={styles.ProficiencyTag}>{proficiency}</Text>
-          <View style={styles.FX} />
         </View>
         <Text numberOfLines={2} style={styles.Title}>{title}</Text>
         <View style={styles.QuizCountContainer}>
@@ -29,7 +31,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
             size={12}
             color={colors.palette.grey41}
           />
-          <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} | {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
+          <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount !== 0 && quizCountText}</Text>
         </View>
         <View style={styles.LanguageContainer}>
           <Icon name='languages'

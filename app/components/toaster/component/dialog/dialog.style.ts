@@ -82,5 +82,27 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 16
-  } as TextStyle
+  } as TextStyle,
+
+  MessageListContainer: {
+    width: '100%',
+    maxHeight: Device.verticalScale(300)
+  } as ViewStyle,
+
+  ListItemWrapper: {
+    marginBottom: 15
+  } as ViewStyle,
+
+  ListItemDescriptionText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC,
+    fontSize: 14
+  } as TextStyle,
+
+  ListItemLabelText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.greyB3,
+    fontSize: 12,
+    marginBottom: 3
+  } as TextStyle,
 })

@@ -8,7 +8,7 @@ import {
   CustomSafeAreaView,
   LoadProgress,
   ScreenHeader,
-  FilterButtonsMultple,
+  FilterButtonsMultiple,
   PokerSchoolPromotionalCard,
   PokerSchoolLessonCard,
   GenericErrorLottie,
@@ -46,7 +46,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
 
   const lessonNavigationHandler = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList, 'chapter')
-    navigation.navigate('PokerSchoolVideoPlayer', { id: lessonId })
+    navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolFreeLessons', id: lessonId })
   }
 
   const listEmptyComponent = () => (
@@ -62,14 +62,14 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'All Free Lessons'}
+        title={translate(`pokerSchoolStatic.allFreeLessons`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
       {isLoading
         ? <LoadProgress />
         : filteredFreeLessonsData.length ? <>
-          <FilterButtonsMultple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView style={styles.ScrollContainer}>
             {filteredFreeLessonsData.map((item) => {
               return (
@@ -82,8 +82,8 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 />
               )
             })}
-            {homeScreenBanners.length
-              ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
+            {/* {homeScreenBanners.length */}
+            {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
           </ScrollView>
         </> : <View style={styles.EmptyStateMessage}>
           {listEmptyComponent()}

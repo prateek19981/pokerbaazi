@@ -42,6 +42,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
         thumbnail,
         order
       } = response.data[0]
+
       const transformedVideoAndQuiz = response.data[0].videoAndQuiz.map(videoQuiz => {
         if (videoQuiz.type === 'video') {
           const videoId = videoQuiz.url.split('v=')[1]
@@ -59,7 +60,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
         order,
         videoAndQuiz: transformedVideoAndQuiz
       }
-      transformedVideoAndQuiz.forEach(videoQuiz => {
+      transformedVideoAndQuiz.filter(item => item?.questionCount !== 0).forEach(videoQuiz => {
         if (videoQuiz.type === 'video') {
           responseObj.videos.push(videoQuiz)
         } else {

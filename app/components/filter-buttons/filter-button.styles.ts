@@ -72,4 +72,8 @@ export const styles = StyleSheet.create({
   ScrollViewContainer: {
     flexDirection: 'row',
   } as ViewStyle,
+
+  spacing: {
+    width: 25
+  }
 })

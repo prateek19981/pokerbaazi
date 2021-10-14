@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { Text, ScrollView, TouchableOpacity, TextInput, View } from 'react-native'
 import { SfsConnector } from '../../../app/services/connector-sfs'
 import { storiesOf } from '@storybook/react-native'
@@ -8,8 +8,6 @@ import * as SFS2X from 'sfs2x-api'
 import { CHATING_REQUEST } from '../../../app/services/connector-sfs/methods/sfs-connector-methods'
 import { styles } from './new-game-engine.styles'
 import { Device } from '@utils'
-import { useCallback } from 'react'
-import { useMemo } from 'react'
 
 const ACTIONS_ID = {
   3: 'Check',
@@ -29,7 +27,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   // TABLE STATES
   const [showButtons, setShowButtons] = useState(false)
   const [showRaiseButtons, setShowRaiseButtons] = useState(false)
-  const [buyInPopup, showBuyInPopup] = useState(reservedSeat ? true : false)
+  const [buyInPopup, showBuyInPopup] = useState(!!reservedSeat)
   const [seatId, setSeatId] = useState(reservedSeat?.reserveTimer ? reservedSeat?.seatId : null)
   const [IsSeated, setIsSeated] = useState(null)
   const [checkUserTurn, setCheckUserTurn] = useState(null)
@@ -88,7 +86,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         setReservedSeat(parsedResult)
       } else if (eventName === 'seatInfo') {
         const response = parsedResult.seatResponseDataList
-        let updatedResp = {}
+        const updatedResp = {}
         for (let i = 0; i < response.length; i++) {
           updatedResp[response[i].seatId] = response[i]
         }
@@ -550,7 +548,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         return null
       }
       const totall = []
-      let sittings = Math.floor(seats / 2) - (isEven(seats) ? 1 : 0)
+      const sittings = Math.floor(seats / 2) - (isEven(seats) ? 1 : 0)
       if (seats >= 1) {
         totall.push(renderAddUserButton(1))
       }
@@ -727,7 +725,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
             </>
           </View>
         ) : null}
-        
+
         <View style={styles.Flex}>
           {advancePlayerAction?.userTurnOptions?.hasOwnProperty(3) && !checkCurrentUser(checkUserTurn?.whoseTurn)
             ? renderButton('Check', () => handleAdvanceActions(3))

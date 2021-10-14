@@ -22,7 +22,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const getStatusText = () => {
-      return isPLO ? 'Max' : 'All in'
+      return isPLO() ? 'Max' : 'All in'
     }
 
     const gameState = useGameState(table?.roomId)

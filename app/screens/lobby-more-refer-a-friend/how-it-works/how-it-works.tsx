@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { RefreshControl, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './how-it-works.styles'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
@@ -9,37 +9,28 @@ import { translate } from '@translate'
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../..//navigation/lobby-more-refer-a-friend-navigator'
 import { HowItWorksProps } from './how-it-works.props'
+import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 
 const HowItWorks: React.FunctionComponent<HowItWorksProps> = (props) => {
-  const {
-    activeTab,
-    isRefreshing,
-    onShare,
-    isRAFLoader,
-    setIsRAFLoader,
-    setActiveTab,
-    onRefresh,
-  } = props
   const store = useStores()
+  const { referralCode } = store.ReferralStore
+
+  if (referralCode?.rafStatus !== 'active') {
+    return <NotEligibleForInvite />
+  }
+
+  const { activeTab, setActiveTab } = props
   const referFriendBanner = store?.AppConfigStore?.referFriendBannerHowItWorks
   const IMAGE_ASPECT_RATIO =
     (referFriendBanner?.width || Device.screenWidth) / (referFriendBanner?.height || Device.screenWidth / 0.68)
   const IMAGE_WIDTH = Device.screenWidth < HIW_IMAGE_MAX_WIDTH ? Device.screenWidth : HIW_IMAGE_MAX_WIDTH
   const IMAGE_HEIGHT = IMAGE_WIDTH / IMAGE_ASPECT_RATIO
+
   return (
-    <ScrollView
-      stickyHeaderIndices={[1]}
-      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
-    >
-      <InviteBanner onShare={onShare} />
+    <ScrollView stickyHeaderIndices={[1]}>
+      <InviteBanner />
       <View>
-        <ReferralTopNavigator
-          {...props}
-          setActiveTab={tab => setActiveTab(tab)}
-          activeTab={activeTab}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
-        />
+        <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
       </View>
       <View style={styles.HowItWorksContainer}>
         {referFriendBanner?.imageUri ? (

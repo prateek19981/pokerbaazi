@@ -14,13 +14,17 @@ export const styles = StyleSheet.create({
   ContentContainer: {
     flex: 0.8,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
   } as ViewStyle,
 
-  Image: {
+  BottomTileThumbnail: {
     height: 70,
     width: 70
+  } as ViewStyle,
+
+  Image: {
+    width: '100%',
+    height: '100%'
   } as ImageStyle,
 
   Title: {
@@ -31,25 +35,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 18
   } as TextStyle,
 
-  SubTitle: {
-    fontFamily: fonts.regular,
-    fontWeight: '400',
-    fontSize: 14,
-    lineHeight: 17
-  } as TextStyle,
-
-  ArrowIcon: {
-    transform: [{ rotate: '-180deg' }]
-  } as ImageStyle,
-
-  BottomTileThumbnail: {
-    height: 70,
-    width: 70
-  } as ViewStyle,
-
   BottomTileTextContainer: {
     flex: 1,
-    paddingHorizontal: 18
+    marginLeft: 18,
   } as ViewStyle,
 
   BottomTileTitle: {
@@ -61,4 +49,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16
   } as TextStyle,
+
+  ArrowIcon: {
+    transform: [{ rotate: '-180deg' }]
+  } as ImageStyle,
 })

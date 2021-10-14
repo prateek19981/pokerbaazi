@@ -97,7 +97,7 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
@@ -222,11 +222,11 @@ export const CashierPaymentStatus = observer(() => {
                   <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
                     <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
                   </TouchableOpacity>
-                  <View style={{ flexDirection: 'row', marginTop: 15 }}>
-                    <TouchableOpacity onPress={goToFaq} style={[styles.LobbyButton, styles.FullFlex]}>
+                  <View style={styles.InnerContainer}>
+                    <TouchableOpacity onPress={goToFaq} style={styles.FaqButton}>
                       <Text style={styles.LobbyButtonText}>View FAQs</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={[styles.LobbyButton, styles.LeftSpace, styles.FullFlex]}>
+                    <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={styles.PaymentStatusButton}>
                       <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Chat with us' : 'Cashier'}</Text>
                     </TouchableOpacity>
                   </View>

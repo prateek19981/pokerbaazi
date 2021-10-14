@@ -7,11 +7,12 @@ import { Device } from '@utils'
 
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
 import { styles } from './custom-youtube-iframe.styles'
+import { LogBox } from 'react-native'
 
 export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   const webViewConfig : WebViewProps = {
     renderToHardwareTextureAndroid: true,
-    androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
+    androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none'
   }
 
   const { onChangeStateCustom, onVideoProgress, ...rest } = props
@@ -30,7 +31,13 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   useEffect(() => {
-    removeVideoProgressListener()
+    LogBox.ignoreLogs([
+      'Did not receive response to shouldStartLoad in time, defaulting to YES'
+    ])
+
+    if (props.videoId) {
+      removeVideoProgressListener()
+    }
   }, [props.videoId])
 
   const onStateChange = async (state) => {

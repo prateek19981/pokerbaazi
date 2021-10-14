@@ -19,13 +19,13 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const navigation = useNavigation()
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={{ height: 55 }} onPress={() => navigation.goBack()}>
+    <TouchableOpacity style={styles.H55} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
     </TouchableOpacity>
   )
 
   const getCenterComponent = () => (
-    <View style={{ height: 45 }}>
+    <View style={styles.H45}>
       <Text style={styles.TitleText}>Blind Structure</Text>
     </View>
   )

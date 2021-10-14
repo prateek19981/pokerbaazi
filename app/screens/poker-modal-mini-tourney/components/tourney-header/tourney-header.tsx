@@ -73,7 +73,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
       </View>
       <View style={styles.ContentContainer}>
         <View style={styles.ContentHeader} />
-        <View style={{ flex: 1 }}>
+        <View style={styles.Flex}>
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>

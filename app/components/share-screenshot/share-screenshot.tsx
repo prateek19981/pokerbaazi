@@ -63,9 +63,8 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
           photos: [{ imageUrl: shareOptions.current.url, userGenerated: true }],
         })
       }
-    }).catch(err => {
+    }).catch(() => {
       Alert.alert('Facebook app is not installed')
-      err && console.log(err)
     })
   }).current
 

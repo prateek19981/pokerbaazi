@@ -1,1 +1,1 @@
-export * from './filter-buttons-multple'
+export * from './filter-buttons-multiple'

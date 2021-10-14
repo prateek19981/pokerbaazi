@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { DrawerHandHistoryTopNavigator } from '../../navigation/drawer-hand-history-navigator'
+import { styles } from './drawer-hand-history.style'
 
 const screenId = 'Drawer.HandHistory'
 
@@ -27,7 +28,7 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = obse
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.Flex}>
       <ScreenHeader
         title={'Hand History'}
         rightComponent={

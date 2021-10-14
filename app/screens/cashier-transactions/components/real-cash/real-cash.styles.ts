@@ -7,6 +7,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10
   } as ViewStyle,
 
+  Flex: {
+    flex: 1
+  },
+  
   Row: {
     flexDirection: 'row',
   } as ViewStyle,

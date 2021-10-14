@@ -4,13 +4,13 @@ import { colors } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   LottieWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 200
+    height: 200,
   },
   SubTitle: {
     fontSize: 14,
@@ -29,5 +29,34 @@ export const styles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 10,
     color: colors.palette.whiteAD,
-  }
+  },
+  SendEvent: {
+    textAlign: 'right',
+  },
+  Loader: {
+    marginLeft: 10,
+    marginRight: 10,
+  },
+  UpdateText: {
+    textAlign: 'right',
+  },
+  ConvertText: {
+    textAlign: 'right',
+  },
+  FetchLocationText: {
+    textAlign: 'right',
+  },
+  AlignRight: {
+    textAlign: 'right',
+  },
+  Row: {
+    flexDirection: 'row',
+  },
+  Indicator: {
+    marginLeft: 10,
+    marginRight: 10,
+  },
+  MR20: {
+    marginRight: 20,
+  },
 })

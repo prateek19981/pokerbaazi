@@ -24,7 +24,6 @@ export const Keychain = {
       return await KeychainService.getGenericPassword(options)
     } catch (err) {
       return err
-      // console.log(err)
     }
   },
 

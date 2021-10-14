@@ -66,7 +66,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
           <Text style={styles.RightText}>{moment(item.date).format('MMM D, yyyy hh:mmA')}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={{ }}>
+          <View>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
             <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={!(isPending && item.isFraud)} style={styles.StatusContainer} onPress={onPendingPress}>
               <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>

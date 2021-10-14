@@ -65,6 +65,7 @@ export interface PlayerProps {
     containerRef: { current: View | null },
     noteIndicatorRef: { current: View | null },
     blackoutRef: { current: View | null }
+    fireRimRef: { current: CustomImageRef | null }
   }
 }
 

@@ -93,6 +93,8 @@ export const API_PATH = {
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
   REDEEM_GIFT_CARD: '/user/voucher/redeem',
   FANTASY_GAME_LOGIN: '/user/bb-pb-auth',
+  USER_SIGNIN_CREDS: '/oauth/user/signin/creds',
+  RETRIEVE_STATES_LIST: '/state',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',
@@ -121,6 +123,8 @@ export const API_PATH = {
   SCHOOL_HOME_SCREEN: '/homepage',
   SCHOOL_FREE_LESSONS: '/freevideos',
   SCHOOL_FEEDS_DETAILS: '/feeds',
+  RETRIEVE_VIDEO_RATING: '/getuserfeedback',
+  POST_VIDEO_RATING: '/postuserfeedback',
 }
 
 // Axios config

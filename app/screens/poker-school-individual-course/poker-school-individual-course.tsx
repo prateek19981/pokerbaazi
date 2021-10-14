@@ -37,7 +37,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const navigation = useNavigation()
   const store = useStores()
   const { homeScreenBanners } = store.PokerSchoolStore.Home
-  const courseId = route.params.courseId
+  const courseId = route.params?.courseId
 
   const [isLoading, setIsLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
@@ -84,7 +84,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   const watchNowHandler = async() => {
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
-    navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id })
+    navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
 
   return (
@@ -92,7 +92,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'Courses'}
+        title={translate(`pokerSchoolStatic.courses`)}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {
@@ -102,7 +102,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
-                <View style={styles.BlankView} />
               </View>
               <Text numberOfLines={2}
                 lineBreakMode={'tail'}
@@ -140,7 +139,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               </View>
               <Button
                 onPress={() => watchNowHandler()}
-                title={'WATCH NOW'}
+                title={translate(`pokerSchoolStatic.watchNow`)}
                 icon={<Icon name={'play'} color={colors.palette.blue28} style={styles.PlayIcon} />}
                 type={'outline'}
                 titleStyle={styles.ButtonTitle}
@@ -169,8 +168,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   </View>
                   : null
               }
-              {homeScreenBanners.length
-                ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
+              {/* {homeScreenBanners.length */}
+              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
             </ScrollView>
           </View> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

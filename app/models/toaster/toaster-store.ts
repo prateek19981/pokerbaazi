@@ -34,11 +34,19 @@ interface SnackbarData {
   dynamicValues?: any
 }
 
+interface DialogMessageItem {
+  label: string,
+  description: string,
+  labelStyle?: any,
+  descriptionStyle?: any
+}
+
 interface DialogData {
   id: string,
   status: string,
   header: string,
-  message: string,
+  message?: string,
+  messageList?: DialogMessageItem[],
   note?: string,
   buttons?: any,
   style?: any,
@@ -80,7 +88,7 @@ const ToasterStore = types
       self.snackbars = self.snackbars.filter(s => s.id !== id)
     }
 
-    const addDialog = (header: string, message: string, status: string, note: string, buttons, style) => {
+    const addDialog = (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style) => {
       const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
       if (alreadyExistIndex === -1) {
         const id = generateID()
@@ -112,7 +120,7 @@ const ToasterStore = types
     }
 
     const showDialog = (data: DialogData, option: DialogOptions = {}) => {
-      let { header, message, status, note, buttons, style = {}, dynamicValues = {} } = data || {}
+      let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList } = data || {}
       const { translate = true, priority = '' } = option || {}
       const stack = self.rootStore.NavigationState?.state?.routeNames
       if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -128,6 +136,8 @@ const ToasterStore = types
         const messageText = updateDynamicValues(message, dynamicValues['message'])
         const noteText = updateDynamicValues(note, dynamicValues['note'])
         addDialog(headerText, messageText, status, noteText, buttons, style)
+      } else if (messageList) {
+        addDialog(header, messageList, status, note, buttons, style)
       }
     }
 

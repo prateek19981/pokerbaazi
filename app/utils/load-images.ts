@@ -7,10 +7,8 @@ const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 const getSplashImage = () => {
   if (Device.isFree) {
     return getSource(require('../screens/app-starter/assets/splash-screen-free.jpg'))
-
   } else if (Device.isSchool) {
     return getSource(require('../screens/app-starter/assets/splash-screen-school.jpg'))
-
   }
   return getSource(require('../screens/app-starter/assets/splash-screen.jpg'))
 }
@@ -75,6 +73,7 @@ export const images = {
   'image_star': getSource(require('../screens/home-tourney-details/assets/star.png')),
   'image_tables': getSource(require('../screens/home-tourney-details/assets/tables.png')),
   'image_user': getSource(require('../screens/home-tourney-details/assets/user.png')),
+  'light_bulb': getSource(require('../screens/home-tourney-details/assets/light-bulb.png')),
   'image_bug': getSource(require('../screens/lobby-drawer/assets/bug.png')),
   'image_bounty_won': getSource(require('../screens/poker-modal-winner/assets/bounty-won-image.png')),
   'image_bounty_ko': getSource(require('../screens/poker-modal-winner/assets/bounty-knocked-out-image.png')),
@@ -83,6 +82,7 @@ export const images = {
   'image_checkbox_icon': getSource(require('../screens/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-modal-buy-in/assets/chips.png')),
   'image_stats': getSource(require('../screens/poker-modal-stats/assets/stats.png')),
+  'image_stats_outer_ring': getSource(require('../screens/poker-modal-stats/assets/outer-ring.png')),
   'image_checkbox': getSource(require('../screens/poker-modal-menu/assets/checkbox.png')),
   'image_user_level': getSource(require('../screens/poker-modal-menu/assets/user-level.png')),
   'image_color_tick_game_table': getSource(require('../screens/poker-modal-player-details/assets/color-tick-game-table.png')),
@@ -397,11 +397,11 @@ export const images = {
   'image_cash_games_blinds_icon': getSource(require('../screens/home-cash-games/components/game-list-item/assets/cash-games-blinds-icon.png')),
   'image_cash_games_players_icon': getSource(require('../screens/home-cash-games/components//game-list-item/assets/cash-games-players-icon.png')),
   'image_money_earned': getSource(require('../screens/lobby-more-refer-a-friend/friends-invited/assets/money-earned/money-earned.png')),
-  // 'image_chips': getSource(require('../screens/poker-modal-mini-tourney/components/table-list/assets/chips.png')),
   'image_cup': getSource(require('../screens/poker-modal-mini-tourney/components/tourney-header/assets/cup.png')),
   'image_table_switch_active': getSource(require('../screens/poker-table-main/components/tabs/assets/table-switch-active.png')),
   'image_table_switch_normal': getSource(require('../screens/poker-table-main/components/tabs/assets/table-switch-normal.png')),
   'image_sun_flare': getSource(require('../screens/poker-table-view/blocks/block-player/assets/sun-flare.png')),
+  'image_fire_rim': getSource(require('../screens/poker-table-view/blocks/block-player/assets/fire-rim.png')),
   'image_progress_glow': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress-glow.png')),
   'image_progress': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress.png')),
   'image_divider': getSource(require('../screens/poker-table-view/blocks/block-player/assets/divider.png')),
@@ -466,6 +466,7 @@ export const images = {
   'image_paper_plane': getSource(require('../screens/poker-modal-chat/assets/paper-plane.png')),
   'image_report-abuse': getSource(require('../screens/poker-modal-chat/assets/report-abuse.png')),
   'image_audio_note': getSource(require('../screens/poker-modal-chat/assets/audio-note.png')),
+  'image_block_sign': getSource(require('../screens/poker-modal-chat/assets/block-sign.png')),
   'image_audio_note_small': getSource(require('../screens/poker-modal-chat/assets/audio-note-small.png')),
   'image_send_button': getSource(require('../screens/poker-modal-chat/assets/send-button.png')),
   'image_reply_chat': getSource(require('../screens/poker-modal-chat/assets/reply.png')),

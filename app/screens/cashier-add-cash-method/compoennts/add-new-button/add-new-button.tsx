@@ -21,7 +21,7 @@ export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) 
         <View style={styles.AddCradIconConatiner}>
           <AddCardIcon height={12} width={12} />
         </View>
-        <View style={{ flex: 1 }}>
+        <View style={styles.Flex}>
           <Text style={styles.AddNewCardTittleText}>{title}</Text>
           <Text style={styles.AddNewCardDescriptionText}>{subTitle}</Text>
           <View style={styles.AddCardMethodContainer}>

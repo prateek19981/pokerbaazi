@@ -45,7 +45,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     store.PokerSchoolStore.Courses.getFilteredCourses(selectedFilter)
   }
 
-  const onPress = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+  const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -67,7 +67,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'All Courses'}
+        title={translate(`pokerSchoolStatic.allCourses`)}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
@@ -80,13 +80,13 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
                 return item.videoCount !== 0 && <PokerSchoolCourseCard
                   key={index}
                   source={item.thumbnail}
-                  onPress={() => onPress(item)}
+                  onPress={() => onPressCourseCard(item)}
                   courseTitle={item.name}
                   quizCount={item.quizCount}
                   videoCount={item.videoCount} />
               })}
-              {homeScreenBanners.length
-                ? <View style={styles.PromotionalCard}><PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /></View> : null}
+              {/* {homeScreenBanners.length */}
+              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
             </ScrollView>
           </> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

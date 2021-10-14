@@ -286,4 +286,8 @@ export const styles = StyleSheet.create({
     marginLeft: 6,
   } as ViewStyle,
 
+  Row: {
+    flexDirection: 'row'
+  }
+
 })

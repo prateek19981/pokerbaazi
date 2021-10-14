@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
-import { FlatList } from 'react-native'
+import { View } from 'react-native'
 
+import { FlatList } from '@utils'
 import { colors } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'
@@ -30,13 +31,16 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         <PokerSchoolQuizCard
           title={item.quizTitle}
           question={item.questionCount}
+          containerStyle={styles.QuizTile}
           quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
           key={item.id}
           onPress = {() => navigationHandler(item.id, item.type)}
         />
       )
     } else {
-      return <PokerSchoolLessonCard source={item.thumbnail}
+      return <PokerSchoolLessonCard
+        containerStyle={styles.LessonCard}
+        source={item.thumbnail}
         lessonTitle={item.title}
         lessonNumber={item.audience}
         duration={item.duration}
@@ -44,6 +48,10 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         onPress={() => navigationHandler(item.id, item.type)}
       />
     }
+  }
+
+  const listItemSeparator = () => {
+    return <View style={styles.ListItemSeparator}/>
   }
 
   return (
@@ -63,6 +71,10 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         keyExtractor={item => item.id}
         data={list}
         renderItem={renderItem}
+        contentContainerStyle={styles.ContentContainer}
+        ItemSeparatorComponent={listItemSeparator}
+        ListHeaderComponent={listItemSeparator}
+        ListFooterComponent={listItemSeparator}
       />
     </SwipeModal>
   )

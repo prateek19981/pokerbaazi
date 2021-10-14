@@ -22,7 +22,11 @@ const initialState = {
   appVideoProgress: {},
 }
 
-const schoolRootStoreVolatileProps = () => initialState
+const schoolRootStoreVolatileProps = () => ({
+  appProgress: [],
+  appQuizProgress: {},
+  appVideoProgress: {},
+})
 
 const schoolRootStoreActions = (self) => ({
 
@@ -41,11 +45,11 @@ const schoolRootStoreActions = (self) => ({
     })
   },
 
-  fetchUserProgress: flow(function* (screenId) {
+  fetchUserProgress: flow(function* (screenId: string) {
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
-      self.getSchoolUserProgress(resp.msg.userProgress?.data)
+      self.getSchoolUserProgress(resp.msg.userProgress)
       self.Quiz.getSchoolQuizzesStatus()
       self.Courses.getSchoolVideosStatus()
     } catch (error) {

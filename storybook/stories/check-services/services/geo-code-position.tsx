@@ -2,7 +2,7 @@ import React from 'react'
 import { Alert, Text, TouchableOpacity } from 'react-native'
 import { AppGeoLocation } from '@utils'
 import { Box } from '../components/box'
-
+import { styles } from '../check-services.styles'
 export interface GeoLocationProps {
 }
 
@@ -22,7 +22,7 @@ export const GeoCodeService: React.FunctionComponent<GeoLocationProps> = () => {
           activeOpacity={0.3}
           accessibilityRole="button"
         >
-          <Text style={{ textAlign: 'right' }}>Convert</Text>
+          <Text style={styles.ConvertText}>Convert</Text>
         </TouchableOpacity>
       )}
     />

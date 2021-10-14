@@ -16,4 +16,7 @@ export const styles = StyleSheet.create({
     marginTop: 20
   } as ViewStyle,
 
+  Flex: {
+    flex: 1
+  }
 })

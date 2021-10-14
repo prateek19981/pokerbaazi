@@ -627,9 +627,9 @@ PODS:
   - RNScreens (3.5.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (2.6.0):
+  - RNSentry (3.1.1):
     - React-Core
-    - Sentry (= 7.0.0)
+    - Sentry (= 7.3.0)
   - RNShare (6.2.0):
     - React-Core
   - RNSound (0.11.0):
@@ -655,9 +655,9 @@ PODS:
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
-  - Sentry (7.0.0):
-    - Sentry/Core (= 7.0.0)
-  - Sentry/Core (7.0.0)
+  - Sentry (7.3.0):
+    - Sentry/Core (= 7.3.0)
+  - Sentry/Core (7.3.0)
   - Smartech-iOS-SDK (3.1.4)
   - smartech-reactnative-module (1.0.4):
     - React
@@ -1142,7 +1142,7 @@ SPEC CHECKSUMS:
   RNPermissions: d6679ecf0c21bf6de5a619b20df4304182792da8
   RNReanimated: e03f7425cb7a38dcf1b644d680d1bfc91c3337ad
   RNScreens: 01ab149b5dd5c27f5ff26741b1d2bdf2cee1af35
-  RNSentry: a2b02b326ae4fce91ce7c57d3f7dcf8df4f72269
+  RNSentry: 49abc89b0190b4c8afe0fa5d065f98e36cb53233
   RNShare: 32ded9b8603fddf8f8eed42014e7ea7a4b0b8bf0
   RNSound: c980916b596cc15c8dcd2f6ecd3b13c4881dbe20
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e
@@ -1151,7 +1151,7 @@ SPEC CHECKSUMS:
   Salvator: 42c39d86aaf94918672b9ae968433d1c0e0d161d
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
-  Sentry: 89d26e036063b9cb9caa59b6951dd2f8277aa13b
+  Sentry: 9a4e621430e2dae4477d791f2f7e905720b6efbf
   Smartech-iOS-SDK: 449fc9b3682b455164860acb6fb66086ec183988
   smartech-reactnative-module: 5643037610c57c95bbd218298867fdb2409eeadc
   Smartech-ReactNative-Nudges: 7dc63caf7bd7c96ff491aeeb7e0841b7f17979fe
@@ -1166,4 +1166,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 0e9e0c6fb566c290917a1f771c50967ef1519b19
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.2

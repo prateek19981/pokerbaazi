@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
@@ -67,15 +67,15 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     }
   }, [questionnaire])
 
-  const prevQuestionHandler = () => {
+  const prevQuestionHandler = useCallback(() => {
     if (currentQuestionIndex === 0) {
       navigation.goBack()
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex - 1)
     }
-  }
+  }, [currentQuestionIndex])
 
-  const nextQuestionHandler = async () => {
+  const nextQuestionHandler = useCallback(async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
       if (isShowSolution) {
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
@@ -89,17 +89,18 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           'userAnswers': userQuizzesResponses[quizId].userAnswers
         }
         await store.PokerSchoolStore.Quiz.postUserSchoolProgress(screenId, payload)
+        await store.PokerSchoolStore.fetchUserProgress(screenId)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }
       setCurrentQuestionIndex(0)
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
-  }
+  }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])
 
-  const saveQuestionResponseHandler = (answers: object) => {
+  const saveQuestionResponseHandler = useCallback((answers) => {
     store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
-  }
+  }, [])
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -107,7 +108,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
-      actionText={'Try again'}
+      actionText={translate(`pokerSchoolStatic.tryAgain`)}
       onPress={fetchData}
     />
   )
@@ -136,6 +137,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
                 userRecordedAnswers={userQuizzesResponses[quizId] ? userQuizzesResponses[quizId].userAnswers : {} }
                 isShowSolution={isShowSolution}
                 quizStatus={quizStatus}
+                goBackRoute = {goBackRoute}
               />
               : <View style={styles.EmptyStateMessage}>
                 <Icon

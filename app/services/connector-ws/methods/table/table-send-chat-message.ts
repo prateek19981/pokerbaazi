@@ -72,7 +72,6 @@ async function sendChatMessage(this: TableConnector, chatData) {
     return response.ChatMessageResponse
   } catch (e) {
     console.log(e)
-    // Handle err
   }
 }
 

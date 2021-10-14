@@ -101,20 +101,22 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  Button: {
+  TransferButton: {
     flex: 1,
     height: 40,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
-  } as ViewStyle,
-
-  TransferButton: {
     backgroundColor: colors.palette.green22,
     marginRight: 10,
   } as ViewStyle,
 
   WithdrawButton: {
+    flex: 1,
+    height: 40,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.palette.blue04,
     marginLeft: 10,
   } as ViewStyle,

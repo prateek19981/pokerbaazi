@@ -1,0 +1,29 @@
+<svg id="Group_4706" data-name="Group 4706" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="76" height="76" viewBox="0 0 76 76">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="asset" width="70" height="70" rx="35" fill="#d3c9c9" stroke="#fff" stroke-width="3"/>
+    </clipPath>
+  </defs>
+  <g id="BG" fill="#eaeaea" stroke="#fff" stroke-width="3">
+    <rect width="76" height="76" rx="38" stroke="none"/>
+    <rect x="1.5" y="1.5" width="73" height="73" rx="36.5" fill="none"/>
+  </g>
+  <g id="set-successfully_" data-name="set-successfully " transform="translate(3 3)" clip-path="url(#clip-path)">
+    <g id="silent" transform="translate(8 9)">
+      <path id="Path_7443" data-name="Path 7443" d="M41.305,57.593a5.174,5.174,0,1,1-5.174-5.174A5.174,5.174,0,0,1,41.305,57.593Zm0,0" transform="translate(-6.887 -11.708)" fill="#fc8c29"/>
+      <path id="Path_7444" data-name="Path 7444" d="M35.881,63.458A6.115,6.115,0,1,1,42,57.343,6.122,6.122,0,0,1,35.881,63.458Zm0-10.348a4.233,4.233,0,1,0,4.234,4.233A4.238,4.238,0,0,0,35.881,53.11Zm0,0" transform="translate(-6.639 -11.458)" fill="#4c241d"/>
+      <path id="Path_7445" data-name="Path 7445" d="M43.275,21.668A21.637,21.637,0,1,1,21.637.03,21.637,21.637,0,0,1,43.275,21.668Zm0,0" transform="translate(0 -0.03)" fill="#efefd2"/>
+      <path id="Path_7446" data-name="Path 7446" d="M38.483,13.01H31.9a.941.941,0,0,1-.941-.941V7.836a4.233,4.233,0,1,1,8.467,0v4.233A.941.941,0,0,1,38.483,13.01Zm-5.644-1.882h4.7V7.836a2.352,2.352,0,1,0-4.7,0Zm0,0" transform="translate(-6.871 -0.78)" fill="#4c241d"/>
+      <path id="Path_7447" data-name="Path 7447" d="M48.846,42.732H47.458V27.68a16.656,16.656,0,1,0-33.307,0V42.732H12.764a3.293,3.293,0,0,0,0,6.586H48.846a3.293,3.293,0,0,0,0-6.586Zm0,0" transform="translate(-1.999 -2.961)" fill="#ffce56"/>
+      <path id="Path_7448" data-name="Path 7448" d="M48.608,49.325H12.5A4.162,4.162,0,1,1,12.5,41h.463V27.128a17.591,17.591,0,0,1,35.181,0V41h.463a4.162,4.162,0,1,1,0,8.324ZM12.5,42.851a2.312,2.312,0,1,0,0,4.624H48.608a2.312,2.312,0,1,0,0-4.624H47.22a.925.925,0,0,1-.926-.925v-14.8a15.739,15.739,0,0,0-31.478,0v14.8a.925.925,0,0,1-.926.925Zm0,0" transform="translate(-1.749 -2.029)" fill="#4c241d"/>
+      <path id="Path_7449" data-name="Path 7449" d="M16.853,27.466v3.881c3.375,1.769,8.476.149,12.095-4.082,4.059-4.746,4.709-10.966,1.45-13.893a5.621,5.621,0,0,0-1.325-.887A15.131,15.131,0,0,0,16.853,27.466Zm0,0" transform="translate(-3.777 -2.847)" fill="#ffec95"/>
+      <path id="Path_7450" data-name="Path 7450" d="M64.415,26.409a8.27,8.27,0,1,1-8.27-8.27A8.27,8.27,0,0,1,64.415,26.409Zm0,0" transform="translate(-10.765 -4.101)" fill="#22c347"/>
+      <g id="Group_4707" data-name="Group 4707" transform="translate(15.277 12.998)">
+        <path id="Path_7451" data-name="Path 7451" d="M55.9,35.37a9.211,9.211,0,1,1,9.211-9.211A9.221,9.221,0,0,1,55.9,35.37Zm0-16.539a7.329,7.329,0,1,0,7.329,7.328A7.337,7.337,0,0,0,55.9,18.831Zm0,0" transform="translate(-25.791 -16.949)" fill="#4c241d"/>
+        <path id="Path_7452" data-name="Path 7452" d="M39.732,51.919H37.851a.941.941,0,1,1,0-1.881h1.881a.941.941,0,1,1,0,1.881Zm0,0" transform="translate(-23.74 -23.894)" fill="#4c241d"/>
+        <path id="Path_7453" data-name="Path 7453" d="M30.9,51.919H21.182a.941.941,0,0,1,0-1.881H30.9a.941.941,0,0,1,0,1.881Zm0,0" transform="translate(-20.241 -23.894)" fill="#4c241d"/>
+      </g>
+      <path id="Icon_ionic-ios-checkmark" data-name="Icon ionic-ios-checkmark" d="M18.856,12.965l-.692-.712a.149.149,0,0,0-.11-.047h0a.143.143,0,0,0-.11.047l-4.8,4.832L11.4,15.34a.152.152,0,0,0-.22,0l-.7.7a.157.157,0,0,0,0,.224l2.2,2.2a.7.7,0,0,0,.46.224.73.73,0,0,0,.456-.216h0l5.256-5.284A.168.168,0,0,0,18.856,12.965Z" transform="translate(31.184 6.86)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

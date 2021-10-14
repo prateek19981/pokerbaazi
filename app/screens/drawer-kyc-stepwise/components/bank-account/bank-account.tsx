@@ -1,4 +1,4 @@
-import React, { useReducer, useRef, useState } from 'react'
+import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Keyboard, Platform, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './bank-account.styles'
@@ -16,17 +16,19 @@ import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 import { useNavigation } from '@react-navigation/native'
+import { DIALOG_STATE } from '@constants'
 
 const screenId = 'KycBankAccount'
 interface BankAccountProps {
   isSelectedKycType?: boolean
   releaseDocument?: string
+  isEditable?: boolean
 }
 
 export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { releaseDocument = '' } = props || {}
+  const { releaseDocument = '', isEditable = false } = props || {}
   const { initKyc, kycInfo, getKycRemainingSteps, getProfileDetails, account } = rootStore.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
@@ -35,6 +37,14 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, bankAccountDefaultForm)
 
+  useEffect(() => {
+    if (isEditable) {
+      for (const key in bankAccountDefaultForm.inputValues) {
+        const value = account[key === 'ifscNumber' ? 'ifscCode' : key]
+        dispatch({ value: value, errorMsg: '', input: key })
+      }
+    }
+  }, [isEditable])
   const hasValidValues = () => {
     let isValid = true
     const errors = validate(
@@ -61,15 +71,53 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
   }
 
+  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+    rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
+  }
+
+  const onSuccess = () => {
+    openDialog(
+      'Update Bank Success',
+      'All your pending withdrawal requests will be credited to your previous bank account unless reverted',
+      null,
+      DIALOG_STATE.SUCCESS,
+      [
+        {
+          actionText: 'OKAY',
+          action: () => {},
+        },
+      ],
+    )
+  }
+
+  const onEditSubmit = async () => {
+    Keyboard.dismiss()
+    if (!hasValidValues()) return null
+
+    const payload = {
+      doc_type: 'bank',
+      acc_no: formState.inputValues.accountNumber,
+      ifsc_code: formState.inputValues.ifscNumber,
+      bank_name: formState.inputValues.bankName,
+    }
+    setIsLoading(true)
+    const success = await initKyc(screenId, payload)
+    if (success) {
+      onSuccess()
+      await getProfileDetails(screenId, ['account_detail'])
+    }
+    setIsLoading(false)
+  }
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (!hasValidValues()) return null
 
     const payload = {
-      'doc_type': 'bank',
-      'acc_no': formState.inputValues.accountNumber,
-      'ifsc_code': formState.inputValues.ifscNumber,
-      'bank_name': formState.inputValues.bankName
+      doc_type: 'bank',
+      acc_no: formState.inputValues.accountNumber,
+      ifsc_code: formState.inputValues.ifscNumber,
+      bank_name: formState.inputValues.bankName,
     }
 
     setIsLoading(true)
@@ -115,17 +163,29 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     )
   }
 
-  const { buttonText, errorText } = BankButtonAndErrorText(documentStatus)
+  const disableSubmit = () => {
+    let flag =
+      !formState.inputValues.accountNumber ||
+      !formState.inputValues.ifscNumber ||
+      !formState.inputValues.bankName ||
+      isLoading
+    if (isEditable) {
+      flag = flag || formState.inputValues.accountNumber === account.accountNumber
+    }
+    return flag
+  }
+
+  const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
 
   return (
     <View style={styles.Container}>
       <View style={styles.Container}>
-        {KycDocStatus.SUCCESS === documentStatus ? (
-          <SuccessScreen/>
+        {KycDocStatus.SUCCESS === documentStatus && !isEditable ? (
+          <SuccessScreen />
         ) : (
           <CardView style={styles.CardViewContainer}>
             <View style={styles.CardTextContainer}>
-              <CustomImage source={images['image_kyc_form_bank_icon']} style={styles.BankLogo}/>
+              <CustomImage source={images['image_kyc_form_bank_icon']} style={styles.BankLogo} />
 
               <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
             </View>
@@ -176,7 +236,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
             <View style={styles.NoteTextView}>
               <Text style={styles.NoteText}>
                 Note:{' '}
-                <Text style={{ ...styles.NoteText, color: colors.palette.grey989 }}>
+                <Text style={styles.NoteText}>
                   Account holder name of the bank and the name mentioned in your profile should be the same
                 </Text>{' '}
               </Text>
@@ -191,10 +251,10 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 title={buttonText}
                 type='solid'
                 raised={true}
-                disabled={!formState.inputValues.accountNumber || !formState.inputValues.ifscNumber || !formState.inputValues.bankName || isLoading}
+                disabled={disableSubmit()}
                 buttonStyle={styles.NextButtonContainer}
                 titleStyle={styles.SubmitText}
-                onPress={onSubmit}
+                onPress={isEditable ? onEditSubmit : onSubmit}
                 loading={isLoading}
               />
             </View>

@@ -97,6 +97,7 @@ export const styles = StyleSheet.create({
 
   NoNotificationContainer: {
     alignItems: 'center',
+    flex: 1,
   } as ViewStyle,
 
   FooterLoader: {
@@ -106,6 +107,10 @@ export const styles = StyleSheet.create({
 
   Header: {
     marginBottom: 4
+  },
+  ListContainer: {
+    flexGrow: 1,
+    paddingBottom: 15
   }
 
 })

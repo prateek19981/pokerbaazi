@@ -16,7 +16,17 @@ const initialState = {
 
 export const PokerSchoolHomeModel = types
   .model('PokerSchoolHome', {}).extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => ({
+    homeScreen: [],
+    homeScreenLiveStream: [],
+    homeScreenCourses: [],
+    homeScreenFreeLessons: [],
+    homeScreenQuizzes: [],
+    homeScreenBanners: [],
+    homeScreenFeeds: [],
+    homeScreenOrder: [],
+    isPlaying: true
+  }))
   .actions(self => ({
     fetchSchoolHomeScreen: flow(function* (screenId: string) {
       try {

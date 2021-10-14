@@ -17,6 +17,15 @@
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
+    "updateProfileNote": "Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or",
+    "customerCareLink": "Note: Click here to chat with a customer care representative",
+    "completeKyc":"COMPLETE KYC NOW",
+    "changeBankDetails":"CHANGE BANK DETAILS",
+    "knockOffKyc": "Knock off your KYC now!",
+    "enterOtp": "Enter the OTP you received on ",
+    "otpTimerMsg": "Didn't receive OTP ? Request for a new one in",
+    "futurePokerMove": "So you can make those future poker moves.",
+    "mobileErrorMsg": "Mobile number should be different from current one",
     "getTwoStepStatusFailed": "Unable to fetch details. Please try again or contact support",
     "updateTwoStepVerificationStatusSuccess": "Your 2FA status was updated successfully",
     "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
@@ -264,6 +273,7 @@
     "slabTwoNudgeMsg": "__REFERRER__ thinks you're doing great on PokerBaazi and it’s time to step up your game! Explore game variants like Texas Hold’em and Pot Limit Omaha to expand your game and earnings!",
     "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level.",
     "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time"
+
   },
 
   "authApi": {
@@ -287,7 +297,8 @@
     "gameTableOpen": "game_table_open",
     "addCashSuccess": "add_cash_success",
     "cashGameJoined": "cash_game_joined",
-    "tournamentJoined": "tournament_joined"
+    "tournamentJoined": "tournament_joined",
+    "rafScreenOpen": "raf_screen_open"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
@@ -453,7 +464,22 @@
     "buyInTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table",
     "serverMaintenanceMessage": "Cash games will be going under maintenance for a short while. You may close this table",
     "serverMaintenanceHeader": "Server Maintenance",
-    "playerNotesUpdateFail": "There was an error saving your note. Please try again in sometime"
+    "playerNotesUpdateFail": "There was an error saving your note. Please try again in sometime",
+    "mySessionStats": "My Session Stats",
+    "flopsSeen": "Flops Seen : __FLOPS_SEEN__",
+    "handsWon": "Hands Won :  __HANDS_WON__",
+    "player": "Player",
+    "winnings": "Winnings",
+    "gameResults": "Game Results",
+    "antiBankingTime": "Anti Banking Time: __TIME__ mins",
+    "onSB": "On SB",
+    "onBB": "On BB",
+    "others": "Others",
+    "showdown": "Showdown",
+    "noShowdown": "No Showdown",
+    "handsPlayed": "Hands Played",
+    "statsOnlyForCurrentSeatedPlayers": "Stats only for current seated players",
+    "noStatsAvailable": "No Stats Available"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
@@ -741,6 +767,18 @@
     "notEligibileHeading": "You are not eligible for Invite and Earn"
   },
   "pokerSchoolStatic": {
+    "questionAnalysis": "QUESTION ANALYSIS",
+    "outOfTotalQuestions": "Out of __TotalQuestion__",
+    "score": "Score",
+    "viewSolutions": "VIEW SOLUTIONS",
+    "watchNow": "WATCH NOW",
+    "tryAgain": "Try again",
+    "courses": "Course",
+    "okay": "OKAY",
+    "quiz": "Quiz",
+    "allFreeLessons": "All Free Lessons",
+    "feed": "Feed",
+    "allCourses": "All Courses",
     "video": "Videos",
     "quizzes": "Quizzes",
     "chapter": "Chapter",
@@ -750,7 +788,14 @@
     "listHeading": "CHAPTER NAME",
     "live": "LIVE",
     "thankYou": "Thank You for Watching",
-    "next": "NEXT"
+    "next": "NEXT",
+    "reminderAlreadySet": "Reminder already set!",
+    "reminderNotSet": "Reminder not set!",
+    "reminderSetSuccessfully": "Reminder set Successfully!",
+    "reminderSetSuccessfullyFor": "Reminder set successfully for __Time__",
+    "reminderCantBeSetAtThisTime": "Reminder can’t be set at this time. Please try again later.",
+    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__"
+
   },
   "mediaPlayer": {
     "audio": "endBossAnthem"

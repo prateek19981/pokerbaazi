@@ -13,8 +13,8 @@ import { BetterInput, CardView, ScreenHeader } from '../../components'
 const withdrawalCardView = () => {
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View style={styles.WithdrawalCard}>
+        <View style={styles.Row}>
           <SummaryIcon style={styles.ButtonIconPosition} />
           <View style={styles.ButtonTextContainer}>
             <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>

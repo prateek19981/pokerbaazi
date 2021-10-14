@@ -14,9 +14,21 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: { paddingHorizontal: 25, marginTop: 20, marginBottom: 16 } as ViewStyle,
+  IndividualContainer: {
+    flex: 1
+  } as ViewStyle,
 
-  TagContainer: { flexDirection: 'row', justifyContent: 'space-between' },
+  Container: {
+    paddingHorizontal: 25,
+    marginTop: 20,
+    marginBottom: 16
+  } as ViewStyle,
+
+  TagContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
   Tag: {
     shadowOffset: {
       width: 0,
@@ -35,10 +47,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
     fontWeight: '400',
   } as TextStyle,
-
-  IndividualContainer: {
-    flex: 1
-  } as ViewStyle,
 
   Title: {
     fontSize: 16,
@@ -59,11 +67,23 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
   } as ViewStyle,
 
+  DescriptionText: {
+    lineHeight: 20,
+    fontSize: 12,
+    color: colors.palette.grey41,
+    fontWeight: '400',
+  } as TextStyle,
+
   ToggleText: {
     lineHeight: 20,
     fontSize: 12,
     color: colors.palette.blue28
   } as TextStyle,
+
+  Scroll: {
+    flex: 1,
+    paddingHorizontal: 25
+  } as ViewStyle,
 
   ChapterContains: {
     fontSize: 12,
@@ -83,10 +103,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  ContainingTextView: {
-    alignItems: 'center'
-  } as ViewStyle,
-
   ContainingText: {
     fontSize: 12,
     lineHeight: 24,
@@ -95,13 +111,13 @@ export const styles = StyleSheet.create({
     marginTop: 10
   } as TextStyle,
 
-  ChapterHeader: {
-    fontSize: 12,
-    lineHeight: 20,
-    color: colors.palette.grey41,
-    opacity: 0.5,
-    marginTop: 35,
-  } as TextStyle,
+  ContainingTextView: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PlayIcon: {
+    marginRight: 10
+  } as ViewStyle,
 
   ButtonTitle: {
     fontSize: 14,
@@ -116,42 +132,25 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue28
   } as ViewStyle,
 
-  Scroll: {
-    flex: 1,
-    paddingHorizontal: 25
-  },
-
-  BackgroundVideo: {
-    height: 300,
-    flex: 1,
-  } as ViewStyle,
-
-  BlankView: {
-    flex: 1
-  } as ViewStyle,
+  ChapterHeader: {
+    fontSize: 12,
+    lineHeight: 20,
+    color: colors.palette.grey41,
+    opacity: 0.5,
+    marginTop: 35,
+  } as TextStyle,
 
   ChapterContainer: {
     paddingBottom: 24
   } as ViewStyle,
 
-  DescriptionText: {
-    lineHeight: 20,
-    fontSize: 12,
-    color: colors.palette.grey41,
-    fontWeight: '400',
-  } as TextStyle,
-
-  PlayIcon: {
-    marginRight: 10
+  PromotionalCard: {
+    marginBottom: 29,
+    marginTop: 34
   } as ViewStyle,
 
   EmptyStateMessage: {
     flex: 1
-  } as ViewStyle,
-
-  PromotionalCard: {
-    marginBottom: 29,
-    marginTop: 34
   } as ViewStyle,
 
 })

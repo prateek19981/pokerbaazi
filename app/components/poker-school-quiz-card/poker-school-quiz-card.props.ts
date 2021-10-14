@@ -6,6 +6,6 @@ export interface PokerSchoolQuizCardProps {
   time?: number,
   quizStatus?: string,
   iconSize?: StyleProp<ViewStyle>,
-  tileStyle?: StyleProp<any>,
+  containerStyle?: StyleProp<any>,
   onPress?: () => void
 }

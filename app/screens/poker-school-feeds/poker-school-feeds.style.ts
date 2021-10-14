@@ -7,8 +7,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  Container: { marginBottom: 32 },
-
   HeaderContainer: {
     zIndex: 2,
     backgroundColor: colors.palette.white,
@@ -20,36 +18,18 @@ export const styles = StyleSheet.create({
     paddingVertical: 15,
   } as ViewStyle,
 
-  MH: {
-    marginHorizontal: 25,
+  Container: {
+    marginBottom: 32
   } as ViewStyle,
 
-  Description: {
-    flex: 1,
-    flexDirection: 'row',
-    marginBottom: 32,
-    marginTop: 10,
-    alignItems: 'center',
+  IframeContainer: {
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   DescriptionContainer: {
     marginTop: 20,
     marginLeft: 15,
     width: 289,
-  } as ViewStyle,
-
-  ViewsText: {
-    fontSize: 11,
-    lineHeight: 18,
-    color: colors.palette.grey999,
-  } as TextStyle,
-
-  IframeContainer: {
-    backgroundColor: colors.palette.black00,
-  } as ViewStyle,
-
-  MarginDot: {
-    marginHorizontal: 5,
   } as ViewStyle,
 
   EmptyStateMessage: {

@@ -1,21 +1,22 @@
-import React, { FunctionComponent, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { View, Text, Alert, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomImage,
   ScreenHeader,
   PokerSchoolLessonCard,
   PokerSchoolQuizCard,
   PokerSchoolPromotionalCard,
+  LoadProgress,
 } from '@components'
-import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import StarFilled from './assets/star-filled.svg'
+import StarUnfilled from './assets/star-unfilled.svg'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -25,6 +26,7 @@ export interface PokerSchoolThankYouProps {
     params: {
       nextItem: any
       goBackRoute: string
+      videoId: string
     }
   }
 }
@@ -34,44 +36,61 @@ const screenId = 'PokerSchoolThankYou'
 export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = observer(({ route }) => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
+
   const goBackRoute = route.params?.goBackRoute
+  const videoId = route.params?.videoId
+
+  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
-  const [filled, setFilled] = useState({ 1: false, 2: false, 3: false, 4: false, 5: false })
 
-  const { nextItem } = rootStore.PokerSchoolStore.Courses
+  const [isLoading, setIsLoading] = useState(true)
 
-  const quizNavigationHandler = (quizId) => {
-    const routeParams = { goBackRoute: 'PokerSchoolThankYou', quizId }
+  const { nextItem, starRating, ratings } = rootStore.PokerSchoolStore.Courses
+  const [userRating, setUserRating] = useState(starRating)
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      const rating = await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
+      setUserRating(rating)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      rootStore.PokerSchoolStore.Courses.resetRating()
+    }
+  }, [])
+
+  const quizNavigationHandler = useCallback((quizId) => {
+    const routeParams = { goBackRoute, quizId }
     if (userQuizzesResponses[quizId]?.status === 'completed') {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
-  }
+  }, [userQuizzesResponses])
 
-  const videoNavigationHandler = (videoId) => navigation.navigate('PokerSchoolVideoPlayer', {
-    id: videoId
-  })
+  const videoNavigationHandler = useCallback((videoId) =>
+    navigation.navigate('PokerSchoolVideoPlayer', {
+      goBackRoute,
+      id: videoId
+    }), [])
 
-  const ratingHandler = (star) => {
-    const tempRating = {
-      1: true,
-      2: false,
-      3: false,
-      4: false,
-      5: false,
+  const ratingHandler = async (rating) => {
+    for (let i = 1; i <= rating; i++) {
+      userRating[i] = true
     }
-    if (star > 1) {
-      for (let i = 1; i <= star; i++) {
-        tempRating[i] = true
-      }
+    setUserRating(userRating)
+    const payload = {
+      videoId: videoId,
+      individualRating: rating
     }
-    setFilled(tempRating)
+    const result = await rootStore.PokerSchoolStore.Courses.postVideoRating(screenId, payload)
+    if (!result) setUserRating(starRating)
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <ScreenHeader
         containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
@@ -87,19 +106,15 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      <View>
-        <Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
+      <View style={styles.InnerContainer}>
+        {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer}>
-          {Object.keys(filled).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)}>
-              <CustomImage
-                source={filled[index + 1] ? images['image_filled_star'] : images['image_unfilled_star']}
-                style={styles.IconStyle}
-              />
+          {Object.keys(userRating).map((i, index) => (
+            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={!!ratings.individualRating}>
+              {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
             </TouchableOpacity>
           ))}
         </View>
-
         {nextItem !== null && (
           <>
             <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
@@ -116,19 +131,18 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
               ) : nextItem?.type === 'quiz' ? (
                 <PokerSchoolQuizCard
                   title={nextItem.quizTitle}
+                  containerStyle={styles.QuizTile}
                   question={nextItem.questionCount}
-                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.quizId)}
+                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
                   onPress={() => quizNavigationHandler(nextItem.id)}
                 />
               ) : null}
             </View>
           </>
         )}
-        {homeScreenBanners.length ? (
-          <View style={styles.PromotionContainer}>
-            <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} />
-          </View>
-        ) : null}
+        {/* {homeScreenBanners.length ? ( */}
+        {/*    <PokerSchoolPromotionalCard containerStyle={styles.ThankYouPromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
+        {/* ) : null} */}</>}
       </View>
     </View>
   )

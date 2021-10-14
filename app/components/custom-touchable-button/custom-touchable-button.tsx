@@ -6,7 +6,7 @@ import { styles } from './custom-touchable-button.styles'
 interface CustomTouchableButtonProps {
   children: React.ReactNode
   viewStyle?: object
-  onPress?: () => void
+  onPress?: (event?) => void
   disabled?: boolean
 }
 

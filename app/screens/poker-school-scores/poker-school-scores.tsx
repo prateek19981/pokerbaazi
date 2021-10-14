@@ -6,8 +6,9 @@ import { observer } from 'mobx-react-lite'
 import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSchoolBottomTile, PokerSchoolPromotionalCard } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
-import { useStores } from '@models'
 import { AnswerType } from '@constants'
+import { translate } from '@translate'
+import { useStores } from '@models'
 
 import { styles } from './poker-school-scores.styles'
 import { useIsFocused } from '@react-navigation/native'
@@ -31,12 +32,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const [isLoading, setIsLoading] = useState(true)
   const [isNextLoading, setIsNextLoading] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
-  const goBackRoute = props.route.params?.goBackRoute
-  const currentItemIdRef = useRef({ currentItemId: props.route.params?.quizId }).current
 
-  const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { activeList, nextItem, quizType } = store.PokerSchoolStore.Courses
+  const goBackRoute = props.route.params?.goBackRoute
+  const currentItemId = props.route.params?.quizId
+  const currentItemIdRef = useRef({ currentItem: currentItemId }).current
+
   const { homeScreenBanners } = store.PokerSchoolStore.Home
+  const { activeList, nextItem, quizType } = store.PokerSchoolStore.Courses
+  const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
 
   const fetchData = async (quizId) => {
     if (userQuizzesResponses[quizId]?.status === 'completed') {
@@ -48,16 +51,22 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
 
   useEffect(() => {
     if (isFocused) {
-      (async () => {
-        setIsLoading(true)
-        await fetchData(currentItemIdRef.currentItemId)
-        setIsLoading(false)
-      })()
+      store.PokerSchoolStore.Courses.getNextItemFromActiveList(currentItemIdRef.currentItem)
     }
+  }, [isFocused])
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      currentItemIdRef.currentItem = currentItemId
+      await fetchData(currentItemIdRef.currentItem)
+      setIsLoading(false)
+    })()
+
     return () => {
       store.PokerSchoolStore.Quiz.resetQuestionnaireScore()
     }
-  }, [isFocused])
+  }, [props.route?.params])
 
   const getUserAnswers = () => {
     const scores = questionnaireData.map((question, index) => <View
@@ -98,12 +107,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
 
   const nextButtonHandler = async (currentItemId, itemType) => {
     if (itemType === 'video') {
-      navigation.navigate('PokerSchoolVideoPlayer', { id: currentItemId })
+      navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute, id: currentItemId })
       return
     }
-    if (currentItemId === currentItemIdRef.currentItemId && (userQuizzesResponses[currentItemId]?.status === 'completed')) return
-    currentItemIdRef.currentItemId = currentItemId
-    await fetchNextButtonData(currentItemId)
+    if (currentItemIdRef.currentItem === currentItemId) return
+    if (userQuizzesResponses[currentItemId]?.status === 'completed') {
+      currentItemIdRef.currentItem = currentItemId
+      await fetchNextButtonData(currentItemId)
+    }
     if (userQuizzesResponses[currentItemId]?.status !== 'completed') {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId })
     }
@@ -112,7 +123,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const viewSolutionsHandler = () => {
     navigation.navigate('PokerSchoolQuestionnaire',
       {
-        quizId: currentItemIdRef.currentItemId,
+        quizId: currentItemIdRef.currentItem,
         goBackRoute
       })
   }
@@ -125,24 +136,25 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
       width='100%'
       style={styles.BackgroundImage}>
-      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 40} rx='70%' ry='110' fill={colors.palette.blue04} />
+      <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 30} rx='70%' ry='110' fill={colors.palette.blue04} />
     </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
       <Icon name={'header-cross'}
         style={styles.CrossIcon}
-        size={18}
+        size={25}
         color={colors.palette.white}
-        onPress={() => navigation.navigate(goBackRoute)} />
-      <Text style={styles.ScoreText}>Score</Text>
+        onPress={() => navigation.navigate(goBackRoute)}
+      />
+      <Text style={styles.ScoreText}>{translate(`pokerSchoolStatic.score`)}</Text>
       <View style={styles.ScoreValueContainer}>
         <Text style={styles.ScoreValue}>{questionnaireScore.CORRECT}</Text>
       </View>
-      <Text style={styles.OutOfText}>Out of {totalQuestions}</Text>
+      <Text style={styles.OutOfText}>{translate(`pokerSchoolStatic.outOfTotalQuestions`).replace('__TotalQuestion__', totalQuestions)}</Text>
     </View>
     <View style={styles.Divider} />
     <ScrollView>
-      <Text style={styles.QuestionAnalysisText}>QUESTION ANALYSIS</Text>
+      <Text style={styles.QuestionAnalysisText}>{translate(`pokerSchoolStatic.questionAnalysis`)}</Text>
       <View style={styles.ScoreCardContainer}>
         {getUserAnswers().map((item, index) => <View key={index} style={styles.ScoreCards}>{item}</View>)}
       </View>
@@ -155,24 +167,22 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       </View>
       <View style={[styles.Buttons, { justifyContent: !isEmpty(nextItem) ? 'space-between' : 'center' }]}>
         {!isEmpty(nextItem) ? <Button
-          title={'NEXT'}
+          title={translate(`pokerSchoolStatic.next`)}
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
           onPress={() => nextButtonHandler(nextItem.id, nextItem.type)}
         /> : null}
         <Button
-          title={'View Solutions'}
+          title={translate(`pokerSchoolStatic.viewSolutions`)}
           type='solid'
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
           onPress={viewSolutionsHandler}
-          disabled={!userQuizzesResponses[currentItemIdRef.currentItemId]?.status || (userQuizzesResponses[currentItemIdRef.currentItemId]?.status !== 'completed')}
+          disabled={userQuizzesResponses[currentItemIdRef.currentItem]?.status !== 'completed'}
         />
       </View>
-      {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-        <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler} />
-      </View> : null}
+      {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler} /> : null} */}
     </ScrollView>
     <PokerSchoolBottomListModal
       list={activeList}

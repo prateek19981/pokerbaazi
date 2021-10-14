@@ -2,7 +2,7 @@ import * as React from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useEffect, useState } from 'react'
-import { LoadProgress, ScreenHeader } from '@components'
+import { CustomSafeAreaView, LoadProgress, ScreenHeader, SearchList } from '@components'
 import { useStores } from '@models'
 import { CashierVerifyAccount } from '../cashier-verify-account/cashier-verify-account'
 import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
@@ -23,11 +23,12 @@ interface DrawerKycWrapperProps {
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { releaseDocument, aadharDigilockerUrl } = props?.route?.params || {}
-  const { kycRemainingSteps: kyc, getKycRemainingSteps, getProfileDetails } = store.UserStore
+  const { releaseDocument, aadharDigilockerUrl, isEditable } = props?.route?.params || {}
+  const { kycRemainingSteps: kyc, getKycRemainingSteps, getStatesList, states, updateProfileDetails, addressProof } = store.UserStore
   const { showSnackbar } = store.ToasterStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
   const [isLoading, setLoading] = useState(true)
+  const [showLoader, setShowLoader] = useState(false)
 
   useEffect(() => {
     (async () => {
@@ -35,9 +36,20 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
         setLoading(true)
         await getKycRemainingSteps(screenId)
       }
+      if (!((states || []).length > 0)) {
+        setLoading(true)
+        await getStatesList(screenId)
+      }
       setLoading(false)
     })()
   }, [])
+
+  const onStateSelect = async (state) => {
+    setShowLoader(true)
+    const payload = { 'state': state?.label || '', 'state_id': state?.value || '' }
+    await updateProfileDetails(screenId, payload, null, ['address_proof'])
+    setShowLoader(false)
+  }
 
   const getKycType = () => {
     switch (releaseDocument) {
@@ -64,14 +76,22 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
 
   const getKycComponent = () => {
     const { kycType } = getKycType()
-    if (emailIndependentDoc.includes(releaseDocument)) {
-      const route = { params: { releaseDocument, kycType } }
+    if (!addressProof?.address?.state) {
+      return (
+        <SearchList
+          list={states}
+          onProceed={onStateSelect}
+          searchPlaceholder={'Search'}
+        />
+      )
+    } else if (emailIndependentDoc.includes(releaseDocument)) {
+      const route = { params: { releaseDocument, kycType, isEditable } }
       return <DrawerKycStepwise route={route} />
     } else if (kycRemainingStep === 4) {
       return <CashierVerifyAccount/>
     } else {
       if (activeMethod === 'invoid-stepwise' || kycType) {
-        const route = { params: { releaseDocument, kycType } }
+        const route = { params: { releaseDocument, kycType, isEditable } }
         return <DrawerKycStepwise route={route} />
       } else if (activeMethod === 'invoid') {
         return <DrawerKyc/>
@@ -99,7 +119,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     }
   }
 
-  if (aadharDigilockerUrl) {
+  if (aadharDigilockerUrl && addressProof?.address?.state) {
     const route = {
       params: {
         uri: aadharDigilockerUrl,
@@ -121,7 +141,13 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
 
   return (
     <View style={styles.Container}>
-      {isLoading && <ScreenHeader title={'KYC'} />}
+      {showLoader && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
+      {isLoading && <ScreenHeader title={isEditable ? 'CHANGE BANK DETAILS' : 'KYC'} />}
+      {!addressProof?.address?.state && !isLoading && <ScreenHeader title={'Select state name'} />}
       {isLoading && <LoadProgress visible={isLoading}/>}
       {!isLoading && getKycComponent()}
     </View>

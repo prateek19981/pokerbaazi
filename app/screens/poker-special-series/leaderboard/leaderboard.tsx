@@ -154,7 +154,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
             <Text style={styles.SectionNameText}>{filteredData.name}</Text>
             <Text style={styles.DetailsText} onPress={() => handleNavigateToDetails(filteredData)} >Details</Text>
           </View>
-          <View style={{ flex: 1 }}>
+          <View style={styles.Flex}>
             <View style={styles.HeaderView}>
               <Text style={styles.HeaderTitle}>Rank</Text>
               <Text style={styles.HeaderTitle}>Prize</Text>

@@ -69,7 +69,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'Quiz'}
+        title={translate(`pokerSchoolStatic.quiz`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
@@ -79,16 +79,15 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
       >
         {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : freeQuizzes.length ? <>{freeQuizzes.map(item => <PokerSchoolQuizCard
-          tileStyle={styles.Tile}
+          containerStyle={styles.Tile}
           title={item.quizTitle}
           question={item.questionCount}
           quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
           key={item.quizId}
           onPress={() => quizNavigationHandler(item.quizId, freeQuizzes)}
         />)}
-        {homeScreenBanners.length ? <View style={styles.PromotionalCardContainer}>
-          <PokerSchoolPromotionalCard data={homeScreenBanners} onPress={appBannerHandler}/>
-        </View> : null}</> : <View style={styles.EmptyStateMessage}>
+        {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
+        </> : <View style={styles.EmptyStateMessage}>
           {listEmptyComponent()}</View>}</ScrollView>
     </View>
   )

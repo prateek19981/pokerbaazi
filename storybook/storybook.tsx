@@ -1,10 +1,10 @@
-import React, { FunctionComponent, useEffect } from 'react'
+import React, { FunctionComponent } from 'react'
 import { configure, getStorybook, getStorybookUI } from '@storybook/react-native'
 import { createStackNavigator } from '@react-navigation/stack'
 import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../app/theme'
-import { StatusBar } from 'react-native'
+import { StatusBar, StyleSheet } from 'react-native'
 import { IconHeader } from '@components'
 declare let module
 
@@ -20,6 +20,14 @@ getStorybookUI({
 const Stack = createStackNavigator()
 const storyBook = getStorybook()
 
+const styles = StyleSheet.create({
+  HeaderLeft: {
+    height: 41,
+    width: 41,
+    justifyContent: 'center',
+  },
+})
+
 export const Storybook: FunctionComponent = props => {
   const navigation = useNavigation()
 
@@ -29,11 +37,7 @@ export const Storybook: FunctionComponent = props => {
       icon="header-back"
       size={41}
       color={colors.palette.white}
-      style={{
-        height: 41,
-        width: 41,
-        justifyContent: 'center',
-      }}
+      style={styles.HeaderLeft}
     />
   )
 

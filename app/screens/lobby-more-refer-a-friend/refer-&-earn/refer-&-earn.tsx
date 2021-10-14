@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View, ScrollView, RefreshControl } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
-import { images } from '@utils'
+import { images, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './refer-&-earn.styles'
@@ -16,46 +16,72 @@ import BonusBreakup from './components/bonus-breakup/bonus-breakup'
 import { translate } from '@translate'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import InviteBanner from '../invite-banner/invite-banner'
+import EarnMoreModal from '../components/earn-more-modal/earn-more-modal'
+import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
+import { onShare } from '../components/share/share'
 
-const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props => {
+const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
   const store = useStores()
-  const [isLoading, setIsLoading] = useState(false)
-  const {
-    openEarnMoreModal,
-    tabChange,
-    onShare,
-    setActiveTab,
-    onPressCommissionIcon,
-    onPressRCBIcon,
-    onPressGameplayBonusIcon,
-  } = props
-  const { fetchReferralCode } = store.ReferralStore
+  const [isLoading, setIsLoading] = useState(true)
+  const [pageRefresh, setPageRefresh] = useState(false)
+  const modalEarnMoreRef = useRef(null)
+  const { tabChange, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressGameplayBonusIcon } = props
   const navigation = useNavigation()
-  const { activeTab, setRefreshing, isRefreshing, isRAFLoader, setIsRAFLoader, onRefresh } = props
+  const { activeTab } = props
+  const { referralCode, showHowItWorksSection } = store.ReferralStore
+  const timerRef = useRef(null)
+
+  const openEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.show()
+  const hideEarnMoreModal = () => modalEarnMoreRef.current.hide()
+
+  useFocusEffect(
+    useCallback(() => {
+      if (activeTab === 'ReferAndEarn') {
+        timerRef.current = setTimeout(() => {
+          trackEventCleverTap(
+            translate('trackingEventNames.rafMoreOptions'),
+            store.AuthStore.userNickname,
+            store.AuthStore.userId,
+          )
+        }, 10000)
+      }
+      return () => {
+        timerRef.current && clearTimeout(timerRef.current)
+      }
+    }, [activeTab]),
+  )
 
   useEffect(() => {
-    if (activeTab === 'ReferAndEarn' && isRAFLoader) {
-      (async () => {
+    if (activeTab === 'ReferAndEarn') {
+      ;(async () => {
         setIsLoading(true)
-        await fetchReferralCode('ReferAndEarn')
+        await store.ReferralStore.fetchReferralCode('ReferAndEarn')
         setIsLoading(false)
       })()
     }
-  }, [activeTab, isRAFLoader])
+  }, [activeTab])
 
   useEffect(() => {
-    if (isRefreshing) {
-      (async () => {
-        await fetchReferralCode('ReferAndEarn')
-        setRefreshing(false)
+    if (pageRefresh) {
+      ;(async () => {
+        await store.ReferralStore.fetchReferralCode('ReferAndEarn')
+        setPageRefresh(false)
       })()
     }
-  }, [isRefreshing])
+  }, [pageRefresh])
 
-  const { referralCode, showHowItWorksSection } = store.ReferralStore
+  const onRefresh = useCallback(() => {
+    setPageRefresh(true)
+  }, [])
 
-  const handleNavigation = screen => {
+  const handleNavigation = (screen) => {
     navigation.navigate(screen)
+  }
+
+  const handleTabChange = (tabName) => {
+    console.log(modalEarnMoreRef)
+    hideEarnMoreModal()
+    tabChange(tabName)
   }
 
   const renderNoFriendsInvitedCard = () => {
@@ -68,7 +94,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
 
   const renderInviteNowButton = () => {
     return (
-      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(true)}>
+      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true)}>
         <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
       </CustomTouchableButton>
     )
@@ -101,64 +127,75 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer(props 
     )
   }
 
+  if (!referralCode?.referralCode && isLoading) {
+    return <LoadProgress visible={true} />
+  }
+
+  if (referralCode.rafStatus !== 'active' && !isLoading) {
+    return <NotEligibleForInvite />
+  }
+
   return (
-    <ScrollView
-      stickyHeaderIndices={[1]}
-      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
-    >
-      <InviteBanner onShare={onShare} />
-      <View>
-        <ReferralTopNavigator
-          {...props}
-          setActiveTab={tab => setActiveTab(tab)}
-          activeTab={activeTab}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
-        />
-      </View>
-
-      {isLoading && !isRefreshing ? (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress />
+    <>
+      <EarnMoreModal
+        ref={modalEarnMoreRef}
+        hideEarnMoreModal={hideEarnMoreModal}
+        onTabChange={handleTabChange}
+      />
+      <ScrollView
+        stickyHeaderIndices={[1]}
+        refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
+      >
+        <InviteBanner />
+        <View>
+          <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
         </View>
-      ) : (
-        <View style={styles.Container}>
-          {/* How It Works */}
-          {showHowItWorksSection && <HowItWorks setActiveTab={setActiveTab} />}
 
-          {referralCode.friendsInvited > 0 ? (
-            <>
-              <BonusEarnedBanner />
-              {renderWithdrawAndEarnMoreButton()}
+        {isLoading && !pageRefresh ? (
+          <View style={styles.LoaderContainer}>
+            <LoadProgress />
+          </View>
+        ) : (
+          <View style={styles.Container}>
+            {/* How It Works */}
+            {showHowItWorksSection && <HowItWorks setActiveTab={setActiveTab} />}
 
-              {/*  Bonus Earned Section */}
-              <BonusBreakup
-                onPressCommissionIcon={onPressCommissionIcon}
-                onPressGameplayBonusIcon={onPressGameplayBonusIcon}
-                onPressRCBIcon={onPressRCBIcon}
-              />
+            {referralCode.friendsInvited > 0 ? (
+              <>
+                <BonusEarnedBanner />
+                {renderWithdrawAndEarnMoreButton()}
 
-              {/*  Invite More Section */}
-              <FriendsInvitedBanner />
-            </>
-          ) : (
-            renderNoFriendsInvitedCard()
-          )}
+                {/*  Bonus Earned Section */}
+                <BonusBreakup
+                  onPressCommissionIcon={onPressCommissionIcon}
+                  onPressGameplayBonusIcon={onPressGameplayBonusIcon}
+                  onPressRCBIcon={onPressRCBIcon}
+                />
 
-          {renderInviteNowButton()}
+                {/*  Invite More Section */}
+                <FriendsInvitedBanner />
+              </>
+            ) : (
+              renderNoFriendsInvitedCard()
+            )}
 
-          {/* Private Table Card */}
-          {renderBottomBanner('image_byot', 'Start a Private Table', () => handleNavigation('HomePrivateGames'))}
+            {renderInviteNowButton()}
 
-          {/* Friends Earnings Card */}
-          {referralCode.friendsInvited > 0 &&
-            renderBottomBanner('image_check_earnings', 'View Now', () => tabChange('Friends'))}
+            {/* Private Table Card */}
+            {renderBottomBanner('image_byot', 'Start a Private Table', () => handleNavigation('HomePrivateGames'))}
 
-          {/* My Coins Card */}
-          {renderBottomBanner('image_withdrawable_earnings', 'Check Now', () => handleNavigation('CashierCommission'))}
-        </View>
-      )}
-    </ScrollView>
+            {/* Friends Earnings Card */}
+            {referralCode.friendsInvited > 0 &&
+              renderBottomBanner('image_check_earnings', 'View Now', () => tabChange('Friends'))}
+
+            {/* My Coins Card */}
+            {renderBottomBanner('image_withdrawable_earnings', 'Check Now', () =>
+              handleNavigation('CashierCommission'),
+            )}
+          </View>
+        )}
+      </ScrollView>
+    </>
   )
 })
 

@@ -19,6 +19,7 @@ export const DATE_FORMAT = {
   'DD_MMM_YYYY': 'DD MMM, YYYY',
   'HH_mm_ss': 'HH:mm:ss',
   'h_mm_A': 'h:mm A',
+  'hh_mm_A_DD_MMM_YY': 'hh:mm A, DD MMM\'YY'
 }
 
 const getInFormat = (value, format) => {

@@ -55,6 +55,14 @@ const styles = StyleSheet.create({
   Switch: {
     paddingHorizontal: 0,
     alignItems: 'center',
+  },
+  CustomIcon: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  M10: {
+    margin: 10
   }
 })
 
@@ -152,12 +160,8 @@ storiesOf('Poker Story', module).add('All Components', () => (
       </CardView>
     </UseCase>
     <UseCase text="Should render custom icon font">
-      <View style={{
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-      }}>
-        {IconObject.icons.map(icon => <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={{ margin: 10 }} color={colors.palette.black}/>)}
+      <View style={styles.CustomIcon}>
+        {IconObject.icons.map(icon => <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={styles.M10} color={colors.palette.black}/>)}
       </View>
     </UseCase>
   </Story>

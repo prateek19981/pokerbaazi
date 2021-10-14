@@ -154,4 +154,17 @@ export const styles = StyleSheet.create({
   FlatListContentContainer: {
     paddingBottom: 20,
   } as ViewStyle,
+
+  CouponTag: {
+    fontSize: 12,
+    color: colors.palette.white,
+  },
+
+  Expiry: {
+    fontSize: 8
+  },
+
+  ML6: {
+    marginLeft: 6
+  }
 })

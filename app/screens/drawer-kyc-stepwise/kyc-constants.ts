@@ -32,6 +32,7 @@ export enum KycDocStatus {
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
   FAILED = 'failed',
+  UPDATE = 'update',
   PENDING = 'review'
 }
 
@@ -79,6 +80,10 @@ export const BankButtonAndErrorText = (status) => {
       buttonText: 'Retry Bank Verification',
       errorText: 'Your bank details are being verified.'
     }
+    case KycDocStatus.UPDATE: return {
+      buttonText: 'VERIFY AND UPDATE BANK DETAILS',
+      errorText: ''
+    }
     default: return {
       buttonText: 'Verify Bank Details',
       errorText: ''
@@ -93,6 +98,7 @@ export const addressDefaultForm = {
     frontImageName: '',
     backImageName: '',
     dob: '',
+    stateName: ''
   },
   inputValidities: {
     documentType: '',
@@ -100,6 +106,7 @@ export const addressDefaultForm = {
     frontImageName: '',
     backImageName: '',
     dob: '',
+    stateName: ''
   },
 }
 
@@ -150,10 +157,16 @@ export const addressValidationConstraints = {
       message: '^Invalid document type',
     },
   },
+  stateName: {
+    presence: {
+      allowEmpty: false,
+      message: '^Invalid state name',
+    },
+  },
   documentNumber: {
     length: {
       minimum: 10,
-      maximum: 15,
+      maximum: 17,
       message: '^Invalid document number',
     },
   },

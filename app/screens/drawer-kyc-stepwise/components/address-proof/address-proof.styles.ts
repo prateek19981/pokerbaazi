@@ -7,6 +7,10 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  SuccessContainer: {
+    minHeight: 400
+  } as ViewStyle,
+
   Loader: StyleSheet.absoluteFill as ViewStyle,
 
   CardViewContainer: {
@@ -37,6 +41,11 @@ export const styles = StyleSheet.create({
 
   DocumentTypeContainer: {
     marginHorizontal: 10,
+  } as ViewStyle,
+
+  StatePickerContainer: {
+    marginHorizontal: 10,
+    marginTop: 14
   } as ViewStyle,
 
   DocumentTypeErrorText: {

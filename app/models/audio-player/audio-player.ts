@@ -1,8 +1,10 @@
 import { types } from 'mobx-state-tree'
 
+import { withRootStore } from '../../models/extensions/with-root-store'
+
 export const AudioPlayerModel = types
-  .model({
-  }).volatile(self => ({
+  .model({})
+  .volatile(() => ({
     isPlaying: false,
     currentAudioPlaying: '',
     title: '',
@@ -10,6 +12,18 @@ export const AudioPlayerModel = types
     currentTime: 0,
     forcePause: false,
     stop: false
+  }))
+  .extend(withRootStore)
+  .views(self => ({
+    get shouldPlayAudio() {
+      return (
+        self.isPlaying &&
+        !self.forcePause &&
+        !self.stop &&
+        !self.rootStore.isAppMinimized &&
+        self.rootStore.AppStaticConfigStore.specialThemeAnthemConfig?.enabled
+      )
+    },
   }))
   .actions((self) => ({
 

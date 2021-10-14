@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime } from '@utils'
+import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
@@ -153,6 +153,19 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const renderEmptyListComponent = () => {
+    return (
+      <View style={styles.NoNotificationContainer}>
+        <GenericErrorLottie
+          title="No notifications available"
+          lottieSource={images['image_no_results']}
+          isLottie={false}
+          isImage={true}
+        />
+      </View>
+    )
+  }
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader title={'Notifications'} showBackButton={true} rightComponent={getRightComponent()} />
@@ -167,7 +180,8 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               onRefresh={onRefresh}
               refreshing={isRefreshing}
               getItemLayout={getItemLayout}
-              ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No notifications available</Text></View>}
+              contentContainerStyle={styles.ListContainer}
+              ListEmptyComponent={renderEmptyListComponent}
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}

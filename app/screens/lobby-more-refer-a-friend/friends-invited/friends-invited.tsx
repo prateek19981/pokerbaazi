@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, FunctionComponent, memo } from 'react'
+import React, { useEffect, useRef, useState, FunctionComponent, memo, useCallback } from 'react'
 import {
   ActivityIndicator,
   Animated,
@@ -32,10 +32,13 @@ import {
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import FilterButtons from '../components/filter-buttons/filter-buttons'
+import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 
 const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
+  const [pageRefresh, setPageRefresh] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const { fetchReferralList, referralList, totalRecords, friendsSelectedFilter, updateFriendsSelectedFilter } = store.ReferralStore
   const referList = referralList.map((item) => item)
   const headerComponentData = [
@@ -47,17 +50,11 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   ]
   const data = [...headerComponentData, ...referList]
   const [pageNum, setPageNum] = useState(FRIENDS_INITIAL_PAGE_NUM)
-  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const { referralCode } = store.ReferralStore
   const {
     tabChange,
     activeTab,
-    setRefreshing,
-    isRefreshing,
-    onShare,
-    isRAFLoader,
-    setIsRAFLoader,
     setActiveTab,
-    onRefresh,
   } = props
 
   const setPageToInititalNum = () => {
@@ -83,7 +80,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
 
   useEffect(() => {
     if (isLoading) return
-    if (isRefreshing) {
+    if (pageRefresh) {
       setPageToInititalNum()
       updateFriendsSelectedFilter({})
       ;(async () => {
@@ -92,10 +89,14 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
           friendsSelectedFilter?.key,
           FRIENDS_INITIAL_PAGE_NUM,
         )
-        setRefreshing(false)
+        setPageRefresh(false)
       })()
     }
-  }, [isRefreshing])
+  }, [pageRefresh])
+
+  const onRefresh = useCallback(() => {
+    setPageRefresh(true)
+  }, [])
 
   const onPressNudge = async (stages, referredName) => {
     try {
@@ -103,12 +104,15 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       const title =
         typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
       const referrerName = store.AuthStore.userNickname
+
       await Share.share({
         message: FRIENDS_INVITED_NUDGE_MESSAGE[title]
           .replace('__REFERRED_NAME__', referredName)
           .replace('__REFERRER__', referrerName),
       })
-    } catch (error) {}
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   const onEndReached = async () => {
@@ -168,15 +172,13 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
 
   const RenderItem = ({ item }) => {
     if (item.section === 'topBanner') {
-      return <InviteBanner onShare={onShare} />
+      return <InviteBanner />
     } else if (item.section === 'tabs') {
       return (
         <ReferralTopNavigator
           {...props}
           setActiveTab={(tab) => setActiveTab(tab)}
           activeTab={activeTab}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
         />
       )
     } else if (item.section === 'filters') {
@@ -186,7 +188,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
         </View>
       )
     } else if (item.section === 'loader') {
-      return isLoading && !isRefreshing ? (
+      return isLoading && !pageRefresh ? (
         <View style={styles.LoaderContainer}>
           <LoadProgress />
         </View>
@@ -310,13 +312,21 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
     }
   }
 
+  if (!referralCode?.referralCode && isLoading) {
+    return <LoadProgress visible={true} />
+  }
+
+  if (referralCode?.rafStatus !== 'active' && !isLoading) {
+    return <NotEligibleForInvite />
+  }
+
   return (
     <FlatList
       data={data}
       getItemLayout={getItemLayout}
       stickyHeaderIndices={[1]}
       renderItem={({ item }) => <RenderItem item={item} />}
-      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+      refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
       keyExtractor={(item, index) => String(index)}
       contentContainerStyle={styles.FlatListContainer}
       onEndReached={onEndReached}

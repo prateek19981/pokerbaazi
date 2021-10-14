@@ -1,5 +1,4 @@
 import { flow, types } from 'mobx-state-tree'
-import { StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
@@ -35,12 +34,55 @@ const initialState = {
   isVideoCompleted: false,
   totalRecords: 0,
   isUserDetailLoading: true,
+  ratings: {
+    individualRating: 0,
+    globalRating: 0,
+    videoId: ''
+  },
+  starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
 }
 
 export const PokerSchoolCoursesModel = types
   .model('PokerSchoolCourses')
   .extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => ({
+    courses: [],
+    freeLessons: [],
+    chapterDetails: {},
+    individualCourseDetail: {
+      courseId: '',
+      name: '',
+      description: '',
+      type: '',
+      thumbnail: '',
+      chapterCount: 0,
+      videoCount: 0,
+      quizCount: 0,
+      chapter: [],
+    },
+    watchedVideoData: {},
+    videos: [],
+    quizzes: [],
+    id: '',
+    freeLessonsFilters: [],
+    coursesFilters: [],
+    filteredFreeLessonsData: [],
+    filteredCourses: [],
+    activeList: [],
+    quizType: '',
+    currentItem: {},
+    nextItem: {},
+    videoStatus: {},
+    isVideoCompleted: false,
+    totalRecords: 0,
+    isUserDetailLoading: true,
+    ratings: {
+      individualRating: 0,
+      globalRating: 0,
+      videoId: ''
+    },
+    starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
+  }))
   .actions(self => ({
     getCoursesFilters(courses) {
       let tempFilters = []
@@ -93,6 +135,22 @@ export const PokerSchoolCoursesModel = types
       self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
     },
 
+    fetchVideoRating: flow(function* (screenId: string, videoId: string) {
+      const params = [
+        { key: 'videoId', value: videoId },
+      ]
+      try {
+        const { msg } = yield Api.getSchoolVideoRating(params)
+        self.ratings = msg.ratingsData
+        for (let i = 1; i <= self.ratings.individualRating; i++) {
+          self.starRating[i] = true
+        }
+        return self.starRating
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getVideoRatingFailed', sentryLogText: 'getVideoRating' })
+        return self.starRating
+      }
+    }),
   }))
   .actions(self => ({
     getVideoStatus: (videoId) => {
@@ -158,7 +216,7 @@ export const PokerSchoolCoursesModel = types
     getWatchedVideos: flow(function* (screenId: string) {
       const watchedVideoData = {}
       try {
-        self.rootStore.PokerSchoolStore.appProgress.userProgress.data.forEach(i => {
+        self.rootStore.PokerSchoolStore.appProgress.userProgress.forEach(i => {
           watchedVideoData[i.chapterProgress[0].chapterId] = {
             watchedVideoIds: i.chapterProgress[0].videoProgress.map(_ => _.videoId),
           }
@@ -235,8 +293,23 @@ export const PokerSchoolCoursesModel = types
       return currentItem
     },
 
-    getWatchNowItem() {
-      return self.videos.find(video => self.videoStatus[video.id]?.status !== 'completed')
-    }
+    postVideoRating: flow(function* (screenId: string, payload: any) {
+      try {
+        yield Api.postSchoolVideoRating(payload)
+        yield self.fetchVideoRating(screenId, payload.videoId)
+        return true
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
+        return false
+      }
+    }),
 
+    resetRating: () => {
+      self.ratings = {
+        individualRating: 0,
+        globalRating: 0,
+        videoId: ''
+      }
+      self.starRating = { 1: false, 2: false, 3: false, 4: false, 5: false }
+    }
   }))

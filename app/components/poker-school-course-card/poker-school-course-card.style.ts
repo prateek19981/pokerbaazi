@@ -10,10 +10,23 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  ImageContainer: {
+    height: 85,
+    width: 85,
+    borderRadius: 4,
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   Thumbnail: {
     height: '100%',
     width: '100%',
   } as ImageStyle,
+
+  PlayIcon: {
+    position: 'absolute'
+  } as ViewStyle,
 
   DetailContainer: {
     flex: 1,
@@ -39,17 +52,4 @@ export const styles = StyleSheet.create({
     marginRight: 18
   } as ViewStyle,
 
-  ImageContainer: {
-    // flex: 1,
-    height: 85,
-    width: 85,
-    borderRadius: 4,
-    overflow: 'hidden',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  PlayIcon: {
-    position: 'absolute'
-  }
 })

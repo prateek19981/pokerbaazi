@@ -135,6 +135,6 @@ export default {
     APT_SPECIAL_SERIES: "https://mobile.pokerbaazi.com/static-web/apt-india.html",
     HOW_TO_PLAY_SNG: "https://pokerbaazi.app.link/e/sit-go-mobile",
     REWARDS_TERMS_CONDITIONS: "https://www.pokerbaazi.com/terms-of-use",
-    CHAT_WITH_US: "https://v2.zopim.com/widget/livechat.html?api_calls=%5B%5B%22theme.setColors%22%2C%5B%7B%22%22%3A%22%2319b8f4%22%7D%5D%5D%2C%5B%22theme.setTheme%22%2C%5B%22zendesk%22%5D%5D%5D&hostname=www.pokerbaazi.com&key=4f6pb8W8YHhiEnhqq0mrup2NXyoMIsoq&lang=en-US&"
+    CHAT_WITH_US: "https://www.pokerbaazi.com/support"
   }
 }

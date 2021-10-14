@@ -362,6 +362,8 @@ const PokerModalChatComponent = memo(
     const copyRef = useRef(null)
     const [currentAudio, setAudio] = useState(null)
     const inputAnimation = useRef(null)
+    const chatReplySection = useRef(null)
+    const chatBlockSection = useRef(null)
 
     const store = useStores()
     const authDetails = store.AuthStore
@@ -525,12 +527,26 @@ const PokerModalChatComponent = memo(
       StatusBar.setHidden(true)
     }).current
 
-    const show = useRef(() => {
+    const showChatBlock = useRef((isChatBlocked) => {
+      setTimeout(() => {
+        if (isChatBlocked) {
+          chatReplySection.current && chatReplySection.current.setNativeProps({ display: 'none' })
+          chatBlockSection.current && chatBlockSection.current.setNativeProps({ display: 'flex' })
+        } else {
+          chatReplySection.current && chatReplySection.current.setNativeProps({ display: 'flex' })
+          chatBlockSection.current && chatBlockSection.current.setNativeProps({ display: 'none' })
+        }
+      }, 250)
+    }).current
+
+    const show = useRef((gameState) => {
+      const { isChatBlocked } = gameState?.state || {}
       StatusBar.setHidden(false)
       if (!gameModalRef?.current) {
         Sentry.log(`Screen: poker-modal-chat, method: show, ref: gameModalRef, refValue: ${gameModalRef}`)
       }
       gameModalRef.current && gameModalRef.current.show()
+      showChatBlock(isChatBlocked)
     }).current
 
     const onClickChatPhrases = useRef(async item => {
@@ -913,143 +929,152 @@ const PokerModalChatComponent = memo(
           ListEmptyComponent={listEmptyComponent}
           contentContainerStyle={!chatHistory?.length && styles.FlexOne}
         />
-        <View ref={replyBoxRef} style={styles.ReplyContainer}>
-          <View style={styles.ReplyInnerContainer}>
-            <View style={[styles.RowCentred, styles.JustifyContentSB]}>
-              <TextInput
-                ref={replyNameRef}
-                style={styles.ReplyUserNameText}
-                underlineColorAndroid={null}
-                editable={false}
-              />
+        <View ref={chatReplySection} style={styles.ReplySection}>
+          <View ref={replyBoxRef} style={styles.ReplyContainer}>
+            <View style={styles.ReplyInnerContainer}>
+              <View style={[styles.RowCentred, styles.JustifyContentSB]}>
+                <TextInput
+                  ref={replyNameRef}
+                  style={styles.ReplyUserNameText}
+                  underlineColorAndroid={null}
+                  editable={false}
+                />
+                <TouchableOpacity
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                  onPress={closeReplyBox}
+                  hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}
+                >
+                  <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
+                </TouchableOpacity>
+              </View>
+              <TextInput ref={messageRef} style={styles.ReplyMessageText} underlineColorAndroid={null} editable={false} />
+            </View>
+          </View>
+          <View style={styles.ChatActionContainer}>
+            <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
+              <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onClickReplyOption}>
+                <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
+                <Text style={styles.MessageOptionText}>Reply</Text>
+              </TouchableOpacity>
               <TouchableOpacity
+                ref={copyRef}
+                style={[styles.MessageOptionBlock, styles.CopyOption]}
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={closeReplyBox}
-                hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}
+                onPress={onClickCopyOption}
               >
-                <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
+                <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
+                <Text style={styles.MessageOptionText}>Copy</Text>
               </TouchableOpacity>
             </View>
-            <TextInput ref={messageRef} style={styles.ReplyMessageText} underlineColorAndroid={null} editable={false} />
+            <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
+              <CustomGradient
+                colors={[colors.palette.grey2B, colors.palette.grey45]}
+                useAngle={true}
+                angle={260}
+                angleCenter={{ x: 0.5, y: 0.5 }}
+                style={styles.InputContainerGradient}
+              >
+                <View style={styles.AudioContainer} ref={audioContainerRef}>
+                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                    <CustomImage source={images['image_bin']} style={styles.BinImage} />
+                  </TouchableOpacity>
+                  <RecordingAnimation ref={recordingAnimationRef} />
+                  <TextInput
+                    ref={audioTimerRef}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    style={styles.TimerText}
+                    defaultValue={'00:00'}
+                  />
+                  <View ref={sendAudioRef} style={styles.SendAudioImage}>
+                    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onSendAudio}>
+                      <AnimatedFastImage
+                        source={images['image_send_button']}
+                        style={styles.SendButton}
+                        resizeMode="contain"
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View style={styles.RowCentred} ref={textContainerRef}>
+                  <TouchableOpacity
+                    style={styles.TagUserContainer}
+                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                    onPress={openUserList}
+                    disabled={users.length === 0}
+                  >
+                    <Text style={styles.TagText}>@</Text>
+                  </TouchableOpacity>
+                  <TextInput
+                    ref={chatInputRef}
+                    onFocus={closeSheet}
+                    placeholder={translate('pokerTable.typeYourMessage')}
+                    placeholderTextColor={colors.palette.greyCC}
+                    style={styles.InputStyle}
+                    autoCorrect={false}
+                    onChangeText={onChangeText}
+                    underlineColorAndroid={null}
+                    multiline={true}
+                  />
+                  <View style={styles.SendMsgIconContainer}>
+                    <TouchableOpacity
+                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                      style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
+                      onPress={checkPermissionAudio}
+                    >
+                      <AnimatedFastImage
+                        source={images['image_audio_note']}
+                        style={[styles.StartRecordButton, { opacity: iconOpacity }]}
+                        resizeMode="contain"
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                      onPress={submitText}
+                      style={[styles.SendButtonContainer, {
+                        zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
+                      }]}
+                    >
+                      <AnimatedFastImage
+                        source={images['image_send_button']}
+                        style={[
+                          styles.SendButton,
+                          {
+                            opacity: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
+                          },
+                        ]}
+                        resizeMode="contain"
+                      />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </CustomGradient>
+            </Animated.View>
+            <Animated.View style={[styles.Row, { transform: [{ translateX: iconTranslateX }] }]}>
+              <Icon
+                onPress={toggleActionSheet}
+                style={styles.ChatActionIcon}
+                name={'table-chat'}
+                key={'table-chat'}
+                size={Device.horizontalScale(24)}
+                color={colors.palette.grey}
+              />
+              <Icon
+                name={'table-chat-more'}
+                onPress={toggleOptionSheet}
+                style={styles.ChatActionIcon}
+                size={Device.horizontalScale(24)}
+                color={colors.palette.grey}
+              />
+            </Animated.View>
           </View>
         </View>
-        <View style={styles.ChatActionContainer}>
-          <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
-            <TouchableOpacity style={styles.MessageOptionBlock} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onClickReplyOption}>
-              <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
-              <Text style={styles.MessageOptionText}>Reply</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              ref={copyRef}
-              style={[styles.MessageOptionBlock, styles.CopyOption]}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={onClickCopyOption}
-            >
-              <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
-              <Text style={styles.MessageOptionText}>Copy</Text>
-            </TouchableOpacity>
+        <View ref={chatBlockSection} style={styles.ChatBlock}>
+          <CustomImage source={images['image_block_sign']} style={styles.BlockSignImage}/>
+          <View style={styles.ChatBlockContainer}>
+            <Text style={styles.BlockTitle}>You have been blocked due to Misconduct</Text>
+            <Text style={styles.BlockDescription}>Please wait for 24 hours or contact support.</Text>
           </View>
-          <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
-            <CustomGradient
-              colors={[colors.palette.grey2B, colors.palette.grey45]}
-              useAngle={true}
-              angle={260}
-              angleCenter={{ x: 0.5, y: 0.5 }}
-              style={styles.InputContainerGradient}
-            >
-              <View style={styles.AudioContainer} ref={audioContainerRef}>
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
-                  <CustomImage source={images['image_bin']} style={styles.BinImage} />
-                </TouchableOpacity>
-                <RecordingAnimation ref={recordingAnimationRef} />
-                <TextInput
-                  ref={audioTimerRef}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  style={styles.TimerText}
-                  defaultValue={'00:00'}
-                />
-                <View ref={sendAudioRef} style={styles.SendAudioImage}>
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onSendAudio}>
-                    <AnimatedFastImage
-                      source={images['image_send_button']}
-                      style={styles.SendButton}
-                      resizeMode="contain"
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-              <View style={styles.RowCentred} ref={textContainerRef}>
-                <TouchableOpacity
-                  style={styles.TagUserContainer}
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  onPress={openUserList}
-                  disabled={users.length === 0}
-                >
-                  <Text style={styles.TagText}>@</Text>
-                </TouchableOpacity>
-                <TextInput
-                  ref={chatInputRef}
-                  onFocus={closeSheet}
-                  placeholder={translate('pokerTable.typeYourMessage')}
-                  placeholderTextColor={colors.palette.greyCC}
-                  style={styles.InputStyle}
-                  autoCorrect={false}
-                  onChangeText={onChangeText}
-                  underlineColorAndroid={null}
-                  multiline={true}
-                />
-                <View style={styles.SendMsgIconContainer}>
-                  <TouchableOpacity
-                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                    style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
-                    onPress={checkPermissionAudio}
-                  >
-                    <AnimatedFastImage
-                      source={images['image_audio_note']}
-                      style={[styles.StartRecordButton, { opacity: iconOpacity }]}
-                      resizeMode="contain"
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                    onPress={submitText}
-                    style={[styles.SendButtonContainer, {
-                      zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
-                    }]}
-                  >
-                    <AnimatedFastImage
-                      source={images['image_send_button']}
-                      style={[
-                        styles.SendButton,
-                        {
-                          opacity: Animated.subtract(1, Animated.multiply(iconOpacity, 1)),
-                        },
-                      ]}
-                      resizeMode="contain"
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </CustomGradient>
-          </Animated.View>
-          <Animated.View style={[styles.Row, { transform: [{ translateX: iconTranslateX }] }]}>
-            <Icon
-              onPress={toggleActionSheet}
-              style={styles.ChatActionIcon}
-              name={'table-chat'}
-              key={'table-chat'}
-              size={Device.horizontalScale(24)}
-              color={colors.palette.grey}
-            />
-            <Icon
-              name={'table-chat-more'}
-              onPress={toggleOptionSheet}
-              style={styles.ChatActionIcon}
-              size={Device.horizontalScale(24)}
-              color={colors.palette.grey}
-            />
-          </Animated.View>
         </View>
         <SwipeModal
           ref={actionSheetRef}
@@ -1171,7 +1196,7 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
     if (!chatModalRef?.current) {
       Sentry.log(`Screen: poker-modal-chat, method: parent show, ref: chatModalRef, refValue: ${chatModalRef}`)
     }
-    chatModalRef.current && chatModalRef.current.show()
+    chatModalRef.current && chatModalRef.current.show(gameState)
     addMessage(gameState)
   }
 

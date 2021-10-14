@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View, NativeModules } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,7 +9,7 @@ import {
   Carousel,
   CustomImage,
   HeaderAddCashButton,
-  IconHeader,
+  IconHeader, Nudge,
   Pagination,
   ScreenHeader,
   TinyCarousel,
@@ -22,8 +22,6 @@ import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
-import { CleverTap } from '@services'
-import { SfsConnector } from '../../services/connector-sfs'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -93,36 +91,28 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       store.AppBannersStore.fetchAppBanners()
       store.CashierStore.getPendingBonus(true)
 
-      const connector = new SfsConnector()
-      connector.initSFS()
-
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
+      if (Device.isAndroid) {
+        NativeModules.CTNotification.readOnceAsync(data => {
+          if (data) {
+            const item = JSON.parse(data.data)
+            deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+          }
+        })
+      }
+
       if (iosNotification) {
         deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
         Storage.remove('IOS_NOTIFICATION', false)
       }
-
-      CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
-        try {
-          if (event?.data) {
-            const item = JSON.parse(event.data)
-            if (item) {
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
-            }
-          }
-        } catch (e) {
-          console.log('Error CleverTapPushNotificationClicked', e)
-        }
-      })
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
-      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
     }
   }, [])
 
@@ -234,30 +224,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
 
-  const paymentNudge = () => {
-    return (
-      <View style={styles.NudgeContainer}>
-        <View style={styles.NudgeWrapper}>
-          <View style={styles.CenteredRow}>
-            <CustomImage source={images['image_payment_nudge_icon']} style={styles.NudgeImage}/>
-          </View>
-          <View style={styles.NudgeTextContainer}>
-            <Text style={styles.PaymentNudgeTitle}>Add cash and head to the felts</Text>
-            <Text style={styles.PaymentNudgeDesc}>Top-up your cash balance now!</Text>
-          </View>
-          <View style={styles.CenteredRow}>
-            <TouchableOpacity onPress={onRetryFailedPayment} style={styles.RetryButtonContainer}>
-              <Text style={styles.RetryButtonText}>RETRY NOW</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.CloseIcon} onPress={store.PaymentStore.clearLastTransaction}>
-              <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    )
-  }
-
   return (
     <View style={styles.Container}>
       <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
@@ -312,7 +278,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && paymentNudge()}
+      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
+        <Nudge
+          title={'Add cash and head to the felts'}
+          description={'Top-up your cash balance now!'}
+          actionText={'RETRY NOW'}
+          onAction={onRetryFailedPayment}
+          onClose={store.PaymentStore.clearLastTransaction}
+        />
+      )}
     </View>
   )
 })

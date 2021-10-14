@@ -40,6 +40,7 @@ export const RedeemGiftCardModel = types
       try {
         const data = yield Api.redeemGiftCard({ code })
         self.redeemedGiftCard = data.msg
+        self.rootStore.UserStore.updateSelectedStateName(data.msg?.userSelectedState)
         self.isLoading = false
       } catch (error) {
         self.isLoading = false

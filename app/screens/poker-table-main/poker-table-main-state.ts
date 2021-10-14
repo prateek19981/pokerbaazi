@@ -123,7 +123,9 @@ const state: PokerTableState = {
 
   isSng: false,
 
-  isFreeRollTourney: false
+  isFreeRollTourney: false,
+
+  isChatBlocked: false
 }
 
 const gameState: PokerTableState | { } = { }

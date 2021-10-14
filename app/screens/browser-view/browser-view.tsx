@@ -1,15 +1,16 @@
-import * as React from 'react'
-import { useEffect } from 'react'
-import { KeyboardAvoidingView, LogBox, View } from 'react-native'
-import ProgressWebView from 'react-native-progress-webview'
+import React, { useEffect } from 'react'
+import { KeyboardAvoidingView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { ScreenHeader, StatusBar } from '../../components'
-import { styles } from './browser-view.styles'
-import { colors } from '@theme'
+import ProgressWebView from 'react-native-progress-webview'
 import tinycolor from 'tinycolor2'
+
+import { ScreenHeader, StatusBar } from '@components'
 import { Device, deeplinkNavigate } from '@utils'
+import { colors } from '@theme'
 import { Sentry } from '@services'
 import { useStores } from '@models'
+
+import { styles } from './browser-view.styles'
 
 interface BrowserViewProps {
   route?: any
@@ -24,7 +25,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     title,
     showHeader = true,
     headerColor = colors.palette.blue04,
-    onNavigationStateChange = () => {},
+    onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
     onBackButtonPress
@@ -39,12 +40,10 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   }
 
   useEffect(() => {
-    LogBox.ignoreLogs([
-      'Non-serializable values were found in the navigation state'
-    ])
-    if (uri.includes('youtube')) {
-      store.AudioPlayerStore.setForcePause(true)
-    }
+    // LogBox.ignoreLogs([
+    //   'Non-serializable values were found in the navigation state'
+    // ])
+
     return () => {
       store.AudioPlayerStore.setForcePause(false)
     }
@@ -52,21 +51,29 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const navigation = useNavigation()
 
-  const ContainerCmp = avoidKeyboard ? KeyboardAvoidingView : View
-  let isDarkBg = true
-  if (tinycolor(headerColor).getBrightness() > 128)
-    isDarkBg = false
+  const ContainerView = avoidKeyboard ? KeyboardAvoidingView : View
+
+  const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
   const handleBrowserMessage = (message) => {
     try {
-      deeplinkNavigate(navigation, JSON.parse(message), true).then(() => {})
+      const params = JSON.parse(message)
+
+      if ('videoIsPlaying' in params) {
+        store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
+      }
+
+      if (params.redirectionType) {
+        deeplinkNavigate(navigation, params, true).then(() => {})
+
+      }
     } catch (error) {
       Sentry.log(`Error in handling webview post message: ${error}`)
     }
   }
 
   return uri ? (
-    <ContainerCmp behavior={'padding'} style={styles.Container}>
+    <ContainerView behavior={'padding'} style={styles.Container}>
       {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
@@ -93,6 +100,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
         userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
       />
-    </ContainerCmp>
+    </ContainerView>
   ) : null
 }

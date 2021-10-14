@@ -190,6 +190,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
     navigation.navigate('BrowserView', {
       uri: config.STATIC_SCREENS.FAQ,
       title: 'FAQ',
+      showHeader: false
     })
   }
 

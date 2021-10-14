@@ -93,7 +93,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     if (Device.isFree) {
       trackEventCleverTap(
-        translate('trackingEventNames.freeGames'),
+        translate('trackingEventNames.freeGamesClick'),
         store.AuthStore.userNickname,
         store.AuthStore.userId,
       )
@@ -178,7 +178,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   onItemPress={onPress}
                   showEmptyFooter = {gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 />
-              )
+                )
           }
         </View>
       </CustomImageBackground>

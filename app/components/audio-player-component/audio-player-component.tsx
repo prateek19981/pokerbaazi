@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { useEffect, useImperativeHandle, useRef } from 'react'
 import { Easing, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,10 +12,10 @@ import { CustomImage } from '../custom-image'
 
 import { styles } from './audio-player-component.style'
 
-interface NpsMusicPlaceholderProps {
-  playerType?: "mini" | 'large' | 'hidden'
+interface MusicPlaceholderProps {
+  playerType?: 'mini' | 'large' | 'hidden'
   audio?: SoundType
-  loops?: number,
+  loops?: number
   tag?: string
   isMainPlayer?: boolean
   onPress?: () => void
@@ -25,14 +25,14 @@ let audioManager = null
 let audioAdapter = null
 let currentAudio = null
 
-export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> = observer((props:NpsMusicPlaceholderProps, ref) => {
+export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
-  const { title, isPlaying, forcePause, stop, totalDuration, currentTime } = store.AudioPlayerStore
-  const { isSpecialAnthemEnabled } = store.AppStaticConfigStore
-  const isAppMinimized = store.isAppMinimized
+
+  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime } = store.AudioPlayerStore
+  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const isHidden = playerType === 'hidden'
   const isMiniPlayer = playerType === 'mini'
@@ -76,7 +76,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   const addProgressListener = () => {
     if (!progressInterval.current) {
       progressInterval.current = setInterval(async() => {
-        const progress = Math.round(await audioManager?.getProgress() as number)
+        const progress = Math.round((await audioManager?.getProgress()) as number)
         store.AudioPlayerStore.setCurrentTime(progress)
       }, 1000)
     }
@@ -94,24 +94,22 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
   }, [currentTime, totalDuration])
 
   useEffect(() => {
-    if (isPlaying && !forcePause && !isAppMinimized) {
+    if (shouldPlayAudio) {
       playAudio()
-    } else {
-      pauseAudio()
-    }
-  }, [isPlaying, forcePause, isAppMinimized])
-
-  useEffect(() => {
-    if (isMiniPlayer && isPlaying && !forcePause) {
-      addProgressListener()
+      if (isMiniPlayer) {
+        addProgressListener()
+      } else {
+        removeProgressListener()
+      }
     } else {
       removeProgressListener()
+      pauseAudio()
     }
-  }, [isMiniPlayer, isPlaying, forcePause])
+  }, [isMiniPlayer, shouldPlayAudio])
 
   useEffect(() => {
     (async() => {
-      if (audio && audio !== currentAudio && isSpecialAnthemEnabled) {
+      if (audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) {
         currentAudio = audio
         await loadAudio()
       }
@@ -131,6 +129,7 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
     if (isMainPlayer) {
       store.AudioPlayerStore.setPlaying(true)
     }
+
     return () => {
       removeProgressListener()
       if (isMainPlayer) {
@@ -143,27 +142,36 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
 
   useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 
-  if (isHidden || !isSpecialAnthemEnabled) {
+  if (isHidden || !specialThemeAnthemConfig?.enabled) {
     return null
   } else if (isMiniPlayer) {
     return (
       <View style={styles.ContainerMini}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={togglePlayingStatus} style={styles.CircularWrapper}>
+        <TouchableOpacity
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          onPress={togglePlayingStatus}
+          style={styles.CircularWrapper}
+        >
           <View style={styles.MusicControlButton}>
-            <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicControlIcon} />
+            <CustomImage
+              source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
+              style={styles.MusicControlIcon}
+            />
           </View>
           <CircularProgress
             size={28}
             width={2}
             fill={0}
             rotation={0}
-            ref={(ref) => { animatedCircularRef.current = ref }}
+            ref={(ref) => {
+              animatedCircularRef.current = ref
+            }}
             style={styles.AnimatedProgress}
             tintColor={colors.palette.orange}
             backgroundColor={colors.palette.whiteO1}
           />
         </TouchableOpacity>
-        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress} >
+        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress}>
           <Text style={styles.TitleTextMini}>{title}</Text>
         </TouchableOpacity>
       </View>
@@ -173,14 +181,17 @@ export const AudioPlayerComponent: FunctionComponent<NpsMusicPlaceholderProps> =
       <View style={styles.ContainerLarge}>
         <View style={styles.SpecialSeriesMusicElement}>
           <View style={styles.BlurView}>
-            <View style={styles.IconWrapper} >
+            <View style={styles.IconWrapper}>
               <View style={styles.IconView}>
                 <CustomImage source={images[audioManager?.getIcon()]} style={styles.Icon} />
               </View>
               <Text style={styles.TitleTextLarge}>{title}</Text>
             </View>
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
-              <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon'] } style={styles.MusicBiggerControlIcon} />
+              <CustomImage
+                source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
+                style={styles.MusicBiggerControlIcon}
+              />
             </TouchableOpacity>
           </View>
         </View>

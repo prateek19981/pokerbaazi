@@ -56,19 +56,18 @@ export const styles = StyleSheet.create({
     left: 0,
   } as ViewStyle,
 
-  FlatListStyle: {
-  } as ViewStyle,
+  FlatListStyle: {} as ViewStyle,
 
   FooterContainer: {
-    height: Device.isIphoneX ? 100 : 80
+    height: Device.isIphoneX ? 100 : 80,
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: 0
+    paddingBottom: 0,
   } as ViewStyle,
 
   FlatListContainerHeight: {
-    height: '100%'
+    height: '100%',
   } as ViewStyle,
 
   EmptyList: {
@@ -82,7 +81,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
     marginHorizontal: 15,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   CloseHandleContainer: {
@@ -188,6 +187,11 @@ export const styles = StyleSheet.create({
     height: 40,
   } as ViewStyle,
 
+  RightComponent: {
+    fontSize: 14,
+    color: colors.palette.white,
+  },
+
   ItemCenterHeaderContainer: {
     height: 45,
   } as ViewStyle,
@@ -285,7 +289,7 @@ export const styles = StyleSheet.create({
   TableDetailsContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: '19%'
+    width: '19%',
   } as ViewStyle,
 
   BottomTableDetailsContainer: {
@@ -325,7 +329,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9D,
     marginTop: 2,
     width: 60,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   TableDetailsValuesMiddle: {
@@ -353,7 +357,7 @@ export const styles = StyleSheet.create({
 
   StraddleText: {
     textAlign: 'center',
-    fontSize: 16
+    fontSize: 16,
   } as TextStyle,
 
   ListContainer: {
@@ -361,5 +365,4 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,
-
 })

@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.524+staging-test.soft",
+  "version": "2.0.552+staging-prod.soft",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.0.43",
   "scripts": {
@@ -50,7 +50,7 @@
     "@react-navigation/material-top-tabs": "^6.0.2",
     "@react-navigation/native": "^6.0.2",
     "@react-navigation/stack": "^6.0.6",
-    "@sentry/react-native": "^2.6.0",
+    "@sentry/react-native": "^3.1.1",
     "axios": "^0.21.1",
     "clevertap-react-native": "^0.5.1",
     "credit-card-type": "^9.1.0",
@@ -130,6 +130,7 @@
     "socket.io-client": "^2.3.0",
     "tinycolor2": "^1.4.2",
     "validate.js": "0.13.1",
+    "victory-native": "^35.5.5",
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {

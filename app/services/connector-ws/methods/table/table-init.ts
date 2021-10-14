@@ -144,6 +144,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
+        isOnFire: this.parseBool(user.isOnFire),
         location,
         state,
         cards
@@ -854,6 +855,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameAntiBankingTime = gameAntiBankingTime
   gameState.tableShifting = isShiftingTable
   gameState.timestamp = response.classObj.timestamp
+  gameState.isChatBlocked = false
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp

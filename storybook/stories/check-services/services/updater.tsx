@@ -77,7 +77,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
       subTitle={
         !isLoading
           ? (<Text style={styles.SubTitle} >{ info && `(${info.version})`}</Text>)
-          : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
+          : (<ActivityIndicator animating size="small" style={styles.Indicator}/>)
       }
       headerRight={(
         !info ? (
@@ -87,19 +87,19 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
             activeOpacity={0.3}
             accessibilityRole="button"
           >
-            <Text style={{ textAlign: 'right' }}> Update </Text>
+            <Text style={styles.AlignRight}> Update </Text>
           </TouchableOpacity>
         ) : (
-          <View style={{ flexDirection: 'row' }}>
+          <View style={styles.Row}>
             {!info.force && (
               <TouchableOpacity
                 onPress={onSkip}
                 delayPressIn={0}
                 activeOpacity={0.3}
                 accessibilityRole="button"
-                style={{ marginRight: 20 }}
+                style={styles.MR20}
               >
-                <Text style={{ textAlign: 'right' }}> Skip </Text>
+                <Text style={styles.AlignRight}> Skip </Text>
               </TouchableOpacity>
             )}
             {isDownload ? (
@@ -109,11 +109,11 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 activeOpacity={0.3}
                 accessibilityRole="button"
               >
-                <Text style={{ textAlign: 'right' }}> Install </Text>
+                <Text style={styles.AlignRight}> Install </Text>
               </TouchableOpacity>
             ) : (
               progress > 0 ? (
-                <Text style={{ textAlign: 'right' }}> {Math.round(progress * 100)} % </Text>
+                <Text style={styles.AlignRight}> {Math.round(progress * 100)} % </Text>
               ) : (
                 <TouchableOpacity
                   onPress={onDownload}
@@ -121,7 +121,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                   activeOpacity={0.3}
                   accessibilityRole="button"
                 >
-                  <Text style={{ textAlign: 'right' }}> Download </Text>
+                  <Text style={styles.AlignRight}> Download </Text>
                 </TouchableOpacity>
               )
             )}

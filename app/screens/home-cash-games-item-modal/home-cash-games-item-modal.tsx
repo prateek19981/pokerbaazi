@@ -111,7 +111,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getRightComponent = () => (
     <View style={styles.ItemRightHeaderContainer}>
-      <Text style={{ fontSize: 14, color: colors.palette.white }}>
+      <Text style={styles.RightComponent}>
         {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
       </Text>
     </View>

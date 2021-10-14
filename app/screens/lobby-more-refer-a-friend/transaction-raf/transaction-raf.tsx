@@ -16,11 +16,14 @@ import { TRANSACTION_FILTERS, TRANSACTION_ITEM_HEIGHT, TRANSACTION_LIMIT, TRANS_
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import FilterButtons from '../components/filter-buttons/filter-buttons'
+import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 
 const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
+  const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(TRANS_INITIAL_PAGE_NUM)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const {
     fetchReferralTransaction,
     referralTransaction,
@@ -36,20 +39,8 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     { section: 'emptyList' },
   ]
   const data = [...headerComponentData, ...referralTransaction]
-  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
-  const {
-    onPressCommissionIcon,
-    onPressRCBIcon,
-    tabChange,
-    activeTab,
-    setRefreshing,
-    isRefreshing,
-    onShare,
-    isRAFLoader,
-    setIsRAFLoader,
-    setActiveTab,
-    onRefresh,
-  } = props
+  const { referralCode } = store.ReferralStore
+  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab, setActiveTab } = props
 
   /**
    * Will show error for given key thrown by API call
@@ -78,7 +69,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
 
   useEffect(() => {
     if (isLoading) return
-    if (isRefreshing) {
+    if (pageRefresh) {
       setPageToInititalNum()
       updateTransactionSelectedFilter({})
       ;(async () => {
@@ -87,10 +78,14 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
           transactionSelectedFilter?.key,
           TRANS_INITIAL_PAGE_NUM,
         )
-        setRefreshing(false)
+        setPageRefresh(false)
       })()
     }
-  }, [isRefreshing])
+  }, [pageRefresh])
+
+  const onRefresh = useCallback(() => {
+    setPageRefresh(true)
+  }, [])
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || totalRecords < TRANSACTION_LIMIT * (pageNum + 1)) return
@@ -187,17 +182,9 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
 
   const renderItem = (item, index) => {
     if (item.section === 'topBanner') {
-      return <InviteBanner onShare={onShare} />
+      return <InviteBanner />
     } else if (item.section === 'tabs') {
-      return (
-        <ReferralTopNavigator
-          {...props}
-          setActiveTab={(tab) => setActiveTab(tab)}
-          activeTab={activeTab}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
-        />
-      )
+      return <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
     } else if (item.section === 'filters') {
       return referralTransaction.length ? (
         <View style={styles.FilterContainer}>
@@ -209,7 +196,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
         </View>
       ) : null
     } else if (item.section === 'loader') {
-      return isLoading && !isRefreshing ? (
+      return isLoading && !pageRefresh ? (
         <View style={styles.LoaderContainer}>
           <LoadProgress />
         </View>
@@ -225,11 +212,19 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     return { length: TRANSACTION_ITEM_HEIGHT, offset: TRANSACTION_ITEM_HEIGHT * index, index }
   }
 
+  if (!referralCode?.referralCode && isLoading) {
+    return <LoadProgress visible={true} />
+  }
+
+  if (referralCode?.rafStatus !== 'active' && !isLoading) {
+    return <NotEligibleForInvite />
+  }
+
   return (
     <FlatList
       data={data}
       stickyHeaderIndices={[1]}
-      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+      refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
       getItemLayout={getItemLayout}
       renderItem={({ item, index }) => renderItem(item, index)}
       keyExtractor={(item, index) => String(index)}

@@ -94,6 +94,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
+        isOnFire: this.parseBool(user.isOnFire),
         location,
         seatId,
         state,
@@ -331,6 +332,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.gameLevel = gameLevel
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
+  gameState.isChatBlocked = false
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

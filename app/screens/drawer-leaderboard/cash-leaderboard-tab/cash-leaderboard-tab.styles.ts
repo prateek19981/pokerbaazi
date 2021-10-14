@@ -112,4 +112,8 @@ export const styles = StyleSheet.create({
   SmallCup: { height: 19, width: 19 },
 
   CalendarImage: { width: 12, height: 14, marginLeft: 16, marginRight: 10 },
+
+  Date: {
+    fontSize: 11
+  }
 })

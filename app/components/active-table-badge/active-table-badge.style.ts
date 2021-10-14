@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 20,
     elevation: 4.5,
     zIndex: 10,
-    bottom: 25 + (Device.insetBottom / 2)
+    bottom: 25 + Device.insetBottom / 2,
   } as ViewStyle,
 
   OpenTableText: {
@@ -46,7 +46,10 @@ export const styles = StyleSheet.create({
     fontSize: 13 * Device.tableScale,
     fontFamily: fonts.regular,
     padding: 1,
-    includeFontPadding: false
+    includeFontPadding: false,
   } as TextStyle,
 
+  MR11: {
+    marginRight: 11,
+  },
 })

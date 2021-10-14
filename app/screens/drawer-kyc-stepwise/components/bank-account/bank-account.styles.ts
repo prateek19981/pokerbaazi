@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NoteText: {
-    color: colors.palette.black161,
+    color: colors.palette.grey989,
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,

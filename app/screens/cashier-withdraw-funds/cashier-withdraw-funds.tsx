@@ -127,7 +127,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const goToBalanceMechanics = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BALANCE_MECHANICS, title: 'Balance Mechanics' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.BALANCE_MECHANICS, title: 'Balance Mechanics', showHeader: false })
   }
 
   const openLockedAmountModal = () => {
@@ -142,7 +142,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const withdrawalCardView = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+        <View style={styles.WithdrawalCard}>
           <View style={styles.CenteredRow}>
             <SummaryIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
@@ -168,7 +168,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     } = params || {}
     return (
       <CardView key={key} isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+        <View style={styles.Wrapper}>
           <View style={styles.CenteredRow}>
             <Icon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
@@ -187,7 +187,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const balanceMechanicsCardView = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToBalanceMechanics}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+        <View style={styles.Wrapper}>
           <View style={styles.CenteredRow}>
             <BalanceMechanics style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>

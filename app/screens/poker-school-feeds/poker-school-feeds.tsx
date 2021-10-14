@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { View, ScrollView, Text } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -9,8 +9,7 @@ import {
   ScreenHeader,
   StatusBar,
   CustomYoutubeIframe,
-  YoutubeIframeRef,
-  FilterButtonsMultple,
+  FilterButtonsMultiple,
   GenericErrorLottie,
 } from '@components'
 import { Device, images } from '@utils'
@@ -29,7 +28,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
-  const playerRef = useRef<YoutubeIframeRef[]>([])
 
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
@@ -67,14 +65,14 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={'Feed'}
+        title={translate(`pokerSchoolStatic.feed`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <LoadProgress />
+      {isLoading ? <LoadProgress visible={true}/>
         : filteredFeeds.length ? <>
-          <FilterButtonsMultple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
+          <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
           <ScrollView>
             {filteredFeeds.map((item, index) => {
               return (
@@ -82,7 +80,6 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
                   <View style={styles.IframeContainer}>
                     <CustomYoutubeIframe
                       videoId={item.videoId}
-                      ref={playerRef[index]}
                       onChangeStateCustom={(event) => onChange(event, index)}
                       play={index === playing}
                     />

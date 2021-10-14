@@ -81,7 +81,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     return isVisible ? (
       <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
         <Text style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
         <Animated.View style={[
           styles.UserTurnNotification,
           { opacity: turnIndicatorOpacity, transform: [{ scale: turnIndicatorOpacity }] }

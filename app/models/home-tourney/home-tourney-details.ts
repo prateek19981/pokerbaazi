@@ -60,6 +60,9 @@ export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
   .volatile(() => initialState)
+  .volatile(() => ({
+    showSatelliteNudge: true
+  }))
   .views(self => ({
     get isVisible() {
       return !!self.regMessage
@@ -85,6 +88,10 @@ export const HomeTourneyDetailsModel = types
 
     setLoading: (value: boolean) => {
       self.isLoading !== value && (self.isLoading = value)
+    },
+
+    setShowStatusSatelliteNudge: (value: boolean) => {
+      self.showSatelliteNudge = value
     },
   }))
   .actions(self => {

@@ -59,7 +59,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       </View>
       <View style={styles.CashValueContainer}>
         <CustomImage source={images['image_calendar']} style={styles.CalendarImage}/>
-        <Text style={{ fontSize: 11 }}>
+        <Text style={styles.Date}>
           {moment(item.promotionStartDate).format('ll')} - {moment(item.promotionEndDate).format('ll')}
         </Text>
         <View style={styles.ActiveTextContainer}>

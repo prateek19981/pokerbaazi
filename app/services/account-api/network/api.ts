@@ -104,6 +104,10 @@ import { GetPokerSchoolFreeQuizzes } from '../api-invokes/get-poker-school-free-
 import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
 import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapter-quiz'
+import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
+import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video-rating'
+import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
+import { GetStatesList } from '../api-invokes/get-state-list'
 
 /**
  * Manages all requests to the API.
@@ -822,14 +826,14 @@ export class Api {
   }
 
   /**
-   * School Home Data
+   * Get School Home Data
    */
   static async getSchoolHomeScreen() {
     return new GetSchoolHomeScreen().invoke()
   }
 
   /**
-   * School Home Data
+   * Get School Free Lessons
    */
   static async getSchoolFreeLessons(params): Promise<Types.APIResult> {
     return new GetSchoolFreeLessons().invoke(params)
@@ -843,10 +847,24 @@ export class Api {
   }
 
   /**
-   * Get Chapter Details
+   * Get Feed Details
    */
   static async getSchoolFeedDetails() {
     return new GetSchoolFeeds().invoke()
+  }
+
+  /**
+   * Get school video rating
+   */
+  static async getSchoolVideoRating(params) {
+    return new GetPokerSchoolVideoRating().invoke(params)
+  }
+
+  /**
+   * Post user video rating
+   */
+  static async postSchoolVideoRating(payload) {
+    return new PostPokerSchoolVideoRating().invoke(payload)
   }
 
   /**
@@ -854,5 +872,19 @@ export class Api {
    */
   static async getFantasyGameUrl(): Promise<Types.DefaultResult> {
     return new GetFantasyGameUrl().invoke()
+  }
+
+  /**
+   * Post User sign-in creds
+   */
+  static async postUserSigninCreds(payload) {
+    return new PostUserSigninCreds().invoke(payload)
+  }
+
+  /**
+   * Get Banned and non-banned states
+   */
+  static async getStatesList(): Promise<Types.DefaultResult> {
+    return new GetStatesList().invoke()
   }
 }

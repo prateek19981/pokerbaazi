@@ -19,7 +19,7 @@ const BenefitsCarouselComponent: React.FunctionComponent<BenefitsCarouselProps> 
   const renderTinyItem = ({ item }) => (
     <CardView style={styles.CardViewContainer}>
       <ImageBackground style={styles.CardView} source={item.imgSrc}>
-        <TouchableOpacity onPress={() => { }} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={{ flex: 1 }}/>
+        <TouchableOpacity onPress={() => { }} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Flex}/>
       </ImageBackground>
     </CardView>
   )

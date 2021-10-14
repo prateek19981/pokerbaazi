@@ -12,6 +12,7 @@ import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   AndroidUtils,
   appTrackingTransparency,
+  deeplinkNavigate,
   Device,
   getPackVersion,
   initFirebaseMessaging,
@@ -22,7 +23,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { Sentry, CleverTap } from '@services'
+import { CleverTap, Sentry } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
@@ -223,12 +224,36 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (starterReady && canRenderApp && !canRenderNav) {
         await performInitialChecks()
       }
+
+      // Adding CleverTap listener when NavigationContainer is ready
+      if (canRenderNav) {
+        CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
+          try {
+            if (event?.data) {
+              const item = JSON.parse(event.data)
+              if (item) {
+                deeplinkNavigate(appNavRef.current, item, store.AuthStore.isLoggedIn)
+              }
+
+              if (Device.isIOS) {
+                Sentry.log(`IOS ClevertapNotification : ${event.data}`)
+              }
+            }
+          } catch (e) {
+            console.log('Error CleverTapPushNotificationClicked', e)
+          }
+        })
+      }
       // STEP #3 - Hide RN-based splash screen.
       if (starterReady && canRenderApp && canRenderNav) {
         await starterRef.current.hide()
       }
 
     })()
+
+    return () => {
+      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
+    }
 
   }, [starterReady, canRenderApp, canRenderNav])
 
@@ -246,7 +271,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
       // For handling CleverTap Notification when ios app is in killed state
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
-        await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey, false)
+        await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
 
     })()

@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+
 import { PokerSchoolLessonCardProps } from './poker-school-lesson-card.props'
 import { styles } from './poker-school-lesson-card.style'
 import { CustomImage } from '../custom-image'
@@ -16,11 +17,12 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
     lessonTitle,
     lessonNumber,
     duration,
-    videoStatus
+    videoStatus,
+    containerStyle
   } = props
 
   return (
-    <TouchableOpacity style={styles.Container} onPress={onPress}>
+    <TouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
       <View style={styles.ImageContainer}>
         <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'cover'}/>
         <Icon name='play'

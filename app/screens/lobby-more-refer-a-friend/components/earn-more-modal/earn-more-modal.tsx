@@ -7,10 +7,11 @@ import { useStores } from '@models'
 import { EarnMoreModalProps } from './earn-more-modal.props'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
+import { onShare } from '../share/share'
 
 const EarnMoreModal = observer(
   (props: EarnMoreModalProps, ref) => {
-    const { hideEarnMoreModal, onTabChange, onShare } = props
+    const { hideEarnMoreModal, onTabChange } = props
     const store = useStores()
     const { referralCode } = store.ReferralStore
 
@@ -28,15 +29,15 @@ const EarnMoreModal = observer(
             <CardView style={styles.ModalCard}>
               <CustomImageBackground source={images['image_refer_nudge_illustration']} style={styles.ModalImage}>
                 <CustomTouchableButton viewStyle={styles.ModalNudgeButton} onPress={() => onTabChange('Friends')}>
-                  <Text style={styles.ButtonText}>{translate("inviteAndEarn.earnMore.pokeFriendButton")}</Text>
+                  <Text style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.pokeFriendButton')}</Text>
                 </CustomTouchableButton>
               </CustomImageBackground>
             </CardView>
           )}
           <CardView style={styles.ModalCard}>
             <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
-              <CustomTouchableButton viewStyle={styles.ModalInviteButton} onPress={onShare}>
-                <Text style={styles.ButtonText}>{translate("inviteAndEarn.earnMore.inviteButton")}</Text>
+              <CustomTouchableButton viewStyle={styles.ModalInviteButton} onPress={() => onShare(store)}>
+                <Text style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.inviteButton')}</Text>
               </CustomTouchableButton>
             </CustomImageBackground>
           </CardView>

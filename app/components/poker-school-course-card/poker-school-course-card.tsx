@@ -8,7 +8,6 @@ import { PokerSchoolCourseCardProps } from './poker-school-course-card.props'
 import { styles } from './poker-school-course-card.style'
 import { CustomImage } from '../custom-image'
 import { colors, Icon } from '@theme'
-import { translate } from '@translate'
 
 export const PokerSchoolCourseCard: React.FunctionComponent<PokerSchoolCourseCardProps> = props => {
   const {

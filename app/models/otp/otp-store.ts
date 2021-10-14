@@ -13,25 +13,26 @@ const OtpStore = types
     isOtpRequesting: {},
     otpError: false,
     sendingOTP: false,
+    showEmailOTPOption: false,
     listenForOtp: false,
     otp: '',
     isListenForOtp: false,
   }))
   .actions((self) => ({
     setOTP: (otp: string) => {
-      self.otp = otp;
+      self.otp = otp
     },
   }))
   .actions((self) => ({
     addListenForOTP: () => {
       !self.isListenForOtp && OTPReader.startListeningForOtp(self.setOTP)
-      self.isListenForOtp = true;
+      self.isListenForOtp = true
     },
-    removeListenForOTP:() => {
+    removeListenForOTP: () => {
       OTPReader.removeListener()
-      self.isListenForOtp = false;
-      self.otp = '';
-    }
+      self.isListenForOtp = false
+      self.otp = ''
+    },
   }))
   .actions((self) => {
     // to set otp error state
@@ -66,9 +67,13 @@ const OtpStore = types
       try {
         self.addListenForOTP()
         self.sendingOTP = true
+        self.showEmailOTPOption = false
         setListenForOtp(true)
         otpRequestStatus(screenId, false)
         const response = yield Api.sendOtp(payload)
+        if (response.msg.response?.data?.email) {
+          self.showEmailOTPOption = true
+        }
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false
         const { kind } = response
@@ -86,7 +91,7 @@ const OtpStore = types
       toggleOTPDialog,
       setOtpError,
       requestOtp,
-      setListenForOtp
+      setListenForOtp,
     }
   })
 

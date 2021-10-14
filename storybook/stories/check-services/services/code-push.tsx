@@ -36,7 +36,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
       subTitle={
         !hasLoading
           ? (<Text style={styles.version} >{ metadata && `(${metadata.version})`}</Text>)
-          : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
+          : (<ActivityIndicator animating size="small" style={styles.Loader}/>)
       }
       headerRight={(
         <TouchableOpacity
@@ -45,7 +45,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
           activeOpacity={0.3}
           accessibilityRole="button"
         >
-          <Text style={{ textAlign: 'right' }}>Update</Text>
+          <Text style={styles.UpdateText}>Update</Text>
         </TouchableOpacity>
       )}
     />

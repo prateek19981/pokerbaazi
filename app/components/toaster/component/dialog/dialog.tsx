@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { styles } from './dialog.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
@@ -10,9 +10,16 @@ import { fonts } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
+interface DialogMessageItem {
+  label: string,
+  description: string,
+  labelStyle?: any,
+  descriptionStyle?: any
+}
+
 interface DialogProps {
   header: string
-  message: string
+  message: string | DialogMessageItem[]
   status: string
   note?: string
   buttons?: any
@@ -36,7 +43,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
   const [isVisible, setVisible] = useState(true)
-  const description = message.split('\n')
+  const isTextMessage = typeof message === 'string'
+  const isObjectTypeMessage = typeof message === 'object'
+  const description = isTextMessage && message.split('\n')
 
   useEffect(() => {
     (async () => {
@@ -72,6 +81,15 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     return updatedText
   }
 
+  const listItem = ({ item, index }) => {
+    return (
+      <View key={`${item?.label}-${index}`} style={styles.ListItemWrapper}>
+        <Text style={[styles.ListItemLabelText, item?.labelStyle]}>{item?.label}</Text>
+        <Text style={[styles.ListItemDescriptionText, item?.descriptionStyle]}>{item?.description}</Text>
+      </View>
+    )
+  }
+
   return (
     <SwipeModal
       isVisible={isVisible}
@@ -89,9 +107,17 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
             <Text style={styles.TitleText}>{header}</Text>
-            {description.map((text, index) => {
+            {description && description.map((text, index) => {
               return <Text key={index} style={styles.InfoText}>{styledText(text)}</Text>
             })}
+            {isObjectTypeMessage && (
+              <FlatList
+                style={styles.MessageListContainer}
+                data={message}
+                renderItem={listItem}
+                keyExtractor={(item, index) => `${item?.label}-${index}`}
+              />
+            )}
             {!!note && <Text style={styles.NoteText}>{note}</Text>}
             <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {

@@ -1,104 +1,31 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
-import {
-  BonusModal,
-  CardView,
-  CustomImageBackground,
-  CustomTouchableButton,
-  LoadProgress,
-  ScreenHeader,
-  SwipeModal,
-} from '@components'
+import { useEffect, useState } from 'react'
+import { View } from 'react-native'
+import { ScreenHeader } from '@components'
 import ReferAndEarn from './refer-&-earn/refer-&-earn'
 import Transactions from './transaction-raf/transaction-raf'
 import FriendsInvited from './friends-invited/friends-invited'
 import HowItWorks from './how-it-works/how-it-works'
-import { generateBranchObjectLink, images, trackEventCleverTap, trackCustomEventFB } from '@utils'
+import { trackEventCleverTap } from '@utils'
 import { DIALOG_STATE, RAF_COMPONENT_HEIGHT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Sentry } from '@services'
-import Share from 'react-native-share'
 import { observer } from 'mobx-react-lite'
 import { ReferralProps } from './lobby-more-refer-a-friend.props'
-import NotEligibleForInvite from './components/not-eligible-for-invite/not-eligible-for-invite'
-import EarnMoreModal from './components/earn-more-modal/earn-more-modal'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { styles } from './lobby-more-refer-a-friend.styles'
+import { useNavigation } from '@react-navigation/native'
 
-export const Referral: React.FunctionComponent<ReferralProps> = observer((props) => {
+export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const store = useStores()
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
-  const modalEarnMoreRef = useRef(null)
-  const { referralCode, fetchReferralCode, shareTextInHindi } = store.ReferralStore
-  const [isLoading, setIsLoading] = useState(true)
-  const [isRAFLoader, setIsRAFLoader] = useState(false)
-  const [isRefreshing, setRefreshing] = useState(false)
-  const timerRef = useRef(null)
   const navigation = useNavigation()
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchReferralCode('ReferAndEarn')
-      setIsLoading(false)
-    })()
+    trackEventCleverTap(
+      translate('trackingEventNames.rafScreenOpen'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userNickname,
+    )
   }, [])
-
-  useFocusEffect(
-    useCallback(() => {
-      trackEventCleverTap(
-        translate('trackingEventNames.rafInviteAndEarn'),
-        store.AuthStore.userNickname,
-        store.AuthStore.userId,
-      )
-    }, []),
-  )
-
-  useFocusEffect(
-    useCallback(() => {
-      if (activeTab === 'ReferAndEarn') {
-        timerRef.current = setTimeout(() => {
-          trackEventCleverTap(
-            translate('trackingEventNames.rafMoreOptions'),
-            store.AuthStore.userNickname,
-            store.AuthStore.userId,
-          )
-        }, 10000)
-      }
-      return () => {
-        timerRef.current && clearTimeout(timerRef.current)
-      }
-    }, [activeTab]),
-  )
-
-  const onRefresh = useCallback(async () => {
-    if (activeTab !== 'HowItWorks') {
-      setRefreshing(true)
-    }
-  }, [])
-
-  const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(
-    shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`,
-  )
-    .replace('__REFERRAL_CODE__', referralCode.referralCode)
-    .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
-
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
-    '__REFERRAL_CODE__',
-    referralCode.referralCode,
-  )
-  const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
-    'redirection_url': 'GuestRegisterInvite',
-    'sign_up_code': referralCode.referralCode,
-  }
-
-  const openEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.show()
-  const hideEarnMoreModal = () => modalEarnMoreRef.current.hide()
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     store.ToasterStore.showDialog({
@@ -124,41 +51,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
   }
 
   const onTabChange = (tabName) => {
-    hideEarnMoreModal()
     setActiveTab(tabName)
-  }
-  const onShare = async (trackEvent = false) => {
-    try {
-      hideEarnMoreModal()
-      const branchObjectLink = await generateBranchObjectLink(
-        referLinkTitle,
-        referLinkDescription,
-        referShareCustomMetadata,
-        translate(`accountApi.branchShareReferFeature`),
-        translate(`accountApi.branchShareReferGenericChannel`),
-        translate(`accountApi.branchShareReferCampaign`),
-        translate(`accountApi.branchShareReferDesktopUrl`),
-      )
-
-      const shareOptions = {
-        message: referShareMessage.replace('__LINK__', branchObjectLink.url),
-        title: referShareTitle,
-      }
-
-      Share.open(shareOptions)
-        .then((res) => {
-          // TODO
-          console.log(res)
-          if (trackEvent && res.success && res.message.toLowerCase().includes('whatsapp')) {
-            trackCustomEventFB(translate('rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
-          }
-        })
-        .catch((error) => {
-          Sentry.log(`Share my app using refer and earn button: ${error}`)
-        })
-    } catch (error) {
-      Sentry.log(`Share my app using refer and earn button: ${error}`)
-    }
   }
 
   const tabs = {
@@ -166,17 +59,10 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
       name: 'ReferAndEarn',
       component: (
         <ReferAndEarn
-          isRefreshing={isRefreshing}
-          isRAFLoader={isRAFLoader}
-          setRefreshing={setRefreshing}
-          setIsRAFLoader={setIsRAFLoader}
           activeTab={activeTab}
-          openEarnMoreModal={openEarnMoreModal}
           tabChange={onTabChange}
-          onShare={onShare}
           setActiveTab={setActiveTab}
           onPressRCBIcon={onPressRCBIcon}
-          onRefresh={onRefresh}
           onPressCommissionIcon={onPressCommissionIcon}
           onPressGameplayBonusIcon={onPressGameplayBonusIcon}
         />
@@ -186,49 +72,23 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
       name: 'Transactions',
       component: (
         <Transactions
-          isRefreshing={isRefreshing}
-          setRefreshing={setRefreshing}
           activeTab={activeTab}
           onPressRCBIcon={onPressRCBIcon}
           onPressCommissionIcon={onPressCommissionIcon}
           tabChange={onTabChange}
-          onShare={onShare}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
           setActiveTab={setActiveTab}
-          onRefresh={onRefresh}
         />
       ),
     },
     Friends: {
       name: 'FriendsInvited',
       component: (
-        <FriendsInvited
-          isRefreshing={isRefreshing}
-          setRefreshing={setRefreshing}
-          activeTab={activeTab}
-          tabChange={onTabChange}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
-          setActiveTab={setActiveTab}
-          onRefresh={onRefresh}
-          onShare={onShare}
-        />
+        <FriendsInvited activeTab={activeTab} tabChange={onTabChange} setActiveTab={setActiveTab} />
       ),
     },
     HowItWorks: {
       name: 'HowItWorks',
-      component: (
-        <HowItWorks
-          activeTab={activeTab}
-          isRefreshing={isRefreshing}
-          isRAFLoader={isRAFLoader}
-          setIsRAFLoader={setIsRAFLoader}
-          setActiveTab={setActiveTab}
-          onRefresh={onRefresh}
-          onShare={onShare}
-        />
-      ),
+      component: <HowItWorks activeTab={activeTab} setActiveTab={setActiveTab} />,
     },
   }
   const renderTabsComp = ({ item, index }) => (
@@ -248,63 +108,22 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
     }
   }
 
-  function renderTabComponents() {
-    return Object.keys(tabs).map((item, index) => {
-      return renderTabsComp({ item, index })
-    })
-  }
-
-  function renderRAFComponent() {
-    return referralCode.rafStatus === 'active' ? (
+  const RenderTabComponents = () => {
+    return (
       <>
-        {renderTabComponents()}
-        <EarnMoreModal
-          ref={modalEarnMoreRef}
-          hideEarnMoreModal={hideEarnMoreModal}
-          onTabChange={onTabChange}
-          onShare={onShare}
-        />
-        <SwipeModal
-          ref={modalEarnMoreRef}
-          onBackdropPress={hideEarnMoreModal}
-          onModalHide={hideEarnMoreModal}
-          showHeader={false}
-          animationOffset={-500}
-          containerStyle={styles.Modal}
-        >
-          <View style={styles.ModalContainer}>
-            {referralCode.friendsInvited > 0 && (
-              <CardView style={styles.ModalCard}>
-                <CustomImageBackground source={images['image_refer_nudge_illustration']} style={styles.ModalImage}>
-                  <CustomTouchableButton
-                    viewStyle={[styles.Button, styles.ModalNudgeButton]}
-                    onPress={() => onTabChange('Friends')}
-                  >
-                    <Text style={styles.ButtonText}>Poke Friend</Text>
-                  </CustomTouchableButton>
-                </CustomImageBackground>
-              </CardView>
-            )}
-            <CardView style={styles.ModalCard}>
-              <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
-                <CustomTouchableButton viewStyle={[styles.Button, styles.ModalInviteButton]} onPress={onShare}>
-                  <Text style={styles.ButtonText}>Invite Now</Text>
-                </CustomTouchableButton>
-              </CustomImageBackground>
-            </CardView>
-          </View>
-        </SwipeModal>
-        <BonusModal />
+        {Object.keys(tabs).map((item, index) => {
+          return renderTabsComp({ item, index })
+        })}
       </>
-    ) : (
-      <NotEligibleForInvite />
     )
   }
 
   return (
     <>
+      {/* Add Bonus Modal if needed */}
+      {/* <BonusModal /> */}
       <ScreenHeader title={'Invite & Earn'} onBackButtonPress={onBackButtonPress} />
-      {isLoading && !isRAFLoader ? <LoadProgress visible={true} /> : renderRAFComponent()}
+      <RenderTabComponents />
     </>
   )
 })

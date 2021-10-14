@@ -13,7 +13,7 @@ export interface CardProps extends CardViewProps {
   perspective: number,
   scaleRatio: number,
   animatedValue: Animated.Value | Animated.AnimatedInterpolation,
-  style: ViewStyle | Record<string, any>,
+  style?: ViewStyle | Record<string, any>,
   shadow: ViewStyle | Record<string, any>,
   type: CardType,
   cardRef: any

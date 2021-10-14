@@ -10,7 +10,7 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   const navigation = useNavigation()
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs' })
+    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {

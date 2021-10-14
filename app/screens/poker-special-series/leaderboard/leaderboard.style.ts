@@ -162,4 +162,8 @@ export const styles = StyleSheet.create({
     marginVertical: 16
   },
 
+  Flex: {
+    flex: 1
+  }
+
 })

@@ -4,6 +4,9 @@ import { colors, fonts } from '@theme'
 export const MENU_ITEM_HEIGHT = 48
 
 export const styles = StyleSheet.create({
+  Flex: {
+    flex: 1
+  },
   EnableFilterButton: {
     borderRadius: 8,
     backgroundColor: colors.palette.greyF2,

@@ -34,7 +34,7 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
           <Text style={styles.DropDownText1}>Min Deposit</Text>
           <Text style={styles.DropDownText1}>Coins Criteria</Text>
           <Text style={styles.DropDownText1}>Expiry</Text>
-          {moment(expireOn).format('yyyy') <= '2098' ? <Text style={{ fontSize: 8 }}/> : null}
+          {moment(expireOn).format('yyyy') <= '2098' ? <Text style={styles.Expiry}/> : null}
         </View>
         <View style={styles.DropDownItem3}>
           <Text style={styles.DropDownText2}>{'\u20B9'}{minDeposit}</Text>
@@ -61,14 +61,7 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
                 { backgroundColor: couponTag === 'FEATURED' ? colors.palette.blue01 : colors.palette.red45 },
               ]}
             >
-              <Text
-                style={{
-                  fontSize: 12,
-                  color: colors.palette.white,
-                }}
-              >
-                {couponTag}
-              </Text>
+              <Text style={styles.CouponTag}>{couponTag}</Text>
             </View>
           ) : null}
           <View style={styles.CouponCodeContainer}>
@@ -85,13 +78,15 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
             >
               <View style={styles.CouponCode}>
                 <Text style={styles.TextMinion}>{code}</Text>
-                <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                <Icon name={'info-icon-big'} size={14} style={styles.ML6} color={colors.palette.greyA2} />
               </View>
             </Tooltip>
           </View>
           <View style={styles.BonusDetail}>
             <View style={styles.DescriptionBox}>
-              <Text style={styles.BonusDetailText}>{couponTag} {description}</Text>
+              <Text style={styles.BonusDetailText}>
+                {couponTag} {description}
+              </Text>
             </View>
             <View style={styles.ButtonView}>
               <Button

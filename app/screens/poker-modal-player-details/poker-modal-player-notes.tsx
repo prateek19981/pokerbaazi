@@ -64,11 +64,11 @@ export const NotesInput = memo(
         animationOutDuration={75}
         tag={'PokerModalPlayerDetails NotesInput'}
         avoidKeyboard={true}
-        contentContainerStyle={{ flex: 1 }}
-        animatedContainerStyle={{ flex: 1 }}
+        contentContainerStyle={styles.Flex}
+        animatedContainerStyle={styles.Flex}
       >
-        <KeyboardAvoidingView style={{ flex: 1 }} >
-          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={closeModal}>
+        <KeyboardAvoidingView style={styles.Flex} >
+          <TouchableOpacity style={styles.Flex} activeOpacity={1} onPress={closeModal}>
             <View style={styles.NotesInputContainer}>
               <View style={styles.NotesHeader}>
                 <TextInput

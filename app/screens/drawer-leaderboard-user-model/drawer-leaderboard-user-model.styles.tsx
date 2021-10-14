@@ -19,6 +19,10 @@ export const styles = StyleSheet.create({
     zIndex: 3,
   } as ViewStyle,
 
+  Row: {
+    flexDirection: 'row'
+  },
+
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.medium,

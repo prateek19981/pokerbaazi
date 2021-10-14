@@ -51,6 +51,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  CenterComponent: {
+    width: 270
+  },
+
   HeaderTitleTextSmall: {
     fontSize: 12,
   } as TextStyle,
@@ -247,5 +251,6 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     marginTop: 4,
     color: colors.palette.red06
-  } as TextStyle
+  } as TextStyle,
+
 })
