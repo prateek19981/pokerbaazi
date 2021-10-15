@@ -11,7 +11,7 @@ import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-export const BlockTimingNew: React.FunctionComponent<BlockTimingProps> = memo(
+export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, duration, onShowAnimationStart, onTimerPress, sharedComponents, tableIndex } = props
 
