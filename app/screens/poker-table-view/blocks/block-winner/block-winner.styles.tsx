@@ -70,6 +70,15 @@ export const styles = StyleSheet.create({
     zIndex: 5,
   } as TextStyle,
 
+  GlowContainer: {
+    position: 'absolute',
+    left: (-width / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-height / 2) * Device.tableScale + Device.tableHeight / 2,
+    width: width * Device.tableScale,
+    height: height * Device.tableScale,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   WinnerLottieContainer: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.WINNER_IMAGE,

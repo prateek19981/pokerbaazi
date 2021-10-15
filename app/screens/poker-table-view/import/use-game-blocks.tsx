@@ -17,9 +17,6 @@ import {
   BlockBountyChips,
   BlockDetails,
   BlockRit,
-  BlockTimingNew,
-  BlockDealCardsNew,
-  BlockWinnerNew,
   BlockThrowObjects,
 } from '../blocks'
 
@@ -28,7 +25,6 @@ import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { Device } from '@utils'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -207,13 +203,10 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       >
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.winner && Device.isRelease && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.winner && !Device.isRelease && <BlockWinnerNew ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && Device.isRelease && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
-        {config.ENABLED_BLOCKS.timing && !Device.isRelease && <BlockTimingNew ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
-        {config.ENABLED_BLOCKS.dealCards && Device.isRelease && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
-        {config.ENABLED_BLOCKS.dealCards && !Device.isRelease && <BlockDealCardsNew ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
