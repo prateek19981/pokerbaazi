@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { getCardType } from '@utils'
+import { getCardType, images } from '@utils'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './added-card-list.styles'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import RadioButtonCheck from '../../assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
+import { CustomImage, ScrollableItem } from '@components'
+import { config } from '@config'
 
 const cardTypeImage = (type) => {
   switch (type) {
@@ -68,48 +70,62 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
 interface AddedCardListProps {
   cards: any
   onPayPress: (info) => void
+  onDeleteCard: (info) => void
 }
 
 export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props) => {
-  const { cards, onPayPress } = props
+  const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
   const toggleRadio = (cardNumber) => {
     setSelectedCard(selectedCard === cardNumber ? '' : cardNumber)
   }
+
   return (
     <>
       {(cards || []).map((card, index) => {
         const typeOfCard = getCardType(card.cardNo)
         const SVG = cardTypeImage(typeOfCard)
         return (
-          <TouchableOpacity
-            onPress={() => { toggleRadio(card.cardNo) }}
+          <ScrollableItem
             key={`card-${index}`}
-            style={styles.AddedCardContainer}
-          >
-            <View style={styles.AddedCardInfoContainer}>
-              <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
-                <Text style={styles.CardNumberText}>{card.cardNo}</Text>
-              </View>
-              <View
-                style={[
-                  styles.RadioButton,
-                  {
-                    backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'white'],
-                    borderColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'greyBB'],
-                  }
-                ]}
+            optionElement={
+              <TouchableOpacity
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                onPress={() => { onDeleteCard(card) }}
+                style={styles.DeleteButton}
               >
-                {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
-
+                <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
+              </TouchableOpacity>
+            }
+          >
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() => { toggleRadio(card.cardNo) }}
+              style={styles.AddedCardContainer}
+            >
+              <View style={styles.AddedCardInfoContainer}>
+                <View style={styles.CardNumberCntainer}>
+                  <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
+                  <Text style={styles.CardNumberText}>{card.cardNo}</Text>
+                </View>
+                <View
+                  style={[
+                    styles.RadioButton,
+                    {
+                      backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'white'],
+                      borderColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'greyBB'],
+                    }
+                  ]}
+                >
+                  {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
+                </View>
               </View>
-            </View>
-            <AnimatedCVVInputBox
-              onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
-              shouldShow={card.cardNo === selectedCard}
-            />
-          </TouchableOpacity>
+              <AnimatedCVVInputBox
+                onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
+                shouldShow={card.cardNo === selectedCard}
+              />
+            </TouchableOpacity>
+          </ScrollableItem>
         )
       })}
     </>

@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { LoadProgress, ScreenHeader, CustomImage } from '@components'
 import { Device, AppHaptics, convertNumberToCommasKLC, images } from '@utils'
-import { PaymentModes, SNACKBAR_STATUS, PaymentMethods } from '@constants'
+import { PaymentModes, SNACKBAR_STATUS, PaymentMethods, DialogStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Juspay } from '@services'
@@ -48,7 +48,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateAvailableApps,
     updateTransactionId,
     updateSelectedNetBankingOption,
-    updateSelectedWallet
+    updateSelectedWallet,
+    deleteCard
   } = rootStore.PaymentStore
   const { showSnackbar } = rootStore.ToasterStore
 
@@ -144,6 +145,38 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }
 
+  const onDeleteCard = (card) => {
+    const { paymentOptionId } = card
+
+    rootStore.ToasterStore.showDialog({
+      id: ScreenId,
+      status: DialogStatus.REQUESTED,
+      header: 'accountApi.removeCardHeader',
+      message: 'accountApi.removeCardMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'PROCEED',
+          action: async () => {
+            setDepositProcessStatus(true)
+            const deleted = await deleteCard(ScreenId, paymentOptionId)
+            if (deleted) {
+              await getPaymentStoreData(ScreenId)
+            }
+            setDepositProcessStatus(false)
+          }
+        },
+        {
+          actionText: 'CANCEL',
+          action: () => {},
+          style: {},
+        },
+      ]
+    })
+
+    // await deleteCard()
+  }
+
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod(PaymentMethods.UPI)
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -236,7 +269,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       <>
         <Text style={styles.SectionTitleText}>{title}</Text>
         <View style={styles.SaveCardSectionContainer}>
-          <AddedCardList onPayPress={onSavedCardPay} cards={cardStore.cardList}/>
+          <AddedCardList
+            onPayPress={onSavedCardPay}
+            cards={cardStore.cardList}
+            onDeleteCard={onDeleteCard}
+          />
           <AddNewButton
             onPress={() => { navigation.navigate('CashierAddCard') }}
             title={isPayU ? 'PAY VIA CARD' : 'ADD NEW CARD'}

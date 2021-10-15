@@ -9,6 +9,18 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end'
   } as ViewStyle,
 
+  DeleteButton: {
+    backgroundColor: colors.palette.redC5,
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  DeleteIcon: {
+    height: 32,
+    width: 32
+  } as ImageStyle,
+
   CVVTextContainer: {
     height: 35,
     width: Device.horizontalScale(65),
@@ -40,7 +52,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingVertical: 16,
     marginLeft: 14,
-    marginRight: 18,
+    paddingRight: 18,
     borderBottomColor: colors.palette.greyEB,
     borderBottomWidth: 1
   } as ViewStyle,

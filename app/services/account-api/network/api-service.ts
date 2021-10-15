@@ -335,8 +335,21 @@ class ApiService {
    * DELETE request method
    * @memberof ApiService
    */
-  delete = async (apiPath: string) => {
-    return await this.axiosClient.delete(apiPath).then((response) => response)
+  delete = async (apiPath: string, payload: Record<string, any>) => {
+
+    return await this.axiosClient.delete(apiPath, { data: payload }).then((response) => {
+      return response
+    }).catch((actualError) => {
+      if (actualError.name === 'TypeError') {
+
+        const customError = new Error('Network Error')
+        customError.name = 'APIError'
+        throw customError
+
+      } else {
+        throw actualError
+      }
+    })
   }
 
   /**

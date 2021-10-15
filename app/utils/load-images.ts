@@ -372,6 +372,7 @@ export const images = {
   'image_amax': getSource(require('../screens/cashier-add-cash-method/assets/amax/amax.png')),
   'image_amex': getSource(require('../screens/cashier-add-cash-method/assets/amex/amex.png')),
   'image_axis': getSource(require('../screens/cashier-add-cash-method/assets/axis/Axis.png')),
+  'image_delete_icon': getSource(require('../screens/cashier-add-cash-method/assets/delete-icon/delete-icon.png')),
   'image_logo_big_dark': getSource(require('../screens/cashier-add-cash-method/assets/cashfree-big/logo-dark.png')),
   'image_logo_dark': getSource(require('../screens/cashier-add-cash-method/assets/cashfree-small/logo-dark.png')),
   'image_gpay': getSource(require('../screens/cashier-add-cash-method/assets/gpay/gpay.png')),
