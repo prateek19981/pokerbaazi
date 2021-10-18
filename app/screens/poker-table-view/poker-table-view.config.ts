@@ -197,6 +197,10 @@ export const Z_INDEX_MODALS = {
   COMMON_MODAL: 21
 }
 
+export const SPEED_BLOCKS = {
+  THROWING_OBJECT: 0.5
+}
+
 export type DURATION_TYPE = typeof DURATION_BLOCKS
 
 const EVENTS_EXPIRY = {

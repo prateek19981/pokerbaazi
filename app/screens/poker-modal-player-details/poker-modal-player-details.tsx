@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
+import { config } from '@config'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
@@ -248,7 +249,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       stake,
       stakeInBB,
       stakeInKLC,
-      throwingObjectsEnabled: !userSeated
+      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
     })
     currentUserId.current = userId
     notesInputModalRef.current.setUserName(username)

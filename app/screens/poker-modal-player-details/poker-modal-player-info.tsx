@@ -1,14 +1,15 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { IconAvatar, SwipeModal, RNProgress, CustomImage } from '@components'
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-player-details.styles'
-import { colors, Icon } from '@theme'
-import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
-
 import { useNavigation } from '@react-navigation/native'
+
+import { IconAvatar, SwipeModal, RNProgress, CustomImage } from '@components'
+import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
+import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
+
+import { styles } from './poker-modal-player-details.styles'
 
 interface PlayerInfoProps {
   hideModal: any
