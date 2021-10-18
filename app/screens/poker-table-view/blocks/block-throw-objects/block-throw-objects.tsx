@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native'
 import { LottieView } from '@components'
 
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
-import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { DURATION_BLOCKS, SPEED_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
 
@@ -74,7 +74,7 @@ const ThrowObject = memo(
     }
 
     const moveThrowingObject = (toSeatId) => {
-      points.moveThrowingObject(seatId, toSeatId, 0.5, fadeOutThrowingObject)
+      points.moveThrowingObject(seatId, toSeatId, SPEED_BLOCKS.THROWING_OBJECT, fadeOutThrowingObject)
     }
 
     const throwObject = useRef((toSeatId: number) => {
