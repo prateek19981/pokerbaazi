@@ -481,7 +481,9 @@
     "handsPlayed": "Hands Played",
     "statsOnlyForCurrentSeatedPlayers": "Stats only for current seated players",
     "noStatsAvailable": "No Stats Available",
-    "freeTrial": "*1 Month Free Trial"
+    "typePlayerNotes": "Type here for player notes",
+    "freeTrial": "*1 Month Free Trial",
+    "colorTagPlayer": "You can color tag this player"
   },
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
