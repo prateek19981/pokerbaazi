@@ -183,9 +183,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
   Themes: {
-    marginTop: 8,
+    marginTop: 6,
     marginHorizontal: 12,
-    borderRadius: 2,
+    borderRadius: 6,
     width: 60,
     justifyContent: 'center',
     alignItems: 'center',
