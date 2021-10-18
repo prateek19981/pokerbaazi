@@ -67,7 +67,7 @@ const ThrowObject = memo(
       Animated.timing(opacity, {
         toValue: 1,
         duration: DURATION_BLOCKS.THROW_OBJECT_HIDE,
-        delay: 3500,
+        delay: 2000,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideThrowingObject)
@@ -105,7 +105,7 @@ const ThrowObject = memo(
         ]}
       >
         <LottieView
-          loop={true}
+          loop={false}
           ref={(ref) => { lottieRef[seatId] = ref }}
           source={throwObjectSource.lottieSource}
           stubImage={throwObjectSource.stubImage}
