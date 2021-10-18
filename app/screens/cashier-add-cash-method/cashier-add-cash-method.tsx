@@ -156,7 +156,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       note: null,
       buttons: [
         {
-          actionText: 'PROCEED',
+          actionText: 'NO',
+          action: () => {},
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+        },
+        {
+          actionText: 'YES',
           action: async () => {
             setDepositProcessStatus(true)
             const deleted = await deleteCard(ScreenId, paymentOptionId)
@@ -165,11 +170,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             }
             setDepositProcessStatus(false)
           }
-        },
-        {
-          actionText: 'CANCEL',
-          action: () => {},
-          style: {},
         },
       ]
     })
