@@ -10,5 +10,11 @@ export const envSchool = {
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School Test',
 
   // School api end point
-  SCHOOL_API: 'https://7gfal029ed.execute-api.ap-south-1.amazonaws.com/qa/v1'
+  SCHOOL_API: 'https://7gfal029ed.execute-api.ap-south-1.amazonaws.com/qa/v1',
+
+  APP_REMOTE_CONFIG: {
+    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/pokerSchoolAllApps/',
+    configFileName: 'miniBanner.json',
+    timeout: 5000,
+  },
 }

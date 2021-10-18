@@ -289,6 +289,7 @@ export const apiErrorMessages = {
     "getMyRewardsHistoryTransactionsFailed": "Unable to fetch details. Please try again or contact support",
     "getVideoRatingFailed": "Unable to fetch details. Please try again or contact support",
     "postVideoRatingFailed": "Failed to update ratings. Please try again",
-    "getStatesListFailed": "Failed to fetch details. Please try again"
+    "getStatesListFailed": "Failed to fetch details. Please try again",
+    "deleteCardFailed": "Failed to remove card. Please try again",
   }
 }

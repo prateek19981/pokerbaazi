@@ -108,6 +108,7 @@ import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
 import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video-rating'
 import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
 import { GetStatesList } from '../api-invokes/get-state-list'
+import { DeleteCard } from '../api-invokes/delete-card'
 
 /**
  * Manages all requests to the API.
@@ -886,5 +887,12 @@ export class Api {
    */
   static async getStatesList(): Promise<Types.DefaultResult> {
     return new GetStatesList().invoke()
+  }
+
+  /**
+   * Delete debit card
+   */
+  static async deleteCard(payload): Promise<Types.DefaultResult> {
+    return new DeleteCard().invoke(payload)
   }
 }

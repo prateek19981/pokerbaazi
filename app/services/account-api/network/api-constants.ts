@@ -95,6 +95,7 @@ export const API_PATH = {
   FANTASY_GAME_LOGIN: '/user/bb-pb-auth',
   USER_SIGNIN_CREDS: '/oauth/user/signin/creds',
   RETRIEVE_STATES_LIST: '/state',
+  DELETE_DEBIT_CARD: '/user/payment/credential',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',
