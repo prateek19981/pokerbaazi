@@ -274,6 +274,7 @@
     "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level.",
     "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time",
     "removeCardHeader": "Remove Card",
+    "verificationFailed": "Account verification failed! Please try again after sometime",
     "removeCardMessage": "Are you sure you want to delete this Card?"
   },
 
