@@ -1,9 +1,9 @@
-import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, MutableRefObject, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
 import { images } from '@utils'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { styles } from './poker-modal-theme.styles'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
 import { translate } from '@translate'
@@ -13,6 +13,8 @@ const tabPreviews = {
   modern: images['image_table_preview_2'],
   futuristic: images['image_table_preview_3'],
   retro: images['image_table_preview_4'],
+  theme5: images['image_table_preview_5'],
+  theme6: images['image_table_preview_6'],
 }
 
 const tabThumbs = {
@@ -20,6 +22,8 @@ const tabThumbs = {
   modern: images['image_table_thumb_2'],
   futuristic: images['image_table_thumb_3'],
   retro: images['image_table_thumb_4'],
+  theme5: images['image_table_thumb_5'],
+  theme6: images['image_table_thumb_6'],
 }
 
 const tabItems = [
@@ -33,6 +37,8 @@ const themeTabItems = [
   { key: 'modern', name: 'Vegas', isActive: false },
   { key: 'futuristic', name: 'Space', isActive: false },
   { key: 'retro', name: 'PB LIVE', isActive: false },
+  { key: 'theme5', name: 'Theme 5', isActive: false },
+  { key: 'theme6', name: 'Theme 6', isActive: false },
 ]
 
 const cardsTabItems = [
@@ -186,21 +192,30 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     getValue()
   }, [])
 
+  const renderMiniThemePreviews = useCallback(({ item, index }) => {
+    return (
+      <TouchableOpacity
+        ref={ref => { deskRefs[index] = ref }}
+        onPress={() => setSelectedTheme(index)}
+        style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+        activeOpacity={1}
+      >
+        <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
+        <Text style={styles.ThemesLabel}>{item.name}</Text>
+      </TouchableOpacity>
+    )
+  }, [])
+
   const renderTheme = () => {
-    return themeItemsList.map((item, index) => {
-      return (
-        <TouchableOpacity
-          key={'tab' + index}
-          ref={ref => { deskRefs[index] = ref }}
-          onPress={() => setSelectedTheme(index)}
-          style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-          activeOpacity={1}
-        >
-          <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
-          <Text style={styles.ThemesLabel}>{item.name}</Text>
-        </TouchableOpacity>
-      )
-    })
+    return (
+      <FlatList
+        data={themeItemsList}
+        renderItem={renderMiniThemePreviews}
+        keyExtractor={(item, index) => `tab${index}`}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+      />
+    )
   }
 
   const renderCards = () => {
