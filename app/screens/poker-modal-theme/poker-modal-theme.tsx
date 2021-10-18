@@ -35,10 +35,10 @@ const tabItems = [
 const themeTabItems = [
   { key: 'classic', name: 'Classic', isActive: false },
   { key: 'modern', name: 'Vegas', isActive: false },
-  { key: 'futuristic', name: 'The Ring', isActive: false },
+  { key: 'futuristic', name: 'Arena', isActive: false },
   { key: 'retro', name: 'Modern', isActive: false },
   { key: 'theme5', name: 'Space', isActive: false },
-  { key: 'theme6', name: 'Baazi LIVE', isActive: false },
+  { key: 'theme6', name: 'PB LIVE', isActive: false },
 ]
 
 const cardsTabItems = [
