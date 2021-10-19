@@ -3,7 +3,7 @@ import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
 
 export default async function userStatisticsRequest(room) {
   try {
-    this.sfs.send(new SFS2X.ExtensionRequest(USER_STATISTICS_REQUEST, null, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(USER_STATISTICS_REQUEST, null, room))
   } catch (err) {
     console.error(err)
   }

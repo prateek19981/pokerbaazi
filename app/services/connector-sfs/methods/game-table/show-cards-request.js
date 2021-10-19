@@ -8,7 +8,7 @@ export default async function showCardsRequest(showCardsList, room) {
       showCardsList: showCardsList,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(SHOW_CARDS_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(SHOW_CARDS_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

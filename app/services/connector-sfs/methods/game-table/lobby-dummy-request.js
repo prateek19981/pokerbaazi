@@ -3,7 +3,7 @@ import { LOBBY_DUMMY_REQUEST } from '../sfs-connector-methods'
 
 export default async function lobbyDummyRequest() {
   try {
-    this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_DUMMY_REQUEST))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(LOBBY_DUMMY_REQUEST))
   } catch (err) {
     console.error(err)
   }

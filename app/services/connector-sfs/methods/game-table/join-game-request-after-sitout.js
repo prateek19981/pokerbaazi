@@ -9,7 +9,7 @@ export default async function joinGameRequestAfterSitOut(doSitOut, sitOutType, r
       sitOutType: sitOutType,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(JOIN_GAME_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(JOIN_GAME_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

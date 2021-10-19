@@ -8,7 +8,7 @@ export default async function smileyRequest(smilyId, room) {
       smilyId: smilyId,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(SMILY_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(SMILY_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
