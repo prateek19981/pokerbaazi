@@ -36,7 +36,7 @@ export const useResetPassword = () => {
         showSnackbar({ status: SnackbarStatus.ERROR, error: 'Invalid current password' }, { translate: false, priority: ToasterPriority.HIGH })
       } else if ('errCode' in apiError && apiError.errCode === 422123) {
         showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' }, { priority: ToasterPriority.HIGH })
-      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+      } else if ('errCode' in apiError && apiError.errCode === 422124) {
         showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' }, { priority: ToasterPriority.HIGH })
       } else {
         showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })

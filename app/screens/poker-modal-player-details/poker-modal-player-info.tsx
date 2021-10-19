@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -175,9 +175,14 @@ export const PlayerInfo = memo(
       throwingObjectsRef.current && throwingObjectsRef.current.setNativeProps({ display: (isOpponent && throwingObjectsEnabled) ? 'flex' : 'none' })
     }).current
 
-    const statsData = useMemo(() => statsInfo.map((item, index) => {
-      return { title: item.title, label: item.label, ref: { current: null }, hasSeparator: index !== statsInfo.length - 1 && index !== 3 } }
-    ), [])
+    const statsData = useRef(statsInfo.map((item, index) => {
+      return {
+        title: item.title,
+        label: item.label,
+        ref: { current: null },
+        hasSeparator: index !== statsInfo.length - 1 && index !== 3
+      }
+    })).current
 
     const infoField = useRef((fieldName) => (
       <TouchableOpacity style={styles.RowAlignedText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { onInfoIconPress(fieldName) }}>
@@ -186,12 +191,13 @@ export const PlayerInfo = memo(
       </TouchableOpacity>
     )).current
 
-    const statsRow = useRef(() => {
+    const StatsRow = useRef(() => {
       return (
         <Fragment>
           <View style={styles.HorizontalLine}/>
           <View style={styles.SecondRowStatView}>
-            {statsData.map((item) => (
+            {
+              statsData.map((item) => (
               <Fragment key={item.title}>
                 <View style={styles.SeparateStatView} key={item.title}>
                   <TextInput ref={item.ref}
@@ -203,13 +209,14 @@ export const PlayerInfo = memo(
                 </View>
                 {item.hasSeparator && <View style={styles.Separator} />}
               </Fragment>
-            ))}
+              ))
+            }
           </View>
         </Fragment>
       )
     }).current
 
-    const onTabChange = (index) => {
+    const onTabChange = useRef((index) => {
       if (index === 0) {
         tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
         tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
@@ -221,7 +228,7 @@ export const PlayerInfo = memo(
         gameStatTabRef.current.setNativeProps({ display: 'none' })
         tournamentStatTabRef.current.setNativeProps({ display: 'flex' })
       }
-    }
+    }).current
 
     const setStatisticsData = useRef((stats) => {
       const { careerStats, tourneyStats } = stats
@@ -272,56 +279,58 @@ export const PlayerInfo = memo(
 
     }).current
 
-    const show = () => {
+    const show = useRef(() => {
       if (!playerInfoModalRef?.current) {
         Sentry.log(`Screen: poker-modal-player-info, method: show, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
       }
       playerInfoModalRef.current && playerInfoModalRef.current.show()
-    }
+    }).current
 
-    const hide = () => {
+    const hide = useRef(() => {
       if (!playerInfoModalRef?.current) {
         Sentry.log(`Screen: poker-modal-player-info, method: hide, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
       }
       playerInfoModalRef.current && playerInfoModalRef.current.hide()
-    }
+    }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStatisticsData }))
 
-    const ColorTags = () => (
+    const ColorTags = useRef(() => (
       <View style={styles.ColorContainer}>
-        {colorLiterals.map((colour, index) => (
+        {
+          colorLiterals.map((colour, index) => (
           <TouchableOpacity
             key={colour}
             onPress={() => onPressColorTag(index)}
             activeOpacity={1}
             style={index === 0 ? {} : [styles.ColorTag, { backgroundColor: colour }]}
           >
-            {index === 0 ? (
-              <CustomImage source={images['image_no_color']} style={styles.NoColorImage} />
-            ) : (
-              <CustomImage
-                ref={ref => {
-                  colorRefs[index] = ref
-                }}
-                source={images['image_color_tick_game_table']}
-                style={styles.ColorTickImage}
-              />
-            )}
+            {
+              index === 0 ? (
+                <CustomImage source={images['image_no_color']} style={styles.NoColorImage} />
+              ) : (
+                <CustomImage
+                  ref={ref => { colorRefs[index] = ref }}
+                  source={images['image_color_tick_game_table']}
+                  style={styles.ColorTickImage}
+                />
+              )
+            }
           </TouchableOpacity>
-        ))}
+          ))
+        }
       </View>
-    )
+    )).current
 
-    const renderThrowingObjectItem = ({ item }) => {
+    const renderThrowingObjectItem = useRef(({ item }) => {
       return (
         <TouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
           <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
         </TouchableOpacity>
       )
-    }
+    }).current
 
-    const ThrowingObjects = () => {
+    const ThrowingObjects = useRef(() => {
       return (
         <View ref={throwingObjectsRef}>
           <FlatList
@@ -334,9 +343,9 @@ export const PlayerInfo = memo(
           <Text style={styles.FreeTrialText}>{translate('pokerTable.freeTrial')}</Text>
         </View>
       )
-    }
+    }).current
 
-    const OpponentDetails = () => (
+    const OpponentDetails = useRef(() => (
       <View ref={opponentViewRef}>
         <View style={styles.NotesContainer}>
           <ThrowingObjects/>
@@ -347,7 +356,7 @@ export const PlayerInfo = memo(
                 editable={false}
                 ref={playerNoteTextRef}
                 style={styles.NotesPlaceholder}
-                placeholder={'Type here for player notes'}
+                placeholder={translate('pokerTable.typePlayerNotes')}
                 placeholderTextColor={colors.palette.grey83}
                 underlineColorAndroid={null}
                 multiline={true}
@@ -356,34 +365,32 @@ export const PlayerInfo = memo(
             </TouchableOpacity>
           </ScrollView>
           <ColorTags/>
-          <Text style={styles.StaticText}>You can color tag this player</Text>
+          <Text style={styles.StaticText}>{translate('pokerTable.colorTagPlayer')}</Text>
         </View>
       </View>
-    )
+    )).current
 
-    const renderItem = ({ item }) => {
+    const renderItem = useRef(({ item }) => {
       return (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
       )
-    }
+    }).current
 
     const Emojis = () => {
       return (
         <FlatList
-          ref={lottiesViewRef}
           data={emojiData}
           numColumns={4}
           renderItem={renderItem}
           keyExtractor={item => `${item.id}`}
           maxToRenderPerBatch={8}
-          style={styles.LottieContainer}
         />
       )
     }
 
-    const showDownProgress = useRef(() => (
+    const ShowDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
@@ -459,8 +466,8 @@ export const PlayerInfo = memo(
             })}
           </View>
           <View ref={gameStatTabRef} style={styles.StatisticContainer}>
-            {statsRow()}
-            {showDownProgress()}
+            <StatsRow/>
+            <ShowDownProgress/>
           </View>
           <View ref={tournamentStatTabRef} style={styles.TournamentStatisticContainer}>
             {tournamentStats.map((row, rowIndex) => {
@@ -486,7 +493,9 @@ export const PlayerInfo = memo(
             })}
           </View>
           <OpponentDetails/>
-          <Emojis/>
+          <View ref={lottiesViewRef} style={styles.LottieContainer}>
+            <Emojis/>
+          </View>
         </View>
       </SwipeModal>
     )

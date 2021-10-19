@@ -51,7 +51,7 @@ export const useUpdatePassword = () => {
         setLoading(false)
         setOtpError(true)
         return
-      } else if ('errCode' in apiError && apiError.errCode === 422123) {
+      } else if ('errCode' in apiError && apiError.errCode === 422124) {
         showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
         setLoading(false)
         setOtpError(true)
