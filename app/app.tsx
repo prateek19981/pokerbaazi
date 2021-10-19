@@ -240,7 +240,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               }
             }
           } catch (e) {
-            console.log('Error CleverTapPushNotificationClicked', e)
+            Sentry.log('Error CleverTapPushNotificationClicked', e)
           }
         })
       }

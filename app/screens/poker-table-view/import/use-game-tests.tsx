@@ -81,12 +81,18 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     sharedComponents.tabs.current.showTabCards(tableIndex, ['AS', '2H', '3D', '4C', '5S', '6H'])
   }
 
+  const throwObjects = () => {
+    const params = { fromSeatId: 1, toSeatId: 4, objectId: 100 }
+    table.c.fireAnimationEvent('table-throw-objects-show', params)
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
     // testTourneyWinner('normal')
     // testTableThemes()
-    testTabCards()
+    // testTabCards()
+    throwObjects()
   }, [])
 
   const renderButtons = useCallback(() => {

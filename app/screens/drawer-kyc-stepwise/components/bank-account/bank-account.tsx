@@ -16,7 +16,7 @@ import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 import { useNavigation } from '@react-navigation/native'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 const screenId = 'KycBankAccount'
 interface BankAccountProps {
@@ -93,22 +93,28 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const onEditSubmit = async () => {
     Keyboard.dismiss()
     if (!hasValidValues()) return null
-
+    const { accountNumber, ifscNumber, bankName } = formState.inputValues
     const payload = {
       doc_type: 'bank',
-      acc_no: formState.inputValues.accountNumber,
-      ifsc_code: formState.inputValues.ifscNumber,
-      bank_name: formState.inputValues.bankName,
+      acc_no: accountNumber,
+      ifsc_code: ifscNumber,
+      bank_name: bankName,
     }
     setIsLoading(true)
     const success = await initKyc(screenId, payload)
     if (success) {
-      onSuccess()
-      await getProfileDetails(screenId, ['account_detail'])
+      const { account: data = {} } = await getProfileDetails(screenId, ['account_detail'])
+      if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
+        onSuccess()
+      } else {
+        rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.verificationFailed',
+        })
+      }
     }
     setIsLoading(false)
   }
-
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (!hasValidValues()) return null

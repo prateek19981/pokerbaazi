@@ -88,7 +88,7 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
         .then(() => {})
         .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
-      console.log("Error", err)
+      Sentry.log("Store onShare Error", err)
     })
   }).current
 

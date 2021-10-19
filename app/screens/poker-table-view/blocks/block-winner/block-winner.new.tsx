@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, TextInput } from 'react-native'
 
-import { LottieView } from '@components'
+import { CustomImage, LottieView } from '@components'
 import { sin } from '@utils'
 
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -64,13 +64,24 @@ const Winner: React.FunctionComponent<any> = memo(props => {
   return (
     <>
       <Animated.View
+        style={[
+          styles.GlowContainer,
+          {
+            opacity: fadeIn,
+            transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
+          },
+        ]}
+      >
+        <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
+      </Animated.View>
+
+      <Animated.View
         ref={meta.winTheButtonLottieContainer}
         style={[styles.WinTheButtonLottieContainer, {
           opacity: Animated.multiply(isWinTheButton, fadeIn),
           transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
         }]}>
         <LottieView
-          loop={true}
           ref={meta.winTheButtonLottie}
           source={assets.winTheButtonLottie}
         />
@@ -110,7 +121,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
   )
 })
 
-export const BlockWinnerNew: React.FunctionComponent<BlockWinnerProps> = memo(
+export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
   forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
     const { points, duration, onStartAnimationStart, onStartAnimationEnd } = props
 

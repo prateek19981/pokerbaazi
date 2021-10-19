@@ -73,6 +73,9 @@ export const DURATION_BLOCKS = {
   EMOJI_SHOW: 100,
   EMOJI_HIDE: 100,
 
+  THROW_OBJECT_SHOW: 100,
+  THROW_OBJECT_HIDE: 100,
+
   PERCENTAGE_SHOW: 75,
   PERCENTAGE_HIDE: 75
 }
@@ -124,6 +127,8 @@ export const Z_INDEX_BLOCKS = {
   CHAT_BUBBLE: 8,
 
   EMOJI: 9,
+
+  THROW_OBJECT: 9,
 
   RIT: 10,
 
@@ -190,6 +195,10 @@ export const Z_INDEX_MODALS = {
   DEAL_LIST: 21,
 
   COMMON_MODAL: 21
+}
+
+export const SPEED_BLOCKS = {
+  THROWING_OBJECT: 0.5
 }
 
 export type DURATION_TYPE = typeof DURATION_BLOCKS

@@ -53,7 +53,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   useEffect(() => {
     if (activeTab === 'ReferAndEarn') {
-      ;(async () => {
+      (async () => {
         setIsLoading(true)
         await store.ReferralStore.fetchReferralCode('ReferAndEarn')
         setIsLoading(false)
@@ -63,7 +63,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   useEffect(() => {
     if (pageRefresh) {
-      ;(async () => {
+      (async () => {
         await store.ReferralStore.fetchReferralCode('ReferAndEarn')
         setPageRefresh(false)
       })()
@@ -79,7 +79,6 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   }
 
   const handleTabChange = (tabName) => {
-    console.log(modalEarnMoreRef)
     hideEarnMoreModal()
     tabChange(tabName)
   }

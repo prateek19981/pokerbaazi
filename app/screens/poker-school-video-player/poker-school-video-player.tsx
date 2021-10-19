@@ -52,6 +52,14 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setNumLines(textShown ? undefined : 3)
   }, [textShown])
 
+  useEffect(() => {
+    return () => {
+      setShowMoreButton(false)
+      setNumLines(3)
+      setTextShown(false)
+    }
+  }, [currentItem])
+
   const onHideModalHandler = useCallback(() => {
     setIsVisible(false)
   }, [])
@@ -60,12 +68,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setIsVisible(true)
   }, [])
 
-  const onTextLayout = useCallback((e) => {
-    if (e.nativeEvent.lines.length > 3 && !textShown) {
+  const onTextLayout = (e) => {
+    if (e.nativeEvent.lines.length >= 3 && !textShown) {
       setShowMoreButton(true)
       setNumLines(3)
     }
-  }, [textShown])
+  }
 
   const toggleTextShown = () => {
     setTextShown(!textShown)

@@ -346,6 +346,17 @@ export const PaymentModel = types
       self.isGettingPaymentStatus = true
     }
 
+    const deleteCard = flow(function* (screenId: string, paymentOptionId) {
+      try {
+        const payload = { payment_option_id: paymentOptionId }
+        yield Api.deleteCard(payload)
+        return true
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
+        return false
+      }
+    })
+
     return {
       updateDepositAmount,
       updateAppliedDepositCode,
@@ -366,6 +377,7 @@ export const PaymentModel = types
       updateAvailableApps,
       clearLastTransaction,
       getAddCashAmountSuggestions,
+      deleteCard
     }
   })
 

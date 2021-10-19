@@ -1,5 +1,4 @@
 import RNCalendarEvents from 'react-native-calendar-events'
-import { Alert, AsyncStorage } from 'react-native'
 import { isEmpty, Storage } from '@utils'
 import { DIALOG_STATE } from '@constants'
 
@@ -60,7 +59,6 @@ export class Reminder {
     //   .then(
     //   (result) => {
     //     if (result === 'authorized') {
-    //       console.log('111111')
     //       reminderResponse = (eventData._isUpdate) ? this.saveReminderEvent(eventData) : this.updateEvent(eventData)
     //     } else {
     //       Alert.alert('App need permissions to access calender')
