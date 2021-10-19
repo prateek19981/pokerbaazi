@@ -8,7 +8,7 @@ export default async function straddleRequest(isStraddle, room) {
       isStraddle: isStraddle,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(STRADDE_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(STRADDE_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

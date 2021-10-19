@@ -3,7 +3,7 @@ import { QUIT_TABLE_REQUEST } from '../sfs-connector-methods'
 
 export default async function quitTableRequest(room) {
   try {
-    this.sfs.send(new SFS2X.ExtensionRequest(QUIT_TABLE_REQUEST, null, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(QUIT_TABLE_REQUEST, null, room))
   } catch (err) {
     console.error(err)
   }

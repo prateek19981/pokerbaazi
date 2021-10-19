@@ -32,6 +32,9 @@ export default {
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
 
+  // Sfs Port
+  SFS_PORT: 8080,
+
   // App update
   UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
   UPDATE_VERSION_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-version.json',

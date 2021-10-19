@@ -9,7 +9,7 @@ export default async function playerNotesRequest(notes, type, room) {
       type: type,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(PLAYER_NOTES_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(PLAYER_NOTES_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

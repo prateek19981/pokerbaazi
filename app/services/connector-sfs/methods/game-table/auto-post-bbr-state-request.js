@@ -8,7 +8,7 @@ export default async function autoPostBBRStateRequest(isAutoPostBB, room) {
       isAutoPostBB: isAutoPostBB,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(AUTO_POST_BB_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(AUTO_POST_BB_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

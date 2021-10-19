@@ -10,7 +10,7 @@ export default async function reserveSeatRequest(seatId, reserveAnySeat, reserve
       reserve: reserve,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(RESERVE_SEAT_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(RESERVE_SEAT_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

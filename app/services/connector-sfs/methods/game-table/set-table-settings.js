@@ -8,7 +8,7 @@ export default async function setTableSettings(themeEngineObject) {
       themeEngineObject,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(THEME_ENGINE, data))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(THEME_ENGINE, data))
   } catch (err) {
     console.error(err)
   }

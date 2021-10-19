@@ -8,7 +8,7 @@ export default async function waitingListRequest(joinWaitingList, room) {
       joinWaitingList: joinWaitingList,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(WAITING_LIST_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(WAITING_LIST_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

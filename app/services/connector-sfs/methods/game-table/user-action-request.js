@@ -9,7 +9,7 @@ export default async function userActionRequest(userAction, betAmount, room) {
       betAmount: betAmount,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(USER_ACTION_REQUEST, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(USER_ACTION_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

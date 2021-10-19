@@ -3,7 +3,7 @@ import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 
 export default async function userProfitLossRequest(room) {
   try {
-    this.sfs.send(new SFS2X.ExtensionRequest(USERS_PROFIT_LOSS_REQUEST, null, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(USERS_PROFIT_LOSS_REQUEST, null, room))
   } catch (err) {
     console.error(err)
   }

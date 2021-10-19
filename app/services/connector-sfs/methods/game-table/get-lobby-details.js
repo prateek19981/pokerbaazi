@@ -8,7 +8,7 @@ export default async function getLobbyDetails(lobbyId) {
       lobbyId,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_DETAILS, data))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(LOBBY_DETAILS, data))
   } catch (err) {
     console.error(err)
   }

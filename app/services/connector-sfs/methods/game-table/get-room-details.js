@@ -9,7 +9,7 @@ export default async function getRoomDetails(configId) {
     })
     console.log(LOBBY_ROOM_DETAILS, 'sasasa', configId)
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_ROOM_DETAILS, data))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(LOBBY_ROOM_DETAILS, data))
   } catch (err) {
     console.error(err)
   }
