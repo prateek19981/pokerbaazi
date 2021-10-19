@@ -1,4 +1,4 @@
-const QA_SERVER : 'qa' | 'qa2' = 'qa2'
+const QA_SERVER : 'qa' | 'qa2' = 'qa'
 
 export const coreEnv = {
 
