@@ -1,12 +1,14 @@
-import React, { forwardRef, MutableRefObject, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+
+import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
-import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
-import { styles } from './poker-modal-theme.styles'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { Sentry } from '@services'
 import { translate } from '@translate'
+
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { styles } from './poker-modal-theme.styles'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -62,6 +64,7 @@ interface PokerModalThemeRef {
 
 interface PokerModalThemeProps {
   componentsRef: SharedComponentsRef
+  ref:PokerModalThemeRef
 }
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
@@ -192,72 +195,81 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     getValue()
   }, [])
 
-  const renderMiniThemePreviews = useCallback(({ item, index }) => {
+  const TableThemes = () => {
     return (
-      <TouchableOpacity
-        ref={ref => { deskRefs[index] = ref }}
-        onPress={() => setSelectedTheme(index)}
-        style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-        activeOpacity={1}
-      >
-        <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
-        <Text style={styles.ThemesLabel}>{item.name}</Text>
-      </TouchableOpacity>
-    )
-  }, [])
-
-  const renderTheme = () => {
-    return (
-      <FlatList
-        data={themeItemsList}
-        renderItem={renderMiniThemePreviews}
-        keyExtractor={(item, index) => `tab${index}`}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-      />
+      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        {
+          themeItemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                key={'tab' + index}
+                ref={ref => { deskRefs[index] = ref }}
+                onPress={() => setSelectedTheme(index)}
+                style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+                activeOpacity={1}
+              >
+                <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
+                <Text style={styles.ThemesLabel}>{item.name}</Text>
+              </TouchableOpacity>
+            )
+          })
+        }
+        </ScrollView>
     )
   }
 
-  const renderCards = () => {
-    return cardsItemsList.map((item, index) => {
-      return (
-        <TouchableOpacity
-          ref={ref => { cardRefs[index] = ref }}
-          onPress={() => { setSelectedCards(index) }}
-          key={'tab' + item.name}
-          style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
-          activeOpacity={1}
-        >
-          <View style={styles.ThemesSmallImageContainer}>
-            <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
-          </View>
-          <Text style={styles.ThemesLabel}>{item.name}</Text>
-        </TouchableOpacity>
-      )
-    })
+  const CardsFace = () => {
+    return (
+      <>
+        {
+          cardsItemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                ref={ref => { cardRefs[index] = ref }}
+                onPress={() => { setSelectedCards(index) }}
+                key={'tab' + item.name}
+                style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+                activeOpacity={1}
+              >
+                <View style={styles.ThemesSmallImageContainer}>
+                  <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
+                </View>
+                <Text style={styles.ThemesLabel}>{item.name}</Text>
+              </TouchableOpacity>
+            )
+          })
+        }
+      </>
+    )
   }
 
-  const renderCardBack = () => {
-    return cardBackItemsList.map((item, index) => {
-      return (
-        <TouchableOpacity
-          ref={ref => { cardBackRefs[index] = ref }}
-          onPress={() => setSelectedCardsBack(index)}
-          key={'tab' + index}
-          style={[styles.Themes, styles.ThemeBorderBlack]}
-          activeOpacity={1}
-        >
-          <View style={styles.ThemesSmallImageContainer}>
-            <IconCard deckType={item.key} style={styles.SmallCardImg}/>
-          </View>
-          <Text style={styles.ThemesLabel}>{item.name}</Text>
-        </TouchableOpacity>
-      )
-    })
+  const CardsBack = () => {
+    return (
+      <>
+        {
+          cardBackItemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                ref={ref => { cardBackRefs[index] = ref }}
+                onPress={() => setSelectedCardsBack(index)}
+                key={'tab' + index}
+                style={[styles.Themes, styles.ThemeBorderBlack]}
+                activeOpacity={1}
+              >
+                <View style={styles.ThemesSmallImageContainer}>
+                  <IconCard deckType={item.key} style={styles.SmallCardImg}/>
+                </View>
+                <Text style={styles.ThemesLabel}>{item.name}</Text>
+              </TouchableOpacity>
+            )
+          })
+        }
+      </>
+    )
   }
 
-  const renderFooter = () => (
-    <>
+  const Footer = () => (
+    <View style={styles.Bottom}>
       <View ref={footerButtonRef} style={styles.FooterButton}>
         <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
           <Text style={styles.ButtonText}>Reset</Text>
@@ -267,9 +279,9 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         </TouchableOpacity>
       </View>
       <View ref={footerTextRef} style={styles.FooterText}>
-        <Text style={styles.DiableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</Text>
+        <Text style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</Text>
       </View>
-    </>
+    </View>
   )
 
   const updateConfig = () => {
@@ -301,14 +313,39 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     }
   }
 
-  const renderTabsData = () => {
-
+  const ThemePreview = () => {
     return (
-      <View style={styles.TabComponentContainer}>
-        <View ref ={ref => { tabRefs[0] = ref }} style={styles.TabComponent}>{renderTheme()}</View>
-        <View ref ={ref => { tabRefs[1] = ref }} style={styles.TabComponent}>{renderCards()}</View>
-        <View ref ={ref => { tabRefs[2] = ref }} style={styles.TabComponent}>{renderCardBack()}</View>
+      <View style={styles.TableView}>
+        <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={tabPreviews[themeItemsList[0].key] } resizeMode={'contain'}/>
+        <View style={styles.CardView}>
+          <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
+          <IconCard ref={currentCardBackTheme} style={styles.CardPreviewImage}/>
+        </View>
       </View>
+    )
+  }
+  const ThemeTabs = () => {
+    return (
+      <>
+        <View style={styles.TabContainer}>
+          {tabItemsList.map((item, index) => (
+            <TouchableOpacity
+              key={`theme-tab-${index}`}
+              style={styles.Tabs}
+              activeOpacity={1}
+              onPress={() => updateTabActiveItems(index)}
+            >
+              <Text style={styles.TabItems}>{item.name}</Text>
+              <View ref={ref => { bottomBarRefs[index] = ref }} style={styles.BlueBarView} />
+            </TouchableOpacity>
+          ))}
+        </View>
+        <View style={styles.TabComponentContainer}>
+          <View ref ={ref => { tabRefs[0] = ref }} style={styles.TabComponent}><TableThemes/></View>
+          <View ref ={ref => { tabRefs[1] = ref }} style={styles.TabComponent}><CardsFace/></View>
+          <View ref ={ref => { tabRefs[2] = ref }} style={styles.TabComponent}><CardsBack/></View>
+        </View>
+      </>
     )
   }
 
@@ -348,33 +385,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nudge} />
           <Text style={styles.Title}>Table Themes</Text>
         </View>
-        <View style={styles.ContentContainer}>
-          <View style={styles.TableView}>
-            <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={tabPreviews[themeItemsList[0].key] } resizeMode={'contain'}/>
-            <View style={styles.CardView}>
-              <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
-              <IconCard ref={currentCardBackTheme} style={styles.CardPreviewImage}/>
-            </View>
-          </View>
-          <View style={styles.TabContainer}>
-            {tabItemsList.map((item, index) => (
-              <TouchableOpacity
-                key={'tab' + index}
-                style={styles.Tabs}
-                activeOpacity={1}
-                onPress={() => updateTabActiveItems(index)}
-              >
-                <Text style={styles.TabItems}>{item.name}</Text>
-                <View ref={ref => { bottomBarRefs[index] = ref }} style={styles.BlueBarView} />
-              </TouchableOpacity>
-            ))}
-          </View>
-          <View style={styles.ThemesContainer}>{renderTabsData()}</View>
-        </View>
-        <View style={styles.Bottom}>{renderFooter()}</View>
+        <ThemePreview/>
+        <ThemeTabs/>
+        <Footer/>
       </View>
     </SwipeModal>
   )
