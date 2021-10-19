@@ -20,9 +20,9 @@ export const STRADDE_REQUEST = 'game.straddle'
 export const ADVANCE_PLAYER_ACTION_REQUEST = 'game.advance_player_action'
 export const JOIN_GAME_REQUEST = 'game.join'
 export const QUIT_TABLE_REQUEST = 'game.quit_table'
-export const LOBBY_DETAILS = 'lobby.lobby_details'
-export const ZOOM_JOIN_GAME = 'zoomlobby.join_game'
-export const ZOOM_LEAVE_GAME = 'zoomgame.leave_game'
+export const LOBBY_DETAILS_REQUEST = 'lobby.lobby_details'
+export const ZOOM_JOIN_GAME_REQUEST = 'zoomlobby.join_game'
+export const ZOOM_LEAVE_GAME_REQUEST = 'zoomgame.leave_game'
 export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
 export const GAME_HAND_HISTORY = 'game.hand_history'
 
@@ -45,9 +45,10 @@ export const PLAYER_INFO_REQUEST = 'game.player_info'
 export const REQUEST_STATUS_REQUEST = 'game.request_status'
 export const LOBBY_REQUEST_STATUS = 'lobby.request_status'
 export const LOBBY_DUMMY_REQUEST = 'lobby.dummy'
+export const SHOW_HOLE_CARDS_REQUEST = 'game.show_hole_cards'
 
 /** Event names emitted to game table model **/
-
+export const LOBBY_DETAILS = 'lobbyDetails'
 export const ROOM_DETAILS = 'roomDetails'
 export const GAME_INIT = 'gameInit'
 export const SEAT_INFO = 'seatInfo'
@@ -69,7 +70,7 @@ export const TAKE_SEAT = 'takeSeat'
 export const LEAVE_SEAT = 'leaveSeat'
 export const TOPUP_LOAD = 'topUpLoad'
 export const TOPUP = 'topUpDetails'
-export const CHATTING = 'chattingRequest'
+export const CHATTING = 'chatting'
 export const SMILY = 'smiley'
 export const USER_PROFIT_LOSS = 'usersProfitLoss'
 export const USER_STATISTICS = 'userStatistics'
@@ -101,6 +102,9 @@ export const USER_STATE_CHANGE_RESPONSE = 'userStateChangeResponse'
 export const BACK_ACTION = 'backAction'
 export const WINNER_BALANCE = 'winnerBalance'
 export const USER_JOIN_ACTION_RESPONSE = 'UserJoinActionResponse'
+export const SHOW_HOLE_CARDS = 'showHoleCards'
+export const ZOOM_GAME_JOINED = 'zoomGameJoined'
+export const LEAVE_ZOOM_GAME = 'leaveZoomGame'
 
 /**
  * Array of all events
@@ -157,7 +161,12 @@ export const events = [
   BACK_ACTION,
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
-  ZOOM_JOIN_GAME,
-  ZOOM_LEAVE_GAME,
-  LOBBY_ROOM_DETAILS
+  ZOOM_JOIN_GAME_REQUEST,
+  ZOOM_LEAVE_GAME_REQUEST,
+  LOBBY_ROOM_DETAILS,
+  LOBBY_DETAILS,
+  SHOW_HOLE_CARDS,
+  SHOW_HOLE_CARDS_REQUEST,
+  ZOOM_GAME_JOINED,
+  LEAVE_ZOOM_GAME
 ]

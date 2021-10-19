@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { SHOW_CARDS_REQUEST } from '../sfs-connector-methods'
 
-export default async function showCardsRequest(showCardsList, room) {
+function showCardsRequest(showCardsList, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,8 @@ export default async function showCardsRequest(showCardsList, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+export default {
+  triggerMethod: showCardsRequest
 }

@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { RIT_REQUEST } from '../sfs-connector-methods'
 
-export default async function runItTwiceRequest(isRit, room) {
+async function runItTwiceRequest(isRit, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,8 @@ export default async function runItTwiceRequest(isRit, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+export default {
+  triggerMethod: runItTwiceRequest
 }

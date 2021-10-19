@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { WAITING_LIST_REQUEST } from '../sfs-connector-methods'
 
-export default async function waitingListRequest(joinWaitingList, room) {
+async function waitingListRequest(joinWaitingList, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function waitingListRequest(joinWaitingList, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processWaitingListStatus(params) {
+
+}
+
+export default {
+  triggerMethod: waitingListRequest,
+  processMethod: processWaitingListStatus
 }

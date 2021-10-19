@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
 
-export default async function sitOutRequest(doSitOut, sitOutType, room) {
+async function sitOutRequest(doSitOut, sitOutType, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -13,4 +13,13 @@ export default async function sitOutRequest(doSitOut, sitOutType, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processSitOut(params) {
+
+}
+
+export default {
+  triggerMethod: sitOutRequest,
+  processMethod: processSitOut
 }

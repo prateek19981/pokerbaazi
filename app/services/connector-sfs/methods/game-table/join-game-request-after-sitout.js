@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { JOIN_GAME_REQUEST } from '../sfs-connector-methods'
 
-export default async function joinGameRequestAfterSitOut(doSitOut, sitOutType, room) {
+async function joinGameRequestAfterSitOut(doSitOut, sitOutType, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -13,4 +13,13 @@ export default async function joinGameRequestAfterSitOut(doSitOut, sitOutType, r
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processJoinGameAfterSitOut(params) {
+
+}
+
+export default {
+  triggerMethod: joinGameRequestAfterSitOut,
+  processMethod: processJoinGameAfterSitOut
 }

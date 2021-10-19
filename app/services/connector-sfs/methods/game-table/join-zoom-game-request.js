@@ -1,15 +1,24 @@
 import * as SFS2X from 'sfs2x-api'
-import { ZOOM_JOIN_GAME } from '../sfs-connector-methods'
+import { ZOOM_JOIN_GAME_REQUEST } from '../sfs-connector-methods'
 
-export default async function joinZoomGameRequest(buyinAmount, room) {
+async function joinZoomGameRequest(buyinAmount, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       buyInAmount: buyinAmount,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(ZOOM_JOIN_GAME, data, room))
+    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(ZOOM_JOIN_GAME_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processJoinZoomGame(params) {
+
+}
+
+export default {
+  triggerMethod: joinZoomGameRequest,
+  processMethod: processJoinZoomGame
 }

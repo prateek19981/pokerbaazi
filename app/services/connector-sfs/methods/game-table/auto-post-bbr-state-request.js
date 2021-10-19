@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { AUTO_POST_BB_REQUEST } from '../sfs-connector-methods'
 
-export default async function autoPostBBRStateRequest(isAutoPostBB, room) {
+async function autoPostBBRStateRequest(isAutoPostBB, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function autoPostBBRStateRequest(isAutoPostBB, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processAutoPostBB(params) {
+
+}
+
+export default {
+  triggerMethod: autoPostBBRStateRequest,
+  processMethod: processAutoPostBB
 }

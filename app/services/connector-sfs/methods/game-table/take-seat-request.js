@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { TAKE_SEAT_REQUEST } from '../sfs-connector-methods'
 
-export default async function joinGameRequest(seatId, buyinAmount, room) {
+async function takeSeatRequest(seatId, buyinAmount, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -13,4 +13,13 @@ export default async function joinGameRequest(seatId, buyinAmount, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processTakeSeat(params) {
+
+}
+
+export default {
+  triggerMethod: takeSeatRequest,
+  processMethod: processTakeSeat
 }

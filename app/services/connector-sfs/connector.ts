@@ -3,27 +3,28 @@ import * as SFS2X from 'sfs2x-api'
 import makeConnectionRequest from './methods/make-connection/make-connection-request'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
-import reserveSeatRequest from './methods/game-table/reserve-seat-request'
-import joinGameRequest from './methods/game-table/join-game-request'
-import leaveSeatRequest from './methods/game-table/leave-seat-request'
-import topUpLoadRequest from './methods/game-table/topUp-load-request'
-import topUpRequest from './methods/game-table/topUp-request'
-import chatRequest from './methods/game-table/chat-request'
-import smileyRequest from './methods/game-table/smiley-request'
-import userProfitLossRequest from './methods/game-table/user-profit-loss-request'
-import userStatisticsRequest from './methods/game-table/user-statistics-request'
-import sitOutRequest from './methods/game-table/sitout-request'
-import waitingListRequest from './methods/game-table/waiting-list-request'
-import showCardsRequest from './methods/game-table/show-cards-request'
-import autoPostBBRStateRequest from './methods/game-table/auto-post-bbr-state-request'
-import userActionRequest from './methods/game-table/user-action-request'
-import runItTwiceRequest from './methods/game-table/run-it-twice-request'
-import playerNotesRequest from './methods/game-table/player-notes-request'
-import straddleRequest from './methods/game-table/straddle-request'
-import advancePlayerActionRequest from './methods/game-table/advance-player-action-request'
-import joinGameRequestAfterSitOut from './methods/game-table/join-game-request-after-sitout'
-import quitTableRequest from './methods/game-table/quit-table-request'
+import reserveSeat from './methods/game-table/reserve-seat-request'
+import takeSeat from './methods/game-table/take-seat-request'
+import leaveSeat from './methods/game-table/leave-seat-request'
+import topUpLoad from './methods/game-table/topUp-load-request'
+import topUp from './methods/game-table/topUp-request'
+import chat from './methods/game-table/chat-request'
+import smiley from './methods/game-table/smiley-request'
+import userProfitLoss from './methods/game-table/user-profit-loss-request'
+import userStatistics from './methods/game-table/user-statistics-request'
+import sitOut from './methods/game-table/sitout-request'
+import waitingList from './methods/game-table/waiting-list-request'
+import showCards from './methods/game-table/show-cards-request'
+import autoPostBB from './methods/game-table/auto-post-bbr-state-request'
+import userAction from './methods/game-table/user-action-request'
+import runItTwice from './methods/game-table/run-it-twice-request'
+import playerNotes from './methods/game-table/player-notes-request'
+import straddle from './methods/game-table/straddle-request'
+import advancePlayerAction from './methods/game-table/advance-player-action-request'
+import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
+import quitTable from './methods/game-table/quit-table-request'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
+import showHoleCards from './methods/game-table/show-hole-cards'
 
 // import {
 //   advancePlayerActionRequest,
@@ -52,50 +53,64 @@ import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 //   waitingListRequest,
 // } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
-import getLobbyDetails from './methods/game-table/get-lobby-details'
-import joinZoomGameRequest from './methods/game-table/join-zoom-game-request'
-import leaveZoomGameRequest from './methods/game-table/leave-zoom-game-request'
-import  getRoomDetails from './methods/game-table/get-room-details'
-import { Device } from '@utils'
+import lobbyDetails from './methods/game-table/get-lobby-details'
+import joinZoomGame from './methods/game-table/join-zoom-game-request'
+import leaveZoomGame from './methods/game-table/leave-zoom-game-request'
+import roomDetails from './methods/game-table/get-room-details'
+import gameInit from './methods/game-table/game-init'
+import seatInfo from './methods/game-table/seat-info'
+import seatAction from './methods/game-table/seat-action'
+import gameReady from './methods/game-table/game-ready'
+import potInfo from './methods/game-table/pot-info'
+import gameStart from './methods/game-table/game-start-details'
+import userTurn from './methods/game-table/user-turn'
+import dealerCards from './methods/game-table/dealer-cards-details'
+import holeCards from './methods/game-table/user-hole-cards-details'
+import winnerInfo from './methods/game-table/game-winner-info'
 
 export class SfsConnector {
-  sfs= {}
+  sfs = {}
   sessionId = null
   makeConnectionRequest = makeConnectionRequest
   loginRequest = loginRequest
   joinRoomRequest = joinRoomRequest
-  reserveSeatRequest = reserveSeatRequest
-  joinGameRequest = joinGameRequest
-  leaveSeatRequest = leaveSeatRequest
-  topUpLoadRequest = topUpLoadRequest
-  topUpRequest = topUpRequest
-  chatRequest = chatRequest
-  smileyRequest = smileyRequest
-  userProfitLossRequest = userProfitLossRequest
-  userStatisticsRequest = userStatisticsRequest
-  sitOutRequest = sitOutRequest
-  waitingListRequest = waitingListRequest
-  showCardsRequest = showCardsRequest
-  autoPostBBRStateRequest = autoPostBBRStateRequest
-  userActionRequest = userActionRequest
-  runItTwiceRequest = runItTwiceRequest
-  playerNotesRequest = playerNotesRequest
-  straddleRequest = straddleRequest
-  advancePlayerActionRequest = advancePlayerActionRequest
-  joinGameRequestAfterSitOut = joinGameRequestAfterSitOut
-  quitTableRequest = quitTableRequest
+  reserveSeatRequest = reserveSeat.triggerMethod
+  takeSeatRequest = takeSeat.triggerMethod
+  leaveSeatRequest = leaveSeat.triggerMethod
+  topUpLoadRequest = topUpLoad.triggerMethod
+  topUpRequest = topUp.triggerMethod
+  chatRequest = chat.triggerMethod
+  smileyRequest = smiley.triggerMethod
+  userProfitLossRequest = userProfitLoss.triggerMethod
+  userStatisticsRequest = userStatistics.triggerMethod
+  sitOutRequest = sitOut.triggerMethod
+  waitingListRequest = waitingList.triggerMethod
+  showCardsRequest = showCards.triggerMethod
+  autoPostBBRStateRequest = autoPostBB.triggerMethod
+  userActionRequest = userAction.triggerMethod
+  runItTwiceRequest = runItTwice.triggerMethod
+  playerNotesRequest = playerNotes.triggerMethod
+  straddleRequest = straddle.triggerMethod
+  advancePlayerActionRequest = advancePlayerAction.triggerMethod
+  joinGameRequestAfterSitOut = joinGameAfterSitOut.triggerMethod
+  quitTableRequest = quitTable.triggerMethod
   lobbyDummyRequest = lobbyDummyRequest
-  getLobbyDetails = getLobbyDetails
-  joinZoomGameRequest = joinZoomGameRequest
-  leaveZoomGameRequest = leaveZoomGameRequest
-  getRoomDetails = getRoomDetails
+  getLobbyDetails = lobbyDetails.triggerMethod
+  joinZoomGameRequest = joinZoomGame.triggerMethod
+  leaveZoomGameRequest = leaveZoomGame.triggerMethod
+  getRoomDetails = roomDetails.triggerMethod
   _onConnection = null
   _onConnectionLost = null
   _handleExtensionResponse = null
   _getSfs = null
+  username = null
+  password = null
 
-  initSFS(address, onConnection?, onConnectionLost?, handleExtensionResponse?) {
+  initSFS(address, username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
+    console.log(username, password)
+    this.username = username
+    this.password = password
     this._onConnection = onConnection || this.getConnection
     this._onConnectionLost = onConnectionLost || this.onConnectionLost
     this._handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
@@ -109,7 +124,7 @@ export class SfsConnector {
     if (!this.sfs?.[address]) {
       // Create SmartFox client instance
       this.sfs[address] = new SFS2X.SmartFox(config)
-      this.sfs["currentServerAddress"] = address
+      this.sfs['currentServerAddress'] = address
 
       // Add event listeners
       // Add event listeners
@@ -125,15 +140,15 @@ export class SfsConnector {
     }
   }
 
-  getInstance(address) {
-    if (!this.sfs) {
-      this.initSFS(address)
-    }
-    return this.sfs
-  }
+  // getInstance(address) {
+  //   if (!this.sfs) {
+  //     this.initSFS(address)
+  //   }
+  //   return this.sfs
+  // }
 
-  getSfs(){
-    return this.sfs[this.sfs["currentServerAddress"]]
+  getSfs() {
+    return this.sfs[this.sfs['currentServerAddress']]
   }
 
   setSessionId(sessionId) {
@@ -176,11 +191,13 @@ export class SfsConnector {
   getConnection(evtParams: any) {
     console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
-      if (!Device.isAndroid) {
-        this.loginRequest('user735', 'test123')
-      } else {
-        this.loginRequest('user789', 'test123')
-      }
+      console.log(this.username, this.password)
+      this.loginRequest(this.username, this.password)
+      // if (!Device.isAndroid) {
+      //   this.loginRequest('user735', 'test123')
+      // } else {
+      //   this.loginRequest('user789', 'test123')
+      // }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
@@ -223,10 +240,46 @@ export class SfsConnector {
     console.info('join room failure!', evtParams.errorMessage)
   }
 
+  processExtensionResponse() {
+    return {
+      [CONSTANTS.LOBBY_DETAILS]: lobbyDetails.processMethod,
+      [CONSTANTS.GAME_INIT]: gameInit.processMethod,
+      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo.processMethod,
+      [CONSTANTS.SEAT]: seatAction.processMethod,
+      [CONSTANTS.GAME_READY]: gameReady.processMethod,
+      [CONSTANTS.POT_INFO]: potInfo.processMethod,
+      [CONSTANTS.AUTO_POST_BB]: autoPostBB.processMethod,
+      [CONSTANTS.GAME_START]: gameStart.processMethod,
+      [CONSTANTS.USER_TURN]: userTurn.processMethod,
+      [CONSTANTS.DEALER_CARDS]: dealerCards.processMethod,
+      [CONSTANTS.HOLE_CARDS]: holeCards.processMethod,
+      [CONSTANTS.RESERVE_SEAT]: reserveSeat.processMethod,
+      [CONSTANTS.TAKE_SEAT]: takeSeat.processMethod,
+      [CONSTANTS.LEAVE_SEAT]: leaveSeat.processMethod,
+      [CONSTANTS.SHOW_HOLE_CARDS]: showHoleCards.processMethod,
+      [CONSTANTS.WINNER_INFO]: winnerInfo.processMethod,
+      [CONSTANTS.TOPUP_LOAD]: topUpLoad.processMethod,
+      [CONSTANTS.TOPUP]: topUp.processMethod,
+      [CONSTANTS.USER_STATISTICS]: userStatistics.processMethod,
+      [CONSTANTS.USER_PROFIT_LOSS]: userProfitLoss.processMethod,
+      [CONSTANTS.PLAYER_NOTES]: playerNotes.processMethod,
+      [CONSTANTS.SMILY]: smiley.processMethod,
+      [CONSTANTS.CHATTING]: chat.processMethod,
+      [CONSTANTS.ADVANCE_PLAYER_ACTION]: advancePlayerAction.processMethod,
+      [CONSTANTS.ROOM_DETAILS]: roomDetails.processMethod,
+      [CONSTANTS.JOIN]: joinGameAfterSitOut.processMethod,
+      [CONSTANTS.WAIT_LIST_STATUS]: waitingList.processMethod,
+      [CONSTANTS.SITOUT]: sitOut.processMethod,
+      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame.processMethod
+    }
+  }
+
   parseResponse(eventName, params) {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
       console.info(eventName, parsedResult)
+      const event = this.processExtensionResponse()
+      event[eventName](parsedResult)
       // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (err) {
       console.error('Error in parseResponse method: ', err)
@@ -384,8 +437,18 @@ export class SfsConnector {
         console.info('lobby.request_dummy')
         break
 
-      case 'lobby.lobby_details':
-        this.parseResponse('lobby.lobby_details', evtParams.params)
+      case CONSTANTS.LOBBY_DETAILS_REQUEST:
+        this.parseResponse(CONSTANTS.LOBBY_DETAILS, evtParams.params)
+        break
+
+      case CONSTANTS.SHOW_HOLE_CARDS_REQUEST:
+        this.parseResponse(CONSTANTS.SHOW_HOLE_CARDS, evtParams.params)
+        break
+      case CONSTANTS.ZOOM_JOIN_GAME_REQUEST:
+        this.parseResponse(CONSTANTS.ZOOM_GAME_JOINED, evtParams.params)
+        break
+      case CONSTANTS.ZOOM_LEAVE_GAME_REQUEST:
+        this.parseResponse(CONSTANTS.LEAVE_ZOOM_GAME, evtParams.params)
         break
     }
   }

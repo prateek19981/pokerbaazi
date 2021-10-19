@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 
-export default async function topUpLoadRequest(isOverride, room) {
+async function topUpLoadRequest(isOverride, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function topUpLoadRequest(isOverride, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processTopUpLoad(params) {
+
+}
+
+export default {
+  triggerMethod: topUpLoadRequest,
+  processMethod: processTopUpLoad
 }

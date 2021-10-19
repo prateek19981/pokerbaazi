@@ -227,8 +227,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         // console.info('lobby.request_dummy')
         break
 
-      case CONSTANTS.LOBBY_DETAILS:
-        parseResponse(CONSTANTS.LOBBY_DETAILS, evtParams.params)
+      case CONSTANTS.LOBBY_DETAILS_REQUEST:
+        parseResponse(CONSTANTS.LOBBY_DETAILS_REQUEST, evtParams.params)
         break
 
       case 'lobby.roomDetails':

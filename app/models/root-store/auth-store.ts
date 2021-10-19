@@ -156,6 +156,7 @@ const authSessionActions = (self) => ({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
+              const sfsConnector = self.env.getSfsConnector()
 
               self.rootStore.setLobbyConnector(lobbyConnector)
 
@@ -205,6 +206,16 @@ const authSessionActions = (self) => ({
 
                 self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.lobbyConnectionFailed' }, { priority: ToasterPriority.HIGH })
                 return false
+              }
+
+              try {
+                const username = self.getLastUsername()
+                const password = self.getLastPassword(username)
+                console.log(username,password,'==')
+                sfsConnector.initSFS(8080, 'user789', 'test123')
+              } catch (e) {
+                console.log('sfsConnectorerr')
+                sfsConnector.removeAllListeners()
               }
 
               // Should send a getUserInfo request to server after successful lobby socket connection

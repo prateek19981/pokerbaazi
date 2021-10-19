@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { USER_ACTION_REQUEST } from '../sfs-connector-methods'
 
-export default async function userActionRequest(userAction, betAmount, room) {
+async function userActionRequest(userAction, betAmount, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -13,4 +13,8 @@ export default async function userActionRequest(userAction, betAmount, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+export default {
+  triggerMethod: userActionRequest,
 }

@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { SMILY_REQUEST } from '../sfs-connector-methods'
 
-export default async function smileyRequest(smilyId, room) {
+async function smileyRequest(smilyId, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function smileyRequest(smilyId, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processSmiley(params) {
+
+}
+
+export default {
+  triggerMethod: smileyRequest,
+  processMethod: processSmiley
 }

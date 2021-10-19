@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { TOPUP_REQUEST } from '../sfs-connector-methods'
 
-export default async function topUpRequest(topupAmount, room) {
+async function topUpRequest(topupAmount, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function topUpRequest(topupAmount, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processTopUp(params) {
+
+}
+
+export default {
+  triggerMethod: topUpRequest,
+  processMethod: processTopUp
 }

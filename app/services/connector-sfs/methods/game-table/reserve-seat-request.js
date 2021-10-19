@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { RESERVE_SEAT_REQUEST } from '../sfs-connector-methods'
 
-export default async function reserveSeatRequest(seatId, reserveAnySeat, reserve, room) {
+async function reserveSeatRequest(seatId, reserveAnySeat, reserve, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -14,4 +14,13 @@ export default async function reserveSeatRequest(seatId, reserveAnySeat, reserve
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processReserveSeat(params) {
+
+}
+
+export default {
+  triggerMethod: reserveSeatRequest,
+  processMethod: processReserveSeat
 }

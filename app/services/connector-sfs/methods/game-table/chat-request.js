@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 import { CHATING_REQUEST } from '../sfs-connector-methods'
 
-export default async function chatRequest(message, room) {
+async function chatRequest(message, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -12,4 +12,13 @@ export default async function chatRequest(message, room) {
   } catch (err) {
     console.error(err)
   }
+}
+
+async function processChat(params) {
+
+}
+
+export default {
+  triggerMethod: chatRequest,
+  processMethod: processChat
 }

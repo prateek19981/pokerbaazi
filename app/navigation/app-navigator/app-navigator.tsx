@@ -58,6 +58,7 @@ import {
   GuestForgotPassword,
   GuestPasswordExpired,
   HomeCashGames,
+  HomeZoomGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
   HomeNavigationModal,
@@ -339,6 +340,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='HomeCashGames' component={HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourney' component={HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeSitAndGo' component={HomeSitAndGo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeZoomGames' component={HomeZoomGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourneyDetails' component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='TourneySatelliteListing' component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePracticeGames' component={HomePracticeGames} options={styles.mainScreenConfig}/>
