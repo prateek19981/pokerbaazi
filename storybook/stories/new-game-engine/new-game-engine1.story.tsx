@@ -74,6 +74,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       console.info('Connection failed. Is the server running at all?')
     }
   }
+  
   function parseResponse(eventName, params) {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
