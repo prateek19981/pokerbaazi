@@ -67,7 +67,7 @@ const ThrowObject = memo(
       Animated.timing(opacity, {
         toValue: 1,
         duration: DURATION_BLOCKS.THROW_OBJECT_HIDE,
-        delay: 2000,
+        delay: DURATION_BLOCKS.THROW_OBJECT_DELAY,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideThrowingObject)
