@@ -67,8 +67,9 @@ import userTurn from './methods/game-table/user-turn'
 import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
+import EventEmitter from 'events'
 
-export class SfsConnector {
+export class SfsConnector extends EventEmitter.EventEmitter {
   sfs = {}
   sessionId = null
   makeConnectionRequest = makeConnectionRequest
@@ -108,7 +109,6 @@ export class SfsConnector {
 
   initSFS(address, username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
-    console.log(username, password)
     this.username = username
     this.password = password
     this._onConnection = onConnection || this.getConnection
@@ -155,7 +155,7 @@ export class SfsConnector {
     this.sessionId = sessionId
   }
 
-  removeAllListeners() {
+  _removeAllListeners() {
     const sfs = Object.keys(this.sfs)
     for (let i = 0; i < sfs.length; i++) {
       this.sfs[sfs[i]].removeEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
@@ -270,7 +270,7 @@ export class SfsConnector {
       [CONSTANTS.JOIN]: joinGameAfterSitOut.processMethod,
       [CONSTANTS.WAIT_LIST_STATUS]: waitingList.processMethod,
       [CONSTANTS.SITOUT]: sitOut.processMethod,
-      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame.processMethod
+      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame.processMethod,
     }
   }
 
@@ -279,7 +279,7 @@ export class SfsConnector {
       const parsedResult = JSON.parse(params.getUtfString('data'))
       console.info(eventName, parsedResult)
       const event = this.processExtensionResponse()
-      event[eventName](parsedResult)
+      event[eventName].call(this, parsedResult)
       // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (err) {
       console.error('Error in parseResponse method: ', err)

@@ -1,16 +1,27 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Text } from 'react-native'
-interface HomeZoomProps{}
-export const HomeZoomGames:FunctionComponent<HomeZoomProps> = observer((props) => {
+import { FlatList, View, Text } from 'react-native'
+import { styles } from './home-zoom-games.styles'
+import { CardView, ScreenHeader } from '@components'
+
+interface HomeZoomProps {}
+export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) => {
   const store = useStores()
   const { isLoading, isFailed, fetch, list } = store.HomeZoomGames
-  console.log(list, 'zoom list')
   useEffect(() => {
     fetch()
   }, [])
+  const renderItem = useRef(({ item }) => (
+    <CardView>
+      <Text>{item.roomName}</Text>
+    </CardView>
+  )).current
+  const keyExtractor = useRef(item => item.roomName).current
   return (
-    <Text>Zoom</Text>
+    <View style={styles.Container}>
+      <ScreenHeader title={'Zoom Games'} />
+      <FlatList data={list} renderItem={renderItem} keyExtractor={keyExtractor} />
+    </View>
   )
 })
