@@ -176,7 +176,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </ScrollView>
       </>
     )
-  },[homeScreenCourses])
+  }, [homeScreenCourses])
 
   const FreeLessonHome = useCallback(() => {
     return (
@@ -197,7 +197,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </ScrollView>
       </>
     )
-  },[homeScreenFreeLessons])
+  }, [homeScreenFreeLessons])
 
   const BannerHome = useCallback(() => {
     return (

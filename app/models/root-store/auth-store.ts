@@ -66,7 +66,12 @@ const authSessionActions = (self) => ({
 
   checkPokerSchoolSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
-    const gameUserId = yield getFirebaseCustomClaimsUserId(user)
+
+    if (!user) {
+      yield self.reset(true, false)
+      yield signOutFirebase()
+      return false
+    }
 
     if (!self.isVerified || force) {
       self.isVerified = false
@@ -88,7 +93,6 @@ const authSessionActions = (self) => ({
 
         return true
       } catch (error) {
-        Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
         if (error?.code === 'auth/user-token-expired') {
           // Token expired/invalidated from backend, showing custom message
           self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' }, { priority: ToasterPriority.HIGH })
