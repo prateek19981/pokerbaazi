@@ -352,18 +352,22 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     }
   }
   const connectToOtherServer = (serverAddress) => {
+    
     if (!sfsConnector[serverAddress]) {
+      const port = serverAddress
+      console.log("ON LOGIN SFS2", typeof serverAddress, sfsConnector)
       const config = {
         host: '3.7.76.141',
-        port: serverAddress,
+        port: +serverAddress,
         zone: 'PokerGame',
-        debug: true,
+        // debug: true,
       }
       sfsConnector['currentServerAddress'] = serverAddress
 
       // Create SmartFox client instance
       sfsConnector[serverAddress] = new SFS2X.SmartFox(config)
       sfsConnector[serverAddress].addEventListener(SFS2X.SFSEvent.PING_PONG, onPingPong, this)
+      console.log("sending connection request")
 
       // Add event listeners
       sfsConnector[serverAddress].addEventListener(SFS2X.SFSEvent.CONNECTION, onConnection, this)
@@ -384,12 +388,25 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     console.log('not joining', err)
   }
 
-  const onJoinRoom = (serverAddress, roomName, numOfSeats, joinRoom = true) => {
-    let address = getAddress(serverAddress) || 8081
+  const onJoinGame = (serverAddress, roomName, numOfSeats, joinRoom = true) => {
+    let address = getAddress(serverAddress)
     if (seats !== numOfSeats) {
       setTotalSeats(numOfSeats)
     }
     connectToOtherServer(address)
+    if (joinRoom) {
+      sfsConnector[address].addEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
+      sfsConnector[address].addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
+      sfsConnector[address].send(new SFS2X.JoinRoomRequest(roomName, null, -1, true))
+      // sfsConnector.joinRoomRequest(roomName)
+    } else {
+      sfsConnector[SFS_PORT].getRoomDetails(roomName)
+    }
+  }
+
+  const onJoinRoom = (roomName, joinRoom = true) => {
+    const address = sfsConnector['currentServerAddress']
+
     if (joinRoom) {
       sfsConnector[address].addEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
       sfsConnector[address].addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
@@ -818,7 +835,9 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         <ScrollView style={styles.ZoomListContainer}>
           {zoom.map((item, i) => (
             <TouchableOpacity
-              onPress={() => onJoinRoom(item.serverAddress, item.roomName || item.configId, 6, !!item.roomName)}
+              onPress={() => {
+                onJoinRoom(item.roomName || item.configId, !!item.roomName)
+              }}
               key={item.roomName || i}
               style={styles.Button}
             >
@@ -835,7 +854,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
           {cashList.map((item, i) => (
             <TouchableOpacity
               onPress={() => {
-                onJoinRoom(item.serverAddress, item.roomName, item.maxSize)
+                onJoinGame(item.serverAddress, item.roomName, item.maxSize)
               }}
               key={item.roomName || i}
               style={styles.Button}
