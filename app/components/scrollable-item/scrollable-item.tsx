@@ -6,6 +6,7 @@ interface ScrollableItemProps {
   children: ReactElement
   optionElement: ReactElement
   maxScrollWidth?: number
+  onTouch?: () => void
 }
 
 export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (props) => {
@@ -13,7 +14,11 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
   const isSwiped = useRef(false)
   const translateX = useRef(new Animated.Value(0)).current
 
-  const onReleaseOrTerminate = useRef(() => {
+  const onReleaseOrTerminate = useRef((evt, gestureState) => {
+    const { dx } = gestureState
+    if (Math.abs(dx) <= 5) {
+      props?.onTouch()
+    }
     let toValue = 0
     if (!isSwiped.current && Math.abs(translateX._value) > (maxScrollWidth / 2)) {
       toValue = -1 * maxScrollWidth

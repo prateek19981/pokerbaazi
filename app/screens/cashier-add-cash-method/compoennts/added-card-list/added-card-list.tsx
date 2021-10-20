@@ -56,7 +56,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       {shouldShow && (
         <>
           <View style={styles.CVVTextContainer}>
-            <TextInput underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+            <TextInput autoFocus underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
           </View>
           <TouchableOpacity onPress={onPay} style={styles.PayButton}>
             <Text style={styles.PayButtonText}>PAY</Text>
@@ -76,8 +76,11 @@ interface AddedCardListProps {
 export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props) => {
   const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
-  const toggleRadio = (cardNumber) => {
-    setSelectedCard(selectedCard === cardNumber ? '' : cardNumber)
+  const expendedCard = useRef('')
+
+  const onTouch = (cardNumber) => {
+    expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
+    setSelectedCard(expendedCard.current)
   }
 
   return (
@@ -97,12 +100,9 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
               </TouchableOpacity>
             }
+            onTouch={() => { onTouch(card.cardNo) }}
           >
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => { toggleRadio(card.cardNo) }}
-              style={styles.AddedCardContainer}
-            >
+            <View style={styles.AddedCardContainer}>
               <View style={styles.AddedCardInfoContainer}>
                 <View style={styles.CardNumberCntainer}>
                   <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
@@ -124,7 +124,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
                 shouldShow={card.cardNo === selectedCard}
               />
-            </TouchableOpacity>
+            </View>
           </ScrollableItem>
         )
       })}
