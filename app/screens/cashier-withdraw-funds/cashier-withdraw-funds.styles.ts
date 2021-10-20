@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 2,
+    zIndex: 15,
     position: 'absolute',
     left: 0,
     right: 0,
