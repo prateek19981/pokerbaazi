@@ -12,7 +12,6 @@ import { ReferAndEarnProps } from './refer-&-earn.props'
 import HowItWorks from './components/how-it-works/how-it-works'
 import BonusEarnedBanner from './components/bonus-earned-banner/bonus-earned-banner'
 import FriendsInvitedBanner from './components/friends-invited/friends-invited-banner'
-import BonusBreakup from './components/bonus-breakup/bonus-breakup'
 import { translate } from '@translate'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import InviteBanner from '../invite-banner/invite-banner'
@@ -25,7 +24,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const [isLoading, setIsLoading] = useState(true)
   const [pageRefresh, setPageRefresh] = useState(false)
   const modalEarnMoreRef = useRef(null)
-  const { tabChange, setActiveTab, onPressCommissionIcon, onPressRCBIcon, onPressGameplayBonusIcon } = props
+  const { tabChange, setActiveTab, onPressBonusInfoIcon } = props
   const navigation = useNavigation()
   const { activeTab } = props
   const { referralCode, showHowItWorksSection } = store.ReferralStore
@@ -53,7 +52,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   useEffect(() => {
     if (activeTab === 'ReferAndEarn') {
-      ;(async () => {
+      (async () => {
         setIsLoading(true)
         await store.ReferralStore.fetchReferralCode('ReferAndEarn')
         setIsLoading(false)
@@ -63,7 +62,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   useEffect(() => {
     if (pageRefresh) {
-      ;(async () => {
+      (async () => {
         await store.ReferralStore.fetchReferralCode('ReferAndEarn')
         setPageRefresh(false)
       })()
@@ -162,15 +161,9 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
             {referralCode.friendsInvited > 0 ? (
               <>
-                <BonusEarnedBanner />
-                {renderWithdrawAndEarnMoreButton()}
+                <BonusEarnedBanner onPressBonusInfoIcon={onPressBonusInfoIcon}/>
 
-                {/*  Bonus Earned Section */}
-                <BonusBreakup
-                  onPressCommissionIcon={onPressCommissionIcon}
-                  onPressGameplayBonusIcon={onPressGameplayBonusIcon}
-                  onPressRCBIcon={onPressRCBIcon}
-                />
+                {renderWithdrawAndEarnMoreButton()}
 
                 {/*  Invite More Section */}
                 <FriendsInvitedBanner />

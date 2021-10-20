@@ -4,5 +4,6 @@ export interface ReferAndEarnProps {
   onPressRCBIcon: () => void
   onPressCommissionIcon: () => void
   onPressGameplayBonusIcon: () => void
+  onPressBonusInfoIcon: () => void
   activeTab: string
 }

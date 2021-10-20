@@ -2,14 +2,19 @@ import React from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './bonus-earned-banner.styles'
 import { translate } from '@translate'
+import { colors, Icon } from '@theme'
 
-const BonusEarnedBanner: React.FunctionComponent = observer(() => {
+interface BonusEarnedBannerProps{
+  onPressBonusInfoIcon: () => void
+}
+
+const BonusEarnedBanner = observer((props:BonusEarnedBannerProps) => {
   const store = useStores()
   const { referralCode } = store.ReferralStore
 
@@ -24,7 +29,15 @@ const BonusEarnedBanner: React.FunctionComponent = observer(() => {
             <CustomImage source={images['image_money']} style={styles.MoneyImage} />
             <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(referralCode.bonusEarned)}</Text>
           </View>
-          <Text style={styles.JourneySectionText}>{translate('inviteAndEarn.banners.bonusEarned')}</Text>
+          <CustomTouchableOpacity style={styles.InfoIconContainer} onPress={props.onPressBonusInfoIcon}>
+            <Text style={styles.JourneySectionText}>{translate('inviteAndEarn.banners.bonusEarned')}</Text>
+            <Icon
+              name="info-icon-big"
+              color={colors.palette.gray8C}
+              size={8}
+              style={styles.InfoIcon}
+            />
+          </CustomTouchableOpacity>
         </View>
       </View>
     </CardView>

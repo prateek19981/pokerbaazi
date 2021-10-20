@@ -23,5 +23,5 @@ export const CustomTouchableOpacity: FunctionComponent<CustomTouchableOpacityPro
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
-  return (<TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressDebounce} {...rest}/>)
+  return (<TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress && onPressDebounce} {...rest}/>)
 }
