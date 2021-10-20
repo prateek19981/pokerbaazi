@@ -58,7 +58,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
           <View style={styles.CVVTextContainer}>
             <TextInput autoFocus underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
           </View>
-          <TouchableOpacity onPress={onPay} style={styles.PayButton}>
+          <TouchableOpacity onPressIn={onPay} style={styles.PayButton}>
             <Text style={styles.PayButtonText}>PAY</Text>
           </TouchableOpacity>
         </>
@@ -77,10 +77,15 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
   const expendedCard = useRef('')
+  const isPayPressed = useRef(false)
 
   const onTouch = (cardNumber) => {
-    expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
-    setSelectedCard(expendedCard.current)
+    if (isPayPressed.current) {
+      isPayPressed.current = false
+    } else {
+      expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
+      setSelectedCard(expendedCard.current)
+    }
   }
 
   return (
@@ -121,7 +126,10 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 </View>
               </View>
               <AnimatedCVVInputBox
-                onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
+                onPayPress={(cvv) => {
+                  isPayPressed.current = false
+                  onPayPress({ ...card, cvv })
+                }}
                 shouldShow={card.cardNo === selectedCard}
               />
             </View>
