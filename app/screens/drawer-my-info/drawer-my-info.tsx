@@ -110,7 +110,7 @@ const Field = memo((props: FieldProps) => {
             maxLength={10}
             onChangeText={onChangeMobile} />)
         }
-        {showResendButton && onPress && (
+        {(actionText === 'RESEND' ? showResendButton : true) && onPress && (
           <TouchableOpacity onPress={() => onPress(newMobile)}>
             <Text style={[styles.VerifyText, isDialogOpen ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
           </TouchableOpacity>
@@ -180,7 +180,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
   }, [isIncorrectOtp])
 
   const onSubmit = () => {
-    if (otp.length !== 6 || emailOtp.length !== 6) {
+    if (otp.length !== 6 || (showEmailOTPOption && emailOtp.length !== 6)) {
       setMessage('Please enter correct otp value')
       return
     }
@@ -288,6 +288,14 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       toggleOTPDialog(screenId, false)
     }
   }, [])
+  /* useEffect(() => {
+    console.log(isOTPDialogOpen[screenId], sendingOTP, isUpdatingPhoneNumber, showResendButton)
+    if (!isOTPDialogOpen[screenId] && !sendingOTP) {
+      setIsUpdatingPhoneNumber(false)
+      setShowResendButton(true)
+    }
+    console.log(isUpdatingPhoneNumber)
+  }, [sendingOTP]) */
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -362,9 +370,11 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   // setIsUpdatingPhoneNumber(false)
                 } else {
                   setErrorMsg(translate('accountApi.mobileErrorMsg'))
+                  setIsUpdatingPhoneNumber(false)
+                  setShowResendButton(true)
                 }
               }}
-              showEditOption={!isUpdatingPhoneNumber}
+              showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
               showInputField={isUpdatingPhoneNumber}
               onEdit={() => setIsUpdatingPhoneNumber(true)}
               isDialogOpen={isOTPDialogOpen[screenId]}
@@ -387,6 +397,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 })
                 !isUpdatingProfileDetails && toggleOTPDialog(screenId, false)
                 setIsUpdatingPhoneNumber(false)
+                setShowResendButton(true)
                 // setIsDialogOpen(false)
               }} />}
             <Field label={'Email Address'}

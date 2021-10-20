@@ -149,6 +149,10 @@ export const apiErrorMessages = {
   },
   "422006": {
     "fallbackMessage": "You may have requested OTP too many times. Please try again after sometime",
+    "youHaveEnteredWrongOtpForEmail": "You have entered wrong otp",
+    "thisOTPHasBeenExpired": "This OTP has been Expired.",
+    "maximumLimitOfVerificationIsExceeded": "Maximum limit of verification is exceeded",
+    "otpValidationError": "Otp Validation Error."
   },
   "422068": {
     "fallbackMessage": "Unable to verify your document. Please try again",
