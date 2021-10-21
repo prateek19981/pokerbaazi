@@ -43,6 +43,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
     if (/^[0-9]{3,4}$/.test(cvv)) {
       onPayPress(cvv)
     } else {
+      onPayPress()
       showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
     }
   }
@@ -80,12 +81,11 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   const isPayPressed = useRef(false)
 
   const onTouch = (cardNumber) => {
-    if (isPayPressed.current) {
-      isPayPressed.current = false
-    } else {
+    if (!isPayPressed.current) {
       expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
       setSelectedCard(expendedCard.current)
     }
+    isPayPressed.current = false
   }
 
   return (
@@ -127,8 +127,10 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
               </View>
               <AnimatedCVVInputBox
                 onPayPress={(cvv) => {
-                  isPayPressed.current = false
-                  onPayPress({ ...card, cvv })
+                  isPayPressed.current = true
+                  if (cvv) {
+                    onPayPress({ ...card, cvv })
+                  }
                 }}
                 shouldShow={card.cardNo === selectedCard}
               />
