@@ -151,7 +151,7 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 def enableHermes = project.ext.react.get("enableHermes", false)
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 10
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 12
 }
 
 def getVersionName = { ->
@@ -337,7 +337,7 @@ android {
        matchingFallbacks = ['debug']
        applicationIdSuffix ".pokerbaazi.free"
        buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "app_name", "PokerBaazi: Practice Poker"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
        resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
@@ -349,7 +349,7 @@ android {
        matchingFallbacks = ['debug']
        applicationIdSuffix ".pokerbaaziqa.free"
        buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "app_name", "PokerBaazi: Practice Poker"
        resValue "string", "facebook_app_id", '"184157950400377"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
        resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
@@ -361,7 +361,7 @@ android {
        matchingFallbacks = ['release']
        applicationIdSuffix ".pokerbaazi.free"
        buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "app_name", "PokerBaazi: Practice Poker"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
        resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
@@ -373,7 +373,7 @@ android {
        matchingFallbacks = ['release']
        applicationIdSuffix ".pokerbaaziqa.free"
        buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "app_name", "PokerBaazi: Practice Poker"
        resValue "string", "facebook_app_id", '"184157950400377"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
        resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
@@ -385,7 +385,7 @@ android {
        matchingFallbacks = ['release']
        applicationIdSuffix ".pokerbaazi.free"
        buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi Free"
+       resValue "string", "app_name", "PokerBaazi: Practice Poker"
        resValue "string", "facebook_app_id", '"563504021450944"'
        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
        resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
