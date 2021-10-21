@@ -6,18 +6,19 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
 import { images, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
-import { styles } from './refer-&-earn.styles'
 import { ReferAndEarnProps } from './refer-&-earn.props'
 import HowItWorks from './components/how-it-works/how-it-works'
 import BonusEarnedBanner from './components/bonus-earned-banner/bonus-earned-banner'
 import FriendsInvitedBanner from './components/friends-invited/friends-invited-banner'
-import { translate } from '@translate'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import InviteBanner from '../invite-banner/invite-banner'
 import EarnMoreModal from '../components/earn-more-modal/earn-more-modal'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 import { onShare } from '../components/share/share'
+
+import { styles } from './refer-&-earn.styles'
 
 const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
   const store = useStores()
@@ -31,7 +32,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const timerRef = useRef(null)
 
   const openEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.show()
-  const hideEarnMoreModal = () => modalEarnMoreRef.current.hide()
+  const hideEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.hide()
 
   useFocusEffect(
     useCallback(() => {
