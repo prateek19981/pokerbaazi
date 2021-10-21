@@ -3,7 +3,8 @@ import { Sentry } from '../../../sentry'
 import _ from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
-  if (rank === '11') return 'J'
+  if (this.parseInt(rank) <= 10) return rank
+  else if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
@@ -37,14 +38,10 @@ function getFormattedCards(this: TableConnector, cards: any) {
         if (item === 'card_back') {
           result.push('CB')
         } else if (item === '0' || item === '1' || item === 'null' || item === 'undefined') {
-        } else if (item === 'null') {
-          result.push(null)
         } else {
-          const cardsSplitted = item.split('_')
-          const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-          const cardRank = this.parseInt(cardsSplitted[1]) > 10
-            ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
-            : this.parseString(cardsSplitted[1])
+          const splitCards = item.split('_')
+          const cardSuit = getCardSuit.call(this, splitCards[0])
+          const cardRank = getCardRank.call(this, splitCards[1])
           result.push(cardRank + cardSuit)
         }
 
@@ -73,6 +70,9 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
 }
 
 function getAutoMuckCards(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const result = []
 
@@ -81,11 +81,14 @@ function getAutoMuckCards(this: TableConnector, response: any) {
   const userInfo: { userId: number, autoMuck: number, playersCards: string, tableIndex: string | number }[] = source.otherDetails || { }
 
   for (const user in userInfo) {
-    if (this.parseInt(userInfo[user].autoMuck) === 0 && winningUserIds?.indexOf(this.parseString(userInfo[user].userId)) === -1) { // Confirm this.
-      result.push({
-        seatId: this.parseInt(userInfo[user].tableIndex),
-        cards: getFormattedCards.call(this, this.parseString(userInfo[user].playersCards))
-      })
+    if (this.parseInt(userInfo[user].autoMuck) === 0 && winningUserIds?.indexOf(this.parseString(userInfo[user].userId)) === -1) {
+
+      const seatId = this.parseInt(userInfo[user].tableIndex)
+      const cards = userInfo[user].userId === session.USER_ID
+        ? getFormattedCards.call(this, this.parseString(source.playerCards))
+        : getFormattedCards.call(this, this.parseString(userInfo[user].playersCards))
+
+      result.push({ seatId, cards })
     }
   }
 
@@ -106,15 +109,41 @@ function getSeatId(this: TableConnector, userId: number, response: any) {
   return null
 }
 
+function getFormattedShowCards(this: TableConnector, showCards: string) {
+  if (showCards) {
+    const showCardArray = showCards.split('~')
+    const cardArray = showCardArray[0].split(',')
+    const visibilityArray = showCardArray[1].split(',')
+
+    return cardArray.map((card, index) => {
+
+      const splitCards = card.split('_')
+
+      const cardSuit = getCardSuit.call(this, splitCards[0])
+      const cardRank = getCardRank.call(this, splitCards[1])
+
+      return this.parseInt(visibilityArray[index]) ? cardRank + cardSuit : 'CB'
+
+    })
+  }
+  return []
+}
+
 function getUserShowCards(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const result = []
 
   if (source.showCardDetails) {
-    return Object.entries(source.showCardDetails).map(user => ({
-      seatId: getSeatId.call(this, this.parseInt(user[0]), response),
-      cards: getFormattedCards.call(this, this.parseString(user[1]))
-    }))
+    return Object.entries(source.showCardDetails).map(user => {
+      const seatId = getSeatId.call(this, this.parseInt(user[0]), response)
+      const cards = getFormattedShowCards.call(this, this.parseString(user[1]))
+      const forcedFlip = session.USER_ID === this.parseInt(user[0])
+
+      return { seatId, cards, forcedFlip }
+    })
   }
 
   return result
