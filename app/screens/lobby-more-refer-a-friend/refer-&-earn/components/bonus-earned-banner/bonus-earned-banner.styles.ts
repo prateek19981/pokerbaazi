@@ -57,4 +57,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.gray8C,
     marginTop: 6,
   },
+  InfoIconContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  InfoIcon: {
+    marginLeft: 5
+  }
+
 })
