@@ -370,7 +370,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   // setIsUpdatingPhoneNumber(false)
                 } else {
                   setErrorMsg(translate('accountApi.mobileErrorMsg'))
-                  setIsUpdatingPhoneNumber(false)
+                  // setIsUpdatingPhoneNumber(false)
                   setShowResendButton(true)
                 }
               }}
@@ -390,12 +390,12 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               resetTimer={resetTimer}
               isIncorrectOtp={otpError}
               onOTPSubmit={async (otp, emailOtp) => {
-                await store.UserStore.updateProfileDetails(screenId, {
+                const resp = await store.UserStore.updateProfileDetails(screenId, {
                   'mobile': newMobile,
                   'otp': otp,
                   'email_otp': emailOtp,
                 })
-                !isUpdatingProfileDetails && toggleOTPDialog(screenId, false)
+                (resp !== null) && toggleOTPDialog(screenId, false)
                 setIsUpdatingPhoneNumber(false)
                 setShowResendButton(true)
                 // setIsDialogOpen(false)

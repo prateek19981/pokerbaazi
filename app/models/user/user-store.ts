@@ -292,14 +292,12 @@ export const UserModel = types
         }
         return profileDetails
       } catch (error) {
+        self.isUpdatingProfileDetails = false
         self.rootStore.showApiError({
           error,
           defaultError: 'updateProfileDetailsFailed',
           sentryLogText: 'postProfileDetails',
         })
-        if (error.code !== 422006) {
-          self.isUpdatingProfileDetails = false
-        }
         return null
       }
     }),
