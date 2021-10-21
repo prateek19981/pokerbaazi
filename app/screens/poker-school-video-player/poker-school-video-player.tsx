@@ -9,7 +9,7 @@ import {
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
   PokerSchoolBottomListModal,
-  LoadProgress,
+  LoadProgress, CustomSafeAreaView,
 } from '@components'
 
 import { colors } from '@theme'
@@ -17,6 +17,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import { Device } from '@utils'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -134,7 +135,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [])
 
   return (
-    <View style={styles.Container}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -195,6 +196,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         onHideModal={onHideModalHandler}
         nextScreen={bottomListNavigationHandler}
       />
-    </View>
+    </CustomSafeAreaView>
   )
 })

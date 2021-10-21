@@ -18,11 +18,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BottomTileThumbnail: {
+    padding: 8,
     height: 70,
     width: 70
   } as ViewStyle,
 
   Image: {
+    borderRadius: 4,
     width: '100%',
     height: '100%'
   } as ImageStyle,
