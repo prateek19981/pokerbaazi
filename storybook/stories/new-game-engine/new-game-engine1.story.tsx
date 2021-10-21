@@ -352,7 +352,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     }
   }
   const connectToOtherServer = (serverAddress) => {
-    
+
     if (!sfsConnector[serverAddress]) {
       const port = serverAddress
       console.log("ON LOGIN SFS2", typeof serverAddress, sfsConnector)
@@ -389,7 +389,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
 
   const onJoinGame = (serverAddress, roomName, numOfSeats, joinRoom = true) => {
-    let address = getAddress(serverAddress)
+    const address = getAddress(serverAddress)
     if (seats !== numOfSeats) {
       setTotalSeats(numOfSeats)
     }
@@ -433,7 +433,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
   useEffect(() => {
     sfsConnector[SFS_PORT] = new SfsConnector()
-    sfsConnector[SFS_PORT].initSFS(SFS_PORT, getConnection, onConnectionLost, handleExtensionResponse)
+    sfsConnector[SFS_PORT].initSFS(SFS_PORT,'user789','test123', getConnection, onConnectionLost, handleExtensionResponse)
     sfsConnector['currentServerAddress'] = SFS_PORT
     return () => {
       //   sfsConnector.removeAllListeners()
