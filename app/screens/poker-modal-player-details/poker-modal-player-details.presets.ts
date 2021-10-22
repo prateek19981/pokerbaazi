@@ -36,5 +36,6 @@ export default {
     { source: ThrowingEmoji.lottie107, image: images['emoji_image_107'], id: 107 },
     { source: ThrowingEmoji.lottie108, image: images['emoji_image_108'], id: 108 },
     { source: ThrowingEmoji.lottie109, image: images['emoji_image_109'], id: 109 },
+    { source: ThrowingEmoji.lottie110, image: images['emoji_image_110'], id: 110 },
   ]
 }

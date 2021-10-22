@@ -2,7 +2,7 @@ import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, u
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { IconAvatar, SwipeModal, RNProgress, CustomImage } from '@components'
+import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
@@ -299,7 +299,7 @@ export const PlayerInfo = memo(
       <View style={styles.ColorContainer}>
         {
           colorLiterals.map((colour, index) => (
-          <TouchableOpacity
+          <CustomTouchableOpacity
             key={colour}
             onPress={() => onPressColorTag(index)}
             activeOpacity={1}
@@ -316,7 +316,7 @@ export const PlayerInfo = memo(
                 />
               )
             }
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           ))
         }
       </View>
@@ -324,9 +324,9 @@ export const PlayerInfo = memo(
 
     const renderThrowingObjectItem = useRef(({ item }) => {
       return (
-        <TouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
           <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )
     }).current
 

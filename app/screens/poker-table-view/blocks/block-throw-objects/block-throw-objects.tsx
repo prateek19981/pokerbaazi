@@ -1,9 +1,11 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
+
 import { LottieView } from '@components'
 
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { DURATION_BLOCKS, SPEED_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
 
