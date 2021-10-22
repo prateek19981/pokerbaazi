@@ -8,6 +8,9 @@ export const apiErrorMessages = {
   "422007": {
     "fallbackMessage": "Your deposit amount per transaction has exceeded"
   },
+  "422001": {
+    "fallbackMessage": "Mobile Number already exists."
+  },
   "422008": {
     "fallbackMessage": "Your daily deposit limit has exceeded"
   },
