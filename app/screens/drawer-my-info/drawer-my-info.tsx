@@ -110,9 +110,9 @@ const Field = memo((props: FieldProps) => {
             maxLength={10}
             onChangeText={onChangeMobile} />)
         }
-        {showResendButton && onPress && (
+        {onPress && (
           <TouchableOpacity onPress={() => onPress(newMobile)}>
-            <Text style={[styles.VerifyText, isDialogOpen ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
+            <Text style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -256,7 +256,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const authDetails = store.AuthStore
 
   const navigation = useNavigation()
-  const [isResendButtonVisible, setResendButtonVisibility] = useState(true)
+  const [isResendButtonActive, setResendButtonActive] = useState(true)
   const [resetTimer, setTimer] = useState(false)
   const [newMobile, setNewMobile] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
@@ -359,11 +359,11 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionText={isUpdatingPhoneNumber ? (isOTPDialogOpen[screenId] ? 'RESEND OTP' : 'GET OTP') : 'VERIFIED'}
               actionCompleted={!isUpdatingPhoneNumber}
               onPress={(text) => {
-                if (isUpdatingPhoneNumber) {
+                if (isUpdatingPhoneNumber && (isOTPDialogOpen[screenId] ? isResendButtonActive : true)) {
                   if (String(text) !== String(personalInformation.mobile)) {
                     setErrorMsg('')
                     setNewMobile(text)
-                    setResendButtonVisibility(false)
+                    setResendButtonActive(false)
                     const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
                     requestOtp(screenId, payload)
                     setTimer(true)
@@ -380,13 +380,13 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               showInputField={isUpdatingPhoneNumber}
               onEdit={() => setIsUpdatingPhoneNumber(true)}
               isDialogOpen={isOTPDialogOpen[screenId]}
-              showResendButton={isResendButtonVisible}
+              showResendButton={isResendButtonActive}
             />
             {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
             {isOTPDialogOpen[screenId] &&
             <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={showEmailOTPOption}
               showResendButton={() => {
-                setResendButtonVisibility(true)
+                setResendButtonActive(true)
                 setTimer(false)
               }}
               resetTimer={resetTimer}
@@ -400,7 +400,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 if (resp !== null) {
                   toggleOTPDialog(screenId, false)
                   setIsUpdatingPhoneNumber(false)
-                  setResendButtonVisibility(true)
                 }
                 // setIsDialogOpen(false)
               }} />}
