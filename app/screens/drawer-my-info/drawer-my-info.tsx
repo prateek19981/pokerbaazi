@@ -367,8 +367,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   }
                 }
               }}
-              // TODO: To be enabled for next release
-              // showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
+              showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
               showInputField={isUpdatingPhoneNumber}
               onEdit={() => setIsUpdatingPhoneNumber(true)}
               isDialogOpen={isOTPDialogOpen[screenId]}
@@ -446,20 +445,20 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      {/* <Button */}
-                      {/*  title={translate('accountApi.changeBankDetails')} */}
-                      {/*  type='clear' */}
-                      {/*  raised={true} */}
-                      {/*  buttonStyle={styles.ChangeBankButton} */}
-                      {/*  titleStyle={styles.ButtonText} */}
-                      {/*  onPress={() => { */}
-                      {/*    navigation.navigate('DrawerKycWrapper', { */}
-                      {/*      releaseDocument: BonusReleaseDocType.BANK, */}
-                      {/*      aadharDigilockerUrl: '', */}
-                      {/*      isEditable: true, */}
-                      {/*    }) */}
-                      {/*  }} */}
-                      {/* /> */}
+                       <Button
+                        title={translate('accountApi.changeBankDetails')}
+                        type='clear'
+                        raised={true}
+                        buttonStyle={styles.ChangeBankButton}
+                        titleStyle={styles.ButtonText}
+                        onPress={() => {
+                          navigation.navigate('DrawerKycWrapper', {
+                            releaseDocument: BonusReleaseDocType.BANK,
+                            aadharDigilockerUrl: '',
+                            isEditable: true,
+                          })
+                        }}
+                       />
                     </View>
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>
