@@ -1,5 +1,16 @@
 [
   {
+    "time": "2021-10-25T08:39:43.455Z",
+    "version": "2.0.567+staging-prod.soft",
+    "changes": [
+      "Thank you for making EndBoss a great success, Congratulations to all the winners!!",
+      "Grinders Tournament series is back with a total prize pool of above 50LC",
+      "Improvements:",
+      "A new and better interface to view your cash game session stats",
+      "Optimized hand timer animation for better performance"
+    ]
+  },
+  {
     "time": "2021-10-25T06:30:24.699Z",
     "version": "2.0.566+staging-prod.soft",
     "changes": [
