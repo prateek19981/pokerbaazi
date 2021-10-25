@@ -3,20 +3,11 @@ import { InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import {
-  CardView,
-  IconAvatar,
-  CustomSafeAreaView,
-  LoadProgress,
-  ScreenHeader,
-  Button,
-  BetterInput,
-  Otp, Input,
-} from '@components'
-import { Device, secureMail, secureMobileNo } from '@utils'
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, Otp } from '@components'
+import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { colors, fonts, Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { config } from '@config'
 
 import CardLockIcon from './assets/lock.svg'
@@ -219,7 +210,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
         {
           showEmailOTPOption ? (
             <View>
-              <View style={styles.OtpPartition}></View>
+              <View style={styles.OtpPartition}/>
               <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
               <Otp isFocused={visible}
                 onOTPFilled={emailOtpReceived}
@@ -376,7 +367,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   }
                 }
               }}
-              showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
+              // TODO: To be enabled for next release
+              // showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
               showInputField={isUpdatingPhoneNumber}
               onEdit={() => setIsUpdatingPhoneNumber(true)}
               isDialogOpen={isOTPDialogOpen[screenId]}
@@ -454,20 +446,20 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      <Button
-                        title={translate('accountApi.changeBankDetails')}
-                        type='clear'
-                        raised={true}
-                        buttonStyle={styles.ChangeBankButton}
-                        titleStyle={styles.ButtonText}
-                        onPress={() => {
-                          navigation.navigate('DrawerKycWrapper', {
-                            releaseDocument: BonusReleaseDocType.BANK,
-                            aadharDigilockerUrl: '',
-                            isEditable: true,
-                          })
-                        }}
-                      />
+                      {/* <Button */}
+                      {/*  title={translate('accountApi.changeBankDetails')} */}
+                      {/*  type='clear' */}
+                      {/*  raised={true} */}
+                      {/*  buttonStyle={styles.ChangeBankButton} */}
+                      {/*  titleStyle={styles.ButtonText} */}
+                      {/*  onPress={() => { */}
+                      {/*    navigation.navigate('DrawerKycWrapper', { */}
+                      {/*      releaseDocument: BonusReleaseDocType.BANK, */}
+                      {/*      aadharDigilockerUrl: '', */}
+                      {/*      isEditable: true, */}
+                      {/*    }) */}
+                      {/*  }} */}
+                      {/* /> */}
                     </View>
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>
