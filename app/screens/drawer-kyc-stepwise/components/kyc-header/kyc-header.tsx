@@ -3,13 +3,14 @@ import { Text, View } from 'react-native'
 import { styles } from './kyc-header.styles'
 import { CardView, CustomImage } from '@components'
 import { images } from '@utils'
-import { KycScreenOrder, KycScreenComponentKey, KycDocStatus } from '../../kyc-constants'
+import { KycScreenComponentKey, KycDocStatus } from '../../kyc-constants'
 import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
 
 interface KycHeaderProps {
   activeIndex: number
   onPress: (headerInfo: any) => void
-  config: any
 }
 
 const HeaderStaticData = {
@@ -39,11 +40,13 @@ const getStatusInfo = (status) => {
   }
 }
 
-const getCards = (props) => {
-  const { activeIndex = 0, onPress, config } = props
+const getCards = (props, storeData) => {
+  const { kycInfo, kycConfig } = storeData
+  const { activeIndex = 0, onPress } = props
   const headerData = []
-  Object.entries(KycScreenOrder).map(([key, index]) => {
-    headerData[index] = { ...HeaderStaticData[key], ...config[key] }
+  Object.entries(kycConfig).map(([key, config]) => {
+    headerData[config?.orderIndex || 0] = { ...HeaderStaticData[key], ...kycInfo[key] }
+    return true
   })
   const cards = []
   headerData.map((headerCard, index) => {
@@ -75,14 +78,19 @@ const getCards = (props) => {
         </CardView>
       </View>
     )
+    return true
   })
   return cards
 }
 
-export const KycHeader: React.FunctionComponent<KycHeaderProps> = (props) => {
+export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((props) => {
+  const store = useStores()
+  const { kycInfo } = store.UserStore
+  const { kycConfig } = store.AppStaticConfigStore
+
   return (
     <View style={styles.Container}>
-      {getCards(props)}
+      {getCards(props, { kycInfo, kycConfig })}
     </View>
   )
-}
+})

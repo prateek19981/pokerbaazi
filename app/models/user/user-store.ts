@@ -8,7 +8,7 @@ import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { Device, updateUserProfileHansel, USER_PROFILE } from '@utils'
-import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
+import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -57,6 +57,17 @@ export const UserModel = types
       this.updateKycScreenData(KycScreenComponentKey.ADDRESS, address || {})
       this.updateKycScreenData(KycScreenComponentKey.PAN, pan || {})
       this.updateKycScreenData(KycScreenComponentKey.BANK, bankDetails || {})
+      const { kycConfig } = self.rootStore.AppStaticConfigStore
+      Object.entries(kycConfig).map(([key, config]) => {
+        let isDependentDocVerified = true;
+        (config?.dependencyDoc || []).map((doc) => {
+          const { documentStatus } = self.kycInfo[doc]
+          isDependentDocVerified = isDependentDocVerified && documentStatus === KycDocStatus.SUCCESS
+          return true
+        })
+        this.updateKycScreenData(key, { isDisabled: !isDependentDocVerified })
+        return true
+      })
     },
 
     updateKycSteps: function(docDetails, kycRemainingStep) {
@@ -81,7 +92,6 @@ export const UserModel = types
         } else if (docDetails.pan.documentStatus === KYC_STEP_STATUS.FAILED) {
         }
       } else if (kycRemainingStep === 1) {
-        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         steps[address].status = docDetails.address.documentStatus
         steps[pan].status = docDetails.pan.documentStatus
         steps[bank].status = docDetails.bankDetails.documentStatus
@@ -91,7 +101,6 @@ export const UserModel = types
         } else if (docDetails.bankDetails.documentStatus === KYC_STEP_STATUS.PENDING) {
         }
       } else if (kycRemainingStep === 0) {
-        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         button = KYC_BUTTON.COMPLETE
       }
       self.kycButton = button

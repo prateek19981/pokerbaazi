@@ -6,12 +6,6 @@ export enum KycStatus {
   EMAIL_ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 4,
 }
 
-export enum KycScreenOrder {
-  PAN = 0,
-  ADDRESS = 1,
-  BANK = 2
-}
-
 export enum KycScreenComponentKey {
   PAN = 'PAN',
   ADDRESS = 'ADDRESS',
