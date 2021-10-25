@@ -13,12 +13,12 @@ export * from './block-throw-objects/block-throw-objects'
 
 // OLD TABLE ANIMATION - TO BE ENABLED FOR RELEASE BUILD
 //
-// export * from './block-deal-cards/block-deal-cards'
+export * from './block-deal-cards/block-deal-cards'
 // export * from './block-timing/block-timing'
 // export * from './block-winner/block-winner'
 
 // NEW TABLE ANIMATION - TO BE ENABLED FOR STAGING BUILD
 
-export * from './block-deal-cards/block-deal-cards.new'
+// export * from './block-deal-cards/block-deal-cards.new'
 export * from './block-timing/block-timing.new'
 export * from './block-winner/block-winner.new'
