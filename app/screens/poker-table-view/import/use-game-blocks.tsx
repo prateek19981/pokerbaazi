@@ -210,7 +210,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
-        {config.ENABLED_BLOCKS.emoji && <BlockThrowObjects ref={blocks.throwObjects} points={points} />}
+        {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} />}
         {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} points={points}/>}

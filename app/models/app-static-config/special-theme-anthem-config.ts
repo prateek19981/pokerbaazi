@@ -1,3 +1,3 @@
 export const specialThemeAnthemConfig = {
-  enabled: true
+  enabled: false
 }
