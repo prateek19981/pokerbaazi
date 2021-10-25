@@ -3,7 +3,6 @@ import { getCardType, images } from '@utils'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './added-card-list.styles'
 import { colors, Icon } from '@theme'
-import RadioButtonCheck from '../../assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
@@ -122,7 +121,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                     }
                   ]}
                 >
-                  {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
+                  {card.cardNo === selectedCard ? <Icon name={'tick'} size={18} color={colors.palette.white} /> : <View/>}
                 </View>
               </View>
               <AnimatedCVVInputBox
