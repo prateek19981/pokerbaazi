@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "diwali-splash.jpg",
+      "filename" : "poker-splash.jpg",
       "idiom" : "iphone",
       "scale" : "1x"
     },
     {
-      "filename" : "diwali-splash@2x.jpg",
+      "filename" : "poker-splash@2x.jpg",
       "idiom" : "iphone",
       "scale" : "2x"
     },
     {
-      "filename" : "diwali-splash@3x.jpg",
+      "filename" : "poker-splash@3x.jpg",
       "idiom" : "iphone",
       "scale" : "3x"
     }
