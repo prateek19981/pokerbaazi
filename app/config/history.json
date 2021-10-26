@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-10-26T12:06:25.471Z",
+    "version": "2.0.572+staging-prod.hard.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.572.apk"
+  },
+  {
     "time": "2021-10-26T09:44:03.876Z",
     "version": "2.0.571+staging-test.soft.force",
     "changes": [
@@ -24,24 +33,6 @@
       "Improvements:",
       "A new and better interface to view your cash game session stats",
       "Optimized hand timer animation for better performance"
-    ]
-  },
-  {
-    "time": "2021-10-25T08:39:43.455Z",
-    "version": "2.0.567+staging-prod.soft",
-    "changes": [
-      "Thank you for making EndBoss a great success, Congratulations to all the winners!!",
-      "Grinders Tournament series is back with a total prize pool of above 50LC",
-      "Improvements:",
-      "A new and better interface to view your cash game session stats",
-      "Optimized hand timer animation for better performance"
-    ]
-  },
-  {
-    "time": "2021-10-25T06:30:24.699Z",
-    "version": "2.0.566+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
