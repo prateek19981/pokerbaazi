@@ -220,7 +220,7 @@ async function saveChanges() {
 
     packageFileJson.version = deployedVersion
     packageLockJson.version = deployedVersion
-    packageLockJson[""].version = deployedVersion
+    packageLockJson.packages[""].version = deployedVersion
 
     const update = {
       time,
