@@ -7,7 +7,7 @@ export interface MainCardProps {
   preset: string
   totalPlayersStats?: { count: number, label: string }
   onSeatTapped?: (e: GestureResponderEvent) => void
-  onViewTapped?: (data: any, locked: boolean) => void
+  onViewTapped?: (data: any) => void
   showEyeButton?: boolean
   showImage?: boolean
   showStats?: boolean

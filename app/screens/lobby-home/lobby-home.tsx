@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, BackHandler, InteractionManager, Text, TouchableOpacity, View, NativeModules } from 'react-native'
+import { Alert, Animated, BackHandler, InteractionManager, TouchableOpacity, View, NativeModules } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,16 +7,16 @@ import {
   AudioPlayerComponent,
   CardView,
   Carousel,
-  CustomImage,
   HeaderAddCashButton,
-  IconHeader, Nudge,
+  IconHeader,
+  Nudge,
   Pagination,
   ScreenHeader,
   TinyCarousel,
 } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, trackScreenView } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, initBranch, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
 
@@ -142,18 +142,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   }).current
 
-  const navigateTo = useRef((data, locked) => {
+  const navigateTo = useRef((data) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     InteractionManager.runAfterInteractions(() => {
-      if (Device.isFree && locked) {
+      if (Device.isFree && data?.locked) {
         showDialog()
-      } else {
-        const { type } = data
-        if (type === 'navigation') {
-          navigation.navigate(data.screen, data.params)
-        } else if (type === 'alert') {
-          Alert.alert(data.params)
-        }
+      } else if (data?.onTap?.redirectionType) {
+        deeplinkNavigate(navigation, data.onTap, store.AuthStore.isLoggedIn)
       }
 
     })

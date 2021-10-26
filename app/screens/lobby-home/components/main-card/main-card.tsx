@@ -40,7 +40,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       if (info) {
         showInfo(false)
       }
-      !!onViewTapped && onViewTapped(customProps.onTap, customProps.locked)
+      !!onViewTapped && onViewTapped(customProps)
     }, [onViewTapped, preset, info])
 
     const getToolTipIcon = (preset, showImage) => {
