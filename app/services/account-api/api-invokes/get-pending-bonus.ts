@@ -37,7 +37,8 @@ export class GetPendingBonus implements BaseApiHandler {
         })) || [],
         releaseDocument: bonusItem.release_document || '',
         aadharDigilockerUrl: bonusItem.digilocker_url || '',
-        releaseMessage: bonusItem.release_message || ''
+        releaseMessage: bonusItem.release_message || '',
+        digiLockerUrlError: bonusItem?.digilocker_url_error || ''
       }
     })
     return { pendingBonuses, showBonusModal, signUpBonusAmount, signUpBonusType, totalBonusAmount, userSelectedState: stateData?.state_name || '' }

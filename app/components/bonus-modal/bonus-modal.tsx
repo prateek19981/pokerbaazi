@@ -12,8 +12,7 @@ import { Button, CheckBox } from '../rn-elements'
 
 import { styles } from './bonus-modal.styles'
 import { translate } from '@translate'
-import { BonusReleaseDocType, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-import { BonusType, DIALOG_STATE } from '@constants'
+import { BonusType, DIALOG_STATE, SnackbarStatus } from '@constants'
 
 export const BonusModal: FunctionComponent = observer(() => {
 
@@ -41,9 +40,11 @@ export const BonusModal: FunctionComponent = observer(() => {
   }).current
 
   const onButtonPress = useRef(() => {
-    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType } = store.CashierStore.bonusModalData
+    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType, digiLockerUrlError } = store.CashierStore.bonusModalData
     closeBannerModal()
-    if (releaseMessage) {
+    if (digiLockerUrlError) {
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
+    } else if (releaseMessage) {
       const { header } = getBonusText(bonusType)
       if (header) {
         store.ToasterStore.showDialog({
