@@ -9,7 +9,7 @@ async function getRoomDetails(this:SfsConnector, configId) {
       id: configId,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(LOBBY_ROOM_DETAILS, data))
+    this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_ROOM_DETAILS, data))
   } catch (err) {
     console.error(err)
   }

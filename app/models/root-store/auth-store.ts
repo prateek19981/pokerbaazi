@@ -156,8 +156,10 @@ const authSessionActions = (self) => ({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
-              const sfsConnector = self.env.getSfsConnector(8080)
+              console.log('yha tak aaya==')
 
+              const sfsConnector = self.env.getSfsConnector(8080)
+              console.log('yha tak aaya')
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')
@@ -211,7 +213,7 @@ const authSessionActions = (self) => ({
               try {
                 const username = self.getLastUsername()
                 const password = self.getLastPassword(username)
-                console.log(username,password,'==')
+                // console.log(username, password, '==')
                 sfsConnector.initSFS(8080, 'user789', 'test123')
               } catch (e) {
                 console.log('sfsConnectorerr')

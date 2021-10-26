@@ -3,15 +3,18 @@ import { config } from '@config'
 import { SfsConnector } from '../services/connector-sfs'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
-
+interface SFSConnectorInterface{
+  [key:number] : SfsConnector
+}
 export class Environment {
 
   reactotron: typeof ReactotronDev
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
-  sfsConnector: SfsConnector
+  sfsConnector: SFSConnectorInterface
 
   constructor() {
+    this.sfsConnector = {}
     if (__DEV__)
       this.reactotron = new ReactotronDev()
   }
@@ -57,8 +60,8 @@ export class Environment {
   }
 
   getSfsConnector(address) {
-    if (!this.sfsConnector[address]) {
-      this.sfsConnector = new SfsConnector(address)
+    if (!this.sfsConnector?.[address]) {
+      this.sfsConnector[address] = new SfsConnector(address)
     }
     return this.sfsConnector[address]
   }

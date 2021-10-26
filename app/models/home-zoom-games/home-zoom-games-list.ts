@@ -20,7 +20,7 @@ export const HomeZoomGamesListModel = types
     fetch: flow(function*(listType: string) {
       self.isLoading = true
       self.isFailed = false
-      self.env.sfsConnector.responses.on('zoom-games', (params) => {
+      self.env.sfsConnector[8080].on('zoom-games', (params) => {
         try {
           self.setList(params)
           self.setLoader(false)
@@ -28,7 +28,7 @@ export const HomeZoomGamesListModel = types
           console.log(e, 'errrrrr')
         }
       })
-      yield self.env.sfsConnector.responses.getLobbyDetails(11)
+      yield self.env.sfsConnector[8080].getLobbyDetails(11)
 
     }),
 
