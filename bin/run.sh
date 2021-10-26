@@ -32,7 +32,7 @@ if [[ $1 == 'ios' ]]; then
       SCHEME="$BUILD_TYPE$ENVIRONMENT$APP_TYPE"
   fi
 
-  COMMAND="${COMMAND} --scheme ${SCHEME} --configuration ${SCHEME} --simulator='iPhone 13'"
+  COMMAND="${COMMAND} --scheme ${SCHEME} --configuration ${SCHEME} --simulator='iPhone 12'"
 
 elif [[ $1 == 'android' ]]; then
   COMMAND='run-android'

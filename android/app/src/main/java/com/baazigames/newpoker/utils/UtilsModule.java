@@ -1,7 +1,6 @@
 package com.baazigames.newpoker.utils;
 
 import android.content.Context;
-import android.util.Log;
 
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
@@ -12,8 +11,6 @@ import com.facebook.react.bridge.WritableMap;
 
 import java.io.File;
 import java.util.Date;
-
-import io.sentry.Sentry;
 
 public class UtilsModule extends ReactContextBaseJavaModule {
 
@@ -74,7 +71,6 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       clearCache(externalCacheDirectory);
 
       long timeTaken = new Date().getTime() - startTime;
-      Sentry.captureMessage("Time taken for clearing cache : " + timeTaken);
 
       map.putDouble("timeTaken", timeTaken);
 
