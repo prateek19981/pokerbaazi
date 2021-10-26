@@ -1,21 +1,21 @@
 import * as SFS2X from 'sfs2x-api'
 import { LOBBY_DETAILS_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { Responses, SfsConnector } from '../../connector'
 
-async function getLobbyDetails(this:SfsConnector, lobbyId) {
+async function getLobbyDetails(this:Responses, lobbyId) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       lobbyId,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs['currentServerAddress']].send(new SFS2X.ExtensionRequest(LOBBY_DETAILS_REQUEST, data))
+    this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_DETAILS_REQUEST, data))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processLobbyDetails(this:SfsConnector, params) {
+async function processLobbyDetails(this:Responses, params) {
   this.emit('zoom-games', [...params.mainLobbyZoomSharedData['11']['1']])
 }
 

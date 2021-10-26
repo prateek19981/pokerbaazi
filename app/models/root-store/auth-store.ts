@@ -156,7 +156,7 @@ const authSessionActions = (self) => ({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
-              const sfsConnector = self.env.getSfsConnector()
+              const sfsConnector = self.env.getSfsConnector(8080)
 
               self.rootStore.setLobbyConnector(lobbyConnector)
 

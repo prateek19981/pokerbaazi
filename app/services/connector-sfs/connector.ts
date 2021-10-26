@@ -69,16 +69,14 @@ import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
 
-export class SfsConnector extends EventEmitter.EventEmitter {
-  private address: number
-  constructor(address) {
+export class Responses extends EventEmitter.EventEmitter {
+  protected sfs: any
+  constructor(sfsObject) {
     super()
-    this.address = address
+    this.sfs = sfsObject
   }
 
-  sfs = null
   makeConnectionRequest = makeConnectionRequest
-  loginRequest = loginRequest
   joinRoomRequest = joinRoomRequest
   reserveSeatRequest = reserveSeat.triggerMethod
   takeSeatRequest = takeSeat.triggerMethod
@@ -105,148 +103,6 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   joinZoomGameRequest = joinZoomGame.triggerMethod
   leaveZoomGameRequest = leaveZoomGame.triggerMethod
   getRoomDetails = roomDetails.triggerMethod
-  _onConnection = null
-  _onConnectionLost = null
-  _handleExtensionResponse = null
-  _getSfs = null
-  username = null
-  password = null
-
-  static sessionId = null
-  // static serverAddress = {}
-
-  static setSessionId(sessionId) {
-    this.sessionId = sessionId
-  }
-
-  initSFS(address, username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
-    // this.sfs = await new SFS2X.SmartFox(serverConfig)
-    this.username = username
-    this.password = password
-    this._onConnection = onConnection || this.getConnection
-    this._onConnectionLost = onConnectionLost || this.onConnectionLost
-    this._handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
-    this._getSfs = this.getSfs
-    const config = {
-      host: '3.7.76.141',
-      port: this.address,
-      zone: 'PokerGame',
-      debug: true,
-    }
-    // Create SmartFox client instance
-    this.sfs = new SFS2X.SmartFox(config)
-    this.sfs = address
-
-    // Add event listeners
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
-    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
-    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
-    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
-
-    // Connect to SFS2X
-    this.sfs.connect()
-
-  }
-
-  // getInstance(address) {
-  //   if (!this.sfs) {
-  //     this.initSFS(address)
-  //   }
-  //   return this.sfs
-  // }
-
-  getSfs() {
-    return this.sfs[this.sfs['currentServerAddress']]
-  }
-
-  _removeAllListeners() {
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
-    this.sfs.enableLagMonitor(false)
-  }
-
-  removeEventListeners(serverAddress, eventName, listenerName) {
-    this.sfs.removeEventListener(eventName, listenerName)
-  }
-
-  onConnectionLost(evtParams) {
-    const reason = evtParams.reason
-    if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
-      if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
-        console.error('A disconnection occurred due to inactivity')
-      } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
-        console.error('You have been kicked by the moderator')
-      } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
-        console.error('You have been banned by the moderator')
-      } else {
-        console.error('A disconnection occurred due to unknown reason; please check the server log')
-      }
-    } else {
-    }
-  }
-
-  getConnection(evtParams: any) {
-    console.log(evtParams, 'evtParamss')
-    if (evtParams.success) {
-      console.log(this.username, this.password)
-      if (SfsConnector.sessionId) {
-        this.loginRequest(this.username, this.password, SfsConnector.sessionId)
-      } else {
-        this.loginRequest(this.username, this.password)
-      }
-      // if (!Device.isAndroid) {
-      //   this.loginRequest('user735', 'test123')
-      // } else {
-      //   this.loginRequest('user789', 'test123')
-      // }
-      console.info('Connected to SmartFoxServer 2X!')
-    } else {
-      console.info('Connection failed. Is the server running at all?')
-    }
-  }
-
-  onLogin(evtParams: any) {
-    console.info('Login successful!')
-    this.getSfs().enableLagMonitor(true, 3)
-    const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
-    SfsConnector.setSessionId(sessionId)
-  }
-
-  onPingPong() {
-    this.getSfs().send(new SFS2X.ExtensionRequest('lobby.dummy', null))
-    console.log('PING PONG')
-  }
-
-  onLoginError(evtParams: any) {
-    console.info('Login failure: ' + evtParams.errorMessage)
-  }
-
-  onJoinSecondRoom(evtParams) {
-    console.info('onJoinSecondRoom method called ', evtParams.room._name)
-    const room = evtParams.room
-    // eventObj.emit('roomData', room)
-  }
-
-  onRoomJoined(evtParams: any, serverAddress) {
-    console.info('onRoomJoined called ', evtParams.room._name)
-    // this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
-    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onJoinSecondRoomError, this)
-    // this.sfs.send(new SFS2X.JoinRoomRequest('200Sec Turn Time 100001135'))
-  }
-
-  onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams.errorMessage)
-  }
-
   processExtensionResponse() {
     return {
       [CONSTANTS.LOBBY_DETAILS]: lobbyDetails.processMethod,
@@ -284,7 +140,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   parseResponse(eventName, params) {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
-      console.info(eventName, parsedResult)
+      console.info(eventName, parsedResult,'parseResponse')
       const event = this.processExtensionResponse()
       event[eventName].call(this, parsedResult)
       // eventObj.emit(eventName, [{ ...parsedResult }])
@@ -458,5 +314,155 @@ export class SfsConnector extends EventEmitter.EventEmitter {
         this.parseResponse(CONSTANTS.LEAVE_ZOOM_GAME, evtParams.params)
         break
     }
+  }
+}
+
+export class SfsConnector {
+  private readonly address: number
+  constructor(address) {
+    this.address = address
+  }
+
+  sfs = null
+  loginRequest = loginRequest
+
+  _onConnection = null
+  _onConnectionLost = null
+  _handleExtensionResponse = null
+  _getSfs = null
+  username = null
+  password = null
+  responses = null
+
+  static sessionId = null
+  // static serverAddress = {}
+
+  static setSessionId(sessionId) {
+    this.sessionId = sessionId
+  }
+
+  initSFS(address, username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
+    // this.sfs = await new SFS2X.SmartFox(serverConfig)
+    this.username = username
+    this.password = password
+    this._onConnection = onConnection || this.getConnection
+    this._onConnectionLost = onConnectionLost || this.onConnectionLost
+    // this._handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
+    this._getSfs = this.getSfs
+    const config = {
+      host: '3.7.76.141',
+      port: this.address,
+      zone: 'PokerGame',
+      debug: true,
+    }
+    // Create SmartFox client instance
+    this.sfs = new SFS2X.SmartFox(config)
+    this.responses = new Responses(this.sfs)
+    this._handleExtensionResponse = this.responses.handleExtensionResponse
+    // this.sfs = address
+
+    // Add event listeners
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
+    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
+    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
+    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this.responses)
+
+    // Connect to SFS2X
+    this.sfs.connect()
+  }
+
+  // getInstance(address) {
+  //   if (!this.sfs) {
+  //     this.initSFS(address)
+  //   }
+  //   return this.sfs
+  // }
+
+  getSfs() {
+    return this.sfs[this.sfs['currentServerAddress']]
+  }
+
+  _removeAllListeners() {
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
+    this.sfs.enableLagMonitor(false)
+  }
+
+  removeEventListeners(serverAddress, eventName, listenerName) {
+    this.sfs.removeEventListener(eventName, listenerName)
+  }
+
+  onConnectionLost(evtParams) {
+    const reason = evtParams.reason
+    if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
+      if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
+        console.error('A disconnection occurred due to inactivity')
+      } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
+        console.error('You have been kicked by the moderator')
+      } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
+        console.error('You have been banned by the moderator')
+      } else {
+        console.error('A disconnection occurred due to unknown reason; please check the server log')
+      }
+    } else {
+    }
+  }
+
+  getConnection(evtParams: any) {
+    console.log(evtParams, 'evtParamss')
+    if (evtParams.success) {
+      console.log(this.username, this.password)
+      if (SfsConnector.sessionId) {
+        this.loginRequest(this.username, this.password, SfsConnector.sessionId)
+      } else {
+        this.loginRequest(this.username, this.password)
+      }
+      // if (!Device.isAndroid) {
+      //   this.loginRequest('user735', 'test123')
+      // } else {
+      //   this.loginRequest('user789', 'test123')
+      // }
+      console.info('Connected to SmartFoxServer 2X!')
+    } else {
+      console.info('Connection failed. Is the server running at all?')
+    }
+  }
+
+  onLogin(evtParams: any) {
+    console.info('Login successful!')
+    this.sfs.enableLagMonitor(true, 3)
+    if (!SfsConnector.sessionId) {
+      const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+      SfsConnector.setSessionId(sessionId)
+    }
+  }
+
+  onPingPong() {
+    this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
+    console.log('PING PONG')
+  }
+
+  onLoginError(evtParams: any) {
+    console.info('Login failure: ' + evtParams.errorMessage)
+  }
+
+  onRoomJoined(evtParams: any, serverAddress) {
+    console.info('onRoomJoined called ', evtParams.room._name)
+    // this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
+    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)
+    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onJoinSecondRoomError, this)
+    // this.sfs.send(new SFS2X.JoinRoomRequest('200Sec Turn Time 100001135'))
+  }
+
+  onRoomJoinError(evtParams: any) {
+    console.info('join room failure!', evtParams.errorMessage)
   }
 }

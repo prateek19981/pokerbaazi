@@ -56,11 +56,11 @@ export class Environment {
     return this.tourneyConnector
   }
 
-  getSfsConnector() {
-    if (!this.sfsConnector) {
-      this.sfsConnector = new SfsConnector()
+  getSfsConnector(address) {
+    if (!this.sfsConnector[address]) {
+      this.sfsConnector = new SfsConnector(address)
     }
-    return this.sfsConnector
+    return this.sfsConnector[address]
   }
 
   async setup() {
