@@ -16,7 +16,8 @@
         "fontFamily": "FiraSans-Regular",
         "marginHorizontal": 16,
         "fontSize": 14,
-        "marginTop": 6
+        "marginTop": 6,
+        "marginBottom": 4
       },
       "redirectionTextStyle": {
         "color": "#4D4D4D",
@@ -32,7 +33,7 @@
         "alignItems": "center",
         "justifyContent": "flex-end"
       },
-      "itemTitleStyle": {
+      "buttonTextStyle": {
         "fontSize": 10,
         "color": "#4F4F4F",
         "fontFamily": "FiraSans-Regular",
@@ -41,6 +42,30 @@
       "screenMargin": 16
     },
     "sections": [
+      {
+        "key": "TINY_CAROUSEL",
+        "order": 0,
+        "mainTitle": "",
+        "subTitle": "",
+        "mainTitleStyle": null,
+        "subTitleStyle": null,
+        "sectionRedirection": {
+          "redirectionAvailable": false,
+          "redirectionText": "",
+          "redirectionTextStyle": null,
+          "redirectionContainerStyle": null,
+          "deeplinkParams": {}
+        },
+        "isHorizontal": true,
+        "itemsPerRow": 2,
+        "itemWidth": 94,
+        "itemHeight": 102,
+        "marginRight": 16,
+        "marginBottom": 0,
+        "showTitle": true,
+        "buttonTextStyle": null,
+        "items": []
+      },
       {
         "key": "POPULAR",
         "order": 0,
@@ -69,12 +94,12 @@
         "itemHeight": 100,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/9cbTKJH/popular-cash-games.webp",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -87,9 +112,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/S5qjQ1G/popular-tournaments.webp",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -100,9 +123,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/b3nS3TN/popular-sng.webp",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -113,9 +134,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/QXG34Xn/popular-freerolls.webp",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -154,6 +173,8 @@
         "itemHeight": 100,
         "marginRight": 20,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": []
       },
       {
@@ -184,12 +205,12 @@
         "itemHeight": 70,
         "marginRight": 20,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -202,9 +223,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -243,12 +262,12 @@
         "itemHeight": 100,
         "marginRight": 16,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -261,9 +280,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -274,9 +291,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -287,9 +302,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -328,12 +341,12 @@
         "itemHeight": 400,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -374,12 +387,12 @@
         "itemHeight": 140,
         "marginRight": 12,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -392,9 +405,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -405,9 +416,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -418,9 +427,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -459,12 +466,12 @@
         "itemHeight": 160,
         "marginRight": 16,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -477,9 +484,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -490,9 +495,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -503,9 +506,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -544,12 +545,12 @@
         "itemHeight": 40,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -562,9 +563,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -575,9 +574,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -588,9 +585,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
@@ -629,12 +624,12 @@
         "itemHeight": 150,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": false,
-            "itemTitle": "",
-            "itemTitleStyle": null,
+            "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -675,12 +670,12 @@
         "itemHeight": 42,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": true,
+        "buttonTextStyle": null,
         "items": [
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": true,
-            "itemTitle": "Facebook",
-            "itemTitleStyle": null,
+            "buttonText": "Facebook",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -693,9 +688,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": true,
-            "itemTitle": "Instagram",
-            "itemTitleStyle": null,
+            "buttonText": "Instagram",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -708,9 +701,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": true,
-            "itemTitle": "Youtube",
-            "itemTitleStyle": null,
+            "buttonText": "Youtube",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -723,9 +714,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": true,
-            "itemTitle": "Twitter",
-            "itemTitleStyle": null,
+            "buttonText": "Twitter",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -738,9 +727,7 @@
           },
           {
             "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "showTitle": true,
-            "itemTitle": "Telegram",
-            "itemTitleStyle": null,
+            "buttonText": "Telegram",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
               "redirectionParams": {
@@ -786,6 +773,8 @@
         "itemHeight": 42,
         "marginRight": 0,
         "marginBottom": 16,
+        "showTitle": false,
+        "buttonTextStyle": null,
         "items": []
       }
     ]
