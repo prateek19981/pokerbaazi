@@ -73,6 +73,7 @@ import {
   LeaderboardUserModal,
   LobbyWinnersModal,
   LobbyHome,
+  LobbyHomeNew,
   LobbyDrawer,
   LobbyRewards,
   LobbyWinners,
@@ -137,7 +138,7 @@ const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
-const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
+const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   const store = useStores()
   const shineAnim1 = useRef(new Animated.Value(-16))
 
@@ -226,7 +227,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbyTabs.Screen name='Home' component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
       { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (

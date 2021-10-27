@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.white,
+    color: colors.palette.black,
     marginRight: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -27,7 +27,9 @@ export const styles = StyleSheet.create({
 
   AddCashButton: {
     borderRadius: 20,
-    backgroundColor: colors.palette.blue99F,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    backgroundColor: colors.palette.white,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
