@@ -25,6 +25,10 @@ const getStatusInfo = (status) => {
       backgroundColor: colors.palette.green22,
       text: 'verified'
     }
+    case KycDocStatus.REJECTED: return {
+      backgroundColor: colors.palette.redC5,
+      text: 'failed'
+    }
     case KycDocStatus.FAILED: return {
       backgroundColor: colors.palette.redC5,
       text: 'failed'

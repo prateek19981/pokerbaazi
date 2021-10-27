@@ -26,12 +26,14 @@ export enum KycDocStatus {
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
   FAILED = 'failed',
+  REJECTED = 'rejected',
   UPDATE = 'update',
   PENDING = 'review'
 }
 
 export const PanButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Pan Card Verification',
       errorText: ''
@@ -49,6 +51,7 @@ export const PanButtonAndErrorText = (status) => {
 
 export const AddressButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Address Verification',
       errorText: ''
@@ -66,6 +69,7 @@ export const AddressButtonAndErrorText = (status) => {
 
 export const BankButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Bank Verification',
       errorText: ''

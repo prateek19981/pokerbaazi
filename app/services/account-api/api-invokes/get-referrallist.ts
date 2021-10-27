@@ -52,7 +52,7 @@ export class GetReferralList implements BaseApiHandler {
         return 'pending'
       } else if (docStatus === 'approved' && txnStatus === 'pending') {
         return 'missed'
-      } else if (docStatus === 'approved' && txnStatus === 'success') {
+      } else if (txnStatus === 'success') {
         return 'completed'
       }
       return ''

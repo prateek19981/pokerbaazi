@@ -61,6 +61,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const getTitleStatusText = (status) => {
     switch (status) {
       case KycDocStatus.SUCCESS: return 'Verified'
+      case KycDocStatus.REJECTED: return 'Failed'
       case KycDocStatus.FAILED: return 'Failed'
       case KycDocStatus.PENDING: return 'Pending'
       default: return 'Pending'
