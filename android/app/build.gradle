@@ -2,86 +2,8 @@ apply plugin: "com.android.application"
 
 import com.android.build.OutputFile
 
-/**
- * The react.gradle file registers a task for each build variant (e.g. bundleDebugJsAndAssets
- * and bundleReleaseJsAndAssets).
- * These basically call `react-native bundle` with the correct arguments during the Android build
- * cycle. By default, bundleDebugJsAndAssets is skipped, as in debug/dev mode we prefer to load the
- * bundle directly from the development server. Below you can see all the possible configurations
- * and their defaults. If you decide to add a configuration block, make sure to add it before the
- * `apply from: "../../node_modules/react-native/react.gradle"` line.
- *
- * project.ext.react = [
- *   // the name of the generated asset file containing your JS bundle
- *   bundleAssetName: "index.android.bundle",
- *
- *   // the entry file for bundle generation. If none specified and
- *   // "index.android.js" exists, it will be used. Otherwise "index.js" is
- *   // default. Can be overridden with ENTRY_FILE environment variable.
- *   entryFile: "index.android.js",
- *
- *   // https://reactnative.dev/docs/performance#enable-the-ram-format
- *   bundleCommand: "ram-bundle",
- *
- *   // whether to bundle JS and assets in debug mode
- *   bundleInDebug: false,
- *
- *   // whether to bundle JS and assets in release mode
- *   bundleInRelease: true,
- *
- *   // whether to bundle JS and assets in another build variant (if configured).
- *   // See http://tools.android.com/tech-docs/new-build-system/user-guide#TOC-Build-Variants
- *   // The configuration property can be in the following formats
- *   //         'bundleIn${productFlavor}${buildType}'
- *   //         'bundleIn${buildType}'
- *   // bundleInFreeDebug: true,
- *   // bundleInPaidRelease: true,
- *   // bundleInBeta: true,
- *
- *   // whether to disable dev mode in custom build variants (by default only disabled in release)
- *   // for example: to disable dev mode in the staging build type (if configured)
- *   devDisabledInStaging: true,
- *   // The configuration property can be in the following formats
- *   //         'devDisabledIn${productFlavor}${buildType}'
- *   //         'devDisabledIn${buildType}'
- *
- *   // the root of your project, i.e. where "package.json" lives
- *   root: "../../",
- *
- *   // where to put the JS bundle asset in debug mode
- *   jsBundleDirDebug: "$buildDir/intermediates/assets/debug",
- *
- *   // where to put the JS bundle asset in release mode
- *   jsBundleDirRelease: "$buildDir/intermediates/assets/release",
- *
- *   // where to put drawable resources / React Native assets, e.g. the ones you use via
- *   // require('./image.png')), in debug mode
- *   resourcesDirDebug: "$buildDir/intermediates/res/merged/debug",
- *
- *   // where to put drawable resources / React Native assets, e.g. the ones you use via
- *   // require('./image.png')), in release mode
- *   resourcesDirRelease: "$buildDir/intermediates/res/merged/release",
- *
- *   // by default the gradle tasks are skipped if none of the JS files or assets change; this means
- *   // that we don't look at files in android/ or ios/ to determine whether the tasks are up to
- *   // date; if you have any other folders that you want to ignore for performance reasons (gradle
- *   // indexes the entire tree), add them here. Alternatively, if you have JS files in android/
- *   // for example, you might want to remove it from here.
- *   inputExcludes: ["android/**", "ios/**"],
- *
- *   // override which node gets called and with what additional arguments
- *   nodeExecutableAndArgs: ["node"],
- *
- *   // supply additional arguments to the packager
- *   extraPackagerArgs: []
- * ]
- */
-
-
-
-
 project.ext.react = [
-    enableHermes: true, // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
+    enableHermes: true,
 
     bundleInStagingProd: true,
     bundleInStagingTest: true,
@@ -159,386 +81,392 @@ def getVersionName = { ->
 }
 
 android {
-    compileSdkVersion rootProject.ext.compileSdkVersion
+  compileSdkVersion rootProject.ext.compileSdkVersion
 
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
+  defaultConfig {
+    applicationId 'com.baazigames'
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+    versionCode getVersionCode()
+    versionName getVersionName()
+    resValue 'string', "CODE_PUSH_APK_BUILD_TIME", String.format("\"%d\"", System.currentTimeMillis())
+    multiDexEnabled true
+  }
+  splits {
+    abi {
+      reset()
+      enable enableSeparateBuildPerCPUArchitecture
+      universalApk false  // If true, also generate a universal APK
+      include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
+    }
+  }
+  signingConfigs {
+    debug {
+      storeFile file(DEBUG_STORE_FILE)
+      storePassword DEBUG_STORE_PASSWORD
+      keyAlias DEBUG_KEY_ALIAS
+      keyPassword DEBUG_KEY_PASSWORD
+    }
+    release {
+      storeFile file(RELEASE_STORE_FILE)
+      storePassword RELEASE_STORE_PASSWORD
+      keyAlias RELEASE_KEY_ALIAS
+      keyPassword RELEASE_KEY_PASSWORD
+      v1SigningEnabled true
+      v2SigningEnabled true
+    }
+  }
+
+  buildTypes {
+    debugProd {
+      signingConfig signingConfigs.debug
+      initWith debug
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaazi.new"
+      buildConfigField 'String', 'MODE', '"prod"'
+      buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+      buildConfigField 'String', 'APP_TYPE', '"full"'
+      resValue "string", "app_name", "PokerBaazi"
+      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+      resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazi"'
+      resValue "string", "facebook_app_id", '"500668337563975"'
+      resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+      resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+      resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+      resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+      resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "clevertap_token", '632-bc6"'
     }
 
-    defaultConfig {
-        applicationId 'com.baazigames'
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode getVersionCode()
-        versionName getVersionName()
-        resValue 'string', "CODE_PUSH_APK_BUILD_TIME", String.format("\"%d\"", System.currentTimeMillis())
-        multiDexEnabled true
-    }
-    splits {
-        abi {
-            reset()
-            enable enableSeparateBuildPerCPUArchitecture
-            universalApk false  // If true, also generate a universal APK
-            include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
-        }
-    }
-    signingConfigs {
-        debug {
-            storeFile file(DEBUG_STORE_FILE)
-            storePassword DEBUG_STORE_PASSWORD
-            keyAlias DEBUG_KEY_ALIAS
-            keyPassword DEBUG_KEY_PASSWORD
-        }
-        release {
-            storeFile file(RELEASE_STORE_FILE)
-            storePassword RELEASE_STORE_PASSWORD
-            keyAlias RELEASE_KEY_ALIAS
-            keyPassword RELEASE_KEY_PASSWORD
-            v1SigningEnabled true
-            v2SigningEnabled true
-        }
+    debugTest {
+      signingConfig signingConfigs.debug
+      initWith debug
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaaziqa.new"
+      buildConfigField 'String', 'MODE', '"test"'
+      buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+      buildConfigField 'String', 'APP_TYPE', '"full"'
+      resValue "string", "app_name", "PokerBaazi"
+      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+      resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+      resValue "string", "UriScheme", '"pokerbaazitest"'
+      resValue "string", "facebook_app_id", '"378086333414385"'
+      resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+      resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+      resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+      resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+      resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
+      resValue "string", "clevertap_token", '"TEST-632-bca"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
     }
 
-    buildTypes {
-      debugProd {
-        signingConfig signingConfigs.debug
-        initWith debug
-        matchingFallbacks = ['debug']
-        applicationIdSuffix ".pokerbaazi.new"
-        buildConfigField 'String', 'MODE', '"prod"'
-        buildConfigField 'String', 'BUILD_TYPE', '"debug"'
-        buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PokerBaazi"
-        resValue "string", "CodePushDeploymentKey", '""'
-        resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-        resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-        resValue "string", "UriScheme", '"pokerbaazi"'
-        resValue "string", "facebook_app_id", '"500668337563975"'
-        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
-        resValue "string", "clevertap_token", '632-bc6"'
+    stagingProd {
+      initWith release
+      matchingFallbacks = ['release']
+      ndk {
+        abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-
-      debugTest {
-        signingConfig signingConfigs.debug
-        initWith debug
-        matchingFallbacks = ['debug']
-        applicationIdSuffix ".pokerbaaziqa.new"
-        buildConfigField 'String', 'MODE', '"test"'
-        buildConfigField 'String', 'BUILD_TYPE', '"debug"'
-        buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PokerBaazi"
-        resValue "string", "CodePushDeploymentKey", '""'
-        resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
-        resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
-        resValue "string", "UriScheme", '"pokerbaazitest"'
-        resValue "string", "facebook_app_id", '"378086333414385"'
-        resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
-        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
-        resValue "string", "clevertap_token", '"TEST-632-bca"'
-        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
-      }
-
-      stagingProd {
-        initWith release
-        matchingFallbacks = ['release']
-        ndk {
-          abiFilters 'armeabi-v7a', 'arm64-v8a'
-        }
-        debuggable false
-        applicationIdSuffix ".pokerbaazi.new"
-        signingConfig signingConfigs.release
-        minifyEnabled enableProguardInReleaseBuilds
-        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-        buildConfigField 'String', 'MODE', '"prod"'
-        buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-        buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PokerBaazi"
-        resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
-        resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-        resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-        resValue "string", "UriScheme", '"pokerbaazi"'
-        resValue "string", "facebook_app_id", '"500668337563975"'
-        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
-        resValue "string", "clevertap_token", '"632-bc6"'
-      }
-
-      stagingTest {
-        initWith release
-        matchingFallbacks = ['release']
-        ndk {
-          abiFilters 'armeabi-v7a', 'arm64-v8a'
-        }
-        debuggable false
-        signingConfig signingConfigs.release
-        minifyEnabled enableProguardInReleaseBuilds
-        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-        applicationIdSuffix ".pokerbaaziqa.new"
-        buildConfigField 'String', 'MODE', '"test"'
-        buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-        buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PokerBaazi"
-        resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
-        resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
-        resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
-        resValue "string", "UriScheme", '"pokerbaazitest"'
-        resValue "string", "facebook_app_id", '"378086333414385"'
-        resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
-        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
-        resValue "string", "clevertap_token", '"TEST-632-bca"'
-        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
-      }
-
-      release {
-        ndk {
-          abiFilters 'armeabi-v7a', 'arm64-v8a'
-          debugSymbolLevel 'FULL'
-        }
-        signingConfig signingConfigs.release
-        minifyEnabled enableProguardInReleaseBuilds
-        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-        applicationIdSuffix ".pokerbaazi.new"
-        buildConfigField 'String', 'MODE', '"prod"'
-        buildConfigField 'String', 'BUILD_TYPE', '"release"'
-        buildConfigField 'String', 'APP_TYPE', '"full"'
-        resValue "string", "app_name", "PokerBaazi"
-        resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
-        resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-        resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-        resValue "string", "UriScheme", '"pokerbaazi"'
-        resValue "string", "facebook_app_id", '"500668337563975"'
-        resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-        resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
-        resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
-        resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
-        resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
-        resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-        resValue "string", "clevertap_token", '"632-bc6"'
-      }
-
-     debugProdFree {
-       initWith debugProd
-       matchingFallbacks = ['debug']
-       applicationIdSuffix ".pokerbaazi.free"
-       buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi: Practice Poker"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
-       resValue "string", "clevertap_token", '"015-16b"'
-     }
-
-     debugTestFree {
-       initWith debugTest
-       matchingFallbacks = ['debug']
-       applicationIdSuffix ".pokerbaaziqa.free"
-       buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi: Practice Poker"
-       resValue "string", "facebook_app_id", '"184157950400377"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
-       resValue "string", "clevertap_token", '"TEST-021-6c6"'
-     }
-
-     stagingProdFree {
-       initWith stagingProd
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaazi.free"
-       buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi: Practice Poker"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
-       resValue "string", "clevertap_token", '"015-16b"'
-     }
-
-     stagingTestFree {
-       initWith stagingTest
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaaziqa.free"
-       buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi: Practice Poker"
-       resValue "string", "facebook_app_id", '"184157950400377"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
-       resValue "string", "clevertap_token", '"TEST-021-6c6"'
-     }
-
-     releaseFree {
-       initWith release
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaazi.free"
-       buildConfigField 'String', 'APP_TYPE', '"free"'
-       resValue "string", "app_name", "PokerBaazi: Practice Poker"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
-       resValue "string", "clevertap_token", '"015-16b"'
-     }
-
-
-     debugProdSchool {
-       initWith debugProd
-       matchingFallbacks = ['debug']
-       applicationIdSuffix ".pokerbaazi.school"
-       buildConfigField 'String', 'APP_TYPE', '"school"'
-       resValue "string", "app_name", "PokerBaazi School"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-       resValue "string", "clevertap_token", '"3aa-4a2"'
-     }
-
-     debugTestSchool {
-       initWith debugTest
-       matchingFallbacks = ['debug']
-       applicationIdSuffix ".pokerbaaziqa.school"
-       buildConfigField 'String', 'APP_TYPE', '"school"'
-       resValue "string", "app_name", "PokerBaazi School"
-       resValue "string", "facebook_app_id", '"184157950400377"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
-       resValue "string", "clevertap_token", '"TEST-3ab-112"'
-     }
-
-     stagingProdSchool {
-       initWith stagingProd
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaazi.school"
-       buildConfigField 'String', 'APP_TYPE', '"school"'
-       resValue "string", "app_name", "PokerBaazi School"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-       resValue "string", "clevertap_token", '"3aa-4a2"'
-     }
-
-     stagingTestSchool {
-       initWith stagingTest
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaaziqa.school"
-       buildConfigField 'String', 'APP_TYPE', '"school"'
-       resValue "string", "app_name", "PokerBaazi School"
-       resValue "string", "facebook_app_id", '"184157950400377"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
-       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
-       resValue "string", "clevertap_token", '"TEST-3ab-112"'
-     }
-
-     releaseSchool {
-       initWith release
-       matchingFallbacks = ['release']
-       applicationIdSuffix ".pokerbaazi.school"
-       buildConfigField 'String', 'APP_TYPE', '"school"'
-       resValue "string", "app_name", "PokerBaazi School"
-       resValue "string", "facebook_app_id", '"563504021450944"'
-       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
-       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
-       resValue "string", "clevertap_token", '"3aa-4a2"'
-     }
+      debuggable false
+      applicationIdSuffix ".pokerbaazi.new"
+      signingConfig signingConfigs.release
+      minifyEnabled enableProguardInReleaseBuilds
+      proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+      buildConfigField 'String', 'MODE', '"prod"'
+      buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+      buildConfigField 'String', 'APP_TYPE', '"full"'
+      resValue "string", "app_name", "PokerBaazi"
+      resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
+      resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+      resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazi"'
+      resValue "string", "facebook_app_id", '"500668337563975"'
+      resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+      resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+      resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+      resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+      resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "clevertap_token", '"632-bc6"'
     }
 
-    flavorDimensions "version"
+    stagingTest {
+      initWith release
+      matchingFallbacks = ['release']
+      ndk {
+        abiFilters 'armeabi-v7a', 'arm64-v8a'
+      }
+      debuggable false
+      signingConfig signingConfigs.release
+      minifyEnabled enableProguardInReleaseBuilds
+      proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+      applicationIdSuffix ".pokerbaaziqa.new"
+      buildConfigField 'String', 'MODE', '"test"'
+      buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+      buildConfigField 'String', 'APP_TYPE', '"full"'
+      resValue "string", "app_name", "PokerBaazi"
+      resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
+      resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+      resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+      resValue "string", "UriScheme", '"pokerbaazitest"'
+      resValue "string", "facebook_app_id", '"378086333414385"'
+      resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+      resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+      resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+      resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+      resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
+      resValue "string", "clevertap_token", '"TEST-632-bca"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
+    }
 
-    android.variantFilter { variant ->
-      if(variant.buildType.name.endsWith('debug')) {
-        variant.setIgnore(true)
+    release {
+      ndk {
+        abiFilters 'armeabi-v7a', 'arm64-v8a'
+        debugSymbolLevel 'FULL'
+      }
+      signingConfig signingConfigs.release
+      minifyEnabled enableProguardInReleaseBuilds
+      proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+      applicationIdSuffix ".pokerbaazi.new"
+      buildConfigField 'String', 'MODE', '"prod"'
+      buildConfigField 'String', 'BUILD_TYPE', '"release"'
+      buildConfigField 'String', 'APP_TYPE', '"full"'
+      resValue "string", "app_name", "PokerBaazi"
+      resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
+      resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+      resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazi"'
+      resValue "string", "facebook_app_id", '"500668337563975"'
+      resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+      resValue "string", "smart_app_id", '"f8455d9d6fec5e5c4fb565f6efc3617b"'
+      resValue "string", "hansel_app_id", '"SRXR9YMLJO55UBW0CJWN3KKRG"'
+      resValue "string", "hansel_app_key", '"Z806I4CW6JVD0M9IVZJ8MTR9QGWSNC39D4PX74X9KONI3KBL8N"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
+      resValue "string", "clevertap_token", '"632-bc6"'
+    }
+
+    debugProdFree {
+      initWith debugProd
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaazi.free"
+      buildConfigField 'String', 'APP_TYPE', '"free"'
+      resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+      resValue "string", "clevertap_token", '"015-16b"'
+    }
+
+    debugTestFree {
+      initWith debugTest
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaaziqa.free"
+      buildConfigField 'String', 'APP_TYPE', '"free"'
+      resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "facebook_app_id", '"184157950400377"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
+      resValue "string", "clevertap_token", '"TEST-021-6c6"'
+    }
+
+    stagingProdFree {
+      initWith stagingProd
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaazi.free"
+      buildConfigField 'String', 'APP_TYPE', '"free"'
+      resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+      resValue "string", "clevertap_token", '"015-16b"'
+    }
+
+    stagingTestFree {
+      initWith stagingTest
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaaziqa.free"
+      buildConfigField 'String', 'APP_TYPE', '"free"'
+      resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "facebook_app_id", '"184157950400377"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
+      resValue "string", "clevertap_token", '"TEST-021-6c6"'
+    }
+
+    releaseFree {
+      initWith release
+      ndk {
+        abiFilters 'armeabi-v7a', 'arm64-v8a'
+        debugSymbolLevel 'FULL'
+      }
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaazi.free"
+      buildConfigField 'String', 'APP_TYPE', '"free"'
+      resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
+      resValue "string", "clevertap_token", '"015-16b"'
+    }
+
+    debugProdSchool {
+      initWith debugProd
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaazi.school"
+      buildConfigField 'String', 'APP_TYPE', '"school"'
+      resValue "string", "app_name", "PokerBaazi School"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
+      resValue "string", "clevertap_token", '"3aa-4a2"'
+    }
+
+    debugTestSchool {
+      initWith debugTest
+      matchingFallbacks = ['debug']
+      applicationIdSuffix ".pokerbaaziqa.school"
+      buildConfigField 'String', 'APP_TYPE', '"school"'
+      resValue "string", "app_name", "PokerBaazi School"
+      resValue "string", "facebook_app_id", '"184157950400377"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
+      resValue "string", "clevertap_token", '"TEST-3ab-112"'
+    }
+
+    stagingProdSchool {
+      initWith stagingProd
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaazi.school"
+      buildConfigField 'String', 'APP_TYPE', '"school"'
+      resValue "string", "app_name", "PokerBaazi School"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
+      resValue "string", "clevertap_token", '"3aa-4a2"'
+    }
+
+    stagingTestSchool {
+      initWith stagingTest
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaaziqa.school"
+      buildConfigField 'String', 'APP_TYPE', '"school"'
+      resValue "string", "app_name", "PokerBaazi School"
+      resValue "string", "facebook_app_id", '"184157950400377"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
+      resValue "string", "clevertap_token", '"TEST-3ab-112"'
+    }
+
+    releaseSchool {
+      initWith release
+      ndk {
+        abiFilters 'armeabi-v7a', 'arm64-v8a'
+        debugSymbolLevel 'FULL'
+      }
+      matchingFallbacks = ['release']
+      applicationIdSuffix ".pokerbaazi.school"
+      buildConfigField 'String', 'APP_TYPE', '"school"'
+      resValue "string", "app_name", "PokerBaazi School"
+      resValue "string", "facebook_app_id", '"563504021450944"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
+      resValue "string", "clevertap_token", '"3aa-4a2"'
+    }
+  }
+
+  flavorDimensions "version"
+
+  android.variantFilter { variant ->
+    if(variant.buildType.name.endsWith('debug')) {
+      variant.setIgnore(true)
+    }
+  }
+  // applicationVariants are e.g. debug, release
+  applicationVariants.all { variant ->
+    variant.outputs.each { output ->
+      // For each separate APK per architecture, set a unique version code as described here:
+      // https://developer.android.com/studio/build/configure-apk-splits.html
+      def versionCodes = ["armeabi-v7a": 1, "x86": 2, "arm64-v8a": 3, "x86_64": 4]
+      def abi = output.getFilter(OutputFile.ABI)
+      if (abi != null) {  // null for the universal-debug, universal-release variants
+        output.versionCodeOverride =
+          versionCodes.get(abi) * 1048576 + defaultConfig.versionCode
       }
     }
-    // applicationVariants are e.g. debug, release
-    applicationVariants.all { variant ->
-        variant.outputs.each { output ->
-            // For each separate APK per architecture, set a unique version code as described here:
-            // https://developer.android.com/studio/build/configure-apk-splits.html
-            def versionCodes = ["armeabi-v7a": 1, "x86": 2, "arm64-v8a": 3, "x86_64": 4]
-            def abi = output.getFilter(OutputFile.ABI)
-            if (abi != null) {  // null for the universal-debug, universal-release variants
-                output.versionCodeOverride =
-                        versionCodes.get(abi) * 1048576 + defaultConfig.versionCode
-            }
-
-        }
-    }
+  }
 }
 
 dependencies {
-    implementation project(':lottie-react-native')
-    implementation project(':react-native-branch')
-    implementation project(':react-native-fs')
-    implementation fileTree(dir: "libs", include: ["*.jar"])
-    implementation "io.branch.sdk.android:library:3.0.4"
-    implementation "com.facebook.react:react-native:+"  // From node_modules
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
-    implementation 'com.netcore.android:smartech-sdk:3.1.10'
-    implementation 'com.netcore.android:smartech-nudges:8.5.8'
-    implementation 'com.facebook.android:facebook-share:9.0.0'
-    implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
-    implementation 'com.google.android.gms:play-services-base:17.6.0'
-    //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
-    implementation 'com.android.installreferrer:installreferrer:2.2'
-    implementation 'androidx.multidex:multidex:2.0.1'
+  implementation project(':lottie-react-native')
+  implementation project(':react-native-branch')
+  implementation project(':react-native-fs')
+  implementation fileTree(dir: "libs", include: ["*.jar"])
+  implementation "io.branch.sdk.android:library:3.0.4"
+  implementation "com.facebook.react:react-native:+"  // From node_modules
+  implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+  implementation 'com.netcore.android:smartech-sdk:3.1.10'
+  implementation 'com.netcore.android:smartech-nudges:8.5.8'
+  implementation 'com.facebook.android:facebook-share:9.0.0'
+  implementation 'com.clevertap.android:clevertap-android-sdk:4.1.1'
+  implementation 'com.google.android.gms:play-services-base:17.6.0'
+  //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
+  implementation 'com.android.installreferrer:installreferrer:2.2'
+  implementation 'androidx.multidex:multidex:2.0.1'
 
-    debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
-      exclude group:'com.facebook.fbjni'
-    }
-    debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
-        exclude group:'com.facebook.flipper'
-        exclude group:'com.squareup.okhttp3', module:'okhttp'
-    }
-    debugImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {
-        exclude group:'com.facebook.flipper'
-    }
+  debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.fbjni'
+  }
+  debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
+  }
+  debugImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+  }
 
-    addUnimodulesDependencies()
+  addUnimodulesDependencies()
 
-    if (enableHermes) {
-      def hermesPath = "../../node_modules/hermes-engine/android/"
-      debugImplementation files(hermesPath + "hermes-debug.aar")
-      debugProdImplementation files(hermesPath + "hermes-debug.aar")
-      debugTestImplementation files(hermesPath + "hermes-debug.aar")
+  if (enableHermes) {
+    def hermesPath = "../../node_modules/hermes-engine/android/"
+    debugImplementation files(hermesPath + "hermes-debug.aar")
+    debugProdImplementation files(hermesPath + "hermes-debug.aar")
+    debugTestImplementation files(hermesPath + "hermes-debug.aar")
 
-      stagingProdImplementation files(hermesPath + "hermes-release.aar")
-      stagingTestImplementation files(hermesPath + "hermes-release.aar")
-      releaseImplementation files(hermesPath + "hermes-release.aar")
+    stagingProdImplementation files(hermesPath + "hermes-release.aar")
+    stagingTestImplementation files(hermesPath + "hermes-release.aar")
+    releaseImplementation files(hermesPath + "hermes-release.aar")
 
-      debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
-      debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
-      stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
-      stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
-      releaseFreeImplementation files(hermesPath + "hermes-release.aar")
+    debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
+    debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
+    stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
+    stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
+    releaseFreeImplementation files(hermesPath + "hermes-release.aar")
 
-      debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
-      debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
-      stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
-      stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
-      releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
+    debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
+    debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
+    stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
+    stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
+    releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
 
-    } else {
-        implementation jscFlavor
-    }
+  } else {
+    implementation jscFlavor
+  }
 }
 
 // Run this once to be able to run the application with BUCK
 // puts all compile dependencies into folder libs for BUCK to use
 task copyDownloadableDepsToLibs(type: Copy) {
-    from configurations.compile
-    into 'libs'
+  from configurations.compile
+  into 'libs'
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
