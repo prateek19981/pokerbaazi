@@ -216,7 +216,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       case 'success':
         return <ReminderSuccess height={76} width={76} />
       default:
-        return <ReminderError height={76} width={76} />
+        return null
     }
   }
 
