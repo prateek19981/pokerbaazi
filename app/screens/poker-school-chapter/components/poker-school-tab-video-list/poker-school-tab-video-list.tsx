@@ -38,8 +38,8 @@ export const PokerSchoolTabVideoList: React.FunctionComponent<PokerSchoolTabVide
       <ScrollView alwaysBounceVertical={true}>
         {videos.length ? videos.map((item, index) => {
           return <PokerSchoolLessonCard key={index}
-            lessonTitle={item.description}
-            lessonNumber={item.title}
+            lessonTitle={item.title}
+            lessonNumber={item.description}
             duration={item.duration}
             source={item.thumbnail}
             videoStatus={store.PokerSchoolStore.Courses.getVideoStatus(item.id)}
