@@ -143,17 +143,17 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     </View>
   )
 
-  const renderItem = useCallback(({ item }, isHorizontal, itemWidth, itemHeight, marginRight, itemsPerRow, marginBottom, showTitle, buttonTextStyle) => {
-    let width = itemWidth
-    let height = itemHeight
+  const renderItem = useCallback(({ item }, section) => {
+    let width = section.itemWidth
+    let height = section.itemHeight
     let marginHorizontalMultiple = 2
     let marginBottomFinal = 0
-    let marginRightFinal = marginRight
-    if (!isHorizontal) {
-      marginHorizontalMultiple = marginHorizontalMultiple + (itemsPerRow - 1)
-      width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / itemsPerRow
-      height = width * itemHeight / itemWidth
-      marginBottomFinal = marginBottom
+    let marginRightFinal = section.marginRight
+    if (!section.isHorizontal) {
+      marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
+      width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / section.itemsPerRow
+      height = width * section.itemHeight / section.itemWidth
+      marginBottomFinal = section.marginBottom
       marginRightFinal = screenMargin
     }
     return (
@@ -174,7 +174,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
           ]}
           source={{ uri: item.imageUri }}
         />
-        {showTitle && <Text style={[styles.ItemTitle, buttonTextStyle ? { ...buttonTextStyle } : { ...homeConfig.theme?.buttonTextStyle }]}>{item.buttonText}</Text>}
+        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfig.theme?.buttonTextStyle }]}>{item.buttonText}</Text>}
       </TouchableOpacity>
     )
   }, [])
@@ -185,19 +185,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
           <FlatList
             keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
             data={section.items}
-            renderItem={(item) =>
-              renderItem(
-                item,
-                section.isHorizontal,
-                section.itemWidth,
-                section.itemHeight,
-                section.marginRight,
-                section.itemsPerRow,
-                section.marginBottom,
-                section.showTitle,
-                section.buttonTextStyle,
-              )
-            }
+            renderItem={(item) => renderItem(item, section)}
             contentContainerStyle={styles.SectionBannersScrollableView}
             horizontal={true}
             showsHorizontalScrollIndicator={false}
@@ -208,19 +196,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
           <FlatList
             keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
             data={section.items}
-            renderItem={(item) =>
-              renderItem(
-                item,
-                section.isHorizontal,
-                section.itemWidth,
-                section.itemHeight,
-                section.marginRight,
-                section.itemsPerRow,
-                section.marginBottom,
-                section.showTitle,
-                section.buttonTextStyle,
-              )
-            }
+            renderItem={(item) => renderItem(item, section)}
             contentContainerStyle={styles.SectionBannersScrollableVerticalView}
             horizontal={false}
             showsHorizontalScrollIndicator={false}
