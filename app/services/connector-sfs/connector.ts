@@ -68,10 +68,12 @@ import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
+import { SFSRoom } from "sfs2x-api"
 
 export class RoomHandler extends EventEmitter.EventEmitter {
   protected sfs: any
-  private room: any
+  protected room: any
+
   constructor(sfsObject, room) {
     super()
     this.sfs = sfsObject
@@ -79,77 +81,76 @@ export class RoomHandler extends EventEmitter.EventEmitter {
   }
 
   makeConnectionRequest = makeConnectionRequest
-  joinRoomRequest = joinRoomRequest
-  reserveSeatRequest = reserveSeat.triggerMethod
-  takeSeatRequest = takeSeat.triggerMethod
-  leaveSeatRequest = leaveSeat.triggerMethod
-  topUpLoadRequest = topUpLoad.triggerMethod
-  topUpRequest = topUp.triggerMethod
-  chatRequest = chat.triggerMethod
-  smileyRequest = smiley.triggerMethod
-  userProfitLossRequest = userProfitLoss.triggerMethod
-  userStatisticsRequest = userStatistics.triggerMethod
-  sitOutRequest = sitOut.triggerMethod
-  waitingListRequest = waitingList.triggerMethod
-  showCardsRequest = showCards.triggerMethod
-  autoPostBBRStateRequest = autoPostBB.triggerMethod
-  userActionRequest = userAction.triggerMethod
-  runItTwiceRequest = runItTwice.triggerMethod
-  playerNotesRequest = playerNotes.triggerMethod
-  straddleRequest = straddle.triggerMethod
-  advancePlayerActionRequest = advancePlayerAction.triggerMethod
-  joinGameRequestAfterSitOut = joinGameAfterSitOut.triggerMethod
-  quitTableRequest = quitTable.triggerMethod
+  reserveSeatRequest = reserveSeat.requestMethod
+  takeSeatRequest = takeSeat.requestMethod
+  leaveSeatRequest = leaveSeat.requestMethod
+  topUpLoadRequest = topUpLoad.requestMethod
+  topUpRequest = topUp.requestMethod
+  chatRequest = chat.requestMethod
+  smileyRequest = smiley.requestMethod
+  userProfitLossRequest = userProfitLoss.requestMethod
+  userStatisticsRequest = userStatistics.requestMethod
+  sitOutRequest = sitOut.requestMethod
+  waitingListRequest = waitingList.requestMethod
+  showCardsRequest = showCards.requestMethod
+  autoPostBBRStateRequest = autoPostBB.requestMethod
+  userActionRequest = userAction.requestMethod
+  runItTwiceRequest = runItTwice.requestMethod
+  playerNotesRequest = playerNotes.requestMethod
+  straddleRequest = straddle.requestMethod
+  advancePlayerActionRequest = advancePlayerAction.requestMethod
+  joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
+  quitTableRequest = quitTable.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
-  getLobbyDetails = lobbyDetails.triggerMethod
-  joinZoomGameRequest = joinZoomGame.triggerMethod
-  leaveZoomGameRequest = leaveZoomGame.triggerMethod
-  getRoomDetails = roomDetails.triggerMethod
+  getLobbyDetails = lobbyDetails.requestMethod
+  joinZoomGameRequest = joinZoomGame.requestMethod
+  leaveZoomGameRequest = leaveZoomGame.requestMethod
+  getRoomDetails = roomDetails.requestMethod
+
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS]: lobbyDetails.processMethod,
-      [CONSTANTS.GAME_INIT]: gameInit.processMethod,
-      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo.processMethod,
-      [CONSTANTS.SEAT]: seatAction.processMethod,
-      [CONSTANTS.GAME_READY]: gameReady.processMethod,
-      [CONSTANTS.POT_INFO]: potInfo.processMethod,
-      [CONSTANTS.AUTO_POST_BB]: autoPostBB.processMethod,
-      [CONSTANTS.GAME_START]: gameStart.processMethod,
-      [CONSTANTS.USER_TURN]: userTurn.processMethod,
-      [CONSTANTS.DEALER_CARDS]: dealerCards.processMethod,
-      [CONSTANTS.HOLE_CARDS]: holeCards.processMethod,
-      [CONSTANTS.RESERVE_SEAT]: reserveSeat.processMethod,
-      [CONSTANTS.TAKE_SEAT]: takeSeat.processMethod,
-      [CONSTANTS.LEAVE_SEAT]: leaveSeat.processMethod,
-      [CONSTANTS.SHOW_HOLE_CARDS]: showHoleCards.processMethod,
-      [CONSTANTS.WINNER_INFO]: winnerInfo.processMethod,
-      [CONSTANTS.TOPUP_LOAD]: topUpLoad.processMethod,
-      [CONSTANTS.TOPUP]: topUp.processMethod,
-      [CONSTANTS.USER_STATISTICS]: userStatistics.processMethod,
-      [CONSTANTS.USER_PROFIT_LOSS]: userProfitLoss.processMethod,
-      [CONSTANTS.PLAYER_NOTES]: playerNotes.processMethod,
-      [CONSTANTS.SMILY]: smiley.processMethod,
-      [CONSTANTS.CHATTING]: chat.processMethod,
-      [CONSTANTS.ADVANCE_PLAYER_ACTION]: advancePlayerAction.processMethod,
-      [CONSTANTS.ROOM_DETAILS]: roomDetails.processMethod,
-      [CONSTANTS.JOIN]: joinGameAfterSitOut.processMethod,
-      [CONSTANTS.WAIT_LIST_STATUS]: waitingList.processMethod,
-      [CONSTANTS.SITOUT]: sitOut.processMethod,
-      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame.processMethod,
+      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
+      [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
+      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
+      [CONSTANTS.SEAT_REQUEST]: seatAction,
+      [CONSTANTS.GAME_READY_REQUEST]: gameReady,
+      [CONSTANTS.POT_INFO_REQUEST]: potInfo,
+      [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
+      [CONSTANTS.GAME_START_REQUEST]: gameStart,
+      [CONSTANTS.USER_TURN_REQUEST]: userTurn,
+      [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
+      [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
+      [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
+      [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
+      [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
+      [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
+      [CONSTANTS.WINNER_INFO_REQUEST]: winnerInfo,
+      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.TOPUP_REQUEST]: topUp,
+      [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
+      [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
+      [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
+      [CONSTANTS.SMILY_REQUEST]: smiley,
+      [CONSTANTS.CHATING_REQUEST]: chat,
+      [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
+      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
+      [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
+      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
+      [CONSTANTS.SITOUT_REQUEST]: sitOut,
+      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
     }
   }
 
-  parseResponse(eventName, params) {
-    try {
-      const parsedResult = JSON.parse(params.getUtfString('data'))
-      console.info(eventName, parsedResult, 'parseResponse')
-      const event = this.processExtensionResponse()
-      event[eventName].call(this, parsedResult)
-      // eventObj.emit(eventName, [{ ...parsedResult }])
-    } catch (err) {
-      console.error('Error in parseResponse method: ', err)
-    }
+  dispatchEvent() {
+    console.log(this.room, this.room._name, 'RoomHandler')
+    // this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.onConnection, this)
+    // this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
+    // // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
+    // // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
+    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoin)
+    // this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
   }
+
 
   onConnection() {
     console.log('Connected to room')
@@ -160,7 +161,7 @@ export class RoomHandler extends EventEmitter.EventEmitter {
   }
 
   onRoomJoin(evt) {
-    console.log('room joined', evt)
+    console.log('room joined', evt, 'Roomhandler')
   }
 
   public fireDataEvent(type, params) {
@@ -197,171 +198,26 @@ export class RoomHandler extends EventEmitter.EventEmitter {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('HanldeExistingResp', evtParams)
-    switch (evtParams.cmd) {
-      case CONSTANTS.ROOM_DETAILS_REQUEST:
-        this.parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
-        break
-
-      case CONSTANTS.GAME_INIT_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_INIT, evtParams.params)
-        break
-
-      case CONSTANTS.SEAT_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.SEAT_INFO, evtParams.params)
-        break
-
-      case CONSTANTS.POT_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.POT_INFO, evtParams.params)
-        break
-
-      case CONSTANTS.SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.SEAT, evtParams.params)
-        break
-
-      case CONSTANTS.GAME_START_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_START, evtParams.params)
-        break
-
-      case CONSTANTS.HOLE_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.HOLE_CARDS, evtParams.params)
-        break
-
-      case CONSTANTS.USER_TURN_REQUEST:
-        this.parseResponse(CONSTANTS.USER_TURN, evtParams.params)
-        break
-
-      case CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST:
-        this.parseResponse(CONSTANTS.ADVANCE_PLAYER_ACTION, evtParams.params)
-        break
-
-      case CONSTANTS.DEALER_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.DEALER_CARDS, evtParams.params)
-        break
-
-      case CONSTANTS.WINNER_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.WINNER_INFO, evtParams.params)
-        break
-
-      case CONSTANTS.GAME_READY_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_READY, evtParams.params)
-        break
-
-      case CONSTANTS.HAND_STRENGTH_REQUEST:
-        this.parseResponse(CONSTANTS.HAND_STRENGTH, evtParams.params)
-        break
-
-      case CONSTANTS.WAIT_LIST_STATUS_REQUEST:
-        this.parseResponse(CONSTANTS.WAIT_LIST_STATUS, evtParams.params)
-        break
-
-      case CONSTANTS.PLAYER_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.PLAYER_INFO, evtParams.params)
-        break
-
-      case CONSTANTS.REQUEST_STATUS_REQUEST:
-        this.parseResponse(CONSTANTS.REQUEST_STATUS, evtParams.params)
-        break
-
-      case CONSTANTS.RESERVE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.RESERVE_SEAT, evtParams.params)
-        break
-
-      case CONSTANTS.TAKE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.TAKE_SEAT, evtParams.params)
-        break
-
-      case CONSTANTS.LEAVE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.LEAVE_SEAT, evtParams.params)
-        break
-
-      case CONSTANTS.TOPUP_LOAD_REQUEST:
-        this.parseResponse(CONSTANTS.TOPUP_LOAD, evtParams.params)
-        break
-
-      case CONSTANTS.TOPUP_REQUEST:
-        this.parseResponse(CONSTANTS.TOPUP, evtParams.params)
-        break
-
-      case CONSTANTS.CHATING_REQUEST:
-        this.parseResponse(CONSTANTS.CHATTING, evtParams.params)
-        break
-
-      case CONSTANTS.SMILY_REQUEST:
-        this.parseResponse(CONSTANTS.SMILY, evtParams.params)
-        break
-
-      case CONSTANTS.USERS_PROFIT_LOSS_REQUEST:
-        this.parseResponse(CONSTANTS.USER_PROFIT_LOSS, evtParams.params)
-        break
-
-      case CONSTANTS.USER_STATISTICS_REQUEST:
-        this.parseResponse(CONSTANTS.USER_STATISTICS, evtParams.params)
-        break
-
-      case CONSTANTS.SITOUT_REQUEST:
-        this.parseResponse(CONSTANTS.SITOUT, evtParams.params)
-        break
-
-      case CONSTANTS.WAITING_LIST_REQUEST:
-        this.parseResponse(CONSTANTS.WAITING_LIST, evtParams.params)
-        break
-
-      case CONSTANTS.SHOW_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.SHOW_CARDS, evtParams.params)
-        break
-
-      case CONSTANTS.AUTO_POST_BB_REQUEST:
-        this.parseResponse(CONSTANTS.AUTO_POST_BB, evtParams.params)
-        break
-
-      case CONSTANTS.USER_ACTION_REQUEST:
-        this.parseResponse(CONSTANTS.USER_ACTION, evtParams.params)
-        break
-
-      case CONSTANTS.RIT_REQUEST:
-        this.parseResponse(CONSTANTS.RIT, evtParams.params)
-        break
-
-      case CONSTANTS.PLAYER_NOTES_REQUEST:
-        this.parseResponse(CONSTANTS.PLAYER_NOTES, evtParams.params)
-        break
-
-      case CONSTANTS.STRADDE_REQUEST:
-        this.parseResponse(CONSTANTS.STRADDLE, evtParams.params)
-        break
-
-      case CONSTANTS.JOIN_GAME_REQUEST:
-        this.parseResponse(CONSTANTS.JOIN, evtParams.params)
-        break
-
-      case CONSTANTS.QUIT_TABLE_REQUEST:
-        this.parseResponse(CONSTANTS.QUIT_TABLE, evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_REQUEST_STATUS:
-        console.info('lobby.request_status', evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_DUMMY_REQUEST:
-        console.info('lobby.request_dummy')
-        break
-
-      case CONSTANTS.LOBBY_DETAILS_REQUEST:
-        this.parseResponse(CONSTANTS.LOBBY_DETAILS, evtParams.params)
-        break
-
-      case CONSTANTS.SHOW_HOLE_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.SHOW_HOLE_CARDS, evtParams.params)
-        break
-      case CONSTANTS.ZOOM_JOIN_GAME_REQUEST:
-        this.parseResponse(CONSTANTS.ZOOM_GAME_JOINED, evtParams.params)
-        break
-      case CONSTANTS.ZOOM_LEAVE_GAME_REQUEST:
-        this.parseResponse(CONSTANTS.LEAVE_ZOOM_GAME, evtParams.params)
-        break
+    console.log('RoomHandlerExtens', evtParams, this.room._name)
+    try {
+      const parsedResult = JSON.parse(evtParams.getUtfString('data'))
+      const eventName = evtParams.cmd
+      // console.info(eventName, parsedResult, 'parseResponse')
+      const autoResponseModules = this.processExtensionResponse()
+      const handlerMethod = autoResponseModules[eventName]
+      if (handlerMethod && handlerMethod.responseHandlers) {
+        for (const handler of handlerMethod.responseHandlers) {
+          if (eventName === handler.triggerAction) {
+            handler.processMethod && handler.processMethod.call(this, parsedResult)
+          }
+        }
+      }
+      // eventObj.emit(eventName, [{ ...parsedResult }])
+    } catch (err) {
+      console.error('Error in parseResponse method: ', err)
     }
   }
+
 }
 
 export class SfsConnector extends EventEmitter.EventEmitter {
@@ -373,7 +229,8 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   sfs = null
   loginRequest = loginRequest
-  getLobbyDetails = lobbyDetails.triggerMethod
+  getLobbyDetails = lobbyDetails.requestMethod
+  joinRoomRequest = joinRoomRequest
 
   _onConnection = null
   _onConnectionLost = null
@@ -382,7 +239,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   username = null
   password = null
   responses = null
-  joinedRoom = null
+  joinedRoom = { }
 
   static sessionId = null
   // static serverAddress = {}
@@ -391,7 +248,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
     this.sessionId = sessionId
   }
 
-  initSFS(address, username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
+  initSFS(username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
     this.username = username
     this.password = password
@@ -424,15 +281,15 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS]: lobbyDetails.processMethod,
-      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame.processMethod,
+      [CONSTANTS.LOBBY_DETAILS]: lobbyDetails,
+      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
     }
   }
 
   parseResponse(eventName, params) {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
-      console.info(eventName, parsedResult, 'parseResponse')
+      console.log('SfsConnector', params)
       const event = this.processExtensionResponse()
       event[eventName].call(this, parsedResult)
       // eventObj.emit(eventName, [{ ...parsedResult }])
@@ -442,7 +299,10 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('HanldeExistingResp', evtParams)
+    console.log('Sfsconnector handle', evtParams)
+    if (this.joinedRoom[evtParams?.room?._name]) {
+      this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+    }
     switch (evtParams.cmd) {
       case CONSTANTS.ROOM_DETAILS_REQUEST:
         this.parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
@@ -453,7 +313,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
         break
 
       case CONSTANTS.LOBBY_DUMMY_REQUEST:
-        console.info('lobby.request_dummy')
+        console.log('lobby.request_dummy', 'sfs', evtParams)
         break
 
       case CONSTANTS.LOBBY_DETAILS_REQUEST:
@@ -504,9 +364,9 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   getConnection(evtParams: any) {
-    console.log(evtParams, 'evtParamss')
+    // console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
-      console.log(this.username, this.password)
+      // console.log(this.username, this.password)
       if (SfsConnector.sessionId) {
         this.loginRequest(this.username, this.password, SfsConnector.sessionId)
       } else {
@@ -534,7 +394,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   onPingPong() {
     this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
-    console.log('PING PONG')
+    // console.log('PING PONG')
   }
 
   onLoginError(evtParams: any) {
@@ -542,18 +402,18 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   onRoomJoined(evtParams: any, serverAddress) {
-    console.info('onRoomJoined called ', evtParams.room._name)
-    // this.joinZoomGameRequest(20, this.sfs.lastJoinedRoom)
-    this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
-    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-    this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onJoinSecondRoomError, this)
-    // this.sfs.send(new SFS2X.JoinRoomRequest('200Sec Turn Time 100001135'))
+    try {
+      console.info('onRoomJoined called ', evtParams.room._name, evtParams)
+      this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
+      this.joinedRoom[evtParams.room._name].dispatchEvent()
+      this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+      this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+    } catch (e) {
+      console.log(e, 'err')
+    }
   }
 
   onRoomJoinError(evtParams: any) {
     console.info('join room failure!', evtParams.errorMessage)
   }
-
 }

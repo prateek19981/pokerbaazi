@@ -16,5 +16,5 @@ async function straddleRequest(this:SfsConnector, isStraddle, room) {
 }
 
 export default {
-  triggerMethod: straddleRequest
+  requestMethod: straddleRequest
 }

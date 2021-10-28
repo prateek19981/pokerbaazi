@@ -15,6 +15,9 @@ async function processUserProfitLoss(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: userProfitLossRequest,
-  processMethod: processUserProfitLoss
+  requestMethod: userProfitLossRequest,
+  responseHandler: [{
+    triggerAction: USERS_PROFIT_LOSS_REQUEST,
+    processMethod: processUserProfitLoss
+  }]
 }

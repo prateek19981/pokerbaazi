@@ -371,8 +371,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     sfsConnector.current.sfs2.removeEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
   }
   useEffect(() => {
-    sfsConnector.current = new SfsConnector()
-    sfsConnector.current.initSFS(getConnection, onConnectionLost, handleExtensionResponse)
+    sfsConnector.current = new SfsConnector(8080)
+    sfsConnector.current.initSFS('user789', 'test123', getConnection, onConnectionLost, handleExtensionResponse)
     return () => {
       sfsConnector.current.removeAllListeners()
       sfs2TimerRef.current && clearInterval(sfs2TimerRef.current)

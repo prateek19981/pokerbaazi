@@ -11,5 +11,5 @@ async function quitTableRequest(this:SfsConnector, room) {
 }
 
 export default {
-  triggerMethod: quitTableRequest
+  requestMethod: quitTableRequest
 }

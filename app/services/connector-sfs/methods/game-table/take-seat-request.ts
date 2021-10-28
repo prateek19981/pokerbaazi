@@ -21,6 +21,9 @@ async function processTakeSeat(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: takeSeatRequest,
-  processMethod: processTakeSeat
+  requestMethod: takeSeatRequest,
+  responseHandler: [{
+    triggerAction: TAKE_SEAT_REQUEST,
+    processMethod: processTakeSeat
+  }]
 }

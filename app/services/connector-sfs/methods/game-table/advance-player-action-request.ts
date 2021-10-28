@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
-import { ADVANCE_PLAYER_ACTION_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import {ADVANCE_PLAYER_ACTION_REQUEST} from '../sfs-connector-methods'
+import {SfsConnector} from '../../connector'
 
 async function advancePlayerActionRequest(this:SfsConnector, actionType, room) {
   try {
@@ -21,6 +21,9 @@ async function processAdvanceAction(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: advancePlayerActionRequest,
-  processMethod: processAdvanceAction
+  requestMethod: advancePlayerActionRequest,
+  responseHandler: [{
+    triggerAction: ADVANCE_PLAYER_ACTION_REQUEST,
+    processMethod: processAdvanceAction
+  }]
 }

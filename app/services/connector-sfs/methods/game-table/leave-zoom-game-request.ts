@@ -15,5 +15,5 @@ async function leaveZoomGameRequest(this:SfsConnector, room) {
 }
 
 export default {
-  triggerMethod: leaveZoomGameRequest
+  requestMethod: leaveZoomGameRequest
 }

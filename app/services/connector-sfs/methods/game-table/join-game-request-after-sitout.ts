@@ -21,6 +21,9 @@ async function processJoinGameAfterSitOut(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: joinGameRequestAfterSitOut,
-  processMethod: processJoinGameAfterSitOut
+  requestMethod: joinGameRequestAfterSitOut,
+  responseHandler: [{
+    triggerAction: JOIN_GAME_REQUEST,
+    processMethod: processJoinGameAfterSitOut
+  }]
 }

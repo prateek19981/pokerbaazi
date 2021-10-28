@@ -16,5 +16,5 @@ function showCardsRequest(this:SfsConnector, showCardsList, room) {
 }
 
 export default {
-  triggerMethod: showCardsRequest
+  requestMethod: showCardsRequest
 }

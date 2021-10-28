@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
-import { LEAVE_SEAT_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import {LEAVE_SEAT_REQUEST} from '../sfs-connector-methods'
+import {SfsConnector} from '../../connector'
 
 async function leaveSeatRequest(this:SfsConnector, room) {
   try {
@@ -15,6 +15,9 @@ async function processLeaveSeat(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: leaveSeatRequest,
-  processMethod: processLeaveSeat
+  requestMethod: leaveSeatRequest,
+  responseHandler: [{
+    triggerAction: LEAVE_SEAT_REQUEST,
+    processMethod: processLeaveSeat
+  }]
 }

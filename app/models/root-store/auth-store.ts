@@ -214,7 +214,7 @@ const authSessionActions = (self) => ({
                 const username = self.getLastUsername()
                 const password = self.getLastPassword(username)
                 // console.log(username, password, '==')
-                sfsConnector.initSFS(8080, 'user789', 'test123')
+                sfsConnector.initSFS('user789', 'test123')
               } catch (e) {
                 console.log('sfsConnectorerr')
                 sfsConnector.removeAllListeners()

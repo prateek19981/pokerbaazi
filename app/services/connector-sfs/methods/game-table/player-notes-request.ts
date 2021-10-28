@@ -21,6 +21,9 @@ async function processPlayerNotes(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: playerNotesRequest,
-  processMethod: processPlayerNotes
+  requestMethod: playerNotesRequest,
+  responseHandler: [{
+    triggerAction: PLAYER_NOTES_REQUEST,
+    processMethod: processPlayerNotes
+  }]
 }

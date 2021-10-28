@@ -17,5 +17,5 @@ async function userActionRequest(this:SfsConnector, userAction, betAmount, room)
 }
 
 export default {
-  triggerMethod: userActionRequest,
+  requestMethod: userActionRequest,
 }

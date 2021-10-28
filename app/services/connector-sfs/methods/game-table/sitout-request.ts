@@ -21,6 +21,9 @@ async function processSitOut(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: sitOutRequest,
-  processMethod: processSitOut
+  requestMethod: sitOutRequest,
+  responseHandler: [{
+    triggerAction: SITOUT_REQUEST,
+    processMethod: processSitOut
+  }]
 }

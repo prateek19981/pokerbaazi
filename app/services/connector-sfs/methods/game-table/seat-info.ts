@@ -1,9 +1,13 @@
 import { SfsConnector } from '../../connector'
+import { SEAT_INFO_REQUEST } from "../sfs-connector-methods"
 
 async function processSeatInfo(this:SfsConnector, params) {
 
 }
 
 export default {
-  processMethod: processSeatInfo
+  responseHandler: [{
+    triggerAction: SEAT_INFO_REQUEST,
+    processMethod: processSeatInfo
+  }]
 }

@@ -20,6 +20,9 @@ async function processSmiley(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: smileyRequest,
-  processMethod: processSmiley
+  requestMethod: smileyRequest,
+  responseHandler: [{
+    triggerAction: SMILY_REQUEST,
+    processMethod: processSmiley
+  }]
 }

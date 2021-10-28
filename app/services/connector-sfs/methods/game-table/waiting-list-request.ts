@@ -20,6 +20,9 @@ async function processWaitingListStatus(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: waitingListRequest,
-  processMethod: processWaitingListStatus
+  requestMethod: waitingListRequest,
+  responseHandler: [{
+    triggerAction: WAITING_LIST_REQUEST,
+    processMethod: processWaitingListStatus
+  }]
 }

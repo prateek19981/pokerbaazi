@@ -20,6 +20,9 @@ async function processChat(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: chatRequest,
-  processMethod: processChat
+  requestMethod: chatRequest,
+  responseHandler: [{
+    triggerAction: CHATING_REQUEST,
+    processMethod: processChat
+  }]
 }

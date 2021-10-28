@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
-import { AUTO_POST_BB_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import {AUTO_POST_BB_REQUEST} from '../sfs-connector-methods'
+import {SfsConnector} from '../../connector'
 
 async function autoPostBBRStateRequest(this:SfsConnector, isAutoPostBB, room) {
   try {
@@ -20,6 +20,9 @@ async function processAutoPostBB(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: autoPostBBRStateRequest,
-  processMethod: processAutoPostBB
+  requestMethod: autoPostBBRStateRequest,
+  responseHandler: [{
+    triggerAction: AUTO_POST_BB_REQUEST,
+    processMethod: processAutoPostBB
+  }]
 }

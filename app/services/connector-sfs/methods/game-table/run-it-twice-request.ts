@@ -16,5 +16,5 @@ async function runItTwiceRequest(this:SfsConnector, isRit, room) {
 }
 
 export default {
-  triggerMethod: runItTwiceRequest
+  requestMethod: runItTwiceRequest
 }

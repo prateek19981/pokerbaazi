@@ -20,6 +20,9 @@ async function processRoomDetails(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: getRoomDetails,
-  processMethod: processRoomDetails
+  requestMethod: getRoomDetails,
+  responseHandler: [{
+    triggerAction: LOBBY_ROOM_DETAILS,
+    processMethod: processRoomDetails
+  }]
 }

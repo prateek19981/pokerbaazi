@@ -20,6 +20,9 @@ async function processTopUpLoad(this:SfsConnector, params) {
 }
 
 export default {
-  triggerMethod: topUpLoadRequest,
-  processMethod: processTopUpLoad
+  requestMethod: topUpLoadRequest,
+  responseHandler: [{
+    triggerAction: TOPUP_LOAD_REQUEST,
+    processMethod: processTopUpLoad
+  }]
 }
