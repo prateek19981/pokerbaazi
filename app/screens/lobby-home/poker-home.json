@@ -665,7 +665,7 @@
           }
         },
         "isHorizontal": false,
-        "itemsPerRow": 5,
+        "itemsPerRow": 6,
         "itemWidth": 42,
         "itemHeight": 42,
         "marginRight": 0,
