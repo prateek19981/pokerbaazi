@@ -105,7 +105,6 @@ export const styles = StyleSheet.create({
 
   SectionBannerShadow: {
     borderRadius: 20,
-    backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,

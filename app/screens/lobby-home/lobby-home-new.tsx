@@ -152,6 +152,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     if (!section.isHorizontal) {
       marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
       width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / section.itemsPerRow
+      if (width > section.itemWidth) width = section.itemWidth
       height = width * section.itemHeight / section.itemWidth
       marginBottomFinal = section.marginBottom
       marginRightFinal = screenMargin
