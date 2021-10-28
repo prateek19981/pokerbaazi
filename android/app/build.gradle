@@ -73,11 +73,11 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 def enableHermes = project.ext.react.get("enableHermes", false)
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 12
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 13
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.0.550"
+  return project.hasProperty('versionName') ? versionName : "2.1.0"
 }
 
 android {
