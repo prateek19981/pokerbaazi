@@ -1,5 +1,32 @@
 [
   {
+    "time": "2021-10-28T02:50:56.122Z",
+    "version": "2.1.1+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-10-27T14:24:38.234Z",
+    "version": "2.1.0+release.hard.force",
+    "changes": [
+      "Wishing you all a very happy and prosperous Diwali!",
+      " ",
+      "Improvements:",
+      "Now you can change your mobile number and your bank details in the app",
+      "All bonuses will now be released with a single step process of verifying your Adhaar Card"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.0.apk"
+  },
+  {
+    "time": "2021-10-27T10:25:10.440Z",
+    "version": "2.0.575+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-10-27T05:45:17.336Z",
     "version": "2.0.574+staging-test.hard.force",
     "changes": [

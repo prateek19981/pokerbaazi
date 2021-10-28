@@ -137,9 +137,11 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userStatus = getUserStatusInfo.call(this, response)
 
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
-    const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
-    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
-    const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
+    const isUserPartOfHand = this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
+
+    const userTurnOptions = (isUserPartOfHand && isCurrentUserTurn) ? getTurnInfo.call(this, response) : null
+    const userAdvanceTurnOptions = (isUserPartOfHand && !isCurrentUserTurn) ? getAdvanceTurnInfo.call(this, response) : null
+
     gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
     if (this.parseBool(source.playing)) {
