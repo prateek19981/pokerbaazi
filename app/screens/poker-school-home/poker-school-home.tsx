@@ -115,8 +115,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               streamId={liveStream.streamId}
               key={liveStream.streamId}
               title={liveStream.title}
-              proficiency={liveStream.tags[0]}
-              language={liveStream.tags[1]}
+              tags={liveStream.tags}
               videoURL={liveStream.videoId}
               broadcastDate={liveStream.dateTime}
               broadcastTime={liveStream.dateTime}

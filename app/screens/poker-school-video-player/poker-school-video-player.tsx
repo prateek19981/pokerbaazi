@@ -36,7 +36,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const rootStore = useStores()
 
   const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
-  const { videoStatus, currentItem, nextItem, activeList } = rootStore.PokerSchoolStore.Courses
+  const { videoStatus, currentItem, nextItem, activeList, resetCurrentItem } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const { id: currentItemId } = props.route?.params || {}
@@ -56,7 +56,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   useEffect(() => {
     return () => {
       setShowMoreButton(false)
-      setNumLines(3)
+      setNumLines(undefined)
       setTextShown(false)
     }
   }, [currentItem])
@@ -70,9 +70,9 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [])
 
   const onTextLayout = (e) => {
-    if (e.nativeEvent.lines.length >= 3 && !textShown) {
-      setShowMoreButton(true)
+    if (e.nativeEvent.lines.length > 3 && !textShown) {
       setNumLines(3)
+      setShowMoreButton(true)
     }
   }
 
@@ -134,6 +134,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [])
 
+  useEffect(() => {
+    return () => resetCurrentItem()
+  }, [])
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -143,7 +147,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      {isLoading ? <LoadProgress visible={true}/> : <><View style={styles.InnerContainer}>
+      {isLoading ? <LoadProgress visible={true} /> : <><View style={styles.InnerContainer}>
         <View style={styles.VideoContainer}>
           <CustomYoutubeIframe
             videoId={currentItem.videoId}
@@ -158,7 +162,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           <Text onTextLayout={onTextLayout}
             numberOfLines={numLines}
             style={styles.Description}
-            ellipsizeMode='tail'>
+          >
             {currentItem.description}
           </Text>
           {showMoreButton

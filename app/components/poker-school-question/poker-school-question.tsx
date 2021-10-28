@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, Image } from 'react-native'
+import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { Button } from '../rn-elements'
 import { CardView } from '../card-view'
 import { LottieView } from '../lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
+import { CustomImage } from '../custom-image'
 import { isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { StatusType } from '@constants'
@@ -188,7 +189,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       <View style={styles.OptionsTextContainer}>
         <Text style={styles.OptionsText}>
           {option.optionValue}
-      </Text>
+        </Text>
       </View>
     </CardView>)
   }
@@ -209,7 +210,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
       </View>
       <View style={styles.ImageContainer}>
-        {currentQuestion.image ? <Image style={styles.Image} source={{ uri: currentQuestion.image }} />
+        {currentQuestion.image ? <CustomImage style={styles.Image} source={{ uri: currentQuestion.image }} resizeMode={'contain'}/>
           : currentQuestion.videoId ? <CustomYoutubeIframe
             videoId={currentQuestion.videoId}
           /> : null}

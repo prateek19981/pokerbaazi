@@ -285,7 +285,9 @@
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
     "getGameTokenNotPresent": "Invalid session. Please log in again",
     "lobbyConnectionFailed": "Session expired. Please log in again",
-    "getUserInfoFailed": "We could not fetch your details. Please log in again"
+    "getUserInfoFailed": "We could not fetch your details. Please log in again",
+    "apiNotImplemented": "API NOT IMPLEMENTED",
+    "resetPasswordSuccess": "Password is updated successfully"
   },
   "trackingEventNames": {
     "buttonClick": "button_click",

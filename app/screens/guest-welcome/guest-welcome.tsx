@@ -141,7 +141,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={() => navigation.navigate(Device.isSchool ? 'GuestLoginMobileNumber' : 'GuestLoginCredentials')}
+                onPress={() => navigation.navigate(Device.isSchool ? 'GuestLoginMobileNumber' : 'GuestLoginMobileNumber')}
               >
                 <Text style={styles.LoginTextOne}>Already a user?</Text>
                 <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>

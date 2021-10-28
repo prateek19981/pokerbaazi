@@ -154,7 +154,6 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.confirmPassword, errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
       return
     }
-
     otpRequest()
   }
 
