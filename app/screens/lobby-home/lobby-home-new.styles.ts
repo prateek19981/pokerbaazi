@@ -103,6 +103,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
+  SectionBannerShadow: {
+    borderRadius: 20,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  } as ViewStyle,
+
   SectionBannerImage: {
     borderRadius: 10,
   } as ImageStyle,

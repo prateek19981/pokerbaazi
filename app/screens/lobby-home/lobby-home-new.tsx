@@ -147,7 +147,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     let width = section.itemWidth
     let height = section.itemHeight
     let marginHorizontalMultiple = 2
-    let marginBottomFinal = 0
+    let marginBottomFinal = 16
     let marginRightFinal = section.marginRight
     if (!section.isHorizontal) {
       marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
@@ -162,6 +162,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
         onPress={() => navigateTo(item.deeplinkParams)}
         style={[
           styles.SectionBanner,
+          section.itemShadow && styles.SectionBannerShadow,
           { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
         ]}
       >
