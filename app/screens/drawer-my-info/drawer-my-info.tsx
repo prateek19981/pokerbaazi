@@ -99,6 +99,7 @@ const Field = memo((props: FieldProps) => {
             keyboardType={'number-pad'}
             defaultValue={value}
             maxLength={10}
+            autoFocus={true}
             onChangeText={onChangeMobile} />)
         }
         {onPress && (

@@ -102,7 +102,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   }).current
 
   const onPressLogin = useRef(() => {
-    navigation.navigate('GuestLoginCredentials')
+    navigation.navigate('GuestLoginMobileNumber')
   }).current
 
   const onSubmit = async () => {
