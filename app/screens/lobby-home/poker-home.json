@@ -70,7 +70,7 @@
         "key": "POPULAR",
         "order": 0,
         "mainTitle": "Popular Formats",
-        "subTitle": "Section 1",
+        "subTitle": "",
         "mainTitleStyle": null,
         "subTitleStyle": null,
         "sectionRedirection": {
@@ -180,7 +180,7 @@
       {
         "key": "MARKETING BANNERS",
         "order": 2,
-        "mainTitle": "Marketing Banners",
+        "mainTitle": "",
         "subTitle": "",
         "mainTitleStyle": null,
         "subTitleStyle": null,
@@ -209,7 +209,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/hdYCkBP/marketing-1.png",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -222,7 +222,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/61GbRnm/marketing-2.png",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -266,7 +266,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/1fCSs5K/fun-1.png",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -279,7 +279,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/h7d2Rhh/fun-2.png",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -290,7 +290,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/VwTzWSv/fun-3.png",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -299,24 +299,13 @@
                 "subGameType": ""
               }
             }
-          },
-          {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "buttonText": "",
-            "deeplinkParams": {
-              "redirectionType": "GAMELISTING",
-              "redirectionParams": {
-                "gameType": "FREEROLL",
-                "subGameType": "TAB1"
-              }
-            }
           }
         ]
       },
       {
-        "key": "SPECIAL",
+        "key": "NPS",
         "order": 4,
-        "mainTitle": "NPS",
+        "mainTitle": "",
         "subTitle": "",
         "mainTitleStyle": null,
         "subTitleStyle": null,
@@ -345,7 +334,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/QFcNTyZ/special.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -391,7 +380,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/pwQYc08/featured-1.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -404,7 +393,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/zNbCcwm/featured-2.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -415,7 +404,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/TbtRcPh/featured-3.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -426,7 +415,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/9YVPshn/featured-4.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -470,7 +459,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/N7n1NmV/offers-1.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -483,7 +472,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/8rNJHGv/offers-2.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -494,24 +483,13 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/hdLCgpy/offers-3.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
               "redirectionParams": {
                 "gameType": "SITGO",
                 "subGameType": ""
-              }
-            }
-          },
-          {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
-            "buttonText": "",
-            "deeplinkParams": {
-              "redirectionType": "GAMELISTING",
-              "redirectionParams": {
-                "gameType": "FREEROLL",
-                "subGameType": "TAB1"
               }
             }
           }
@@ -549,7 +527,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/sCqzkys/cat-1.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -562,7 +540,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/7yy5B37/cat-2.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -573,7 +551,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/b11m8jg/cat-3.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -584,7 +562,29 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/vxqLGVw/cat-4.webp",
+            "buttonText": "",
+            "deeplinkParams": {
+              "redirectionType": "GAMELISTING",
+              "redirectionParams": {
+                "gameType": "FREEROLL",
+                "subGameType": "TAB1"
+              }
+            }
+          },
+          {
+            "imageUri": "https://i.ibb.co/bvZVX5Z/cat-5.webp",
+            "buttonText": "",
+            "deeplinkParams": {
+              "redirectionType": "GAMELISTING",
+              "redirectionParams": {
+                "gameType": "SITGO",
+                "subGameType": ""
+              }
+            }
+          },
+          {
+            "imageUri": "https://i.ibb.co/9Zy8qpJ/cat-6.webp",
             "buttonText": "",
             "deeplinkParams": {
               "redirectionType": "GAMELISTING",
@@ -628,12 +628,12 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/BV27w2g/trusted.webp",
             "buttonText": "",
             "deeplinkParams": {
-              "redirectionType": "SCREEN",
+              "redirectionType": "",
               "redirectionParams": {
-                "redirectionUrl": "SpecialSeries",
+                "redirectionUrl": "",
                 "browserHeaderName": "",
                 "browserRedirection": "",
                 "headerColor": ""
@@ -674,7 +674,7 @@
         "buttonTextStyle": null,
         "items": [
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/5jqwsHG/facebook.webp",
             "buttonText": "Facebook",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -687,7 +687,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/4WkNVRY/instagram.webp",
             "buttonText": "Instagram",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -700,7 +700,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/xmcKfLw/youtube.webp",
             "buttonText": "Youtube",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -713,7 +713,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/GktMqGr/twitter.webp",
             "buttonText": "Twitter",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
@@ -726,7 +726,7 @@
             }
           },
           {
-            "imageUri": "https://i.ibb.co/wKc2t7q/sample-banner.png",
+            "imageUri": "https://i.ibb.co/SwkX6Ft/telegram.webp",
             "buttonText": "Telegram",
             "deeplinkParams": {
               "redirectionType": "SCREEN",
