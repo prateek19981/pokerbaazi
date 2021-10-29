@@ -120,7 +120,7 @@
     "react-native-youtube-iframe": "^2.1.2",
     "react-native-zip-archive": "^6.0.3",
     "recyclerlistview": "^3.0.5",
-    "rn-update-apk": "^4.5.1",
+    "rn-update-apk": "^5.0.0",
     "rxjs": "^6.6.3",
     "semver": "^7.3.5",
     "sfs2x-api": "^1.7.17-a",

@@ -573,7 +573,7 @@ PODS:
     - React-cxxreact (= 0.64.2)
     - React-jsi (= 0.64.2)
     - React-perflogger (= 0.64.2)
-  - rn-update-apk (4.5.1):
+  - rn-update-apk (5.0.0):
     - React-Core
   - RNAudioRecorderPlayer (3.0.12):
     - React-Core
@@ -1120,7 +1120,7 @@ SPEC CHECKSUMS:
   React-RCTVibration: 24600e3b1aaa77126989bc58b6747509a1ba14f3
   React-runtimeexecutor: a9904c6d0218fb9f8b19d6dd88607225927668f9
   ReactCommon: 149906e01aa51142707a10665185db879898e966
-  rn-update-apk: c9ed556a751a89894351f2f029387fa215ca5658
+  rn-update-apk: aae84919e4a72fc9517cf72a50c48db563c3e321
   RNAudioRecorderPlayer: 98e3c69ae4b6d940b3f35554b94bbb2413e2faf2
   RNBootSplash: a9544ba7f1a68b561e61e9efc68e2b3eec05dcef
   RNCalendarEvents: 7e65eb4a94f53c1744d1e275f7fafcfaa619f7a3
