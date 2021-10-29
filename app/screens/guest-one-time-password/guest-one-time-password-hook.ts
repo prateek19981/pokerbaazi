@@ -125,6 +125,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
           await rootStore.AuthStore.saveCredentials(creds.userKey, creds.pass)
+        } else if (flowType === FlowType.SignInOtp) {
+          await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
       } else {
