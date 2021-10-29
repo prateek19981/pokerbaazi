@@ -45,17 +45,9 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-
-  const { tinyCarousel = {} } = store.AppConfigStore
+  
   const homeConfig = LobbyHomeNewConfig.homeConfig
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
-
-  const formattedTinyCarousel = []
-  for (const key in tinyCarousel) {
-    tinyCarousel[key].map((tinyCarouselItem) => (
-      formattedTinyCarousel.push(tinyCarouselItem)
-    ))
-  }
 
   const { avatarImage } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
@@ -222,10 +214,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
       switch (section.key) {
         case "RECENTLY_PLAYED":
           return renderRecentlyPlayed()
-        case "TINY_CAROUSEL":
-          section.items = formattedTinyCarousel
-          return renderScrollSection(section)
         default:
+          if (section.itemsKey) {
+            section.items = store.AppConfigStore[section.itemsKey]
+          }
           return renderScrollSection(section)
       }
     }
