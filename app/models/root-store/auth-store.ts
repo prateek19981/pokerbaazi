@@ -422,6 +422,7 @@ const authSessionActions = (self) => ({
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
+const SECURE_STORAGE_USER_MOBILE = 'USER_MOBILE'
 const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
 
 const authUserDataActions = (self) => ({
@@ -439,6 +440,22 @@ const authUserDataActions = (self) => ({
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
   },
 
+  saveMobile: async (mobile: string) => {
+    const userMobile = {
+      mobile: mobile,
+    }
+    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)) || []
+    const credentialListToSave = [
+      userMobile,
+      ...credentialListFromStorage.filter(item => item.mobile.toLowerCase() !== mobile.toLowerCase()),
+    ]
+    await Storage.save(SECURE_STORAGE_USER_MOBILE, credentialListToSave, Device.isRelease)
+  },
+
+  getLastMobile: async (): Promise<string> => {
+    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)
+    return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].mobile : ''
+  },
   getLastUsername: async (): Promise<string> => {
     const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
