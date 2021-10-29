@@ -221,7 +221,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
             <TouchableOpacity
               hitSlop={styles.HitSlop}
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestLoginCredentials')}
+              onPress={() => navigation.navigate('GuestLoginMobileNumber')}
             >
               <Text style={styles.LoginTextOne}>Already a user?</Text>
               <Text style={styles.LoginTextTwo}>Login</Text>

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useEffect, useState } from 'react'
-import { CustomSafeAreaView, LoadProgress, ScreenHeader, SearchList } from '@components'
+import { LoadProgress, ScreenHeader, SearchList } from '@components'
 import { useStores } from '@models'
 import { CashierVerifyAccount } from '../cashier-verify-account/cashier-verify-account'
 import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
@@ -73,10 +73,11 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   }
 
   const emailIndependentDoc = [BonusReleaseDocType.AADHAR] // can be added BonusReleaseDocType in this array in case of by pass the email
+  const showStateList = !addressProof?.address?.state && (kycRemainingStep !== 4 || emailIndependentDoc.includes(releaseDocument))
 
   const getKycComponent = () => {
     const { kycType } = getKycType()
-    if (!addressProof?.address?.state) {
+    if (showStateList) {
       return (
         <SearchList
           list={states}
@@ -147,7 +148,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
         </View>
       )}
       {isLoading && <ScreenHeader title={isEditable ? 'CHANGE BANK DETAILS' : 'KYC'} />}
-      {!addressProof?.address?.state && !isLoading && <ScreenHeader title={'Select state name'} />}
+      {showStateList && !isLoading && <ScreenHeader title={'Select state name'} />}
       {isLoading && <LoadProgress visible={isLoading}/>}
       {!isLoading && getKycComponent()}
     </View>
