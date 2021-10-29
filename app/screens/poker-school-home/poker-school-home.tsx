@@ -129,7 +129,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const QuizHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Free Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
+        <HeaderSection title={'Practice Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {
             homeScreenQuizzes.map((quizzes) =>
@@ -162,7 +162,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             homeScreenCourses.map((course) => {
               return course.videoCount !== 0 &&
                   <PokerSchoolHomeCourseCard title={course.name}
-                    language={'English'}
                     thumbnailSource={course.thumbnail}
                     videoCount={course.videoCount}
                     quizCount={course.quizCount}
@@ -180,7 +179,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const FreeLessonHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Free Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
+        <HeaderSection title={'Individual Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {homeScreenFreeLessons.map((lesson) =>
             <PokerSchoolHomeFreeLessons

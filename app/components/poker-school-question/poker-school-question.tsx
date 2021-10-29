@@ -29,7 +29,20 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
   const [correctOptions, setCorrectOptions] = useState(null)
   const [isPlayLottie, setIsPlayLottie] = useState(false)
 
-  const { currentQuestion, isMultiSelect, questionNumber, totalQuestions, nextQuestion, prevQuestion, saveQuestionResponse, userRecordedAnswers, isShowSolution, quizStatus, goBackRoute } = props
+  const {
+    currentQuestion,
+    isMultiSelect,
+    questionNumber,
+    totalQuestions,
+    nextQuestion,
+    prevQuestion,
+    saveQuestionResponse,
+    userRecordedAnswers,
+    isShowSolution,
+    quizStatus,
+    goBackRoute,
+    quizSubmitting,
+  } = props
 
   useEffect(() => {
     if (currentQuestion.questionId in userRecordedAnswers) {
@@ -47,7 +60,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       setIsPlayLottie(true)
       setCorrectOptions(currentQuestion.correctOptions)
       saveQuestionResponse({
-        [currentQuestion.questionId]: userAnswers
+        [currentQuestion.questionId]: userAnswers,
       })
       return
     }
@@ -167,7 +180,8 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         style={styles.LottieView}
         source={validateOptions(option.optionId) ? CorrectAnswer : InCorrectAnswer}
         autoPlay={true}
-        loop={false} /> : <Text style={[styles.OptionNumberText, getOptionsNumberTheme(option.optionId)[0]]}>{option.optionLabel}</Text>
+        loop={false} />
+      : <Text style={[styles.OptionNumberText, getOptionsNumberTheme(option.optionId)[0]]}>{option.optionLabel}</Text>
   }
 
   const renderOptions = (options: Array<{
@@ -189,7 +203,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       <View style={styles.OptionsTextContainer}>
         <Text style={styles.OptionsText}>
           {option.optionValue}
-        </Text>
+      </Text>
       </View>
     </CardView>)
   }
@@ -210,13 +224,13 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
       </View>
       <View style={styles.ImageContainer}>
-        {currentQuestion.image ? <CustomImage style={styles.Image} source={{ uri: currentQuestion.image }} resizeMode={'contain'}/>
+        {currentQuestion.image
+          ? <CustomImage style={styles.Image} source={{ uri: currentQuestion.image }} resizeMode={'contain'} />
           : currentQuestion.videoId ? <CustomYoutubeIframe
             videoId={currentQuestion.videoId}
           /> : null}
       </View>
       <View style={styles.OptionsContainer}>
-        {/* Options */}
         {renderOptions(currentQuestion.options)}
       </View>
       {(isShowSolution && currentQuestion.solution) ? (<View style={styles.SolutionContainer}>
@@ -238,7 +252,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
           buttonStyle={[styles.Button, getButtonTheme()]}
           titleStyle={[styles.ButtonText, { color: isEmpty(userAnswers) && isEmpty(correctOptions) ? colors.palette.blue04 : colors.palette.white }]}
           onPress={submitHandler.bind(null, getButtonTitle())}
-          disabled={currentQuestion.isMandatory && isEmpty(userAnswers)}
+          disabled={(currentQuestion.isMandatory && isEmpty(userAnswers)) || quizSubmitting}
           disabledStyle={styles.ButtonDisabled}
         />
       </View>
