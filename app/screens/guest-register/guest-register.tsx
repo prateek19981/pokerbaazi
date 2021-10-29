@@ -47,7 +47,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const { isLoading, submitDetails, validationErrors } = useRegisterHook()
 
-  const { addListenForOTP } = store.OtpStore;
+  const { addListenForOTP } = store.OtpStore
   const { registerScreen } = store.AppStaticConfigStore
 
   const [mobile, setMobile] = useState('')
@@ -102,7 +102,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   }).current
 
   const onPressLogin = useRef(() => {
-    navigation.navigate('GuestLoginCredentials')
+    navigation.navigate('GuestLoginMobileNumber')
   }).current
 
   const onSubmit = async () => {

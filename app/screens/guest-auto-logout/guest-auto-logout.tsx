@@ -34,7 +34,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
       </Text>
       <View style={styles.TableTopButtons}>
         <TouchableOpacity
-          onPress={() => { navigation.navigate('GuestLoginCredentials') }}
+          onPress={() => { navigation.navigate('GuestLoginMobileNumber') }}
           activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.Button}
         >
