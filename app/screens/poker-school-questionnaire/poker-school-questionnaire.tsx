@@ -53,7 +53,6 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       })()
     }
   }, [isFocused])
-
   useEffect(() => {
     if (isShowSolution) return
     if (isFocused) {
@@ -66,7 +65,6 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       }
     }
   }, [questionnaire])
-
   const prevQuestionHandler = useCallback(() => {
     if (currentQuestionIndex === 0) {
       navigation.goBack()
@@ -74,7 +72,6 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       setCurrentQuestionIndex(prevIndex => prevIndex - 1)
     }
   }, [currentQuestionIndex])
-
   const nextQuestionHandler = useCallback(async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
       if (isShowSolution) {
@@ -84,9 +81,9 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           'componentId': quizId,
           'componentType': 'quiz',
           'progressData': {
-            'status': 'completed'
+            'status': 'completed',
           },
-          'userAnswers': userQuizzesResponses[quizId].userAnswers
+          'userAnswers': userQuizzesResponses[quizId].userAnswers,
         }
         await store.PokerSchoolStore.Quiz.postUserSchoolProgress(screenId, payload)
         await store.PokerSchoolStore.fetchUserProgress(screenId)
@@ -97,11 +94,9 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
   }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])
-
   const saveQuestionResponseHandler = useCallback((answers) => {
     store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
   }, [])
-
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolApi.noQuestionnaireAvailable`)}
@@ -115,7 +110,10 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader showBackButton = {false} containerStyle={styles.ScreenHeader} backButtonColor={colors.palette.black} barStyle={'dark-content'}/>
+      <ScreenHeader showBackButton={false}
+        containerStyle={styles.ScreenHeader}
+        backButtonColor={colors.palette.black}
+        barStyle={'dark-content'} />
       {
         isQuizSubmitted
           ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
@@ -124,30 +122,31 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       <ScrollView contentContainerStyle={styles.ContentContainer}>
         {
           isLoading
-            ? <LoadProgress visible={true}/>
+            ? <LoadProgress visible={true} />
             : totalQuestions
               ? <PokerSchoolQuestion
-                currentQuestion={questionnaire[currentQuestionIndex]}
-                questionNumber={currentQuestionIndex + 1}
-                totalQuestions={totalQuestions}
-                nextQuestion={nextQuestionHandler}
-                prevQuestion={prevQuestionHandler}
-                saveQuestionResponse={saveQuestionResponseHandler}
-                isMultiSelect = {Object.keys(questionnaire[currentQuestionIndex].correctOptions).length > 1}
-                userRecordedAnswers={userQuizzesResponses[quizId] ? userQuizzesResponses[quizId].userAnswers : {} }
-                isShowSolution={isShowSolution}
-                quizStatus={quizStatus}
-                goBackRoute = {goBackRoute}
-              />
+              currentQuestion={questionnaire[currentQuestionIndex]}
+              questionNumber={currentQuestionIndex + 1}
+              totalQuestions={totalQuestions}
+              nextQuestion={nextQuestionHandler}
+              prevQuestion={prevQuestionHandler}
+              saveQuestionResponse={saveQuestionResponseHandler}
+              isMultiSelect={Object.keys(questionnaire[currentQuestionIndex].correctOptions).length > 1}
+              userRecordedAnswers={userQuizzesResponses[quizId] ? userQuizzesResponses[quizId].userAnswers : {}}
+              isShowSolution={isShowSolution}
+              quizStatus={quizStatus}
+              goBackRoute={goBackRoute}
+              quizSubmitting={isQuizSubmitted}
+            />
               : <View style={styles.EmptyStateMessage}>
-                <Icon
-                  name={'poker-school-arrow-icon'}
-                  size={22}
-                  color={colors.palette.grey65}
-                  style={styles.BackButton}
-                  onPress={() => navigation.goBack()}/>
-                {listEmptyComponent()}
-              </View>
+              <Icon
+                name={'poker-school-arrow-icon'}
+                size={22}
+                color={colors.palette.grey65}
+                style={styles.BackButton}
+                onPress={() => navigation.goBack()} />
+              {listEmptyComponent()}
+            </View>
         }
       </ScrollView>
     </CustomSafeAreaView>

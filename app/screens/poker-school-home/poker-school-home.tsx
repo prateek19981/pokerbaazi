@@ -162,7 +162,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             homeScreenCourses.map((course) => {
               return course.videoCount !== 0 &&
                   <PokerSchoolHomeCourseCard title={course.name}
-                    language={'English'}
                     thumbnailSource={course.thumbnail}
                     videoCount={course.videoCount}
                     quizCount={course.quizCount}

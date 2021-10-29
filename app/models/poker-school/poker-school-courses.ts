@@ -82,6 +82,7 @@ export const PokerSchoolCoursesModel = types
       videoId: ''
     },
     starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
+    ratingSubmitting: false
   }))
   .actions(self => ({
     getCoursesFilters(courses) {
@@ -295,10 +296,13 @@ export const PokerSchoolCoursesModel = types
 
     postVideoRating: flow(function* (screenId: string, payload: any) {
       try {
+        self.ratingSubmitting = true
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
+        self.ratingSubmitting = false
         return true
       } catch (error) {
+        self.ratingSubmitting = false
         self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
         return false
       }

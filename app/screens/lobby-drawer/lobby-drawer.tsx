@@ -234,15 +234,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           navigation.navigate('BrowserView', {
             uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK,
             title: 'Helpdesk',
-            showHeader: false
+            showHeader: false,
           })
         }}
+        disabled={Device.isSchool}
       >
-        <View style={styles.HelpIconText}>
+        {!Device.isSchool && <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} />
           <Text style={styles.HelpText}>Helpdesk</Text>
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
-        </View>
+        </View>}
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
           {Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />}
