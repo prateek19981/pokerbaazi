@@ -43,7 +43,13 @@ const freeCarouselItems = [
   }
 ]
 
-const finalCarouselItems = Device.isFree ? freeCarouselItems : carouselItems
+const schoolCarouselItems = [
+  {
+    image: images['welcome_carousel_banner_1'],
+  }
+]
+
+const finalCarouselItems = Device.isFree ? freeCarouselItems : Device.isSchool ? schoolCarouselItems : carouselItems
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
