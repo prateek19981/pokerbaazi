@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { POT_INFO_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { POT_INFO_REQUEST } from '../sfs-connector-methods'
 
-async function processPotInfo(this:SfsConnector, params) {
+async function processPotInfo(this:RoomHandler, params) {
 
 }
 

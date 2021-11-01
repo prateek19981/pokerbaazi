@@ -1,8 +1,8 @@
 import * as SFS2X from 'sfs2x-api'
 import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function playerNotesRequest(this:SfsConnector, notes, type, room) {
+async function playerNotesRequest(this:RoomHandler, notes, type, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -10,13 +10,13 @@ async function playerNotesRequest(this:SfsConnector, notes, type, room) {
       type: type,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(PLAYER_NOTES_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(PLAYER_NOTES_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processPlayerNotes(this:SfsConnector, params) {
+async function processPlayerNotes(this:RoomHandler, params) {
 
 }
 

@@ -9,7 +9,7 @@ async function joinZoomGameRequest(this:SfsConnector, buyinAmount, room) {
       buyInAmount: buyinAmount,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(ZOOM_JOIN_GAME_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_JOIN_GAME_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

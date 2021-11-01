@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { WINNER_INFO_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { WINNER_INFO_REQUEST } from '../sfs-connector-methods'
 
-async function processWinnerInfo(this:SfsConnector, params) {
+async function processWinnerInfo(this:RoomHandler, params) {
 
 }
 

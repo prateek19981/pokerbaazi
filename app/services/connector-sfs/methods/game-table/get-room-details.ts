@@ -1,8 +1,8 @@
 import * as SFS2X from 'sfs2x-api'
 import { LOBBY_ROOM_DETAILS } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function getRoomDetails(this:SfsConnector, configId) {
+async function getRoomDetails(this:RoomHandler, configId) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -15,7 +15,7 @@ async function getRoomDetails(this:SfsConnector, configId) {
   }
 }
 
-async function processRoomDetails(this:SfsConnector, params) {
+async function processRoomDetails(this:RoomHandler, params) {
 
 }
 

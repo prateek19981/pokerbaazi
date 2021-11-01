@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { GAME_START_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { GAME_START_REQUEST } from '../sfs-connector-methods'
 
-async function processGameStartDetails(this:SfsConnector, params) {
+async function processGameStartDetails(this:RoomHandler, params) {
 
 }
 

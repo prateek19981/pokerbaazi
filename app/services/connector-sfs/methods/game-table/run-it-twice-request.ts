@@ -1,8 +1,8 @@
 import * as SFS2X from 'sfs2x-api'
 import { RIT_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function runItTwiceRequest(this:SfsConnector, isRit, room) {
+async function runItTwiceRequest(this:RoomHandler, isRit, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({

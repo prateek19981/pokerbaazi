@@ -1,21 +1,21 @@
 import * as SFS2X from 'sfs2x-api'
 import { WAITING_LIST_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function waitingListRequest(this:SfsConnector, joinWaitingList, room) {
+async function waitingListRequest(this:RoomHandler, joinWaitingList, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       joinWaitingList: joinWaitingList,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(WAITING_LIST_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(WAITING_LIST_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processWaitingListStatus(this:SfsConnector, params) {
+async function processWaitingListStatus(this:RoomHandler, params) {
 
 }
 

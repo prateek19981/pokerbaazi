@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { SHOW_HOLE_CARDS_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { SHOW_HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
 
-async function processShowHoleCards(this:SfsConnector, params) {
+async function processShowHoleCards(this:RoomHandler, params) {
 
 }
 

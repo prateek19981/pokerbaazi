@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { HOLE_CARDS_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
 
-async function processHoleCardsDetails(this:SfsConnector, params) {
+async function processHoleCardsDetails(this:RoomHandler, params) {
 
 }
 

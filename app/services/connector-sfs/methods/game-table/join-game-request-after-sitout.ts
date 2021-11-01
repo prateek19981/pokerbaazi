@@ -1,8 +1,8 @@
 import * as SFS2X from 'sfs2x-api'
 import { JOIN_GAME_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function joinGameRequestAfterSitOut(this:SfsConnector, doSitOut, sitOutType, room) {
+async function joinGameRequestAfterSitOut(this:RoomHandler, doSitOut, sitOutType, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -10,13 +10,13 @@ async function joinGameRequestAfterSitOut(this:SfsConnector, doSitOut, sitOutTyp
       sitOutType: sitOutType,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(JOIN_GAME_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(JOIN_GAME_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processJoinGameAfterSitOut(this:SfsConnector, params) {
+async function processJoinGameAfterSitOut(this:RoomHandler, params) {
 
 }
 

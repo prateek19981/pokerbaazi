@@ -1,16 +1,16 @@
 import * as SFS2X from 'sfs2x-api'
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 
-async function userProfitLossRequest(this:SfsConnector, room) {
+async function userProfitLossRequest(this:RoomHandler, room) {
   try {
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(USERS_PROFIT_LOSS_REQUEST, null, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(USERS_PROFIT_LOSS_REQUEST, null, room))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processUserProfitLoss(this:SfsConnector, params) {
+async function processUserProfitLoss(this:RoomHandler, params) {
 
 }
 

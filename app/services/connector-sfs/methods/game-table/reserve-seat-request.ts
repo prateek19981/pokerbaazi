@@ -17,7 +17,7 @@ async function reserveSeatRequest(this:RoomHandler, seatId, reserveAnySeat, rese
   }
 }
 
-async function processReserveSeat(this:SfsConnector, params) {
+async function processReserveSeat(this:RoomHandler, params) {
   console.log(params, 'params')
 }
 

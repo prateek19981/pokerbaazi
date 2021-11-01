@@ -1,7 +1,7 @@
-import { SfsConnector } from '../../connector'
-import { SEAT_INFO_REQUEST } from "../sfs-connector-methods"
+import { RoomHandler } from '../../connector'
+import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 
-async function processSeatAction(this:SfsConnector, params) {
+async function processSeatAction(this:RoomHandler, params) {
 
 }
 

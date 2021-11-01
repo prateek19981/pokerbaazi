@@ -68,7 +68,8 @@ import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
-import { SFSRoom } from "sfs2x-api"
+import { SFSRoom } from 'sfs2x-api'
+import leaveRoomRequest from './methods/game-table/leave-room-request'
 
 export class RoomHandler extends EventEmitter.EventEmitter {
   protected sfs: any
@@ -141,17 +142,6 @@ export class RoomHandler extends EventEmitter.EventEmitter {
     }
   }
 
-  dispatchEvent() {
-    console.log(this.room, this.room._name, 'RoomHandler')
-    // this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.onConnection, this)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
-    // // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
-    // // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoin)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
-  }
-
-
   onConnection() {
     console.log('Connected to room')
   }
@@ -217,7 +207,6 @@ export class RoomHandler extends EventEmitter.EventEmitter {
       console.error('Error in parseResponse method: ', err)
     }
   }
-
 }
 
 export class SfsConnector extends EventEmitter.EventEmitter {
@@ -231,6 +220,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
+  leaveRoomRequest = leaveRoomRequest
 
   _onConnection = null
   _onConnectionLost = null
@@ -239,7 +229,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   username = null
   password = null
   responses = null
-  joinedRoom = { }
+  joinedRoom = {}
 
   static sessionId = null
   // static serverAddress = {}
@@ -283,18 +273,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
     return {
       [CONSTANTS.LOBBY_DETAILS]: lobbyDetails,
       [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
-    }
-  }
-
-  parseResponse(eventName, params) {
-    try {
-      const parsedResult = JSON.parse(params.getUtfString('data'))
-      console.log('SfsConnector', params)
-      const event = this.processExtensionResponse()
-      event[eventName].call(this, parsedResult)
-      // eventObj.emit(eventName, [{ ...parsedResult }])
-    } catch (err) {
-      console.error('Error in parseResponse method: ', err)
+      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
     }
   }
 
@@ -302,23 +281,18 @@ export class SfsConnector extends EventEmitter.EventEmitter {
     console.log('Sfsconnector handle', evtParams)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
-    }
-    switch (evtParams.cmd) {
-      case CONSTANTS.ROOM_DETAILS_REQUEST:
-        this.parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_REQUEST_STATUS:
-        console.info('lobby.request_status', evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_DUMMY_REQUEST:
-        console.log('lobby.request_dummy', 'sfs', evtParams)
-        break
-
-      case CONSTANTS.LOBBY_DETAILS_REQUEST:
-        this.parseResponse(CONSTANTS.LOBBY_DETAILS, evtParams.params)
-        break
+    } else {
+      const eventName = evtParams.cmd
+      // console.info(eventName, parsedResult, 'parseResponse')
+      const autoResponseModules = this.processExtensionResponse()
+      const handlerMethod = autoResponseModules[eventName]
+      if (handlerMethod && handlerMethod.responseHandlers) {
+        for (const handler of handlerMethod.responseHandlers) {
+          if (eventName === handler.triggerAction) {
+            handler.processMethod && handler.processMethod.call(this, evtParams)
+          }
+        }
+      }
     }
   }
 
@@ -405,7 +379,6 @@ export class SfsConnector extends EventEmitter.EventEmitter {
     try {
       console.info('onRoomJoined called ', evtParams.room._name, evtParams)
       this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
-      this.joinedRoom[evtParams.room._name].dispatchEvent()
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
@@ -415,5 +388,9 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   onRoomJoinError(evtParams: any) {
     console.info('join room failure!', evtParams.errorMessage)
+  }
+
+  onUserExitRoom(evtParams: any) {
+    console.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
   }
 }

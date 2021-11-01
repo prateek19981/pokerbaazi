@@ -31,5 +31,8 @@ export const HomeZoomGamesListModel = types
       yield self.env.sfsConnector[8080].getLobbyDetails(11)
 
     }),
+    joinZoomLobby: flow(function*(zoomLobbyName) {
+      self.env.sfsConnector[8080].joinRoomRequest(zoomLobbyName)
+    })
 
   }))
