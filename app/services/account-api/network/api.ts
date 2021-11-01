@@ -109,6 +109,7 @@ import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video
 import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
 import { GetStatesList } from '../api-invokes/get-state-list'
 import { DeleteCard } from '../api-invokes/delete-card'
+import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 
 /**
  * Manages all requests to the API.
@@ -894,5 +895,9 @@ export class Api {
    */
   static async deleteCard(payload): Promise<Types.DefaultResult> {
     return new DeleteCard().invoke(payload)
+  }
+
+  static async getFinishedLeaderBoard(): Promise<Types.DefaultResult> {
+    return new GetFinishedLeaderboard().invoke()
   }
 }
