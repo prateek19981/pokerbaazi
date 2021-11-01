@@ -214,10 +214,12 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
           <View style={styles.LoginContainer}>
 
-            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressInvitedByFriend}>
+            {!Device.isSchool ? <TouchableOpacity hitSlop={styles.HitSlop}
+              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+              onPress={onPressInvitedByFriend}>
               <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
               <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> : <View/>}
 
             <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogin}>
               <Text style={styles.LoginTextOne}>{translate('auth.alreadyUser')}</Text>

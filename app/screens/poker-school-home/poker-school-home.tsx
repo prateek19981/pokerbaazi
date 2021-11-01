@@ -187,7 +187,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               thumbnailSource={lesson.thumbnail}
               title={lesson.title}
               duration={lesson.duration}
-              gameType={lesson.gameType}
+              gameType={lesson.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : lesson.gameType}
               audience={lesson.audience}
               lesson={() => onPressFreeLesson(lesson.id, homeScreenFreeLessons)}
             />,
