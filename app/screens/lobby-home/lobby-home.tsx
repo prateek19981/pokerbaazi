@@ -255,7 +255,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       </CardView>
 
       {
-        homeLobbyBanners?.length
+        Device.isFree && homeLobbyBanners?.length
           ? <View style={styles.Banners}>
             <TinyCarousel tournamentBanners={homeLobbyBanners} height={90} showPaginationDots={false} />
           </View>
