@@ -8,8 +8,8 @@ export class PostUserSendOTP implements BaseApiHandler {
    * Function to invoke POST API for User Send OTP
    */
   async invoke(payload): Promise<AuthResult> {
-    const { body, isProtected } = payload;
-    const contextUrl = isProtected ? API_PATH.USER_SEND_OTP_PROTECTED: API_PATH.USER_SEND_OTP;
+    const { body, isProtected } = payload
+    const contextUrl = isProtected ? API_PATH.USER_SEND_OTP_PROTECTED : API_PATH.USER_SEND_OTP
     const result = await ApiService.getInstance().post(`${contextUrl}`, body, {
       baseURL: config.AUTH_URL,
       extras: {

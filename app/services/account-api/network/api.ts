@@ -901,46 +901,46 @@ export class Api {
   /**
    * Post Legacy User activate send otp
    */
-   static async postLegacyUserActivateSendOTP(payload) {
+  static async postLegacyUserActivateSendOTP(payload) {
     return new PostLegacyUserActivateSendOtp().invoke(payload)
   }
 
   /**
    * Post Legacy User activate init
    */
-   static async postLegacyUserActivateInit(payload) {
+  static async postLegacyUserActivateInit(payload) {
     return new PostLegacyUserActivateInit().invoke(payload)
   }
 
   /**
    * Post Legacy User activate update
    */
-   static async postLegacyUserActivateUpdate(payload) {
+  static async postLegacyUserActivateUpdate(payload) {
     return new PostLegacyUserActivateUpdate().invoke(payload)
   }
-
 
   /**
    * Post User change password
    */
-   static async putChangePassword(payload) {
+  static async putChangePassword(payload) {
     return new PutChangePassword().invoke(payload)
   }
 
   /**
    * Post User update password
    */
-   static async postUpdatePassword(payload) {
+  static async postUpdatePassword(payload) {
     return new PostUpdatePassword().invoke(payload)
   }
 
   /**
    * Post User forget password
    */
-   static async putForgetPassword(payload) {
+  static async putForgetPassword(payload) {
     return new PutForgetPassword().invoke(payload)
-   }
-   /**
+  }
+
+  /**
     * Post User signin otp
    */
   static async postUserSigninOTP(payload) {
