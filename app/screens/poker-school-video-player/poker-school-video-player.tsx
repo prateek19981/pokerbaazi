@@ -35,8 +35,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const navigation = useNavigation()
   const rootStore = useStores()
 
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
-  const { videoStatus, currentItem, nextItem, activeList, resetCurrentItem } = rootStore.PokerSchoolStore.Courses
+  const { videoStatus, currentItem, nextItem, activeList } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const { id: currentItemId } = props.route?.params || {}
@@ -135,7 +134,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [])
 
   useEffect(() => {
-    return () => resetCurrentItem()
+    return () => rootStore.PokerSchoolStore.Courses.resetCurrentItem()
   }, [])
 
   return (
