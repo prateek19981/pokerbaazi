@@ -122,7 +122,7 @@ export const PokerSchoolCoursesModel = types
       let tempFilters = []
       freeLessons.forEach(freeLesson => {
         if (freeLesson?.gameType !== 'null') {
-          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType, type: 'gameType' })
+          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : freeLesson.gameType, type: 'gameType' })
         }
         if (freeLesson?.audience !== 'null') {
           tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })

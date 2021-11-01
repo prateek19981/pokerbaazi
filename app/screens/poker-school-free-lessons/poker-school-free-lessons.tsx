@@ -64,10 +64,11 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       />)
 
   const renderItem = ({ item }) => {
+    const audienceGameType = `${item.audience} ${'|'} ${item.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : item.gameType}`
     return (
         <PokerSchoolLessonCard source={item.thumbnail}
           lessonTitle={item.title}
-          lessonNumber={item.audience}
+          lessonNumber={audienceGameType}
           duration={item.duration} key={item.lessonId}
           onPress={() => lessonNavigationHandler(item.id, freeLessons)
           }

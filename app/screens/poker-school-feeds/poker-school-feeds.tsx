@@ -34,12 +34,14 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (isFocused) {
+      (async () => {
+        setIsLoading(true)
+        await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [isFocused])
 
   const onRefresh = async () => {
     setRefreshing(true)

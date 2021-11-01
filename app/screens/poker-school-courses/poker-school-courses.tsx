@@ -32,12 +32,14 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const { coursesFilters, filteredCourses } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (isFocused) {
+      (async () => {
+        setIsLoading(true)
+        await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [isFocused])
 
   const getDataFilter = async (selectedFilter) => {
     store.PokerSchoolStore.Courses.getFilteredCourses(selectedFilter)

@@ -35,7 +35,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
   return (
     <TouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
       <View style={styles.ImageContainer}>
-        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'cover'} />
+        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'} />
         <Icon name='play'
           size={18}
           color={colors.palette.white}
