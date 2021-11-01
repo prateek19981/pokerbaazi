@@ -152,7 +152,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     return (
       <TouchableOpacity
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        onPress={() => navigateTo(item.deeplinkParams)}
+        onPress={() => navigateTo(item)}
         style={[
           styles.SectionBanner,
           section.itemShadow && styles.SectionBannerShadow,
