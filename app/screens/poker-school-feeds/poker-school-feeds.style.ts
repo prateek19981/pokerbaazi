@@ -35,4 +35,14 @@ export const styles = StyleSheet.create({
   EmptyStateMessage: {
     flex: 1,
   } as ViewStyle,
+
+  AbsoluteLoader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1
+  } as ViewStyle,
+
 })

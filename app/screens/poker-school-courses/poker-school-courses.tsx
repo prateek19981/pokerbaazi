@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Alert, RefreshControl, ScrollView, View } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,7 +8,6 @@ import {
   GenericErrorLottie,
   LoadProgress,
   PokerSchoolCourseCard,
-  PokerSchoolPromotionalCard,
   ScreenHeader,
   StatusBar,
 } from '@components'
@@ -27,7 +26,6 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
@@ -62,6 +60,15 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     setRefreshing(false)
   }
 
+  const renderItem = ({ item }) => {
+    return item.videoCount !== 0 && <PokerSchoolCourseCard
+      source={item.thumbnail}
+      onPress={() => onPressCourseCard(item)}
+      courseTitle={item.name}
+      quizCount={item.quizCount}
+      videoCount={item.videoCount} />
+  }
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -71,28 +78,17 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      <>
-        {isLoading ? <LoadProgress visible={true} />
-          : filteredCourses.length ? <>
-            <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />
-            <ScrollView style={styles.DataContainer} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}>
-              {filteredCourses.map((item, index) => {
-                return item.videoCount !== 0 && <PokerSchoolCourseCard
-                  key={index}
-                  source={item.thumbnail}
-                  onPress={() => onPressCourseCard(item)}
-                  courseTitle={item.name}
-                  quizCount={item.quizCount}
-                  videoCount={item.videoCount} />
-              })}
-              {/* {homeScreenBanners.length */}
-              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
-            </ScrollView>
-          </> : <View style={styles.EmptyStateMessage}>
-            {listEmptyComponent()}
-          </View>
-        }
-      </>
+      {filteredCourses &&
+      <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+        : <FlatList
+          keyExtractor={(item, index) => String(index)}
+          data={filteredCourses}
+          renderItem={renderItem}
+          contentContainerStyle={styles.DataContainer}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          ListEmptyComponent={listEmptyComponent}
+        />}
     </View>
   )
 })

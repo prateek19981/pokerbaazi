@@ -319,5 +319,11 @@ export const PokerSchoolCoursesModel = types
 
     resetCurrentItem: () => {
       self.currentItem = {}
-    }
+    },
+
+    resetFreeLessons: () => {
+      self.freeLessonsFilters = []
+      self.filteredFreeLessonsData = []
+      self.freeLessons = []
+    },
   }))
