@@ -61,6 +61,7 @@ export const API_PATH = {
   RETRIEVE_WITHDRAWABLE_BREAKUP: '/user/withdrawable-breakup',
   RETRIEVE_LEADERBOARD: '/leaderboard',
   RETRIEVE_LEADERBOARD_V2: '/v2/leaderboard',
+  RETRIEVE_LEADERBOARD_HISTORY_V2: 'v2/leaderboard/history',
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
