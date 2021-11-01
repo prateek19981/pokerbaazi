@@ -24,7 +24,7 @@ export const PokerSchoolFeedsModel = types
       self.feedFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       feeds.forEach(feed => {
         if (feed?.gameType !== 'null') {
-          tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType, type: 'gameType' })
+          tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : feed.gameType, type: 'gameType' })
         }
         if (feed?.audience !== 'null') {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
