@@ -55,7 +55,6 @@ const PokerModalBuyInComponent = memo(
     const promoBalanceText = useRef<TextInput>(null)
     const promoBalanceTextErrorCase = useRef<TextInput>(null)
     const messageCode = useRef(0)
-    const { personalInformation } = store.UserStore
 
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
@@ -381,10 +380,10 @@ const PokerModalBuyInComponent = memo(
                 <View style={styles.AddCashButtonContainer}>
                   <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressAddCash} style={styles.AddCashErrorButton}>
                     <Text style={styles.AddCashButtonText}>
-                      {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                      {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </Text>
                   </TouchableOpacity>
-                  {!Device.isFree && (
+                  {Device.isFull && (
                     <TextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
                   )}
                 </View>
