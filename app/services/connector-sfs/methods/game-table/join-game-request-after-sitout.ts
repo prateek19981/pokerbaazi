@@ -22,7 +22,7 @@ async function processJoinGameAfterSitOut(this:RoomHandler, params) {
 
 export default {
   requestMethod: joinGameRequestAfterSitOut,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: JOIN_GAME_REQUEST,
     processMethod: processJoinGameAfterSitOut
   }]

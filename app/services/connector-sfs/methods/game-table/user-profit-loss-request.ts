@@ -16,7 +16,7 @@ async function processUserProfitLoss(this:RoomHandler, params) {
 
 export default {
   requestMethod: userProfitLossRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: USERS_PROFIT_LOSS_REQUEST,
     processMethod: processUserProfitLoss
   }]

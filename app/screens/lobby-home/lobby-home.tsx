@@ -75,10 +75,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     onTap: {
       type: 'navigation',
       screen: 'HomeZoomGames',
+      redirectionType: 'SCREEN',
+      redirectionParams: {
+        redirectionUrl: "HomeZoomGames"
+      },
       params: {
       },
     },
-  },]
+  }]
+
   const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
   const tinyCarouselData = Object.keys(tinyCarousel || { })
 

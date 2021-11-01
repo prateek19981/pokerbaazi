@@ -202,10 +202,8 @@ const authSessionActions = (self) => ({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
-              console.log('yha tak aaya==')
 
               const sfsConnector = self.env.getSfsConnector(8080)
-              console.log('yha tak aaya')
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')

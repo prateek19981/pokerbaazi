@@ -21,7 +21,7 @@ async function processTopUpLoad(this:RoomHandler, params) {
 
 export default {
   requestMethod: topUpLoadRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: TOPUP_LOAD_REQUEST,
     processMethod: processTopUpLoad
   }]

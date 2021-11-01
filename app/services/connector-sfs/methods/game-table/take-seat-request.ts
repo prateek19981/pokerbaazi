@@ -22,7 +22,7 @@ async function processTakeSeat(this:RoomHandler, params) {
 
 export default {
   requestMethod: takeSeatRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: TAKE_SEAT_REQUEST,
     processMethod: processTakeSeat
   }]

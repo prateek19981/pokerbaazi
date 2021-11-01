@@ -21,7 +21,7 @@ async function processWaitingListStatus(this:RoomHandler, params) {
 
 export default {
   requestMethod: waitingListRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: WAITING_LIST_REQUEST,
     processMethod: processWaitingListStatus
   }]

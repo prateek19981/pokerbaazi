@@ -22,7 +22,7 @@ async function processSitOut(this:RoomHandler, params) {
 
 export default {
   requestMethod: sitOutRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: SITOUT_REQUEST,
     processMethod: processSitOut
   }]

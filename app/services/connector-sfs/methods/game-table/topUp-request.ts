@@ -21,7 +21,7 @@ async function processTopUp(this:SfsConnector, params) {
 
 export default {
   requestMethod: topUpRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: TOPUP_REQUEST,
     processMethod: processTopUp
   }]

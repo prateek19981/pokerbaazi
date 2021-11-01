@@ -21,7 +21,7 @@ async function processSmiley(this:RoomHandler, params) {
 
 export default {
   requestMethod: smileyRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: SMILY_REQUEST,
     processMethod: processSmiley
   }]

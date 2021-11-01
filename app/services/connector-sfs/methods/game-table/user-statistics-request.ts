@@ -16,7 +16,7 @@ async function processUserStatistics(this:SfsConnector, params) {
 
 export default {
   requestMethod: userStatisticsRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: USER_STATISTICS_REQUEST,
     processMethod: processUserStatistics
   }]

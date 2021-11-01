@@ -16,7 +16,7 @@ async function processLeaveSeat(this:RoomHandler, params) {
 
 export default {
   requestMethod: leaveSeatRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: LEAVE_SEAT_REQUEST,
     processMethod: processLeaveSeat
   }]

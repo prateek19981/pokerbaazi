@@ -6,7 +6,7 @@ async function processGameReady(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: GAME_READY_REQUEST,
     processMethod: processGameReady
   }]

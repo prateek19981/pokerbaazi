@@ -22,7 +22,7 @@ async function processPlayerNotes(this:RoomHandler, params) {
 
 export default {
   requestMethod: playerNotesRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: PLAYER_NOTES_REQUEST,
     processMethod: processPlayerNotes
   }]

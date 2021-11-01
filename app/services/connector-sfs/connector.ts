@@ -190,7 +190,7 @@ export class RoomHandler extends EventEmitter.EventEmitter {
   handleExtensionResponse(evtParams: any) {
     console.log('RoomHandlerExtens', evtParams, this.room._name)
     try {
-      const parsedResult = JSON.parse(evtParams.getUtfString('data'))
+      const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd
       // console.info(eventName, parsedResult, 'parseResponse')
       const autoResponseModules = this.processExtensionResponse()
@@ -250,7 +250,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
       host: '3.7.76.141',
       port: this.address,
       zone: 'PokerGame',
-      debug: true,
+      // debug: true,
     }
     // Create SmartFox client instance
     this.sfs = new SFS2X.SmartFox(config)
@@ -271,17 +271,18 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS]: lobbyDetails,
+      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
     }
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('Sfsconnector handle', evtParams)
+    console.log('Sfsconnector handle', evtParams.cmd)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {
+      const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd
       // console.info(eventName, parsedResult, 'parseResponse')
       const autoResponseModules = this.processExtensionResponse()
@@ -289,7 +290,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
       if (handlerMethod && handlerMethod.responseHandlers) {
         for (const handler of handlerMethod.responseHandlers) {
           if (eventName === handler.triggerAction) {
-            handler.processMethod && handler.processMethod.call(this, evtParams)
+            handler.processMethod && handler.processMethod.call(this, parsedResult)
           }
         }
       }

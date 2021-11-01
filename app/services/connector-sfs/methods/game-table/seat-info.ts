@@ -6,7 +6,7 @@ async function processSeatInfo(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: SEAT_INFO_REQUEST,
     processMethod: processSeatInfo
   }]

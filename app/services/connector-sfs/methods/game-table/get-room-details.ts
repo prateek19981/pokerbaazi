@@ -21,7 +21,7 @@ async function processRoomDetails(this:RoomHandler, params) {
 
 export default {
   requestMethod: getRoomDetails,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: LOBBY_ROOM_DETAILS,
     processMethod: processRoomDetails
   }]

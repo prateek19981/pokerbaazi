@@ -6,7 +6,7 @@ async function processUserTurn(this:SfsConnector, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: USER_TURN_REQUEST,
     processMethod: processUserTurn
   }]

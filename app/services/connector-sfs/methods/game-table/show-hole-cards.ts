@@ -6,7 +6,7 @@ async function processShowHoleCards(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: SHOW_HOLE_CARDS_REQUEST,
     processMethod: processShowHoleCards
   }]

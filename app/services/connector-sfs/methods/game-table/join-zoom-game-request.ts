@@ -21,7 +21,7 @@ async function processJoinZoomGame(this:SfsConnector, params) {
 
 export default {
   requestMethod: joinZoomGameRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: ZOOM_JOIN_GAME_REQUEST,
     processMethod: processJoinZoomGame
   }]

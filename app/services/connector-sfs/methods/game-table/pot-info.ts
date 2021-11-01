@@ -6,7 +6,7 @@ async function processPotInfo(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: POT_INFO_REQUEST,
     processMethod: processPotInfo
   }]

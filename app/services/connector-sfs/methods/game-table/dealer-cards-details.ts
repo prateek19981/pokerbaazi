@@ -6,7 +6,7 @@ async function processDealerCardsDetails(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: DEALER_CARDS_REQUEST,
     processMethod: processDealerCardsDetails
   }]

@@ -23,7 +23,7 @@ async function processReserveSeat(this:RoomHandler, params) {
 
 export default {
   requestMethod: reserveSeatRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: RESERVE_SEAT_REQUEST,
     processMethod: processReserveSeat
   }]

@@ -21,7 +21,7 @@ async function processChat(this:RoomHandler, params) {
 
 export default {
   requestMethod: chatRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: CHATING_REQUEST,
     processMethod: processChat
   }]

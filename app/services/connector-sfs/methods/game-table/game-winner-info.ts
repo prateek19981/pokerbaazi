@@ -6,7 +6,7 @@ async function processWinnerInfo(this:RoomHandler, params) {
 }
 
 export default {
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: WINNER_INFO_REQUEST,
     processMethod: processWinnerInfo
   }]

@@ -21,7 +21,7 @@ async function processAutoPostBB(this:RoomHandler, params) {
 
 export default {
   requestMethod: autoPostBBRStateRequest,
-  responseHandler: [{
+  responseHandlers: [{
     triggerAction: AUTO_POST_BB_REQUEST,
     processMethod: processAutoPostBB
   }]
