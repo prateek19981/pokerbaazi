@@ -125,7 +125,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
 
           <View style={styles.TitleContainer}>
-            <CustomImage source={images['image_register_wallet']} style={styles.TitleImage}/>
+            <CustomImage source={images[Device.isSchool ? 'image_register_learn' : 'image_register_wallet']} style={styles.TitleImage}/>
             <View style={styles.TitleTextContainer}>
               <Text style={styles.TitleText}>{registerScreen.title}</Text>
               <Text style={styles.SubTitleText}>{registerScreen.subTitle}</Text>
