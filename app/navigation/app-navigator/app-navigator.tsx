@@ -138,7 +138,7 @@ const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
-const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
+const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
   const shineAnim1 = useRef(new Animated.Value(-16))
 
@@ -228,7 +228,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyTabs.Screen name='Home' component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      { !Device.isRelease && (
+      { !Device.isProd && (
         <LobbyTabs.Screen name='New Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'New Home')} />
       )}
       { store.AppStaticConfigStore.rewardsEnabled ? (
