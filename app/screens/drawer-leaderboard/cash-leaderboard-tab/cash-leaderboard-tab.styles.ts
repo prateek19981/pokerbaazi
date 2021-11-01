@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -115,5 +115,54 @@ export const styles = StyleSheet.create({
 
   Date: {
     fontSize: 11
-  }
+  },
+
+  CompleteBoardContainer: {
+    height: 55,
+    marginTop: 15,
+    backgroundColor: colors.palette.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 30,
+  } as ViewStyle,
+
+  CashIcon: {
+    height: 17,
+    width: 17,
+    marginRight: 4
+  } as ImageStyle,
+
+  TextContainer: {
+    flex: 1,
+    marginLeft: 10
+  } as ViewStyle,
+
+  LinkText: {
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: colors.palette.blue67,
+    textAlign: 'center',
+  } as TextStyle,
+
+  AmountWrapper: {
+    height: 25,
+    backgroundColor: colors.palette.yellowFD5,
+    paddingHorizontal: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 13,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TitleText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.greyD4D,
+  } as TextStyle,
+
+  DescriptionText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey70,
+  } as TextStyle,
 })

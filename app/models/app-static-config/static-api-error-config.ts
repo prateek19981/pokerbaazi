@@ -1,302 +1,359 @@
 export const apiErrorMessages = {
-  "422028": {
-    "fallbackMessage": "The amount must be at least AMOUNT"
+  '422028': {
+    'fallbackMessage': 'The amount must be at least AMOUNT',
   },
-  "422104": {
-    "fallbackMessage": "Resident of STATE_NAME are restricted to make deposits"
+  '422104': {
+    'fallbackMessage': 'Resident of STATE_NAME are restricted to make deposits',
   },
-  "422007": {
-    "fallbackMessage": "Your deposit amount per transaction has exceeded"
-  },
-  "422001": {
-    "fallbackMessage": "Mobile Number already exists."
+  '422007': {
+    'fallbackMessage': 'Your deposit amount per transaction has exceeded',
   },
   "422008": {
     "fallbackMessage": "Your daily deposit limit has exceeded"
   },
-  "422009": {
-    "fallbackMessage": "Your daily deposit count has exceeded"
+  '422009': {
+    'fallbackMessage': 'Your daily deposit count has exceeded',
   },
-  "422010": {
-    "fallbackMessage": "Your weekly deposit limit has exceeded"
+  '422010': {
+    'fallbackMessage': 'Your weekly deposit limit has exceeded',
   },
-  "422011": {
-    "fallbackMessage": "Your weekly deposit count has exceeded"
+  '422011': {
+    'fallbackMessage': 'Your weekly deposit count has exceeded',
   },
-  "422012": {
-    "fallbackMessage": "Your monthly deposit limit has exceeded"
+  '422012': {
+    'fallbackMessage': 'Your monthly deposit limit has exceeded',
   },
-  "422013": {
-    "fallbackMessage": "Your monthly deposit count has exceeded"
+  '422013': {
+    'fallbackMessage': 'Your monthly deposit count has exceeded',
   },
-  "422029": {
-    "fallbackMessage": "Invalid deposit code",
-    "codeAlreadyRedeemed": "This deposit code has already been redeemed",
-    "youAlreadyHaveTicketToTheTournamentSAssociatedWithThisCode": "You already have ticket to the tournament(s) associated with this code",
-    "codeIsValidForANewRegistrationsOnly": "Code can be redeemed only on your first transaction",
-    "codeCanBeRedeemedOnlyOnFirstTransaction": "Code can be redeemed only on your first transaction",
-    "codeIsValidForASpecificPartnerOnly": "Code is valid for a specific partner only",
-    "codeExpired": "Offer Code has been expired",
-    "promoNotYetStarted": "Offer Code not started yet",
-    "depositCodeAlreadyUsedMaximumAllowedTimes": "Deposit code already used maximum allowed times"
+  '422029': {
+    'fallbackMessage': 'Invalid deposit code',
+    'codeAlreadyRedeemed': 'This deposit code has already been redeemed',
+    'youAlreadyHaveTicketToTheTournamentSAssociatedWithThisCode': 'You already have ticket to the tournament(s) associated with this code',
+    'codeIsValidForANewRegistrationsOnly': 'Code can be redeemed only on your first transaction',
+    'codeCanBeRedeemedOnlyOnFirstTransaction': 'Code can be redeemed only on your first transaction',
+    'codeIsValidForASpecificPartnerOnly': 'Code is valid for a specific partner only',
+    'codeExpired': 'Offer Code has been expired',
+    'promoNotYetStarted': 'Offer Code not started yet',
+    'depositCodeAlreadyUsedMaximumAllowedTimes': 'Deposit code already used maximum allowed times',
   },
-  "422099": {
-    "fallbackMessage": "Invalid card details"
+  '422099': {
+    'fallbackMessage': 'Invalid card details',
   },
-  "422039": {
-    "fallbackMessage": "Invalid payment method"
+  '422039': {
+    'fallbackMessage': 'Invalid payment method',
   },
-  "422038": {
-    "fallbackMessage": "Unable to validate payment gateway. Please try again or contact support"
+  '422038': {
+    'fallbackMessage': 'Unable to validate payment gateway. Please try again or contact support',
   },
-  "422041": {
-    "fallbackMessage": "Invalid UPI ID"
+  '422041': {
+    'fallbackMessage': 'Invalid UPI ID',
   },
-  "422062": {
-    "fallbackMessage": "Unable to save payment details"
+  '422062': {
+    'fallbackMessage': 'Unable to save payment details',
   },
-  "422044": {
-    "fallbackMessage": "Expiry year should be of 4 digits"
+  '422044': {
+    'fallbackMessage': 'Expiry year should be of 4 digits',
   },
-  "422060": {
-    "fallbackMessage": "Failed to create order"
+  '422060': {
+    'fallbackMessage': 'Failed to create order',
   },
-  "422073": {
-    "fallbackMessage": "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
+  '422073': {
+    'fallbackMessage': 'oh-oh. You\'ve exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later.',
   },
-  "422074": {
-    "fallbackMessage": "oh-oh. Looks like there's no user by that name."
+  '422074': {
+    'fallbackMessage': 'oh-oh. Looks like there\'s no user by that name.',
   },
-  "422076": {
-    "fallbackMessage": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+  '422076': {
+    'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
   },
-  "422070": {
-    "fallbackMessage": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point.",
-    "documentNumberAlreadyExists": "oh-oh. Looks like the uploaded document number already exist. Try again.",
-    "nameCheckedFailed": "oh-oh. your name didn't match with our record, Try again or reach out to us at support@pokerbaazi.com",
-    "userIsMinor": "oh-oh. Looks like you are under age. Try again or reach out to us at support@pokerbaazi.com",
-    "belongingToBannedState": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
+  '422077': {
+    'fallbackMessage': 'Bank Account Number Validation',
   },
-  "422079": {
-    "fallbackMessage": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
+  '422078': {
+    'fallbackMessage': 'Bank IFSC code Validation',
   },
-  "422087": {
-    "fallbackMessage": "oh-oh. Looks like we are unable to find your domicile state."
+  '422070': {
+    'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
+    'documentNumberAlreadyExists': 'oh-oh. Looks like the uploaded document number already exist. Try again.',
+    'nameCheckedFailed': 'oh-oh. your name didn\'t match with our record, Try again or reach out to us at support@pokerbaazi.com',
+    'userIsMinor': 'oh-oh. Looks like you are under age. Try again or reach out to us at support@pokerbaazi.com',
+    'belongingToBannedState': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
   },
-  "422100": {
-    "fallbackMessage": "Relax, You've already completed your KYC."
+  '422079': {
+    'fallbackMessage': 'oh-oh. You\'ve exceeded the maximum limit of attempts to verify bank details.',
   },
-  "422101": {
-    "fallbackMessage": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
+  '422087': {
+    'fallbackMessage': 'oh-oh. Looks like we are unable to find your domicile state.',
   },
-  "422117": {
-    "fallbackMessage": "Relax, You've already submitted your address proof for KYC approval."
+  '422100': {
+    'fallbackMessage': 'Relax, You\'ve already completed your KYC.',
   },
-  "422118": {
-    "fallbackMessage": "Relax, You've already submitted your PAN for KYC approval."
+  '422101': {
+    'fallbackMessage': 'oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com',
   },
-  "422119": {
-    "fallbackMessage": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
+  '422117': {
+    'fallbackMessage': 'Relax, You\'ve already submitted your address proof for KYC approval.',
   },
-  "422120": {
-    "fallbackMessage": "Relax, You've already submitted your bank account details for KYC approval."
+  '422118': {
+    'fallbackMessage': 'Relax, You\'ve already submitted your PAN for KYC approval.',
   },
-  "422124": {
-    "fallbackMessage": "Your otp has been expired. Please try again after some time"
+  '422119': {
+    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com',
   },
-  "422123": {
-    "fallbackMessage": "Maximum limit of verification is exceeded. Please try again after some time"
+  '422120': {
+    'fallbackMessage': 'Relax, You\'ve already submitted your bank account details for KYC approval.',
   },
-  "422075": {
-    "fallbackMessage": "Something went wrong. Please try again",
-    "frontFileDocsNotExistsOnBucket": "Unable to upload doc. Please try again after some time",
-    "backFileDocsNotExistsOnBucket": "Unable to upload doc. Please try again after some time",
-    "uploadedDocumentImageNotFound": "Unable to upload doc. Please try again after some time",
-    "yourAddressIsAlreadyVerified": "Relax, You've already submitted your address proof for KYC approval",
-    "yourPanCardIsAlreadyVerified": "Relax, You've already submitted your PAN for KYC approval."
+  '422124': {
+    'fallbackMessage': 'Your otp has been expired. Please try again after some time',
   },
-  "422002": {
-    "fallbackMessage": "Something went wrong. Please try again",
-    "yourEmailIsNotVerified": "Your Email is not verified. Please verify your email",
-    "completeOtherKycStepsToVerifyBank": "Oh-oh, You need to complete other KYC steps to verify bank",
-    "documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain": "Oh-oh, Please select a valid document type and try again",
-    "invalidEmail": "Your given email is invalid",
+  '422123': {
+    'fallbackMessage': 'Maximum limit of verification is exceeded. Please try again after some time',
   },
-  "422081": {
-    "fallbackMessage": "Maximum duration allowed is 3 months",
+  '422075': {
+    'fallbackMessage': 'Something went wrong. Please try again',
+    'frontFileDocsNotExistsOnBucket': 'Unable to upload doc. Please try again after some time',
+    'backFileDocsNotExistsOnBucket': 'Unable to upload doc. Please try again after some time',
+    'uploadedDocumentImageNotFound': 'Unable to upload doc. Please try again after some time',
+    'yourAddressIsAlreadyVerified': 'Relax, You\'ve already submitted your address proof for KYC approval',
+    'yourPanCardIsAlreadyVerified': 'Relax, You\'ve already submitted your PAN for KYC approval.',
   },
-  "422063": {
-    "fallbackMessage": "Date must be greater than today",
+  '422002': {
+    'fallbackMessage': 'Something went wrong. Please try again',
+    'yourEmailIsNotVerified': 'Your Email is not verified. Please verify your email',
+    'completeOtherKycStepsToVerifyBank': 'Oh-oh, You need to complete other KYC steps to verify bank',
+    'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
+    'invalidEmail': 'Your given email is invalid',
   },
-  "422026": {
-    "fallbackMessage": "You are already at your maximum limit",
+  '422081': {
+    'fallbackMessage': 'Maximum duration allowed is 3 months',
   },
-  "422045": {
-    "fallbackMessage": "Bank account details not found",
+  '422063': {
+    'fallbackMessage': 'Date must be greater than today',
   },
-  "422053": {
-    "fallbackMessage": "We are currently facing some issues. Please try after some time",
+  '422026': {
+    'fallbackMessage': 'You are already at your maximum limit',
   },
-  "422046": {
-    "fallbackMessage": "The amount must be at least 100",
-    "theAmountMayNotBeGreaterThan999999": "The amount may not be greater than 999999"
+  '422045': {
+    'fallbackMessage': 'Bank account details not found',
   },
-  "422050": {
-    "fallbackMessage": "Insufficient Balance",
+  '422053': {
+    'fallbackMessage': 'We are currently facing some issues. Please try after some time',
   },
-  "422047": {
-    "fallbackMessage": "KYC not completed",
+  '422046': {
+    'fallbackMessage': 'The amount must be at least 100',
+    'theAmountMayNotBeGreaterThan999999': 'The amount may not be greater than 999999',
   },
-  "422052": {
-    "fallbackMessage": "One time successful deposit is required before withdrawal",
+  '422050': {
+    'fallbackMessage': 'Insufficient Balance',
   },
-  "422006": {
-    "fallbackMessage": "You may have requested OTP too many times. Please try again after sometime",
-    "youHaveEnteredWrongOtpForEmail": "You have entered wrong otp",
-    "thisOTPHasBeenExpired": "This OTP has been Expired.",
-    "maximumLimitOfVerificationIsExceeded": "Maximum limit of verification is exceeded",
-    "otpValidationError": "Otp Validation Error."
+  '422047': {
+    'fallbackMessage': 'KYC not completed',
   },
-  "422068": {
-    "fallbackMessage": "Unable to verify your document. Please try again",
-    "partialMatchFoundWaitForOurResponse": "Partial match found. Wait for our response"
+  '422052': {
+    'fallbackMessage': 'One time successful deposit is required before withdrawal',
   },
-  "422069": {
-    "fallbackMessage": "Oh-oh. Please select valid document type",
+  '422006': {
+    'fallbackMessage': 'You may have requested OTP too many times. Please try again after sometime',
+    'youHaveEnteredWrongOtpForEmail': 'You have entered wrong otp',
+    'thisOTPHasBeenExpired': 'This OTP has been Expired.',
+    'maximumLimitOfVerificationIsExceeded': 'Maximum limit of verification is exceeded',
+    'otpValidationError': 'Otp Validation Error.',
   },
-  "422071": {
-    "fallbackMessage": "Oh-oh. Please select valid document type.",
+  '422068': {
+    'fallbackMessage': 'Unable to verify your document. Please try again',
+    'partialMatchFoundWaitForOurResponse': 'Partial match found. Wait for our response',
   },
-  "422072": {
-    "fallbackMessage": "Unable to upload front image of document. Please try again",
+  '422069': {
+    'fallbackMessage': 'Oh-oh. Please select valid document type',
   },
-  "422122": {
-    "fallbackMessage": "Unable to upload back image of document. Please try again",
+  '422071': {
+    'fallbackMessage': 'Oh-oh. Please select valid document type.',
   },
-  "422121": {
-    "fallbackMessage": "Invalid bank name!",
+  '422072': {
+    'fallbackMessage': 'Unable to upload front image of document. Please try again',
   },
-  "422025": {
-    "fallbackMessage": 'Either you are in cooldown period or Your request is already pending.',
+  '422122': {
+    'fallbackMessage': 'Unable to upload back image of document. Please try again',
   },
-  "422021": {
-    "fallbackMessage": 'Provided values is greater or equal than current values',
+  '422121': {
+    'fallbackMessage': 'Invalid bank name!',
   },
-  "422135": {
-    "fallbackMessage": 'Oh-oh! Insufficient Diamond Balance',
+  '422025': {
+    'fallbackMessage': 'Either you are in cooldown period or Your request is already pending.',
   },
-  "422136": {
-    "fallbackMessage": 'Powerups exhausted for current week.',
+  '422021': {
+    'fallbackMessage': 'Provided values is greater or equal than current values',
   },
-  "422133": {
-    "fallbackMessage": 'Nothing to Update.',
+  '422135': {
+    'fallbackMessage': 'Oh-oh! Insufficient Diamond Balance',
+  },
+  '422136': {
+    'fallbackMessage': 'Powerups exhausted for current week.',
+  },
+  '422133': {
+    'fallbackMessage': 'Nothing to Update.',
   },
   '422127': {
-    "fallbackMessage": 'Invalid Gift Card',
-    "codeIsNotAGiftVoucher": "Code is not a gift voucher",
-    "giftVoucherAlreadyUsedMaximumAllowedTimes": "Gift voucher already used maximum allowed times",
-    "youAlreadyHaveTicketToTheTournamentSAssociatedWithThisVoucher": "You already have ticket to the tournament(s) associated with this voucher",
-    "giftVoucherAssociatedWithThisCampaignIsAlreadyRedeemed": "Gift voucher associated with this campaign is already redeemed",
-    "giftCardCanRedeemedByNewUsersOnly": "Gift card can redeemed by new users only",
-    'giftCardCanBeRedeemedAfterMakingMinimum1SuccessfulDeposit': "Gift card can be redeemed after making minimum 1 successful deposit",
-    "alreadyRedeemed": "Gift voucher is already redeemed",
-    "promoCampaignExpired": "Campaign associated with this gift card is Expired"
+    'fallbackMessage': 'Invalid Gift Card',
+    'codeIsNotAGiftVoucher': 'Code is not a gift voucher',
+    'giftVoucherAlreadyUsedMaximumAllowedTimes': 'Gift voucher already used maximum allowed times',
+    'youAlreadyHaveTicketToTheTournamentSAssociatedWithThisVoucher': 'You already have ticket to the tournament(s) associated with this voucher',
+    'giftVoucherAssociatedWithThisCampaignIsAlreadyRedeemed': 'Gift voucher associated with this campaign is already redeemed',
+    'giftCardCanRedeemedByNewUsersOnly': 'Gift card can redeemed by new users only',
+    'giftCardCanBeRedeemedAfterMakingMinimum1SuccessfulDeposit': 'Gift card can be redeemed after making minimum 1 successful deposit',
+    'alreadyRedeemed': 'Gift voucher is already redeemed',
+    'promoCampaignExpired': 'Campaign associated with this gift card is Expired',
   },
   '500000': {
-    "fallbackMessage": 'Something went wrong. Please try again',
+    'fallbackMessage': 'Something went wrong. Please try again',
   },
   '500002': {
-    "fallbackMessage": 'Something went wrong. Please try again',
+    'fallbackMessage': 'Something went wrong. Please try again',
   },
   '422180': {
-    "fallbackMessage": 'Unable to verify document! Please check that the document ID entered matches with the uploaded document',
+    'fallbackMessage': 'Unable to verify document! Please check that the document ID entered matches with the uploaded document',
   },
-  "defaultErrorMessages": {
-    "fallbackMessage": "Something went wrong. Please try again",
-    "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
-    "depositCashFailed": "Unable to add funds. Please try again or contact support",
-    "getPaymentStoreDataFailed": "Unable to fetch payment details. Please try again or contact support",
-    "fetchPaymentStatusFailed": "Unable to fetch payment status. Please try again or contact support",
-    "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
-    "practiceChipsClaimFailed": "Unable to claim your practice chips. Please try again",
-    "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
-    "getKycRemainingStepsFailed": "Unable to fetch KYC status. Please try again or contact support",
-    "getKycUrlFailed": "Failed to initiate your KYC request. Please try again or contact support",
-    "emailVerificationFailed": "We could not verify your email address. Please try again or contact support",
-    "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",
-    "updateAccountDetailsFailed": "We could not update your details. Please try again or contact support",
-    "updateDocDetailsFailed": "Unable to update PAN details. Please try again or contact support",
-    "updateKycDetailsFailed": "Unable to process KYC. Please try again later",
-    "userCoinEnquiryFailed": "Unable to fetch details. Please try again later",
-    "getInitiateKycFailed": "Unable to initiate KYC. Please try again or contact support",
-    "getBaaziRewardsFailed": "Unable to fetch rewards. Please try again or contact support",
-    "getBalanceDetailFailed": "Unable to fetch balance. Please try again or contact support",
-    "getDashboardDataFailed": "",
-    "getTableHistoryFailed": "Unable to fetch your game sessions. Please try again or contact support",
-    "getHandHistoryFailed": "Unable to fetch hand history. Please try again or contact support",
-    "getHandHistoryDetailFailed": "Unable to fetch hand history details. Please try again or contact support",
-    "getLockedAmountDetailsFailed": "Unable to fetch locked amount balance. Please try again or contact support",
-    "getWithDrawableBalanceFailed": "Unable to fetch withdrawable  balance. Please try again or contact support",
-    "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support",
-    "activatePowerUpFailed": "",
-    "getStoreDetailsFailed": "Unable to fetch details. Please try again or contact support",
-    "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
-    "getPokerInsuranceFailed": "Unable to poker insurance details. Please try again or contact support",
-    "getPromoCodesFailed": "Failed to refresh all offers.",
-    "getPokerBreakDataFailed": "",
-    "selfExclusionFailed": "Self exclusion failed",
-    "getTableLimitDataFailed": "Unable to fetch limits",
-    "getDepositLimitDataFailed": "",
-    "postDepositLimitDataFailed": "We could not update your deposit limits. Please try again or contact support",
-    "getStaticDataFailed": "",
-    "getTicketOffersFailed": "",
-    "getWalletTransactionFailed": "Unable to fetch data. Please try again or contact support",
-    "revertWalletTransactionFailed": "There is no pending withdrawal with this reference no",
-    "getLeaderboardFailed": "Unable to fetch leaderboards",
-    "getReferralCodeFailed": "Unable to fetch data",
-    "getReferralTransactionFailed": "Unable to fetch data",
-    "getReferralListFailed": "Unable to fetch data",
-    "withdrawMoneyFailed": "Your withdrawal request failed. Please try again or contact support",
-    "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",
-    "changePasswordStatusFailed": "Unable to get your password status",
-    "userNotificationsFailed": "There was an error in fetching notifications. Please try again or contact support",
-    "userTicketFailed": "Unable to fetch data. Please try again or contact support",
-    "winnerListFailed": "Unable to fetch data",
-    "winnerDataFailed": "",
-    "getMyCareerStatsFailed": "Unable to fetch your career statistics",
-    "getTwoStepStatusFailed": "Unable to fetch details. Please try again or contact support",
-    "updateTwoStepVerificationStatusFailed": "We could not update your 2FA status. Please try again or contact support",
-    "requestOtpFailed": "There was an error in sending OTP. Please try again or contact support",
-    "getDetailsFailed": "Failed to fetch details. Please try again",
-    "putResponsibleGamingDataFailed": 'We are unable to process your request at this time. Please try again later.',
-    "postRedeemGiftCardFailed": 'Unable to fetch gift card details. Please try again',
-    "getMyRewardsStoreCategoriesFailed": 'Fail to fetch store category',
-    "postRewardClaimDetailsFailed": 'Fail to claim reward. Please try again',
-    "getMyRewardStatusBenefitDataFailed": 'Fail to fetch status and benefits data',
-    "getMyRewardsHistoryCategoriesFailed": 'Unable to fetch details. Please try again or contact support',
-    "getMyRewardExclusiveBenefitsFailed": 'Fail to fetch exclusive benefits',
-    "postActivatePowerUpsFailed": 'Fail to activate powerups. Please try again',
-    "getMyRewardsAddressFailed": 'Fail to fetch user address',
-    "deleteMyRewardAddressFailed": 'Fail to delete address. Please try again',
-    "putMyRewardAddressFailed": 'Fail to update address',
-    "postMyRewardAddressFailed": 'Fail to Add address.Please try again',
-    "getMyRewardsProductDetailsFailed": 'Fail to fetch product details. Please try again',
-    "getUserProgressFailed": "Failed to fetch old progress. Please try again later",
-    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
-    "getPokerSchoolChapterFailed": "Failed to fetch details. Please try again",
-    "getPokerSchoolFreeQuizzesFailed": "Failed to fetch details. Please try again",
-    "getSchoolHomeScreenFailed": "Failed to fetch details. Please try again",
-    "getSchoolFeedDetailsFailed": "Failed to fetch details. Please try again",
-    "getSchoolCoursesFailed": "Failed to fetch details. Please try again",
-    "getSchoolCourseDetailsFailed": "Failed to fetch details. Please try again",
-    "getSchoolFreeLessonsFailed": "Failed to fetch details. Please try again",
-    "getSchoolChapterDetailsFailed": "Failed to fetch details. Please try again",
-    "postUserSchoolProgressFailed": "Unable to submit your responses. Please try gain or contact support",
-    "getMyRewardsStoreProductsFailed": "Unable to fetch details. Please try again or contact support",
-    "getMyRewardsHistoryTransactionsFailed": "Unable to fetch details. Please try again or contact support",
-    "getVideoRatingFailed": "Unable to fetch details. Please try again or contact support",
-    "postVideoRatingFailed": "Failed to update ratings. Please try again",
-    "getStatesListFailed": "Failed to fetch details. Please try again",
-    "deleteCardFailed": "Failed to remove card. Please try again",
-  }
+  '0': { 'fallbackMessage': 'Network Error. Please try again' },
+  '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
+  '100': { 'fallbackMessage': 'Two factor authentication required' },
+  '101':
+    {
+      'fallbackMessage': 'Please enter a valid OTP',
+      'UserMfaFailed': 'User MFA Failed'
+    },
+  '102': {
+    'fallbackMessage': 'There was an error in sending OTP. Please try again or contact support',
+    'userNotFound': 'User not found.',
+  },
+  '103': { 'fallbackMessage': 'Session expired. Please login again' },
+  '120': { 'fallbackMessage': 'We could not find any details for this account. Please try again' },
+  '121': { 'fallbackMessage': 'There seems to be multiple accounts with these details. Please contact support' },
+  '122': { 'fallbackMessage': 'These details are already in use. Either choose different information or try to log-in' },
+  '123': { 'fallbackMessage': 'USER_FLOW_VALIDATION_FAILED' },
+  '124': { 'fallbackMessage': 'Phone number is not verified, Please verify once.' },
+  '125': { 'fallbackMessage': 'User\'s email is not verified , this flow requires email to be verified' },
+  '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
+  '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
+  '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
+  '1002': { 'fallbackMessage': 'Expected User info from serve' },
+  '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
+  '401000': { 'fallbackMessage': 'Unauthorized to access' },
+  '401001': { 'fallbackMessage': 'Invalid Credentials' },
+  '401002': { 'fallbackMessage': 'Invalid Token' },
+  '401003': { 'fallbackMessage': 'Token expired' },
+  '401004': { 'fallbackMessage': 'Poker beak' },
+  '401005': { 'fallbackMessage': 'Token Not Provided' },
+  '401007': { 'fallbackMessage': 'Login in somewhere else' },
+  '401009': { 'fallbackMessage': 'Only 2 signups allowed in a device every 24 hours' },
+  '422000': { 'fallbackMessage': 'Unprocessable Entity: Required Parameter(s) Missing' },
+  '422001': { 'fallbackMessage': 'Mobile validation error' },
+  '422003': { 'fallbackMessage': 'Username validation error' },
+  '422004': { 'fallbackMessage': 'Password validation error' },
+  '422005': { 'fallbackMessage': 'Invalid signup bonus. Please try again' },
+  // '422007': { 'fallbackMessage': 'The code is not valid for you.' },
+  '422017': { 'fallbackMessage': 'The auth type field is required' },
+  '422089': { 'fallbackMessage': 'Password is expired, Please change your password.' },
+  '422125': { 'fallbackMessage': 'Referral benefit can not be provided since referrer and referee are signing up from the same device.' },
+  '422126': { 'fallbackMessage': 'Referral benefit will be provided only to the 1st account created in a device.' },
+  '423001': { 'fallbackMessage': 'Account blocked' },
+  '423002': { 'fallbackMessage': 'Account inactive' },
+  '450000': { 'fallbackMessage': 'IP Blocked' },
+  '450001': { 'fallbackMessage': 'Ip blocked due to multiple attempt' },
+  '450002': { 'fallbackMessage': 'Ip blocked permanently ' },
+  '500001': { 'fallbackMessage': 'Database connection error' },
+  '600001': { 'fallbackMessage': 'Mobile No already verified' },
+  '45444': {
+    'fallbackMessage': 'Unable to process your request. Please try again after some time',
+    'errorValidatingTheTransactionKey': 'Error validating the transaction key',
+    'transactionKeyExpired': 'TransactionKey expired',
+  },
+  'defaultErrorMessages': {
+    'fallbackMessage': 'Something went wrong. Please try again',
+    'validateDepositAmountFailed': 'Unable to validate payment amount or deposit code',
+    'depositCashFailed': 'Unable to add funds. Please try again or contact support',
+    'getPaymentStoreDataFailed': 'Unable to fetch payment details. Please try again or contact support',
+    'fetchPaymentStatusFailed': 'Unable to fetch payment status. Please try again or contact support',
+    'getCashierBalancesFailed': 'Failed to fetch cashier balance. Please try again',
+    'practiceChipsClaimFailed': 'Unable to claim your practice chips. Please try again',
+    'getProfileDetailsFailed': 'Unable to fetch details. Please try again or contact support',
+    'getKycRemainingStepsFailed': 'Unable to fetch KYC status. Please try again or contact support',
+    'getKycUrlFailed': 'Failed to initiate your KYC request. Please try again or contact support',
+    'emailVerificationFailed': 'We could not verify your email address. Please try again or contact support',
+    'updateProfileDetailsFailed': 'Unable to update details. Please try again or contact support',
+    'updateAccountDetailsFailed': 'We could not update your details. Please try again or contact support',
+    'updateDocDetailsFailed': 'Unable to update PAN details. Please try again or contact support',
+    'updateKycDetailsFailed': 'Unable to process KYC. Please try again later',
+    'userCoinEnquiryFailed': 'Unable to fetch details. Please try again later',
+    'getInitiateKycFailed': 'Unable to initiate KYC. Please try again or contact support',
+    'getBaaziRewardsFailed': 'Unable to fetch rewards. Please try again or contact support',
+    'getBalanceDetailFailed': 'Unable to fetch balance. Please try again or contact support',
+    'getDashboardDataFailed': '',
+    'getTableHistoryFailed': 'Unable to fetch your game sessions. Please try again or contact support',
+    'getHandHistoryFailed': 'Unable to fetch hand history. Please try again or contact support',
+    'getHandHistoryDetailFailed': 'Unable to fetch hand history details. Please try again or contact support',
+    'getLockedAmountDetailsFailed': 'Unable to fetch locked amount balance. Please try again or contact support',
+    'getWithDrawableBalanceFailed': 'Unable to fetch withdrawable  balance. Please try again or contact support',
+    'getStatusBenefitsDataFailed': 'Unable to fetch details. Please try again or contact support',
+    'activatePowerUpFailed': '',
+    'getStoreDetailsFailed': 'Unable to fetch details. Please try again or contact support',
+    'failedToUpdateDetails': 'Unable to update details. Please try again or contact support',
+    'getPokerInsuranceFailed': 'Unable to poker insurance details. Please try again or contact support',
+    'getPromoCodesFailed': 'Failed to refresh all offers.',
+    'getPokerBreakDataFailed': '',
+    'selfExclusionFailed': 'Self exclusion failed',
+    'getTableLimitDataFailed': 'Unable to fetch limits',
+    'getDepositLimitDataFailed': '',
+    'postDepositLimitDataFailed': 'We could not update your deposit limits. Please try again or contact support',
+    'getStaticDataFailed': '',
+    'getTicketOffersFailed': '',
+    'getWalletTransactionFailed': 'Unable to fetch data. Please try again or contact support',
+    'revertWalletTransactionFailed': 'There is no pending withdrawal with this reference no',
+    'getLeaderboardFailed': 'Unable to fetch leaderboards',
+    'getReferralCodeFailed': 'Unable to fetch data',
+    'getReferralTransactionFailed': 'Unable to fetch data',
+    'getReferralListFailed': 'Unable to fetch data',
+    'withdrawMoneyFailed': 'Your withdrawal request failed. Please try again or contact support',
+    'postWithdrawAmountFailed': 'We could not fetch your balance. Please try again',
+    'changePasswordStatusFailed': 'Unable to get your password status',
+    'userNotificationsFailed': 'There was an error in fetching notifications. Please try again or contact support',
+    'userTicketFailed': 'Unable to fetch data. Please try again or contact support',
+    'winnerListFailed': 'Unable to fetch data',
+    'winnerDataFailed': '',
+    'getMyCareerStatsFailed': 'Unable to fetch your career statistics',
+    'getTwoStepStatusFailed': 'Unable to fetch details. Please try again or contact support',
+    'updateTwoStepVerificationStatusFailed': 'We could not update your 2FA status. Please try again or contact support',
+    'requestOtpFailed': 'There was an error in sending OTP. Please try again or contact support',
+    'getDetailsFailed': 'Failed to fetch details. Please try again',
+    'putResponsibleGamingDataFailed': 'We are unable to process your request at this time. Please try again later.',
+    'postRedeemGiftCardFailed': 'Unable to fetch gift card details. Please try again',
+    'getMyRewardsStoreCategoriesFailed': 'Fail to fetch store category',
+    'postRewardClaimDetailsFailed': 'Fail to claim reward. Please try again',
+    'getMyRewardStatusBenefitDataFailed': 'Fail to fetch status and benefits data',
+    'getMyRewardsHistoryCategoriesFailed': 'Unable to fetch details. Please try again or contact support',
+    'getMyRewardExclusiveBenefitsFailed': 'Fail to fetch exclusive benefits',
+    'postActivatePowerUpsFailed': 'Fail to activate powerups. Please try again',
+    'getMyRewardsAddressFailed': 'Fail to fetch user address',
+    'deleteMyRewardAddressFailed': 'Fail to delete address. Please try again',
+    'putMyRewardAddressFailed': 'Fail to update address',
+    'postMyRewardAddressFailed': 'Fail to Add address.Please try again',
+    'getMyRewardsProductDetailsFailed': 'Fail to fetch product details. Please try again',
+    'getUserProgressFailed': 'Failed to fetch old progress. Please try again later',
+    'postUserDataFailed': 'Unable to submit your responses. Please try gain or contact support',
+    'getPokerSchoolChapterFailed': 'Failed to fetch details. Please try again',
+    'getPokerSchoolFreeQuizzesFailed': 'Failed to fetch details. Please try again',
+    'getSchoolHomeScreenFailed': 'Failed to fetch details. Please try again',
+    'getSchoolFeedDetailsFailed': 'Failed to fetch details. Please try again',
+    'getSchoolCoursesFailed': 'Failed to fetch details. Please try again',
+    'getSchoolCourseDetailsFailed': 'Failed to fetch details. Please try again',
+    'getSchoolFreeLessonsFailed': 'Failed to fetch details. Please try again',
+    'getSchoolChapterDetailsFailed': 'Failed to fetch details. Please try again',
+    'postUserSchoolProgressFailed': 'Unable to submit your responses. Please try gain or contact support',
+    'getMyRewardsStoreProductsFailed': 'Unable to fetch details. Please try again or contact support',
+    'getMyRewardsHistoryTransactionsFailed': 'Unable to fetch details. Please try again or contact support',
+    'getVideoRatingFailed': 'Unable to fetch details. Please try again or contact support',
+    'postVideoRatingFailed': 'Failed to update ratings. Please try again',
+    'getStatesListFailed': 'Failed to fetch details. Please try again',
+    'deleteCardFailed': 'Failed to remove card. Please try again',
+  },
 }

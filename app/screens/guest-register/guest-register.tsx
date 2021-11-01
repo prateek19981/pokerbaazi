@@ -92,7 +92,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const onPressTermsAndConditions = useRef(() => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.TERMS_OF_USE,
+      uri: Device.isSchool ? config.STATIC_SCREENS.TERMS_OF_USE_SCHOOL : config.STATIC_SCREENS.TERMS_OF_USE,
       title: translate("auth.termsAndCondition"),
     })
   }).current
@@ -191,7 +191,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
             </View>
 
             {
-              !signUpCodeEnabled &&
+              !Device.isSchool && !signUpCodeEnabled &&
               <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
                 <Text style={styles.SignUpCode}>{translate('auth.haveSignUpCode')}</Text>
               </TouchableOpacity>
@@ -214,10 +214,18 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
           <View style={styles.LoginContainer}>
 
-            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressInvitedByFriend}>
-              <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
-              <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
-            </TouchableOpacity>
+            {
+              !Device.isSchool
+                ? (
+                    <TouchableOpacity hitSlop={styles.HitSlop}
+                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                      onPress={onPressInvitedByFriend}>
+                      <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
+                      <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
+                    </TouchableOpacity>
+                  )
+                : <View/>
+            }
 
             <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogin}>
               <Text style={styles.LoginTextOne}>{translate('auth.alreadyUser')}</Text>

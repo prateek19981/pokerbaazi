@@ -26,6 +26,9 @@ export interface LeaderboardInfoProps {
       isIntervalActive: boolean
       leaderBoardFinished: boolean
       isAfterStartTime: boolean
+      overrideParams?: any
+      title?: string
+      desc?: string
     }
   }
 }
@@ -39,7 +42,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const flatListRef = useRef<FlatList>()
   const [date, setDate] = useState(new Date())
   const [show, setShow] = useState(false)
-  const { gameType, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime } = props.route?.params
+  const { gameType, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime, overrideParams, title, desc } = props.route?.params
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
@@ -129,7 +132,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       (async () => {
         setIsLoading(true)
         const filter = initialFilter()
-        await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter)
+        await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
         setIsLoading(false)
       })()
     })
@@ -277,6 +280,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const dateFormat = () => {
     const filterType = leaderboardTypeDetails?.filterType
     let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
+    if (desc) return desc
     switch (filterType) {
       case 'custom':
         return (
@@ -304,7 +308,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={`${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
+      <ScreenHeader title={title || `${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
       {leaderboardTypeDetails && isLoading ? (
         <LoadProgress />
       ) : (

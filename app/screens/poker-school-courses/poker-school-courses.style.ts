@@ -19,6 +19,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DataContainer: {
+    flex: 1,
+    alignContent: 'center',
     paddingHorizontal: 25
   } as ViewStyle,
 
@@ -29,6 +31,11 @@ export const styles = StyleSheet.create({
   PromotionalCard: {
     marginBottom: 29,
     marginTop: 34
+  } as ViewStyle,
+
+  AbsoluteLoader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
 })

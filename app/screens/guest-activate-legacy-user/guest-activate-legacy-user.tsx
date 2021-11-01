@@ -30,15 +30,21 @@ const signInConstraints = {
       maximum: 10,
       message: '^Invalid mobile number',
     },
-  }
+  },
 }
 
 export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = ({ route, navigation }) => {
   const store = useStores()
-  const { addListenForOTP } = store.OtpStore;
+  const { addListenForOTP } = store.OtpStore
 
   const { activateCreds } = route.params
-  const { isLoading, loadingInit, submitDetails, initActivateLegacyUser, userInfo } = useActivateLegacyUserHook(activateCreds)
+  const {
+    isLoading,
+    loadingInit,
+    submitDetails,
+    initActivateLegacyUser,
+    userInfo,
+  } = useActivateLegacyUserHook(activateCreds)
   const [mobile, setMobile] = useState<string>('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
 
@@ -81,14 +87,14 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Welcome Back! One more detail'}/>
+      <ScreenHeader title={'Welcome Back! One more detail'} />
       {
         loadingInit
           ? (
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true} />
             </View>
-            )
+          )
           : (
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
               <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -111,8 +117,8 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
                   </View>
                   <View style={styles.LoginButtonWrapperContainer}>
                     <Button
-                      title="NEXT"
-                      type="solid"
+                      title='NEXT'
+                      type='solid'
                       raised={true}
                       buttonStyle={styles.NextButtonContainer}
                       titleStyle={styles.NextText}

@@ -1,18 +1,23 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Platform, Text, TouchableOpacity, View } from 'react-native'
-import { colors, Icon } from '@theme'
+import React, { memo, useCallback, useEffect, useState } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
+
 import { Button } from '../rn-elements'
+import { Icon } from '@theme'
 import { CustomImage } from '../custom-image'
 import { DATE_FORMAT, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { Reminder } from '@services'
 import { useStores } from '@models'
 
-export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = memo((props: PokerSchoolFeedsCardProps) => {
+export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = observer((props: PokerSchoolFeedsCardProps) => {
 
   const rootStore = useStores()
+  const isFocused = useIsFocused()
 
   const [playing, setPlaying] = useState(true)
 
@@ -24,13 +29,11 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     broadcastDate,
     broadcastTime,
     title,
-    proficiency,
-    language,
+    tags,
     videoURL,
     setShowModal,
     containerStyle
   } = props
-
   const onStateChange = useCallback(async (state) => {
     if (state === 'ended') {
       setPlaying(false)
@@ -41,7 +44,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     return () => {
       rootStore.PokerSchoolStore.Home.setPlayer(false)
     }
-  }, [])
+  }, [isFocused])
 
   const BroadCastDate = transformDateTime(broadcastDate, '', DATE_FORMAT.DD_MMM_YYYY)
   const BroadCastTime = transformDateTime(broadcastTime, '', DATE_FORMAT.h_mm_A)
@@ -103,8 +106,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       {videoURL?.length > 0 ? <LiveEvent /> : <UpComingEvent/>}
       <View style={styles.TitleContainer}>
         <View style={styles.TagContainer}>
-          <Text style={styles.Tag}>{proficiency}</Text>
-          <Text style={styles.Tag}>{language}</Text>
+          {tags.map((tag) => <Text key={tag} style={styles.Tag}>{tag}</Text>)}
         </View>
         <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
       </View>

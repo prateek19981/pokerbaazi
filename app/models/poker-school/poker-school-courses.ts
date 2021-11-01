@@ -82,6 +82,7 @@ export const PokerSchoolCoursesModel = types
       videoId: ''
     },
     starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
+    ratingSubmitting: false
   }))
   .actions(self => ({
     getCoursesFilters(courses) {
@@ -121,7 +122,7 @@ export const PokerSchoolCoursesModel = types
       let tempFilters = []
       freeLessons.forEach(freeLesson => {
         if (freeLesson?.gameType !== 'null') {
-          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType, type: 'gameType' })
+          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : freeLesson.gameType, type: 'gameType' })
         }
         if (freeLesson?.audience !== 'null') {
           tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })
@@ -295,10 +296,13 @@ export const PokerSchoolCoursesModel = types
 
     postVideoRating: flow(function* (screenId: string, payload: any) {
       try {
+        self.ratingSubmitting = true
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
+        self.ratingSubmitting = false
         return true
       } catch (error) {
+        self.ratingSubmitting = false
         self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
         return false
       }
@@ -311,5 +315,15 @@ export const PokerSchoolCoursesModel = types
         videoId: ''
       }
       self.starRating = { 1: false, 2: false, 3: false, 4: false, 5: false }
-    }
+    },
+
+    resetCurrentItem: () => {
+      self.currentItem = {}
+    },
+
+    resetFreeLessons: () => {
+      self.freeLessonsFilters = []
+      self.filteredFreeLessonsData = []
+      self.freeLessons = []
+    },
   }))

@@ -52,7 +52,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   return <YoutubeIframe
-    webViewStyle={styles.WebView}
+    webViewStyle={[styles.WebView, { height: Device.screenHeight, flex: 0 }]}
     webViewProps={webViewConfig}
     volume={10}
     height={Device.horizontalScale(211)}

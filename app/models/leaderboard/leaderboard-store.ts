@@ -54,13 +54,15 @@ export const LeaderboardModel = types
     isHeaderFetched: false,
     leaderboardHeader: [],
     cashData: [],
+    totalPromotionWinnings: 0,
     cashListData: [],
     selectedCashPromotion: null,
     tournamentData: [],
     leaderboardTypeDetails: {},
     lastFilter: {},
     isPodium: false,
-    isErrorUserList: false
+    isErrorUserList: false,
+    finishedLeaderboard: []
   }))
   .actions((self) => {
 
@@ -204,6 +206,7 @@ export const LeaderboardModel = types
         const { msg } = yield Api.getLeaderboard(params)
         if (gameType === "cash") {
           self.cashData = msg.leaderboardList
+          self.totalPromotionWinnings = msg.totalPromotionWinnings
         } else {
           self.tournamentData = msg.leaderboardList
         }
@@ -243,7 +246,7 @@ export const LeaderboardModel = types
       return []
     }
 
-    const fetchLeaderboardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
+    const fetchLeaderboardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}, overrideParams?: any) {
       try {
         let params: any[]
 
@@ -253,6 +256,10 @@ export const LeaderboardModel = types
         } else {
           const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
           params = getFilterUserParams(tournamentGame[0] || {}, filter)
+        }
+
+        if (overrideParams) {
+          params = overrideParams
         }
 
         self.isErrorUserList = false
@@ -281,6 +288,15 @@ export const LeaderboardModel = types
       }
     })
 
+    const fetchFinishedLeaderboard = flow(function* (screenId: string) {
+      try {
+        const { msg } = yield Api.getFinishedLeaderBoard()
+        self.finishedLeaderboard = msg?.lbList || []
+        return self.finishedLeaderboard
+      } catch (e) {
+      }
+    })
+
     return {
       fetchHeader,
       fetchLeaderboardUserLists,
@@ -291,7 +307,8 @@ export const LeaderboardModel = types
       resetLeaderboardUser,
       updateLeaderboardTypeDetails,
       updateCashListData,
-      updateCashPromotion
+      updateCashPromotion,
+      fetchFinishedLeaderboard
     }
 
   })
