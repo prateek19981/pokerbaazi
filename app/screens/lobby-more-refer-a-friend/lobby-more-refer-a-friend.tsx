@@ -1,18 +1,21 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { ScreenHeader } from '@components'
+import { trackEventCleverTap } from '@utils'
+import { DIALOG_STATE } from '@constants'
+import { useStores } from '@models'
+import { translate } from '@translate'
+
 import ReferAndEarn from './refer-&-earn/refer-&-earn'
 import Transactions from './transaction-raf/transaction-raf'
 import FriendsInvited from './friends-invited/friends-invited'
 import HowItWorks from './how-it-works/how-it-works'
-import { trackEventCleverTap } from '@utils'
-import { DIALOG_STATE, RAF_COMPONENT_HEIGHT } from '@constants'
-import { useStores } from '@models'
-import { translate } from '@translate'
-import { observer } from 'mobx-react-lite'
+
 import { ReferralProps } from './lobby-more-refer-a-friend.props'
-import { useNavigation } from '@react-navigation/native'
+import { styles } from './lobby-more-refer-a-friend.styles'
 
 export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const store = useStores()
@@ -29,7 +32,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     store.ToasterStore.showDialog({
-      id: translate('inviteAndEarn.RAFscreenId'),
+      id: translate('inviteAndEarn.inviteAndEarn'),
       status,
       header,
       message,
@@ -50,6 +53,23 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     openDialog('accountApi.rafGameplayBonusInfoHeader', 'accountApi.rafGameplayBonusInfoMessage')
   }
 
+  const onPressBonusInfoIcon = () => {
+    store.ToasterStore.showDialog({
+      status: DIALOG_STATE.NONE,
+      header: translate('accountApi.bonusInfo'),
+      messageList: [
+        {
+          label: translate('accountApi.rafCommissionInfoHeader'),
+          description: translate('accountApi.rafCommissionInfoMessage'),
+        },
+        {
+          label: translate('accountApi.rafGameplayBonusInfoHeader'),
+          description: translate('accountApi.rafGameplayBonusInfoMessage'),
+        },
+      ],
+    })
+  }
+
   const onTabChange = (tabName) => {
     setActiveTab(tabName)
   }
@@ -65,6 +85,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
           onPressRCBIcon={onPressRCBIcon}
           onPressCommissionIcon={onPressCommissionIcon}
           onPressGameplayBonusIcon={onPressGameplayBonusIcon}
+          onPressBonusInfoIcon={onPressBonusInfoIcon}
         />
       ),
     },
@@ -92,10 +113,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     },
   }
   const renderTabsComp = ({ item, index }) => (
-    <View
-      style={{ display: item === activeTab ? 'flex' : 'none', height: RAF_COMPONENT_HEIGHT }}
-      key={`rewards-tabs-${index}`}
-    >
+    <View key={`raf-tabs-${index}`} style={item === activeTab ? styles.ActiveTab : styles.InactiveTab } >
       {tabs[item].component}
     </View>
   )
@@ -108,7 +126,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     }
   }
 
-  const RenderTabComponents = () => {
+  const TabComponents = () => {
     return (
       <>
         {Object.keys(tabs).map((item, index) => {
@@ -123,7 +141,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
       {/* Add Bonus Modal if needed */}
       {/* <BonusModal /> */}
       <ScreenHeader title={'Invite & Earn'} onBackButtonPress={onBackButtonPress} />
-      <RenderTabComponents />
+      <TabComponents />
     </>
   )
 })

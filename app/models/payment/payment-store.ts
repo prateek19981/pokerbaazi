@@ -22,6 +22,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   aadharDigilockerUrl: types.maybeNull(types.string),
   releaseMessage: types.maybeNull(types.string),
   userSelectedState: types.maybeNull(types.string),
+  digiLockerUrlError: types.maybeNull(types.string)
 })
 
 const JuspayOrderInfo = types.model('', {

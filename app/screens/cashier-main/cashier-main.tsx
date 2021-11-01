@@ -7,7 +7,7 @@ import { CardView, LoadProgress, CustomImage, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { config } from '@config'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
@@ -240,8 +240,10 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const onBonusItemClaimPress = (bonusItem) => {
-    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType } = bonusItem
-    if (releaseMessage) {
+    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType, digiLockerUrlError } = bonusItem
+    if (digiLockerUrlError) {
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
+    } else if (releaseMessage) {
       const { header } = getBonusText(bonusType)
       if (header) {
         store.ToasterStore.showDialog({

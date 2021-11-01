@@ -10,4 +10,5 @@ export interface PokerSchoolQuestionProps {
   isShowSolution: boolean
   quizStatus: string
   goBackRoute: string
+  quizSubmitting: boolean
 }

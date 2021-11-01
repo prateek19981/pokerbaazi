@@ -24,20 +24,6 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
       </Text>
       <View style={styles.HowItWorksBonusBlock}>
         <CustomImage
-          source={images['image_refer_hiw_signup']}
-          style={styles.HowItWorksBonusImage}
-          resizeMode={'cover'}
-        />
-        <View>
-          <Text style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionOneHeading')}</Text>
-          <Text style={styles.HowItWorksSubText} numberOfLines={2}>
-            {translate('inviteAndEarn.hiw.sectionOneDescription')}
-          </Text>
-          <Text style={styles.HintText}>{translate('inviteAndEarn.hiw.sectionOnefootNote')}</Text>
-        </View>
-      </View>
-      <View style={styles.HowItWorksBonusBlock}>
-        <CustomImage
           source={images['image_refer_hiw_performance']}
           style={styles.HowItWorksBonusImage}
           resizeMode={'cover'}

@@ -1,81 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { useStores } from '@models'
 import { getSignInParams } from '@utils'
 import { translate } from '@translate'
 
 import { INVALID_TOKEN, OTP_VALIDATION, PASSWORD_VALIDATION } from '../../services/firebase-oauth/oauth-errors/err-codes'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { useChangePassword } from '../../services/firebase-oauth/react-hooks/change-password'
 
 const screenId = 'ChangePassword'
+export function useIsMounted() {
+  const isMounted = useRef(false)
+  useEffect(() => {
+    isMounted.current = true
+    return () => {
+      isMounted.current = false
+    }
+  }, [])
+  return isMounted.current
+}
+
 export const useUpdatePassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
-  const { apiError, apiStatus, setCreds } = useChangePassword()
   const rootStore = useStores()
-  const { showSnackbar } = rootStore.ToasterStore
   const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
+  const { changePassword } = rootStore.AuthStore
 
-  useEffect(() => {
-    let unmounted = false
-    ;(async () => {
-      if (apiStatus) {
-        if (typeof apiStatus === 'boolean') {
-          showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'accountApi.changePasswordSuccess' })
-          toggleOTPDialog(screenId, false)
-          setTimeout(() => rootStore.AuthStore.logout(), 500)
-          if (!unmounted) setLoading(false)
-        } else {
-          toggleOTPDialog(screenId, false)
-          setLoading(false)
-          showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordFailed' })
-        }
-      }
-    })()
-    return () => { unmounted = true }
-  }, [apiStatus])
-
-  useEffect(() => {
-    if (apiError) {
-      if ('errCode' in apiError && apiError.errCode === 422036) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordInvalidCurrentPassword' })
-      } else if ('errCode' in apiError && apiError.errCode === 422037) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.samePassword' })
-      } else if ('errCode' in apiError && apiError.errCode === OTP_VALIDATION.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.forgotPasswordWrongOtp' })
-        setLoading(false)
-        setOtpError(true)
-        return
-      } else if ('errCode' in apiError && apiError.errCode === 422123) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpVerificationExceeded' })
-        setLoading(false)
-        setOtpError(true)
-        return
-      } else if ('errCode' in apiError && apiError.errCode === 422124) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.otpExpired' })
-        setLoading(false)
-        setOtpError(true)
-        return
-      } else if ('errCode' in apiError && apiError.errCode === INVALID_TOKEN.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.authTokenExpired' })
-        toggleOTPDialog(screenId, false)
-        rootStore.AuthStore.logout()
-        return
-      } else if ('errCode' in apiError && apiError.errCode === PASSWORD_VALIDATION.errCode) {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.invalidNewPassword' })
-      } else {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.changePasswordFailed' })
-      }
-    }
-    toggleOTPDialog(screenId, false)
-    setLoading(false)
-  }, [apiError])
-
-  const submitDetails = async (uuid, currentPassword, newPassword, otp) => {
+  const submitDetails = async (uuid, currentPassword, newPassword, otp) =>{
+    // const isMounted = useIsMounted()
     setLoading(true)
     const signInParams = await getSignInParams()
     const firebaseIdToken = await rootStore.AuthStore.getFirebaseIdToken()
-    setCreds({
+    const apiStatus = await changePassword({
       'uuid': uuid,
       'otp': otp,
       'password': newPassword,
@@ -83,6 +37,38 @@ export const useUpdatePassword = () => {
       'fingerprint_id': signInParams.device_fingerprint,
       'firebase_token': firebaseIdToken
     })
+    if (typeof apiStatus === 'boolean' && apiStatus) {
+      // change password success
+      toggleOTPDialog(screenId, false)
+      setTimeout(() => rootStore.AuthStore.logout(), 500)
+      setLoading(false)
+    } else if (apiStatus) {
+      const handledErrors = [422006 /* forgotPasswordWrongOtp */, 422123 /* otpVerificationExceeded */, 422124/* Otp otpExpired */, 401002/* Invalid Token */]
+      if (apiStatus && !handledErrors.includes(apiStatus)) {
+        // Show error message and redirect back user to parent screen
+        if (apiStatus && apiStatus === INVALID_TOKEN.errCode) {
+          toggleOTPDialog(screenId, false)
+          rootStore.AuthStore.logout()
+          return
+        }
+        setLoading(false)
+        setOtpError(true)
+        return
+      }
+      toggleOTPDialog(screenId, false)
+      setLoading(false)
+    }
+    // isMounted &&
+    setLoading(false)
+
+    /* setCreds({
+      'uuid': uuid,
+      'otp': otp,
+      'password': newPassword,
+      'old_password': currentPassword,
+      'fingerprint_id': signInParams.device_fingerprint,
+      'firebase_token': firebaseIdToken
+    }) */
   }
 
   return { isLoading, submitDetails }

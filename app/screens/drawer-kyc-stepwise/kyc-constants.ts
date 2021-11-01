@@ -6,12 +6,6 @@ export enum KycStatus {
   EMAIL_ADDRESS_BANK_AND_PAN_NOT_VERIFIED = 4,
 }
 
-export enum KycScreenOrder {
-  PAN = 0,
-  ADDRESS = 1,
-  BANK = 2
-}
-
 export enum KycScreenComponentKey {
   PAN = 'PAN',
   ADDRESS = 'ADDRESS',
@@ -32,12 +26,14 @@ export enum KycDocStatus {
   NOT_STARTED = 'not_started',
   SUCCESS = 'success',
   FAILED = 'failed',
+  REJECTED = 'rejected',
   UPDATE = 'update',
   PENDING = 'review'
 }
 
 export const PanButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Pan Card Verification',
       errorText: ''
@@ -55,6 +51,7 @@ export const PanButtonAndErrorText = (status) => {
 
 export const AddressButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Address Verification',
       errorText: ''
@@ -72,6 +69,7 @@ export const AddressButtonAndErrorText = (status) => {
 
 export const BankButtonAndErrorText = (status) => {
   switch (status) {
+    case KycDocStatus.REJECTED:
     case KycDocStatus.FAILED: return {
       buttonText: 'Retry Bank Verification',
       errorText: ''

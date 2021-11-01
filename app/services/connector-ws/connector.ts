@@ -181,7 +181,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     const equalityCustomizer = (newValue, oldValue, key) => {
 
       if (key === 'timestamp') {
-        return (this.parseInt(newValue) - this.parseInt(oldValue)) > time
+        return (this.parseInt(newValue) - this.parseInt(oldValue)) < time
       }
 
       return undefined

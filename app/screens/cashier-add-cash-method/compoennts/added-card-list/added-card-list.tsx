@@ -3,7 +3,6 @@ import { getCardType, images } from '@utils'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './added-card-list.styles'
 import { colors, Icon } from '@theme'
-import RadioButtonCheck from '../../assets/radio-button-check.svg'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
@@ -43,6 +42,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
     if (/^[0-9]{3,4}$/.test(cvv)) {
       onPayPress(cvv)
     } else {
+      onPayPress()
       showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
     }
   }
@@ -56,9 +56,9 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       {shouldShow && (
         <>
           <View style={styles.CVVTextContainer}>
-            <TextInput underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+            <TextInput autoFocus underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
           </View>
-          <TouchableOpacity onPress={onPay} style={styles.PayButton}>
+          <TouchableOpacity onPressIn={onPay} style={styles.PayButton}>
             <Text style={styles.PayButtonText}>PAY</Text>
           </TouchableOpacity>
         </>
@@ -76,8 +76,15 @@ interface AddedCardListProps {
 export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props) => {
   const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
-  const toggleRadio = (cardNumber) => {
-    setSelectedCard(selectedCard === cardNumber ? '' : cardNumber)
+  const expendedCard = useRef('')
+  const isPayPressed = useRef(false)
+
+  const onTouch = (cardNumber) => {
+    if (!isPayPressed.current) {
+      expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
+      setSelectedCard(expendedCard.current)
+    }
+    isPayPressed.current = false
   }
 
   return (
@@ -97,12 +104,9 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
               </TouchableOpacity>
             }
+            onTouch={() => { onTouch(card.cardNo) }}
           >
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => { toggleRadio(card.cardNo) }}
-              style={styles.AddedCardContainer}
-            >
+            <View style={styles.AddedCardContainer}>
               <View style={styles.AddedCardInfoContainer}>
                 <View style={styles.CardNumberCntainer}>
                   <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
@@ -117,14 +121,19 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                     }
                   ]}
                 >
-                  {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
+                  {card.cardNo === selectedCard ? <Icon name={'tick'} size={18} color={colors.palette.white} /> : <View/>}
                 </View>
               </View>
               <AnimatedCVVInputBox
-                onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
+                onPayPress={(cvv) => {
+                  isPayPressed.current = true
+                  if (cvv) {
+                    onPayPress({ ...card, cvv })
+                  }
+                }}
                 shouldShow={card.cardNo === selectedCard}
               />
-            </TouchableOpacity>
+            </View>
           </ScrollableItem>
         )
       })}

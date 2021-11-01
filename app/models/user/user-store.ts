@@ -8,13 +8,12 @@ import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { Device, updateUserProfileHansel, USER_PROFILE } from '@utils'
-import { KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
+import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 export const UserModel = types
-  .model('UserDetailsStore', {
-  })
+  .model('UserDetailsStore', {})
   .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => userInitialData)
@@ -48,19 +47,30 @@ export const UserModel = types
       self.addressProof = { ...self.addressProof, address: updatedAddress }
     },
 
-    updateKycScreenData: function (screen, data) {
+    updateKycScreenData: function(screen, data) {
       const updatedConfig = { [screen]: { ...self.kycInfo[screen], ...data } }
       self.kycInfo = { ...self.kycInfo, ...updatedConfig }
     },
 
-    updateKycData: function (docDetails) {
+    updateKycData: function(docDetails) {
       const { address, pan, bankDetails } = docDetails || {}
       this.updateKycScreenData(KycScreenComponentKey.ADDRESS, address || {})
       this.updateKycScreenData(KycScreenComponentKey.PAN, pan || {})
       this.updateKycScreenData(KycScreenComponentKey.BANK, bankDetails || {})
+      const { kycConfig } = self.rootStore.AppStaticConfigStore
+      Object.entries(kycConfig).map(([key, config]) => {
+        let isDependentDocVerified = true;
+        (config?.dependencyDoc || []).map((doc) => {
+          const { documentStatus } = self.kycInfo[doc]
+          isDependentDocVerified = isDependentDocVerified && documentStatus === KycDocStatus.SUCCESS
+          return true
+        })
+        this.updateKycScreenData(key, { isDisabled: !isDependentDocVerified })
+        return true
+      })
     },
 
-    updateKycSteps: function (docDetails, kycRemainingStep) {
+    updateKycSteps: function(docDetails, kycRemainingStep) {
       const steps = [...self.kycSteps]
       const { address, pan, bank } = KycStep
       let button = KYC_BUTTON.START
@@ -82,7 +92,6 @@ export const UserModel = types
         } else if (docDetails.pan.documentStatus === KYC_STEP_STATUS.FAILED) {
         }
       } else if (kycRemainingStep === 1) {
-        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         steps[address].status = docDetails.address.documentStatus
         steps[pan].status = docDetails.pan.documentStatus
         steps[bank].status = docDetails.bankDetails.documentStatus
@@ -92,7 +101,6 @@ export const UserModel = types
         } else if (docDetails.bankDetails.documentStatus === KYC_STEP_STATUS.PENDING) {
         }
       } else if (kycRemainingStep === 0) {
-        this.updateKycScreenData(KycScreenComponentKey.BANK, { isDisabled: false })
         button = KYC_BUTTON.COMPLETE
       }
       self.kycButton = button
@@ -105,27 +113,31 @@ export const UserModel = types
       self.kycUrl = {
         url: '',
         expiredOn: '',
-        message: ''
+        message: '',
       }
     },
 
     resetData: () => {
       self.isLoadingProfileDetails = true
-    }
+    },
   }))
   .actions(self => ({
     getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
       try {
         const result = yield Api.getCashierData(infoPrams)
         const { personalInformation, password, kyc } = result?.msg || {}
-        const { activeMethod = "", kycRemainingStep = 4 } = kyc
+        const { activeMethod = '', kycRemainingStep = 4 } = kyc
         if (personalInformation) {
           self.personalInformation = personalInformation
         }
         self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
         self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierData' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getCashierBalancesFailed',
+          sentryLogText: 'getCashierData',
+        })
       }
     }),
 
@@ -142,7 +154,11 @@ export const UserModel = types
         return data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
-        self.rootStore.showApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getProfileDetailsFailed',
+          sentryLogText: 'getProfileDetails',
+        })
       }
     }),
 
@@ -151,7 +167,16 @@ export const UserModel = types
         self.isLoadingKYCDetails = true
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-        const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message, stateName } = data.msg
+        const {
+          kycRemainingStep,
+          activeMethod,
+          addressDocuments,
+          kycStepStatus,
+          docDetails,
+          invoidFail,
+          message,
+          stateName,
+        } = data.msg
 
         const hanselProfilePayload: any = {}
         hanselProfilePayload[USER_PROFILE.KYC_STATUS] = kycRemainingStep === 0 ? 'DONE' : 'NOT DONE'
@@ -174,7 +199,11 @@ export const UserModel = types
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
-        self.rootStore.showApiError({ error, defaultError: 'getKycRemainingStepsFailed', sentryLogText: 'getKycStatus' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getKycRemainingStepsFailed',
+          sentryLogText: 'getKycStatus',
+        })
       }
       return null
     }),
@@ -187,7 +216,7 @@ export const UserModel = types
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
       }
-    })
+    }),
   }))
   .actions(self => ({
     /**
@@ -215,14 +244,24 @@ export const UserModel = types
         yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
         yield self.getKycRemainingSteps(screenId)
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.emailVerificationFailed' })
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'accountApi.emailVerificationFailed',
+        })
       } catch (error) {
         if ([422006, 422124, 422123].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
           callback && callback()
         }
-        self.rootStore.showApiError({ error, defaultError: 'emailVerificationFailed', sentryLogText: 'postKycVerifyEmailOtp' })
+        if (error.code !== 422006) {
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'emailVerificationFailed',
+            sentryLogText: 'postKycVerifyEmailOtp',
+          })
+        }
       }
     }),
 
@@ -263,7 +302,11 @@ export const UserModel = types
         return profileDetails
       } catch (error) {
         self.isUpdatingProfileDetails = false
-        self.rootStore.showApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateProfileDetailsFailed',
+          sentryLogText: 'postProfileDetails',
+        })
         return null
       }
     }),
@@ -282,7 +325,11 @@ export const UserModel = types
         })
         return true
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateProfileDetailsFailed',
+          sentryLogText: 'postProfileDetails',
+        })
         return false
       }
     }),
@@ -294,7 +341,11 @@ export const UserModel = types
       try {
         yield Api.postAccountDetails(payload)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'updateAccountDetailsFailed', sentryLogText: 'postAccountDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateAccountDetailsFailed',
+          sentryLogText: 'postAccountDetails',
+        })
       }
     }),
 
@@ -318,14 +369,14 @@ export const UserModel = types
 
         const frontImagePayload = {
           uri: payload.frontImagePayload.uri,
-          uploadUrl: uploadUrls.msg.frontUrl
+          uploadUrl: uploadUrls.msg.frontUrl,
         }
 
         yield Api.putUploadDocs(frontImagePayload)
 
         const backImagePayload = {
           uri: payload.backImagePayload.uri,
-          uploadUrl: uploadUrls.msg.backUrl
+          uploadUrl: uploadUrls.msg.backUrl,
         }
         yield Api.putUploadDocs(backImagePayload)
 
@@ -333,7 +384,11 @@ export const UserModel = types
 
         yield self.getKycRemainingSteps(screenId)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateKycDetailsFailed',
+          sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
+        })
       }
     }),
 
@@ -346,7 +401,7 @@ export const UserModel = types
 
         const frontImagePayload = {
           uri: payload.uri.frontImage,
-          uploadUrl: uploadUrls.msg.frontUrl
+          uploadUrl: uploadUrls.msg.frontUrl,
         }
 
         yield Api.putUploadDocs(frontImagePayload)
@@ -354,14 +409,18 @@ export const UserModel = types
         if (uploadUrls.msg.backUrl) {
           const backImagePayload = {
             uri: payload.uri.backImage,
-            uploadUrl: uploadUrls.msg.backUrl
+            uploadUrl: uploadUrls.msg.backUrl,
           }
           yield Api.putUploadDocs(backImagePayload)
         }
 
         return true
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateKycDetailsFailed',
+          sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs',
+        })
         return false
       }
     }),
@@ -379,7 +438,11 @@ export const UserModel = types
         return data.msg
       } catch (error) {
         self.isLoadingCoinsEnquiry = false
-        self.rootStore.showApiError({ error, defaultError: 'userCoinEnquiryFailed', sentryLogText: 'postUserCoinsEnquiry' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'userCoinEnquiryFailed',
+          sentryLogText: 'postUserCoinsEnquiry',
+        })
       }
     }),
 
@@ -392,7 +455,7 @@ export const UserModel = types
         self.rootStore.showApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
         return false
       }
-    })
+    }),
   }))
 
 export type UserStoreType = typeof UserModel.Type;

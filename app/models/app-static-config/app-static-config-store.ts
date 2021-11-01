@@ -11,6 +11,7 @@ import { mainBannersDefault } from './static-banners-config'
 import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
+import { kycConfig } from './static-kyc-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -22,7 +23,8 @@ export const AppStaticConfigData = {
   apiErrorMessages,
   socialMedia,
   specialThemeAnthemConfig,
-  satelliteDescriptionDialog
+  satelliteDescriptionDialog,
+  kycConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -44,7 +46,8 @@ export const AppStaticConfigModel = types
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
-    satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog)
+    satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog),
+    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig)
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -57,7 +60,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -66,6 +69,7 @@ export const AppStaticConfigModel = types
           self.registerScreen = registerScreenConfig
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
+          self.kycConfig = kycConfig
           if (satelliteDescriptionConfig) {
             self.satelliteDescriptionDialog = satelliteDescriptionConfig
           }

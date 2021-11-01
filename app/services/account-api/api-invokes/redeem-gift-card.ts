@@ -35,7 +35,8 @@ export class RedeemGiftCard implements BaseApiHandler {
       releaseDocument: data.release_document || '',
       aadharDigilockerUrl: data.digilocker_url || '',
       releaseMessage: data.release_message || '',
-      userSelectedState: data?.state_data?.state_name || ''
+      userSelectedState: data?.state_data?.state_name || '',
+      digiLockerUrlError: data?.digilocker_url_error || ''
     }
   };
 }

@@ -1,4 +1,4 @@
-rootProject.name = 'NewPokerBase'
+rootProject.name = 'PokerBaazi'
 include ':smartech-reactnative-module'
 project(':smartech-reactnative-module').projectDir = new File(rootProject.projectDir, '../node_modules/smartech-reactnative-module/android')
 

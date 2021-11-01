@@ -1,5 +1,4 @@
 import React, { useMemo, useRef } from 'react'
-import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
@@ -32,7 +31,6 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
-  const store = useStores()
 
   const isTourney = table?.lobbyId !== 1
 
@@ -75,13 +73,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     modals?.advanceAction?.current && modals.advanceAction.current.hide()
   }).current
 
-  const testUserTurnModal = useRef(() => {
-    modals.playerAction.current && modals.playerAction.current.setData({ fold: true, callAmount: 100, raise: true })
-    modals.raiseAction.current && modals.raiseAction.current.setData({ callAmount: 100, raise: { min: 100, max: 1000 } })
-    showMainActions()
-  }).current
-  const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
-
   const cachedModals = useMemo(() => (
     <>
       {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
@@ -109,8 +100,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
 
   return {
     ...modals,
-    testBuyInModal,
-    testUserTurnModal,
     renderModals: () => cachedModals
   }
 }

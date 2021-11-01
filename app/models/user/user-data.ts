@@ -107,7 +107,7 @@ export const userInitialData = {
       documentComment: '',
     },
     [KycScreenComponentKey.BANK]: {
-      isDisabled: true,
+      isDisabled: false,
       documentStatus: KycDocStatus.NOT_STARTED,
       accountNumber: '',
       ifscCode: '',

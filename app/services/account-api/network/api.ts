@@ -105,8 +105,17 @@ import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
 import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapter-quiz'
 import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
+import { PostUserSendOTP } from '../api-invokes/post-user-send-otp'
+import { PostLegacyUserActivateSendOtp } from '../api-invokes/post-legacy-user-activate-send-otp'
+import { PutChangePassword } from '../api-invokes/put-change-password'
+import { PostUpdatePassword } from '../api-invokes/post-update-password'
+import { PutForgetPassword } from '../api-invokes/put-forget-password'
+import { PostLegacyUserActivateInit } from '../api-invokes/post-legacy-user-activate-init'
+import { PostLegacyUserActivateUpdate } from '../api-invokes/post-legacy-user-activate-update'
+import { PostUserSigninOTP } from '../api-invokes/post-user-signin-otp'
 import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video-rating'
 import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
+import { PostUserSignupOTP } from '../api-invokes/post-user-signup-otp'
 import { GetStatesList } from '../api-invokes/get-state-list'
 import { DeleteCard } from '../api-invokes/delete-card'
 
@@ -880,6 +889,69 @@ export class Api {
    */
   static async postUserSigninCreds(payload) {
     return new PostUserSigninCreds().invoke(payload)
+  }
+
+  /**
+   * Post User send otp
+   */
+  static async postUserSendOTP(payload) {
+    return new PostUserSendOTP().invoke(payload)
+  }
+
+  /**
+   * Post Legacy User activate send otp
+   */
+   static async postLegacyUserActivateSendOTP(payload) {
+    return new PostLegacyUserActivateSendOtp().invoke(payload)
+  }
+
+  /**
+   * Post Legacy User activate init
+   */
+   static async postLegacyUserActivateInit(payload) {
+    return new PostLegacyUserActivateInit().invoke(payload)
+  }
+
+  /**
+   * Post Legacy User activate update
+   */
+   static async postLegacyUserActivateUpdate(payload) {
+    return new PostLegacyUserActivateUpdate().invoke(payload)
+  }
+
+
+  /**
+   * Post User change password
+   */
+   static async putChangePassword(payload) {
+    return new PutChangePassword().invoke(payload)
+  }
+
+  /**
+   * Post User update password
+   */
+   static async postUpdatePassword(payload) {
+    return new PostUpdatePassword().invoke(payload)
+  }
+
+  /**
+   * Post User forget password
+   */
+   static async putForgetPassword(payload) {
+    return new PutForgetPassword().invoke(payload)
+   }
+   /**
+    * Post User signin otp
+   */
+  static async postUserSigninOTP(payload) {
+    return new PostUserSigninOTP().invoke(payload)
+  }
+
+  /**
+   * Post User signup otp
+   */
+  static async postUserSignupOTP(payload) {
+    return new PostUserSignupOTP().invoke(payload)
   }
 
   /**

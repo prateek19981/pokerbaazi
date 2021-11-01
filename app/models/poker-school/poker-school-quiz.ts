@@ -48,7 +48,11 @@ export const PokerSchoolQuizModel = types
         self.questionnaire = resp.msg.quiz
         self.totalQuestions = resp.msg.totalQuestions
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolChapterFailed', sentryLogText: 'getPokerSchoolChapterQuiz|getPokerSchoolQuiz' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPokerSchoolChapterFailed',
+          sentryLogText: 'getPokerSchoolChapterQuiz|getPokerSchoolQuiz',
+        })
       }
     }),
 
@@ -57,7 +61,11 @@ export const PokerSchoolQuizModel = types
         const resp = yield Api.getPokerSchoolFreeQuizzes()
         self.freeQuizzes = resp.msg.quizzes
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getPokerSchoolFreeQuizzes' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPokerSchoolFreeQuizzesFailed',
+          sentryLogText: 'getPokerSchoolFreeQuizzes',
+        })
       }
     }),
 
@@ -105,7 +113,11 @@ export const PokerSchoolQuizModel = types
           }
         })
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getQuestionnaireScore' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPokerSchoolFreeQuizzesFailed',
+          sentryLogText: 'getQuestionnaireScore',
+        })
       }
     },
 
@@ -130,7 +142,11 @@ export const PokerSchoolQuizModel = types
         self.isQuizSubmitted = false
       } catch (error) {
         self.isQuizSubmitted = false
-        self.rootStore.showApiError({ error, defaultError: 'postUserDataFailed', sentryLogText: 'postUserSchoolProgress' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'postUserDataFailed',
+          sentryLogText: 'postUserSchoolProgress',
+        })
       }
-    })
+    }),
   }))

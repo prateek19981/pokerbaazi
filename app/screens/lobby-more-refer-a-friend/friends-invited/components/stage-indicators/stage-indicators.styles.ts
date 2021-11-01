@@ -11,10 +11,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.yellow42
   } as ViewStyle,
 
-  StageReachedIndicator: {
+  StageCircularIndicator: {
     height: 12,
     width: 12,
     borderRadius: 6,
+    backgroundColor: colors.palette.green22,
+  } as ViewStyle,
+
+  StageReachedIndicator: {
     backgroundColor: colors.palette.green22,
   } as ViewStyle,
 

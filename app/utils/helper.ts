@@ -18,3 +18,13 @@ export const getDeepClone = (collectionObj) => {
   }
   return collectionObj
 }
+
+export const stringifyArray = (arrText = []) => {
+  const arr = [...arrText]
+  const length = arr.length || 0
+  if (arr.length > 1) {
+    arr[length - 2] = arr[length - 2] + ' and ' + arr[length - 1]
+    arr.pop()
+  }
+  return arr.join(", ")
+}

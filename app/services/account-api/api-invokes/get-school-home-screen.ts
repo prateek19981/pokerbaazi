@@ -42,7 +42,8 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
             responseObj.homeScreenLiveStream = sectionObj[sectionKey].data || []
             responseObj.homeScreenLiveStream = responseObj.homeScreenLiveStream.map(liveStream => {
               const videoId = liveStream.youtubeURL.split('v=')[1]
-              return { ...liveStream, videoId }
+              const tags = Array.isArray(liveStream.tags) ? liveStream.tags : Object.values(liveStream.tags)
+              return { ...liveStream, videoId, tags }
             })
           } else if (sectionKey === 'Feeds') {
             responseObj.homeScreenFeeds = sectionObj[sectionKey].data || []
@@ -55,7 +56,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
               return { ...freeLesson, videoId, id: freeLesson.lessonId, type: 'video' }
             })
           } else if (sectionKey === 'quiz') {
-            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data.filter(item => Number(item.questionCount) !== 0) || []
+            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data?.filter(item => Number(item.questionCount) !== 0) || []
             responseObj.homeScreenQuizzes = responseObj.homeScreenQuizzes.map(quiz => {
               return { ...quiz, id: quiz.quizId, type: 'quiz' }
             })

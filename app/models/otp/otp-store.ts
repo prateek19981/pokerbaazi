@@ -67,12 +67,13 @@ const OtpStore = types
       try {
         self.addListenForOTP()
         self.sendingOTP = true
-        self.showEmailOTPOption = false
         setListenForOtp(true)
         otpRequestStatus(screenId, false)
         const response = yield Api.sendOtp(payload)
         if (response.msg.response?.data?.email) {
           self.showEmailOTPOption = true
+        } else {
+          self.showEmailOTPOption = false
         }
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Alert, ScrollView, View } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -9,7 +9,6 @@ import {
   LoadProgress,
   ScreenHeader,
   FilterButtonsMultiple,
-  PokerSchoolPromotionalCard,
   PokerSchoolLessonCard,
   GenericErrorLottie,
 } from '@components'
@@ -27,8 +26,8 @@ const screenId = 'FreeLessons'
 export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
 
   const { freeLessonsFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
 
@@ -38,7 +37,14 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       await store.PokerSchoolStore.Courses.fetchFreeLessons(screenId, [])
       setIsLoading(false)
     })()
+    return () => store.PokerSchoolStore.Courses.resetFreeLessons()
   }, [])
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await store.PokerSchoolStore.Courses.fetchFreeLessons(screenId, [])
+    setRefreshing(false)
+  }
 
   const getDataFilter = (selectedFilter) => {
     store.PokerSchoolStore.Courses.getFilteredFreeLessons(selectedFilter)
@@ -50,46 +56,48 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   }
 
   const listEmptyComponent = () => (
-    <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
-      isLottie={false}
-      isImage={true}
-    />)
+      <GenericErrorLottie
+        detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+        lottieSource={images['image_no_results']}
+        isLottie={false}
+        isImage={true}
+      />)
+
+  const renderItem = ({ item }) => {
+    const audienceGameType = `${item.audience} ${'|'} ${item.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : item.gameType}`
+    return (
+        <PokerSchoolLessonCard source={item.thumbnail}
+          lessonTitle={item.title}
+          lessonNumber={audienceGameType}
+          duration={item.duration} key={item.lessonId}
+          onPress={() => lessonNavigationHandler(item.id, freeLessons)
+          }
+        />
+    )
+  }
 
   return (
-    <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
-        titleColor={colors.palette.black}
-        backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.allFreeLessons`)}
-        backgroundColor={colors.palette.white}
-        barStyle={'dark-content'}
-      />
-      {isLoading
-        ? <LoadProgress />
-        : filteredFreeLessonsData.length ? <>
-          <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />
-          <ScrollView style={styles.ScrollContainer}>
-            {filteredFreeLessonsData.map((item) => {
-              return (
-                <PokerSchoolLessonCard source={item.thumbnail}
-                  lessonTitle={item.title}
-                  lessonNumber={item.audience}
-                  duration={item.duration} key={item.lessonId}
-                  onPress={() => lessonNavigationHandler(item.id, freeLessons)
-                  }
-                />
-              )
-            })}
-            {/* {homeScreenBanners.length */}
-            {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
-          </ScrollView>
-        </> : <View style={styles.EmptyStateMessage}>
-          {listEmptyComponent()}
-        </View>
-      }
-    </CustomSafeAreaView>
+      <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
+        <ScreenHeader containerStyle={styles.HeaderContainer}
+          titleColor={colors.palette.black}
+          backButtonColor={colors.palette.black}
+          title={translate(`pokerSchoolStatic.allFreeLessons`)}
+          backgroundColor={colors.palette.white}
+          barStyle={'dark-content'}
+        />
+        {freeLessonsFilters &&
+        <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+          : <FlatList
+            keyExtractor={(item, index) => String(index)}
+            data={filteredFreeLessonsData}
+            renderItem={renderItem}
+            contentContainerStyle={styles.ScrollContainer}
+            showsHorizontalScrollIndicator={false}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+            ListEmptyComponent={listEmptyComponent}
+          />}
+      </CustomSafeAreaView>
   )
 },
 )

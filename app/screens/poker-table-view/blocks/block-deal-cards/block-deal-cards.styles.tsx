@@ -81,11 +81,12 @@ export const styles = StyleSheet.create({
     width: 16,
     display: 'none',
     alignSelf: 'flex-start',
-    top: cardHeight / 2 + 6 * Device.tableScale
+    top: cardHeight / 2 + 6 * Device.tableScale,
+    elevation: 20,
   } as ImageStyle,
 
   ShowCardIconNew: {
-    top: cardHeight / 2 - 2 * Device.tableScale,
+    // top: cardHeight / 2 - 2 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.SHOW_CARD_EYE_ICON
   } as ImageStyle
 

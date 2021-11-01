@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -30,10 +30,18 @@ const signInConstraints = {
 
 export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberProps> = observer((props) => {
   const rootStore = useStores()
+  const authDetails = rootStore.AuthStore
   const { addListenForOTP } = rootStore.OtpStore
   const { isLoading, submitDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
+
+  useEffect(() => {
+    (async () => {
+      const mobile = await authDetails.getLastMobile()
+      setMobile(mobile || '')
+    })()
+  }, [authDetails])
 
   const onSubmit = async () => {
     Keyboard.dismiss()

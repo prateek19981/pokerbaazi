@@ -3,20 +3,11 @@ import { InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import {
-  CardView,
-  IconAvatar,
-  CustomSafeAreaView,
-  LoadProgress,
-  ScreenHeader,
-  Button,
-  BetterInput,
-  Otp, Input,
-} from '@components'
-import { Device, secureMail, secureMobileNo } from '@utils'
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, Otp } from '@components'
+import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { colors, fonts, Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { config } from '@config'
 
 import CardLockIcon from './assets/lock.svg'
@@ -82,7 +73,7 @@ const Field = memo((props: FieldProps) => {
     onEdit,
     isDialogOpen = false,
     showInputField = false,
-    showResendButton = true,
+    showResendButton = false,
   } = props
   const [newMobile, setNewMobile] = useState(value)
   const onChangeMobile = useRef(mobile => {
@@ -108,11 +99,12 @@ const Field = memo((props: FieldProps) => {
             keyboardType={'number-pad'}
             defaultValue={value}
             maxLength={10}
+            autoFocus={true}
             onChangeText={onChangeMobile} />)
         }
-        {showResendButton && onPress && (
+        {onPress && (
           <TouchableOpacity onPress={() => onPress(newMobile)}>
-            <Text style={[styles.VerifyText, isDialogOpen ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
+            <Text style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -142,13 +134,13 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
     showResendButton = () => {},
   } = props
   const [timerValue, setTimerValue] = useState(25)
-  const [visible, setVisible] = useState(enabled)
+  const [visible, setVisible] = useState(!!enabled)
   const [otp, setOTP] = useState('')
   const [emailOtp, setEmailOTP] = useState('')
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    resetTimer ? setTimerValue(25) : setTimerValue(0)
+    if (resetTimer) setTimerValue(25)
   }, [resetTimer])
   let timerInterval
   useEffect(() => {
@@ -170,7 +162,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
       setOTP('')
       setEmailOTP('')
     }
-    setVisible(enabled)
+    setVisible(!!enabled)
   }, [enabled])
 
   useEffect(() => {
@@ -180,11 +172,11 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
   }, [isIncorrectOtp])
 
   const onSubmit = () => {
-    if (otp.length !== 6 || emailOtp.length !== 6) {
+    if (otp.length !== 6 || (showEmailOTPOption && emailOtp.length !== 6)) {
       setMessage('Please enter correct otp value')
       return
     }
-    timerInterval && clearTimeout(timerInterval)
+    // timerInterval && clearTimeout(timerInterval)
     onOTPSubmit(otp, emailOtp)
     setMessage('')
   }
@@ -219,7 +211,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
         {
           showEmailOTPOption ? (
             <View>
-              <View style={styles.OtpPartition}></View>
+              <View style={styles.OtpPartition}/>
               <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
               <Otp isFocused={visible}
                 onOTPFilled={emailOtpReceived}
@@ -256,7 +248,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const authDetails = store.AuthStore
 
   const navigation = useNavigation()
-  const [showResendButton, setShowResendButton] = useState(true)
+  const [isResendButtonActive, setResendButtonActive] = useState(true)
   const [resetTimer, setTimer] = useState(false)
   const [newMobile, setNewMobile] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
@@ -288,6 +280,14 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       toggleOTPDialog(screenId, false)
     }
   }, [])
+  /* useEffect(() => {
+    console.log(isOTPDialogOpen[screenId], sendingOTP, isUpdatingPhoneNumber, showResendButton)
+    if (!isOTPDialogOpen[screenId] && !sendingOTP) {
+      setIsUpdatingPhoneNumber(false)
+      setShowResendButton(true)
+    }
+    console.log(isUpdatingPhoneNumber)
+  }, [sendingOTP]) */
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -351,42 +351,48 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionText={isUpdatingPhoneNumber ? (isOTPDialogOpen[screenId] ? 'RESEND OTP' : 'GET OTP') : 'VERIFIED'}
               actionCompleted={!isUpdatingPhoneNumber}
               onPress={(text) => {
-                if (String(text) !== String(personalInformation.mobile)) {
-                  setErrorMsg('')
-                  setNewMobile(text)
-                  const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
-                  requestOtp(screenId, payload)
-                  setTimer(true)
-                  setShowResendButton(false)
-                  isUpdatingPhoneNumber && toggleOTPDialog(screenId, true)
-                  // setIsUpdatingPhoneNumber(false)
-                } else {
-                  setErrorMsg(translate('accountApi.mobileErrorMsg'))
+                if (isUpdatingPhoneNumber && (isOTPDialogOpen[screenId] ? isResendButtonActive : true)) {
+                  if (String(text) !== String(personalInformation.mobile)) {
+                    setErrorMsg('')
+                    setNewMobile(text)
+                    setResendButtonActive(false)
+                    const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
+                    requestOtp(screenId, payload)
+                    setTimer(true)
+                    isUpdatingPhoneNumber && toggleOTPDialog(screenId, true)
+                    // setIsUpdatingPhoneNumber(false)
+                  } else {
+                    setErrorMsg(translate('accountApi.mobileErrorMsg'))
+                    // setIsUpdatingPhoneNumber(false)
+                    // setShowResendButton(true)
+                  }
                 }
               }}
-              showEditOption={!isUpdatingPhoneNumber}
+              showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
               showInputField={isUpdatingPhoneNumber}
               onEdit={() => setIsUpdatingPhoneNumber(true)}
               isDialogOpen={isOTPDialogOpen[screenId]}
-              showResendButton={showResendButton}
+              showResendButton={isResendButtonActive}
             />
             {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
             {isOTPDialogOpen[screenId] &&
-            <OtpComponent enabled={true} showEmailOTPOption={showEmailOTPOption}
+            <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={showEmailOTPOption}
               showResendButton={() => {
-                setShowResendButton(true)
+                setResendButtonActive(true)
                 setTimer(false)
               }}
               resetTimer={resetTimer}
               isIncorrectOtp={otpError}
               onOTPSubmit={async (otp, emailOtp) => {
-                await store.UserStore.updateProfileDetails(screenId, {
+                const resp = await store.UserStore.updateProfileDetails(screenId, {
                   'mobile': newMobile,
                   'otp': otp,
                   'email_otp': emailOtp,
                 })
-                !isUpdatingProfileDetails && toggleOTPDialog(screenId, false)
-                setIsUpdatingPhoneNumber(false)
+                if (resp !== null) {
+                  toggleOTPDialog(screenId, false)
+                  setIsUpdatingPhoneNumber(false)
+                }
                 // setIsDialogOpen(false)
               }} />}
             <Field label={'Email Address'}
@@ -440,7 +446,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      <Button
+                       <Button
                         title={translate('accountApi.changeBankDetails')}
                         type='clear'
                         raised={true}
@@ -453,7 +459,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                             isEditable: true,
                           })
                         }}
-                      />
+                       />
                     </View>
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>

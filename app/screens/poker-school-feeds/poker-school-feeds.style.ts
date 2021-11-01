@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DescriptionContainer: {
-    marginTop: 20,
+    marginTop: 10,
     marginLeft: 15,
     width: 289,
   } as ViewStyle,
@@ -35,4 +35,14 @@ export const styles = StyleSheet.create({
   EmptyStateMessage: {
     flex: 1,
   } as ViewStyle,
+
+  AbsoluteLoader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1
+  } as ViewStyle,
+
 })

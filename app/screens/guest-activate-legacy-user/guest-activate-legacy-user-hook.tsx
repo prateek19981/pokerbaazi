@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { countryCode, FlowType, getMessage, MfaType } from '@utils'
-import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
 import { ActivateSendOtp } from '../../services/firebase-oauth/types/legacy-user/activate-send-otp'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from '../../services/firebase-oauth/config'
 
 export const useActivateLegacyUserHook = (creds) => {
-  const { apiStatus, apiError, init, sendOTP } = useActivateLegacyUser()
   const [mobile, setMobile] = useState('')
   const [isLoading, setLoading] = useState<boolean>(false)
   const [loadingInit, setLoadingInit] = useState<boolean>(false)
@@ -18,65 +16,88 @@ export const useActivateLegacyUserHook = (creds) => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { showSnackbar } = rootStore.ToasterStore
+  const { sendOtpLegacyUser, initLegacyUser } = rootStore.AuthStore
 
-  const submitDetails = (phoneNumber) => {
+  const submitDetails = async (phoneNumber) => {
     setLoading(true)
     const payload: ActivateSendOtp = {
       'phno': phoneNumber,
       'user_id': userInfo.user_id,
       'nonce': userInfo.nonce,
-      'transaction_key': userInfo.transaction_key
+      'transaction_key': userInfo.transaction_key,
     }
     setMobile(phoneNumber)
-    sendOTP(payload)
+    // sendOTP(payload)
+    const apiStatus = await sendOtpLegacyUser(payload)
+    if (apiStatus && apiStatus === 45444) {
+      // Transaction timed out, initiating transaction again
+      setInitFailed(true)
+      init(initCreds)
+    } else if (apiStatus && typeof apiStatus === 'object') {
+      if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
+        navigation.navigate('GuestOneTimePassword', {
+          flowType: FlowType.ActivateLegacyUser,
+          mfaType: MfaType.CustomMfa,
+          phoneNo: phoneNumber,
+          userInfo: {
+            ...userInfo,
+            phno: { 'number': userInfo.phno.number, 'country_code': userInfo.phno.country_code },
+          },
+          creds,
+        })
+      } else {
+        navigation.navigate('GuestOneTimePassword', {
+          flowType: FlowType.ActivateLegacyUser,
+          mfaType: MfaType.FirebaseMfa,
+          phoneNo: phoneNumber,
+          userInfo,
+          creds,
+        })
+      }
+    } else {
+      setLoading(false)
+    }
+  }
+  const init = async (creds) => {
+    const apiStatus = await initLegacyUser(creds)
+    if (apiStatus.status === 'ok') {
+      setUserInfo(apiStatus.data/* {
+        'user_id': apiStatus.data.user_id,
+        'nonce': apiStatus.data.nonce,
+        'transaction_key': apiStatus.data.transaction_key,
+      } */)
+      setLoadingInit(false)
+      if (initFailed) submitDetails(mobile)
+      setInitFailed(false)
+    } else if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
+      navigation.navigate('GuestOneTimePassword', {
+        flowType: FlowType.ActivateLegacyUser,
+        mfaType: MfaType.CustomMfa,
+        phoneNo: apiStatus.data.phno.number,
+        userInfo: {
+          ...userInfo,
+          phno: { 'number': apiStatus.data.phno.number, 'country_code': apiStatus.data.phno.country_code },
+        },
+        creds,
+      })
+    } else {
+      navigation.navigate('GuestOneTimePassword', {
+        flowType: FlowType.ActivateLegacyUser,
+        mfaType: MfaType.FirebaseMfa,
+        phoneNo: apiStatus.data.phno.number,
+        userInfo,
+        creds,
+      })
+    }
+    if (apiStatus && apiStatus === 45444) {
+      // Transaction timed out, initiating transaction again
+      setInitFailed(true)
+      init(initCreds)
+    }
+    setLoading(false)
   }
 
-  useEffect(() => {
-    if (apiError) {
-      if ('errCode' in apiError && apiError.errCode === 45444) {
-        // Transaction timed out, initiating transaction again
-        setInitFailed(true)
-        init(initCreds)
-      } else {
-        showSnackbar({ status: SnackbarStatus.ERROR, error: getMessage(apiError) }, { translate: false, priority: ToasterPriority.HIGH })
-        setLoading(false)
-      }
-    }
-  }, [apiError])
-
-  useEffect(() => {
-    let unmounted = false
-    ;(async () => {
-      setLoading(false)
-      if (apiStatus && typeof apiStatus === 'object') {
-        if ('initStatus' in apiStatus && apiStatus.initStatus === 'INIT_SUCCESS') {
-          setUserInfo(apiStatus.userInfo)
-          setLoadingInit(false)
-          if (initFailed) submitDetails(mobile)
-          setInitFailed(false)
-        } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
-          navigation.navigate('GuestOneTimePassword', {
-            flowType: FlowType.ActivateLegacyUser,
-            mfaType: MfaType.CustomMfa,
-            phoneNo: mobile,
-            userInfo: { ...userInfo, phno: { 'number': mobile, 'country_code': countryCode } },
-            creds
-          })
-        } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          navigation.navigate('GuestOneTimePassword', {
-            flowType: FlowType.ActivateLegacyUser,
-            mfaType: MfaType.FirebaseMfa,
-            phoneNo: mobile,
-            userInfo,
-            creds
-          })
-        }
-      }
-    })()
-    return () => { unmounted = true }
-  }, [apiStatus])
-
-  const initActivateLegacyUser = (creds) => {
+  const initActivateLegacyUser = async (creds) => {
     setLoadingInit(true)
     setInitCreds(creds)
     setInitFailed(false)

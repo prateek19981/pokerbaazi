@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotesContainer: {
-    height: Device.verticalScale(165),
+    height: Device.verticalScale(220),
   } as ViewStyle,
 
   SubUserDetailContainer: {
@@ -396,8 +396,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ThrowObjectIcon: {
-    height: Device.horizontalScale(50),
-    width: Device.horizontalScale(50),
+    height: Device.horizontalScale(72),
+    width: Device.horizontalScale(72),
     marginVertical: Device.verticalScale(5),
     marginHorizontal: Device.horizontalScale(5)
   } as ImageStyle,

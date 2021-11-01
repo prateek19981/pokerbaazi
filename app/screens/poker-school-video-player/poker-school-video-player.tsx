@@ -9,7 +9,7 @@ import {
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
   PokerSchoolBottomListModal,
-  LoadProgress,
+  LoadProgress, CustomSafeAreaView,
 } from '@components'
 
 import { colors } from '@theme'
@@ -17,6 +17,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import { Device } from '@utils'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -34,7 +35,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const navigation = useNavigation()
   const rootStore = useStores()
 
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { videoStatus, currentItem, nextItem, activeList } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
@@ -55,7 +55,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   useEffect(() => {
     return () => {
       setShowMoreButton(false)
-      setNumLines(3)
+      setNumLines(undefined)
       setTextShown(false)
     }
   }, [currentItem])
@@ -69,9 +69,9 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [])
 
   const onTextLayout = (e) => {
-    if (e.nativeEvent.lines.length >= 3 && !textShown) {
-      setShowMoreButton(true)
+    if (e.nativeEvent.lines.length > 3 && !textShown) {
       setNumLines(3)
+      setShowMoreButton(true)
     }
   }
 
@@ -133,8 +133,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [])
 
+  useEffect(() => {
+    return () => rootStore.PokerSchoolStore.Courses.resetCurrentItem()
+  }, [])
+
   return (
-    <View style={styles.Container}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -142,7 +146,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      {isLoading ? <LoadProgress visible={true}/> : <><View style={styles.InnerContainer}>
+      {isLoading ? <LoadProgress visible={true} /> : <><View style={styles.InnerContainer}>
         <View style={styles.VideoContainer}>
           <CustomYoutubeIframe
             videoId={currentItem.videoId}
@@ -157,7 +161,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           <Text onTextLayout={onTextLayout}
             numberOfLines={numLines}
             style={styles.Description}
-            ellipsizeMode='tail'>
+          >
             {currentItem.description}
           </Text>
           {showMoreButton
@@ -195,6 +199,6 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         onHideModal={onHideModalHandler}
         nextScreen={bottomListNavigationHandler}
       />
-    </View>
+    </CustomSafeAreaView>
   )
 })

@@ -3,7 +3,15 @@ import { View, Text, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSchoolBottomTile, PokerSchoolPromotionalCard } from '@components'
+import {
+  Button,
+  LoadProgress,
+  ScreenHeader,
+  PokerSchoolBottomListModal,
+  PokerSchoolBottomTile,
+  PokerSchoolPromotionalCard,
+  CustomSafeAreaView,
+} from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { AnswerType } from '@constants'
@@ -132,7 +140,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     Alert.alert('To be discussed')
   }
 
-  return <View style={styles.Container}>
+  return <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
       width='100%'
       style={styles.BackgroundImage}>
@@ -195,5 +203,5 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       onPress={onShowModalHandler}
     />
     </>}
-  </View>
+  </CustomSafeAreaView>
 })

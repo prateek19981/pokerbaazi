@@ -235,7 +235,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   useEffect(() => {
     if (loaded) {
-      RNBootSplash.hide().then(() => {})
+      RNBootSplash.hide({ fade: true }).then(() => {})
       isFunction(props.onRendered) && props.onRendered()
     }
   }, [loaded])

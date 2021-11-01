@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import debounce from 'lodash/debounce'
 
 import { BetterInput, CardView, CustomButton, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
@@ -47,6 +48,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     })()
   }, []))
 
+  const withdrawAmount = debounce(async () => {
+    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
+    await store.WithDrawStore.postWithdrawAmount(screenId)
+  }, 500)
+
   const onWithdraw = async () => {
     Keyboard.dismiss()
     if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
@@ -70,8 +76,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
-    await store.WithDrawStore.postWithdrawAmount(screenId)
+    withdrawAmount()
   }
 
   const otpRequest = () => {

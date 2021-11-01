@@ -69,7 +69,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.quiz`)}
+        title={translate(`pokerSchoolStatic.allPracticeQuizzes`)}
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />

@@ -131,7 +131,7 @@ static void InitializeFlipper(UIApplication *application) {
   if([appType isEqualToString : @"school"]){
     [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
   } else {
-    [RNBootSplash initWithStoryboard:@"EndBossTourneySplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PokerBaaziSplash" rootView:rootView];
   }
 
   [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];

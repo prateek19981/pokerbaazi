@@ -15,7 +15,7 @@ import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
 import { styles } from './cashier-payment-status.styles'
 import { translate } from '@translate'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, SnackbarStatus } from '@constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -53,7 +53,7 @@ export const CashierPaymentStatus = observer(() => {
     updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -81,7 +81,9 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const onToPanVerfication = () => {
-    if (releaseMessage) {
+    if (digiLockerUrlError) {
+      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
+    } else if (releaseMessage) {
       rootStore.ToasterStore.showDialog({
         status: DIALOG_STATE.REQUESTED,
         header: translate('accountApi.ftdHeader'),

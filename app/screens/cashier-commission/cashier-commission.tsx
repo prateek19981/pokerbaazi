@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import debounce from 'lodash/debounce'
 
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC } from '@utils'
@@ -101,6 +102,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     })
   }
 
+  const withdrawAmount = debounce(async () => {
+    await updateAmountToWithDraw(withdrawalAmount)
+    await postWithdrawAmount(screenId, true, isTransferring.current)
+  }, 500)
+
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
@@ -125,8 +131,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       return
     }
     isTransferring.current = !isWithdraw
-    await updateAmountToWithDraw(withdrawalAmount)
-    await postWithdrawAmount(screenId, true, isTransferring.current)
+    withdrawAmount()
   }
 
   const onOTPSubmit = (otp) => {

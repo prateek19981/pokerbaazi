@@ -26,10 +26,8 @@ export class GetReferralList implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data = [] } = response
-    // TODO - remove below after confirming response
     const _data = data.list ? data.list : data
 
-    // @ts-ignore
     const getStageStatus = (totalCoins, slabStart, slabEnd, docStatus) => {
       if (totalCoins === 0 && slabStart === 0 && (docStatus === 'completed' || docStatus === 'missed')) {
         return 'active'
@@ -43,9 +41,10 @@ export class GetReferralList implements BaseApiHandler {
       ) {
         return 'active'
       }
+
+      return ''
     }
 
-    // @ts-ignore
     const getDocStatus = (docStatus, txnStatus, totalCoins) => {
       if (totalCoins === 0 && docStatus === 'pending' && txnStatus === 'pending') {
         return 'active'
@@ -53,9 +52,10 @@ export class GetReferralList implements BaseApiHandler {
         return 'pending'
       } else if (docStatus === 'approved' && txnStatus === 'pending') {
         return 'missed'
-      } else if (docStatus === 'approved' && txnStatus === 'success') {
+      } else if (txnStatus === 'success') {
         return 'completed'
       }
+      return ''
     }
 
     const getStagesBreakup = (data, docStatus) => {
@@ -92,7 +92,7 @@ export class GetReferralList implements BaseApiHandler {
 
     const referralList = _data?.map(item => {
       const _totalCoins = item.bonus_breakup.filter(i => i.activity_key === 'rakeback')[0].total_coins
-      const docTxn = item.bonus_breakup.filter(i => i.activity_key === 'registration')[0].txn_status
+      const docTxn = item.bonus_breakup.filter(i => i.activity_key === 'registration')[0]?.txn_status || ''
       const docStatus = getDocStatus(item.doc_status, docTxn, _totalCoins)
       return {
         referralName: item.referral_name,

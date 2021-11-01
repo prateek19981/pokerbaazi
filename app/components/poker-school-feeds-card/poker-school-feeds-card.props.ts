@@ -10,7 +10,7 @@ export interface PokerSchoolFeedsCardProps {
   isActive?: boolean,
   time?: string,
   isDisable?: boolean
-  proficiency?: string,
+  tags?: Array<string>,
   language?: string,
   videoURL?: string,
   streamId?: string,

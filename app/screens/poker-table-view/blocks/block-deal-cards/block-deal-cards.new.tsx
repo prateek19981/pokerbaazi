@@ -290,7 +290,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             isAlreadyOpen: new Animated.Value(0), // It will track whether the card is already open or not
             percentVisible: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
-            currentUser: false
+            currentUser: false,
+            forcedFlip: false
           })),
       [points.numberOfSeats],
     )
@@ -390,6 +391,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const durationCards = duration.DEAL_CARDS_OPEN + (duration.DEAL_CARDS_OPEN - time)
       const openSeats = userSeats.reduce((total, info) => {
         const meta = seats[info.seatId]
+        meta.forcedFlip = !!info.forcedFlip
+
         const cards = info.cards.map((face: string, index: number) => {
           const cardId = info.seatId + index * points.numberOfSeats
           return {
@@ -419,7 +422,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           return total.concat(cards)
         }, [])
           .forEach(({ meta, face }) => {
-            if (!(meta?.face?.current && meta?.face?.current !== face)) {
+            if (!(meta?.face?.current && (meta?.face?.current !== face || meta.seat.forcedFlip))) {
               meta.setCard(face, frontDeckType)
             }
           })
@@ -454,7 +457,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
         openSeats.forEach(seat => {
           seat.cards.forEach(({ meta, face }) => {
-            if (meta?.face?.current && meta?.face?.current !== face) {
+            if (meta?.face?.current && (meta?.face?.current !== face || seat.meta.forcedFlip)) {
               meta.updateCard(meta?.face?.current, face, frontDeckType)
             }
           })

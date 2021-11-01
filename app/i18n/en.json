@@ -168,10 +168,10 @@
     "failedToBeTopUser": "You are not in top 50. Play more to get spot in this leaderboard.",
     "referShareTitle": "Play Poker on PokerBaazi",
     "referShareMessage": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__ at __LINK__. I'll see you at the felts!",
-    "referShareMessageWhatsApp": "__REFERRER_NAME__ is playing real cash games and winning big rewards on India's biggest poker platform, join them now! We've prepared your PokerBaazi starter pack, which includes a *₹100 sign-up reward* and - a *100% bonus* on your first cash deposit. \nUse the referral code: *__REFERRAL_CODE__* to kickstart your journey! Install link: __LINK__",
-    "referShareMessageMoreOption": "__REFERRER_NAME__ is winning big prizes playing real money games along with 2 million+ users on India’s biggest poker platform! Your Poker Baazi starter pack is ready and waiting, consisting of a ₹100 sign-up reward and a 100% bonus on your 1st deposit. Use the referral code: __REFERRAL_CODE__ to enter the world of online poker in style! Installation link: __LINK__",
-    "referShareMessageHindiWhatsApp": "__REFERRER_NAME__ जीत रहे हैं अस्ली कैश इंडिया के सबसे बड़े पोकर ऐप पर।उनके साथ खेल के आप भी जीत सकते है! आप का स्टार्टर पैक तैय्यर है- *₹100 का साइन-अप बोनस*, और पेहला डिपॉजिट होगा फ्री में डबल। \nकरो *__REFERRAL_CODE__* कोड को यूज़ और शुरू करो अपने पोकर का सफर अभी!  इनस्टॉल करो: __LINK__",
-    "referShareMessageHindiMoreOption": "__REFERRER_NAME__ खेल रहे हैं पोकर और जीत रहे हैं कैश  20 लाख बाज़ीगरों के साथ भारत के सब्स बैड ऐप पर।आप का स्टार्टर पैक भी तैय्यर है, ₹100 के साइन-अप बोनस और 100% डिपॉजिट बोनस के साथ।करो __REFERRAL_CODE__ यूज़ और बन जाओ पोकर की दुनिया का हिस्सा! इनस्टॉल करने को क्लिक करें: __LINK__",
+    "referShareMessageWhatsApp": "On PokerBaazi, referring is caring. I am winning big prizes playing real money games with 2 million+ users on India’s biggest poker platform. You can win too! Start your poker journey smoothly in style with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get the app: __LINK__",
+    "referShareMessageMoreOption": "Referring is caring. I am winning big prizes playing real money games with 2 million+ players on PokerBaazi. You can too! Start your poker journey in style with my referral code __REFERRAL_CODE__ and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get it now: __LINK__",
+    "referShareMessageHindiWhatsApp": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। इंतज़ार किसका है? पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
+    "referShareMessageHindiMoreOption": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड : __REFERRAL_CODE__ इंस्टॉल लिंक:  __LINK__",
     "referLinkTitle": "Play Poker on PokerBaazi",
     "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
     "branchShareReferFeature": "share",
@@ -275,7 +275,9 @@
     "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time",
     "removeCardHeader": "Remove Card",
     "verificationFailed": "Account verification failed! Please try again after sometime",
-    "removeCardMessage": "Are you sure you want to delete this Card?"
+    "removeCardMessage": "Are you sure you want to delete this Card?",
+    "bonusInfo": "Bonus Info",
+    "digiLockerUrlError": "We are facing some technical issues, please try again later or contact support"
   },
 
   "authApi": {
@@ -283,7 +285,9 @@
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
     "getGameTokenNotPresent": "Invalid session. Please log in again",
     "lobbyConnectionFailed": "Session expired. Please log in again",
-    "getUserInfoFailed": "We could not fetch your details. Please log in again"
+    "getUserInfoFailed": "We could not fetch your details. Please log in again",
+    "apiNotImplemented": "API NOT IMPLEMENTED",
+    "resetPasswordSuccess": "Password is updated successfully"
   },
   "trackingEventNames": {
     "buttonClick": "button_click",
@@ -704,14 +708,14 @@
   "pokerSchoolApi": {
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
-    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
+    "postUserDataFailed": "Unable to submit your responses. Please try again or contact support",
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
     "noDataFound": "Unable to fetch details. Please try again"
   },
   "inviteAndEarn": {
-    "RAFscreenId": "Invite And Earn",
+    "inviteAndEarn": "Invite And Earn",
     "transactions": {
       "screenId": "ReferralTransaction"
     },
@@ -781,7 +785,8 @@
     "courses": "Course",
     "okay": "OKAY",
     "quiz": "Quiz",
-    "allFreeLessons": "All Free Lessons",
+    "allPracticeQuizzes": "All Practice Quizzes",
+    "allFreeLessons": "All Individual Lessons",
     "feed": "Feed",
     "allCourses": "All Courses",
     "video": "Videos",

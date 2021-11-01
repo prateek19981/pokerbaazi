@@ -25,7 +25,7 @@ const routes = [
 
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
   const navigation: any = useNavigation()
-  const { activeRoute = 'GuestLoginCredentials' } = props.route?.params
+  const { activeRoute = 'GuestLoginMobileNumber' } = props.route?.params
 
   const handleNavigate = (item) => {
     if (item.routeName === 'Home') {
