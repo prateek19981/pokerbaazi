@@ -290,7 +290,9 @@
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
     "getGameTokenNotPresent": "Invalid session. Please log in again",
     "lobbyConnectionFailed": "Session expired. Please log in again",
-    "getUserInfoFailed": "We could not fetch your details. Please log in again"
+    "getUserInfoFailed": "We could not fetch your details. Please log in again",
+    "apiNotImplemented": "API NOT IMPLEMENTED",
+    "resetPasswordSuccess": "Password is updated successfully"
   },
   "trackingEventNames": {
     "buttonClick": "button_click",
@@ -712,7 +714,7 @@
   "pokerSchoolApi": {
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
-    "postUserDataFailed": "Unable to submit your responses. Please try gain or contact support",
+    "postUserDataFailed": "Unable to submit your responses. Please try again or contact support",
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
@@ -789,7 +791,8 @@
     "courses": "Course",
     "okay": "OKAY",
     "quiz": "Quiz",
-    "allFreeLessons": "All Free Lessons",
+    "allPracticeQuizzes": "All Practice Quizzes",
+    "allFreeLessons": "All Individual Lessons",
     "feed": "Feed",
     "allCourses": "All Courses",
     "video": "Videos",
@@ -807,7 +810,10 @@
     "reminderSetSuccessfully": "Reminder set Successfully!",
     "reminderSetSuccessfullyFor": "Reminder set successfully for __Time__",
     "reminderCantBeSetAtThisTime": "Reminder can’t be set at this time. Please try again later.",
-    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__"
+    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__",
+    "texasHoldem": "Texas Hold'em",
+    "readMore": "Read More",
+    "readLess": "Read Less"
 
   },
   "mediaPlayer": {

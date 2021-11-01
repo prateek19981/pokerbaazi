@@ -18,6 +18,12 @@ export const envSchool = {
     dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
   },
 
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config-school.json?V=10',
+    timeout: 5000,
+  },
+
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.amazonaws.com/pokerSchoolAllApps/',
     configFileName: 'miniBanner.json',

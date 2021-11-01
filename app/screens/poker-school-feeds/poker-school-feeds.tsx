@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { View, ScrollView, Text } from 'react-native'
+import { View, Text, FlatList, RefreshControl } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -20,6 +20,7 @@ import { styles } from './poker-school-feeds.style'
 import { translate } from '@translate'
 
 export interface PokerSchoolFeedsProps {}
+
 const screenId = 'PokerSchoolFeeds'
 
 export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observer(() => {
@@ -28,16 +29,25 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
+  const [refreshing, setRefreshing] = useState(false)
 
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
-      setIsLoading(false)
-    })()
-  }, [])
+    if (isFocused) {
+      (async () => {
+        setIsLoading(true)
+        await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+        setIsLoading(false)
+      })()
+    }
+  }, [isFocused])
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+    setRefreshing(false)
+  }
 
   const getDataFilter = async (selectedFilter) => {
     store.PokerSchoolStore.Feeds.getFilteredFeeds(selectedFilter)
@@ -51,6 +61,24 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     }
   }
 
+  const renderFeeds = ({ item, index }) => {
+    return (
+      <View style={styles.Container}>
+        <View style={styles.IframeContainer}>
+          <CustomYoutubeIframe
+            videoId={item.videoId}
+            onChangeStateCustom={(event) => onChange(event, index)}
+            play={index === playing}
+          />
+        </View>
+
+        <View style={styles.DescriptionContainer}>
+          <Text numberOfLines={2} lineBreakMode={'tail'}>{item.title}</Text>
+        </View>
+      </View>
+    )
+  }
+
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
@@ -61,7 +89,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   )
 
   return (
-    <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -70,33 +98,17 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <LoadProgress visible={true}/>
-        : filteredFeeds.length ? <>
-          <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />
-          <ScrollView>
-            {filteredFeeds.map((item, index) => {
-              return (
-                <View key={index} style={styles.Container}>
-                  <View style={styles.IframeContainer}>
-                    <CustomYoutubeIframe
-                      videoId={item.videoId}
-                      onChangeStateCustom={(event) => onChange(event, index)}
-                      play={index === playing}
-                    />
-                  </View>
-
-                  <View style={styles.DescriptionContainer}>
-                    <Text numberOfLines={2} lineBreakMode={'tail'}>{item.title}</Text>
-                  </View>
-                </View>
-              )
-            })
-            }
-          </ScrollView>
-        </> : <View style={styles.EmptyStateMessage}>
-          {listEmptyComponent()}
-        </View>
-      }
-    </CustomSafeAreaView>
+      {filteredFeeds &&
+      <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+        : <FlatList
+          keyExtractor={(item, index) => String(index)}
+          data={filteredFeeds}
+          renderItem={renderFeeds}
+          contentContainerStyle={styles.ContentContainer}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          ListEmptyComponent={listEmptyComponent}
+        />}
+    </View>
   )
 })

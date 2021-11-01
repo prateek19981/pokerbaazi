@@ -401,7 +401,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               actionText={kycRemainingSteps.kycRemainingStep !== 4 ? 'VERIFIED' : (personalInformation.email ? 'VERIFY' : 'ADD EMAIL')}
               onPress={() => { kycRemainingSteps.kycRemainingStep === 4 && navigation.navigate('CashierVerifyAccount') }} />
             {
-              !Device.isFree &&
+              Device.isFull &&
               <Field
                 label={'DATE OF BIRTH'}
                 value={
@@ -433,7 +433,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </View>
           </CardView>
           {
-            !Device.isFree && !Device.isSchool &&
+            Device.isFull &&
             <>
               <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
               <CardView style={[styles.Form, styles.NoHorizontalPadding]}>

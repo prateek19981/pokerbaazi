@@ -33,15 +33,8 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
           />
           <Text style={styles.QuizCount}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount !== 0 && quizCountText}</Text>
         </View>
-        <View style={styles.LanguageContainer}>
-          <Icon name='languages'
-            size={12}
-            color={colors.palette.grey41}
-          />
-          <Text style={styles.QuizCount}>{language}</Text>
-        </View>
         <View style={styles.ImageContainer}>
-          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'}/>
+          <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
           <Icon name='play'
             size={18}
             color={colors.palette.white}

@@ -929,7 +929,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   }
 
   // Show/Hide user action
-  if (userTurnOptions) {
+  if (userInGame && !isFolded && !isSitOut && userTurnOptions) {
     this.fireAnimationEvent('table-player-action-show', userTurnOptions)
   } else {
     this.fireAnimationEvent('table-player-action-hide', hideActions)

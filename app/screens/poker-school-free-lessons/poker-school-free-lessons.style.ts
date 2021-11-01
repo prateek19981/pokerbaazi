@@ -19,6 +19,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollContainer: {
+    flexGrow: 1,
     paddingHorizontal: 25
   } as ViewStyle,
 
@@ -30,4 +31,13 @@ export const styles = StyleSheet.create({
   EmptyStateMessage: {
     flex: 1
   } as ViewStyle,
+
+  AbsoluteLoader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
+  } as ViewStyle,
+
+  Container: {
+    flex: 1,
+  }
 })

@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, View, Text, ScrollView } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { View, Text, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader, PokerSchoolPromotionalCard } from '@components'
+import { LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -10,6 +10,7 @@ import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapt
 
 import { styles } from './poker-school-chapter.style'
 import { isEmpty } from '@utils'
+import { translate } from '@translate'
 
 export interface SchoolChapterProps {
   route: {
@@ -26,10 +27,12 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const store = useStores()
 
   const [isLoading, setIsLoading] = useState(true)
+  const [showMoreButton, setShowMoreButton] = useState(false)
+  const [numLines, setNumLines] = useState(undefined)
+  const [totalNumLines, setTotalNumLines] = useState(undefined)
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
 
   const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
 
   useEffect(() => {
     (async () => {
@@ -38,6 +41,24 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
       setIsLoading(false)
     })()
   }, [])
+
+  const onTextLayout = (e) => {
+    if (!totalNumLines) {
+      setTotalNumLines(e.nativeEvent.lines.length)
+      setNumLines(2)
+    }
+    if (e.nativeEvent.lines.length > 2) {
+      setShowMoreButton(true)
+    }
+  }
+
+  const toggleTextShown = () => {
+    if (numLines < totalNumLines) {
+      setNumLines(totalNumLines)
+    } else {
+      setNumLines(2)
+    }
+  }
 
   useEffect(() => {
     if (!isEmpty(chapterDetails)) {
@@ -61,13 +82,21 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
             <View style={styles.TagView}>
               <Text style={styles.Tag}>{chapterDetails.gameType}</Text>
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
-              <View style={styles.BlankView} />
             </View>
-            <Text numberOfLines={2} style={styles.Title}>{chapterDetails.description}</Text>
-            <View style={styles.TabNavigator}>
+            <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
+              <Text
+                onTextLayout={onTextLayout}
+                numberOfLines={numLines}
+                style={styles.DescriptionText}
+              >
+                {chapterDetails?.description}
+              </Text>
+              {showMoreButton ? <Text onPress={toggleTextShown} style={styles.ToggleText}>
+                {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
+              </Text> : null}
+             <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator />
-            </View>
-            {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromoCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
+             </View>
           </ScrollView>
       }
     </View>

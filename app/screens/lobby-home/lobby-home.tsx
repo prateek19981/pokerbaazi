@@ -122,7 +122,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     if (isFocused) {
       store.CashierStore.getCashierData('balance-home', false, false)
-      !Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      Device.isFull && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
 
@@ -207,7 +207,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance/>
       {
-        !Device.isFree &&
+        Device.isFull &&
          <TouchableOpacity onPress={() => navigateToNotifications()}>
            <IconHeader icon='header-notification' color={colors.palette.white} size={24} style={styles.TableRoundButton} />
            {isNewNotificationsAvailable &&
@@ -276,7 +276,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
+      {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
         <Nudge
           title={translate('lobbyHome.addCashNudge')}
           description={translate('lobbyHome.topUpBalanceNow')}

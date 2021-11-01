@@ -265,6 +265,10 @@ export const Device = {
     return BuildConfig.BUILD_TYPE === 'release'
   },
 
+  get isFull(): boolean {
+    return BuildConfig.APP_TYPE === 'full'
+  },
+
   get isFree(): boolean {
     return BuildConfig.APP_TYPE === 'free'
   },

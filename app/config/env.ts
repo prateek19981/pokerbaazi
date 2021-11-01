@@ -74,7 +74,7 @@ export default {
     details: enableBlocks && true,
     rit: enableBlocks && true,
     handStrengthMeter: enableBlocks && true,
-    throwingObjects: enableBlocks && false
+    throwingObjects: enableBlocks && true
   },
 
   ENABLED_MODALS: {
@@ -127,6 +127,7 @@ export default {
     ABOUT_US: "https://www.pokerbaazi.com/aboutus",
     TERMS_OF_USE: "https://www.pokerbaazi.com/terms-of-use",
     TERMS_OF_USE_FREE: "https://www.pokerbaazi.net/terms-of-use/",
+    TERMS_OF_USE_SCHOOL: "https://pokerschool.co.in/terms-conditions/",
     LEGALITY: "https://www.pokerbaazi.com/legality",
     FAQ: "https://mobile.pokerbaazi.com/static-web/faq.html",
     REWARDS_FAQ: "https://mobile.pokerbaazi.com/static-web/faq.html",

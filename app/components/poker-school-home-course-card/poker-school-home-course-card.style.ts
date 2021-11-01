@@ -95,6 +95,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 12
   } as ViewStyle,
 
   PlayIcon: {
