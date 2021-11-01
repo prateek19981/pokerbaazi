@@ -80,7 +80,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
           ? <LoadProgress />
           : <ScrollView style={styles.Container}>
             <View style={styles.TagView}>
-              <Text style={styles.Tag}>{chapterDetails.gameType}</Text>
+              <Text style={styles.Tag}>{chapterDetails.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : chapterDetails.gameType}</Text>
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
             </View>
             <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
