@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DescriptionContainer: {
-    marginTop: 20,
+    marginTop: 10,
     marginLeft: 15,
     width: 289,
   } as ViewStyle,

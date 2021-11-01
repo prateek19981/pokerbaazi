@@ -129,7 +129,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const QuizHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Practice Quiz'} navigationScreen={'PokerSchoolFreeQuizzes'} />
+        <HeaderSection title={'Practice Quizzes'} navigationScreen={'PokerSchoolFreeQuizzes'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {
             homeScreenQuizzes.map((quizzes) =>
