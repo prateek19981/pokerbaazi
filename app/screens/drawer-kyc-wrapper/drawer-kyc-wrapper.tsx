@@ -111,7 +111,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
         navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
       } else {
         showSnackbar(
-          { id: screenId, status: SNACKBAR_STATUS.ERROR, error: documentComment || 'accountApi.aadharVerificationFail' },
+          { id: screenId, status: SNACKBAR_STATUS.ERROR, error: documentComment || 'accountApi.aadhaarVerificationFail' },
           { translate: !documentComment }
         )
         navigation.goBack()
