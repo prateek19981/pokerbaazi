@@ -171,6 +171,23 @@ const HandRitRecord = props => {
 const HandRecord = props => {
   const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
+
+  const getWinType = () => {
+    const isFolded = Array.isArray(playerCards)
+      ? playerCards.filter((item) => item === 'folded').length
+      : false
+    if (winType) {
+      return winType && isFolded && isMuckEnabled ? 'Muck' : winType
+    } else {
+      // For current user
+      if (+winLoss < 0 && !isFolded) {
+        return 'Fold'
+      } else {
+        return +winLoss > 0 ? '' : isFolded ? 'Fold' : isMuckEnabled ? 'Muck' : ''
+      }
+    }
+  }
+
   return (
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
@@ -186,7 +203,7 @@ const HandRecord = props => {
             <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
             <SVG />
           </View>
-          <Text style={styles.PostionText}>{isMuckEnabled ? 'Muck' : winType}</Text>
+          <Text style={styles.PostionText}>{getWinType()}</Text>
         </View>
       </View>
     </CardView>
