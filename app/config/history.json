@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-11-02T12:32:57.418Z",
+    "version": "2.1.6+staging-prod.soft.force",
+    "changes": [
+      "App splash updated",
+      "Table theme updated"
+    ]
+  },
+  {
     "time": "2021-11-02T09:28:44.908Z",
     "version": "2.1.5+staging-prod.hard",
     "changes": [
