@@ -1,5 +1,15 @@
 [
   {
+    "time": "2021-11-02T09:28:44.908Z",
+    "version": "2.1.5+staging-prod.hard",
+    "changes": [
+      "Leaderboards updates",
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.5.apk"
+  },
+  {
     "time": "2021-11-01T15:11:45.501Z",
     "version": "2.1.4+staging-test.hard",
     "changes": [
