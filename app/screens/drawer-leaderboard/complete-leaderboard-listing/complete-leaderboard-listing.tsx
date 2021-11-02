@@ -170,7 +170,7 @@ export const CompleteLeaderboardListing = observer(props => {
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={'Nothing to show here. Select different filters'}
+      detail={'No completed leaderboards available'}
       lottieSource={images['image_no_leaderboard']}
       isLottie={false}
       isImage={true}

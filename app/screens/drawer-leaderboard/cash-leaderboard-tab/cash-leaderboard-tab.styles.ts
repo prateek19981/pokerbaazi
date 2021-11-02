@@ -118,12 +118,13 @@ export const styles = StyleSheet.create({
   },
 
   CompleteBoardContainer: {
-    height: 55,
     marginTop: 15,
     backgroundColor: colors.palette.white,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 30,
+    paddingTop: 10,
+    paddingBottom: 12
   } as ViewStyle,
 
   CashIcon: {
@@ -158,6 +159,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.palette.greyD4D,
+    paddingBottom: 5
   } as TextStyle,
 
   DescriptionText: {

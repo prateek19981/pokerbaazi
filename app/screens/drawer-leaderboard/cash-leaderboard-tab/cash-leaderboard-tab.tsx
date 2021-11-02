@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { styles } from './cash-leaderboard-tab.styles'
@@ -75,8 +75,9 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
   const totalWinningCard = (
     <View style={styles.CompleteBoardContainer}>
       <View style={styles.TextContainer}>
-        <Text style={styles.TitleText}>Daily Winnings</Text>
-        <Text style={styles.DescriptionText}>Multiple time slots. Instantly withdrawable prizes. Keep playing, keep winning!</Text>
+        <Text style={styles.TitleText}>Your Daily Winnings</Text>
+        <Text style={styles.DescriptionText}>Leaderboards with withdrawable prizes</Text>
+        <Text style={styles.DescriptionText}>Keep playing, keep winning!</Text>
       </View>
       <View style={styles.AmountWrapper}>
         <CustomImage style={styles.CashIcon} source={images['image_cash']}/>
