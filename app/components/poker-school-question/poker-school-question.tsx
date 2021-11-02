@@ -7,7 +7,7 @@ import { CardView } from '../card-view'
 import { LottieView } from '../lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { CustomImage } from '../custom-image'
-import { isEmpty } from '@utils'
+import { images, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
 import { StatusType } from '@constants'
 
@@ -15,6 +15,8 @@ import { styles } from './poker-school-question.styles'
 import CorrectAnswer from './assets/correct-answer.json'
 import InCorrectAnswer from './assets/incorrect-answer.json'
 import { PokerSchoolQuestionProps } from './poker-school-question.props'
+import { GenericErrorLottie } from '../generic-error-lottie'
+import { translate } from '@translate'
 
 enum borderValues {
   dashed = 'dashed',
@@ -28,6 +30,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
   const [userAnswers, setUserAnswers] = useState({})
   const [correctOptions, setCorrectOptions] = useState(null)
   const [isPlayLottie, setIsPlayLottie] = useState(false)
+  const [onVideoError, setOnVideoError] = useState(false)
 
   const {
     currentQuestion,
@@ -208,6 +211,25 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
     </CardView>)
   }
 
+  const onErrorCustom = (event) => {
+    setOnVideoError(true)
+  }
+
+  const onVideoReload = () => {
+    setOnVideoError(false)
+  }
+
+  const onVideoErrorComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noVideoAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={false}
+      actionText={'Reload'}
+      onPress={onVideoReload}
+    />
+  )
+
   return (
     <View style={styles.Container}>
       <View style={styles.QuestionHeader}>
@@ -223,12 +245,13 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       <View style={styles.QuestionTextContainer}>
         <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
       </View>
-      <View style={styles.ImageContainer}>
+      <View style={[styles.ImageContainer, currentQuestion.videoId && styles.VideoContent]}>
         {currentQuestion.image
           ? <CustomImage style={styles.Image} source={{ uri: currentQuestion.image }} resizeMode={'contain'} />
-          : currentQuestion.videoId ? <CustomYoutubeIframe
+          : currentQuestion.videoId ? <>{onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View> : <CustomYoutubeIframe
             videoId={currentQuestion.videoId}
-          /> : null}
+            onErrorCustom={onErrorCustom}
+          />}</> : null}
       </View>
       <View style={styles.OptionsContainer}>
         {renderOptions(currentQuestion.options)}

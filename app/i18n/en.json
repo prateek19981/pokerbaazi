@@ -718,7 +718,8 @@
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
-    "noDataFound": "Unable to fetch details. Please try again"
+    "noDataFound": "Unable to fetch details. Please try again",
+    "noVideoAvailable": "Unable to play the video. Please reload."
   },
   "inviteAndEarn": {
     "inviteAndEarn": "Invite And Earn",

@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -54,11 +55,21 @@ export const styles = StyleSheet.create({
     overflow: 'hidden'
   } as ViewStyle,
 
+  VideoContent: {
+    height: Device.horizontalScale(211)
+  } as ViewStyle,
+
   Image: {
     width: '100%',
     height: 156,
     borderRadius: 10
   } as ImageStyle,
+
+  VideoErrorMessage: {
+    backgroundColor: colors.palette.white,
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1,
+  } as ViewStyle,
 
   OptionsContainer: {
     // marginTop: 94

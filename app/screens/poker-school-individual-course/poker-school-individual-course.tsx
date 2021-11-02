@@ -98,7 +98,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       {
         isLoading
           ? <LoadProgress />
-          : !isEmpty(individualCourseDetail) ? <View style={styles.IndividualContainer}>
+          : individualCourseDetail.courseId.length > 0 ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
