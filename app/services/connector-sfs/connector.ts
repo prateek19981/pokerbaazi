@@ -68,17 +68,21 @@ import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
-import { SFSRoom } from 'sfs2x-api'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
+import { SFSRoom } from 'sfs2x-api'
+import { Buffer } from 'buffer'
+import { hash } from '@utils'
 
 export class RoomHandler extends EventEmitter.EventEmitter {
   protected sfs: any
   protected room: any
+  protected userList: any[]
 
   constructor(sfsObject, room) {
     super()
     this.sfs = sfsObject
     this.room = room
+    this.userList = []
   }
 
   makeConnectionRequest = makeConnectionRequest
@@ -154,6 +158,34 @@ export class RoomHandler extends EventEmitter.EventEmitter {
     console.log('room joined', evt, 'Roomhandler')
   }
 
+  public parseInt(value, defaultValue = 0): number {
+    return (value === undefined || value === null || isNaN(+value)) ? defaultValue : parseInt(value)
+  }
+
+  public parseFloat(value, defaultValue = 0.0): number {
+    return (value === undefined || value === null || isNaN(+value)) ? defaultValue : parseFloat(value)
+  }
+
+  public parseString(value, defaultValue = ''): string {
+    return (value === undefined || value === null) ? defaultValue : String(value)
+  }
+
+  public parseBool(value, defaultValue = false): boolean {
+    return (value === undefined || value === null) ? defaultValue : !!value
+  }
+
+  public encodeBase64(value: string): string {
+    return Buffer.from(value).toString('base64')
+  }
+
+  public decodeBase64(value: string): string {
+    return Buffer.from(value, 'base64').toString()
+  }
+
+  public getId(prefix: string, value: string) {
+    return `${prefix}-${hash(value)}`
+  }
+
   public fireDataEvent(type, params) {
     return this.emit('sfsConnector', 'data', type, params)
   }
@@ -217,6 +249,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   sfs = null
+  initialised = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
@@ -226,26 +259,32 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   _onConnectionLost = null
   _handleExtensionResponse = null
   _getSfs = null
-  username = null
-  password = null
+
   responses = null
   joinedRoom = {}
 
   static sessionId = null
-  // static serverAddress = {}
+  static username = null
+  static password = null
 
   static setSessionId(sessionId) {
     this.sessionId = sessionId
   }
 
-  initSFS(username, password, onConnection?, onConnectionLost?, handleExtensionResponse?) {
-    // this.sfs = await new SFS2X.SmartFox(serverConfig)
+  static setCredential(username, password) {
     this.username = username
     this.password = password
+  }
+
+  initSFS(username?, password?, onConnection?, onConnectionLost?, handleExtensionResponse?) {
+    // this.sfs = await new SFS2X.SmartFox(serverConfig)
+    if (username && password) {
+      SfsConnector.setCredential(username, password)
+    }
+
     this._onConnection = onConnection || this.getConnection
     this._onConnectionLost = onConnectionLost || this.onConnectionLost
-    // this._handleExtensionResponse = handleExtensionResponse || this.handleExtensionResponse
-    this._getSfs = this.getSfs
+
     const config = {
       host: '3.7.76.141',
       port: this.address,
@@ -324,6 +363,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
+    this.emit('disconnected')
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
@@ -339,28 +379,25 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   getConnection(evtParams: any) {
-    // console.log(evtParams, 'evtParamss')
     if (evtParams.success) {
-      // console.log(this.username, this.password)
+      this.emit('connected', evtParams)
       if (SfsConnector.sessionId) {
-        this.loginRequest(this.username, this.password, SfsConnector.sessionId)
+        this.loginRequest(SfsConnector.username, SfsConnector.password, SfsConnector.sessionId)
       } else {
-        this.loginRequest(this.username, this.password)
+        this.loginRequest(SfsConnector.username, SfsConnector.password)
       }
-      // if (!Device.isAndroid) {
-      //   this.loginRequest('user735', 'test123')
-      // } else {
-      //   this.loginRequest('user789', 'test123')
-      // }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
       console.info('Connection failed. Is the server running at all?')
+      this.emit('connection_failed')
     }
   }
 
   onLogin(evtParams: any) {
     console.info('Login successful!')
+    this.initialised = true
     this.sfs.enableLagMonitor(true, 3)
+    this.emit('login_success', evtParams)
     if (!SfsConnector.sessionId) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       SfsConnector.setSessionId(sessionId)
@@ -373,6 +410,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   }
 
   onLoginError(evtParams: any) {
+    this.emit('login_failure', evtParams)
     console.info('Login failure: ' + evtParams.errorMessage)
   }
 
@@ -380,6 +418,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
     try {
       console.info('onRoomJoined called ', evtParams.room._name, evtParams)
       this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
+      this.emit('room_joined', this.joinedRoom[evtParams.room._name])
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
@@ -389,9 +428,26 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   onRoomJoinError(evtParams: any) {
     console.info('join room failure!', evtParams.errorMessage)
+    this.emit('room_join_error', evtParams)
   }
 
   onUserExitRoom(evtParams: any) {
     console.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
   }
 }
+
+class SfsInstances {
+  public readonly instances: { [key: number]: SfsConnector }
+  constructor() {
+    this.instances = {}
+  }
+
+  getSfsInstance(address) {
+    if (!this.instances[address]) {
+      this.instances[address] = new SfsConnector(address)
+    }
+    return this.instances[address]
+  }
+}
+
+export const sfsInstance = new SfsInstances()
