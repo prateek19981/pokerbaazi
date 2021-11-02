@@ -1,5 +1,17 @@
 [
   {
+    "time": "2021-11-02T13:34:49.641Z",
+    "version": "2.1.7+release.hard.force",
+    "changes": [
+      "This month's cash game leaderboard (Cash Smash 8.0) starts on 5th. All the best!!",
+      "New and enhanced design for Cash leaderboards",
+      "It is now easier to login with your mobile number",
+      "Document uploading issue on OnePlus devices is now fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.7.apk"
+  },
+  {
     "time": "2021-11-02T12:32:57.418Z",
     "version": "2.1.6+staging-prod.soft.force",
     "changes": [
