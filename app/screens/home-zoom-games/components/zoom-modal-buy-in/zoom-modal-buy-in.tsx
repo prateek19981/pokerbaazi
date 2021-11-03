@@ -1,0 +1,298 @@
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+
+import { CustomImage, RangeSlider, SwipeModal } from '@components'
+import { Device, convertNumberToCommasKLC, images } from '@utils'
+import { colors } from '@theme'
+import { translate } from '@translate'
+import { Sentry } from '@services'
+import { GameVariants } from '@constants'
+import { config } from '@config'
+import { PokerModalBuyInComponentProps } from './zoom-modal-buy-in.props'
+
+import { styles } from './zoom-modal-buy-in.styles'
+import { useStores } from '@models'
+
+const PokerModalBuyInComponent = memo(
+  forwardRef((props: PokerModalBuyInComponentProps, ref) => {
+    const { smallBlind, bigBlind, gameId, onModalHide } = props
+
+    const buyInData = useRef({
+      minBuyIn: 0,
+      maxBuyIn: 0,
+      sliderContent: '0',
+      reserveSeatActionMessage: '',
+      reserveTimer: 0,
+    }).current
+
+    const errorFalseRef = useRef<View>(null)
+
+    const buyInRef = useRef(null)
+
+    const inputRef = useRef<TextInput>(null)
+    const balanceTextRef = useRef<TextInput>(null)
+    const sliderRef = useRef(null)
+
+    const minBuyInText = useRef<TextInput>(null)
+    const maxBuyInText = useRef<TextInput>(null)
+
+    const setBuyInInput = useRef((value) => {
+      inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setSliderContent = useRef((value) => {
+      buyInData.sliderContent = `${value}`
+    }).current
+
+    const setMinBuyInRef = useRef((value) => {
+      minBuyInText.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setMaxBuyInRef = useRef((value) => {
+      maxBuyInText.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
+      buyInData.minBuyIn = minBuyIn
+      buyInData.maxBuyIn = maxBuyIn
+      setSliderContent(maxBuyIn)
+      sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
+      sliderRef.current.setValue(maxBuyIn)
+    }).current
+
+    const setBalance = useRef((balance: number) => {
+      balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    }).current
+
+    const setSliderValue = useRef((value: number) => {
+      if (inputRef.current && buyInData.sliderContent) {
+        setSliderContent(value)
+        inputRef.current.setNativeProps({ text: `${value}` })
+      }
+    }).current
+
+    const changeText = (value: string | any | ((prevState: string) => string)) => {
+      value = value.replace(/[^0-9]/g, '')
+      value = value ? parseInt(value) : ''
+
+      if (value !== '') {
+        if (value > buyInData.maxBuyIn) {
+          value = buyInData.maxBuyIn
+        }
+        if (value < buyInData.minBuyIn) {
+          setSliderContent(buyInData.minBuyIn)
+          sliderRef.current.setValue(buyInData.minBuyIn)
+        } else {
+          setSliderContent(value)
+          sliderRef.current.setValue(value)
+        }
+      }
+
+      setBuyInInput(value)
+    }
+
+    const validateBuyInAmount = () => {
+      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+        buyInData.sliderContent = String(buyInData.minBuyIn)
+      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+        buyInData.sliderContent = String(buyInData.maxBuyIn)
+      }
+
+      setBuyInInput(buyInData.sliderContent)
+      sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+    }
+
+    const closeModal = async () => {
+      onModalHide()
+      if (buyInData.reserveTimer) {
+        setBuyInInput(buyInData.maxBuyIn)
+        sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+        setSliderContent(buyInData.maxBuyIn)
+      }
+    }
+
+    const show = () => {
+      if (!buyInRef?.current) {
+        Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+      }
+      buyInRef.current && buyInRef.current.show()
+    }
+
+    const hide = () => {
+      if (!buyInRef?.current) {
+        Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+      }
+      buyInRef.current && buyInRef.current.hide()
+    }
+
+    const onPressBuyIn = () => null
+
+    const onPressAddCashError = () => null
+
+    useImperativeHandle(ref, () => ({
+      show,
+      hide,
+      setBuyInInput,
+      setSliderContent,
+      setMinBuyInRef,
+      setMaxBuyInRef,
+      setBuyInData,
+      setBalance,
+    }))
+
+    return (
+      <SwipeModal
+        tag={'ZoomGameBuyIn'}
+        ref={buyInRef}
+        onBackdropPress={closeModal}
+        onModalHide={closeModal}
+        showHeader={false}
+        animationOffset={-500}
+        containerStyle={styles.ModalContainer}
+        modalStyle={styles.Modal}
+        avoidKeyboard={true}
+        keyboardVerticalOffset={-140}
+        enableSwipe={false}
+      >
+        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+          <View style={styles.Header}>
+            <View style={styles.Nodge} />
+            <View style={styles.TitleContainer}>
+              <CustomImage style={styles.Chips} source={images['image_chips']} />
+              <Text style={styles.Title}>
+                {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
+              </Text>
+            </View>
+          </View>
+          <View ref={errorFalseRef}>
+            <View style={styles.ContentContainer}>
+              <View style={styles.AddCashProgressContainer}>
+                  <View style={styles.BalanceContainer}>
+                    <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
+                    <TextInput
+                      ref={balanceTextRef}
+                      style={[styles.Balance, styles.FS17]}
+                      editable={false}
+                      pointerEvents={'none'}
+                      underlineColorAndroid={null}
+                    />
+                  </View>
+                  <TouchableOpacity
+                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                    style={styles.AddCashButton}
+                    onPress={onPressAddCashError}
+                  >
+                    <Text style={styles.SmallText}>
+                      {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    </Text>
+                  </TouchableOpacity>
+              </View>
+              <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
+              <TextInput
+                ref={inputRef}
+                style={styles.BuyInInput}
+                onChangeText={(text) => changeText(text)}
+                onBlur={validateBuyInAmount}
+                keyboardType={'number-pad'}
+                maxLength={7}
+                returnKeyType={'done'}
+                underlineColorAndroid={null}
+              />
+              <View style={styles.SliderContainer}>
+                <RangeSlider
+                  ref={sliderRef}
+                  horizontal={true}
+                  type={'value'}
+                  step={smallBlind || 1}
+                  handleSize={20}
+                  barWidth={10}
+                  snapping={true}
+                  activeColor={colors.palette.black27}
+                  inActiveColor={colors.palette.yellow42}
+                  value={+buyInData.sliderContent}
+                  onValueChange={setSliderValue}
+                  debounceDelay={0}
+                />
+              </View>
+              <View style={styles.BuyInLabelContainer}>
+                <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+              </View>
+              <TouchableOpacity
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                style={styles.BuyInButton}
+                onPress={onPressBuyIn}
+              >
+                <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </SwipeModal>
+    )
+  }),
+)
+
+export const ZoomModalBuyIn = forwardRef((props, ref) => {
+  const store = useStores()
+  const zoomGameBuyIn = useRef(null)
+  const { totalBalance } = store.CashierStore
+
+  const [data, setData] = useState({
+    tableId: null,
+    bigBlind: null,
+    smallBlind: null,
+    gameId: 1,
+    reservedSeatId: 2,
+  })
+
+  const show = async (data) => {
+    StatusBar.setHidden(false)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.show()
+    const { smallBlind, bigBlind, tableId } = data
+
+    setData({
+      ...data,
+      smallBlind,
+      bigBlind,
+      tableId,
+    })
+    updateModalUI(data)
+  }
+
+  const hide = () => {
+    StatusBar.setHidden(true)
+    Keyboard.dismiss()
+    zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
+  }
+
+  const updateModalUI = useRef((data) => {
+    const { minBuyIn, maxBuyIn } = data
+
+    const roundedMinBuyIn = Math.ceil(minBuyIn)
+    const roundedMaxBuyIn = Math.floor(maxBuyIn)
+
+    if (totalBalance || totalBalance === 0) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(totalBalance)
+    }
+
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setSliderContent(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  return (
+    <PokerModalBuyInComponent
+      ref={zoomGameBuyIn}
+      smallBlind={data.bigBlind}
+      bigBlind={data.smallBlind}
+      gameId={data.gameId || 1} // gameId not coming in response
+      onModalHide={hide}
+    />
+  )
+})

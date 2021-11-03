@@ -1,8 +1,18 @@
 import * as SFS2X from 'sfs2x-api'
 import { ADVANCE_PLAYER_ACTION_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
+import { ACTION_ID } from '../../constants'
 
-async function advancePlayerActionRequest(this:SfsConnector, actionType, room) {
+function getAdvanceTurnInfo(this: RoomHandler, response: any) {
+  const seatId = this.parseInt(response.seatId)
+  // const roundMaxBet = this.parseFloat(response.roundMaxBet) // To be changed
+  const advanceBet = this.parseFloat(response.userTurnOptions[ACTION_ID["Call"]])
+  const timestamp = null
+
+  return { advanceBet, seatId, timestamp }
+}
+
+async function advancePlayerActionRequest(this: RoomHandler, actionType, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -15,8 +25,19 @@ async function advancePlayerActionRequest(this:SfsConnector, actionType, room) {
   }
 }
 
-async function processAdvanceAction(this:SfsConnector, params) {
+async function processAdvanceAction(this: RoomHandler, response: any) {
+  const hideState = { timestamp: null }
 
+  const isFolded = this.parseBool(response.userTurnOptions) && response.isFolded // condition to be changed
+  const showAdvanceActions = this.parseBool(response.userTurnOptions) && !isFolded
+  const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
+
+  // Show/Hide advance actions
+  if (userAdvanceTurnOptions) {
+    this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
+  } else {
+    this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+  }
 }
 
 export default {
