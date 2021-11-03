@@ -68,6 +68,7 @@ import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
+import { SFSRoom } from 'sfs2x-api'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
@@ -220,7 +221,6 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('RoomHandlerExtens', evtParams, this.room._name)
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd

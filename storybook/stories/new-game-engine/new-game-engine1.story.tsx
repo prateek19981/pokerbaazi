@@ -432,8 +432,8 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     }
   }
   useEffect(() => {
-    sfsConnector[SFS_PORT] = new SfsConnector()
-    sfsConnector[SFS_PORT].initSFS(SFS_PORT,'user789','test123', getConnection, onConnectionLost, handleExtensionResponse)
+    sfsConnector[SFS_PORT] = new SfsConnector(SFS_PORT)
+    sfsConnector[SFS_PORT].initSFS('user789','test123', getConnection, onConnectionLost, handleExtensionResponse)
     sfsConnector['currentServerAddress'] = SFS_PORT
     return () => {
       //   sfsConnector.removeAllListeners()
@@ -709,6 +709,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
 
     return (
       <ScrollView style={styles.TableContainer}>
+        {console.log("SFS", sfsConnector)}
         <>
           {/* {console.log('timer', timer)}
           {timer && checkCurrentUser(checkUserTurn?.whoseTurn) ? (

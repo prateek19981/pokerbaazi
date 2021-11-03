@@ -1,16 +1,25 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { GameList } from '../home-zoom-games/components'
+import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { View } from 'react-native'
 import { styles } from './home-zoom-games.styles'
-import { CardView, ScreenHeader } from '@components'
+import { ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 
 interface HomeZoomProps {}
 export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) => {
   const store = useStores()
+  const zoomGameBuyIn = useRef(null)
   const navigation = useNavigation()
   const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName } = store.HomeZoomGames
+
+  const [isRefreshing, setRefreshing] = useState(false)
+  useEffect(() => {
+    fetch()
+  }, [])
+
   useEffect(() => {
     fetch()
   }, [])
@@ -29,20 +38,31 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
       })
     }
   }, [zoomTableData])
-  console.log(zoomTableData, '===')
-  const renderItem = useRef(({ item }) => (
-    <CardView>
-      <TouchableOpacity onPress={() => joinZoomLobby(item.roomName)}>
-        <Text>{item.roomName}</Text>
-      </TouchableOpacity>
-    </CardView>
-  )).current
-  const keyExtractor = useRef((item) => item.roomName).current
+
+  const onRefresh = useRef(async () => {
+    setRefreshing(true)
+    fetch()
+    setRefreshing(false)
+  }).current
+
+  const keyExtractor = useRef((item, index) => item.roomName + index).current
+  const handleItemPress = useRef((item) => {
+    zoomGameBuyIn.current.show(item)
+  }).current
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Zoom Games'} />
-      <FlatList data={list} renderItem={renderItem} keyExtractor={keyExtractor} />
-      {openBuyInModal && <TouchableOpacity onPress={() => joinZoomGameRequest(40)}><Text>Buyin</Text></TouchableOpacity>}
+      <GameList
+        isLoading={isLoading}
+        isRefreshing={isRefreshing}
+        isPlaceholderVisible={isLoading}
+        list={list}
+        onRefresh={onRefresh}
+        onItemPress={handleItemPress}
+        showEmptyFooter={false}
+        keyExtractor={keyExtractor}
+      />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} />
     </View>
   )
 })
