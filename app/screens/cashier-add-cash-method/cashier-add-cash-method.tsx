@@ -3,9 +3,9 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader, CustomImage } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images } from '@utils'
-import { PaymentModes, SNACKBAR_STATUS, PaymentMethods, DialogStatus } from '@constants'
+import { CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { AppHaptics, convertNumberToCommasKLC, Device, images } from '@utils'
+import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Juspay } from '@services'
@@ -13,10 +13,10 @@ import { styles } from './cashier-add-cash-method.styles'
 import { AddedCardList, AddNewButton, PayOption } from './compoennts'
 
 const InternetBanking = [
-  { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS' },
-  { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI' },
-  { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK' },
-  { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI' },
+  { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI', transactionSuccessRate: TransactionSuccessRate.GOOD },
 ]
 
 const ScreenId = 'Cashier.AddCashMethod'
@@ -100,11 +100,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => {
     netBankingStore.bankList.map((bank) => {
-      const { label, value } = bank
+      const { label, value, transactionSuccessRate } = bank
       InternetBanking.map((quicKBank, index) => {
         const isAlternametName = quicKBank.alternateName && ((label || '').toUpperCase()).includes(quicKBank.alternateName.toUpperCase())
         if (((label || '').toUpperCase()).includes(quicKBank.name.toUpperCase()) || isAlternametName) {
           InternetBanking[index].code = value
+          InternetBanking[index].transactionSuccessRate = transactionSuccessRate
         }
         return true
       })
@@ -307,6 +308,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     )
   }
 
+  const getBlockedOptions = (list) => {
+    return ((list || []).filter(option => ([TransactionSuccessRate.DOWN].includes(option.transactionSuccessRate))) || []).map(option => (option.name))
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
@@ -334,6 +339,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 onMorePress={() => { navigation.navigate('CashierAddUpi') }}
                 optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
                 onOptionPress={onAvailableAppUpiPress}
+                blockedOption={['X', 'Y', 'Z']}
               />
             ) : (
               <AddNewButton
@@ -355,6 +361,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                   optionList={(walletStore.walletsList || []).slice(0, 4)}
                   onOptionPress={onWalletPress}
                   type={'wallet'}
+                  blockedOption={getBlockedOptions((walletStore.walletsList || []).slice(0, 4))}
                 />
               </>
             )}
@@ -366,6 +373,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                   onMorePress={() => { navigation.navigate('CashierNetBanking') }}
                   optionList={InternetBanking}
                   onOptionPress={onNetBankingPress}
+                  blockedOption={getBlockedOptions(InternetBanking)}
                 />
               </>
             )}

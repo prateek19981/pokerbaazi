@@ -9,6 +9,7 @@ import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
 
 import { styles } from './cashier-net-banking.styles'
+import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.NetBanking'
 const ITEM_HEIGHT = 56
@@ -44,11 +45,19 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   }
 
   const renderItem = useCallback(({ item }) => {
-    const { label } = item
+    const { label, transactionSuccessRate } = item
     return (
       <TouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
-        <Text>{label}</Text>
-        <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+        <View style={styles.BankLabelContainer}>
+          <Text>{label}</Text>
+          <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+        </View>
+        {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
+          <View style={styles.NoteContainer}>
+            <Text style={styles.NoteBold}>NOTE:</Text>
+            <Text numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</Text>
+          </View>
+        )}
       </TouchableOpacity>
     )
   }, [])

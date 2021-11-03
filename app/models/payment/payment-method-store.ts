@@ -18,6 +18,7 @@ export const card = types.model({
 const bank = types.model({
   label: types.string, // name of the bank
   value: types.string, // code of the bank
+  transactionSuccessRate: types.maybeNull(types.string)
 })
 
 const upi = types.model({
@@ -28,7 +29,8 @@ const upi = types.model({
 const Wallet = types.model({
   code: types.string,
   logo: types.maybeNull(types.string),
-  name: types.string
+  name: types.string,
+  transactionSuccessRate: types.maybeNull(types.string)
 })
 
 export const NetBankingStore = types
