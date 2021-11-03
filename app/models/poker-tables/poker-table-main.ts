@@ -358,8 +358,8 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  openTables: types.array(PokerTableViewModel),
+  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel)),
 }
 
 const pokerTableMainInstances = () => ({
