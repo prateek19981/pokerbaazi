@@ -9,7 +9,7 @@ async function runItTwiceRequest(this:RoomHandler, isRit, room) {
       isRit: isRit,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(RIT_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(RIT_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

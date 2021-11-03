@@ -4,7 +4,7 @@ import { RoomHandler } from '../../connector'
 
 async function userStatisticsRequest(this: RoomHandler, room) {
   try {
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(USER_STATISTICS_REQUEST, null, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(USER_STATISTICS_REQUEST, null, room))
   } catch (err) {
     console.error(err)
   }

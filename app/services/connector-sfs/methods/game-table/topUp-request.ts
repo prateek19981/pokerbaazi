@@ -9,7 +9,7 @@ async function topUpRequest(this: RoomHandler, topupAmount, room) {
       topupAmount: topupAmount,
     })
     data.putUtfString('data', params)
-    this.sfs[this.sfs["currentServerAddress"]].send(new SFS2X.ExtensionRequest(TOPUP_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(TOPUP_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }
