@@ -22,6 +22,7 @@ export const JOIN_GAME_REQUEST = 'game.join'
 export const QUIT_TABLE_REQUEST = 'game.quit_table'
 export const LOBBY_DETAILS_REQUEST = 'lobby.lobby_details'
 export const ZOOM_JOIN_GAME_REQUEST = 'zoomlobby.join_game'
+export const ZOOM_JOIN_TABLE_REQUEST = 'zoomlobby.join_table'
 export const ZOOM_LEAVE_GAME_REQUEST = 'zoomgame.leave_game'
 export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
 export const GAME_HAND_HISTORY = 'game.hand_history'
@@ -168,5 +169,6 @@ export const events = [
   SHOW_HOLE_CARDS,
   SHOW_HOLE_CARDS_REQUEST,
   ZOOM_GAME_JOINED,
-  LEAVE_ZOOM_GAME
+  LEAVE_ZOOM_GAME,
+  ZOOM_JOIN_TABLE_REQUEST
 ]

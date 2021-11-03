@@ -1,4 +1,4 @@
-// export * from './connector-sfs'
+export * from './connector-sfs'
 export * from './connector-ws'
 export * from './reactotron'
 export * from './updater'

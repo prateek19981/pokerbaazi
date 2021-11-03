@@ -4,6 +4,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
+import { PokerTableViewNewModel } from './poker-table-view-new'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -115,16 +116,21 @@ const pokerTableMainActions = (self) => ({
 
   openTable: flow(function*(tableInfo: any) {
     // Check if table instance already exists
-    const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
-    if (sameTable) return sameTable
+    try {
+      const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id) || (table.roomName === tableInfo.roomName)))
+      if (sameTable) return sameTable
 
-    // Check if new table instance can be created
-    if (!self.canJoinTables) return null
+      // Check if new table instance can be created
+      if (!self.canJoinTables) return null
+      console.log(tableInfo.roomName)
+      // Create new table instance
+      const table = tableInfo.roomName ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      self.openTables.push(table)
+      return table
 
-    // Create new table insatance
-    const table = PokerTableViewModel.create(tableInfo)
-    self.openTables.push(table)
-    return table
+    } catch (e) {
+      console.log('main error', e)
+    }
   }),
 
   joinTable: flow(function*() {

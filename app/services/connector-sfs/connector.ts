@@ -69,95 +69,11 @@ import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import EventEmitter from 'events'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
-import { SFSRoom } from 'sfs2x-api'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
+import { ZOOM_JOIN_TABLE_REQUEST } from './methods/sfs-connector-methods'
 
-export class RoomHandler extends EventEmitter.EventEmitter {
-  protected sfs: any
-  protected room: any
-  protected userList: any[]
-
-  constructor(sfsObject, room) {
-    super()
-    this.sfs = sfsObject
-    this.room = room
-    this.userList = []
-  }
-
-  makeConnectionRequest = makeConnectionRequest
-  reserveSeatRequest = reserveSeat.requestMethod
-  takeSeatRequest = takeSeat.requestMethod
-  leaveSeatRequest = leaveSeat.requestMethod
-  topUpLoadRequest = topUpLoad.requestMethod
-  topUpRequest = topUp.requestMethod
-  chatRequest = chat.requestMethod
-  smileyRequest = smiley.requestMethod
-  userProfitLossRequest = userProfitLoss.requestMethod
-  userStatisticsRequest = userStatistics.requestMethod
-  sitOutRequest = sitOut.requestMethod
-  waitingListRequest = waitingList.requestMethod
-  showCardsRequest = showCards.requestMethod
-  autoPostBBRStateRequest = autoPostBB.requestMethod
-  userActionRequest = userAction.requestMethod
-  runItTwiceRequest = runItTwice.requestMethod
-  playerNotesRequest = playerNotes.requestMethod
-  straddleRequest = straddle.requestMethod
-  advancePlayerActionRequest = advancePlayerAction.requestMethod
-  joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
-  quitTableRequest = quitTable.requestMethod
-  lobbyDummyRequest = lobbyDummyRequest
-  getLobbyDetails = lobbyDetails.requestMethod
-  joinZoomGameRequest = joinZoomGame.requestMethod
-  leaveZoomGameRequest = leaveZoomGame.requestMethod
-  getRoomDetails = roomDetails.requestMethod
-
-  processExtensionResponse() {
-    return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
-      [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
-      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
-      [CONSTANTS.SEAT_REQUEST]: seatAction,
-      [CONSTANTS.GAME_READY_REQUEST]: gameReady,
-      [CONSTANTS.POT_INFO_REQUEST]: potInfo,
-      [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
-      [CONSTANTS.GAME_START_REQUEST]: gameStart,
-      [CONSTANTS.USER_TURN_REQUEST]: userTurn,
-      [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
-      [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
-      [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
-      [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
-      [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
-      [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
-      [CONSTANTS.WINNER_INFO_REQUEST]: winnerInfo,
-      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.TOPUP_REQUEST]: topUp,
-      [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
-      [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
-      [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
-      [CONSTANTS.SMILY_REQUEST]: smiley,
-      [CONSTANTS.CHATING_REQUEST]: chat,
-      [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
-      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
-      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
-      [CONSTANTS.SITOUT_REQUEST]: sitOut,
-      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
-    }
-  }
-
-  onConnection() {
-    console.log('Connected to room')
-  }
-
-  onConnectionLost() {
-    console.log('not connected to room')
-  }
-
-  onRoomJoin(evt) {
-    console.log('room joined', evt, 'Roomhandler')
-  }
-
+export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
     return (value === undefined || value === null || isNaN(+value)) ? defaultValue : parseInt(value)
   }
@@ -218,6 +134,90 @@ export class RoomHandler extends EventEmitter.EventEmitter {
       this.removeAllListeners('sfsConnector')
     }
   }
+}
+
+export class RoomHandler extends SfSBaseConnector {
+  protected sfs: any
+  protected room: any
+  protected userList: any[]
+
+  constructor(sfsObject, room) {
+    super()
+    this.sfs = sfsObject
+    this.room = room
+    this.userList = []
+  }
+
+  makeConnectionRequest = makeConnectionRequest
+  reserveSeatRequest = reserveSeat.requestMethod
+  takeSeatRequest = takeSeat.requestMethod
+  leaveSeatRequest = leaveSeat.requestMethod
+  topUpLoadRequest = topUpLoad.requestMethod
+  topUpRequest = topUp.requestMethod
+  chatRequest = chat.requestMethod
+  smileyRequest = smiley.requestMethod
+  userProfitLossRequest = userProfitLoss.requestMethod
+  userStatisticsRequest = userStatistics.requestMethod
+  sitOutRequest = sitOut.requestMethod
+  waitingListRequest = waitingList.requestMethod
+  showCardsRequest = showCards.requestMethod
+  autoPostBBRStateRequest = autoPostBB.requestMethod
+  userActionRequest = userAction.requestMethod
+  runItTwiceRequest = runItTwice.requestMethod
+  playerNotesRequest = playerNotes.requestMethod
+  straddleRequest = straddle.requestMethod
+  advancePlayerActionRequest = advancePlayerAction.requestMethod
+  joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
+  quitTableRequest = quitTable.requestMethod
+  lobbyDummyRequest = lobbyDummyRequest
+  getLobbyDetails = lobbyDetails.requestMethod
+  leaveZoomGameRequest = leaveZoomGame.requestMethod
+  getRoomDetails = roomDetails.requestMethod
+
+  processExtensionResponse() {
+    return {
+      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
+      [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
+      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
+      [CONSTANTS.SEAT_REQUEST]: seatAction,
+      [CONSTANTS.GAME_READY_REQUEST]: gameReady,
+      [CONSTANTS.POT_INFO_REQUEST]: potInfo,
+      [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
+      [CONSTANTS.GAME_START_REQUEST]: gameStart,
+      [CONSTANTS.USER_TURN_REQUEST]: userTurn,
+      [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
+      [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
+      [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
+      [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
+      [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
+      [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
+      [CONSTANTS.WINNER_INFO_REQUEST]: winnerInfo,
+      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.TOPUP_REQUEST]: topUp,
+      [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
+      [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
+      [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
+      [CONSTANTS.SMILY_REQUEST]: smiley,
+      [CONSTANTS.CHATING_REQUEST]: chat,
+      [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
+      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
+      [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
+      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
+      [CONSTANTS.SITOUT_REQUEST]: sitOut,
+    }
+  }
+
+  onConnection() {
+    console.log('Connected to room')
+  }
+
+  onConnectionLost() {
+    console.log('not connected to room')
+  }
+
+  onRoomJoin(evt) {
+    console.log('room joined', evt, 'Roomhandler')
+  }
 
   handleExtensionResponse(evtParams: any) {
     console.log('RoomHandlerExtens', evtParams, this.room._name)
@@ -241,7 +241,7 @@ export class RoomHandler extends EventEmitter.EventEmitter {
   }
 }
 
-export class SfsConnector extends EventEmitter.EventEmitter {
+export class SfsConnector extends SfSBaseConnector {
   private readonly address: number
   constructor(address) {
     super()
@@ -254,6 +254,7 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
+  joinZoomGameRequest = joinZoomGame.requestMethod
 
   _onConnection = null
   _onConnectionLost = null
@@ -311,13 +312,13 @@ export class SfsConnector extends EventEmitter.EventEmitter {
   processExtensionResponse() {
     return {
       [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
-      [CONSTANTS.ZOOM_GAME_JOINED]: joinZoomGame,
+      [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
     }
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('Sfsconnector handle', evtParams.cmd)
+    console.log('Sfsconnector handle', this.address)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {
@@ -416,9 +417,15 @@ export class SfsConnector extends EventEmitter.EventEmitter {
 
   onRoomJoined(evtParams: any, serverAddress) {
     try {
-      console.info('onRoomJoined called ', evtParams.room._name, evtParams)
-      this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
-      this.emit('room_joined', this.joinedRoom[evtParams.room._name])
+      console.info('onRoomJoined called ', evtParams.room._name)
+      if (evtParams.room._name.includes('ZOOM')) {
+        this.fireDataEvent('open-zoom-buy-in', {})
+
+      } else {
+        this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
+        this.emit('room_joined', this.joinedRoom[evtParams.room._name])
+      }
+
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {

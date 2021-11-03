@@ -1,5 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
+import { zoomContainerMixin } from 'victory-native'
 
 export const HomeZoomGamesListModel = types
   .model('HomeZoomGamesListModel')
@@ -8,31 +9,54 @@ export const HomeZoomGamesListModel = types
     list: [],
     isLoading: true,
     isFailed: false,
+    openBuyInModal: false,
+    zoomLobbyName: null,
+    zoomTableData: {}
   })).actions(self => ({
     setList: function(list) {
       self.list = list
     },
     setLoader: function(loading) {
       self.isLoading = loading
+    },
+    setBuyInModal: function(openModal) {
+      self.openBuyInModal = openModal
+    },
+    setZoomLobbyName: function(name) {
+      self.zoomLobbyName = name
+    },
+    setZoomTableData: function(data) {
+      self.zoomTableData = data
     }
   }))
   .actions(self => ({
     fetch: flow(function*(listType: string) {
       self.isLoading = true
       self.isFailed = false
-      self.env.sfsConnector[8080].on('zoom-games', (params) => {
-        try {
-          self.setList(params)
+      const zoomDataListener = (type, event, data) => {
+        if (event === 'zoom-games') {
+          self.setList(data)
           self.setLoader(false)
-        } catch (e) {
-          console.log(e, 'errrrrr')
+        } else if (event === 'open-zoom-buy-in') {
+          self.setBuyInModal(true)
+        } else if (event === 'zoom-go-to-table') {
+          console.log('chla kya', data)
+          self.setZoomTableData(data)
         }
-      })
+      }
+      self.env.sfsConnector[8080].on('sfsConnector', zoomDataListener)
       yield self.env.sfsConnector[8080].getLobbyDetails(11)
 
     }),
     joinZoomLobby: flow(function*(zoomLobbyName) {
-      self.env.sfsConnector[8080].joinRoomRequest(zoomLobbyName)
+      self.setZoomLobbyName(zoomLobbyName)
+      yield self.env.sfsConnector[8080].joinRoomRequest(zoomLobbyName)
+    }),
+    leaveZoomLobby: flow(function*(zoomLobbyName) {
+      yield self.env.sfsConnector[8080].leaveRoomRequest(zoomLobbyName)
+    }),
+    joinZoomGameRequest: flow(function*(buyInAmount) {
+      yield self.env.sfsConnector[8080].joinZoomGameRequest(buyInAmount, self.zoomLobbyName)
     })
 
   }))
