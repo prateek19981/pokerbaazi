@@ -40,7 +40,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   }
 
   useEffect(() => {
-    if (isFocused) {
+    if (isFocused && filteredFeeds.length === 0) {
       (async () => {
         await fetchData()
       })()
