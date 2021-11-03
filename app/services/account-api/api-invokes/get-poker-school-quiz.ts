@@ -28,8 +28,8 @@ export class GetPokerSchoolQuiz implements BaseApiHandler {
     }
     if (typeof response !== 'string') {
       responseObj.quiz = response.data[0].questions.map(question => {
-        if (question.video) {
-          const videoId = question.video.split('v=')[1]
+        if (question.videoURL) {
+          const videoId = question.videoURL.split('v=')[1]
           return { ...question, videoId }
         }
         return { ...question }

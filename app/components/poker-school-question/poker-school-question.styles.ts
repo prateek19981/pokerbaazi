@@ -5,12 +5,12 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    paddingHorizontal: 22,
   } as ViewStyle,
 
   QuestionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingHorizontal: 22,
     paddingTop: 10,
   } as ViewStyle,
 
@@ -36,7 +36,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   QuestionTextContainer: {
-    marginTop: 14
+    marginTop: 14,
+    paddingHorizontal: 22,
   } as ViewStyle,
 
   QuestionText: {
@@ -48,8 +49,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ImageContainer: {
-    width: '100%',
     marginVertical: 40,
+    marginHorizontal: 22,
     backgroundColor: colors.palette.black,
     borderRadius: 4,
     overflow: 'hidden'
@@ -57,6 +58,14 @@ export const styles = StyleSheet.create({
 
   VideoContent: {
     height: Device.horizontalScale(211)
+  } as ViewStyle,
+
+  VideoContainer: {
+    width: '100%',
+    marginVertical: 40,
+    backgroundColor: colors.palette.black,
+    borderRadius: 4,
+    overflow: 'hidden'
   } as ViewStyle,
 
   Image: {
@@ -72,7 +81,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   OptionsContainer: {
-    // marginTop: 94
+    paddingHorizontal: 22,
   } as ViewStyle,
 
   SolutionContainer: {

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView, Alert } from 'react-native'
+import { View, Text, ScrollView, Alert, RefreshControl } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -43,12 +43,15 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
+  const [refreshing, setRefreshing] = useState(false)
   const { individualCourseDetail } = store.PokerSchoolStore.Courses
+
+  const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
+      await fetchDetails()
       setIsLoading(false)
     })()
   }, [])
@@ -73,16 +76,30 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
     navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
   }
 
+  const fetchData = async () => {
+    setIsLoading(true)
+    await fetchDetails()
+    setIsLoading(false)
+  }
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await fetchDetails()
+    setRefreshing(false)
+  }
+
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
       lottieSource={images['image_no_results']}
       isLottie={false}
       isImage={true}
+      actionText={translate(`pokerSchoolStatic.tryAgain`)}
+      onPress={fetchData}
     />
   )
 
-  const watchNowHandler = async() => {
+  const watchNowHandler = async () => {
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
@@ -120,7 +137,8 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 </Text>
               ) : null}
             </View>
-            <ScrollView style={styles.Scroll}>
+            <ScrollView style={styles.Scroll}
+              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
               <Text style={styles.ChapterContains}>{translate('pokerSchoolStatic.whatGet')}</Text>
               <View style={styles.ContentContainer}>
                 <View style={styles.ContentView}>
@@ -168,9 +186,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                   </View>
                   : null
               }
-              {/* {homeScreenBanners.length */}
-              {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
-            </ScrollView>
+             </ScrollView>
           </View> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}
           </View>

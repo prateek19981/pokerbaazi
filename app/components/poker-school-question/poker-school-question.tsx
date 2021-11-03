@@ -245,7 +245,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
       <View style={styles.QuestionTextContainer}>
         <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
       </View>
-      <View style={[styles.ImageContainer, currentQuestion.videoId && styles.VideoContent]}>
+      <View style={currentQuestion.image ? styles.ImageContainer : styles.VideoContainer}>
         {currentQuestion.image
           ? <CustomImage style={styles.Image} source={{ uri: currentQuestion.image }} resizeMode={'contain'} />
           : currentQuestion.videoId ? <>{onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View> : <CustomYoutubeIframe
