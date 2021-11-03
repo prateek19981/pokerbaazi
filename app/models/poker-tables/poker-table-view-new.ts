@@ -78,8 +78,8 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: flow(function*() {
     const address = self.serverAddress.split(';')
-    const port = parseInt(address[0].split(':')[0])
-    console.log(port, address, '===new')
+    const port = parseInt(address[0].split(':')[1])
+
     self.connector = self.env.getSfsConnector(port)
     self.connector.on('connected', () => {
       if (isAlive(self)) {
@@ -110,7 +110,7 @@ const pokerTableModelHooks = (self) => ({
     })
     self.connector.on('room_joined', (data) => {
       if (isAlive(self)) {
-
+        self.room = data
       }
     })
     self.connector.on('room_join_error', () => {

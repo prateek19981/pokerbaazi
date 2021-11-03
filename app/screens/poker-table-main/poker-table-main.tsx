@@ -263,7 +263,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const tables = useMemo(() => {
-    return (!store.PokerTables.openTables.length)
+    return (!store.PokerTables.openTables.length || true)
       ? (
       <TableStub/>
         )

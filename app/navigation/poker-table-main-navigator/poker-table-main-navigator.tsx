@@ -23,7 +23,7 @@ export const PokerTableMainTopNavigator: React.FunctionComponent<PokerTableMainT
       tabBar={tabBar}
     >
       {tabs.map((table, tableIndex) => (
-        <Tab.Screen key={table.roomId} name={table.id}>
+        <Tab.Screen key={table.roomId || table.roomName} name={table.id || table.roomName}>
           {() => renderTable(tableIndex)}
         </Tab.Screen>
       ))}

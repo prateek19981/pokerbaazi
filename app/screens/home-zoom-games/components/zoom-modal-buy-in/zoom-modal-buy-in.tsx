@@ -15,7 +15,7 @@ import { useStores } from '@models'
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress } = props
 
     const buyInData = useRef({
       minBuyIn: 0,
@@ -125,7 +125,10 @@ const PokerModalBuyInComponent = memo(
       buyInRef.current && buyInRef.current.hide()
     }
 
-    const onPressBuyIn = () => null
+    const onPressBuyIn = () => {
+      validateBuyInAmount()
+      onPress(parseInt(buyInData.sliderContent))
+    }
 
     const onPressAddCashError = () => null
 
@@ -232,8 +235,10 @@ const PokerModalBuyInComponent = memo(
     )
   }),
 )
-
-export const ZoomModalBuyIn = forwardRef((props, ref) => {
+interface ZoomModalBuyInProps{
+  onPress: (buyInAmount) => void
+}
+export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
   const store = useStores()
   const zoomGameBuyIn = useRef(null)
   const { totalBalance } = store.CashierStore
@@ -243,8 +248,25 @@ export const ZoomModalBuyIn = forwardRef((props, ref) => {
     bigBlind: null,
     smallBlind: null,
     gameId: 1,
-    reservedSeatId: 2,
   })
+
+  const updateModalUI = useRef((data) => {
+    const { minBuyIn, maxBuyIn } = data
+
+    const roundedMinBuyIn = Math.ceil(minBuyIn)
+    const roundedMaxBuyIn = Math.floor(maxBuyIn)
+
+    if (totalBalance || totalBalance === 0) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(totalBalance)
+    }
+
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setSliderContent(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
+  }).current
 
   const show = async (data) => {
     StatusBar.setHidden(false)
@@ -266,24 +288,6 @@ export const ZoomModalBuyIn = forwardRef((props, ref) => {
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
   }
 
-  const updateModalUI = useRef((data) => {
-    const { minBuyIn, maxBuyIn } = data
-
-    const roundedMinBuyIn = Math.ceil(minBuyIn)
-    const roundedMaxBuyIn = Math.floor(maxBuyIn)
-
-    if (totalBalance || totalBalance === 0) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(totalBalance)
-    }
-
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setSliderContent(roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
-  }).current
-
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
@@ -293,6 +297,7 @@ export const ZoomModalBuyIn = forwardRef((props, ref) => {
       bigBlind={data.smallBlind}
       gameId={data.gameId || 1} // gameId not coming in response
       onModalHide={hide}
+      onPress={props.onPress}
     />
   )
 })

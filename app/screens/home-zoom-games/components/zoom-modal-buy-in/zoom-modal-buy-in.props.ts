@@ -3,4 +3,5 @@ export interface PokerModalBuyInComponentProps {
   smallBlind: number
   gameId: number
   onModalHide: () => void
+  onPress: (buyInAMount) => void
 }

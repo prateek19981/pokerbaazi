@@ -16,16 +16,13 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName } = store.HomeZoomGames
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [zoomGameItem, setZoomGameItem] = useState(null)
   useEffect(() => {
     fetch()
   }, [])
 
   useEffect(() => {
-    fetch()
-  }, [])
-  useEffect(() => {
     if (Object.keys(zoomTableData).length > 0) {
-      console.log('this working')
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
@@ -39,6 +36,12 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
     }
   }, [zoomTableData])
 
+  useEffect(() => {
+    if (openBuyInModal) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
+    }
+  }, [openBuyInModal])
+
   const onRefresh = useRef(async () => {
     setRefreshing(true)
     fetch()
@@ -47,7 +50,12 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
 
   const keyExtractor = useRef((item, index) => item.roomName + index).current
   const handleItemPress = useRef((item) => {
-    zoomGameBuyIn.current.show(item)
+    setZoomGameItem(item)
+    joinZoomLobby(item.roomName)
+  }).current
+
+  const onPressBuyIn = useRef((buyInAmount) => {
+    joinZoomGameRequest(buyInAmount)
   }).current
   return (
     <View style={styles.Container}>
@@ -62,7 +70,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
         showEmptyFooter={false}
         keyExtractor={keyExtractor}
       />
-      <ZoomModalBuyIn ref={zoomGameBuyIn} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} />
     </View>
   )
 })

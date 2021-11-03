@@ -318,7 +318,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('Sfsconnector handle', this.address)
+    console.log('Sfsconnector handle', evtParams,this.address)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {
