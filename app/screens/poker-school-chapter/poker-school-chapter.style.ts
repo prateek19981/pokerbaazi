@@ -21,7 +21,6 @@ export const styles = StyleSheet.create({
 
   TagView: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     marginTop: 20,
   } as ViewStyle,
 

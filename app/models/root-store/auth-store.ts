@@ -536,7 +536,8 @@ const authUtil = (self) => ({
   },
 
   sendOTP: flow(function* (request: SendOtp, isProtected = true, dontHandleError) {
-    const result = yield Api.postUserSendOTP({ body: request, isProtected })
+    const commonParams = yield getCommonParams()
+    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams }, isProtected })
     const response = self.validateResponse(result.msg)
     if (dontHandleError) {
       return response
@@ -604,7 +605,7 @@ const authSignupInCreds = (self) => ({
               }
               const mfaChannels: MfaChannels = { phno: data.phno }
               // send new observable back to the front en
-              const res = yield self.sendOTP({ 'mfa_channels': mfaChannels })
+              yield self.sendOTP({ 'mfa_channels': mfaChannels })
               return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data })
             } else
               // server doesn't support custom MFA , or the default is not set to custom

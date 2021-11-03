@@ -97,14 +97,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", translate('commonMessages.exitPokerbaazi'), [
-          {
-            text: "Cancel",
-            onPress: () => null,
-            style: "cancel"
-          },
-          { text: "YES", onPress: () => BackHandler.exitApp() }
-        ])
+        Alert.alert(
+          translate('commonMessages.holdOn'),
+          translate('commonMessages.exitPokerbaazi'),
+          [
+            {
+              text: "Cancel",
+              onPress: () => null,
+              style: "cancel"
+            },
+            { text: "YES", onPress: () => BackHandler.exitApp() }
+          ])
         return true
       }
 
@@ -148,7 +151,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     if (isFocused) {
       store.CashierStore.getCashierData('balance-home', false, false)
-      !Device.isFree && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      Device.isFull && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
 
@@ -166,7 +169,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       status: DIALOG_STATE.FAILURE,
       header: 'commonMessages.featureLocked',
       message: 'commonMessages.installAppMessage',
-      // buttons
     })
 
   }).current
@@ -234,7 +236,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance/>
       {
-        !Device.isFree &&
+        Device.isFull &&
          <TouchableOpacity onPress={() => navigateToNotifications()}>
            <IconHeader icon='header-notification' color={colors.palette.white} size={24} style={styles.TableRoundButton} />
            {isNewNotificationsAvailable &&
@@ -290,6 +292,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           </View>
           : null
       }
+
       <Carousel
         width={mainCarouselStyle.width}
         itemWidth={mainCarouselStyle.itemWidth}
@@ -302,11 +305,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {!Device.isFree && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
+      {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
         <Nudge
-          title={'Add cash and head to the felts'}
-          description={'Top-up your cash balance now!'}
-          actionText={'RETRY NOW'}
+          title={translate('lobbyHome.addCashNudge')}
+          description={translate('lobbyHome.topUpBalanceNow')}
+          actionText={translate('lobbyHome.retryNow')}
           onAction={onRetryFailedPayment}
           onClose={store.PaymentStore.clearLastTransaction}
         />

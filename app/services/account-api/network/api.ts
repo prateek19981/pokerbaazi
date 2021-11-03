@@ -118,6 +118,7 @@ import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-vid
 import { PostUserSignupOTP } from '../api-invokes/post-user-signup-otp'
 import { GetStatesList } from '../api-invokes/get-state-list'
 import { DeleteCard } from '../api-invokes/delete-card'
+import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 
 /**
  * Manages all requests to the API.
@@ -901,46 +902,46 @@ export class Api {
   /**
    * Post Legacy User activate send otp
    */
-   static async postLegacyUserActivateSendOTP(payload) {
+  static async postLegacyUserActivateSendOTP(payload) {
     return new PostLegacyUserActivateSendOtp().invoke(payload)
   }
 
   /**
    * Post Legacy User activate init
    */
-   static async postLegacyUserActivateInit(payload) {
+  static async postLegacyUserActivateInit(payload) {
     return new PostLegacyUserActivateInit().invoke(payload)
   }
 
   /**
    * Post Legacy User activate update
    */
-   static async postLegacyUserActivateUpdate(payload) {
+  static async postLegacyUserActivateUpdate(payload) {
     return new PostLegacyUserActivateUpdate().invoke(payload)
   }
-
 
   /**
    * Post User change password
    */
-   static async putChangePassword(payload) {
+  static async putChangePassword(payload) {
     return new PutChangePassword().invoke(payload)
   }
 
   /**
    * Post User update password
    */
-   static async postUpdatePassword(payload) {
+  static async postUpdatePassword(payload) {
     return new PostUpdatePassword().invoke(payload)
   }
 
   /**
    * Post User forget password
    */
-   static async putForgetPassword(payload) {
+  static async putForgetPassword(payload) {
     return new PutForgetPassword().invoke(payload)
-   }
-   /**
+  }
+
+  /**
     * Post User signin otp
    */
   static async postUserSigninOTP(payload) {
@@ -966,5 +967,9 @@ export class Api {
    */
   static async deleteCard(payload): Promise<Types.DefaultResult> {
     return new DeleteCard().invoke(payload)
+  }
+
+  static async getFinishedLeaderBoard(): Promise<Types.DefaultResult> {
+    return new GetFinishedLeaderboard().invoke()
   }
 }

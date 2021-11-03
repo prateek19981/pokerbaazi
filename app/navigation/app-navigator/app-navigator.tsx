@@ -107,6 +107,7 @@ import {
   StoreRewardSelectAddressScreen,
   StoreRewardAddressDetailScreen,
   CashLeaderboardListing,
+  CompleteLeaderboardListing,
   CashierGiftCard,
   CashierGiftCardStatus,
   PanVerifySuccessBonus,
@@ -366,6 +367,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='LeaderboardInfo' component={LeaderboardInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserModal' component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LobbyWinnersModal' component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
