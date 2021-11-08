@@ -122,6 +122,7 @@ import {
   PokerSchoolScores,
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
+  PokerSchoolPracticeGames,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 
@@ -274,6 +275,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -429,6 +431,8 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
       </LobbySchoolStack.Navigator>
     </>
   )

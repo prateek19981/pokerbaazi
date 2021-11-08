@@ -2,29 +2,26 @@ import React, { FunctionComponent, useCallback, useEffect, useRef, useState } fr
 import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { config } from '@config'
 
 import {
-  CardView,
-  Carousel,
   GenericErrorLottie,
   HeaderSection,
   LoadProgress,
-  Pagination,
   PokerSchoolFeedsCard,
   PokerSchoolHomeCourseCard,
   PokerSchoolHomeFreeLessons,
   PokerSchoolPromotionalCard,
   PokerSchoolQuizCard,
   ScreenHeader,
-  StatusBar, SwipeModal,
+  SwipeModal,
+  CustomImage, HeaderAddCashButton,
 } from '@components'
-import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { DATE_FORMAT, Device, images, transformDateTime } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { TinyCard } from '../lobby-home/components'
-
-import { styles, tinyCarousel } from './poker-school-home.styles'
+import { styles } from './poker-school-home.styles'
 import { translate } from '@translate'
 
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
@@ -57,7 +54,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
 
-  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
+  // const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
+  const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
     (async () => {
@@ -67,6 +65,12 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       setIsLoading(false)
     })()
   }, [])
+
+  useEffect(() => {
+    if (isFocused) {
+      store.CashierStore.getCashierData('balance-home', false, false)
+    }
+  }, [isFocused])
 
   const onRefresh = async () => {
     setRefreshing(true)
@@ -78,11 +82,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   useEffect(() => {
     return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
   }, [navigation])
-
-  const renderTinyPagination = useRef(({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex}
-    total={data.length} />).current
-
-  const renderTinyItem = useRef(({ item }) => { return (<TinyCard preset={item} />) }).current
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
@@ -275,22 +274,56 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return <View style={styles.ListItemSeparator}/>
   }
 
+  const listHeaderComponent = () => {
+    return (
+      <ScrollView
+        style={styles.TinyCarouselContainer}
+        horizontal={true}
+      >
+        {
+          tinyCarouselData.map((item, index) => {
+            return (
+              <TouchableOpacity
+                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                // onPress={() => navigateTo(item.deeplinkParams)}
+                style={styles.TinyCarouselItem}
+                key={index}
+              >
+                <View style={styles.TinyCarouselImageContainer}>
+                  <CustomImage
+                    resizeMode={'cover'}
+                    style={styles.TinyCarouselImage}
+                    source={{ uri: item.imageUri }}
+                  />
+                </View>
+                <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
+              </TouchableOpacity>
+            )
+          })
+        }
+      </ScrollView>
+    )
+  }
+
+  const getRightComponent = () => (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton
+        showBalance={true}
+        addChipsButtonStyle={styles.HeaderAddCashButton}
+        amountTextStyle={styles.AmountText}
+      />
+    </View>
+  )
+
   return (
     <View style={styles.Container}>
-      <CustomSvg.Svg height='160' width='100%' style={styles.BackgroundImage}>
-        <CustomSvg.Ellipse cx='50%' cy='70' rx='70%' ry='110' fill={colors.palette.blue04} />
-      </CustomSvg.Svg>
-      <ScreenHeader avatarImage={avatarImage} />
-      {isFocused ? <StatusBar barStyle={'light-content'} /> : null}
-      <CardView style={styles.Card}>
-        <Carousel
-          width={tinyCarousel.width}
-          itemWidth={tinyCarousel.width}
-          data={tinyCarouselData}
-          renderItem={renderTinyItem}
-          renderPagination={renderTinyPagination}
-        />
-      </CardView>
+      <ScreenHeader
+        avatarImage={avatarImage}
+        titleColor={colors.palette.black}
+        barStyle={'dark-content'}
+        containerStyle={styles.HeaderContainer}
+        rightComponent={getRightComponent()}
+      />
       {
         isLoading
           ? <LoadProgress visible={true} />
@@ -303,6 +336,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             ListEmptyComponent={listEmptyComponent}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             ItemSeparatorComponent={listItemSeparator}
+            ListHeaderComponent={listHeaderComponent}
           />
       }
       <SwipeModal

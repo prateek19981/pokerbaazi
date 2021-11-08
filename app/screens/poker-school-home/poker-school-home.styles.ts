@@ -19,6 +19,11 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  HeaderContainer: {
+    backgroundColor: colors.palette.white,
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
@@ -137,5 +142,51 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 16,
+  } as TextStyle,
+
+  TinyCarouselContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 30,
+    marginVertical: 10,
+  } as ViewStyle,
+
+  TinyCarouselItem: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 28,
+  } as ViewStyle,
+
+  TinyCarouselImageContainer: {
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: colors.palette.greyF2,
+    paddingVertical: 14,
+    paddingHorizontal: 6,
+  } as ViewStyle,
+
+  TinyCarouselImage: {
+    width: 42,
+    height: 42,
+  } as ImageStyle,
+
+  TinyCarouselText: {
+    marginTop: 16,
+    fontSize: 11,
+    color: colors.palette.greyFC,
+  } as TextStyle,
+
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  HeaderAddCashButton: {
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
+  AmountText: {
+    color: colors.palette.black
   } as TextStyle,
 })
