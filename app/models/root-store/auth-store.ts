@@ -7,7 +7,7 @@ import {
   loadFirebaseMessagingTokenFromAsync,
   getCommonParams,
   addLoginEvent,
-  getAvatarIcon, trackCustomEventHansel, TRACK_EVENTS,
+  getAvatarIcon, trackCustomEventHansel, TRACK_EVENTS, AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
@@ -176,10 +176,12 @@ const authSessionActions = (self) => ({
             if (!gameAuthToken) {
               const firebaseMessagingToken = yield loadFirebaseMessagingTokenFromAsync()
               const deviceParams = yield getCommonParams()
+              const location = yield AppGeoLocation.getGeoCoordinates()
               const gameLoginParams: any = {
                 'firebase_id_token': firebaseIdToken,
                 'user_id': gameUserId,
                 'firebase_messaging_token': firebaseMessagingToken,
+                'location': location
               }
               const gameTokenResponse = yield Api.gameLogin({
                 ...deviceParams,
@@ -526,7 +528,8 @@ const authUtil = (self) => ({
 
   sendOTP: flow(function* (request: SendOtp, isProtected = true, dontHandleError) {
     const commonParams = yield getCommonParams()
-    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams }, isProtected })
+    const location = yield AppGeoLocation.getGeoCoordinates()
+    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams, ...{ "location": location } }, isProtected })
     const response = self.validateResponse(result.msg)
     if (dontHandleError) {
       return response

@@ -2,6 +2,7 @@ import Geolocation from 'react-native-geolocation-service'
 import Geocoder from 'react-native-geocoding'
 import { AndroidUtils } from './android-utils.android'
 import { Device } from './device'
+import { Sentry } from '@services'
 
 const hasIOSPermission = async () => {
   const iOSPermission = await Geolocation.requestAuthorization('whenInUse')
@@ -24,23 +25,52 @@ const hasAndroidPermission = async () => {
 }
 
 const getGeoCoordinates = async () => {
-  const hasPermission = Device.isIOS ? await hasIOSPermission() : await hasAndroidPermission()
-  if (hasPermission) {
-    Geolocation.getCurrentPosition(
-      (position) => {
-        return position
-      },
-      (error) => error,
-      { enableHighAccuracy: true, timeout: 5000, maximumAge: 10000 }
-    )
+  const latLong = {
+    latitude: 0,
+    longitude: 0,
+    hasPermission: false,
+    city: '',
+    state: '',
+    country: ''
   }
+  try {
+    const hasPermission = Device.isIOS ? await hasIOSPermission() : await hasAndroidPermission()
+    if (hasPermission) {
+      latLong.hasPermission = true
+      return new Promise ((resolve, reject) => {
+        Geolocation.getCurrentPosition(
+          (position) => {
+            latLong.latitude = position.coords.latitude
+            latLong.longitude = position.coords.longitude
+            return resolve(latLong)
+          },
+          (error) => {
+            Sentry.log(`errorCallback in fetching location: ${error}`)
+            return resolve(latLong)
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 5000,
+            maximumAge: 10000
+          }
+        )
+      })
+    }
+  } catch (error) {
+    Sentry.log(`Error in fetching location: ${error}`)
+  }
+  return latLong
 }
 
 const geoCodePosition = async (lat, long) => {
   Geocoder.init('AIzaSyCTMep1Vwy3A8BW903fpW7xmVhtRf-vddQ')
   Geocoder.from(lat, long)
-    .then(json => json.results[1])
-    .catch(error => error)
+    .then(json => { (
+      console.log(json.results[1])
+    ) })
+    .catch(error => { (
+      console.log(error)
+    ) })
 }
 
 export const AppGeoLocation = {
