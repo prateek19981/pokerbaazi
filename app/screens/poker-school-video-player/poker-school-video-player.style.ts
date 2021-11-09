@@ -25,7 +25,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   VideoContainer: {
-    backgroundColor: colors.palette.black00
+    backgroundColor: colors.palette.black00,
+    height: Device.horizontalScale(211)
+  } as ViewStyle,
+
+  VideoErrorMessage: {
+    backgroundColor: colors.palette.white,
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1,
   } as ViewStyle,
 
   ContentContainer: {

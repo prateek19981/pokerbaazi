@@ -78,19 +78,23 @@ export class GetLeaderboard implements BaseApiHandler {
       const leaderboardList = this.formatLeaderGroupData(data.leaderboard_group)
       return { leaderboardList }
     } else {
-      const leaderboardList = data.promotions.map(item => ({
-        promotionName: item.promotion_name,
-        promotionType: item.promotion_type,
-        promotionStartDate: item.promotion_start_date,
-        promotionEndDate: item.promotion_end_date,
-        promotionInfo: item.promotion_info,
-        promotionDesc: item.promotion_desc,
-        promotionPrizePool: item.promotion_prize_pool,
-        promotionIcon: item.promotion_icons['3x'],
-        promotionUrls: item.promotion_urls.app,
-        leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group)
-      }))
-      return { leaderboardList }
+      let totalPromotionWinnings = 0
+      const leaderboardList = data.promotions.map(item => {
+        totalPromotionWinnings += item?.total_promotion_winnings || 0
+        return {
+          promotionName: item.promotion_name,
+          promotionType: item.promotion_type,
+          promotionStartDate: item.promotion_start_date,
+          promotionEndDate: item.promotion_end_date,
+          promotionInfo: item.promotion_info,
+          promotionDesc: item.promotion_desc,
+          promotionPrizePool: item.promotion_prize_pool,
+          promotionIcon: item.promotion_icons['3x'],
+          promotionUrls: item.promotion_urls.app,
+          leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group),
+        }
+      })
+      return { leaderboardList, totalPromotionWinnings }
     }
   }
 }

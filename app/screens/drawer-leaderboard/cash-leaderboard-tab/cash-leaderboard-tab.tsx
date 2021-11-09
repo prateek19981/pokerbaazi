@@ -3,7 +3,7 @@ import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { styles } from './cash-leaderboard-tab.styles'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
@@ -13,7 +13,7 @@ interface CashLeaderboardInterface {}
 export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterface> = observer(() => {
   const rootStore = useStores()
   const [isLoading, setIsLoading] = useState(true)
-  const { fetchHeader, cashData, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
+  const { fetchHeader, cashData, totalPromotionWinnings, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
   const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
   const navigation = useNavigation()
   const fetch = async () => {
@@ -71,6 +71,21 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       </View>
     </CardView>
   )
+
+  const totalWinningCard = (
+    <View style={styles.CompleteBoardContainer}>
+      <View style={styles.TextContainer}>
+        <Text style={styles.TitleText}>Your Daily Winnings</Text>
+        <Text style={styles.DescriptionText}>Leaderboards with withdrawable prizes</Text>
+        <Text style={styles.DescriptionText}>Keep playing, keep winning!</Text>
+      </View>
+      <View style={styles.AmountWrapper}>
+        <CustomImage style={styles.CashIcon} source={images['image_cash']}/>
+        <Text style={styles.LinkText}>{addCommasToNumber(totalPromotionWinnings || 0)}</Text>
+      </View>
+    </View>
+  )
+
   return (
     <View style={styles.Container}>
       {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} />}
@@ -78,7 +93,10 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
+          <>
+            {totalWinningCard}
+            <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
+          </>
         )}
       </View>
     </View>

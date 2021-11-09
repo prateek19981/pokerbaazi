@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   MainContainer: {
@@ -24,6 +25,7 @@ export const styles = StyleSheet.create({
 
   IframeContainer: {
     backgroundColor: colors.palette.black00,
+    height: Device.horizontalScale(211)
   } as ViewStyle,
 
   DescriptionContainer: {

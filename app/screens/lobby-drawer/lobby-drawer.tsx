@@ -72,7 +72,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon name={'lobby-drawer-my-profile'} size={20} />
           <Text style={styles.MenuItemText}>My Profile</Text>
         </TouchableOpacity>
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => {
@@ -85,7 +85,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Cashier</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('CashierOffers')}
@@ -95,7 +95,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && rewardsEnabled ? (
+        {Device.isFull && rewardsEnabled ? (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('Rewards')}
@@ -105,8 +105,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
         ) : (
-          !Device.isFree &&
-          !Device.isSchool && (
+          Device.isFull && (
             <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}>
               <Icon name={'lobby-drawer-rewards'} size={20} />
               <Text style={styles.MenuItemText}>Rewards 2.0</Text>
@@ -116,7 +115,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             </TouchableOpacity>
           )
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('DrawerMyCareer')}
@@ -126,7 +125,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>My Career</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('CashierTransactions')}
@@ -136,7 +135,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>My Transactions</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('DrawerMyTickets')}
@@ -146,7 +145,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>My Tickets</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}
@@ -156,7 +155,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Leaderboards</Text>
           </TouchableOpacity>
         )}
-        {!Device.isFree && !Device.isSchool && (
+        {Device.isFull && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('DrawerHandHistory')}

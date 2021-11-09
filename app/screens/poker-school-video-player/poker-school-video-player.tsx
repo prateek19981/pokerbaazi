@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, Alert } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,7 +9,9 @@ import {
   PokerSchoolBottomTile,
   PokerSchoolQuizCard,
   PokerSchoolBottomListModal,
-  LoadProgress, CustomSafeAreaView,
+  LoadProgress,
+  CustomSafeAreaView,
+  GenericErrorLottie,
 } from '@components'
 
 import { colors } from '@theme'
@@ -17,7 +19,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -47,6 +49,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
+  const [onVideoError, setOnVideoError] = useState(false)
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -112,6 +115,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [currentItemIdRef.currentItemId])
 
+  const onErrorCustom = (event) => {
+    setOnVideoError(true)
+  }
+
   const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = {
       goBackRoute,
@@ -137,6 +144,21 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     return () => rootStore.PokerSchoolStore.Courses.resetCurrentItem()
   }, [])
 
+  const onVideoReload = () => {
+    setOnVideoError(false)
+  }
+
+  const onVideoErrorComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noVideoAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={false}
+      actionText={'Reload'}
+      onPress={onVideoReload}
+    />
+  )
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -146,13 +168,15 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
-      {isLoading ? <LoadProgress visible={true} /> : <><View style={styles.InnerContainer}>
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View> : <><View style={styles.InnerContainer}>
         <View style={styles.VideoContainer}>
-          <CustomYoutubeIframe
+          {onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
+            : <CustomYoutubeIframe
             videoId={currentItem.videoId}
             onVideoProgress={onVideoProgress}
             onChangeStateCustom={onChangeStateCustom}
-          />
+            onErrorCustom = {onErrorCustom}
+          />}
         </View>
         <ScrollView style={styles.ContentContainer}>
           <Text numberOfLines={3}

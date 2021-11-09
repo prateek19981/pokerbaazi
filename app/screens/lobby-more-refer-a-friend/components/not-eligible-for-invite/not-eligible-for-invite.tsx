@@ -9,7 +9,7 @@ const NotEligibleForInvite = () => {
   return (
     <View style={styles.BlockedUserContainer}>
       <View style={styles.BlockedUserBlock}>
-        <Text style={styles.BlockedUserHeading}>{translate("inviteAndEarn.notEligibileHeading")}</Text>
+        <Text style={styles.BlockedUserHeading}>{translate("inviteAndEarn.notEligibleHeading")}</Text>
         <View style={styles.RowCentered}>
           <Text>{translate("inviteAndEarn.please")}</Text>
           <Text style={styles.BlockedUserSupportText}> {translate("inviteAndEarn.contactCustomerSupport")}</Text>

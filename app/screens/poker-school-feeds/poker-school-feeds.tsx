@@ -4,7 +4,6 @@ import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomSafeAreaView,
   LoadProgress,
   ScreenHeader,
   StatusBar,
@@ -30,15 +29,20 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
   const [refreshing, setRefreshing] = useState(false)
+  const [onVideoError, setOnVideoError] = useState(false)
 
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
+  const fetchData = async () => {
+    setIsLoading(true)
+    await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+    setIsLoading(false)
+  }
+
   useEffect(() => {
-    if (isFocused) {
+    if (isFocused && filteredFeeds.length === 0) {
       (async () => {
-        setIsLoading(true)
-        await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
-        setIsLoading(false)
+        await fetchData()
       })()
     }
   }, [isFocused])
@@ -61,15 +65,36 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     }
   }
 
+  const onErrorCustom = (event) => {
+    setOnVideoError(true)
+  }
+
+  const onVideoReload = async () => {
+    await fetchData()
+    setOnVideoError(false)
+  }
+
+  const onVideoErrorComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noVideoAvailable`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={false}
+      actionText={'Reload'}
+      onPress={onVideoReload}
+    />
+  )
+
   const renderFeeds = ({ item, index }) => {
     return (
       <View style={styles.Container}>
         <View style={styles.IframeContainer}>
           <CustomYoutubeIframe
-            videoId={item.videoId}
-            onChangeStateCustom={(event) => onChange(event, index)}
-            play={index === playing}
-          />
+              videoId={item.videoId}
+              onChangeStateCustom={(event) => onChange(event, index)}
+              play={index === playing}
+              onErrorCustom = {onErrorCustom}
+            />
         </View>
 
         <View style={styles.DescriptionContainer}>
@@ -101,13 +126,13 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       {filteredFeeds &&
       <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
-        : <FlatList
-          keyExtractor={(item, index) => String(index)}
-          data={filteredFeeds}
-          renderItem={renderFeeds}
-          contentContainerStyle={styles.ContentContainer}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-          ListEmptyComponent={listEmptyComponent}
+        : onVideoError ? <View style={styles.AbsoluteLoader}>{onVideoErrorComponent()}</View> : <FlatList
+        keyExtractor={(item, index) => String(index)}
+        data={filteredFeeds}
+        renderItem={renderFeeds}
+        contentContainerStyle={styles.ContentContainer}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        ListEmptyComponent={listEmptyComponent}
         />}
     </View>
   )

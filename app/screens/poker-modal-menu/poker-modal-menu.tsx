@@ -380,7 +380,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </TouchableOpacity>
         ) : null}
 
-        {!Device.isFree && !gameState?.state?.isTourney ? (
+        {Device.isFull && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={onLeaderboardPress} style={styles.Button} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
@@ -510,7 +510,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </ScrollView>
       <Divider style={styles.Divider} />
       {
-        !Device.isFree && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+        Device.isFull && <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>

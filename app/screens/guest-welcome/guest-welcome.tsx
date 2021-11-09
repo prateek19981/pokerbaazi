@@ -43,7 +43,13 @@ const freeCarouselItems = [
   }
 ]
 
-const finalCarouselItems = Device.isFree ? freeCarouselItems : carouselItems
+const schoolCarouselItems = [
+  {
+    image: images['welcome_carousel_banner_1'],
+  }
+]
+
+const finalCarouselItems = Device.isFree ? freeCarouselItems : Device.isSchool ? schoolCarouselItems : carouselItems
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
@@ -130,14 +136,14 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <Text style={styles.RegisterText}>REGISTER</Text>
             </TouchableOpacity>
             <View style={styles.LoginContainer}>
-              <TouchableOpacity
+              {!Device.isSchool ? <TouchableOpacity
                 hitSlop={styles.HitSlop}
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => navigation.navigate('GuestRegisterInvite')}
               >
                 <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
                 <Text style={styles.LoginTextTwo}>Enter Code</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> : <View/>}
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}

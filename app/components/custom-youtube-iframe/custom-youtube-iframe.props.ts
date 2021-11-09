@@ -23,4 +23,9 @@ export interface CustomYoutubeIframeProps {
    * callback for when the player's state changes.
    */
   onChangeStateCustom?: (event: string) => void;
+
+  /**
+   * callback for when the player encountered error.
+   */
+  onErrorCustom?: (event: string) => void;
 }

@@ -13,3 +13,8 @@ export enum PaymentModes {
   JUSPAY = 'juspay',
   NONE = 'none',
 }
+
+export enum TransactionSuccessRate {
+  DOWN = 'DOWN',
+  GOOD = 'GOOD'
+}

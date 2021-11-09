@@ -1,4 +1,9 @@
 {
+  "lobbyHome": {
+    "addCashNudge": "Add cash and head to the felts",
+    "topUpBalanceNow": "Top-up your cash balance now!",
+    "retryNow": "RETRY NOW"
+  },
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
@@ -272,7 +277,7 @@
     "slabOneNudgeMsg": "Enjoying the PokerBaazi experience? __REFERRER__ thinks you can unlock your true poker potential by playing more! Level up your poker experience with cash tables around the clock.",
     "slabTwoNudgeMsg": "__REFERRER__ thinks you're doing great on PokerBaazi and it’s time to step up your game! Explore game variants like Texas Hold’em and Pot Limit Omaha to expand your game and earnings!",
     "slabThreeNudgeMsg": "Don’t stop, Keep going! __REFERRER__ thinks you’ve come a long way in poker and should celebrate your success by crushing even more! Time to climb up stakes and take your game to the next level.",
-    "aadharVerificationFail": "Oh-oh, Unable to verity your Aadhar. Please try again after some time",
+    "aadhaarVerificationFail": "Oh-oh, Unable to verity your Aadhaar. Please try again after some time",
     "removeCardHeader": "Remove Card",
     "verificationFailed": "Account verification failed! Please try again after sometime",
     "removeCardMessage": "Are you sure you want to delete this Card?",
@@ -634,6 +639,7 @@
     "3TablesAllowed": "You are only allowed to open 3 tables at a time",
     "gotoMyTables": "Go to my tables",
     "continue": "Continue",
+    "holdOn": "Hold on!",
     "exitPokerbaazi": "Are you sure you want to exit PokerBaazi?",
     "exitFantasyCricket": "Are you sure you want to exit Fantasy cricket?",
     "enableBiometrics": "Enable Biometrics",
@@ -712,7 +718,8 @@
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
   "pokerSchoolEmptyMessage": {
-    "noDataFound": "Unable to fetch details. Please try again"
+    "noDataFound": "Unable to fetch details. Please try again",
+    "noVideoAvailable": "Unable to play the video. Please reload."
   },
   "inviteAndEarn": {
     "inviteAndEarn": "Invite And Earn",
@@ -763,7 +770,7 @@
       "title": "How does it work?",
       "sectionOneHeading": "Sign up Bonus",
       "sectionOneDescription": "Earn 100 when your friends join PokerBaazi*",
-      "sectionOnefootNote": "*on Aadhaar Verification",
+      "sectionOneFootNote": "*on Aadhaar Verification",
       "sectionTwoHeading": "Performance Bonus",
       "sectionTwoDescription": "Earn 100 when your friends join PokerBaazi*",
       "gotIt": "Got it",
@@ -773,7 +780,7 @@
     "contactCustomerSupport": "Contact Customer Support",
     "callForQueries": "in case if any queries at -",
     "emailUsAt": "support@pokerbaazi.com",
-    "notEligibileHeading": "You are not eligible for Invite and Earn"
+    "notEligibleHeading": "You are not eligible for Invite and Earn"
   },
   "pokerSchoolStatic": {
     "questionAnalysis": "QUESTION ANALYSIS",
@@ -804,7 +811,10 @@
     "reminderSetSuccessfully": "Reminder set Successfully!",
     "reminderSetSuccessfullyFor": "Reminder set successfully for __Time__",
     "reminderCantBeSetAtThisTime": "Reminder can’t be set at this time. Please try again later.",
-    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__"
+    "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__",
+    "texasHoldem": "Texas Hold'em",
+    "readMore": "Read More",
+    "readLess": "Read Less"
 
   },
   "mediaPlayer": {

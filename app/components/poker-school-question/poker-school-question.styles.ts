@@ -1,15 +1,16 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    paddingHorizontal: 22,
   } as ViewStyle,
 
   QuestionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingHorizontal: 22,
     paddingTop: 10,
   } as ViewStyle,
 
@@ -35,7 +36,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   QuestionTextContainer: {
-    marginTop: 14
+    marginTop: 14,
+    paddingHorizontal: 22,
   } as ViewStyle,
 
   QuestionText: {
@@ -47,6 +49,18 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ImageContainer: {
+    marginVertical: 40,
+    marginHorizontal: 22,
+    backgroundColor: colors.palette.black,
+    borderRadius: 4,
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  VideoContent: {
+    height: Device.horizontalScale(211)
+  } as ViewStyle,
+
+  VideoContainer: {
     width: '100%',
     marginVertical: 40,
     backgroundColor: colors.palette.black,
@@ -60,8 +74,14 @@ export const styles = StyleSheet.create({
     borderRadius: 10
   } as ImageStyle,
 
+  VideoErrorMessage: {
+    backgroundColor: colors.palette.white,
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1,
+  } as ViewStyle,
+
   OptionsContainer: {
-    // marginTop: 94
+    paddingHorizontal: 22,
   } as ViewStyle,
 
   SolutionContainer: {

@@ -54,5 +54,32 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.medium,
     color: colors.palette.blue67
+  } as TextStyle,
+
+  NoteContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 5,
+    marginTop: 7,
+    backgroundColor: colors.palette.greyF1,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.palette.goldFB,
+    borderRadius: 2,
+    alignItems: 'center',
+    paddingVertical: 5,
+  } as ViewStyle,
+
+  NoteBold: {
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+    paddingHorizontal: 5
+  } as TextStyle,
+
+  Note: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.greyD4D,
+    marginRight: 15,
+    paddingRight: 16
   } as TextStyle
 })

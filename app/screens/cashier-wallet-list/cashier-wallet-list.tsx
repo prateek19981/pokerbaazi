@@ -9,6 +9,7 @@ import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
 
 import { styles } from './cashier-wallet-list.styles'
+import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.WalletsList'
 const ITEM_HEIGHT = 56
@@ -44,11 +45,19 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   }
 
   const renderItem = useCallback(({ item }) => {
-    const { name } = item
+    const { name, transactionSuccessRate } = item
     return (
       <TouchableOpacity style={styles.BankNameContainer} onPress={() => onWalletPress(item)}>
-        <Text>{name}</Text>
-        <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+        <View style={styles.BankLabelContainer}>
+          <Text>{name}</Text>
+          <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+        </View>
+        {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
+          <View style={styles.NoteContainer}>
+            <Text style={styles.NoteBold}>NOTE:</Text>
+            <Text numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</Text>
+          </View>
+        )}
       </TouchableOpacity>
     )
   }, [])
