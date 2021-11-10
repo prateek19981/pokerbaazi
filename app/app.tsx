@@ -3,9 +3,9 @@ import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
-
+import { AppearanceProvider } from 'react-native-appearance'
 import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
-import { initFonts, initIcons, initTheme } from '@theme'
+import { initFonts, initIcons, initTheme, CustomThemeProvider } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -305,21 +305,23 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // noinspection RequiredAttributes
     return (
-      <ThemeProvider theme={rootTheme}>
+      <AppearanceProvider>
         <RootStoreProvider value={store}>
-          <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
-            {canRenderNav && (
-              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                <RootNavigator />
-              </NavigationContainer>
-            )}
-            <Toaster />
-            <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
-            <ScreenshotShareModal ref={screenshotShareModalRef} />
-            <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
-          </CustomSafeAreaAssets.SafeAreaProvider>
+          <CustomThemeProvider>
+            <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
+              {canRenderNav && (
+                <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
+              )}
+              <Toaster />
+              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
+              <ScreenshotShareModal ref={screenshotShareModalRef} />
+              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
+            </CustomSafeAreaAssets.SafeAreaProvider>
+          </CustomThemeProvider>
         </RootStoreProvider>
-      </ThemeProvider>
+      </AppearanceProvider>
     )
 
   }, [isLoggedIn, canRenderApp, canRenderNav])

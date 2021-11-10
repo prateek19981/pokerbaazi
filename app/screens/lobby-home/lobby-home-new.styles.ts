@@ -1,11 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { fonts } from '@theme'
 
 export const HOME_BANNERS_MARGIN_H = 16
 
-export const styles = StyleSheet.create({
-
+export const makeStyles = (colors: any) => StyleSheet.create({
   TableRoundButton: {
     height: 24,
     width: 24,
@@ -16,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   NotificationDot: {

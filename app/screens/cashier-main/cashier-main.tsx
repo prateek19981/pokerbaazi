@@ -9,10 +9,11 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { config } from '@config'
+import { useTheme } from '@theme'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
-import { styles } from './cashier-add-cash.styles'
+import { makeStyles } from './cashier-add-cash.styles'
 
 export interface CashierMainProps {}
 
@@ -80,6 +81,8 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
 
   const navigation = useNavigation()
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -488,7 +491,12 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader avatarImage={avatarImage} rightComponent={<RightHeaderComponent/>} title={translate('cashier.title')} />
+      <ScreenHeader
+        avatarImage={avatarImage}
+        rightComponent={<RightHeaderComponent/>}
+        containerStyle={styles.HeaderContainer}
+        title={translate('cashier.title')}
+      />
 
       {
         isLoading && !isRefreshing

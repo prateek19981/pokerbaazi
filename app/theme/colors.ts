@@ -71,4 +71,24 @@ export const colors = {
    */
   storybookTextColor: palette.black,
 
+  /**
+  Custom App Colors
+   */
+
+  headerColor: palette.blue04,
+
+  screenBackgroundColorLow: palette.greyF2,
+  screenBackgroundColorHigh: palette.white,
+
+  cardViewSectionHeaderLabelColor: palette.black27,
+  cardViewSectionHeaderValueColor: palette.black27,
+  cardViewBackgroundColor: palette.white,
+  cardViewPrimaryLabelColor: palette.grey61,
+  cardViewSecondaryLabelColor: palette.greyB3,
+  cardViewPrimaryValueColor: palette.black,
+  cardViewArrowColor: palette.greyA2,
+
+  customButtonBorderColor: palette.blue04,
+  customButtonTextColor: palette.blue04,
+
 }

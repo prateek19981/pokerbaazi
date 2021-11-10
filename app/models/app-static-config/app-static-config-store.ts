@@ -43,6 +43,7 @@ export const AppStaticConfigModel = types
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
     rewardsEnabled: types.optional(types.boolean, false),
+    darkThemeEnabled: types.optional(types.boolean, false),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -52,6 +53,11 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     toggleRewards: () => {
       self.rewardsEnabled = !self.rewardsEnabled
+    }
+  }))
+  .actions((self) => ({
+    toggleDarkTheme: () => {
+      self.darkThemeEnabled = !self.darkThemeEnabled
     }
   }))
   .actions((self) => ({

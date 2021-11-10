@@ -1,8 +1,12 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
+  HeaderContainer: {
+    backgroundColor: colors.headerColor,
+  } as ViewStyle,
+
   BalanceFieldContainer: {
     marginTop: 20,
   } as ViewStyle,
@@ -20,7 +24,7 @@ export const styles = StyleSheet.create({
   OtherBalanceCardView: {
     paddingHorizontal: 10,
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     paddingBottom: 20
   } as ViewStyle,
@@ -28,14 +32,14 @@ export const styles = StyleSheet.create({
   BonusCardView: {
     paddingHorizontal: 10,
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     paddingBottom: 20,
     marginVertical: 8
   } as ViewStyle,
 
   ContentText: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
@@ -43,7 +47,7 @@ export const styles = StyleSheet.create({
   },
 
   FieldLabel: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
@@ -78,11 +82,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 2,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: colors.customButtonBorderColor,
   },
 
   VerifyNowText: {
-    color: colors.palette.blue04,
+    color: colors.customButtonTextColor,
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
@@ -92,7 +96,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 20,
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
   },
 
@@ -101,7 +105,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 20,
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     alignItems: 'center',
   } as ViewStyle,
@@ -173,7 +177,7 @@ export const styles = StyleSheet.create({
   },
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   CashBalanceTitle: {
@@ -193,13 +197,6 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
   } as ViewStyle,
 
-  BalanceText: {
-    color: colors.palette.black27,
-    fontSize: 18,
-    lineHeight: 22,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
   SectionHeader: {
     flexDirection: 'row',
     height: 22,
@@ -207,13 +204,6 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
     marginHorizontal: 15,
   } as ViewStyle,
-
-  StaticText: {
-    color: colors.palette.black27,
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    lineHeight: 19,
-  } as TextStyle,
 
   MainCardView: {
     height: 273,
@@ -232,17 +222,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
-  Arrow: {
-    borderColor: colors.palette.greyA2,
-    borderTopWidth: 0,
-    borderRightWidth: 2,
-    borderBottomWidth: 2,
-    marginRight: 22,
-    padding: 5,
-    borderLeftWidth: 0,
-    transform: [{ rotate: '-45deg' }],
-  } as ViewStyle,
-
   SmallCardView: {
     marginBottom: 10,
     height: 66,
@@ -258,20 +237,6 @@ export const styles = StyleSheet.create({
   ButtonTextContainer: {
     marginLeft: 10,
   },
-
-  OtherGreyStaticText: {
-    color: colors.palette.grey61,
-    fontSize: 12,
-    lineHeight: 14,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  OtherGreySubText: {
-    color: colors.palette.greyB3,
-    fontSize: 10,
-    lineHeight: 12,
-    fontFamily: fonts.regular,
-  } as TextStyle,
 
   FirstDetailView: {
     marginRight: 11,
@@ -361,196 +326,10 @@ export const styles = StyleSheet.create({
   },
 
   AmountText: {
-    color: colors.palette.black27,
+    color: colors.cardViewPrimaryValueColor,
     fontFamily: fonts.regular,
     fontSize: 16,
     minWidth: 60,
     textAlign: 'right'
   } as TextStyle,
-
-  GreenText: {
-    color: colors.palette.green22,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 17,
-  } as TextStyle,
-
-  CouponContainer: {
-    marginTop: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    height: 50,
-  } as ViewStyle,
-
-  SeparatorView: {
-    backgroundColor: colors.palette.greyDB,
-    height: 1,
-    borderRadius: 2,
-    marginTop: 10,
-  } as ViewStyle,
-
-  AddDefaultMoneyContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 26,
-    height: 32,
-  } as ViewStyle,
-
-  AddDefaultMoneyView: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: 32,
-    width: 92,
-    borderRadius: 2,
-    borderColor: colors.palette.blue04,
-    borderWidth: 1,
-  } as ViewStyle,
-
-  AddDefaultMoneyText: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 17,
-  } as TextStyle,
-
-  AddCashText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    lineHeight: 19,
-  } as TextStyle,
-
-  AddCashButton: {
-    height: 50,
-    backgroundColor: colors.palette.green22,
-    borderRadius: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 25,
-  } as ViewStyle,
-
-  DescriptiveText: {
-    color: colors.palette.greyB3,
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 12,
-    textAlign: 'center',
-    marginTop: 18,
-  } as TextStyle,
-
-  DescriptionCardContainer: {
-    marginLeft: 10,
-  } as ViewStyle,
-
-  DescriptiveRedText: {
-    color: colors.palette.redD5,
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 12,
-    textAlign: 'center',
-  } as TextStyle,
-
-  CurrencyText: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular,
-    fontSize: 22,
-    lineHeight: 27,
-    paddingRight: 2,
-  } as TextStyle,
-
-  AddCurrencyTextInput: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular,
-    fontSize: 22,
-    height: 25,
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-    flex: 1,
-  } as TextStyle,
-
-  CrossButtonView: {
-    height: 12,
-    width: 12,
-    borderRadius: 24,
-    backgroundColor: colors.palette.blue04,
-    marginLeft: 7,
-  } as ViewStyle,
-
-  CouponView: {
-    flexDirection: 'row',
-    height: 35,
-    width: 106,
-    borderColor: colors.palette.blue04,
-    borderRadius: 6,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  CouponCodeText: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 14,
-  } as TextStyle,
-
-  CardContainer: {
-    height: 66,
-    marginTop: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    // borderRadius: 8,
-  },
-
-  CardIconOffset: {
-    marginLeft: 6,
-    height: 24,
-    width: 24
-  },
-
-  Input: {
-    flexDirection: 'row',
-    marginLeft: 13,
-    flex: 1,
-    alignItems: 'center',
-  } as ViewStyle,
-
-  TitleStyle: {
-    fontSize: 22,
-    fontFamily: fonts.regular,
-    position: 'absolute',
-    alignSelf: 'center',
-    left: 0,
-  } as TextStyle,
-
-  TextInput: {
-    flex: 1,
-    fontFamily: fonts.regular,
-    paddingVertical: 0,
-    fontSize: 22,
-    height: 30,
-    paddingHorizontal: 0,
-    color: colors.palette.blue04,
-  } as TextStyle,
-
-  MobilePrefixContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  MobilePrefix: {
-    flex: 0.08,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  MobilePrefixStaticText: {
-    lineHeight: 30,
-    color: colors.palette.blue04,
-    fontSize: 22,
-  } as TextStyle,
-
-  AnimatedView: {
-    flex: 1,
-    alignSelf: 'flex-end',
-  } as ViewStyle,
 })

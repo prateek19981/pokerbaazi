@@ -1,5 +1,5 @@
 import React, { useCallback, FunctionComponent } from 'react'
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -19,7 +19,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const navigation = useNavigation()
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsEnabled, socialMedia } = store.AppStaticConfigStore
+  const { rewardsEnabled, socialMedia, darkThemeEnabled } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -213,6 +213,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           >
             <Icon name={'more-terms'} size={20} />
             <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
+          </TouchableOpacity>
+        )}
+        {!Device.isRelease && (
+          <TouchableOpacity
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            onPress={store.AppStaticConfigStore.toggleDarkTheme}
+            style={styles.Button}
+          >
+            <Icon name={'more-terms'} size={20} />
+            <Text style={styles.MenuItemText}>{darkThemeEnabled ? 'Disable Dark Theme' : 'Enable Dark Theme'}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}>

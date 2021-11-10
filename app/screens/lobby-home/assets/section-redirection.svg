@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16">
-  <defs>
-    <clipPath id="clip-path">
-      <rect id="Rectangle_18113" data-name="Rectangle 18113" width="16" height="16" transform="translate(334 158)"/>
-    </clipPath>
-  </defs>
-  <g id="Mask_Group_672" data-name="Mask Group 672" transform="translate(-334 -158)" clip-path="url(#clip-path)">
-    <path id="icons8-left-arrow" d="M3.423,0a.571.571,0,0,0-.393.173L.225,2.979a.571.571,0,0,0,0,.907l0,0,2.8,2.8a.571.571,0,1,0,.808-.808L1.957,4H15.429a.571.571,0,1,0,0-1.142H1.957L3.838.981A.571.571,0,0,0,3.423,0Z" transform="translate(350 169.43) rotate(180)" fill="#4d4d4d"/>
-  </g>
-</svg>
+<svg fill="#000000" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 30 30" width="30px" height="30px"><path d="M 22.990234 8.9902344 A 1.0001 1.0001 0 0 0 22.292969 10.707031 L 25.585938 14 L 2 14 A 1.0001 1.0001 0 1 0 2 16 L 25.585938 16 L 22.292969 19.292969 A 1.0001 1.0001 0 1 0 23.707031 20.707031 L 28.619141 15.794922 A 1.0001 1.0001 0 0 0 28.623047 14.207031 A 1.0001 1.0001 0 0 0 28.617188 14.203125 L 23.707031 9.2929688 A 1.0001 1.0001 0 0 0 22.990234 8.9902344 z"/></svg>

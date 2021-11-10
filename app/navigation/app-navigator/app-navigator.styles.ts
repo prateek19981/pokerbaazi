@@ -76,3 +76,10 @@ export const rewardIcon: ViewStyle = {
   top: -6,
   borderRadius: 5
 }
+
+export const tabBarTintColors = {
+  activeColor: colors.palette.blue04,
+  inactiveColor: colors.palette.gray,
+  activeColorDark: colors.palette.white,
+  inactiveColorDark: colors.palette.gray
+}

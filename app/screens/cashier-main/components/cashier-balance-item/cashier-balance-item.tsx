@@ -7,7 +7,8 @@ import { translate } from '@translate'
 import { config } from '@config'
 
 import { CashierBalanceItemProps } from './cashier-balance-item.props'
-import { styles } from './cashier-balance-item.styles'
+import { makeStyles } from './cashier-balance-item.styles'
+import { useTheme } from '@theme'
 
 export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps> = (props) => {
   const {
@@ -23,6 +24,9 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     onInfoIconPress,
     expiryText
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
 
   return (
     <View style={[styles.Container, containerStyle]}>

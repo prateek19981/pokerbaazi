@@ -30,9 +30,9 @@ import {
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { styles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { config } from '@config'
 import LobbyHomeNewConfig from './poker-home.json'
 
@@ -45,8 +45,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
+
   const homeConfig = LobbyHomeNewConfig.homeConfig
+  const homeConfigTheme = isDark ? homeConfig.theme.darkTheme : homeConfig.theme.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
   const { avatarImage } = store.AuthStore
@@ -126,7 +129,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance/>
       <TouchableOpacity onPress={() => navigateToNotifications()}>
-        <IconHeader icon='header-notification' color={colors.palette.black} size={24} style={styles.TableRoundButton} />
+        <IconHeader icon='header-notification' color={isDark ? colors.palette.white : colors.palette.black} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
         <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
           <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
@@ -168,7 +171,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
           ]}
           source={{ uri: item.imageUri }}
         />
-        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfig.theme?.buttonTextStyle }]}>{item.buttonText}</Text>}
+        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
       </TouchableOpacity>
     )
   }, [])
@@ -236,7 +239,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
                   styles.SectionMainTitle,
                   section.mainTitleStyle
                     ? section.mainTitleStyle
-                    : homeConfig.theme?.mainTitleStyle
+                    : homeConfigTheme.mainTitleStyle
                 ]}
               >
                 {section.mainTitle}
@@ -249,7 +252,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
                   styles.SectionSubTitle,
                   section.subTitleStyle
                     ? section.subTitleStyle
-                    : homeConfig.theme?.subTitleStyle
+                    : homeConfigTheme.subTitleStyle
                 ]}>
                 {section.subTitle}
               </Text>
@@ -265,7 +268,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
                   styles.SectionHeaderRedirectionContainer,
                   section.sectionRedirection.redirectionContainerStyle
                     ? section.sectionRedirection.redirectionContainerStyle
-                    : homeConfig.theme?.redirectionContainerStyle
+                    : homeConfigTheme.redirectionContainerStyle
                 ]}
               >
                 {
@@ -275,13 +278,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
                       styles.SectionRedirectionText,
                       section.sectionRedirection.redirectionTextStyle
                         ? section.sectionRedirection.redirectionTextStyle
-                        : homeConfig.theme?.redirectionTextStyle
+                        : homeConfigTheme.redirectionTextStyle
                     ]}
                   >
                     {section.sectionRedirection?.redirectionText}
                   </Text>
                 }
-                <SectionRedirection/>
+                <SectionRedirection fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'} width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
               </View>
             </TouchableOpacity>
           }
@@ -312,14 +315,16 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     <View
       style={[
         styles.Container,
-        homeConfig.theme?.homeContainerStyle
+        homeConfigTheme.homeContainerStyle
       ]}
     >
       <ScreenHeader
         rightComponent={getRightComponent()}
         centerComponent={getCenterComponent()}
         avatarImage={avatarImage}
-        containerStyle={styles.HeaderContainer}
+        containerStyle={
+          homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
+        }
         barStyle={'light-content'}
       />
       {renderHomeScreen()}

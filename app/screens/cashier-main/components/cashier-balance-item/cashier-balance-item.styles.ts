@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
     marginTop: 20,
   } as ViewStyle,
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
 
   TitleText: {
     flex: 1,
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ValueText: {
-    color: colors.palette.black27,
+    color: colors.cardViewPrimaryValueColor,
     fontFamily: fonts.regular,
     fontSize: 16,
     flex: 0.4,

@@ -5,11 +5,14 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage } from '@components'
 
 import { images } from '@utils'
-import { styles } from './cashier-other-item.styles'
+import { makeStyles } from './cashier-other-item.styles'
 import { SectionCardProps } from './cashier-other-item.props'
+import { useTheme } from '@theme'
 
 export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
   const { navigateTo, icon, title, description } = props
 
   const onPress = useRef(() => navigation.navigate(navigateTo)).current
