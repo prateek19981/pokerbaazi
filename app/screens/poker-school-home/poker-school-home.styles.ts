@@ -150,10 +150,14 @@ export const styles = StyleSheet.create({
     fontSize: 16,
   } as TextStyle,
 
-  TinyCarouselContainer: {
-    paddingHorizontal: 20,
+  TinyCarouselViewContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 20,
     marginBottom: 30,
-    marginVertical: 10,
+    marginTop: 10,
   } as ViewStyle,
 
   TinyCarouselItem: {
@@ -161,7 +165,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 28,
+    marginRight: 20,
   } as ViewStyle,
 
   TinyCarouselImageContainer: {
@@ -169,12 +173,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyF2,
     paddingVertical: 14,
-    paddingHorizontal: 6,
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   TinyCarouselImage: {
-    width: 42,
-    height: 42,
+    width: 50,
+    height: 50,
   } as ImageStyle,
 
   TinyCarouselText: {

@@ -333,7 +333,11 @@ const authSessionActions = (self) => ({
   }),
 
   check: flow(function* (force = false, autoLogin = true) {
-    return yield self.checkPokerSession(force, autoLogin)
+    if (Device.isSchool) {
+      return yield self.checkPokerSchoolSession(force, autoLogin)
+    } else {
+      return yield self.checkPokerSession(force, autoLogin)
+    }
   }),
 
   getUserBalance: flow(function* () {

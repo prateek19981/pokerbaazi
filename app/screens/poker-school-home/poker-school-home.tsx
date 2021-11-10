@@ -281,31 +281,30 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const listHeaderComponent = () => {
     return (
-      <ScrollView
-        style={styles.TinyCarouselContainer}
-        horizontal={true}
-      >
-        {
-          tinyCarouselData.map((item, index) => {
-            return (
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={() => navigateTo(item)}
-                style={styles.TinyCarouselItem}
-                key={index}
-              >
-                <View style={styles.TinyCarouselImageContainer}>
-                  <CustomImage
-                    resizeMode={'cover'}
-                    style={styles.TinyCarouselImage}
-                    source={{ uri: item.imageUri }}
-                  />
-                </View>
-                <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
-              </TouchableOpacity>
-            )
-          })
-        }
+      <ScrollView horizontal={true}>
+        <View style={styles.TinyCarouselViewContainer}>
+          {
+            tinyCarouselData.map((item, index) => {
+              return (
+                <TouchableOpacity
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                  onPress={() => navigateTo(item)}
+                  style={styles.TinyCarouselItem}
+                  key={index}
+                >
+                  <View style={styles.TinyCarouselImageContainer}>
+                    <CustomImage
+                      resizeMode={'cover'}
+                      style={styles.TinyCarouselImage}
+                      source={{ uri: item.imageUri }}
+                    />
+                  </View>
+                  <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
+                </TouchableOpacity>
+              )
+            })
+          }
+        </View>
       </ScrollView>
     )
   }
