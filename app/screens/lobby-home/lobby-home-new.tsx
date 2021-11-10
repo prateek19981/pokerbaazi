@@ -19,12 +19,13 @@ import {
   IconHeader,
   Nudge,
   ScreenHeader,
+  CustomImageBackground
 } from '@components'
 import {
   AppHaptics,
   CustomSvg,
   deeplinkNavigate,
-  Device,
+  Device, images,
   initBranch,
   Storage,
   trackScreenView,
@@ -318,25 +319,27 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
         homeConfigTheme.homeContainerStyle
       ]}
     >
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        centerComponent={getCenterComponent()}
-        avatarImage={avatarImage}
-        containerStyle={
-          homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
-        }
-        barStyle={'light-content'}
-      />
-      {renderHomeScreen()}
-      {lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
-        <Nudge
-          title={'Add cash and head to the felts'}
-          description={'Top-up your cash balance now!'}
-          actionText={'RETRY NOW'}
-          onAction={onRetryFailedPayment}
-          onClose={store.PaymentStore.clearLastTransaction}
+      <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
+        <ScreenHeader
+          rightComponent={getRightComponent()}
+          centerComponent={getCenterComponent()}
+          avatarImage={avatarImage}
+          containerStyle={
+            homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
+          }
+          barStyle={'light-content'}
         />
-      )}
+        {renderHomeScreen()}
+        {lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
+          <Nudge
+            title={'Add cash and head to the felts'}
+            description={'Top-up your cash balance now!'}
+            actionText={'RETRY NOW'}
+            onAction={onRetryFailedPayment}
+            onClose={store.PaymentStore.clearLastTransaction}
+          />
+        )}
+      </CustomImageBackground>
     </View>
   )
 })

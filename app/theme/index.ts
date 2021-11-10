@@ -1,5 +1,6 @@
 export * from './colors'
 export * from './colors.dark'
+export * from './palette'
 export * from './fonts'
 export * from './icons'
 export * from './spacing'

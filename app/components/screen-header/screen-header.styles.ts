@@ -1,12 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   ContainerRight: {

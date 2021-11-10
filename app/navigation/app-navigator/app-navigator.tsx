@@ -132,7 +132,7 @@ import { useTheme } from '@theme'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-const lightBlurType = Device.isIOS ? "light" : "light"
+const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()

@@ -1,12 +1,12 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const SCREEN_WIDTH = Device.screenWidth
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.blue67,
+    backgroundColor: colors.headerColor,
     paddingBottom: 24,
     paddingHorizontal: 16
   },

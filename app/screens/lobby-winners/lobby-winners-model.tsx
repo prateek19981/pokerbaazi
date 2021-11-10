@@ -5,9 +5,9 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, Header, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { styles } from './lobby-winners-model.styles'
+import { makeStyles } from './lobby-winners-model.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
@@ -25,6 +25,8 @@ export interface LobbyWinnersModalProps {
 
 export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer(({ route }) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { userData, fetchUserDetails, isUserDetailLoading } = store.WinnersStore
   const navigation = useNavigation()
   const winnerId = route.params.winnerId

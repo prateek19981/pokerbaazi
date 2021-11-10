@@ -1,10 +1,14 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   FF: {
@@ -18,7 +22,12 @@ export const styles = StyleSheet.create({
     marginLeft: 21,
     lineHeight: 20,
     marginBottom: 10,
+    color: colors.screenHeadingTextColor
   } as TextStyle,
+
+  CardViewContainer: {
+    backgroundColor: colors.cardViewBackgroundColor,
+  } as ViewStyle,
 
   Margin: {
     margin: 15,
@@ -33,13 +42,14 @@ export const styles = StyleSheet.create({
   InnerCard: {
     width: 90,
     margin: 6,
-    backgroundColor: colors.palette.greyF5,
+    backgroundColor: colors.cardViewBackgroundColor,
+    shadowColor: colors.shadowColor,
     paddingTop: 4
   } as ViewStyle,
 
   TourneyAmount: {
     marginLeft: 10,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 18,
     lineHeight: 20,
     fontFamily: fonts.regular
@@ -61,14 +71,16 @@ export const styles = StyleSheet.create({
     flex: 1,
     paddingRight: 8,
     fontSize: 14,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   TourneyDate: {
     // flex:1,
     paddingLeft: 8,
     fontSize: 10,
-    lineHeight: 15
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   TourneyDetailContainer: {
@@ -81,13 +93,14 @@ export const styles = StyleSheet.create({
 
   BreakLine: {
     borderWidth: 1,
-    borderColor: colors.palette.greyF2
+    borderColor: colors.cardViewSeparatorColor
   } as ViewStyle,
 
   Rank: {
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserName: {
@@ -141,8 +154,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginLeft: -5,
     borderRadius: 6,
-    backgroundColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -159,7 +171,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     lineHeight: 15,
-    color: colors.palette.grey3B
+    color: colors.toolTipTextColor,
   } as TextStyle,
 
   DealDoneContainer: {

@@ -1,7 +1,15 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const HOME_BANNERS_MARGIN_H = 16
+
+const viewportWidth = Device.screenWidth
+const viewportHeight = Device.screenHeight
+
+const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
+const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
+const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   TableRoundButton: {
@@ -16,6 +24,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   HeaderContainer: {
     backgroundColor: colors.headerColor,
   } as ViewStyle,
+
+  ImageContainer: {
+    width: BACKGROUND_IMAGE_WIDTH,
+    height: viewportHeight
+  } as ImageStyle,
 
   NotificationDot: {
     position: 'absolute',

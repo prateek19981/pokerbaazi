@@ -7,7 +7,8 @@ import { GameVariants } from '@constants'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
-import { styles } from './game-list-item.styles'
+import { makeStyles } from './game-list-item.styles'
+import { useTheme } from '@theme'
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
@@ -18,6 +19,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     playersCount = 0,
     minBuyIn = 0,
   } = item
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getContentValue = (item) => {
     if (item) {

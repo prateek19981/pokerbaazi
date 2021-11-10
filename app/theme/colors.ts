@@ -79,6 +79,7 @@ export const colors = {
 
   screenBackgroundColorLow: palette.greyF2,
   screenBackgroundColorHigh: palette.white,
+  screenHeadingTextColor: palette.black,
 
   cardViewSectionHeaderLabelColor: palette.black27,
   cardViewSectionHeaderValueColor: palette.black27,
@@ -87,8 +88,28 @@ export const colors = {
   cardViewSecondaryLabelColor: palette.greyB3,
   cardViewPrimaryValueColor: palette.black,
   cardViewArrowColor: palette.greyA2,
+  cardViewSeparatorColor: palette.greyF2,
 
   customButtonBorderColor: palette.blue04,
   customButtonTextColor: palette.blue04,
 
+  inverseBlackWhiteColor: palette.black00,
+  shadowColor: palette.black00,
+
+  toolTipContainerBackgroundColor: palette.white,
+  toolTipPointerColor: palette.white,
+  toolTipTextColor: palette.grey3B,
+
+  genericErrorComponentTitleColor: palette.grey61,
+  genericErrorComponentInfoColor: palette.grey70,
+
+  filterBackgroundColor: palette.transparent,
+  filterInactiveBorderColor: palette.grey9E,
+  filterActiveBorderColor: palette.grey9E,
+  numberOfFiltersBackgroundColor: palette.blue04,
+  numberOfFiltersTextColor: palette.white,
+  filtersButtonBackgroundColor: palette.transparent,
+  filterInactiveTextColor: palette.grey9E,
+  filterActiveTextColor: palette.blue04,
+  filterCrossColor: palette.blue04,
 }

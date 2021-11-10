@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
@@ -7,7 +7,7 @@ const TAB_WIDTH = width / 4
 const TAB_INDICATOR_WIDTH = 80
 const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LabelStyle: {
     fontSize: 12,
     lineHeight: 17,
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     height: 2,
     width: TAB_INDICATOR_WIDTH,
     marginTop: 3,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: isDark ? colors.palette.white : colors.palette.blue04,
     marginHorizontal: TAB_INDICATOR_MARGIN,
   } as ViewStyle,
 
@@ -49,16 +49,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActiveLabelStyle: {
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04
   } as TextStyle,
 
   ActiveTabContainerStyle: {
     borderBottomWidth: 2,
-    borderColor: colors.palette.blue04
+    borderColor: isDark ? colors.palette.white : colors.palette.blue04,
   } as ViewStyle,
 
   TabContainerStyle: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
   } as ViewStyle,
 
 })

@@ -15,10 +15,13 @@ import FriendsInvited from './friends-invited/friends-invited'
 import HowItWorks from './how-it-works/how-it-works'
 
 import { ReferralProps } from './lobby-more-refer-a-friend.props'
-import { styles } from './lobby-more-refer-a-friend.styles'
+import { makeStyles } from './lobby-more-refer-a-friend.styles'
+import { useTheme } from '@theme'
 
 export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
   const navigation = useNavigation()
 
@@ -137,11 +140,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   }
 
   return (
-    <>
+    <View style={styles.Container}>
       {/* Add Bonus Modal if needed */}
       {/* <BonusModal /> */}
       <ScreenHeader title={'Invite & Earn'} onBackButtonPress={onBackButtonPress} />
       <TabComponents />
-    </>
+    </View>
   )
 })

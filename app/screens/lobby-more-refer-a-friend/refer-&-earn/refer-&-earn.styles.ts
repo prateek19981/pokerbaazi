@@ -1,13 +1,12 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 import { Device } from '@utils'
 
 const TOTAL_WIDTH = Device.windowWidth - 32
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     paddingHorizontal: 16,
     paddingTop: 22,
   } as ViewStyle,

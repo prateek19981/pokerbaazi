@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Linking, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './invite-banner.styles'
+import { makeStyles } from './invite-banner.styles'
 import { CustomImage, CustomTouchableButton, Switch } from '@components'
 import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import Clipboard from '@react-native-community/clipboard'
@@ -14,9 +14,12 @@ import { base64WhatsappHindi, base64Whatsapp } from '../assets'
 import { InviteBannerProps } from './invite-banner.props'
 import { TRANSACTION_HIT_SLOP } from '@constants'
 import { onShare } from '../components/share/share'
+import { useTheme } from '@theme'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer(() => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
   const referShareMessage = translate(

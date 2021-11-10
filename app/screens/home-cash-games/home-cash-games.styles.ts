@@ -9,9 +9,9 @@ const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
 const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
     height: '100%',
   } as ViewStyle,

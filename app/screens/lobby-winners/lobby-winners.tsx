@@ -7,18 +7,20 @@ import { CardView, CustomImage, IconAvatar, LoadProgress, ScreenHeader, Tooltip 
 import { useStores } from '@models'
 import moment from 'moment'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
-import { styles } from '../lobby-winners/lobby-winners.styles'
+import { makeStyles } from '../lobby-winners/lobby-winners.styles'
 
-export interface LobbyWinners {}
+export interface LobbyWinnersInterface {}
 
 const ITEM_HEIGHT = 274
 
 const ScreenId = 'LobbyWinners'
 
-export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
+export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = observer(() => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const flatlistRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
@@ -82,7 +84,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   const tourneyWinners = useCallback(({ item }) => {
     return (
-      <CardView style={styles.Margin}>
+      <CardView style={[styles.Margin, styles.CardViewContainer]}>
         <View>
           <View style={styles.TourneyDetailContainer}>
             <Text style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</Text>
@@ -116,9 +118,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                         <Tooltip
                           closeOnlyOnBackdropPress={true}
                           skipAndroidStatusBar={true}
-                          pointerColor={colors.palette.white}
                           containerStyle={styles.TooltipContainer}
-                          backgroundColor={colors.palette.white}
+                          backgroundColor={colors.toolTipContainerBackgroundColor}
                           overlayColor={colors.palette.transparent}
                           popover={renderPopover()}
                           height={63}
@@ -153,7 +154,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         </View>
       </CardView>
     )
-  }, [])
+  }, [isDark])
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -161,7 +162,11 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Winners'} avatarImage={authDetails.avatarImage} />
+      <ScreenHeader
+        title={'Winners'}
+        avatarImage={authDetails.avatarImage}
+        containerStyle={styles.HeaderContainer}
+      />
       <View style={styles.FF}>
         <Text style={styles.HeadingText}>
           Recent Big Tournament Winners
@@ -180,7 +185,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
             />
-          )
+            )
         }
       </View>
     </View>
