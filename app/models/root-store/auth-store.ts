@@ -340,7 +340,6 @@ const authSessionActions = (self) => ({
     } else {
       return yield self.checkPokerSession(force, autoLogin)
     }
-
   }),
 
   getUserBalance: flow(function* () {
