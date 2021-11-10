@@ -3,7 +3,7 @@ import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, Vi
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { config } from '@config'
-
+import PokerSchoolIcon from './assets/poker-school-logo.svg'
 import {
   GenericErrorLottie,
   HeaderSection,
@@ -17,7 +17,7 @@ import {
   SwipeModal,
   CustomImage, HeaderAddCashButton,
 } from '@components'
-import { DATE_FORMAT, Device, images, transformDateTime } from '@utils'
+import { DATE_FORMAT, Device, images, transformDateTime, deeplinkNavigate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -91,6 +91,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
+  }
+
+  const navigateTo = (data) => {
+    console.log('data', data)
+    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
@@ -285,7 +290,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             return (
               <TouchableOpacity
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                // onPress={() => navigateTo(item.deeplinkParams)}
+                onPress={() => navigateTo(item)}
                 style={styles.TinyCarouselItem}
                 key={index}
               >
@@ -315,6 +320,21 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     </View>
   )
 
+  const getCenterComponent = () => {
+    return (
+      <View style={{
+        height: 30,
+        width: 138,
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        marginLeft: -16,
+      }}>
+        <PokerSchoolIcon height={30} width={138}/>
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -323,6 +343,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
         rightComponent={getRightComponent()}
+        // centerComponent={getCenterComponent()}
+        centerContainerStyle={styles.HeaderCenterContainer}
       />
       {
         isLoading
