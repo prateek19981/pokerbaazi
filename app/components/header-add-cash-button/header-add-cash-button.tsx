@@ -13,10 +13,12 @@ const screenId = 'HeaderAddCashButton'
 
 interface HeaderAddCashButtonProps {
   showBalance?: boolean
+  addChipsButtonStyle?: any
+  amountTextStyle?: any
 }
 
 export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) => {
-  const { showBalance = false } = props || {}
+  const { showBalance = false, addChipsButtonStyle = {}, amountTextStyle = {} } = props || {}
   const navigation = useNavigation()
   const store = useStores()
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
@@ -41,12 +43,12 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     )
   }
 
-  if (Device.isFree) {
+  if (Device.isFree || Device.isSchool) {
     return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={styles.AddChipsButton} onPress={addPracticeChips}>
+      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
         {isBalanceInitiallyFetched ? (
-          <Text style={styles.AmountText}>{convertNumberToCommasKLC(practiceChips, true, false)}</Text>
+          <Text style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</Text>
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size={'small'}/>
@@ -59,9 +61,9 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     )
   } else {
     return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={styles.AddCashButton} onPress={navigateToCashier}>
+      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={navigateToCashier}>
         {isBalanceInitiallyFetched ? (
-          <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+          <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size={'small'}/>
