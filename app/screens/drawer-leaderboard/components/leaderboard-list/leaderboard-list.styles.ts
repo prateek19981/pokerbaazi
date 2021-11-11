@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -162,4 +162,37 @@ export const styles = StyleSheet.create({
   PB: {
     paddingBottom: 20,
   },
+
+  InfoContainer: {
+    height: 56,
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    backgroundColor: colors.palette.grayF7
+  } as ViewStyle,
+
+  StatDescriptionText: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    color: colors.palette.grey79,
+  } as TextStyle,
+
+  StatText: {
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    color: colors.palette.black00,
+  } as TextStyle,
+
+  StatDataWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  StatIcon: {
+    height: 16,
+    width: 16,
+    marginRight: 4
+  } as ImageStyle,
 })
