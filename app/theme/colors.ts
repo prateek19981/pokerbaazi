@@ -112,4 +112,13 @@ export const colors = {
   filterInactiveTextColor: palette.grey9E,
   filterActiveTextColor: palette.blue04,
   filterCrossColor: palette.blue04,
+
+  tabBarBackgroundColor: palette.white,
+  tabBarActiveTextColor: palette.blue04,
+  tabBarInactiveTextColor: palette.grey9E,
+  tabBarActiveIndicatorColor: palette.blue04,
+  tabBarInactiveIndicatorColor: palette.transparent,
+
+  tournamentSectionHeaderTextColor: palette.grey50,
+  tournamentSectionHeaderIconColor: palette.gray52,
 }

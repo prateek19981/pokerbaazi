@@ -6,9 +6,9 @@ import { CustomImage, CustomGradient } from '@components'
 import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
-import { styles } from './tiny-card.styles'
+import { makeStyles } from './tiny-card.styles'
 
 interface Props {
   preset: string
@@ -18,6 +18,8 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
   (props: Props) => {
     const store = useStores()
     const navigation = useNavigation()
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
 
     const { preset } = props
 

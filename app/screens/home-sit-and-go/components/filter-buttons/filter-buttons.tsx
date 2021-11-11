@@ -6,7 +6,8 @@ import { observer } from 'mobx-react-lite'
 import { AnimatedButton } from './animated-button'
 import { LOBBY_TYPE } from '@constants'
 
-import { styles } from './filter-buttons.styles'
+import { makeStyles } from './filter-buttons.styles'
+import { useTheme } from '@theme'
 
 const filters = [
   { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
@@ -27,6 +28,10 @@ const ANIMATION_DURATION = 150
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
   const { filterDetails } = props
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
   const getFilterPrams = (filter) => ({ key: filter.key, value: filterDetails[filter.key] })

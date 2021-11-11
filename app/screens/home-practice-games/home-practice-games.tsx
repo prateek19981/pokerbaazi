@@ -3,13 +3,13 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
 import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton } from '@components'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
 
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 import { LOBBY_TYPE } from '@constants'
-import { styles } from './home-practice-games.styles'
+import { makeStyles } from './home-practice-games.styles'
 
 export interface HomePracticeGamesProps {
   route: {
@@ -73,6 +73,9 @@ const finalDropDownData = Device.isFree ? dropDownDataFree : dropDownData
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

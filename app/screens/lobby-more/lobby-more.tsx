@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, ScreenHeader } from '@components'
-import { colors, Icon, useTheme } from '@theme'
+import { colors, Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { FlatList, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
 import { config } from '@config'
@@ -36,8 +36,6 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const authDetails = store.AuthStore
-  // Pull in navigation via hook
-
   const navigation = useNavigation()
 
   const handleNavigate = useRef((item) => {
@@ -53,7 +51,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
           <Icon color={colors.inverseBlackWhiteColor} name={item.iconName} size={20} />
           <Text style={styles.Label}>{item.title}</Text>
         </View>
-        <Icon name={'more-arrow'} size={10} />
+        <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.black}/>
       </TouchableOpacity>
     )
   }

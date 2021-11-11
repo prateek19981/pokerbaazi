@@ -1,10 +1,10 @@
 import React, { FunctionComponent as Component, memo, useMemo, useRef } from 'react'
 import { Text, View } from 'react-native'
-import { styles } from '../../../../components/tourney-list/tourney-list.styles'
+import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
 import { LayoutProvider, RecyclerView } from '@components'
 import { translate } from '@translate'
 import { Device } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { SngListItem } from '../sng-list-item/sng-list-item'
 
@@ -39,6 +39,9 @@ const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 const SngListComponent: Component<SngListProps> = props => {
   const { isPlaceholderVisible, list, isRefreshing, onRefresh } = props
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getSectionTitle = title =>
     titleDetails[title] ? (

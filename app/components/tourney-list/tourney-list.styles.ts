@@ -1,11 +1,12 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     marginTop: 0,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
   Gradient: {
     height: 18,
@@ -50,6 +51,6 @@ export const styles = StyleSheet.create({
     paddingLeft: 45,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey50,
+    color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
 })

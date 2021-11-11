@@ -1,7 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LottieIcon: {
     height: 42,
@@ -11,7 +10,7 @@ export const styles = StyleSheet.create({
   LottieLabel: {
     marginTop: 12,
     fontSize: 10,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   LottieView: {

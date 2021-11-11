@@ -4,10 +4,10 @@
       "isDarkThemeEnabled": true,
       "darkTheme": {
         "headerStyle": {
-          "backgroundColor": "#1D2022"
+          "backgroundColor": "#1C1F29"
         },
         "homeContainerStyle": {
-          "backgroundColor": "#212426"
+          "backgroundColor": "#0E121F"
         },
         "mainTitleStyle": {
           "color": "#FFF",

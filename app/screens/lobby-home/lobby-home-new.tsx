@@ -207,8 +207,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const renderRecentlyPlayed = () => (
     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
       <View style={{ paddingHorizontal: 16, marginVertical: 16, flex: 1, flexDirection: 'row' }}>
-        <CardView style={{ width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
-        <CardView style={{ width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
+        <CardView style={{ backgroundColor: colors.cardViewBackgroundColor, width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
+        <CardView style={{ backgroundColor: colors.cardViewBackgroundColor, width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
       </View>
     </ScrollView>
   )

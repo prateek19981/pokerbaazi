@@ -1,11 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
     borderRadius: 0,
     width: Device.screenWidth,
     height: 43
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "flex-end",
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -30,13 +30,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 4,
-    marginVertical: 9
+    marginVertical: 9,
+    color: colors.tabBarActiveTextColor,
   } as TextStyle,
 
   IndicatorStyle: {
     height: 3,
     width: 110,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
     marginHorizontal: (Device.screenWidth / 4 - 15) / 2,
   } as ViewStyle,
 
@@ -49,7 +50,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderView: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     borderBottomWidth: 0,
     paddingHorizontal: 20,
   } as ViewStyle,

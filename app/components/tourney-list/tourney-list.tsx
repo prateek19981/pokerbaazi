@@ -2,14 +2,14 @@ import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
 
 import { TourneyListItem } from '../tourney-list-item'
 import { RecyclerView, LayoutProvider } from '../recycler-view'
 
-import { styles } from './tourney-list.styles'
+import { makeStyles } from './tourney-list.styles'
 import { TourneysListProps } from './tourney-list.props'
 
 enum TITLE {
@@ -44,6 +44,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   }
 
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const titleIndexes = []
 
@@ -105,7 +107,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const getSectionTitle = (title) => (
     titleDetails[title]
       ? <View style={styles.Content}>
-        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/>
+        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.tournamentSectionHeaderIconColor}/>
         <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
       </View>
       : null

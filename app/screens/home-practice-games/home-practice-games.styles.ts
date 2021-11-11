@@ -1,11 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
 
   ListContainer: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   // header

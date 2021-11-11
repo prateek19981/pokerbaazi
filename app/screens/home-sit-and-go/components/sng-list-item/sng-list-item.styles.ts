@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   IconPosition: {
     paddingBottom: 22,
   } as ViewStyle,
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Footer: {
-    backgroundColor: colors.palette.greyF5,
+    backgroundColor: colors.screenBackgroundColorHigh,
     borderBottomLeftRadius: 8
   } as ViewStyle,
 
@@ -59,6 +59,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 8,
     height: 127,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   ContentPadding: {
@@ -227,7 +228,7 @@ export const styles = StyleSheet.create({
   ContentValue: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginTop: -2,
     marginLeft: 3
   } as TextStyle,
@@ -235,7 +236,7 @@ export const styles = StyleSheet.create({
   FooterValueText: {
     fontSize: 11,
     fontFamily: fonts.regular,
-    color: colors.palette.greyD4D,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.greyD4D,
   } as TextStyle,
 
   ToolTipText: {
@@ -251,7 +252,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   EntryTitle: {
-    color: colors.palette.grey79,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey79,
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
@@ -259,18 +260,18 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   RedText: {
-    color: colors.palette.red104
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.red104
   } as TextStyle,
 
   BuyInValue: {
-    color: colors.palette.blackF3F,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.blackF3F,
     fontFamily: fonts.medium,
     fontSize: 14,
     marginLeft: 3
   } as TextStyle,
 
   BuyInTicketValue: {
-    color: colors.palette.blackF3F,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.blackF3F,
     fontFamily: fonts.regular,
     fontSize: 12,
     marginLeft: 3

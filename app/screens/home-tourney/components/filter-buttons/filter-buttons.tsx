@@ -6,7 +6,8 @@ import { observer } from 'mobx-react-lite'
 import { AnimatedButton } from './animated-button'
 import { LOBBY_TYPE } from '@constants'
 
-import { styles } from './filter-buttons.styles'
+import { makeStyles } from './filter-buttons.styles'
+import { useTheme } from '@theme'
 
 const filters = [
   { title: 'My Tourneys', key: 'categoryMyTourneys' },
@@ -28,6 +29,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterOfTourney.numberOfFilters
 
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current

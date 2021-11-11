@@ -17,13 +17,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textTransform: 'capitalize',
     width: width / 4,
     textAlign: 'center',
-    color: colors.palette.grey9E
+    color: colors.tabBarInactiveTextColor
   } as TextStyle,
 
   TabBarStyle: {
     elevation: 4.5,
     height: 43,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
     borderRadius: 0,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -39,7 +39,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 2,
     width: TAB_INDICATOR_WIDTH,
     marginTop: 3,
-    backgroundColor: isDark ? colors.palette.white : colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
     marginHorizontal: TAB_INDICATOR_MARGIN,
   } as ViewStyle,
 
@@ -49,16 +49,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ActiveLabelStyle: {
-    color: isDark ? colors.palette.white : colors.palette.blue04
+    color: colors.tabBarActiveTextColor
   } as TextStyle,
 
   ActiveTabContainerStyle: {
     borderBottomWidth: 2,
-    borderColor: isDark ? colors.palette.white : colors.palette.blue04,
+    borderColor: colors.tabBarActiveIndicatorColor,
   } as ViewStyle,
 
   TabContainerStyle: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
   } as ViewStyle,
 
 })
