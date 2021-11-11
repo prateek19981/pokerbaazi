@@ -16,19 +16,21 @@ export enum CONNECT_STATUS {
 }
 const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
-  INVALID_NAMESPACE: 'Invalid namespace'
+  INVALID_NAMESPACE: 'Invalid namespace',
 }
 
 const pokerTableProps = {
-  roomName: types.string,
+  roomId: types.string,
   serverAddress: types.string,
+  gameId: types.integer,
+  id: types.identifier
   // tableId: types.identifier,
   // gameType: types.string
 }
 
 const pokerTableInstances = () => ({
   connector: SfsConnector,
-  room: RoomHandler
+  room: null,
 })
 
 const pokerTableInitState = () => ({
@@ -47,7 +49,6 @@ const pokerTableInitState = () => ({
 })
 
 const pokerTableGameState = (self) => ({
-
   /** @param eventQueueManager: {EventQueueManager} */
   eventQueueManager: new EventQueueManager(self.roomId),
 
@@ -62,21 +63,16 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
-
 })
 
 const pokerTableModelHooks = (self) => ({
-
-  afterAttach: flow(function*() {
-    console.log('afterattach')
+  afterAttach: flow(function* () {
     self.initializeConnector()
   }),
 
-  beforeDetach: flow(function*() {
+  beforeDetach: flow(function* () {}),
 
-  }),
-
-  initializeConnector: flow(function*() {
+  initializeConnector: flow(function* () {
     const address = self.serverAddress.split(';')
     const port = parseInt(address[0].split(':')[1])
 
@@ -90,12 +86,10 @@ const pokerTableModelHooks = (self) => ({
     })
     self.connector.on('disconnected', () => {
       if (isAlive(self)) {
-
       }
     })
     self.connector.on('connection_failed', () => {
       if (isAlive(self)) {
-
       }
     })
     self.connector.on('login_success', () => {
@@ -105,44 +99,42 @@ const pokerTableModelHooks = (self) => ({
     })
     self.connector.on('login_failure', () => {
       if (isAlive(self)) {
-
       }
     })
     self.connector.on('room_joined', (data) => {
       if (isAlive(self)) {
-        self.room = data
+        self.setRoom(data)
       }
     })
     self.connector.on('room_join_error', () => {
       if (isAlive(self)) {
-
       }
     })
-
-    if (!self.connector.initialised) {
-      self.connector.initSFS()
-    } else {
-      yield self.initialize()
-    }
-
   }),
 
-  // connect: flow(function*() {
-  //   try {
-  //     yield self.connector.connect()
-  //   } catch {}
-  //
-  //   // Flags are set in socket handlers.
-  //   // See error, connected, disconnect.
-  // }),
+  connect: flow(function* () {
+    try {
+      if (!self.connector.initialised) {
+        self.connector.initSFS()
+      } else {
+        self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+        self.setInitialized(false)
+        self.setConnectStatus(CONNECT_STATUS.CONNECTED)
+      }
+      // yield self.connector.connect()
+    } catch {}
 
-  initialize: flow(function*() {
-    yield self.connector.joinRoomRequest(self.roomName)
+    // Flags are set in socket handlers.
+    // See error, connected, disconnect.
+  }),
+
+  initialize: flow(function* () {
+    yield self.connector.joinRoomRequest(self.roomId)
 
     self.setReplacingTable(false)
   }),
 
-  getPlayerStats: flow(function*(isTourney, userIds) {
+  getPlayerStats: flow(function* (isTourney, userIds) {
     if (userIds.length) {
       const payload = {
         gameType: isTourney ? 'tournament' : 'cash',
@@ -153,10 +145,10 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  replaceTable: flow(function*(roomId: number) {
+  replaceTable: flow(function* (roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
-      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
+      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
@@ -168,7 +160,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  reconnectTable: flow(function*() {
+  reconnectTable: flow(function* () {
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
@@ -176,25 +168,25 @@ const pokerTableModelHooks = (self) => ({
     yield self.connect()
   }),
 
-  exit: flow(function*() {
-
+  exit: flow(function* () {
     // Tell server player is leaving, but only
     // if player is sitting at the game table.
     // if (self.userSeated || self.userInGame) {
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
     // reported to the backend team.
-    try { yield self.c.quit() } catch (err) { }
+    try {
+      yield self.c.quit()
+    } catch (err) {}
     // }
-
   }),
 
-  destroy: flow(function*() {
+  destroy: flow(function* () {
     delete self.connector
     destroy(self)
   }),
 
-  destroyConnector: flow(function*() {
+  destroyConnector: flow(function* () {
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
     self.c.removeAllListeners('disconnect')
@@ -202,11 +194,9 @@ const pokerTableModelHooks = (self) => ({
     self.c.removeAllListeners('connected')
     self.c.destroy()
   }),
-
 })
 
 const pokerTableSetActions = (self) => ({
-
   setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
@@ -264,10 +254,12 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
+  setRoom: function (room) {
+    self.room = room
+  },
 })
 
 const pokerTableEventActions = (self) => ({
-
   closeTableBuyIn() {
     const timestamp = null
     self.eventQueueManager.emit('model', 'table-buy-in-hide', { timestamp })
@@ -277,17 +269,15 @@ const pokerTableEventActions = (self) => ({
     const unReserveSeatState = {
       seatId: Number(seatId),
       status: 'none',
-      timestamp: Date.now()
+      timestamp: Date.now(),
     }
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
-  }
-
+  },
 })
 
 const pokerTableViews = (self) => ({
-
-  get c(): TableConnector {
-    return self.connector
+  get c(): RoomHandler {
+    return self.room
   },
 
   get isReconnecting() {
@@ -303,49 +293,48 @@ const pokerTableViews = (self) => ({
   // },
 
   get isReady() {
-    return isAlive(self) &&
-      self.connected &&
-      self.initialized &&
-      self.pointsReady &&
-      self.hideBlocker
+    return isAlive(self) && self.connected && self.initialized && self.pointsReady && self.hideBlocker
   },
 
   get isActive() {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore &&
       self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-      (
-        self.forceActive ||
+      (self.forceActive ||
         // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-        self.rootStore.PokerTables.activeTable === self
-      )
+        self.rootStore.PokerTables.activeTable === self)
+    )
   },
 
   get isAudible() {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore &&
       self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
-      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
+      self.rootStore.PokerTables.isSoundSelected
+    ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
   get canVibrate() {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore &&
       self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
-      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
+      self.rootStore.PokerTables.isVibrationSelected
+    ) // Should ONLY vibrate if vibration is selected in settings modal
   },
 
   get isEventQueueEnabled() {
     return self.rootStore.PokerTables.isEventQueueEnabled
   },
-
 })
 
 export const PokerTableViewNewModel = types
@@ -361,4 +350,4 @@ export const PokerTableViewNewModel = types
   .actions(pokerTableEventActions)
   .views(pokerTableViews)
 
-export interface PokerTableViewNew extends Instance<typeof PokerTableViewNewModel> { }
+export interface PokerTableViewNew extends Instance<typeof PokerTableViewNewModel> {}

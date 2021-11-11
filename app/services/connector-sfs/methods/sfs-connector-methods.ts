@@ -47,6 +47,7 @@ export const REQUEST_STATUS_REQUEST = 'game.request_status'
 export const LOBBY_REQUEST_STATUS = 'lobby.request_status'
 export const LOBBY_DUMMY_REQUEST = 'lobby.dummy'
 export const SHOW_HOLE_CARDS_REQUEST = 'game.show_hole_cards'
+export const TABLE_INIT_REQUEST = 'game.game_alldata'
 
 /** Event names emitted to game table model **/
 export const LOBBY_DETAILS = 'lobbyDetails'

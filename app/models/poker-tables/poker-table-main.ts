@@ -117,14 +117,13 @@ const pokerTableMainActions = (self) => ({
   openTable: flow(function*(tableInfo: any) {
     // Check if table instance already exists
     try {
-      const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id) || (table.roomName === tableInfo.roomName)))
+      const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
       if (sameTable) return sameTable
 
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
-      console.log(tableInfo.roomName)
       // Create new table instance
-      const table = tableInfo.roomName ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       self.openTables.push(table)
       return table
 

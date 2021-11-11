@@ -237,6 +237,7 @@ const PokerModalBuyInComponent = memo(
 )
 interface ZoomModalBuyInProps{
   onPress: (buyInAmount) => void
+  onHideBuyInModal: () => void
 }
 export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
   const store = useStores()
@@ -286,6 +287,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
+    props.onHideBuyInModal()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

@@ -175,16 +175,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table?.roomId])
 
   useEffect(() => {
+    if (table.c) {
+      // This is to make sure we have updated handleMain registered by attachQueueHandler
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
 
-    // This is to make sure we have updated handleMain registered by attachQueueHandler
-    table.eventQueueManager.detachQueueHandler()
-    table.c.detachEventHandler()
+      // Pass events from connector to event queue
+      table.c.attachEventHandler(handleEvent)
 
-    // Pass events from connector to event queue
-    table.c.attachEventHandler(handleEvent)
-
-    // Update game table and start animation
-    table.eventQueueManager.attachQueueHandler(events.handleMain)
+      // Update game table and start animation
+      table.eventQueueManager.attachQueueHandler(events.handleMain)
+    }
 
   }, [table.c, gameState])
 

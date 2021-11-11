@@ -6,7 +6,6 @@ export default async function joinRoomRequest(this:SfsConnector, roomName) {
     this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined, this)
     this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError, this)
     this.sfs.send(new SFS2X.JoinRoomRequest(roomName))
-    console.log('rooomjoin')
   } catch (err) {
     console.error(err)
   }

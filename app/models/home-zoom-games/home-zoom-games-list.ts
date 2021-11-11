@@ -53,6 +53,8 @@ export const HomeZoomGamesListModel = types
     }),
     leaveZoomLobby: flow(function*(zoomLobbyName) {
       yield self.env.sfsConnector[8080].leaveRoomRequest(zoomLobbyName)
+      self.setZoomLobbyName('')
+      self.setBuyInModal(false)
     }),
     joinZoomGameRequest: flow(function*(buyInAmount) {
       yield self.env.sfsConnector[8080].joinZoomGameRequest(buyInAmount, self.zoomLobbyName)

@@ -67,6 +67,7 @@ import userTurn from './methods/game-table/user-turn'
 import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
+import tableInit from './methods/game-table/table-init'
 import EventEmitter from 'events'
 import { SFSRoom } from 'sfs2x-api'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
@@ -76,19 +77,19 @@ import { ZOOM_JOIN_TABLE_REQUEST } from './methods/sfs-connector-methods'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
-    return (value === undefined || value === null || isNaN(+value)) ? defaultValue : parseInt(value)
+    return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
   }
 
   public parseFloat(value, defaultValue = 0.0): number {
-    return (value === undefined || value === null || isNaN(+value)) ? defaultValue : parseFloat(value)
+    return value === undefined || value === null || isNaN(+value) ? defaultValue : parseFloat(value)
   }
 
   public parseString(value, defaultValue = ''): string {
-    return (value === undefined || value === null) ? defaultValue : String(value)
+    return value === undefined || value === null ? defaultValue : String(value)
   }
 
   public parseBool(value, defaultValue = false): boolean {
-    return (value === undefined || value === null) ? defaultValue : !!value
+    return value === undefined || value === null ? defaultValue : !!value
   }
 
   public encodeBase64(value: string): string {
@@ -141,12 +142,14 @@ export class RoomHandler extends SfSBaseConnector {
   protected sfs: any
   protected room: any
   protected userList: any[]
+  protected roomProperties: any
 
   constructor(sfsObject, room) {
     super()
     this.sfs = sfsObject
     this.room = room
     this.userList = []
+    this.roomProperties = JSON.parse(room.getVariable('GameRoomProperties')._value)
   }
 
   makeConnectionRequest = makeConnectionRequest
@@ -205,6 +208,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
       [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
+      [CONSTANTS.TABLE_INIT_REQUEST]: tableInit
     }
   }
 
@@ -220,11 +224,14 @@ export class RoomHandler extends SfSBaseConnector {
     console.log('room joined', evt, 'Roomhandler')
   }
 
+  setUserList(userList) {
+    this.userList = userList
+  }
+
   handleExtensionResponse(evtParams: any) {
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd
-      // console.info(eventName, parsedResult, 'parseResponse')
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
       if (handlerMethod && handlerMethod.responseHandlers) {
@@ -318,13 +325,13 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log('Sfsconnector handle', evtParams,this.address)
+    // console.log('Sfsconnector handle', evtParams,this.address)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd
-      // console.info(eventName, parsedResult, 'parseResponse')
+      // console.info(eventName, JSON.stringify(parsedResult,null,2), 'parseResponse',this.address)
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
       if (handlerMethod && handlerMethod.responseHandlers) {
@@ -358,7 +365,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.enableLagMonitor(false)
   }
 
-  removeEventListeners(serverAddress, eventName, listenerName) {
+  removeEventListeners(eventName, listenerName) {
     this.sfs.removeEventListener(eventName, listenerName)
   }
 
@@ -418,16 +425,15 @@ export class SfsConnector extends SfSBaseConnector {
   onRoomJoined(evtParams: any, serverAddress) {
     try {
       console.info('onRoomJoined called ', evtParams.room._name)
-      if (evtParams.room._name.includes('ZOOM')) {
+      if (evtParams.room._name.includes('Lobby_ZOOM_')) {
         this.fireDataEvent('open-zoom-buy-in', {})
-
       } else {
         this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
         this.emit('room_joined', this.joinedRoom[evtParams.room._name])
       }
 
-      this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-      this.removeEventListeners(serverAddress, SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
       console.log(e, 'err')
     }
@@ -440,6 +446,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onUserExitRoom(evtParams: any) {
     console.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    this.removeEventListeners(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 }
 

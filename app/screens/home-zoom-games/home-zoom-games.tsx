@@ -8,6 +8,10 @@ import { styles } from './home-zoom-games.styles'
 import { ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 
+enum GameId {
+  Holdem=1
+}
+
 interface HomeZoomProps {}
 export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) => {
   const store = useStores()
@@ -23,12 +27,16 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0) {
+      setBuyInModal(false)
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
           openTableIds: [{
-            roomName: zoomTableData.tableName,
-            serverAddress: zoomTableData.serverAddress
+            roomId: zoomTableData.tableName,
+            serverAddress: zoomTableData.serverAddress,
+            newGameEngine: true,
+            gameId: GameId[zoomGameItem.gameVarient],
+            id: zoomTableData.tableName.replaceAll(' ', '-')
           }],
           disableAnimation: true,
         }
@@ -57,6 +65,10 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   const onPressBuyIn = useRef((buyInAmount) => {
     joinZoomGameRequest(buyInAmount)
   }).current
+  const onHideBuyInModal = () => {
+    leaveZoomLobby(zoomLobbyName)
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Zoom Games'} />
@@ -70,7 +82,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
         showEmptyFooter={false}
         keyExtractor={keyExtractor}
       />
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} />
     </View>
   )
 })
