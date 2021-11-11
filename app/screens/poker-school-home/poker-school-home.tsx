@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -17,7 +17,7 @@ import {
   SwipeModal,
   CustomImage, HeaderAddCashButton,
 } from '@components'
-import { DATE_FORMAT, Device, images, transformDateTime, deeplinkNavigate } from '@utils'
+import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -54,7 +54,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
 
-  // const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
@@ -94,7 +93,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }
 
   const navigateTo = (data) => {
-    console.log('data', data)
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
@@ -165,14 +163,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           {
             homeScreenCourses.map((course) => {
               return course.videoCount !== 0 &&
-                  <PokerSchoolHomeCourseCard title={course.name}
-                    thumbnailSource={course.thumbnail}
-                    videoCount={course.videoCount}
-                    quizCount={course.quizCount}
-                    proficiency={course.type}
-                    onPress={() => onPressHomeCourse(course)}
-                    key={course.courseId}
-                  />
+                <PokerSchoolHomeCourseCard title={course.name}
+                  thumbnailSource={course.thumbnail}
+                  videoCount={course.videoCount}
+                  quizCount={course.quizCount}
+                  proficiency={course.type}
+                  onPress={() => onPressHomeCourse(course)}
+                  key={course.courseId}
+                />
             })
           }
         </ScrollView>
@@ -215,6 +213,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return <ReminderAlreadySet height={76} width={76} />
       case 'failure':
         return <ReminderError height={76} width={76} />
+      case 'requested':
+        return <ReminderError height={76} width={76} />
+      case 'updated':
+        return <ReminderError height={76} width={76} />
       case 'success':
         return <ReminderSuccess height={76} width={76} />
       default:
@@ -229,7 +231,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           header: translate(`pokerSchoolStatic.reminderAlreadySet`),
           message: translate(`pokerSchoolStatic.thisReminderHasAlreadyBeenSetFor`)
             .replace('__Time__',
-              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
             ),
         }
       case 'failure':
@@ -241,8 +243,18 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return {
           header: translate(`pokerSchoolStatic.reminderSetSuccessfully`),
           message: translate(`pokerSchoolStatic.reminderSetSuccessfullyFor`).replace('__Time__',
-            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
           ),
+        }
+      case 'updated':
+        return {
+          header: translate(`pokerSchoolStatic.reminderNotSet`),
+          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToCalenderNotFound`),
+        }
+      case 'requested':
+        return {
+          header: translate(`pokerSchoolStatic.reminderNotSet`),
+          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToUnauthorisedCalender`),
         }
       default:
         return { header: '', message: '' }
@@ -321,15 +333,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const getCenterComponent = () => {
     return (
-      <View style={{
-        height: 30,
-        width: 138,
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'flex-start',
-        marginLeft: -16,
-      }}>
-        <PokerSchoolIcon height={30} width={138}/>
+      <View style={styles.HeaderCenterComponent}>
+        <PokerSchoolIcon height={30} width={138} />
       </View>
     )
   }
@@ -361,7 +366,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           />
       }
       <SwipeModal
-        isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE].includes(modalStatus?.result)}
+        isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE, DialogStatus.UPDATED, DialogStatus.REQUESTED].includes(modalStatus?.result)}
         onBackdropPress={() => { setModalStatus(null) }}
         slideDirection={'top'}
         onModalHide={() => { setModalStatus(null) }}

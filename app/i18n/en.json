@@ -811,6 +811,8 @@
     "reminderSetSuccessfully": "Reminder set Successfully!",
     "reminderSetSuccessfullyFor": "Reminder set successfully for __Time__",
     "reminderCantBeSetAtThisTime": "Reminder can’t be set at this time. Please try again later.",
+    "reminderCantBeSetDueToCalenderNotFound": "Reminder can’t be set due to calender not found. Please try again later.",
+    "reminderCantBeSetDueToUnauthorisedCalender": "Reminder can’t be set due to non-authorisation of calender. Please allow permissions manually in settings.",
     "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__",
     "texasHoldem": "Texas Hold'em",
     "readMore": "Read More",
