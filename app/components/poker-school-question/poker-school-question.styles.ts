@@ -88,6 +88,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: colors.palette.greenEC,
     marginTop: 60,
+    marginHorizontal: 22,
     paddingHorizontal: 21,
     paddingTop: 16,
     paddingBottom: 44

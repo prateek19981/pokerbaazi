@@ -199,4 +199,13 @@ export const styles = StyleSheet.create({
   AmountText: {
     color: colors.palette.black
   } as TextStyle,
+
+  HeaderCenterComponent: {
+    height: 30,
+    width: 138,
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    marginLeft: -16,
+  } as ViewStyle
 })
