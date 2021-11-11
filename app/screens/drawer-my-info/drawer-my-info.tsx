@@ -331,7 +331,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </TouchableOpacity>
           </View> : null}
           <Text style={styles.HeadingText}>Personal Information</Text>
-          <CardView style={[styles.Form, styles.FormPadding]}>
+          <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
             <View style={styles.AvatarWrapper}>
               <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
                 <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />

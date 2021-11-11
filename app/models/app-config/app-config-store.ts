@@ -17,7 +17,8 @@ export const AppConfigData = {
   tournamentTabs: {},
   referFriendBanner: {},
   referFriendBannerHowItWorks: {},
-  homeLobbyBanners: []
+  homeLobbyBanners: [],
+  tinyCarouselNew: [],
 }
 
 export const AppConfigModel = types
@@ -36,6 +37,7 @@ export const AppConfigModel = types
     cashSmashBanners: types.maybe(types.frozen()),
     licBanners: types.maybe(types.frozen()),
     homeLobbyBanners: types.maybe(types.frozen()),
+    tinyCarouselNew: types.maybe(types.frozen()),
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -45,11 +47,13 @@ export const AppConfigModel = types
 
         if (data) {
           const imageUriData = []
+          const formattedTinyCarousel = []
 
           Object.keys(data).forEach(item => {
             if (item === 'tinyCarousel') {
               const tinyCarouselData = Object.keys(response.msg[item])
               tinyCarouselData.forEach(carousel => {
+                formattedTinyCarousel.push(...response.msg[item][carousel])
                 imageUriData.push(...response.msg[item][carousel].map(i => ({ uri: i?.imageUri })))
               })
             } else if (item === 'tournamentTabs') {
@@ -74,6 +78,7 @@ export const AppConfigModel = types
           self.cashSmashBanners = data.cashSmash
           self.licBanners = data.lic
           self.homeLobbyBanners = data.homeLobbyBanners
+          self.tinyCarouselNew = formattedTinyCarousel
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
           self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
 

@@ -28,6 +28,14 @@ export class GetPaymentGateway implements BaseApiHandler {
       upi = {},
       cards: cardIcons
     } = data
+
+    const walletsList = (wallets.list || []).map((wallet) => ({
+      code: wallet.code,
+      logo: wallet.logo,
+      name: wallet.name,
+      transactionSuccessRate: wallet.transaction_success_rate
+    }))
+
     const cardIconList = cardIcons?.list || []
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
@@ -39,8 +47,8 @@ export class GetPaymentGateway implements BaseApiHandler {
     const bankList = []
     const { list: bankListData = [], last_used: lastUsedOption = '' } = bank
     bankListData.forEach((bank) => {
-      const { name: label = '', code: value = '' } = bank
-      bankList.push({ label, value })
+      const { name: label = '', code: value = '', transaction_success_rate: transactionSuccessRate } = bank
+      bankList.push({ label, value, transactionSuccessRate })
     })
 
     const lastUsed =
@@ -68,6 +76,6 @@ export class GetPaymentGateway implements BaseApiHandler {
       cardList.push(cardDetails)
     })
 
-    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: wallets.list, cardIconList }
+    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: walletsList, cardIconList }
   }
 }

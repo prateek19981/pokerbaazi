@@ -1,30 +1,27 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-
+import { config } from '@config'
+import PokerSchoolIcon from './assets/poker-school-logo.svg'
 import {
-  CardView,
-  Carousel,
   GenericErrorLottie,
   HeaderSection,
   LoadProgress,
-  Pagination,
   PokerSchoolFeedsCard,
   PokerSchoolHomeCourseCard,
   PokerSchoolHomeFreeLessons,
   PokerSchoolPromotionalCard,
   PokerSchoolQuizCard,
   ScreenHeader,
-  StatusBar, SwipeModal,
+  SwipeModal,
+  CustomImage, HeaderAddCashButton,
 } from '@components'
-import { CustomSvg, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { TinyCard } from '../lobby-home/components'
-
-import { styles, tinyCarousel } from './poker-school-home.styles'
+import { styles } from './poker-school-home.styles'
 import { translate } from '@translate'
 
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
@@ -57,7 +54,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
 
-  const tinyCarouselData = Object.keys(store?.AppConfigStore?.tinyCarousel || {})
+  const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
     (async () => {
@@ -67,6 +64,12 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       setIsLoading(false)
     })()
   }, [])
+
+  useEffect(() => {
+    if (isFocused) {
+      store.CashierStore.getCashierData('balance-home', false, false)
+    }
+  }, [isFocused])
 
   const onRefresh = async () => {
     setRefreshing(true)
@@ -79,11 +82,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
   }, [navigation])
 
-  const renderTinyPagination = useRef(({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex}
-    total={data.length} />).current
-
-  const renderTinyItem = useRef(({ item }) => { return (<TinyCard preset={item} />) }).current
-
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
@@ -92,6 +90,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
+  }
+
+  const navigateTo = (data) => {
+    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
@@ -161,14 +163,14 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           {
             homeScreenCourses.map((course) => {
               return course.videoCount !== 0 &&
-                  <PokerSchoolHomeCourseCard title={course.name}
-                    thumbnailSource={course.thumbnail}
-                    videoCount={course.videoCount}
-                    quizCount={course.quizCount}
-                    proficiency={course.type}
-                    onPress={() => onPressHomeCourse(course)}
-                    key={course.courseId}
-                  />
+                <PokerSchoolHomeCourseCard title={course.name}
+                  thumbnailSource={course.thumbnail}
+                  videoCount={course.videoCount}
+                  quizCount={course.quizCount}
+                  proficiency={course.type}
+                  onPress={() => onPressHomeCourse(course)}
+                  key={course.courseId}
+                />
             })
           }
         </ScrollView>
@@ -211,6 +213,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return <ReminderAlreadySet height={76} width={76} />
       case 'failure':
         return <ReminderError height={76} width={76} />
+      case 'requested':
+        return <ReminderError height={76} width={76} />
+      case 'updated':
+        return <ReminderError height={76} width={76} />
       case 'success':
         return <ReminderSuccess height={76} width={76} />
       default:
@@ -225,7 +231,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           header: translate(`pokerSchoolStatic.reminderAlreadySet`),
           message: translate(`pokerSchoolStatic.thisReminderHasAlreadyBeenSetFor`)
             .replace('__Time__',
-              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
             ),
         }
       case 'failure':
@@ -237,8 +243,18 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return {
           header: translate(`pokerSchoolStatic.reminderSetSuccessfully`),
           message: translate(`pokerSchoolStatic.reminderSetSuccessfullyFor`).replace('__Time__',
-            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
           ),
+        }
+      case 'updated':
+        return {
+          header: translate(`pokerSchoolStatic.reminderNotSet`),
+          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToCalenderNotFound`),
+        }
+      case 'requested':
+        return {
+          header: translate(`pokerSchoolStatic.reminderNotSet`),
+          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToUnauthorisedCalender`),
         }
       default:
         return { header: '', message: '' }
@@ -275,22 +291,65 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return <View style={styles.ListItemSeparator}/>
   }
 
+  const listHeaderComponent = () => {
+    return (
+      <ScrollView horizontal={true}>
+        <View style={styles.TinyCarouselViewContainer}>
+          {
+            tinyCarouselData.map((item, index) => {
+              return (
+                <TouchableOpacity
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                  onPress={() => navigateTo(item)}
+                  style={styles.TinyCarouselItem}
+                  key={index}
+                >
+                  <View style={styles.TinyCarouselImageContainer}>
+                    <CustomImage
+                      resizeMode={'cover'}
+                      style={styles.TinyCarouselImage}
+                      source={{ uri: item.imageUri }}
+                    />
+                  </View>
+                  <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
+                </TouchableOpacity>
+              )
+            })
+          }
+        </View>
+      </ScrollView>
+    )
+  }
+
+  const getRightComponent = () => (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton
+        showBalance={true}
+        addChipsButtonStyle={styles.HeaderAddCashButton}
+        amountTextStyle={styles.AmountText}
+      />
+    </View>
+  )
+
+  const getCenterComponent = () => {
+    return (
+      <View style={styles.HeaderCenterComponent}>
+        <PokerSchoolIcon height={30} width={138} />
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
-      <CustomSvg.Svg height='160' width='100%' style={styles.BackgroundImage}>
-        <CustomSvg.Ellipse cx='50%' cy='70' rx='70%' ry='110' fill={colors.palette.blue04} />
-      </CustomSvg.Svg>
-      <ScreenHeader avatarImage={avatarImage} />
-      {isFocused ? <StatusBar barStyle={'light-content'} /> : null}
-      <CardView style={styles.Card}>
-        <Carousel
-          width={tinyCarousel.width}
-          itemWidth={tinyCarousel.width}
-          data={tinyCarouselData}
-          renderItem={renderTinyItem}
-          renderPagination={renderTinyPagination}
-        />
-      </CardView>
+      <ScreenHeader
+        avatarImage={avatarImage}
+        titleColor={colors.palette.black}
+        barStyle={'dark-content'}
+        containerStyle={styles.HeaderContainer}
+        rightComponent={getRightComponent()}
+        // centerComponent={getCenterComponent()}
+        centerContainerStyle={styles.HeaderCenterContainer}
+      />
       {
         isLoading
           ? <LoadProgress visible={true} />
@@ -303,10 +362,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             ListEmptyComponent={listEmptyComponent}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             ItemSeparatorComponent={listItemSeparator}
+            ListHeaderComponent={listHeaderComponent}
           />
       }
       <SwipeModal
-        isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE].includes(modalStatus?.result)}
+        isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE, DialogStatus.UPDATED, DialogStatus.REQUESTED].includes(modalStatus?.result)}
         onBackdropPress={() => { setModalStatus(null) }}
         slideDirection={'top'}
         onModalHide={() => { setModalStatus(null) }}

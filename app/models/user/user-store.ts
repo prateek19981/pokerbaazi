@@ -276,10 +276,8 @@ export const UserModel = types
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
-        if (!Device.isSchool) {
-          yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
-          yield self.env.lobbyConnector.setUserAvatar(avatarId)
-        }
+        yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
+        yield self.env.lobbyConnector.setUserAvatar(avatarId)
         self.isUpdatingProfileDetails = false
         if (screenId === 'MyProfileModal') {
           self.rootStore.ToasterStore.showSnackbar({
