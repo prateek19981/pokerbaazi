@@ -38,10 +38,10 @@ export class Reminder {
           calendarId: calendar.id,
           alarms: [{
             date: Platform.OS === 'ios'
-              ? moment(eventData.eventDate, 'DD MMM, YYYY')
-                .subtract(2, 'minutes')
+              ? moment(new Date(eventData.eventDate))
+                .subtract(10, 'minutes')
                 .toISOString()
-              : moment.duration(2, 'minutes').asMinutes(),
+              : moment.duration(10, 'minutes').asMinutes(),
           }],
         })
       } catch (error) {

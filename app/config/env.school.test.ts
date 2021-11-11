@@ -10,7 +10,7 @@ export const envSchool = {
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School Test',
 
   // School api end point
-  SCHOOL_API: 'https://7gfal029ed.execute-api.ap-south-1.amazonaws.com/qa/v1',
+  SCHOOL_API: 'https://vidyalaya.alphabetabox.com/qa/v1',
 
   // Sentry configuration
   SENTRY_CONFIG: {
