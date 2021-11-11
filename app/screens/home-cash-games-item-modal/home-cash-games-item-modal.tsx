@@ -7,11 +7,11 @@ import { CardView, CustomImage, Header } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './home-cash-games-item-modal.styles'
+import { makeStyles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
 
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { IconHighlightActiveTable } from '../../components/icon-highlight-active-table/icon-highlight-active-table'
 import { GameVariants } from '@constants'
@@ -44,6 +44,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const itemTables = store.HomeCashGamesTables.filteredList
   const filters = store.HomeCashGamesTables.filterDetails
@@ -289,7 +292,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                       <Icon
                         name={'header-cross-filled'}
                         style={styles.TableRoundButton}
-                        color={colors.palette.blue04}
+                        color={colors.filterCrossColor}
                         size={14}
                       />
                     </Animated.View>
@@ -311,7 +314,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
         containerStyle={{
-          backgroundColor: colors.palette.blue04,
+          backgroundColor: colors.headerColor,
           paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
           height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}

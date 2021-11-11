@@ -19,7 +19,8 @@ export const ThemeContext = React.createContext<Theme>({
 export const CustomThemeProvider: React.FC = (props) => {
   const store = useStores()
   const { darkThemeEnabled } = store.AppStaticConfigStore
-  const colorScheme = darkThemeEnabled ? "dark" : "light"
+  // const colorScheme = darkThemeEnabled ? "dark" : "light"
+  const colorScheme = useColorScheme()
   const [isDark, setIsDark] = React.useState<boolean>(colorScheme === "dark")
 
   React.useEffect(() => {
