@@ -35,7 +35,7 @@ const gameTypeStrip = {
 }
 enum GAME_VARIANT {
   texas = `HOLD'EM`,
-  plo = 'PLO 4 & 5',
+  plo = 'PLO',
 }
 
 enum ButtonText {
