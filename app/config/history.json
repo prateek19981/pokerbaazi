@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-11-12T07:43:19.467Z",
+    "version": "2.1.10+staging-prod.soft",
+    "changes": [
+      "Splash screen updated",
+      "Table theme updated"
+    ]
+  },
+  {
     "time": "2021-11-02T13:34:49.641Z",
     "version": "2.1.7+release.hard.force",
     "changes": [
