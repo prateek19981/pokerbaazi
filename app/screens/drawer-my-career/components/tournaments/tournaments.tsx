@@ -20,10 +20,11 @@ const filters = [
   { name: 'All', id: 0 },
   { name: 'Texas', id: 1 },
   { name: '4 PLO', id: 2 },
-  { name: '5 PLO', id: 17 }
+  { name: '5 PLO', id: 17 },
+  { name: '6 PLO', id: 20 }
 ]
 const gameType = 'tournament'
-const miniGameType = ['0', '1', '2', '17']
+const miniGameType = ['0', '1', '2', '17', '20']
 
 export const Tournaments = observer(() => {
   const store = useStores()

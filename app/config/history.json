@@ -1,5 +1,34 @@
 [
   {
+    "time": "2021-11-12T11:33:13.559Z",
+    "version": "2.1.12+release.soft",
+    "changes": [
+      "Rs.10 Mein 10 Lakhpati is here! Take your chance to win 1 LAC with a buy-in of just Rs. 10. We're giving you 18 chances to qualify every week!"
+    ]
+  },
+  {
+    "time": "2021-11-12T10:31:07.095Z",
+    "version": "2.1.11+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-11-12T07:43:19.467Z",
+    "version": "2.1.10+staging-prod.soft",
+    "changes": [
+      "Splash screen updated",
+      "Table theme updated"
+    ]
+  },
+  {
+    "time": "2021-11-12T07:19:09.602Z",
+    "version": "2.1.9+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-11-11T02:44:40.054Z",
     "version": "2.1.8+staging-test.soft",
     "changes": [

@@ -133,7 +133,7 @@ export const Z_INDEX_BLOCKS = {
 
   RIT: 10,
 
-  OPEN_CARDS: 11,
+  OPEN_CARDS: 6.9,
 
   OPEN_CARDS_RIVER_FACE_SMALL: 16,
 
