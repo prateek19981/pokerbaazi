@@ -88,6 +88,10 @@ export const styles = StyleSheet.create({
     paddingBottom: 23
   } as ViewStyle,
 
+  FormMargin: {
+    marginBottom: 5
+  } as ViewStyle,
+
   NoteText: {
     fontSize: 10,
     textAlign: 'center',

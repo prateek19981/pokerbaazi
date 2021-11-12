@@ -249,6 +249,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     bigBlind: null,
     smallBlind: null,
     gameId: 1,
+    reservedSeatId: 2,
   })
 
   const updateModalUI = useRef((data) => {

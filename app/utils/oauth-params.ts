@@ -3,6 +3,7 @@ import { getBuildVersion, getPackVersion } from './version'
 import { Sentry } from '../services/sentry'
 import { Device } from './device'
 import RNAdvertisingId from 'react-native-advertising-id'
+import { AppGeoLocation } from './app-geo-location'
 
 const getScreenSize = (): string => {
   try {
@@ -81,8 +82,11 @@ const getCommonParams = async () => {
 const getSignInParams = async () => {
   try {
     const commonParams = await getCommonParams()
+    const location = await AppGeoLocation.getGeoCoordinates()
     // Specify signin specific params if any
-    const signInParams = {}
+    const signInParams: any = {
+      "location": location
+    }
     return {
       ...commonParams,
       ...signInParams
@@ -107,9 +111,11 @@ const getSignInParams = async () => {
 const getSignUpParams = async (signUpCode?: string) => {
   try {
     const commonParams = await getCommonParams()
+    const location = await AppGeoLocation.getGeoCoordinates()
     // Specify signup specific params
     const signUpParams: any = {
       "reg_type_id": 2, // Default for mobile app
+      "location": location
     }
     if (signUpCode) signUpParams["sign_up_code"] = signUpCode
     return {

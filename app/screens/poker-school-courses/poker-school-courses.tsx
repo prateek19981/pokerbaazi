@@ -32,7 +32,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const { coursesFilters, filteredCourses } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
-    if (isFocused) {
+    if (isFocused && filteredCourses.length === 0) {
       (async () => {
         setIsLoading(true)
         await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)

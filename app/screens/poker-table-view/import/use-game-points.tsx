@@ -379,7 +379,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
       const distance = getDistanceBetweenPoints(startPoint.x, startPoint.y, endPoint.x, endPoint.y)
 
-      const duration = (distance / speed)
+      // const duration = (distance / speed)
+      const duration = 400
 
       if (speed) {
 

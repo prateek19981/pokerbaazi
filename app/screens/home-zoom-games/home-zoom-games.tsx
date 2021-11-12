@@ -18,9 +18,9 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   const zoomGameBuyIn = useRef(null)
   const navigation = useNavigation()
   const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName } = store.HomeZoomGames
-
-  const [isRefreshing, setRefreshing] = useState(false)
   const [zoomGameItem, setZoomGameItem] = useState(null)
+  const [isRefreshing, setRefreshing] = useState(false)
+
   useEffect(() => {
     fetch()
   }, [])
@@ -58,6 +58,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
 
   const keyExtractor = useRef((item, index) => item.roomName + index).current
   const handleItemPress = useRef((item) => {
+    zoomGameBuyIn.current.show(item)
     setZoomGameItem(item)
     joinZoomLobby(item.roomName)
   }).current

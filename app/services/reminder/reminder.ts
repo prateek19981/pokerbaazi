@@ -1,4 +1,7 @@
 import RNCalendarEvents from 'react-native-calendar-events'
+import { Platform } from 'react-native'
+import moment from 'moment'
+
 import { isEmpty, Storage } from '@utils'
 import { DIALOG_STATE } from '@constants'
 
@@ -15,17 +18,30 @@ export class Reminder {
   saveReminderEvent = async (eventData) => {
     const eventStreamId = await Storage.loadString('eventStreamId', false)
     let eventId, result
-    if (!isEmpty(eventStreamId)) {
+    if (eventStreamId?.length > 0) {
       const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId)
       eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+    }
+    const calendars = await RNCalendarEvents.findCalendars()
+    const calendar = calendars.find(cal => (cal.allowsModifications && cal.isPrimary))
+    if (!calendar) {
+      /*
+      * used for the case having no calender access or no calender available reminderCantBeSetDueToCalenderNotFound
+       */
+      return DIALOG_STATE.UPDATED
     }
     if (isEmpty(eventId)) {
       try {
         result = await RNCalendarEvents.saveEvent(eventData.eventTitle, {
           startDate: new Date(eventData.eventDate).toISOString(),
           endDate: new Date(eventData.eventDate).toISOString(),
+          calendarId: calendar.id,
           alarms: [{
-            date: new Date(eventData.eventDate).toISOString(),
+            date: Platform.OS === 'ios'
+              ? moment(new Date(eventData.eventDate))
+                .subtract(10, 'minutes')
+                .toISOString()
+              : moment.duration(10, 'minutes').asMinutes(),
           }],
         })
       } catch (error) {
@@ -54,6 +70,11 @@ export class Reminder {
     const setReminderResult = await RNCalendarEvents.requestPermissions()
     if (setReminderResult === 'authorized') {
       reminderResponse = await this.saveReminderEvent(eventData)
+    } else {
+      /*
+      * used for the case having no calender access or no calender available reminderCantBeSetDueToUnauthorisedCalender
+       */
+      return DIALOG_STATE.REQUESTED
     }
     // need to refactor the bellow commented code
     //   .then(

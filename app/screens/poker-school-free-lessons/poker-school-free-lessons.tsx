@@ -64,7 +64,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       />)
 
   const renderItem = ({ item }) => {
-    const audienceGameType = `${item.audience} ${'|'} ${item.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : item.gameType}`
+    const audienceGameType = `${item.audience} ${'|'} ${item.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : item.gameType}`
     return (
         <PokerSchoolLessonCard source={item.thumbnail}
           lessonTitle={item.title}
