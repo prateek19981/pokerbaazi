@@ -39,16 +39,16 @@ function getTurnInfo(this: RoomHandler, response: any) {
 
     const actionList = source.userTurnOptions
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
-    result.fold = this.hasProperty(actionList, ACTION_ID["Fold"])
-    result.check = this.hasProperty(actionList, ACTION_ID["Check"])
+    result.fold = !!actionList[ACTION_ID["Fold"]]
+    result.check = !!actionList[ACTION_ID["Check"]]
 
-    if (this.hasProperty(actionList, ACTION_ID["Raise"])) {
+    if (actionList[ACTION_ID["Raise"]]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
       result.raise = { min: this.parseInt(raiseAmount[0]), max: this.parseInt(raiseAmount[1]) }
     } else {
       result.raise = null
     }
-
+    result.timestamp = response.timestamp
     return result
   }
 
@@ -107,7 +107,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
 
     const isCurrentUserTurn = this.parseBool(source.userTurnOptions)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
-    
+
     gameSpinner.availableExtraTime = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
     if (this.parseBool(source.userTurnOptions)) {
@@ -133,10 +133,9 @@ async function processUserTurn(this: RoomHandler, response: any) {
 
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-status', userStatus)
-    } 
+    }
   }
 }
-
 
 export default {
   responseHandlers: [{

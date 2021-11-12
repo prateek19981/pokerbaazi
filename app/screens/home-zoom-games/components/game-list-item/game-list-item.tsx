@@ -52,7 +52,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                   source={images['image_cash_games_players_icon']}
                 />
                 <Text style={styles.ContentValue}>
-                  {item && playersCount}
+                  {item && item.joinedUserCount}
                 </Text>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>

@@ -234,6 +234,9 @@ export class RoomHandler extends SfSBaseConnector {
       const eventName = evtParams.cmd
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
+      if (parsedResult) {
+        parsedResult.timestamp = Date.now()
+      }
       if (handlerMethod && handlerMethod.responseHandlers) {
         for (const handler of handlerMethod.responseHandlers) {
           if (eventName === handler.triggerAction) {
@@ -403,6 +406,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful!')
+    console.log(this.sfs.getJoinedRooms(), 'sfs')
     this.initialised = true
     this.sfs.enableLagMonitor(true, 3)
     this.emit('login_success', evtParams)
