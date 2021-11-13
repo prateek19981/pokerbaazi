@@ -550,7 +550,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDecktype: string, isDealing: boolean, onDealAnimationFinished) => {
+    const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDeckType: string, isDealing: boolean, onDealAnimationFinished) => {
       cleanCards()
       //
       // if (dealingStatus.current !== 0) {
@@ -590,7 +590,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .forEach(({ id }) => {
           const meta = metadata[id]
           if (meta) {
-            meta.setCard(null, backDecktype)
+            meta.setCard(null, backDeckType)
           }
         })
 

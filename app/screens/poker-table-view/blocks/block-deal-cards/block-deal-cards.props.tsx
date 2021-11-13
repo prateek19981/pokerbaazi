@@ -10,7 +10,7 @@ export interface DealCardProps {
   numberOfSeats: number,
   showPercentage: boolean,
   cardNumber: number,
-  face: { current: string | null, cardUpdated: Animated.Value },
+  face: { current: string | null, cardUpdated?: Animated.Value },
   cardRef: { current: string | null }
   percentageRef: { current: TextInput | null }
   showCardIconRef: { current: any }
@@ -45,4 +45,3 @@ export interface DealCardsProps {
   onDealAnimationEnd?: () => void
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
-
