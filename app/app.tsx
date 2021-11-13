@@ -4,7 +4,13 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
+import {
+  AudioPlayerComponent,
+  CustomSafeAreaAssets,
+  ScreenshotShareModal,
+  ThemeProvider,
+  Toaster,
+} from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
@@ -27,13 +33,14 @@ import { CleverTap, Sentry } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
+import { LoginErrorModal } from './components/error-login'
 
 ReactScreens.enableScreens()
 
 const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {
-  UIApplicationLaunchOptionsRemoteNotificationKey?:any
+  UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
@@ -43,7 +50,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
   const [starterReady, setStarterReady] = useState(false) // #2 - This is how we know RN-based splash screen is ready.
   const [canRenderNav, setCanRenderNav] = useState(false) // #3 - Only render navigation after session has been checked.
-
+  
   const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
@@ -51,11 +58,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const screenshotShareModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
+  const loginErrorModalRef = useRef(null)
 
   let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
   let isLoggedIn = !!store?.AuthStore?.isLoggedIn
+  let isLoginError = !!store?.AuthStore?.isLoginError
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -84,9 +93,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       // await rootStore.AuthStore.check()
 
       attachScreenshotListener()
-    }
-
-    else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+    } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
       // await rootStore.AuthStore.reset()
       await store.setAppMinimized(true)
@@ -171,7 +178,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (isLoggedIn && !Device.isDebug) {
       Sentry.setUser({
         id: store?.AuthStore.userId,
-        username: store?.AuthStore?.userNickname
+        username: store?.AuthStore?.userNickname,
       })
     }
   }, [])
@@ -249,13 +256,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await starterRef.current.hide()
       }
 
+      if (isLoginError) {
+        await loginErrorModalRef.current.show()
+      } else {
+        await loginErrorModalRef.current.hide()
+      }
+
     })()
 
     return () => {
       CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
     }
 
-  }, [starterReady, canRenderApp, canRenderNav])
+  }, [starterReady, canRenderApp, canRenderNav, isLoginError])
 
   useEffect(() => {
     (async () => {
@@ -294,6 +307,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // Otherwise, we're ready to render the app.
     isLoggedIn = store.AuthStore.isLoggedIn
+    isLoginError = store.AuthStore.isLoginError
 
     // Get initial navigation state from AsyncStorage.
     let initialState = store.initialNavState()
@@ -307,14 +321,23 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     return (
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={store}>
-          <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
+          <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || {
+            bottom: 0,
+            left: 0,
+            right: 0,
+            top: 0,
+          }}>
             {canRenderNav && (
               <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
             )}
             <Toaster />
-            <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
+            <AppStarter ref={starterRef}
+              onRendered={handleStarterRendered}
+              onUpdateLaterPress={startApp}
+              onRetryPress={performInitialChecks} />
+            <LoginErrorModal ref={loginErrorModalRef} />
             <ScreenshotShareModal ref={screenshotShareModalRef} />
             <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
           </CustomSafeAreaAssets.SafeAreaProvider>

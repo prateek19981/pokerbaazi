@@ -65,6 +65,7 @@ const authInstance = () => ({
   totalPlayers: 0,
   totalTournaments: 0,
   userPromoBalance: 0,
+  isLoginError: false,
 })
 
 const authViews = (self) => ({
@@ -199,6 +200,8 @@ const authSessionActions = (self) => ({
               }
             }
 
+            self.isLoggedIn = true
+
             if (gameAuthToken) {
               const lobbyConnector = self.env.getLobbyConnector({
                 SESSION_ID: gameAuthToken,
@@ -239,7 +242,6 @@ const authSessionActions = (self) => ({
 
                 // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
                 // What about using REST API for the same?
-
                 yield lobbyConnector.connect()
                 self.rootStore.PokerTables.reconnectTables()
 
@@ -255,6 +257,7 @@ const authSessionActions = (self) => ({
                   status: SnackbarStatus.ERROR,
                   error: 'authApi.lobbyConnectionFailed',
                 }, { priority: ToasterPriority.HIGH })
+                self.isLoginError = true
                 return false
               }
 
@@ -278,6 +281,7 @@ const authSessionActions = (self) => ({
                   status: SnackbarStatus.ERROR,
                   error: 'authApi.getUserInfoFailed',
                 }, { priority: ToasterPriority.HIGH })
+                self.isLoginError = true
                 return false
               }
 
@@ -286,7 +290,7 @@ const authSessionActions = (self) => ({
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
               self.avatarId = getAvatarIcon(userSessionData?.['user_settings']?.['avatar_id'])
-              self.isLoggedIn = true
+              // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
 
@@ -314,6 +318,7 @@ const authSessionActions = (self) => ({
                 error: 'authApi.getGameTokenFailed',
               }, { priority: ToasterPriority.HIGH })
             }
+            // self.isLoggedIn = false
             yield self.clearUserSession()
             yield self.reset(true, false)
             yield signOutFirebase()
@@ -355,6 +360,11 @@ const authSessionActions = (self) => ({
     self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
     self.rootStore.PokerSchoolStore.clearUserSchoolData()
+  }),
+
+  onLoginError: flow(function* () {
+    self.isLoginError = false
+    self.isLoggedIn = false
   }),
 
   logout: flow(function* () {
@@ -819,7 +829,10 @@ const activateLegacyUser = (self) => ({
             status: SNACKBAR_STATUS.ERROR,
             error: result.msg.errMessage,
           }, { translate: false })
-          Sentry.log(`${'initLegacy'}: ${JSON.stringify({ code: result.msg?.errCode, message: result.msg?.errMessage })}`)
+          Sentry.log(`${'initLegacy'}: ${JSON.stringify({
+            code: result.msg?.errCode,
+            message: result.msg?.errMessage,
+          })}`)
           return result.msg.errCode
         }
       }
@@ -880,7 +893,10 @@ const userPassword = (self) => ({
               status: SNACKBAR_STATUS.ERROR,
               error: 'Invalid current password',
             })
-            Sentry.log(`${'updatePassword'}: ${JSON.stringify({ code: result.msg?.code, message: 'Invalid current password' })}`)
+            Sentry.log(`${'updatePassword'}: ${JSON.stringify({
+              code: result.msg?.code,
+              message: 'Invalid current password',
+            })}`)
             return result.msg.errCode
           }
           default: {
@@ -907,7 +923,10 @@ const userPassword = (self) => ({
         })
         return true
       } else {
-        Sentry.log(`${'forgetPassword'}: ${JSON.stringify({ code: result.msg?.errCode, message: result.msg?.errMessage })}`)
+        Sentry.log(`${'forgetPassword'}: ${JSON.stringify({
+          code: result.msg?.errCode,
+          message: result.msg?.errMessage,
+        })}`)
         switch (result.msg?.errCode) {
           case 422123: {
             self.rootStore.ToasterStore.showSnackbar({
@@ -954,7 +973,10 @@ const userPassword = (self) => ({
         })
         return true
       } else {
-        Sentry.log(`${'changePassword'}: ${JSON.stringify({ code: result.msg?.errCode, message: result.msg?.errMessage })}`)
+        Sentry.log(`${'changePassword'}: ${JSON.stringify({
+          code: result.msg?.errCode,
+          message: result.msg?.errMessage,
+        })}`)
         switch (result.msg?.errCode) {
           case 422036: {
             self.rootStore.ToasterStore.showSnackbar({
