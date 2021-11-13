@@ -74,7 +74,6 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: colors.palette.white03,
     borderColor: colors.palette.white03,
-    alignContent: 'center',
   } as ViewStyle,
 
   RemainderText: {
@@ -82,6 +81,12 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
   } as TextStyle,
+
+  IconStyle: {
+    marginRight: 5,
+    borderRadius: 7,
+    overflow: 'hidden'
+  } as ViewStyle,
 
   YouTubeContainer: {
     backgroundColor: colors.palette.black,
