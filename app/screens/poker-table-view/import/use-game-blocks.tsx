@@ -30,15 +30,18 @@ export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
   values: {
     isTourney: boolean
+    isPLO6: boolean
     currentUserSeated: boolean
     isAnonymousTable: boolean
     seatsTaken: any[]
   },
   animatedValues: {
     isTourney: Animated.Value
-    opacity: Animated.Value
+    isPLO6: Animated.Value
     currentUserSeated: Animated.Value
+    isAnonymousTable: Animated.Value
     seatsTaken: Animated.Value[]
+    opacity: Animated.Value
   }
 }
 
@@ -60,15 +63,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const blocksCommonValues = useRef({
     values: {
       isTourney: false,
+      isPLO6: false,
       currentUserSeated: false,
-      seatsTaken: [],
-      isAnonymousTable: false
+      isAnonymousTable: false,
+      seatsTaken: []
     },
     animatedValues: {
       isTourney: new Animated.Value(0),
-      opacity: new Animated.Value(0),
+      isPLO6: new Animated.Value(0),
       currentUserSeated: new Animated.Value(0),
-      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
+      isAnonymousTable: new Animated.Value(0),
+      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0)),
+      opacity: new Animated.Value(0)
     }
   }).current
 
@@ -84,16 +90,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }).current
 
   const setTourney = useRef((isTourney: boolean) => {
-    if (isTourney !== blocksCommonValues.values.isTourney) {
-      blocksCommonValues.values.isTourney = isTourney
-      blocksCommonValues.animatedValues.isTourney.setValue(isTourney ? 1 : 0)
-    }
+    blocksCommonValues.values.isTourney = isTourney
+    blocksCommonValues.animatedValues.isTourney.setValue(isTourney ? 1 : 0)
   }).current
 
   const setAnonymousTable = useRef((isAnonymous: boolean) => {
-    if (isAnonymous !== blocksCommonValues.values.isAnonymousTable) {
-      blocksCommonValues.values.isAnonymousTable = isAnonymous
-    }
+    blocksCommonValues.values.isAnonymousTable = isAnonymous
+    blocksCommonValues.animatedValues.isAnonymousTable.setValue(isAnonymous ? 1 : 0)
+  }).current
+
+  const setPLO6 = useRef((isPLO6: boolean) => {
+    blocksCommonValues.values.isPLO6 = isPLO6
+    blocksCommonValues.animatedValues.isPLO6.setValue(isPLO6 ? 1 : 0)
   }).current
 
   const blocks = {
@@ -116,7 +124,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       current: {
         setCurrentUserSeated,
         setTourney,
-        setAnonymousTable
+        setAnonymousTable,
+        setPLO6
       }
     },
     bountyChips: useRef(null)
@@ -156,32 +165,24 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const showBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve) => {
-      // if (!blockerVisible.current) {
       blockerVisible.current = true
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 1,
         duration: duration,
         useNativeDriver: true,
       }).start(resolve)
-      // } else {
-      //   resolve()
-      // }
     })
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve) => {
       table.setBlocksVisible(false)
-      // if (blockerVisible.current) {
       blockerVisible.current = false
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 0,
         duration: duration,
         useNativeDriver: true,
       }).start(resolve)
-      // } else {
-      //   resolve()
-      // }
     })
   }
 
@@ -195,26 +196,21 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const cachedBlocks = useMemo(() => {
     return table.pointsReady && (
-      <Animated.View
-        ref={blocksRef}
-        // style={[styles.Container, {/* opacity: blocksCommonValues.animatedValues.opacity */ }]}
-        style={styles.Container}
-        onLayout={onBlocksLayout}
-      >
-        {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
+      <Animated.View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
+        {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
-        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
-        {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} />}
-        {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
-        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} />}
-        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} points={points}/>}
-        {config.ENABLED_BLOCKS.bountyChips && gameState.state?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} />}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.bountyChips && gameState.state?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>}
       </Animated.View>
     )
   }, [table.pointsReady])

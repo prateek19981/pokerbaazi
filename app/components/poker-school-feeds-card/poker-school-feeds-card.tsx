@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -7,7 +7,7 @@ import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
 import { styles } from './poker-school-feeds-card.styles'
 
 import { Button } from '../rn-elements'
-import { Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { CustomImage } from '../custom-image'
 import { DATE_FORMAT, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
@@ -20,7 +20,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
   const isFocused = useIsFocused()
 
   const [playing, setPlaying] = useState(true)
-
+  const [buttonTitle, setButtonTitle] = useState(false)
   const { isPlaying } = rootStore.PokerSchoolStore.Home
 
   const {
@@ -34,13 +34,23 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     setShowModal,
     containerStyle
   } = props
+
   const onStateChange = useCallback(async (state) => {
     if (state === 'ended') {
       setPlaying(false)
     }
   }, [])
 
+  const checkIfReminderExists = async () => {
+    const result = await Reminder.getInstance().getSavedCalenderEvent({
+      streamId: streamId
+    })
+    setButtonTitle(result)
+  }
+
   useEffect(() => {
+    checkIfReminderExists()
+
     return () => {
       rootStore.PokerSchoolStore.Home.setPlayer(false)
     }
@@ -56,6 +66,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       streamId: streamId,
       _isUpdate: true,
     })
+    checkIfReminderExists()
     const eventResult = { result, broadcastDate }
     setShowModal(eventResult)
   }
@@ -73,16 +84,16 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
           <Text style={styles.BroadCast}>{BroadCastTime}</Text>
         </View>
         <Button
-          title='Set Reminder'
+          title={buttonTitle ? 'Reminder Set' : 'Set Reminder'}
           type='outline'
           buttonStyle={styles.RemainderButton}
           titleStyle={styles.RemainderText}
           onPress={onSetReminder}
-          icon={<Icon name='header-notification'
-            size={12}
-            color='white'
+          icon={<Icon name={buttonTitle ? 'tick-icon' : 'header-notification'}
+            size={14}
+            color={buttonTitle ? colors.palette.green22 : colors.palette.white}
+            style={[styles.IconStyle, buttonTitle && { backgroundColor: colors.palette.white }]}
           />}
-
           iconRight={false}
         />
       </View>

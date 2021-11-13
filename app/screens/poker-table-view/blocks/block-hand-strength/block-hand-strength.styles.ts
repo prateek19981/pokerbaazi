@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     opacity: 0,
     position: 'absolute',
     bottom: 11,
-    zIndex: Z_INDEX_BLOCKS.HAND_STRENTH,
+    zIndex: Z_INDEX_BLOCKS.HAND_STRENGTH,
     left: Device.tableWidth / 2 + 38 * Device.tableScale,
     marginLeft: 4 * Device.tableScale,
   } as TextStyle

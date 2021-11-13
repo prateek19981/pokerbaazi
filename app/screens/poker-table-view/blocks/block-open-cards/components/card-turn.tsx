@@ -1,16 +1,11 @@
 import React, { useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
-import { CardProps } from './card.props'
+
 import { IconCard } from '@components'
 import { sin, translateZ } from '@utils'
-import { styles } from './card-turn.styles'
 
-const {
-  Value,
-  add,
-  subtract,
-  multiply,
-} = Animated
+import { CardProps } from './card.props'
+import { styles } from './card-turn.styles'
 
 function CardTurn({
   cardRef,
@@ -19,7 +14,7 @@ function CardTurn({
   translateZValue = 1,
   scaleRatio,
   perspective = 1000,
-  animatedValue = new Value(0),
+  animatedValue = new Animated.Value(0),
   style,
   shadow,
   supportHighlight = true,
@@ -47,10 +42,10 @@ function CardTurn({
       )
     )
 
-    const additionalScale = subtract(
+    const additionalScale = Animated.subtract(
       translateZ(
         perspective,
-        multiply(
+        Animated.multiply(
           translateZValue - size.width,
           _animatedValue.interpolate({
             inputRange: [0, 0.5, 1],
@@ -61,7 +56,7 @@ function CardTurn({
       ),
       1
     )
-    const sumScale = add(scale, additionalScale)
+    const sumScale = Animated.add(scale, additionalScale)
 
     return {
       faceTransform: [{ perspective }, { rotateY }, { scale: sumScale }],
