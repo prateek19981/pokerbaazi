@@ -122,7 +122,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         // isOnFire: this.parseBool(user.isOnFire),
         location: user.location,
         state,
-        // cards
+        cards: []
       })
     })
   }
@@ -207,7 +207,11 @@ function getUserNotes(this: RoomHandler, params: any) {
 }
 
 function getDealerSeatIdInfo(this: RoomHandler, params: any) {
-  return params.gameInitResponseData?.dealerSeatId - 1 ?? 0
+  if (params.gameInitResponseData) {
+    return params.gameInitResponseData.dealerSeatId - 1
+  } else {
+    return 0
+  }
 }
 
 function getTurnInfo(this: RoomHandler, params: any) {
@@ -618,7 +622,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     userSeatedState.userSeated = userSeated
     userSeatedState.timestamp = params.timestamp
-    console.log('table-init')
+    console.log('table-init', this.roomProperties)
     this.fireDataEvent('table-init', gameState)
     // this.fireDataEvent('table-update-user-notes', allUserNotes)
 

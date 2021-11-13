@@ -144,14 +144,6 @@ export class RoomHandler extends SfSBaseConnector {
   protected userList: any[]
   protected roomProperties: any
 
-  constructor(sfsObject, room) {
-    super()
-    this.sfs = sfsObject
-    this.room = room
-    this.userList = []
-    this.roomProperties = JSON.parse(room.getVariable('GameRoomProperties')._value)
-  }
-
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
@@ -226,6 +218,12 @@ export class RoomHandler extends SfSBaseConnector {
 
   setUserList(userList) {
     this.userList = userList
+  }
+
+  setRoomData(sfs, roomData) {
+    this.sfs = sfs
+    this.room = roomData
+    this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
   handleExtensionResponse(evtParams: any) {
@@ -432,7 +430,7 @@ export class SfsConnector extends SfSBaseConnector {
       if (evtParams.room._name.includes('Lobby_ZOOM_')) {
         this.fireDataEvent('open-zoom-buy-in', {})
       } else {
-        this.joinedRoom[evtParams.room._name] = new RoomHandler(this.sfs, evtParams.room)
+        this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
         this.emit('room_joined', this.joinedRoom[evtParams.room._name])
       }
 

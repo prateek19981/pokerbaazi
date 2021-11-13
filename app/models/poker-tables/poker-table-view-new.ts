@@ -30,7 +30,7 @@ const pokerTableProps = {
 
 const pokerTableInstances = () => ({
   connector: SfsConnector,
-  room: null,
+  room: RoomHandler,
 })
 
 const pokerTableInitState = () => ({
@@ -103,13 +103,16 @@ const pokerTableModelHooks = (self) => ({
     })
     self.connector.on('room_joined', (data) => {
       if (isAlive(self)) {
-        self.setRoom(data)
+        // self.setRoom(data)
       }
     })
     self.connector.on('room_join_error', () => {
       if (isAlive(self)) {
       }
     })
+
+    self.connector.joinedRoom[self.roomId] = new RoomHandler()
+    self.room = self.connector.joinedRoom[self.roomId]
   }),
 
   connect: flow(function* () {
