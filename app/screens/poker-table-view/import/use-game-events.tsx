@@ -158,6 +158,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current && blocks.commonValues.current.setTourney(gameState.state?.isTourney)
       blocks.commonValues.current && blocks.commonValues.current.setAnonymousTable(gameState.state?.gameAnonymous)
+      blocks.commonValues.current && blocks.commonValues.current.setPLO6(gameState.state?.gameNumberOfCards === 6)
 
       if (gameState.state?.isTourney) {
         blocks.bountyChips.current && blocks.bountyChips.current.hide()

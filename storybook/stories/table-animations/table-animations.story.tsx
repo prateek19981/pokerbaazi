@@ -99,8 +99,8 @@ const randomUnique = (prev, min, max) => {
   }
   return number
 }
-const numberOfSeats = 8
-const numberOfCards = 5
+const numberOfSeats = 6
+const numberOfCards = 6
 const seatIds = Array(numberOfSeats)
   .fill(0)
   .reduce((prev) => {
@@ -126,18 +126,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const handStrengthMeter = useRef(null)
   const blockThrowObjectsRef = useRef(null)
 
+  const isPLO6 = numberOfCards === 6
   const blocksCommonValues = useRef({
     values: {
       isTourney: false,
+      isPLO6: isPLO6,
       currentUserSeated: false,
       isAnonymousTable: false,
-      seatsTaken: [],
+      seatsTaken: []
     },
     animatedValues: {
       isTourney: new Animated.Value(0),
-      opacity: new Animated.Value(0),
+      isPLO6: new Animated.Value(isPLO6 ? 1 : 0),
       currentUserSeated: new Animated.Value(0),
-      seatsTaken: new Array(8).fill(0).map((_) => new Animated.Value(0)),
+      isAnonymousTable: new Animated.Value(0),
+      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0)),
+      opacity: new Animated.Value(0)
     },
   }).current
 
@@ -300,29 +304,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const TableBlocks = () => {
     return (
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
-        <CustomImage
-          style={styles.TableBackground}
-          source={assets.Desk['classic']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
-        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
-        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
-        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
-        <BlockPlayer
-          ref={playerRef}
-          points={points}
-          onPress={onPlayerPress}
-          duration={DURATION_BLOCKS}
-          blocksCommonValues={blocksCommonValues}
-        />
-        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
-        <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} />
-        <BlockChatBubble ref={chatBubbleRef} points={points} />
-        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
-        <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} />
-        <BlockThrowObjects ref={blockThrowObjectsRef} duration={DURATION_BLOCKS} points={points} />
+        <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} blocksCommonValues={blocksCommonValues} />
+        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
+        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <BlockChatBubble ref={chatBubbleRef} points={points} blocksCommonValues={blocksCommonValues}/>
+        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues} />
+        <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>
+        <BlockThrowObjects ref={blockThrowObjectsRef} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>
         {/* {points && points.renderTestPoints()} */}
         {/* {points && points.renderPerimeterPoints()} */}
       </CustomImageBackground>

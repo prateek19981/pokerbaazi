@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     top: (-25 - height / 2) * Device.tableScale + Device.tableHeight / 2,
     height: 120 * Device.tableScale,
     width: 120 * Device.tableScale,
-    zIndex: Z_INDEX_BLOCKS.WINNER_STREACKS_BOTTOM,
+    zIndex: Z_INDEX_BLOCKS.WINNER_STREAK_BOTTOM,
   } as ImageStyle,
 
   AmountTextContainer: {

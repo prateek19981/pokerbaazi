@@ -31,11 +31,11 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       pointOpened = { y: center.y - 14, x: center.x },
       marginX = 3,
       duration,
-      isRIT = true,
+      blocksCommonValues
     } = props
 
     const cardsTemplate = ['flop', 'flop', 'flop', 'turn', 'turn']
-    if (isRIT) cardsTemplate.push(...cardsTemplate)
+    cardsTemplate.push(...cardsTemplate)
 
     const STEPS = [
       { key: 'START', value: 0 },
@@ -261,29 +261,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         }
       }
 
-      const getShadow = card => ({
+      const getShadow = (card, disableElevation = false) => ({
         backgroundColor: 'transparent',
         shadowColor: colors.palette.shadowColor,
-        shadowOpacity: card.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0.34, 0.58],
-        }),
-        shadowRadius: card.interpolate({
-          inputRange: [0, 1],
-          outputRange: [6.27, 16.0],
-        }),
+        shadowOpacity: Animated.add(0.34, Animated.multiply(card, 0.24)),
+        shadowRadius: Animated.add(6.27, Animated.multiply(card, 9.73)),
         shadowOffset: {
           width: 0,
-          height: card.interpolate({
-            inputRange: [0, 1],
-            outputRange: [5, 12],
-          }),
+          height: Animated.add(5, Animated.multiply(card, 7))
         },
-
-        elevation: card.interpolate({
-          inputRange: [0, 1],
-          outputRange: [10, 24],
-        }),
+        elevation: (disableElevation && blocksCommonValues.values.isPLO6) ? 0 : Animated.add(10, Animated.multiply(card, 14))
       })
 
       const isReset = reset.interpolate({
@@ -297,6 +284,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       const items = cardsTemplate.map((template: CardType, index: number) => {
         const id = index % 5
         const rit = index > 4
+        const disableElevation = index === 9
         const ratio = rit ? 0.8 : 1
         const width = size.width * ratio
         const height = size.height * ratio
@@ -327,6 +315,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             outputRange: [0, 1, 0],
             extrapolate: 'clamp',
           }),
+          disableElevation
         )
 
         const offsetY = rit ? 60 : 0
