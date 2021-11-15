@@ -38,23 +38,30 @@ function getFormattedCards(holeCards: any) {
   const result = []
 
   holeCards.forEach((item) => {
-    let suit = item.suit.toLowerCase()
-    let rank = item.value.toLowerCase()
-    let cardSuit = getCardSuit(suit)
-    let cardRank = getCardRank(rank)
+    const suit = item.suit.toLowerCase()
+    const rank = item.value.toLowerCase()
+    const cardSuit = getCardSuit(suit)
+    const cardRank = getCardRank(rank)
     result.push(cardRank + cardSuit)
   })
   return result
+}
+
+function getCurrentUserSeatId(this:RoomHandler, response:any) {
+  const user = this.userList.find(_user => _user.userName === response.whoseTurn)
+  return user.seatId
+
 }
 
 function getDealCardsInfo(this: RoomHandler, response: any) {
   const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0 }
 
   const userCards = response.holeCards
+  const userSeatId = getCurrentUserSeatId.call(this, response)
 
   result.userCards = userCards?.length ? getFormattedCards(userCards) : []
 
-  result.userSeatId = this.userList[0].userId // to be derived from userList in sfs
+  result.userSeatId = userSeatId // to be derived from userList in sfs
   result.userSeats = this.userList // to be derived from userList in sfs
   result.timestamp = response.timestamp
 
