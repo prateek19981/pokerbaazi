@@ -86,6 +86,11 @@ const pokerTableModelHooks = (self) => ({
     })
     self.connector.on('disconnected', () => {
       if (isAlive(self)) {
+        self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+        self.setInitialized(false)
+        // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+        self.connect()
+        // }
       }
     })
     self.connector.on('connection_failed', () => {

@@ -212,16 +212,18 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   destroy: flow(function*() {
+    delete self.connector.joinedRoom[self.roomId]
     delete self.connector
+    delete self.room
     destroy(self)
   }),
 
   destroyConnector: flow(function*() {
-    self.c.removeAllListeners('error')
-    self.c.removeAllListeners('failed')
-    self.c.removeAllListeners('disconnect')
-    self.c.removeAllListeners('reconnecting')
-    self.c.removeAllListeners('connected')
+    // self.c.removeAllListeners('error')
+    // self.c.removeAllListeners('failed')
+    // self.c.removeAllListeners('disconnect')
+    // self.c.removeAllListeners('reconnecting')
+    // self.c.removeAllListeners('connected')
     self.c.destroy()
   }),
 
