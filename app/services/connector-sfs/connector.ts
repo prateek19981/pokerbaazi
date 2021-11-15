@@ -408,7 +408,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.success) {
       this.emit('connected', evtParams)
       if (SfsConnector.sessionId) {
-        this.loginRequest(SfsConnector.username, SfsConnector.password, SfsConnector.sessionId)
+        this.loginRequest(SfsConnector.username, SfsConnector.password, SfsConnector.sessionId, SfsConnector.firebaseToken)
       } else {
         this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
       }
