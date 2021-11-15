@@ -266,7 +266,8 @@ const authSessionActions = (self) => ({
                 const username = self.getLastUsername()
                 const password = self.getLastPassword(username)
                 // console.log(username, password, '==')
-                sfsConnector.initSFS('user789', 'test123')
+                sfsConnector.initSFS(user.displayName, ...Array(4), firebaseIdToken)
+                // sfsConnector.initSFS('user789', 'test123')
               } catch (e) {
                 console.log('sfsConnectorerr')
                 sfsConnector.removeAllListeners()

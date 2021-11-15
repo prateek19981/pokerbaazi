@@ -275,6 +275,7 @@ export class SfsConnector extends SfSBaseConnector {
   static sessionId = null
   static username = null
   static password = null
+  static firebaseToken = null
 
   static setSessionId(sessionId) {
     this.sessionId = sessionId
@@ -285,10 +286,18 @@ export class SfsConnector extends SfSBaseConnector {
     this.password = password
   }
 
-  initSFS(username?, password?, onConnection?, onConnectionLost?, handleExtensionResponse?) {
+  static setFirebaseToken(firebaseToken) {
+    this.firebaseToken = firebaseToken
+  }
+
+  initSFS(username?, password?, onConnection?, onConnectionLost?, handleExtensionResponse?, firebaseToken?) {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)
     if (username && password) {
       SfsConnector.setCredential(username, password)
+    }
+    if (firebaseToken && username) {
+      SfsConnector.setCredential(username, null)
+      SfsConnector.setFirebaseToken(firebaseToken)
     }
 
     this._onConnection = onConnection || this.getConnection
@@ -393,7 +402,7 @@ export class SfsConnector extends SfSBaseConnector {
       if (SfsConnector.sessionId) {
         this.loginRequest(SfsConnector.username, SfsConnector.password, SfsConnector.sessionId)
       } else {
-        this.loginRequest(SfsConnector.username, SfsConnector.password)
+        this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
       }
       console.info('Connected to SmartFoxServer 2X!')
     } else {
