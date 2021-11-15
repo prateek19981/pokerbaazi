@@ -13,7 +13,7 @@ export interface FilterButtonsProps {
 const filters = [
   { title: 'all', name: 'All Leaderboards' },
   { title: 'texas', name: 'Texas Holdem' },
-  { title: 'plo', name: 'PLO 4 & 5' },
+  { title: 'plo', name: 'PLO' },
 ]
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo(props => {
   const { filter, setFilter } = props

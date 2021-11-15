@@ -270,7 +270,9 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           width: 0,
           height: Animated.add(5, Animated.multiply(card, 7))
         },
-        elevation: (disableElevation && blocksCommonValues.values.isPLO6) ? 0 : Animated.add(10, Animated.multiply(card, 14))
+        elevation: disableElevation
+          ? Animated.multiply(Animated.subtract(1, blocksCommonValues.animatedValues.isPLO6), Animated.add(10, Animated.multiply(card, 14)))
+          : Animated.add(10, Animated.multiply(card, 14))
       })
 
       const isReset = reset.interpolate({

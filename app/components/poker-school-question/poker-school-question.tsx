@@ -237,7 +237,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
           <Text style={styles.QuestionNumberText}>Question {questionNumber}/</Text>
           <Text style={styles.TotalQuestionsText}>{totalQuestions}</Text>
         </View>
-        {!userRecordedAnswers[currentQuestion.questionId] ? <Icon name={'header-cross'}
+        {!userRecordedAnswers[currentQuestion.questionId] || isShowSolution ? <Icon name={'header-cross'}
           size={18}
           color={colors.palette.grey65}
           onPress={() => navigation.navigate(goBackRoute)} /> : null}
