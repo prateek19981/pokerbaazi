@@ -7,6 +7,8 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
 import { CustomImage, CustomImageBackground } from '@components'
+import { trackCustomEventFB } from '@utils'
+import { translate } from '@translate'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -19,8 +21,6 @@ import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
-import { trackCustomEventFB } from '@utils'
-import { translate } from '@translate'
 
 const PERIMETER_POINTS_COUNT = 500
 
