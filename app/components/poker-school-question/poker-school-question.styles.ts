@@ -90,8 +90,7 @@ export const styles = StyleSheet.create({
     marginTop: 60,
     marginHorizontal: 22,
     paddingHorizontal: 21,
-    paddingTop: 16,
-    paddingBottom: 44
+    paddingVertical: 16,
   } as ViewStyle,
 
   SolutionHeading: {

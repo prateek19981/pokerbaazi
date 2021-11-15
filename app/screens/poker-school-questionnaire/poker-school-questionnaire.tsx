@@ -18,6 +18,7 @@ interface QuestionnaireProps {
     params: {
       quizId: string
       goBackRoute: string
+      enabledSolution: boolean
     }
   }
 }
@@ -30,6 +31,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const isFocused = useIsFocused()
 
   const quizId = props.route.params?.quizId
+  const enabledSolution = props.route.params?.enabledSolution
   const goBackRoute = props.route.params?.goBackRoute
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
@@ -37,8 +39,8 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
   const { quizType } = store.PokerSchoolStore.Courses
 
-  const isShowSolution = userQuizzesResponses[quizId]?.status === 'completed'
-  const quizStatus = userQuizzesResponses[quizId]?.status === 'completed' ? StatusType.COMPLETED : null
+  const isShowSolution = userQuizzesResponses[quizId]?.status === 'completed' && enabledSolution
+  const quizStatus = userQuizzesResponses[quizId]?.status === 'completed' && enabledSolution ? StatusType.COMPLETED : null
 
   const fetchData = async () => {
     setIsLoading(true)
@@ -53,6 +55,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       })()
     }
   }, [isFocused])
+
   useEffect(() => {
     if (isShowSolution) return
     if (isFocused) {
@@ -65,6 +68,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       }
     }
   }, [questionnaire])
+
   const prevQuestionHandler = useCallback(() => {
     if (currentQuestionIndex === 0) {
       navigation.goBack()
@@ -72,6 +76,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       setCurrentQuestionIndex(prevIndex => prevIndex - 1)
     }
   }, [currentQuestionIndex])
+
   const nextQuestionHandler = useCallback(async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
       if (isShowSolution) {
@@ -94,9 +99,11 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
   }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])
+
   const saveQuestionResponseHandler = useCallback((answers) => {
     store.PokerSchoolStore.Quiz.setUserQuizzesResponses(answers)
   }, [])
+
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolApi.noQuestionnaireAvailable`)}

@@ -132,6 +132,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     navigation.navigate('PokerSchoolQuestionnaire',
       {
         quizId: currentItemIdRef.currentItem,
+        enabledSolution: true,
         goBackRoute
       })
   }
