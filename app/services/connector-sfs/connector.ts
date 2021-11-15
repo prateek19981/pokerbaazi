@@ -64,6 +64,7 @@ import gameReady from './methods/game-table/game-ready'
 import potInfo from './methods/game-table/pot-info'
 import gameStart from './methods/game-table/game-start-details'
 import userTurn from './methods/game-table/user-turn'
+import zoomGamePlayerAction from './methods/game-table/zoom-game-user-action'
 import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
@@ -102,6 +103,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
   public getId(prefix: string, value: string) {
     return `${prefix}-${hash(value)}`
+  }
+
+  public hasProperty(obj, prop, defaultValue = false) {
+    return prop === undefined || prop === null ? defaultValue : this.parseBool(obj?.hasOwnProperty(prop))
   }
 
   public fireDataEvent(type, params) {
@@ -189,6 +194,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
+      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomGamePlayerAction,
       [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
       [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
       [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,

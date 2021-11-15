@@ -9,6 +9,10 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 
+const ACTION_ID = {
+  "FAST_FOLD": 1
+}
+
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, onRaisePress } = props
@@ -16,10 +20,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const gameState = useGameState(table?.roomId)
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
+    const [zoomGameActions, setZoomGameActions] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
     const commonModalRef = useRef(null)
 
     const setData = useRef(userActions => setActionData(userActions)).current
+    const zoomGamePlayerActions = useRef(actions => setZoomGameActions(actions)).current
 
     const hide = useRef(() => {
       if (!commonModalRef?.current) {
@@ -50,7 +56,23 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     }).current
 
-    useImperativeHandle(ref, () => ({ show, hide, setData }))
+    const showZoomGameActions = useRef((data) => {
+      if (!commonModalRef?.current) {
+        Sentry.log(`Screen: poker-modal-player-action, method: show, ref: commonModalRef, refValue: ${commonModalRef}`)
+      }
+      commonModalRef.current && commonModalRef.current.hide()
+      data && zoomGamePlayerActions(data)
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
+
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 0,
+        useNativeDriver: true
+      }).start()
+
+    }).current
+
+    useImperativeHandle(ref, () => ({ show, hide, setData, showZoomGameActions }))
 
     const fold = async () => {
       if (!commonModalRef?.current) {
@@ -82,6 +104,10 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       fold()
     }
 
+    const onFastFoldPress = () => {
+      return null
+    }
+
     const onCallPress = async () => {
       hide()
       await table.c.gameCallAction()
@@ -94,9 +120,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     return (
       <>
-        <PokerModalCommon ref={commonModalRef}/>
+        <PokerModalCommon ref={commonModalRef} />
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {actionData?.fold ? (
+          {actionData?.fold && !zoomGameActions?.length ? (
             <Button
               title={'Fold'}
               containerStyle={styles.ButtonCommon}
@@ -105,9 +131,22 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
               onPress={onFoldPress}
             />
           ) : null}
+          {zoomGameActions?.length && zoomGameActions.includes(ACTION_ID['FAST_FOLD']) ? (
+            <Button
+              title={'Fast Fold'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonFold}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onFastFoldPress}
+            />
+          ) : null}
           {actionData?.callAmount ? (
             <Button
-              title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
+              title={`Call ${store.PokerTables.getFormattedBalance(
+                actionData.callAmount,
+                gameState.state?.gameBigBlind,
+                gameState.state?.isTourney,
+              )}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}
               titleStyle={styles.TableButtonTitle}

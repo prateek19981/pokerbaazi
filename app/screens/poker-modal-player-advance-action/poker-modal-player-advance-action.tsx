@@ -18,19 +18,26 @@ const ADVANCE_OPTIONS = {
   CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
 }
 
+const ZOOM_GAME_ADVANCE_OPTION = {
+  2: { key: 2, title: "FAST_FOLD_TO_ANY_BET", amount: 0, isSelected: false } 
+}
+
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
   const { table } = props
   const store = useStores()
   const gameState = useGameState(table?.roomId)
   const opacity = useRef(new Animated.Value(0)).current
+  const advanceButtonOpacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
   const advanceOptions = useRef(ADVANCE_OPTIONS).current
   const isVisible = useRef(false)
   const [buttonsData, setButtonsData] = useState([])
+  const [advanceButtons, setAdvanceButtons] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
 
   const start = useCallback(
     (show: boolean) => {
+      
       if (isVisible.current !== show) {
         isVisible.current = show
         if (isVisible.current) {
@@ -45,6 +52,30 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
           if (!isVisible.current) {
             containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
             setButtonsData([])
+            setSelectedKey(-1)
+          }
+        })
+      }
+    },
+    [opacity],
+  )
+
+  const hideAdvanceButtons = useCallback(
+    (show: boolean) => {
+      if (isVisible.current !== show) {
+        isVisible.current = show
+        if (isVisible.current) {
+          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
+        }
+        Animated.timing(advanceButtonOpacity, {
+          toValue: isVisible.current ? 1 : 0,
+          duration: 50,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          if (!isVisible.current) {
+            containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
+            setAdvanceButtons([])
             setSelectedKey(-1)
           }
         })
@@ -77,7 +108,18 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     start(true)
   }).current
 
+  const setAdvancePlayerAction = useRef(actionData => {
+    const { actionIdList } = actionData
+    setAdvanceButtons(actionIdList)
+  }).current
+
+  const showZoomGameAdvanceActions = useRef((data) => {
+    setAdvancePlayerAction(data)
+    hideAdvanceButtons(true)
+  }).current
+
   const hide = useRef(() => { start(false) }).current
+  const hideAdvanceActions = useRef(() => { hideAdvanceButtons(false) }).current
 
   const reset = useCallback(() => {
     if (!([-1, 2].includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
@@ -85,21 +127,45 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     }
   }, [selectedKey])
 
-  useImperativeHandle(ref, () => ({ show, hide, reset }))
+  useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameAdvanceActions, hideAdvanceActions }))
 
   if (!buttonsData.length) return null
 
   return (
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        {buttonsData.map(button => (
+        {buttonsData.map((button) => (
           <CheckboxButtonGlow
             key={button.key}
             isChecked={button.key === selectedKey}
-            title={button.title + `${button.amount
-              ? ' ' + store.PokerTables.getFormattedBalance(button.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-              : ''}`}
-            onPress={() => { advanceActionRequest(button) }}
+            title={
+              button.title +
+              `${
+                button.amount
+                  ? ' ' +
+                    store.PokerTables.getFormattedBalance(
+                      button.amount,
+                      gameState.state?.gameBigBlind,
+                      gameState.state?.isTourney,
+                    )
+                  : ''
+              }`
+            }
+            onPress={() => {
+              advanceActionRequest(button)
+            }}
+          />
+        ))}
+      </Animated.View>
+      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
+        {advanceButtons.map((button) => (
+          <CheckboxButtonGlow
+            key={ZOOM_GAME_ADVANCE_OPTION[button].key}
+            isChecked={ZOOM_GAME_ADVANCE_OPTION[button].key === selectedKey}
+            title={ZOOM_GAME_ADVANCE_OPTION[button].title}
+            onPress={() => {
+              advanceActionRequest(button)
+            }}
           />
         ))}
       </Animated.View>
