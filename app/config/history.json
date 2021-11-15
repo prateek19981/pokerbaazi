@@ -1,16 +1,16 @@
 [
   {
+    "time": "2021-11-15T04:23:17.876Z",
+    "version": "2.1.14+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-11-12T11:33:13.559Z",
     "version": "2.1.12+release.soft",
     "changes": [
       "Rs.10 Mein 10 Lakhpati is here! Take your chance to win 1 LAC with a buy-in of just Rs. 10. We're giving you 18 chances to qualify every week!"
-    ]
-  },
-  {
-    "time": "2021-11-12T10:31:07.095Z",
-    "version": "2.1.11+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
@@ -19,20 +19,6 @@
     "changes": [
       "Splash screen updated",
       "Table theme updated"
-    ]
-  },
-  {
-    "time": "2021-11-12T07:19:09.602Z",
-    "version": "2.1.9+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2021-11-11T02:44:40.054Z",
-    "version": "2.1.8+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
@@ -86,6 +72,15 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.0.apk"
+  },
+  {
+    "time": "2021-10-26T12:06:25.471Z",
+    "version": "2.0.572+staging-prod.hard.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.0.572.apk"
   },
   {
     "time": "2021-10-25T09:37:10.401Z",
