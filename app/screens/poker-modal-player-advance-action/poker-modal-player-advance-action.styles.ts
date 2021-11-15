@@ -9,11 +9,13 @@ export const styles = StyleSheet.create({
     bottom: Device.insetBottom + Device.verticalScale(6),
     // bottom: Device.insetBottom + Device.verticalScale(2),
     zIndex: Z_INDEX_MODALS.PLAYER_ADVANCE_ACTION,
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 5,
   },
 
   ButtonContainer: {
     alignItems: 'center',
     flexDirection: 'row',
-    marginHorizontal: 5,
   },
 })

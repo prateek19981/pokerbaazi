@@ -26,6 +26,8 @@ export const ZOOM_JOIN_TABLE_REQUEST = 'zoomlobby.join_table'
 export const ZOOM_LEAVE_GAME_REQUEST = 'zoomgame.leave_game'
 export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
 export const GAME_HAND_HISTORY = 'game.hand_history'
+export const ZOOM_GAME_PLAYER_ACTION = 'zoomgame.player_action'
+export const ZOOM_GAME_ADVANCE_PLAYER_ACTION = 'zoomgame.player_advance_action'
 
 /** Auto responses from server **/
 

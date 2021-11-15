@@ -527,6 +527,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.raiseAction.current && modals.raiseAction.current.setData(params)
     }
 
+    else if (event === 'table-zoom-game-user-action') {
+      if (!params.actionIdList) {
+        modals.raiseAction.current && modals.raiseAction.current.hide()
+      }
+      modals.playerAction.current && modals.playerAction.current.showZoomGameActions(params)
+    }
+
     else if (event === 'table-player-action-hide') {
       modals.playerAction.current && modals.playerAction.current.hide()
       modals.raiseAction.current && modals.raiseAction.current.hide()
@@ -539,8 +546,19 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
+    else if (event === 'table-zoom-game-player-advance-action') {
+      const stake = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)?.stake || 0
+      if (!gameState.state.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
+        modals.advanceAction.current && modals.advanceAction.current.showZoomGameAdvanceActions(params)
+      }
+    }
+
     else if (event === 'table-player-advance-action-hide') {
       modals.advanceAction.current && modals.advanceAction.current.hide()
+    }
+
+    else if(event === 'table-zoom-game-advance-action-hide'){
+      modals.advanceAction.current && modals.advanceAction.current.hideAdvanceActions()
     }
 
     else if (event === 'table-player-advance-action-reset-checkbox') {
