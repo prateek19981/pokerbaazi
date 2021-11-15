@@ -138,10 +138,18 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   }
 }
 
+interface UserList {
+  betAmout: null | number
+  caption:string
+  seatId:number
+  userChips:number
+  userName:string
+}
+
 export class RoomHandler extends SfSBaseConnector {
   protected sfs: any
   protected room: any
-  protected userList: any[]
+  protected userList: Array<UserList>
   protected roomProperties: any
 
   makeConnectionRequest = makeConnectionRequest

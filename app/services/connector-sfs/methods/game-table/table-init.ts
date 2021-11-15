@@ -116,7 +116,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarId),
         username: this.parseString(user.userName)?.trim() || 'Anon',
-        stake: this.parseFloat(user.betAmout),
+        stake: this.parseFloat(user.userChips),
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
         // isOnFire: this.parseBool(user.isOnFire),

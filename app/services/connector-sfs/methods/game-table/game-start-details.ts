@@ -1,8 +1,102 @@
 import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
 
-async function processGameStartDetails(this:RoomHandler, params) {
+function getUserStateInfo(this: RoomHandler, params: any) {
+  const result = { isFolded: false, isSitOut: false }
 
+  if (params.seatInfoRsponseData) {
+    const userList = this.userList
+    const user = userList.find(_user => _user.userName === this.sfs.mySelf._name)
+
+    if (user) {
+      if (user.caption === 'Sitout') { result.isSitOut = true }
+      if (user.caption === 'Fold') { result.isFolded = true }
+    }
+  }
+
+  return result
+}
+function getGameStateInfo(this: RoomHandler, params: any) {
+
+  const gameId = this.parseInt(this.roomProperties.gameId)
+
+  const currentUser = this.userList.filter(user => user.userName === this.sfs.mySelf._name)
+  const userSeatId = currentUser[0] ? currentUser.seatId - 1 : -1
+  const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
+  const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+
+  return {
+    handStrength: null,
+    flopState: 'preFlop',
+    availableExtraTime: this.parseInt(this.roomProperties.extraTime),
+    userSeated: this.parseBool(userSeated),
+    userInGame: this.parseBool(userInGame),
+    userSeatId: this.parseInt(userSeatId),
+    gameBigBlind: this.parseInt(this.roomProperties.bigBlind),
+    gameSmallBlind: this.parseInt(this.roomProperties.smallBlind),
+    anteAmount: this.parseInt(this.roomProperties.ante),
+    // gameName: this.parseString(source.tournamentName),
+    // gameHandId: this.parseInt(source.playGroupId),
+    // isProgressiveBounty,
+    gameId,
+  }
+}
+
+function getDealerSeatIdInfo(this: RoomHandler, params: any) {
+  return params.dealerSeatId - 1
+}
+
+async function processGameStartDetails(this:RoomHandler, params) {
+  const gameState: any = { }
+  const dealerState: any = { }
+  const userSeatedState: any = { }
+  const extraTime: any = {}
+
+  const {
+    userSeated,
+    userInGame,
+    userSeatId,
+    flopState,
+    gameLevel,
+    handStrength,
+    sitOutNextHand,
+    isAutoSitout,
+    availableExtraTime,
+    gameSmallBlind,
+    gameBigBlind,
+    anteAmount
+  } = getGameStateInfo.call(this, params)
+  const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
+
+  const dealSeatId = getDealerSeatIdInfo.call(this, params)
+
+  gameState.userSeatId = userSeatId
+  gameState.userSeated = userSeated
+  gameState.userInGame = userInGame
+  gameState.isFolded = isFolded
+  gameState.isSitOut = isSitOut
+  gameState.flopState = flopState
+  // gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.userSeats = this.userList
+  gameState.sitOutNextHand = sitOutNextHand
+  gameState.gameLevel = gameLevel
+  gameState.handStrength = handStrength
+  gameState.timestamp = null
+  gameState.isChatBlocked = false
+
+  dealerState.dealSeatId = dealSeatId
+  dealerState.timestamp = params.timestamp
+
+  userSeatedState.userSeated = userSeated
+
+  extraTime.availableExtraTime = availableExtraTime
+  extraTime.timestamp = params.timestamp
+
+  this.fireDataEvent('table-start-game', gameState)
+  this.fireAnimationEvent('table-dealer-show', dealerState)
+  if (userInGame) {
+    this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+  }
 }
 
 export default {

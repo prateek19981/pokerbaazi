@@ -1,8 +1,35 @@
 import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 
-async function processSeatInfo(this:RoomHandler, params) {
+function getUserCaption(this:RoomHandler, user) {
+  if (user.caption === 'Inuse') {
+    return 'none'
+  } else {
+    return user.caption.toLowerCase()
+  }
+}
 
+async function processSeatInfo(this:RoomHandler, params) {
+  const result = { seats: [], timestamp: 0 }
+
+  params.seatResponseDataList.forEach(user => {
+    const state = getUserCaption.call(this, user)
+    result.seats.push({
+      seatId: user.seatId - 1,
+      userId: this.parseInt(user.userId),
+      avatarId: this.parseInt(user.avatarId),
+      username: this.parseString(user.userName)?.trim() || 'Anon',
+      stake: this.parseFloat(user.userChips),
+      level: this.parseString(user.tierLevelName),
+      device: this.parseString(user.deviceType),
+      // isOnFire: this.parseBool(user.isOnFire),
+      location: user.location,
+      state,
+      cards: []
+    })
+  })
+  this.setUserList(result)
+  this.fireAnimationEvent('table-player-init', result)
 }
 
 export default {
