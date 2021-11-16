@@ -238,7 +238,7 @@ function getTimerName(this: RoomHandler, response: any) {
 
   if (response.timerName === 'extraTimer') {
     return 'extraTime'
-  } else if (response.timerName === 'disconnectedTimer') {
+  } else if (response.timerName === 'disconnectionTimer') {
     return 'disconnectedTime'
   } else {
     return 'turnTime'
@@ -466,7 +466,7 @@ function getExtraTimer(this: RoomHandler, params: any) {
     timestamp: null,
   }
 
-  if (params.userTurnResponseData && (params.userTurnResponseData.timerName === 'extraTimer' || params.userTurnResponseData.timerName === 'disconnectedTimer')) {
+  if (params.userTurnResponseData && (params.userTurnResponseData.timerName === 'extraTimer' || params.userTurnResponseData.timerName === 'disconnectionTimer')) {
     const status = params.userTurnResponseData.timerName
     result.seatId = this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1
     result.status = status

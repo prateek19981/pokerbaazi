@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
+import { SEAT_REQUEST } from '../sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
 import * as CONSTANTS from '../../../../services/connector-sfs/methods/sfs-connector-methods'
 import { ACTION_ID } from '../../constants'
@@ -35,8 +35,8 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
 function getBetChipsInfo(this: RoomHandler, params: any) {
   const result = { betChipsInfo: [], timestamp: 0 }
 
-  const seatId = this.parseInt(params.seatid) - 1
-  const amount = this.parseFloat(params.betAmount)
+  const seatId = this.parseInt(params.seatId) - 1
+  const amount = this.parseFloat(params.betAmout)
   const balance = this.parseFloat(params.userChips)
 
   result.betChipsInfo.push({ seatId, amount, balance })
@@ -183,6 +183,7 @@ const ACTION_TO_PERFORM = {
 
 async function processSeatAction(this: RoomHandler, params: any) {
   try {
+    console.log('processSeatAction', params)
     ACTION_TO_PERFORM[params.caption](this, params)
   } catch (err) {
     console.error('Seat action error', err)
@@ -193,7 +194,7 @@ export default {
   requestHandler: callUserAction,
   responseHandler: [
     {
-      triggerAction: SEAT_INFO_REQUEST,
+      triggerAction: SEAT_REQUEST,
       processMethod: processSeatAction,
     },
   ],

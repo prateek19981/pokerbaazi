@@ -6,7 +6,7 @@ function getTimerName(this: RoomHandler, response: any) {
 
   if (response.timerName === 'extraTimer') {
     return 'extraTime'
-  } else if (response.timerName === 'disconnectedTimer') {
+  } else if (response.timerName === 'disconnectionTimer') {
     return 'disconnectedTime'
   } else {
     return 'turnTime'
@@ -16,7 +16,7 @@ function getTimerName(this: RoomHandler, response: any) {
 function getStatusName(this: RoomHandler, response: any) {
   if (response.timerName === 'extraTimer') {
     return 'extraTime'
-  } else if (response.timerName === 'disconnectedTimer') {
+  } else if (response.timerName === 'disconnectionTimer') {
     return 'disconnectedTime'
   } else {
     return 'none'
@@ -112,13 +112,13 @@ async function processUserTurn(this: RoomHandler, response: any) {
     if (this.parseBool(response.userTurnOptions)) {
       gameState.turnSeatId = this.parseInt(seatId)
       gameState.timestamp = null
-      console.log(gameState, userTurnOptions, 'fireeee')
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
 
       // Show/Hide user actions
       if (userTurnOptions) {
         userTurnOptions.userStatus = userStatus.status
+        this.fireAnimationEvent('table-player-advance-action-hide', hideState)
         this.fireAnimationEvent('table-player-action-show', userTurnOptions)
         this.fireAnimationEvent('table-player-tab-timer-show', hideState)
       } else {
@@ -128,7 +128,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
       }
     }
     // Animation events
-    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+    // this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-status', userStatus)
