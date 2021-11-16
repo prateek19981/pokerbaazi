@@ -1,6 +1,7 @@
 import { RoomHandler } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
+import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -47,8 +48,20 @@ function getFormattedCards(this:RoomHandler, holeCards: any) {
   return result
 }
 
+function getGameNumberOfCards(this:RoomHandler) {
+  const gameId = this.parseInt(this.roomProperties.gameId)
+
+  let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
+  if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
+  if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
+  if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+
+  return gameNumberOfCards
+
+}
+
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.username === response.whoseTurn)
+  const user = this.userList.find(_user => _user.username === this.sfs.mySelf._name)
   return user.seatId
 
 }
@@ -58,6 +71,14 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
 
   const userCards = response.holeCards
   const userSeatId = getCurrentUserSeatId.call(this, response)
+  const gameNumberOfCards = getGameNumberOfCards.call(this)
+  this.userList.forEach(user => {
+    if (user.username === this.sfs.mySelf._name) {
+      user.cards = getFormattedCards.call(this, userCards)
+    } else {
+      user.cards = new Array(gameNumberOfCards).fill('CB')
+    }
+  })
 
   result.userCards = userCards?.length ? getFormattedCards.call(this, userCards) : []
 
@@ -69,9 +90,13 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
 }
 
 async function processHoleCardsDetails(this: RoomHandler, params) {
-  const dealCards = getDealCardsInfo.call(this, params)
+  try {
+    const dealCards = getDealCardsInfo.call(this, params)
 
-  this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
+    this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
+  } catch (err) {
+    console.error('Error in Hole Cards', err)
+  }
 }
 
 export default {

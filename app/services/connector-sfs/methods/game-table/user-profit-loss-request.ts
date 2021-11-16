@@ -10,11 +10,9 @@ async function userProfitLossRequest(this: RoomHandler, room) {
   }
 }
 
-async function processUserProfitLoss(this: RoomHandler, params) {
-  const source = params.classObj
-
-  if (source.usersProfitLossList) {
-    return source.usersProfitLossList.map(item => ({
+async function processUserProfitLoss(this: RoomHandler, response) {
+  if (response.usersProfitLossList) {
+    return response.usersProfitLossList.map(item => ({
       username: this.parseString(item.userName),
       userId: this.parseInt(item.userId),
       profit: this.parseFloat(item.profit),

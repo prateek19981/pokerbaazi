@@ -5,13 +5,15 @@ import * as CONSTANTS from '../../../../services/connector-sfs/methods/sfs-conne
 import { ACTION_ID } from '../../constants'
 
 function callUserAction(this: RoomHandler, id, potValue?) {
+  const roomObject = this.sfs.getRoomByName(this.room._name)
+
   const data = new SFS2X.SFSObject()
   const params = JSON.stringify({
     userAction: id,
     betAmout: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
   })
   data.putUtfString('data', params)
-  this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.USER_ACTION_REQUEST, data, this.sfs.lastJoinedRoom))
+  this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.USER_ACTION_REQUEST, data, roomObject))
 }
 
 function getUserStatusInfo(this: RoomHandler, params: any) {
@@ -22,7 +24,7 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
     timestamp: 0,
   }
 
-  result.seatId = this.parseInt(params.seatId)
+  result.seatId = this.parseInt(params.seatId) - 1
   result.status = this.parseString(params.caption).toLowerCase()
   result.gameHandId = this.parseInt(params.gameHandId)
   result.timestamp = params.timestamp
@@ -33,7 +35,7 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
 function getBetChipsInfo(this: RoomHandler, params: any) {
   const result = { betChipsInfo: [], timestamp: 0 }
 
-  const seatId = this.parseInt(params.seatid)
+  const seatId = this.parseInt(params.seatid) - 1
   const amount = this.parseFloat(params.betAmount)
   const balance = this.parseFloat(params.userChips)
 
@@ -43,31 +45,30 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
   return result
 }
 
-function getTotalPotInfo(this: RoomHandler, params: any) {
-
-  const result = { gameTotalPotAmount: 0, timestamp: 0 }
-
-  result.gameTotalPotAmount = this.parseFloat(params.potAmount) // potAmount not available
-  result.timestamp = params.timestamp
-
-  return result
-}
+// function getTotalPotInfo(this: RoomHandler, params: any) {
+//
+//   const result = { gameTotalPotAmount: 0, timestamp: 0 }
+//
+//   result.gameTotalPotAmount = this.parseFloat(params.potAmount) // potAmount not available
+//   result.timestamp = params.timestamp
+//
+//   return result
+// }
 function processUserCallAction(this: RoomHandler, params: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, params)
   const betChips = getBetChipsInfo.call(this, params)
-  const totalPot = getTotalPotInfo.call(this, params)
+  // const totalPot = getTotalPotInfo.call(this, params)
 
   stopSpinner.timestamp = params.timestamp
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-update-pot', totalPot)
+  // this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
-  if (this.parseInt(params.userName) === this.sfs.username) {
+  if (this.parseInt(params.userName) === this.sfs.mySelf._name) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -75,22 +76,19 @@ function processUserCallAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
-  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+  // this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 function processUserAllInAction(this: RoomHandler, params: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const betChips = getBetChipsInfo.call(this, params)
   const userStatus = getUserStatusInfo.call(this, params)
-  const totalPot = getTotalPotInfo.call(this, params)
 
   stopSpinner.timestamp = params.timestamp
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
   if (this.parseInt(params.userName) === this.sfs.username) {
@@ -101,11 +99,9 @@ function processUserAllInAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
-  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 function gameCheckAction(this: RoomHandler, params: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, params)
@@ -113,7 +109,7 @@ function gameCheckAction(this: RoomHandler, params: any) {
   stopSpinner.timestamp = params.timestamp
 
   // Animation events
-  if (this.parseInt(params.userId) === this.sfs.USER_ID) {
+  if (this.parseInt(params.userName) === this.sfs.mySelf._name) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -137,7 +133,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   this.fireDataEvent('table-player-fold-action', userStatus)
 
   // Animation events
-  if (this.parseInt(params.userId) === this.sfs.USER_ID) {
+  if (this.parseInt(params.userName) === this.sfs.mySelf._name) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -153,21 +149,18 @@ function gameFoldAction(this: RoomHandler, params: any) {
 }
 
 function processUserRaiseAction(this: RoomHandler, params: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const betChips = getBetChipsInfo.call(this, params)
   const userStatus = getUserStatusInfo.call(this, params)
-  const totalPot = getTotalPotInfo.call(this, params)
 
   stopSpinner.timestamp = params.timestamp
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
-  if (this.parseInt(params.userId) === this.sfs.USER_ID) {
+  if (this.parseInt(params.userName) === this.sfs.mySelf._name) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -176,7 +169,6 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
-  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 const ACTION_TO_PERFORM = {
@@ -184,11 +176,17 @@ const ACTION_TO_PERFORM = {
   AllIn: processUserAllInAction,
   Check: gameCheckAction,
   Fold: gameFoldAction,
-  Raise: processUserRaiseAction
+  Raise: processUserRaiseAction,
+  SB: processUserCallAction,
+  BB: processUserCallAction,
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {
-  ACTION_TO_PERFORM[params.caption](this, params)
+  try {
+    ACTION_TO_PERFORM[params.caption](this, params)
+  } catch (err) {
+    console.error('Seat action error', err)
+  }
 }
 
 export default {

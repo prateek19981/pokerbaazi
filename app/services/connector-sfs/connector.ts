@@ -144,6 +144,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 }
 
 interface UserList {
+  cards: any
   betAmout: null | number
   caption:string
   seatId:number

@@ -334,14 +334,23 @@ function getGameChipsInfo(this: RoomHandler, params: any) {
   return result
 }
 
-function getGameStateInfo(this: RoomHandler, params: any) {
-
+function getGameNumberOfCards(this:RoomHandler) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
   let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
   if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
   if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
   if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+
+  return gameNumberOfCards
+
+}
+
+function getGameStateInfo(this: RoomHandler, params: any) {
+
+  const gameId = this.parseInt(this.roomProperties.gameId)
+
+  const gameNumberOfCards = getGameNumberOfCards.call(this)
 
   // const isPrivateTable = this.parseBool(source.privateTable)
   const isPracticeGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.PRACTICE
