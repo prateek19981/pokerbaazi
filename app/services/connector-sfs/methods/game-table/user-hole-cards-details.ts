@@ -34,7 +34,7 @@ function getCardSuit(suit: string) {
   }
 }
 
-function getFormattedCards(holeCards: any) {
+function getFormattedCards(this:RoomHandler, holeCards: any) {
   const result = []
 
   holeCards.forEach((item) => {
@@ -59,7 +59,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   const userCards = response.holeCards
   const userSeatId = getCurrentUserSeatId.call(this, response)
 
-  result.userCards = userCards?.length ? getFormattedCards(userCards) : []
+  result.userCards = userCards?.length ? getFormattedCards.call(this, userCards) : []
 
   result.userSeatId = userSeatId // to be derived from userList in sfs
   result.userSeats = this.userList // to be derived from userList in sfs

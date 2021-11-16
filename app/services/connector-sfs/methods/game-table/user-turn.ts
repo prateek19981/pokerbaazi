@@ -3,11 +3,10 @@ import { ACTION_ID } from '../../constants'
 import { USER_TURN_REQUEST } from "../sfs-connector-methods"
 
 function getTimerName(this: RoomHandler, response: any) {
-  const source = response
 
-  if (source.availableExtraTime) {
+  if (response.timerName === 'extraTimer') {
     return 'extraTime'
-  } else if (source.disconnectExtraTime) {
+  } else if (response.timerName === 'disconnectedTimer') {
     return 'disconnectedTime'
   } else {
     return 'turnTime'
@@ -15,10 +14,9 @@ function getTimerName(this: RoomHandler, response: any) {
 }
 
 function getStatusName(this: RoomHandler, response: any) {
-  const source = response
-  if (source.availableExtraTime) {
+  if (response.timerName === 'extraTimer') {
     return 'extraTime'
-  } else if (source.disconnectExtraTime) {
+  } else if (response.timerName === 'disconnectedTimer') {
     return 'disconnectedTime'
   } else {
     return 'none'
@@ -28,13 +26,11 @@ function getStatusName(this: RoomHandler, response: any) {
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
   const user = this.userList.find(_user => _user.userName === response.whoseTurn)
   return user.seatId
-
 }
 
 function getTurnInfo(this: RoomHandler, response: any) {
-  const source = response
 
-  if (source.userTurnOptions) {
+  if (response.userTurnOptions) {
     const result = {
       callAmount: null,
       fold: false,
@@ -43,7 +39,7 @@ function getTurnInfo(this: RoomHandler, response: any) {
       timestamp: null,
     }
 
-    const actionList = source.userTurnOptions
+    const actionList = response.userTurnOptions
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
     result.fold = !!actionList[ACTION_ID["Fold"]]
     result.check = !!actionList[ACTION_ID["Check"]]
@@ -62,7 +58,6 @@ function getTurnInfo(this: RoomHandler, response: any) {
 }
 
 function getSpinnerInfo(this: RoomHandler, response: any) {
-  const source = response
   const result = {
     spinnerInfo: {
       timerName: null,
@@ -75,19 +70,18 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
   }
   const seatId = getCurrentUserSeatId.call(this, response)
 
-  result.spinnerInfo.timerName = getTimerName.call(this, source)
-  result.spinnerInfo.timerTime = this.parseInt(source.turnTime)
+  result.spinnerInfo.timerName = getTimerName.call(this, response)
+  result.spinnerInfo.timerTime = this.parseInt(response.turnTime)
   result.spinnerInfo.turnSeatId = this.parseInt(seatId) // To be changed
-  result.spinnerInfo.availableExtraTime = this.parseInt(source.availableExtraTime)
+  result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
 
-  result.gameHandId = this.parseInt(source.handId)
-  result.timestamp = source.timestamp
-
+  result.gameHandId = this.parseInt(response.handId)
+  result.timestamp = response.timestamp
+  console.log(result, 'spinnerinfo')
   return result
 }
 
 function getUserStatusInfo(this: RoomHandler, response: any) {
-  const source = response
   const result = {
     seatId: null,
     status: 'none',
@@ -97,15 +91,14 @@ function getUserStatusInfo(this: RoomHandler, response: any) {
 
   result.seatId = this.parseInt(seatId) // to be changed
   result.status = getStatusName.call(this, response)
-  result.timestamp = source.timestamp
-
+  result.timestamp = response.timestamp
+  console.log(result, 'statusInfo')
   return result
 }
 
 async function processUserTurn(this: RoomHandler, response: any) {
-  const source = response
   const hideState = { timestamp: null }
-
+  // {"timerName": "playerHandTimer", "turnTime": 30, "userTurnOptions": {"3": null, "5": [4, 36], "7": null}, "whoseTurn": "user542"}
   // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
 
   const gameState: any = {}
@@ -113,15 +106,15 @@ async function processUserTurn(this: RoomHandler, response: any) {
   const userStatus = getUserStatusInfo.call(this, response)
   const seatId = getCurrentUserSeatId.call(this, response)
 
-  const isCurrentUserTurn = this.parseBool(source.userTurnOptions)
+  const isCurrentUserTurn = this.parseBool(response.userTurnOptions)
   const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
 
-  gameSpinner.availableExtraTime = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
+  gameSpinner.availableExtraTime = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTimer'
 
-  if (this.parseBool(source.userTurnOptions)) {
+  if (this.parseBool(response.userTurnOptions)) {
     gameState.turnSeatId = this.parseInt(seatId)
     gameState.timestamp = null
-
+    console.log(gameState, userTurnOptions, 'fireeee')
     // Data event
     this.fireDataEvent('table-user-turn-remaining-time', gameState)
 
@@ -136,7 +129,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
       this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
     }
   }
-
+  console.log(gameSpinner, 'gameSpinner')
   // Animation events
   this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
