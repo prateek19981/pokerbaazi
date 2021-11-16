@@ -498,7 +498,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 </View></>)
                 }
               </CardView>
-              <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote')}</Text>
+              <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
               <TouchableOpacity style={styles.Link}
                 onPress={() => {
                   navigation.navigate('BrowserView', {

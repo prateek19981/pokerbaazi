@@ -20,6 +20,7 @@ import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { styles } from './cashier-withdraw-funds.styles'
+import { translate } from '@translate'
 
 const screenId = "Withdraw.main"
 
@@ -97,7 +98,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           id: screenId,
           status: DIALOG_STATE.REQUESTED,
           header: 'accountApi.fraudWithdrawHeader',
-          message: 'accountApi.fraudWithdrawMessage',
+          message: translate('accountApi.fraudWithdrawMessage').replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID),
           style: styles.SupportMailText
         })
       }
