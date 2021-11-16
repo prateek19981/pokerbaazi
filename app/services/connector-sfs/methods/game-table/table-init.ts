@@ -120,7 +120,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         level: this.parseString(user.tierLevelName),
         device: this.parseString(user.deviceType),
         // isOnFire: this.parseBool(user.isOnFire),
-        location: user.location,
+        location: this.parseString(user.location),
         state,
         cards: []
       })
@@ -167,7 +167,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
   result.timestamp = params.timestamp
 
   // Saving userList info in room
-  this.setUserList(result)
+  this.setUserList(result.seats)
 
   return result
 }
@@ -217,7 +217,7 @@ function getDealerSeatIdInfo(this: RoomHandler, params: any) {
 function getTurnInfo(this: RoomHandler, params: any) {
   if (params.userTurnResponseData) {
     const result: any = { }
-    const actionList = params.userTurnResponseData
+    const actionList = params.userTurnResponseData.userTurnOptions
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
     result.fold = !!actionList[ACTION_ID["Fold"]]
     result.check = !!actionList[ACTION_ID["Check"]]
@@ -234,12 +234,14 @@ function getTurnInfo(this: RoomHandler, params: any) {
   return null
 }
 
-function getTimerName(this: RoomHandler, params: any) {
-  const timerName = params.userTurnResponseDataToOthers?.timerName
-  if (timerName === 'playerHandTimer') {
-    return 'turnTime'
+function getTimerName(this: RoomHandler, response: any) {
+
+  if (response.timerName === 'extraTimer') {
+    return 'extraTime'
+  } else if (response.timerName === 'disconnectedTimer') {
+    return 'disconnectedTime'
   } else {
-    return timerName
+    return 'turnTime'
   }
 }
 
@@ -255,10 +257,10 @@ function getAdvanceTurnInfo(this: RoomHandler, params: any) {
 function getSpinnerInfo(this: RoomHandler, params: any) {
   const result: any = { timestamp: 0 }
 
-  if (params.userTurnResponseDataToOthers) {
+  if (params.userTurnResponseData) {
     result.spinnerInfo = {
       timerName: getTimerName.call(this, params),
-      timerTime: this.parseInt(params.userTurnResponseDataToOthers.turnTime),
+      timerTime: this.parseInt(params.userTurnResponseData.turnTime),
       turnSeatId: this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1,
     }
   }
@@ -395,7 +397,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = params.seatInfoRsponseData.seatResponseDataList
-    const user = userList.find(_user => _user.userName === this.sfs.mySelf._name)
+    const user = userList.find(_user => _user.username === this.sfs.mySelf._name)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -455,8 +457,8 @@ function getExtraTimer(this: RoomHandler, params: any) {
     timestamp: null,
   }
 
-  if (params.userTurnResponseDataToOthers && (params.userTurnResponseDataToOthers.timerName === 'extraTimer' || params.userTurnResponseDataToOthers.timerName === 'disconnectedTimer')) {
-    const status = params.userTurnResponseDataToOthers.timerName
+  if (params.userTurnResponseData && (params.userTurnResponseData.timerName === 'extraTimer' || params.userTurnResponseData.timerName === 'disconnectedTimer')) {
+    const status = params.userTurnResponseData.timerName
     result.seatId = this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1
     result.status = status
     result.timestamp = params.timestamp

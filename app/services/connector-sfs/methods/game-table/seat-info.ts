@@ -23,12 +23,12 @@ async function processSeatInfo(this:RoomHandler, params) {
       level: this.parseString(user.tierLevelName),
       device: this.parseString(user.deviceType),
       // isOnFire: this.parseBool(user.isOnFire),
-      location: user.location,
+      location: this.parseString(user.location),
       state,
       cards: []
     })
   })
-  this.setUserList(result)
+  this.setUserList(result.seats)
   this.fireAnimationEvent('table-player-init', result)
 }
 

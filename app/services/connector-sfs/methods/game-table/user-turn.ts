@@ -24,7 +24,7 @@ function getStatusName(this: RoomHandler, response: any) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.userName === response.whoseTurn)
+  const user = this.userList.find(_user => _user.username === response.whoseTurn)
   return user.seatId
 }
 
@@ -97,44 +97,44 @@ function getUserStatusInfo(this: RoomHandler, response: any) {
 }
 
 async function processUserTurn(this: RoomHandler, response: any) {
-  const hideState = { timestamp: null }
-  // {"timerName": "playerHandTimer", "turnTime": 30, "userTurnOptions": {"3": null, "5": [4, 36], "7": null}, "whoseTurn": "user542"}
-  // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
+  try {
+    const hideState = { timestamp: null }
+    // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
+    const gameState: any = {}
+    const gameSpinner = getSpinnerInfo.call(this, response)
+    const userStatus = getUserStatusInfo.call(this, response)
+    const seatId = getCurrentUserSeatId.call(this, response)
+    const isCurrentUserTurn = this.parseBool(response.userTurnOptions)
+    const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
 
-  const gameState: any = {}
-  const gameSpinner = getSpinnerInfo.call(this, response)
-  const userStatus = getUserStatusInfo.call(this, response)
-  const seatId = getCurrentUserSeatId.call(this, response)
+    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTimer'
 
-  const isCurrentUserTurn = this.parseBool(response.userTurnOptions)
-  const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+    if (this.parseBool(response.userTurnOptions)) {
+      gameState.turnSeatId = this.parseInt(seatId)
+      gameState.timestamp = null
+      console.log(gameState, userTurnOptions, 'fireeee')
+      // Data event
+      this.fireDataEvent('table-user-turn-remaining-time', gameState)
 
-  gameSpinner.availableExtraTime = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTimer'
-
-  if (this.parseBool(response.userTurnOptions)) {
-    gameState.turnSeatId = this.parseInt(seatId)
-    gameState.timestamp = null
-    console.log(gameState, userTurnOptions, 'fireeee')
-    // Data event
-    this.fireDataEvent('table-user-turn-remaining-time', gameState)
-
-    // Show/Hide user actions
-    if (userTurnOptions) {
-      userTurnOptions.userStatus = userStatus.status
-      this.fireAnimationEvent('table-player-action-show', userTurnOptions)
-      this.fireAnimationEvent('table-player-tab-timer-show', hideState)
-    } else {
-      this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-      this.fireAnimationEvent('table-player-action-hide', hideState)
-      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
+      // Show/Hide user actions
+      if (userTurnOptions) {
+        userTurnOptions.userStatus = userStatus.status
+        this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+        this.fireAnimationEvent('table-player-tab-timer-show', hideState)
+      } else {
+        this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+        this.fireAnimationEvent('table-player-action-hide', hideState)
+        this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
+      }
     }
-  }
-  console.log(gameSpinner, 'gameSpinner')
-  // Animation events
-  this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+    // Animation events
+    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
-  if (userStatus.status !== 'none') {
-    this.fireAnimationEvent('table-player-status', userStatus)
+    if (userStatus.status !== 'none') {
+      this.fireAnimationEvent('table-player-status', userStatus)
+    }
+  } catch (err) {
+    console.error('Error in user turn', err)
   }
 }
 

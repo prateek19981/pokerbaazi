@@ -105,9 +105,9 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     return `${prefix}-${hash(value)}`
   }
 
-  public hasProperty(obj, prop, defaultValue = false) {
-    return prop === undefined || prop === null ? defaultValue : this.parseBool(obj?.hasOwnProperty(prop))
-  }
+  // public hasProperty(obj, prop, defaultValue = false) {
+  //   return prop === undefined || prop === null ? defaultValue : this.parseBool(obj?.hasOwnProperty(prop))
+  // }
 
   public fireDataEvent(type, params) {
     return this.emit('sfsConnector', 'data', type, params)
@@ -147,8 +147,8 @@ interface UserList {
   betAmout: null | number
   caption:string
   seatId:number
-  userChips:number
-  userName:string
+  stake:number
+  username:string
 }
 
 export class RoomHandler extends SfSBaseConnector {
@@ -241,6 +241,8 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
+
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
       const eventName = evtParams.cmd
@@ -349,7 +351,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    // console.log('Sfsconnector handle', evtParams,this.address)
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {

@@ -48,7 +48,7 @@ function getFormattedCards(this:RoomHandler, holeCards: any) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.userName === response.whoseTurn)
+  const user = this.userList.find(_user => _user.username === response.whoseTurn)
   return user.seatId
 
 }

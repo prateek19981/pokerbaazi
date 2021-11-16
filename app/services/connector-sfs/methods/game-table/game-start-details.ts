@@ -6,7 +6,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = this.userList
-    const user = userList.find(_user => _user.userName === this.sfs.mySelf._name)
+    const user = userList.find(_user => _user.username === this.sfs.mySelf._name)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -20,7 +20,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
 
   const gameId = this.parseInt(this.roomProperties.gameId)
 
-  const currentUser = this.userList.filter(user => user.userName === this.sfs.mySelf._name)
+  const currentUser = this.userList.filter(user => user.username === this.sfs.mySelf._name)
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
