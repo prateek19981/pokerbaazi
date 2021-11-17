@@ -191,7 +191,7 @@ async function processSeatAction(this: RoomHandler, params: any) {
 }
 
 export default {
-  requestHandler: callUserAction,
+  requestMethod: callUserAction,
   responseHandler: [
     {
       triggerAction: SEAT_REQUEST,

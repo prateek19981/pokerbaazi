@@ -19,7 +19,7 @@ const ADVANCE_OPTIONS = {
 }
 
 const ZOOM_GAME_ADVANCE_OPTION = {
-  2: { key: 2, title: "FAST_FOLD_TO_ANY_BET", amount: 0, isSelected: false } 
+  2: { key: 2, title: "FAST_FOLD_TO_ANY_BET", amount: 0, isSelected: false }
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
@@ -37,7 +37,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const start = useCallback(
     (show: boolean) => {
-      
+
       if (isVisible.current !== show) {
         isVisible.current = show
         if (isVisible.current) {

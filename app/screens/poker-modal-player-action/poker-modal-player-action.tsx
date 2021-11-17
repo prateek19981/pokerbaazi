@@ -105,7 +105,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onFastFoldPress = () => {
-      return null
+      table.c.gameFastFoldAction()
     }
 
     const onCallPress = async () => {

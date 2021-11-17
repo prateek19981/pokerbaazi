@@ -18,7 +18,7 @@ async function processPlayerActions(this: RoomHandler, actions: any) {
 }
 
 export default {
-  requestHandler: zoomUserAction,
+  requestMethod: zoomUserAction,
   responseHandlers: [
     {
       triggerAction: ZOOM_GAME_PLAYER_ACTION,

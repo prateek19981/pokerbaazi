@@ -25,33 +25,6 @@ import joinGameAfterSitOut from './methods/game-table/join-game-request-after-si
 import quitTable from './methods/game-table/quit-table-request'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/show-hole-cards'
-
-// import {
-//   advancePlayerActionRequest,
-//   autoPostBBRStateRequest,
-//   chatRequest,
-//   joinGameRequest,
-//   joinGameRequestAfterSitOut,
-//   joinRoomRequest,
-//   leaveSeatRequest,
-//   lobbyDummyRequest,
-//   loginRequest,
-//   makeConnectionRequest,
-//   playerNotesRequest,
-//   quitTableRequest,
-//   reserveSeatRequest,
-//   runItTwiceRequest,
-//   showCardsRequest,
-//   sitOutRequest,
-//   smileyRequest,
-//   straddleRequest,
-//   topUpLoadRequest,
-//   topUpRequest,
-//   userActionRequest,
-//   userProfitLossRequest,
-//   userStatisticsRequest,
-//   waitingListRequest,
-// } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import lobbyDetails from './methods/game-table/get-lobby-details'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
@@ -64,17 +37,16 @@ import gameReady from './methods/game-table/game-ready'
 import potInfo from './methods/game-table/pot-info'
 import gameStart from './methods/game-table/game-start-details'
 import userTurn from './methods/game-table/user-turn'
-import zoomGamePlayerAction from './methods/game-table/zoom-game-user-action'
 import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import tableInit from './methods/game-table/table-init'
-import EventEmitter from 'events'
-import { SFSRoom } from 'sfs2x-api'
+import zoomPlayerAction from './methods/game-table/zoom-game-user-action'
+import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advance-action'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
-import { ZOOM_JOIN_TABLE_REQUEST } from './methods/sfs-connector-methods'
+import EventEmitter from 'events'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -183,6 +155,9 @@ export class RoomHandler extends SfSBaseConnector {
   getLobbyDetails = lobbyDetails.requestMethod
   leaveZoomGameRequest = leaveZoomGame.requestMethod
   getRoomDetails = roomDetails.requestMethod
+  gameFastFoldAction = zoomPlayerAction.requestMethod
+  gamePlayerAction = seatAction.requestMethod
+  gameFastFoldAdvanceAction = zoomAdvancePlayerAction.requestMethod
 
   processExtensionResponse() {
     return {
@@ -195,7 +170,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
-      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomGamePlayerAction,
+      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomPlayerAction,
       [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
       [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
       [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
@@ -215,7 +190,8 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
       [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
-      [CONSTANTS.TABLE_INIT_REQUEST]: tableInit
+      [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
+      [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction
     }
   }
 
@@ -262,6 +238,35 @@ export class RoomHandler extends SfSBaseConnector {
       // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (err) {
       console.error('Error in parseResponse method: ', err)
+    }
+  }
+
+  // User action
+  // To be removed/refactored once old game engine implementation is removed
+  gameCallAction() {
+    this.gamePlayerAction(4, 0)
+  }
+
+  gameCheckAction() {
+    this.gamePlayerAction(3, 0)
+
+  }
+
+  gameFoldAction() {
+    this.gamePlayerAction(7, 0)
+
+  }
+
+  gameRaiseAction(raiseAmount) {
+    this.gamePlayerAction(5, raiseAmount)
+  }
+
+  setUserAdvanceAction(actionId) {
+    // For zoom fast fold
+    if (actionId === 2) {
+      this.gameFastFoldAdvanceAction()
+    } else {
+      this.advancePlayerActionRequest(actionId)
     }
   }
 }
@@ -449,7 +454,7 @@ export class SfsConnector extends SfSBaseConnector {
     console.info('Login failure: ' + evtParams.errorMessage)
   }
 
-  onRoomJoined(evtParams: any, serverAddress) {
+  onRoomJoined(evtParams: any) {
     try {
       console.info('onRoomJoined called ', evtParams.room._name)
       if (evtParams.room._name.includes('Lobby_ZOOM_')) {
