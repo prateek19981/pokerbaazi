@@ -1,17 +1,19 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, TouchableOpacity } from 'react-native'
 
 import { LottieView } from '@components'
 
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
-import { DURATION_BLOCKS, SPEED_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
 
+const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+
 const ThrowObject = memo(
   forwardRef((props: ThrowObjectProps, ref: any) => {
-    const { seatId, points } = props
+    const { seatId, points, onThrowObjectPress } = props
 
     const point = points.throwObjects[seatId]
 
@@ -25,6 +27,7 @@ const ThrowObject = memo(
     const opacity = useRef(new Animated.Value(0)).current
     const scale = useRef(new Animated.Value(0)).current
     const throwObjectAnimatedContainerRef = useRef<Array<any>>([]).current
+    const activeSeatId = useRef(seatId)
 
     const translateX = point.x
     const translateY = point.y
@@ -52,6 +55,7 @@ const ThrowObject = memo(
     }, [throwObjectSource])
 
     const hideThrowingObject = useRef(() => {
+
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
       // Changing zIndex to move behind user avatar
@@ -60,23 +64,30 @@ const ThrowObject = memo(
       scale.setValue(0)
       throwObjectAnimatedContainerRef[seatId] && throwObjectAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 0 } })
 
+      activeSeatId.current = seatId
       points.resetThrowingObject(seatId)
 
     }).current
 
     const fadeOutThrowingObject = () => {
+
       lottieRef[seatId] && lottieRef[seatId].play()
       Animated.timing(opacity, {
         toValue: 1,
         duration: DURATION_BLOCKS.THROW_OBJECT_HIDE,
-        delay: DURATION_BLOCKS.THROW_OBJECT_DELAY,
+        delay: DURATION_BLOCKS.THROW_OBJECT_ANIMATION,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideThrowingObject)
     }
 
     const moveThrowingObject = (toSeatId) => {
-      points.moveThrowingObject(seatId, toSeatId, SPEED_BLOCKS.THROWING_OBJECT, fadeOutThrowingObject)
+      activeSeatId.current = toSeatId
+      points.moveThrowingObject({
+        fromSeatIndex: seatId,
+        toSeatIndex: toSeatId,
+        duration: DURATION_BLOCKS.THROW_OBJECT_TRAVEL
+      }, fadeOutThrowingObject)
     }
 
     const throwObject = useRef((toSeatId: number) => {
@@ -95,16 +106,22 @@ const ThrowObject = memo(
 
     }).current
 
+    const onPress = useRef(() => {
+      onThrowObjectPress(activeSeatId.current)
+    }).current
+
     useImperativeHandle(ref, () => ({ setObjectId, hideThrowingObject, throwObject }))
 
     return (
-      <Animated.View
+      <AnimatedTouchable
         ref={(ref) => { throwObjectAnimatedContainerRef[seatId] = ref }}
+        onPress={onPress}
         style={[
           styles.AnimatedContainer,
           throwObjectSource.selfObject && styles.AnimatedSelfContainer,
           { transform: anim.transform, opacity },
         ]}
+        activeOpacity={1}
       >
         <LottieView
           loop={false}
@@ -113,14 +130,14 @@ const ThrowObject = memo(
           stubImage={throwObjectSource.stubImage}
           style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
         />
-      </Animated.View>
+      </AnimatedTouchable>
     )
   }),
 )
 
 export const BlockThrowObjects: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockThrowObjectsProps, ref: Ref<BlockThrowObjectsRef>) => {
-    const { points } = props
+    const { points, onPress } = props
 
     const throwObjectComponentRef = useRef<any>([]).current
 
@@ -143,6 +160,7 @@ export const BlockThrowObjects: React.FunctionComponent<any> = memo(
             key={`throw-object-${key}`}
             seatId={key}
             points={points}
+            onThrowObjectPress={onPress}
           />
         ))}
       </>

@@ -6,11 +6,13 @@ export interface BlockThrowObjectsProps {
   emojiRef: any
   lottieRef: any
   blocksCommonValues: BlocksCommonValues
+  onPress: (seatId:number) => void
 }
 
 export interface ThrowObjectProps {
   seatId: number
   points: PlayerPoints
+  onThrowObjectPress: (seatId:number) => void
 }
 
 export interface BlockThrowObjectsRef {
