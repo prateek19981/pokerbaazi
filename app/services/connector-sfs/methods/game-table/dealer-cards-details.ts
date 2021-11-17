@@ -50,24 +50,22 @@ function getFormattedCards(this: RoomHandler, cards: any) {
 function getOpenCardsInfo(this: RoomHandler, response: any) {
   const cards = []
 
-  if (response.gameInitResponseData) {
-    const ritCardsArr = Object.values(response.gameInitResponseData.dealerCardsRit).flat()
-    const nonRitCardsArr = Object.values(response.gameInitResponseData.dealerCards).flat()
-    const ritCards = getFormattedCards.call(this, ritCardsArr)
-    const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
+  const ritCardsArr = Object.values(response.gameInitResponseData.dealerCardsRit).flat()
+  const nonRitCardsArr = Object.values(response.gameInitResponseData.dealerCards).flat()
+  const ritCards = getFormattedCards.call(this, ritCardsArr)
+  const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
 
-    if (nonRitCards) {
-      cards.push(...nonRitCards)
-      const cardsString = cards.join(',')
-      if (nonRitCards.length === 5) {
-        ritCards.forEach((ritCard) => {
-          if (cardsString.includes(ritCard)) {
-            cards.push(null)
-          } else {
-            cards.push(ritCard)
-          }
-        })
-      }
+  if (nonRitCards) {
+    cards.push(...nonRitCards)
+    const cardsString = cards.join(',')
+    if (nonRitCards.length === 5) {
+      ritCards.forEach((ritCard) => {
+        if (cardsString.includes(ritCard)) {
+          cards.push(null)
+        } else {
+          cards.push(ritCard)
+        }
+      })
     }
   }
 
@@ -80,7 +78,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   const advanceAction: any = { }
 
   const flopState = 'postFlop'
-  const hideAdvanceActions = this.parseBool(response.hideAdvanceActions)
+  const hideAdvanceActions = this.parseBool(true)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
 
   gameState.flopState = flopState
