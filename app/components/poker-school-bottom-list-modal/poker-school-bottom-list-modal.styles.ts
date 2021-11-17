@@ -12,7 +12,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PlaylistModal: {
-    height: Device.isAndroid ? Device.screenHeight - Device.verticalScale(211) - 20 : Device.screenHeight - Device.verticalScale(211),
     backgroundColor: colors.palette.white,
     justifyContent: 'center',
   } as ViewStyle,

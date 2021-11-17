@@ -4,4 +4,5 @@ export interface PokerSchoolBottomListProps {
   visible: boolean
   onHideModal: () => void
   nextScreen: (item, itemType) => void
+  style?: any
 }
