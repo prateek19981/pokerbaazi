@@ -2,6 +2,7 @@ import { camelCase } from 'lodash'
 import { types, flow } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
+import { config } from '@config'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
@@ -87,8 +88,8 @@ export const AppStaticConfigModel = types
       const message = camelCase(errorMessage)
       const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
       const errorJson = isCodeExistInJson ? self.apiErrorMessages[errorCode] : self.apiErrorMessages['defaultErrorMessages']
-      return isCodeExistInJson
+      return (isCodeExistInJson
         ? errorJson?.[message] || errorJson?.['fallbackMessage']
-        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage']
+        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage']).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
     },
   }))

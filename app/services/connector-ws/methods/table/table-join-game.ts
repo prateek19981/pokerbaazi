@@ -179,8 +179,10 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
     )
 
     processUserJoinGame.call(this, response)
+    return true
   } catch (err) {
     // Handle Error
+    return false
   }
 }
 

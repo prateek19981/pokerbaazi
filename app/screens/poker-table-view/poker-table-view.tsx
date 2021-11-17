@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Sentry } from '@services'
 import { CustomImage, CustomImageBackground } from '@components'
-import { trackCustomEventFB } from '@utils'
+import { Device, trackCustomEventFB } from '@utils'
 import { translate } from '@translate'
 
 import { useGamePoints } from './import/use-game-points'
@@ -140,9 +140,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       if (
         (!table.isReady ||
-        (table.isEventQueueEnabled &&
-        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
-          params.timestamp))
+          (table.isEventQueueEnabled &&
+            (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
+            params.timestamp))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -256,8 +256,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
 
         table.setHideBlocker(true)
-
-        const eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+        let eventName
+        if (Device.isFree) {
+          eventName = gameState.state.isTourney ? translate('trackingEventNames.freeTournamentJoined') : translate('trackingEventNames.freeCashGameJoined')
+        } else {
+          eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+        }
         trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, { roomId: table.roomId })
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
@@ -309,7 +313,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       source={tableBackgrounds['classic']}
       style={styles.Container}
     >
-      {!gameState.state?.isTourney ? <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
+      {!gameState.state?.isTourney
+        ? <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
       <View style={styles.TableContainer}>
         <CustomImage
           ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
