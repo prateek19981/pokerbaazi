@@ -309,7 +309,14 @@
     "addCashSuccess": "add_cash_success",
     "cashGameJoined": "cash_game_joined",
     "tournamentJoined": "tournament_joined",
-    "rafScreenOpen": "raf_screen_open"
+    "freeCashGameJoined": "free_cash_game_joined",
+    "freeTournamentJoined": "free_tournament_joined",
+    "cashGameSeatTaken": "cash_game_seat_taken",
+    "tournamentSeatTaken": "tournament_seat_taken",
+    "freeCashGameSeatTaken": "free_cash_game_seat_taken",
+    "freeTournamentSeatTaken": "free_tournament_seat_taken",
+    "rafScreenOpen": "raf_screen_open",
+    "registration": "registration"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",

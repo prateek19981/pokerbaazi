@@ -88,9 +88,10 @@ export const AppStaticConfigModel = types
       const errorCode = error?.code + ''
       const message = camelCase(errorMessage)
       const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
-      const errorJson = translate(isCodeExistInJson ? self.apiErrorMessages[errorCode] : self.apiErrorMessages['defaultErrorMessages']).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
-      return isCodeExistInJson
+      const errorJson = isCodeExistInJson ? self.apiErrorMessages[errorCode] : self.apiErrorMessages['defaultErrorMessages']
+      const errorMsg = (isCodeExistInJson
         ? errorJson?.[message] || errorJson?.['fallbackMessage']
-        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage']
+        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage']).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
+      return errorMsg
     },
   }))

@@ -202,6 +202,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventHanselRegistration(userId, username, method, deviceParams)
   await trackEventCleverTapRegistration(userId, username, user, signUpCode)
+  await trackCustomEventFB('trackingEventNames.registration', username, userId)
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
