@@ -147,7 +147,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </ScrollView>
       </>
     )
-  }, [homeScreenQuizzes])
+  }, [homeScreenQuizzes, userQuizzesResponses])
 
   const CourseHome = useCallback(() => {
     return (
