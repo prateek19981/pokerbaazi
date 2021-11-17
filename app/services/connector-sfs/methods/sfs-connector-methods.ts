@@ -50,6 +50,7 @@ export const LOBBY_REQUEST_STATUS = 'lobby.request_status'
 export const LOBBY_DUMMY_REQUEST = 'lobby.dummy'
 export const SHOW_HOLE_CARDS_REQUEST = 'game.show_hole_cards'
 export const TABLE_INIT_REQUEST = 'game.game_alldata'
+export const TABLE_QUIT_REQUEST = 'game.quit_table'
 
 /** Event names emitted to game table model **/
 export const LOBBY_DETAILS = 'lobbyDetails'
@@ -173,5 +174,6 @@ export const events = [
   SHOW_HOLE_CARDS_REQUEST,
   ZOOM_GAME_JOINED,
   LEAVE_ZOOM_GAME,
-  ZOOM_JOIN_TABLE_REQUEST
+  ZOOM_JOIN_TABLE_REQUEST,
+  TABLE_QUIT_REQUEST
 ]

@@ -44,9 +44,12 @@ import tableInit from './methods/game-table/table-init'
 import zoomPlayerAction from './methods/game-table/zoom-game-user-action'
 import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advance-action'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
+import tableQuit from './methods/game-table/table-quit'
+import handStrength from './methods/game-table/table-hand-strength'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
+import { HAND_STRENGTH_REQUEST } from './methods/sfs-connector-methods'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -158,6 +161,7 @@ export class RoomHandler extends SfSBaseConnector {
   gameFastFoldAction = zoomPlayerAction.requestMethod
   gamePlayerAction = seatAction.requestMethod
   gameFastFoldAdvanceAction = zoomAdvancePlayerAction.requestMethod
+  quit = tableQuit.requestMethod
 
   processExtensionResponse() {
     return {
@@ -170,6 +174,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
+      [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,
       [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomPlayerAction,
       [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
       [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
@@ -192,7 +197,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
       [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
-      [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame
+      [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
     }
   }
 
