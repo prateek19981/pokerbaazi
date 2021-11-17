@@ -77,6 +77,8 @@ const pokerTableModelHooks = (self) => ({
     const port = parseInt(address[0].split(':')[1])
 
     self.connector = self.env.getSfsConnector(port)
+    self.connector.joinedRoom[self.roomId] = new RoomHandler()
+    self.room = self.connector.joinedRoom[self.roomId]
     self.connector.on('connected', () => {
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
@@ -115,9 +117,11 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
       }
     })
-
-    self.connector.joinedRoom[self.roomId] = new RoomHandler()
-    self.room = self.connector.joinedRoom[self.roomId]
+    self.room.on('auto_quit_table', (data) => {
+      if (isAlive(self)) {
+        data.isSuccess && self.autoExitTable()
+      }
+    })
   }),
 
   connect: flow(function* () {
@@ -168,6 +172,15 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
+  autoExitTable: flow(function*() {
+    const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    if (exitTableIndex >= 0) {
+      const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+      yield self.rootStore.PokerTables.exitTable(exitTable, false)
+      self.destroyConnector()
+    }
+  }),
+
   reconnectTable: flow(function* () {
     self.setInitialized(false)
     self.connectStatus = -1
@@ -189,19 +202,26 @@ const pokerTableModelHooks = (self) => ({
     // }
   }),
 
-  destroy: flow(function* () {
+  destroy: flow(function*() {
+    delete self.connector.joinedRoom[self.roomId]
     delete self.connector
+    delete self.room
     destroy(self)
   }),
 
-  destroyConnector: flow(function* () {
-    self.c.removeAllListeners('error')
-    self.c.removeAllListeners('failed')
-    self.c.removeAllListeners('disconnect')
-    self.c.removeAllListeners('reconnecting')
-    self.c.removeAllListeners('connected')
+  destroyConnector: flow(function*() {
+    // self.connector.removeAllListeners('connected')
+    // self.connector.removeAllListeners('disconnected')
+    // self.connector.removeAllListeners('connection_failed')
+    // self.connector.removeAllListeners('login_success')
+    // self.connector.removeAllListeners('login_failure')
+    // self.connector.removeAllListeners('login_failure')
+    // self.connector.removeAllListeners('login_failure')
+    self.room.removeAllListeners('auto_quit_table')
+
     self.c.destroy()
   }),
+
 })
 
 const pokerTableSetActions = (self) => ({

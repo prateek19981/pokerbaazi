@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { TABLE_QUIT_REQUEST } from '../sfs-connector-methods'
+import { SEAT_INFO_REQUEST, TABLE_QUIT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function quitTable(this:RoomHandler) {
@@ -11,6 +11,14 @@ async function quitTable(this:RoomHandler) {
   }
 }
 
+function processQuitTable(this:RoomHandler, response) {
+  this.emit('auto_quit_table', response)
+}
+
 export default {
   requestMethod: quitTable,
+  responseHandlers: [{
+    triggerAction: SEAT_INFO_REQUEST,
+    processMethod: processQuitTable
+  }]
 }

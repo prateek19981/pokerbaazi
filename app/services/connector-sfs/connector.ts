@@ -300,12 +300,6 @@ export class SfsConnector extends SfSBaseConnector {
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
 
-  _onConnection = null
-  _onConnectionLost = null
-  _handleExtensionResponse = null
-  _getSfs = null
-
-  responses = null
   joinedRoom = {}
 
   static sessionId = null
@@ -326,8 +320,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.firebaseToken = firebaseToken
   }
 
-  initSFS(username?, password?, onConnection?, onConnectionLost?, handleExtensionResponse?, firebaseToken?) {
-    // this.sfs = await new SFS2X.SmartFox(serverConfig)
+  initSFS(username?, password?, firebaseToken?) {
     if (username && password) {
       SfsConnector.setCredential(username, password)
     }
@@ -335,9 +328,6 @@ export class SfsConnector extends SfSBaseConnector {
       SfsConnector.setCredential(username, null)
       SfsConnector.setFirebaseToken(firebaseToken)
     }
-
-    this._onConnection = onConnection || this.getConnection
-    this._onConnectionLost = onConnectionLost || this.onConnectionLost
 
     const config = {
       host: '3.7.76.141',
@@ -347,16 +337,13 @@ export class SfsConnector extends SfSBaseConnector {
     }
     // Create SmartFox client instance
     this.sfs = new SFS2X.SmartFox(config)
-    this._handleExtensionResponse = this.handleExtensionResponse
     // this.sfs = address
 
     // Add event listeners
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
-    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN, onLogin, this);
-    // this.sfs[address].addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, onLoginError, this);
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
     this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
+    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
 
     // Connect to SFS2X
     this.sfs.connect()
@@ -401,12 +388,12 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   _removeAllListeners() {
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this._onConnection, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this._onConnectionLost, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this._handleExtensionResponse, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
     this.sfs.enableLagMonitor(false)
   }
 
