@@ -528,10 +528,13 @@ const authUtil = (self) => ({
     self.rootStore.showApiError({
       error: {
         code: typeof code !== 'undefined' ? code : SDK_API_UNKNOWN_SERVER_ERROR,
-        message: apiError?.errMessage,
+        message: apiError?.errMessage || '',
       },
       defaultError,
       sentryLogText: sentryLogText || defaultError,
+      snackbarOptions: {
+        priority: ToasterPriority.HIGH
+      }
     })
   },
 
@@ -602,6 +605,9 @@ const authSignupInCreds = (self) => ({
                   },
                   defaultError: 'signInCredsUserInfo',
                   sentryLogText: 'signInCredsUserInfo',
+                  snackbarOptions: {
+                    priority: ToasterPriority.HIGH
+                  }
                 })
               }
               const mfaChannels: MfaChannels = { phno: data.phno }
