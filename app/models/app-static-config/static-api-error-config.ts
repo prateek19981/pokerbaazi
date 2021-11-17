@@ -76,8 +76,8 @@ export const apiErrorMessages = {
   '422070': {
     'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
     'documentNumberAlreadyExists': 'oh-oh. Looks like the uploaded document number already exist. Try again.',
-    'nameCheckedFailed': 'oh-oh. your name didn\'t match with our record, Try again or reach out to us at support@pokerbaazi.com',
-    'userIsMinor': 'oh-oh. Looks like you are under age. Try again or reach out to us at support@pokerbaazi.com',
+    'nameCheckedFailed': 'oh-oh. your name didn\'t match with our record, Try again or reach out to us at __SUPPORT_MAIL__',
+    'userIsMinor': 'oh-oh. Looks like you are under age. Try again or reach out to us at __SUPPORT_MAIL__',
     'belongingToBannedState': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
   },
   '422079': {
@@ -90,7 +90,7 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Relax, You\'ve already completed your KYC.',
   },
   '422101': {
-    'fallbackMessage': 'oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com',
+    'fallbackMessage': 'oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__',
   },
   '422117': {
     'fallbackMessage': 'Relax, You\'ve already submitted your address proof for KYC approval.',
@@ -99,7 +99,7 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Relax, You\'ve already submitted your PAN for KYC approval.',
   },
   '422119': {
-    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com',
+    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__',
   },
   '422120': {
     'fallbackMessage': 'Relax, You\'ve already submitted your bank account details for KYC approval.',

@@ -50,6 +50,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
   const [onVideoError, setOnVideoError] = useState(false)
+  const [modalHeight, setModalHeight] = useState(0)
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -159,65 +160,74 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     />
   )
 
+  const onLayout = (event) => {
+    const { height } = event.nativeEvent.layout
+    setModalHeight(height)
+  }
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
-        titleColor={colors.palette.black}
-        backButtonColor={colors.palette.black}
-        title={'Video'}
-        barStyle={'dark-content'}
-        backgroundColor={colors.palette.white}
-      />
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View> : <><View style={styles.InnerContainer}>
-        <View style={styles.VideoContainer}>
-          {onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
-            : <CustomYoutubeIframe
-            videoId={currentItem.videoId}
-            onVideoProgress={onVideoProgress}
-            onChangeStateCustom={onChangeStateCustom}
-            onErrorCustom = {onErrorCustom}
-          />}
-        </View>
-        <ScrollView style={styles.ContentContainer}>
-          <Text numberOfLines={3}
-            style={styles.Title}>{currentItem.title}</Text>
-          <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
-          <Text onTextLayout={onTextLayout}
-            numberOfLines={numLines}
-            style={styles.Description}
-          >
-            {currentItem.description}
-          </Text>
-          {showMoreButton
-            ? (
-              <Text onPress={toggleTextShown} style={styles.ReadMore}>
-                {textShown ? 'Read Less' : 'Read More'}
-              </Text>
-              )
-            : null}
-          {nextItem.type === 'quiz'
-            ? <>
-              <Text style={styles.PostVideoHeader}>
-                {translate('pokerSchoolStatic.postVideoQuiz')}
-              </Text>
-              <PokerSchoolQuizCard
-                title={nextItem.quizTitle}
-                containerStyle={styles.QuizTile}
-                question={nextItem.questionCount}
-                quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
-                onPress={() => quizNavigationHandler(nextItem.id)}
-              /></>
-            : null}
-
-          {/* {homeScreenBanners.length */}
-          {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
-        </ScrollView>
+      <View onLayout={onLayout}>
+        <ScreenHeader containerStyle={styles.HeaderContainer}
+          titleColor={colors.palette.black}
+          backButtonColor={colors.palette.black}
+          title={'Video'}
+          barStyle={'dark-content'}
+          backgroundColor={colors.palette.white}
+        />
       </View>
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View> : <>
+        <View style={styles.InnerContainer}>
+          <View style={styles.VideoContainer}>
+            {onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
+              : <CustomYoutubeIframe
+                videoId={currentItem.videoId}
+                onVideoProgress={onVideoProgress}
+                onChangeStateCustom={onChangeStateCustom}
+                onErrorCustom={onErrorCustom}
+              />}
+          </View>
+          <ScrollView style={styles.ContentContainer}>
+            <Text numberOfLines={3}
+              style={styles.Title}>{currentItem.title}</Text>
+            <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
+            <Text onTextLayout={onTextLayout}
+              numberOfLines={numLines}
+              style={styles.Description}
+            >
+              {currentItem.description}
+            </Text>
+            {showMoreButton
+              ? (
+                <Text onPress={toggleTextShown} style={styles.ReadMore}>
+                  {textShown ? 'Read Less' : 'Read More'}
+                </Text>
+                )
+              : null}
+            {nextItem.type === 'quiz'
+              ? <>
+                <Text style={styles.PostVideoHeader}>
+                  {translate('pokerSchoolStatic.postVideoQuiz')}
+                </Text>
+                <PokerSchoolQuizCard
+                  title={nextItem.quizTitle}
+                  containerStyle={styles.QuizTile}
+                  question={nextItem.questionCount}
+                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
+                  onPress={() => quizNavigationHandler(nextItem.id)}
+                /></>
+              : null}
+
+            {/* {homeScreenBanners.length */}
+            {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
+          </ScrollView>
+        </View>
         <PokerSchoolBottomTile
           item={nextItem}
           onPress={onShowModalHandler}
         /></>}
       <PokerSchoolBottomListModal
+        style={{ height: modalHeight }}
         list={activeList}
         visible={isVisible}
         onHideModal={onHideModalHandler}

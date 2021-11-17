@@ -53,6 +53,7 @@ import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { HomeZoomGamesListModel } from '../home-zoom-games/home-zoom-games-list'
+import { SnackbarOptions } from '../toaster/toaster-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -199,17 +200,18 @@ interface ShowApiErrorParams {
   defaultError: string
   sentryLogText: string
   dynamicValues?: any
+  snackbarOptions?: SnackbarOptions
 }
 
 const rootCommonAppActions = (self) => {
   return {
     showApiError: (params: ShowApiErrorParams) => {
-      const { error = {}, defaultError = '', dynamicValues = {}, sentryLogText = '' } = params || {}
+      const { error = {}, defaultError = '', dynamicValues = {}, sentryLogText = '', snackbarOptions = {} } = params || {}
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
       Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
       self.ToasterStore.showSnackbar(
         { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
-        { translate: false }
+        { ...snackbarOptions, translate: false }
       )
     }
   }

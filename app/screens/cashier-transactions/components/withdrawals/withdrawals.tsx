@@ -51,7 +51,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       id: screenId,
       status: DIALOG_STATE.REQUESTED,
       header: 'accountApi.fraudWithdrawHeader',
-      message: 'accountApi.fraudWithdrawMessage',
+      message: translate('accountApi.fraudWithdrawMessage').replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID),
       style: styles.SupportMailText
     })
   }

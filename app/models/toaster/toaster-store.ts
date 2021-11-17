@@ -58,7 +58,7 @@ interface DialogOptions {
   priority?: string
 }
 
-interface SnackbarOptions {
+export interface SnackbarOptions {
   translate?: boolean,
   autoHide?: boolean,
   duration?: number,

@@ -195,13 +195,18 @@ export interface AnimatedPoint {
   y: Animated.Value
   seatIndex?: number
 }
-
+interface ThrowingObjectConfig {
+  fromSeatIndex: number
+  toSeatIndex: number
+  speed?: number
+  duration?: number
+}
 export interface PlayerPoints {
   initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
 
   shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean, tableShifting?: boolean) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
-  moveThrowingObject?: (fromSeatIndex: number, toSeatIndex: number, speed:number, onComplete? : (...args) => void) => void,
+  moveThrowingObject?: (throwingObjectConfig: ThrowingObjectConfig, onComplete? : (...args) => void) => void,
   resetThrowingObject?: (seatId: number) => void,
 
   renderTestPoints?: () => JSX.Element,
@@ -366,7 +371,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       }
     }
 
-    const moveThrowingObject = (fromSeatIndex, toSeatIndex, speed = 1, onComplete?) => {
+    const moveThrowingObject = (throwingObjectConfig:ThrowingObjectConfig, onComplete?) => {
+      const { fromSeatIndex, toSeatIndex, duration, speed } = throwingObjectConfig
       const fromSeat = (fromSeatIndex + seatShift) % playerPoints.length
       const fromSeatValue = playerPoints[fromSeat]
       const object = objects[fromSeatIndex]
@@ -379,22 +385,21 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
       const distance = getDistanceBetweenPoints(startPoint.x, startPoint.y, endPoint.x, endPoint.y)
 
-      // const duration = (distance / speed)
-      const duration = 400
+      const animationDuration = duration ?? (speed ? (distance / speed) : 0)
 
-      if (speed) {
+      if (animationDuration) {
 
         Animated.parallel([
           Animated.timing(object.x, {
             toValue: endPoint.x,
-            duration: duration,
+            duration: animationDuration,
             useNativeDriver: true,
             easing: Easing.inOut(Easing.ease),
           }),
 
           Animated.timing(object.y, {
             toValue: endPoint.y,
-            duration: duration,
+            duration: animationDuration,
             useNativeDriver: true,
             easing: Easing.inOut(Easing.ease),
           })
