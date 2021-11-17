@@ -110,10 +110,10 @@ function getUserShowCards(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
 
-  if (source.userCardListMap) {
-    return Object.keys(source.userCardListMap).map(user => ({
-      seatId: getSeatId.call(this, this.parseInt(user), response),
-      cards: getFormattedCards.call(this, this.parseString(source.userCardListMap[user]))
+  if (source.showCardDetails) {
+    return Object.entries(source.showCardDetails).map(user => ({
+      seatId: getSeatId.call(this, this.parseInt(user[0]), response),
+      cards: getFormattedCards.call(this, this.parseString(user[1]))
     }))
   }
 
@@ -153,7 +153,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winnerInfo: [], userCards: [], timestamp: 0, betChipsInfo: [] }
 
-  // user_id missing in winner info
   const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
 
   winningUserIds.forEach((userId) => {
@@ -206,7 +205,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const winnerInfo = getWinnerInfo.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
 
-  gameState.currentBetAmount = source.winnerDataList.length && source.winnerDataList[0].potAmount ? source.winnerDataList[0].potAmount : 0
+  gameState.currentBetAmount = 0
   gameState.timestamp = null
 
   hideState.gameHandId = this.parseInt(source.playGroupId)
