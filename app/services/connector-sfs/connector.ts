@@ -191,7 +191,8 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
-      [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction
+      [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
+      [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame
     }
   }
 
@@ -267,6 +268,14 @@ export class RoomHandler extends SfSBaseConnector {
       this.gameFastFoldAdvanceAction()
     } else {
       this.advancePlayerActionRequest(actionId)
+    }
+  }
+
+  leaveSeat() {
+    if (this.roomProperties.gameType === 'Zoom') {
+      this.leaveZoomGameRequest()
+    } else {
+      this.leaveSeatRequest()
     }
   }
 }

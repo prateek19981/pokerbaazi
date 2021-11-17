@@ -2,33 +2,33 @@ import * as SFS2X from 'sfs2x-api'
 import { LEAVE_SEAT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function leaveSeatRequest(this:RoomHandler, room) {
+async function leaveSeatRequest(this:RoomHandler) {
   try {
-    this.sfs.send(new SFS2X.ExtensionRequest(LEAVE_SEAT_REQUEST, null, room))
+    const roomObject = this.sfs.getRoomByName(this.room._name)
+    this.sfs.send(new SFS2X.ExtensionRequest(LEAVE_SEAT_REQUEST, null, roomObject))
   } catch (err) {
     console.error(err)
   }
 }
 
-async function processLeaveSeat(this:RoomHandler, params) {
-  const source = params.classObj
+async function processLeaveSeat(this:RoomHandler, response) {
   const gameState: any = { }
   const handStrength: any = { }
   const hideState: any = { }
   const userSeatedState: any = { }
   const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
 
-  freeSeat.seatId = this.parseInt(source.tableIndex)
-  freeSeat.timestamp = source.timestamp
+  freeSeat.seatId = this.parseInt(response.seatId) - 1
+  freeSeat.timestamp = response.timestamp
 
-  gameState.seatId = this.parseInt(source.tableIndex)
-  gameState.timestamp = source.timestamp
+  gameState.seatId = this.parseInt(response.seatId) - 1
+  gameState.timestamp = response.timestamp
 
-  handStrength.timestamp = source.timestamp
+  handStrength.timestamp = response.timestamp
 
   hideState.timestamp = null
 
-  // if (this.parseInt(source.userId) === session.USER_ID) {
+  // if (this.parseInt(response.userId) === session.USER_ID) {
   //   gameState.userInGame = false
   //   gameState.userSeated = false
   //   gameState.isSitOut = false
@@ -38,7 +38,7 @@ async function processLeaveSeat(this:RoomHandler, params) {
   //   // gameState.showPostBlindCheckbox = false
   //
   //   freeSeat.userWasSeated = true
-  //   freeSeat.gameHandId = this.parseInt(source.playGroupId)
+  //   freeSeat.gameHandId = this.parseInt(response.playGroupId)
   //
   //   userSeatedState.userSeated = false
   //   userSeatedState.timestamp = null
