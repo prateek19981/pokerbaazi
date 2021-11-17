@@ -3,7 +3,7 @@ import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView, GenericErrorLottie } from '@components'
+import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -135,23 +135,23 @@ export const LeaderboardListItem = ({ item, listType }) => {
     isAfterStartTime
   } = renderButtonText(item)
 
-  // const stats = [
-  //   {
-  //     title: 'My Winnings',
-  //     icon: 'image_cash',
-  //     value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true)
-  //   },
-  //   {
-  //     title: 'My Coins',
-  //     icon: 'image_coin_stack_icon',
-  //     value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true)
-  //   },
-  //   {
-  //     title: 'My Rank',
-  //     icon: 'image_rank_icon',
-  //     value: item?.userData?.rank || 'N/R'
-  //   },
-  // ]
+  const stats = [
+    {
+      title: 'My Winnings',
+      icon: 'image_cash',
+      value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true)
+    },
+    {
+      title: 'My Coins',
+      icon: 'image_coin_stack_icon',
+      value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true)
+    },
+    {
+      title: 'My Rank',
+      icon: 'image_rank_icon',
+      value: item?.userData?.rank || 'N/R'
+    },
+  ]
 
   const onPress = () => {
     store.LeaderboardStore.updateHeaderOnClick(item.id)
@@ -178,18 +178,23 @@ export const LeaderboardListItem = ({ item, listType }) => {
         {item.description}
       </Text>
 
-      {/* TODO: Enabled this after the PLO6 release */}
-      {/* {text === BUTTON_TEXT.ACTIVE && (<View style={styles.InfoContainer}> */}
-      {/*  {stats.map((info, index) => ( */}
-      {/*    <View key={`state-${index}`}> */}
-      {/*      <Text style={styles.StatDescriptionText}>{info.title}</Text> */}
-      {/*      <View style={styles.StatDataWrapper}> */}
-      {/*        <CustomImage style={styles.StatIcon} source={images[info.icon]} /> */}
-      {/*        <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text> */}
-      {/*      </View> */}
-      {/*    </View> */}
-      {/*  ))} */}
-      {/* </View>)} */}
+      {
+        text === BUTTON_TEXT.ACTIVE && (
+          <View style={styles.InfoContainer}>
+          {
+            stats.map((info, index) => (
+              <View key={`state-${index}`}>
+                <Text style={styles.StatDescriptionText}>{info.title}</Text>
+                <View style={styles.StatDataWrapper}>
+                  <CustomImage style={styles.StatIcon} source={images[info.icon]} />
+                  <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text>
+                </View>
+              </View>
+            ))
+          }
+          </View>
+        )
+      }
 
       <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
         <View style={styles.CashItemContainer}>
