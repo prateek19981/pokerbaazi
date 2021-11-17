@@ -24,7 +24,7 @@ async function processWaitingListStatus(this:RoomHandler, params) {
   waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
   waitingListDetails.joined = waitingListDetails.userPosition >= 0
 
-  waitingListDetails.gameHandId = this.parseInt(source.playGroupId)
+  waitingListDetails.gameHandId = this.parseInt(this.gameHandId)
   waitingListDetails.timestamp = null
 
   // Animation event

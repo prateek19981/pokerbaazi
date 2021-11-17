@@ -26,7 +26,7 @@ async function processTopUp(this: RoomHandler, params) {
   gameState.isTopUpSuccess = this.parseBool(source.topupLoad)
   gameState.balance = this.parseFloat(source.currentTableAmount)
   gameState.isTopUpPending = false
-  gameState.gameHandId = this.parseInt(source.playGroupId)
+  gameState.gameHandId = this.parseInt(this.gameHandId)
   gameState.timestamp = null
   // Animation Events
   if (this.parseBool(source.topupLoad) && this.parseInt(source.tableIndex) >= 0) {

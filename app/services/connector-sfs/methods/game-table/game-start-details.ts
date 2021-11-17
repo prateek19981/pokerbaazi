@@ -24,7 +24,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
   const currentUser = this.userList.filter((user) => user.username === this.sfs.mySelf._name)
-  const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
+  const userSeatId = currentUser[0] ? currentUser[0].seatId : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame =
     !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
@@ -40,7 +40,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameSmallBlind: this.parseInt(this.roomProperties.smallBlind),
     anteAmount: this.parseInt(this.roomProperties.ante),
     // gameName: this.parseString(source.tournamentName),
-    // gameHandId: this.parseInt(source.playGroupId),
+    gameHandId: this.parseInt(this.gameHandId),
     // isProgressiveBounty,
     gameId,
   }

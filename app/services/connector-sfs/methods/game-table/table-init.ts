@@ -390,7 +390,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isTourney: false,
     anteAmount: this.parseInt(this.roomProperties.ante),
     // gameName: this.parseString(source.tournamentName),
-    // gameHandId: this.parseInt(source.playGroupId),
+    gameHandId: this.parseInt(this.gameHandId),
     isInit: true,
     // isProgressiveBounty,
     gameNumberOfCards,
@@ -647,7 +647,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     // Show spinner
     if (gameSpinner.spinnerInfo) {
-      this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+      console.log('spinner table-init')
+      // this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
     }
 
     // Show extra timer icon

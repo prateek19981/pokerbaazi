@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { GameList } from '../home-zoom-games/components'
@@ -6,7 +6,7 @@ import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in
 import { View } from 'react-native'
 import { styles } from './home-zoom-games.styles'
 import { ScreenHeader } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 enum GameId {
   Holdem=1
@@ -17,7 +17,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   const store = useStores()
   const zoomGameBuyIn = useRef(null)
   const navigation = useNavigation()
-  const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName } = store.HomeZoomGames
+  const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName, setZoomTableData } = store.HomeZoomGames
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -49,6 +49,12 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
     }
   }, [openBuyInModal])
+
+  useFocusEffect(useCallback(() => {
+    return () => {
+      setZoomTableData({})
+    }
+  }, []))
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)

@@ -48,46 +48,47 @@ function getFormattedCards(this: RoomHandler, cards: any) {
   return result
 }
 function getOpenCardsInfo(this: RoomHandler, response: any) {
-  const cards = []
+  const result = { openCards: [], timestamp: 0, handStrength: null }
 
-  const ritCardsArr = Object.values(response.gameInitResponseData.dealerCardsRit).flat()
-  const nonRitCardsArr = Object.values(response.gameInitResponseData.dealerCards).flat()
+  const ritCardsArr = Object.values(response.dealerCardsRit).flat()
+  const nonRitCardsArr = Object.values(response.dealerCards).flat()
   const ritCards = getFormattedCards.call(this, ritCardsArr)
   const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
 
   if (nonRitCards) {
-    cards.push(...nonRitCards)
-    const cardsString = cards.join(',')
+    result.openCards.push(...nonRitCards)
+    const cardsString = result.openCards.join(',')
     if (nonRitCards.length === 5) {
       ritCards.forEach((ritCard) => {
         if (cardsString.includes(ritCard)) {
-          cards.push(null)
+          result.openCards.push(null)
         } else {
-          cards.push(ritCard)
+          result.openCards.push(ritCard)
         }
       })
     }
   }
 
-  return cards
+  result.timestamp = response.timestamp
+
+  return result
 }
 
 async function processDealerCardsDetails(this:RoomHandler, response) {
-  const gameState: any = { }
-  const playerBadge: any = { }
-  const advanceAction: any = { }
+  const gameState: any = {}
+  const playerBadge: any = {}
+  const advanceAction: any = {}
 
   const flopState = 'postFlop'
   const hideAdvanceActions = this.parseBool(true)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
-
   gameState.flopState = flopState
-  gameState.openCards = openCardsInfo.openCards
+  gameState.openCards = openCardsInfo.cards
   gameState.currentBetAmount = 0
   gameState.timestamp = null
 
   playerBadge.isNextRound = true
-  playerBadge.gameHandId = this.parseInt(response.playGroupId)
+  playerBadge.gameHandId = this.parseInt(this.gameHandId)
   playerBadge.timestamp = response.timestamp
 
   advanceAction.timestamp = response.timestamp

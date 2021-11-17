@@ -26,7 +26,7 @@ async function processPotInfo(this:RoomHandler, params) {
   // const usersBalance = getUsersBalanceInfo.call(this, params)
 
   totalPot.gameTotalPotAmount = this.parseFloat(params.totalPotAmount)
-  // totalPot.gameHandId = this.parseInt(source.playGroupId)
+  totalPot.gameHandId = this.parseInt(this.gameHandId)
 
   totalPot.timestamp = params.timestamp
 

@@ -38,7 +38,7 @@ async function processLeaveSeat(this:RoomHandler, response) {
   //   // gameState.showPostBlindCheckbox = false
   //
   //   freeSeat.userWasSeated = true
-  //   freeSeat.gameHandId = this.parseInt(response.playGroupId)
+  //   freeSeat.gameHandId = this.parseInt(this.gameHandId)
   //
   //   userSeatedState.userSeated = false
   //   userSeatedState.timestamp = null

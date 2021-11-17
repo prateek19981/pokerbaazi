@@ -72,7 +72,7 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
 
   result.spinnerInfo.timerName = getTimerName.call(this, response)
   result.spinnerInfo.timerTime = this.parseInt(response.turnTime)
-  result.spinnerInfo.turnSeatId = this.parseInt(seatId) // To be changed
+  result.spinnerInfo.turnSeatId = this.parseInt(seatId)
   result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
 
   result.gameHandId = this.parseInt(response.handId)
@@ -128,7 +128,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
       }
     }
     // Animation events
-    // this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-status', userStatus)

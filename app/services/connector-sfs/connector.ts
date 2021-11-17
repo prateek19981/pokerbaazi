@@ -132,6 +132,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected room: any
   protected userList: Array<UserList>
   protected roomProperties: any
+  protected gameHandId: number
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -223,8 +224,18 @@ export class RoomHandler extends SfSBaseConnector {
     this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
+  setGameHandId(evtParams:any) {
+    const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')._value)
+    const gameHandId = activeGameInfo.gameId
+    if (gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+      this.gameHandId = gameHandId
+    }
+
+  }
+
   handleExtensionResponse(evtParams: any) {
     console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
+    this.setGameHandId(evtParams)
 
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))

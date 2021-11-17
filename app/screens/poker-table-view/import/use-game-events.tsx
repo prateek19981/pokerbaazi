@@ -128,6 +128,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
+    console.log(`Event-${event}`, params)
+
     if (event === 'table-init') {
 
       // Set player seat rotation.
@@ -557,7 +559,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.advanceAction.current && modals.advanceAction.current.hide()
     }
 
-    else if(event === 'table-zoom-game-advance-action-hide'){
+    else if (event === 'table-zoom-game-advance-action-hide') {
       modals.advanceAction.current && modals.advanceAction.current.hideAdvanceActions()
     }
 

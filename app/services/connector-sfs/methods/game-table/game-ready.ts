@@ -4,7 +4,7 @@ import { GAME_READY_REQUEST } from '../sfs-connector-methods'
 async function processGameReady(this:RoomHandler, params) {
   const result = { turnSeatId: null, handStrength: null, timestamp: 0 }
   const hideState = {
-    // gameHandId: this.parseInt(response.classObj.playGroupId),
+    gameHandId: this.parseInt(this.gameHandId),
     timestamp: null
   }
 
