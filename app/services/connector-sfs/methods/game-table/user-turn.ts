@@ -41,8 +41,8 @@ function getTurnInfo(this: RoomHandler, response: any) {
 
     const actionList = response.userTurnOptions
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
-    result.fold = !!actionList[ACTION_ID["Fold"]]
-    result.check = !!actionList[ACTION_ID["Check"]]
+    result.fold = actionList[ACTION_ID["Fold"]] === null
+    result.check = actionList[ACTION_ID["Check"]] === null
 
     if (actionList[ACTION_ID["Raise"]]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
