@@ -326,4 +326,8 @@ export const PokerSchoolCoursesModel = types
       self.filteredFreeLessonsData = []
       self.freeLessons = []
     },
+
+    resetChapterDetails: () => {
+      self.chapterDetails = {}
+    }
   }))

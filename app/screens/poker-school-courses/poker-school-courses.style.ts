@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DataContainer: {
-    flex: 1,
+    flexGrow: 1,
     alignContent: 'center',
     paddingHorizontal: 25
   } as ViewStyle,
