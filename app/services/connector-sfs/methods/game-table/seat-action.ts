@@ -5,15 +5,13 @@ import * as CONSTANTS from '../../../../services/connector-sfs/methods/sfs-conne
 import { ACTION_ID } from '../../constants'
 
 function callUserAction(this: RoomHandler, id, potValue?) {
-  const roomObject = this.sfs.getRoomByName(this.room._name)
-
   const data = new SFS2X.SFSObject()
   const params = JSON.stringify({
     userAction: id,
     betAmout: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
   })
   data.putUtfString('data', params)
-  this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.USER_ACTION_REQUEST, data, roomObject))
+  this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.USER_ACTION_REQUEST, data, this.room))
 }
 
 function getUserStatusInfo(this: RoomHandler, params: any) {

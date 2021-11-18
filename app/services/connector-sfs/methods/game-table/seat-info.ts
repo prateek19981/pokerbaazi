@@ -9,6 +9,15 @@ function getUserCaption(this:RoomHandler, user) {
   }
 }
 
+function getUserCards(this:RoomHandler, username) {
+  const cards = []
+  const user = this.userList.find(_user => _user.username === username)
+  if (user?.cards.length > 0) {
+    cards.push(...user.cards)
+  }
+  return cards
+}
+
 async function processSeatInfo(this:RoomHandler, params) {
   const result = { seats: [], timestamp: 0 }
 
@@ -25,7 +34,7 @@ async function processSeatInfo(this:RoomHandler, params) {
       // isOnFire: this.parseBool(user.isOnFire),
       location: this.parseString(user.location),
       state,
-      cards: []
+      cards: getUserCards.call(this, user.userName)
     })
   })
   this.setUserList(result.seats)

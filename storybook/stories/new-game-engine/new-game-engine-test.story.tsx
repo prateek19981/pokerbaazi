@@ -207,7 +207,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         parseResponse(CONSTANTS.PLAYER_NOTES, evtParams.params)
         break
 
-      case CONSTANTS.STRADDE_REQUEST:
+      case CONSTANTS.STRADDLE_REQUEST:
         parseResponse(CONSTANTS.STRADDLE, evtParams.params)
         break
 
@@ -215,7 +215,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         parseResponse(CONSTANTS.JOIN, evtParams.params)
         break
 
-      case CONSTANTS.QUIT_TABLE_REQUEST:
+      case CONSTANTS.TABLE_QUIT_REQUEST:
         parseResponse(CONSTANTS.QUIT_TABLE, evtParams.params)
         break
 
@@ -501,7 +501,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
     const connector = isZoomRoom ? sfsConnector.current.sfs : sfsConnector.current.sfs2
 
     connector.send(
-      new SFS2X.ExtensionRequest(CONSTANTS.QUIT_TABLE_REQUEST, null, sfsConnector.current.sfs2.lastJoinedRoom),
+      new SFS2X.ExtensionRequest(CONSTANTS.TABLE_QUIT_REQUEST, null, sfsConnector.current.sfs2.lastJoinedRoom),
     )
   }
 

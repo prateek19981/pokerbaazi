@@ -196,7 +196,6 @@ function getMuckInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
   const source = response.classObj
-
   const gameState: any = { }
   const collectChips: any = { }
   const stopSpinner: any = { }

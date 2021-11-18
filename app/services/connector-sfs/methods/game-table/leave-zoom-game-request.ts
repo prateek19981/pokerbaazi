@@ -4,8 +4,7 @@ import { RoomHandler } from '../../connector'
 
 async function leaveZoomGameRequest(this:RoomHandler) {
   try {
-    const roomObject = this.sfs.getRoomByName(this.room._name)
-    this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_LEAVE_GAME_REQUEST, null, roomObject))
+    this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_LEAVE_GAME_REQUEST, null, this.room))
   } catch (err) {
     console.error(err)
   }

@@ -22,7 +22,6 @@ import playerNotes from './methods/game-table/player-notes-request'
 import straddle from './methods/game-table/straddle-request'
 import advancePlayerAction from './methods/game-table/advance-player-action-request'
 import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
-import quitTable from './methods/game-table/quit-table-request'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/show-hole-cards'
 import * as CONSTANTS from './methods/sfs-connector-methods'
@@ -46,10 +45,10 @@ import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advan
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import tableQuit from './methods/game-table/table-quit'
 import handStrength from './methods/game-table/table-hand-strength'
+import resetTableData from './methods/game-table/table-reset'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
-import { HAND_STRENGTH_REQUEST } from './methods/sfs-connector-methods'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -154,7 +153,6 @@ export class RoomHandler extends SfSBaseConnector {
   straddleRequest = straddle.requestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
-  quitTableRequest = quitTable.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
   getLobbyDetails = lobbyDetails.requestMethod
   leaveZoomGameRequest = leaveZoomGame.requestMethod
@@ -199,6 +197,8 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
       [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
       [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
+      [CONSTANTS.TABLE_RESET]: resetTableData,
+      [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit
     }
   }
 
@@ -234,7 +234,10 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
+    this.room?.getUserList().forEach(user => {
+      console.log(JSON.parse(user.getVariable('sfsUserSpecificData')._value))
+    })
+    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse', this.room?.getUserList())
     this.setGameHandId(evtParams)
 
     try {

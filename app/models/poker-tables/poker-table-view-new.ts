@@ -23,7 +23,7 @@ const pokerTableProps = {
   roomId: types.string,
   serverAddress: types.string,
   gameId: types.integer,
-  id: types.identifier
+  id: types.identifier,
   // tableId: types.identifier,
   // gameType: types.string
 }
@@ -46,6 +46,7 @@ const pokerTableInitState = () => ({
   hideBlocker: false,
 
   connected: false,
+  newGameEngine: true
 })
 
 const pokerTableGameState = (self) => ({
@@ -119,6 +120,7 @@ const pokerTableModelHooks = (self) => ({
     })
     self.room.on('auto_quit_table', (data) => {
       if (isAlive(self)) {
+        console.log('Auto Quit Table', data)
         data.isSuccess && self.autoExitTable()
       }
     })

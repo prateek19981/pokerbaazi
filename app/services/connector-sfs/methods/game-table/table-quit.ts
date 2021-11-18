@@ -1,11 +1,10 @@
 import * as SFS2X from 'sfs2x-api'
-import { SEAT_INFO_REQUEST, TABLE_QUIT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_QUIT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function quitTable(this:RoomHandler) {
   try {
-    const roomObject = this.sfs.getRoomByName(this.room._name)
-    this.sfs.send(new SFS2X.ExtensionRequest(TABLE_QUIT_REQUEST, null, roomObject))
+    this.sfs.send(new SFS2X.ExtensionRequest(TABLE_QUIT_REQUEST, null, this.room))
   } catch (err) {
     console.error(err)
   }
@@ -18,7 +17,7 @@ function processQuitTable(this:RoomHandler, response) {
 export default {
   requestMethod: quitTable,
   responseHandlers: [{
-    triggerAction: SEAT_INFO_REQUEST,
+    triggerAction: TABLE_QUIT_REQUEST,
     processMethod: processQuitTable
   }]
 }

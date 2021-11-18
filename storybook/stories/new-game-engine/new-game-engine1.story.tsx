@@ -243,7 +243,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         parseResponse(CONSTANTS.PLAYER_NOTES, evtParams.params)
         break
 
-      case CONSTANTS.STRADDE_REQUEST:
+      case CONSTANTS.STRADDLE_REQUEST:
         parseResponse(CONSTANTS.STRADDLE, evtParams.params)
         break
 
@@ -251,7 +251,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
         parseResponse(CONSTANTS.JOIN, evtParams.params)
         break
 
-      case CONSTANTS.QUIT_TABLE_REQUEST:
+      case CONSTANTS.TABLE_QUIT_REQUEST:
         parseResponse(CONSTANTS.QUIT_TABLE, evtParams.params)
         break
 
@@ -433,7 +433,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
   }
   useEffect(() => {
     sfsConnector[SFS_PORT] = new SfsConnector(SFS_PORT)
-    sfsConnector[SFS_PORT].initSFS('user789','test123', getConnection, onConnectionLost, handleExtensionResponse)
+    sfsConnector[SFS_PORT].initSFS('user789', 'test123', getConnection, onConnectionLost, handleExtensionResponse)
     sfsConnector['currentServerAddress'] = SFS_PORT
     return () => {
       //   sfsConnector.removeAllListeners()
@@ -647,7 +647,7 @@ storiesOf('New Game Engine', module).add('New Game Engine', () => {
       const params = JSON.stringify({})
       data.putUtfString('data', params)
       sfsConnector[address].send(
-        new SFS2X.ExtensionRequest(CONSTANTS.QUIT_TABLE_REQUEST, data, sfsConnector[address].lastJoinedRoom),
+        new SFS2X.ExtensionRequest(CONSTANTS.TABLE_QUIT_REQUEST, data, sfsConnector[address].lastJoinedRoom),
       )
     }
     const sitOut = () => {

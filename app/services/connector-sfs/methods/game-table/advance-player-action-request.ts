@@ -5,13 +5,12 @@ import { ACTION_ID } from '../../constants'
 
 async function advancePlayerActionRequest(this: RoomHandler, actionType) {
   try {
-    const roomObject = this.sfs.getRoomByName(this.room._name)
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       actionType: actionType,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(ADVANCE_PLAYER_ACTION_REQUEST, data, roomObject))
+    this.sfs.send(new SFS2X.ExtensionRequest(ADVANCE_PLAYER_ACTION_REQUEST, data, this.room))
   } catch (err) {
     console.error(err)
   }
